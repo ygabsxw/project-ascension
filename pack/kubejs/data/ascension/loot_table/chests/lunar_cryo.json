@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:ice_shard"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:packed_ice"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glass_bottle"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blue_ice"
+        }
+      ]
+    }
+  ]
+}

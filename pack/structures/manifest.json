@@ -8,141 +8,180 @@
     {
       "id": "ascension:field_lab",
       "category": "terra",
-      "title": "Laboratório de Campo",
+      "title": "Complexo de Pesquisa Abandonado",
       "size": [
-        11,
-        7,
-        9
+        91,
+        24,
+        73
       ],
-      "blocks_non_air": 381,
+      "blocks_non_air": 38324,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
-        "minecraft:meadow",
-        "minecraft:forest",
-        "minecraft:birch_forest",
-        "minecraft:taiga",
         "minecraft:savanna",
-        "minecraft:desert",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields",
-        "regions_unexplored:baobab_savanna",
-        "regions_unexplored:autumnal_maple_forest",
-        "regions_unexplored:boreal_taiga",
-        "regions_unexplored:bamboo_forest"
+        "regions_unexplored:barley_fields"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_field_lab",
+      "additional_loot_tables": [
+        "ascension:chests/field_minerals",
+        "ascension:chests/field_plants",
+        "ascension:chests/field_optics",
+        "ascension:chests/field_signals",
+        "ascension:chests/field_archive",
+        "ascension:chests/field_radio",
+        "ascension:chests/field_canopy",
+        "ascension:chests/field_crops",
+        "ascension:chests/field_crew",
+        "ascension:chests/field_food",
+        "ascension:chests/field_tanks",
+        "ascension:chests/field_pressure",
+        "ascension:chests/field_service"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/field_lab.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:industrial_bunker",
       "category": "terra",
-      "title": "Bunker Industrial",
+      "title": "Complexo Industrial Subterrâneo Abandonado",
       "size": [
-        13,
-        8,
-        13
+        79,
+        36,
+        59
       ],
-      "blocks_non_air": 696,
+      "blocks_non_air": 31473,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
-        "minecraft:meadow",
-        "minecraft:forest",
-        "minecraft:birch_forest",
-        "minecraft:taiga",
         "minecraft:savanna",
-        "minecraft:desert",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields",
-        "regions_unexplored:baobab_savanna",
-        "regions_unexplored:autumnal_maple_forest",
-        "regions_unexplored:boreal_taiga",
-        "regions_unexplored:bamboo_forest"
+        "regions_unexplored:barley_fields"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_industrial_bunker",
+      "additional_loot_tables": [
+        "ascension:chests/bunker_security",
+        "ascension:chests/bunker_archive",
+        "ascension:chests/bunker_crew",
+        "ascension:chests/bunker_supplies",
+        "ascension:chests/bunker_press",
+        "ascension:chests/bunker_workshop",
+        "ascension:chests/bunker_freight",
+        "ascension:chests/bunker_dispatch",
+        "ascension:chests/bunker_turbines",
+        "ascension:chests/bunker_power",
+        "ascension:chests/bunker_pumps",
+        "ascension:chests/bunker_cooling"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/industrial_bunker.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:aeronautics_hangar",
       "category": "terra",
-      "title": "Hangar de Aeronaves",
+      "title": "Aeroporto Abandonado",
       "size": [
-        15,
-        9,
-        15
+        73,
+        21,
+        43
       ],
-      "blocks_non_air": 639,
+      "blocks_non_air": 11793,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
-        "minecraft:meadow",
-        "minecraft:forest",
-        "minecraft:birch_forest",
-        "minecraft:taiga",
         "minecraft:savanna",
-        "minecraft:desert",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields",
-        "regions_unexplored:baobab_savanna",
-        "regions_unexplored:autumnal_maple_forest",
-        "regions_unexplored:boreal_taiga",
-        "regions_unexplored:bamboo_forest"
+        "regions_unexplored:barley_fields"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_aeronautics_hangar",
+      "additional_loot_tables": [
+        "ascension:chests/airport_workshop",
+        "ascension:chests/airport_luggage",
+        "ascension:chests/airport_tower",
+        "ascension:chests/airport_cargo"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/aeronautics_hangar.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:rail_depot",
       "category": "terra",
-      "title": "Estação Ferroviária Antiga",
+      "title": "Estação Ferroviária Abandonada",
       "size": [
-        15,
-        8,
-        11
+        77,
+        20,
+        43
       ],
-      "blocks_non_air": 599,
+      "blocks_non_air": 16719,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
-        "minecraft:meadow",
-        "minecraft:forest",
-        "minecraft:birch_forest",
-        "minecraft:taiga",
         "minecraft:savanna",
-        "minecraft:desert",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields",
-        "regions_unexplored:baobab_savanna",
-        "regions_unexplored:autumnal_maple_forest",
-        "regions_unexplored:boreal_taiga",
-        "regions_unexplored:bamboo_forest"
+        "regions_unexplored:barley_fields"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_rail_depot",
+      "additional_loot_tables": [
+        "ascension:chests/rail_tickets",
+        "ascension:chests/rail_lost_property",
+        "ascension:chests/rail_passenger",
+        "ascension:chests/rail_dining",
+        "ascension:chests/rail_tools",
+        "ascension:chests/rail_freight",
+        "ascension:chests/rail_driver"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/rail_depot.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:abyssal_research_station",
       "category": "mar",
-      "title": "Estação de Pesquisa Abissal",
+      "title": "Base de Pesquisa Abissal Abandonada",
       "size": [
-        13,
-        8,
-        13
+        83,
+        18,
+        73
       ],
-      "blocks_non_air": 510,
+      "blocks_non_air": 14328,
+      "biomes": [
+        "minecraft:deep_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:deep_lukewarm_ocean"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "loot_table": "ascension:chests/structure_abyssal_station",
+      "additional_loot_tables": [
+        "ascension:chests/abyss_biology",
+        "ascension:chests/abyss_geology",
+        "ascension:chests/abyss_archive",
+        "ascension:chests/abyss_sonar",
+        "ascension:chests/abyss_crew",
+        "ascension:chests/abyss_food",
+        "ascension:chests/abyss_engineering",
+        "ascension:chests/abyss_diving",
+        "ascension:chests/abyss_salvage"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/abyssal_research_station.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:abandoned_port",
+      "category": "mar",
+      "title": "Porto Abandonado",
+      "size": [
+        85,
+        27,
+        61
+      ],
+      "blocks_non_air": 16596,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -151,21 +190,32 @@
         "minecraft:cold_ocean",
         "minecraft:lukewarm_ocean"
       ],
-      "heightmap": "OCEAN_FLOOR_WG",
-      "loot_table": "ascension:chests/structure_abyssal_station",
-      "nbt_file": "pack/kubejs/data/ascension/structure/abyssal_research_station.nbt",
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/port_customs",
+      "additional_loot_tables": [
+        "ascension:chests/port_parts",
+        "ascension:chests/port_stores",
+        "ascension:chests/port_textiles",
+        "ascension:chests/port_salvage",
+        "ascension:chests/port_manifest",
+        "ascension:chests/port_catch",
+        "ascension:chests/port_captain",
+        "ascension:chests/port_fisher",
+        "ascension:chests/port_operator"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_port.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:ocean_platform",
       "category": "mar",
-      "title": "Plataforma Oceânica de Sondagem",
+      "title": "Plataforma de Petróleo Abandonada",
       "size": [
-        13,
-        11,
-        13
+        75,
+        48,
+        59
       ],
-      "blocks_non_air": 353,
+      "blocks_non_air": 10328,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -176,91 +226,128 @@
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_ocean_platform",
+      "additional_loot_tables": [
+        "ascension:chests/rig_diving",
+        "ascension:chests/rig_crew",
+        "ascension:chests/rig_galley",
+        "ascension:chests/rig_control",
+        "ascension:chests/rig_flight",
+        "ascension:chests/rig_drill",
+        "ascension:chests/rig_service",
+        "ascension:chests/rig_pumps",
+        "ascension:chests/rig_tools"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/ocean_platform.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:genesis_digsite_lab",
       "category": "genesis",
-      "title": "Sítio de Escavação & Laboratório Genesis",
+      "title": "Complexo Paleontológico Abandonado",
       "size": [
-        15,
-        7,
-        13
+        89,
+        21,
+        65
       ],
-      "blocks_non_air": 569,
+      "blocks_non_air": 35729,
       "biomes": [
-        "minecraft:jungle",
-        "minecraft:sparse_jungle",
-        "minecraft:bamboo_jungle",
         "minecraft:desert",
         "minecraft:savanna",
         "minecraft:plains",
-        "regions_unexplored:bamboo_forest",
-        "regions_unexplored:baobab_savanna",
-        "regions_unexplored:bayou",
         "regions_unexplored:prairie"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_genesis_lab",
+      "additional_loot_tables": [
+        "ascension:chests/dig_neck",
+        "ascension:chests/dig_horn",
+        "ascension:chests/dig_prep",
+        "ascension:chests/dig_records",
+        "ascension:chests/dig_camp",
+        "ascension:chests/dig_food",
+        "ascension:chests/dig_medic",
+        "ascension:chests/dig_driver",
+        "ascension:chests/dig_hoist",
+        "ascension:chests/dig_packing"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_digsite_lab.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:genesis_research_paddock",
       "category": "genesis",
-      "title": "Recinto de Pesquisa Genesis",
+      "title": "Parque de Dinossauros Abandonado",
       "size": [
-        15,
-        8,
-        15
+        97,
+        22,
+        81
       ],
-      "blocks_non_air": 497,
+      "blocks_non_air": 40569,
       "biomes": [
-        "minecraft:jungle",
-        "minecraft:sparse_jungle",
-        "minecraft:bamboo_jungle",
-        "minecraft:desert",
-        "minecraft:savanna",
         "minecraft:plains",
-        "regions_unexplored:bamboo_forest",
-        "regions_unexplored:baobab_savanna",
-        "regions_unexplored:bayou",
-        "regions_unexplored:prairie"
+        "minecraft:sunflower_plains",
+        "minecraft:savanna",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:barley_fields"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_genesis_paddock",
+      "additional_loot_tables": [
+        "ascension:chests/park_giants",
+        "ascension:chests/park_raptors",
+        "ascension:chests/park_swamp",
+        "ascension:chests/park_canyon",
+        "ascension:chests/park_botany",
+        "ascension:chests/park_vet",
+        "ascension:chests/park_west",
+        "ascension:chests/park_radio",
+        "ascension:chests/park_east",
+        "ascension:chests/park_guard",
+        "ascension:chests/park_entry"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_research_paddock.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:lunar_crashed_probe",
       "category": "espaco",
-      "title": "Sonda Lunar Caída",
+      "title": "Nave Lunar Acidentada",
       "size": [
-        11,
-        6,
-        11
+        93,
+        25,
+        69
       ],
-      "blocks_non_air": 118,
+      "blocks_non_air": 50032,
       "biomes": [
         "ad_astra:lunar_wastelands"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_lunar_probe",
+      "additional_loot_tables": [
+        "ascension:chests/lunar_recovery",
+        "ascension:chests/lunar_parts",
+        "ascension:chests/lunar_propulsion",
+        "ascension:chests/lunar_cargo",
+        "ascension:chests/lunar_rations",
+        "ascension:chests/lunar_geology",
+        "ascension:chests/lunar_cryo",
+        "ascension:chests/lunar_command",
+        "ascension:chests/lunar_recorder"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/lunar_crashed_probe.nbt",
       "license": "CC0-1.0"
     },
     {
       "id": "ascension:mars_colony_outpost",
       "category": "espaco",
-      "title": "Posto Colonial Marciano",
+      "title": "Base Marciana Abandonada",
       "size": [
-        13,
-        8,
-        13
+        99,
+        30,
+        75
       ],
-      "blocks_non_air": 603,
+      "blocks_non_air": 37919,
       "biomes": [
         "ad_astra:martian_wastelands",
         "ad_astra:martian_canyon_creek",
@@ -268,6 +355,19 @@
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_mars_outpost",
+      "additional_loot_tables": [
+        "ascension:chests/mars_rocks",
+        "ascension:chests/mars_comms",
+        "ascension:chests/mars_crew",
+        "ascension:chests/mars_mess",
+        "ascension:chests/mars_seeds",
+        "ascension:chests/mars_harvest",
+        "ascension:chests/mars_survey",
+        "ascension:chests/mars_freight",
+        "ascension:chests/mars_launch",
+        "ascension:chests/mars_fuel",
+        "ascension:chests/mars_power"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/mars_colony_outpost.nbt",
       "license": "CC0-1.0"
     }
@@ -284,18 +384,24 @@
       ],
       "total_blocks": 318,
       "materials": {
-        "minecraft:oak_planks": 171,
-        "minecraft:spruce_slab": 45,
+        "minecraft:oak_planks": 150,
+        "minecraft:spruce_slab": 49,
         "minecraft:spruce_stairs": 36,
         "minecraft:cobblestone": 32,
         "minecraft:stripped_spruce_log": 16,
-        "minecraft:glass": 10,
+        "minecraft:glass": 11,
+        "minecraft:spruce_fence": 6,
+        "minecraft:bricks": 4,
+        "minecraft:red_carpet": 3,
         "minecraft:oak_door": 2,
         "minecraft:red_bed": 2,
+        "minecraft:bookshelf": 1,
+        "minecraft:brick_wall": 1,
         "minecraft:chest": 1,
         "minecraft:crafting_table": 1,
         "minecraft:furnace": 1,
-        "minecraft:lantern": 1
+        "minecraft:lantern": 1,
+        "minecraft:oak_stairs": 1
       },
       "nbt_file": "pack/schematics/ascension_starter_house.nbt",
       "license": "CC0-1.0"
@@ -309,12 +415,15 @@
         8,
         13
       ],
-      "total_blocks": 599,
+      "total_blocks": 662,
       "materials": {
-        "minecraft:polished_andesite": 195,
-        "minecraft:stone_bricks": 169,
-        "minecraft:deepslate_brick_slab": 132,
-        "minecraft:glass": 99,
+        "minecraft:polished_andesite": 175,
+        "minecraft:stone_bricks": 161,
+        "minecraft:deepslate_brick_slab": 124,
+        "minecraft:glass": 86,
+        "minecraft:bricks": 56,
+        "minecraft:polished_deepslate": 31,
+        "minecraft:yellow_terracotta": 25,
         "minecraft:lantern": 4
       },
       "nbt_file": "pack/schematics/ascension_workshop_hall.nbt",
@@ -329,14 +438,19 @@
         10,
         15
       ],
-      "total_blocks": 736,
+      "total_blocks": 840,
       "materials": {
-        "minecraft:gray_concrete": 241,
-        "minecraft:deepslate_bricks": 234,
-        "minecraft:deepslate_tiles": 150,
-        "minecraft:smooth_stone": 64,
-        "minecraft:glass": 27,
-        "minecraft:yellow_concrete": 14,
+        "minecraft:gray_concrete": 237,
+        "minecraft:deepslate_bricks": 165,
+        "minecraft:deepslate_tiles": 102,
+        "minecraft:cyan_terracotta": 87,
+        "minecraft:light_blue_stained_glass": 80,
+        "minecraft:polished_andesite": 48,
+        "minecraft:smooth_stone": 44,
+        "minecraft:yellow_concrete": 32,
+        "minecraft:glass": 23,
+        "minecraft:sea_lantern": 8,
+        "minecraft:smooth_stone_slab": 8,
         "minecraft:lantern": 6
       },
       "nbt_file": "pack/schematics/ascension_airship_hangar.nbt",
@@ -353,14 +467,20 @@
       ],
       "total_blocks": 309,
       "materials": {
-        "minecraft:spruce_planks": 165,
-        "minecraft:dark_oak_slab": 64,
-        "minecraft:oak_planks": 51,
-        "minecraft:stripped_dark_oak_log": 16,
+        "minecraft:spruce_planks": 154,
+        "minecraft:dark_oak_slab": 58,
+        "minecraft:oak_planks": 47,
+        "minecraft:stripped_dark_oak_log": 19,
         "minecraft:lantern": 4,
         "minecraft:oak_fence": 4,
-        "minecraft:barrel": 2,
+        "minecraft:spruce_fence": 4,
+        "minecraft:stripped_spruce_log": 4,
+        "minecraft:barrel": 3,
+        "minecraft:blue_wool": 3,
+        "minecraft:white_wool": 3,
+        "minecraft:glass": 2,
         "minecraft:oak_door": 2,
+        "minecraft:chain": 1,
         "minecraft:chest": 1
       },
       "nbt_file": "pack/schematics/ascension_coastal_dock.nbt",
@@ -375,16 +495,20 @@
         7,
         11
       ],
-      "total_blocks": 596,
+      "total_blocks": 558,
       "materials": {
-        "minecraft:white_concrete": 248,
-        "minecraft:polished_andesite": 143,
-        "minecraft:smooth_stone_slab": 118,
-        "minecraft:cyan_stained_glass": 34,
-        "minecraft:glass": 25,
+        "minecraft:white_concrete": 150,
+        "minecraft:polished_andesite": 137,
+        "minecraft:smooth_stone_slab": 124,
+        "minecraft:glass": 48,
+        "minecraft:cyan_stained_glass": 46,
         "minecraft:gray_concrete": 20,
+        "minecraft:cyan_concrete": 15,
+        "minecraft:polished_deepslate": 6,
+        "minecraft:amethyst_cluster": 2,
         "minecraft:iron_door": 2,
         "minecraft:lantern": 2,
+        "minecraft:sea_lantern": 2,
         "minecraft:stone_button": 2,
         "minecraft:bookshelf": 1,
         "minecraft:crafting_table": 1

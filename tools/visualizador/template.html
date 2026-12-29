@@ -1,0 +1,193 @@
+<!doctype html><html lang="pt-br"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Construções · Project Ascension</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101921;color:#e7f1ed;font:16px system-ui}header{padding:22px 30px;background:#192a30}h1{font-size:24px;margin:0 0 6px}p{color:#b2c6bf;margin:5px 0}main{display:grid;grid-template-columns:260px 1fr;min-height:85vh}aside{padding:20px;overflow:auto;background:#16252a}button{display:block;text-align:left;width:100%;border:0;background:transparent;color:#cbded5;padding:11px;border-radius:8px;cursor:pointer;font:inherit}button:hover,button.active{background:#33574d;color:white}section{padding:20px;min-width:0}.bar{display:flex;gap:18px;align-items:center;flex-wrap:wrap}canvas{width:100%;height:68vh;background:radial-gradient(circle,#304a49,#17262a);border-radius:12px;touch-action:none;cursor:grab}input{accent-color:#88d4a7}@media(max-width:700px){main{grid-template-columns:1fr}aside{max-height:210px}canvas{height:55vh}}
+#floor{background:#223f40;color:#e7f1ed;border:1px solid #689487;border-radius:8px;padding:8px;font:inherit;max-width:100%}
+</style>
+<header><h1>Construções do Project Ascension</h1><p>Selecione uma construção e arraste para girar. Use a roda do mouse para aproximar e Shift + arraste para mover.</p></header>
+<main><aside id="list"></aside><section><h2 id="title"></h2><div class="bar"><p id="info"></p><select id="floor" hidden aria-label="Andar da construção"></select><label>Altura visível <input id="height" type="range" min="0"> <output id="layer"></output></label><button id="reset" style="width:auto;background:#33574d">Reiniciar vista</button></div><canvas id="view"></canvas><p>Visualização simplificada dos blocos originais. Texturas da instalação local. Formas, iluminação e transparência são aproximadas.</p></section></main>
+<script>
+const models=/*DATA*/;const canvas=document.querySelector('#view'),ctx=canvas.getContext('2d'),height=document.querySelector('#height');let model,angle=-.7,tilt=.55,zoom=1,drag=null;
+const colors = [
+  [/sea_lantern/,'#ccfff2'], [/lantern|shroomlight|glowstone/,'#ffdb82'],
+  [/light_blue/,'#95d4ec'], [/blue/,'#3664b0'], [/cyan/,'#24878e'],
+  [/glass|ice/,'#b6ecf4'], [/water/,'#428ed7'], [/wheat|hay|yellow/,'#f1bd42'],
+  [/orange/,'#ef7226'], [/red_/,'#ba493a'], [/white|quartz/,'#f2ede6'],
+  [/azalea|fern/,'#86ae50'], [/leaves|grass|moss/,'#548847'],
+  [/dark_prismarine/,'#265254'], [/prismarine/,'#69ad9c'], [/light_gray/,'#b3b5b3'],
+  [/black|anvil/,'#353343'], [/gray|deepslate|coal/,'#525563'],
+  [/stone|andesite|cobble|iron|steel|chain|furnace/,'#9ba5ad'],
+  [/sand|bone/,'#ead6ac'], [/brick|terracotta|copper/,'#bf7054'], [/amethyst/,'#b28de6'],
+  [/dark_oak|farmland/,'#624332'], [/spruce|dirt/,'#916242'],
+  [/chest|brass/,'#ce903e'], [/oak|wood|log|barrel|ladder/,'#c79760']
+];
+const materials=/*TEXTURES*/;
+const images={};
+let panX=0, panY=0, pending=false;
+function scheduleRender(){
+  if(pending)return;
+  pending=true;
+  requestAnimationFrame(()=>{
+    pending=false;
+    render();
+  });
+}
+for(const [path,src] of Object.entries(materials.images)){
+  const img=new Image();
+  images[path]=img;
+  img.onload=scheduleRender;
+  img.src=src;
+}
+const floorPicker=document.querySelector('#floor');
+const floorViews={
+  "ascension:industrial_bunker":[
+    ["Superfície · Acessos",27,35,31],
+    ["−1 · Segurança e suprimentos",16,23,20],
+    ["−2 · Produção e carga",8,15,12],
+    ["−3 · Energia e refrigeração",0,7,4]
+  ],
+  "ascension:field_lab":[
+    ["Térreo · Pesquisa e experimentos",3,9,7],
+    ["Andar superior · Pesquisa e alojamentos",10,17,14]
+  ]
+};
+function render(){
+  if(!model)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio||1;
+  canvas.width=w*d; canvas.height=h*d; ctx.setTransform(d,0,0,d,0,0);
+  const [sx,sy,sz]=model.size, cs=Math.cos(angle),sn=Math.sin(angle);
+  const bottom=Number(height.min);
+  const ceiling=Number(height.max)+1;
+  const scale=Math.min(w/(Math.abs(cs)*sx+Math.abs(sn)*sz+2),
+    h/(ceiling-bottom+(Math.abs(sn)*sx+Math.abs(cs)*sz)*tilt+2))*zoom;
+  function project(x,y,z){
+    x-=sx/2; z-=sz/2;
+    return [w/2+panX+(x*cs-z*sn)*scale,h/2+panY+((ceiling+bottom)/2-y+(x*sn+z*cs)*tilt)*scale];
+  }
+  function face(points,paint,shade,texture){
+    ctx.beginPath();
+    points.forEach((v,i)=>i?ctx.lineTo(...project(...v)):ctx.moveTo(...project(...v)));
+    ctx.closePath();
+    const img=images[texture];
+    if(img?.complete && img.naturalWidth){
+      const [origin,right,,down]=points.map(point=>project(...point));
+      ctx.save();
+      ctx.clip();
+      ctx.transform(right[0]-origin[0],right[1]-origin[1],
+        down[0]-origin[0],down[1]-origin[1],origin[0],origin[1]);
+      ctx.imageSmoothingEnabled=false;
+      const frame=Math.min(img.naturalHeight,img.naturalWidth);
+      ctx.drawImage(img,0,0,img.naturalWidth,frame,0,0,1,1);
+      ctx.restore();
+    }else{
+      ctx.fillStyle=paint; ctx.fill();
+    }
+    if(shade){ctx.fillStyle='rgba(11,20,37,'+shade+')';ctx.fill()}
+    ctx.strokeStyle='rgba(10,18,31,.18)';ctx.lineWidth=.6;ctx.stroke();
+  }
+  const blocks=model.blocks.filter(b=>b[1]>=bottom && b[1]<=+height.value)
+    .sort((a,b)=>a[1]-b[1] || (a[0]-b[0])*sn+(a[2]-b[2])*cs);
+  document.querySelector('#layer').textContent=(+height.value+1-bottom)+' / '+(ceiling-bottom);
+  let drawSea=["ascension:abandoned_port","ascension:ocean_platform"].includes(model.id) && +height.value>=5;
+  const xMask=sn>0?1:2, zMask=cs>0?4:8;
+  for(const [x,y,z,id,hidden=0] of blocks){
+    if(drawSea && y>=5){
+      ctx.globalAlpha=.73;
+      face([[0,5,0],[sx,5,0],[sx,5,sz],[0,5,sz]],"#226a82",0);
+      ctx.globalAlpha=1;
+      drawSea=false;
+    }
+    const hideTop=(hidden&16) && y<+height.value;
+    if(hideTop && (hidden&xMask) && (hidden&zMask))continue;
+    const [px,py]=project(x,y,z);
+    if(px < -2*scale || px>w+2*scale || py < -2*scale || py>h+3*scale)continue;
+    const {Name:s,Properties:p={}}=model.palette[id];
+    // The open water in the submarine bays would hide the docking frames.
+    if(model.id==="ascension:abyssal_research_station" && s==="minecraft:water" && z>=53)continue;
+    const paint=colors.find(([pattern])=>pattern.test(s))?.[1]||'#b6a686';
+    const texture=materials.faces[s]||{};
+    ctx.globalAlpha=/glass/.test(s)?.78:1;
+    function box(a,b,c,u,v,t){
+      a+=x; b+=y; c+=z; u+=x; v+=y; t+=z;
+      const X=sn>0?u:a,Z=cs>0?t:c;
+      if(!(hidden&xMask))face([[X,v,c],[X,v,t],[X,b,t],[X,b,c]],paint,.32,
+        p.facing===(sn>0?"east":"west")?texture.front||texture.side:texture.side);
+      if(!(hidden&zMask))face([[a,v,Z],[u,v,Z],[u,b,Z],[a,b,Z]],paint,.13,
+        p.facing===(cs>0?"south":"north")?texture.front||texture.side:texture.side);
+      const top=p.shape==="east_west"
+        ? [[a,v,t],[a,v,c],[u,v,c],[u,v,t]]
+        : [[a,v,c],[u,v,c],[u,v,t],[a,v,t]];
+      if(!hideTop)face(top,paint,0,texture.top||texture.side);
+    }
+    const f=p.facing||'north';
+    if(/_slab$/.test(s)&&p.type!=='double')box(0,p.type==='top'?.5:0,0,1,p.type==='top'?1:.5,1);
+    else if(/carpet|plate|trapdoor|rail/.test(s))box(0,0,0,1,.12,1);
+    else if(/:lantern$/.test(s))box(.28,p.hanging==='true'?.36:0,.28,.72,p.hanging==='true'?1:.64,.72);
+    else if(s==="minecraft:iron_bars" && p.east==="true")box(0,0,.44,1,1,.56);
+    else if(s==="minecraft:iron_bars" && p.north==="true")box(.44,0,0,.56,1,1);
+    else if(/chain|bars|_fence$|_wall$/.test(s))box(.33,0,.33,.67,1,.67);
+    else if(/_stairs$/.test(s)){
+      box(0,0,0,1,.5,1);
+      box(f==='east'?.5:0,.5,f==='south'?.5:0,f==='west'?.5:1,1,f==='north'?.5:1);
+    }else if(/_door|ladder|button/.test(s)){
+      const button=s.includes('button');
+      box(f==='west'?.82:0,button?.4:0,f==='north'?.82:0,f==='east'?.18:1,button?.6:1,f==='south'?.18:1);
+    }else if(/bed$/.test(s))box(0,0,0,1,.55,1);
+    else if(/potted|cluster/.test(s))box(.2,0,.2,.8,.65,.8);
+    else box(0,0,0,1,1,1);
+  }
+  ctx.globalAlpha=1;
+}
+function resetView(){
+  const isolated=!floorPicker.hidden && floorPicker.value!=="all";
+  const view=isolated && floorViews[model.id].find(entry=>entry[1]===Number(floorPicker.value));
+  height.min=view ? view[1] : 0;
+  height.max=view ? view[2] : model.size[1]-1;
+  height.value=view ? view[3] : height.max;
+  panX=panY=0;
+  angle=model.size[0]>50 ? -.26 : -.7;
+  const overhead=["ascension:field_lab","ascension:genesis_digsite_lab","ascension:genesis_research_paddock",
+                  "ascension:lunar_crashed_probe","ascension:mars_colony_outpost"];
+  tilt=isolated || overhead.includes(model.id) ? .94 : .55;
+  zoom=1;
+  render();
+}
+function select(i){
+  model=models[i];
+  const views=floorViews[model.id] || [];
+  floorPicker.hidden=views.length===0;
+  floorPicker.replaceChildren(new Option("Complexo inteiro","all"));
+  for(const [label,base] of views)floorPicker.add(new Option(label,String(base)));
+  floorPicker.value=model.id==="ascension:industrial_bunker" ? "8" : "all";
+  document.querySelector('#title').textContent=model.title;
+  document.querySelector('#info').textContent=model.category+' · '+model.size.join(' × ')+' blocos';
+  document.querySelectorAll('aside button').forEach((b,j)=>b.classList.toggle('active',i===j));
+  resetView();
+}
+floorPicker.onchange=resetView;
+models.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m.title;b.onclick=()=>select(i);document.querySelector('#list').append(b)});canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointerup=()=>drag=null;canvas.onpointermove=e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag[0], dy=e.clientY-drag[1];
+  if(e.shiftKey){
+    panX+=dx;
+    panY+=dy;
+  }else{
+    angle+=dx*.01;
+    tilt=Math.max(.18,Math.min(1,tilt+dy*.005));
+  }
+  drag=[e.clientX,e.clientY];
+  scheduleRender();
+};
+canvas.onpointercancel=()=>drag=null;
+canvas.onwheel=e=>{
+  e.preventDefault();
+  const oldZoom=zoom;
+  zoom=Math.max(.35,Math.min(8,zoom*Math.exp(-e.deltaY*.001)));
+  panX+=(e.offsetX-canvas.clientWidth/2-panX)*(1-zoom/oldZoom);
+  panY+=(e.offsetY-canvas.clientHeight/2-panY)*(1-zoom/oldZoom);
+  scheduleRender();
+};
+height.oninput=render;
+document.querySelector('#reset').onclick=resetView;
+window.onresize=scheduleRender;
+select(Math.max(0,models.findIndex(m=>m.id==="ascension:field_lab")));
+</script></html>

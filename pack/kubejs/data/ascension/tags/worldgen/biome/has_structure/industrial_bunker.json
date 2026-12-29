@@ -3,18 +3,9 @@
   "values": [
     "minecraft:plains",
     "minecraft:sunflower_plains",
-    "minecraft:meadow",
-    "minecraft:forest",
-    "minecraft:birch_forest",
-    "minecraft:taiga",
     "minecraft:savanna",
-    "minecraft:desert",
     "regions_unexplored:clover_plains",
     "regions_unexplored:prairie",
-    "regions_unexplored:barley_fields",
-    "regions_unexplored:baobab_savanna",
-    "regions_unexplored:autumnal_maple_forest",
-    "regions_unexplored:boreal_taiga",
-    "regions_unexplored:bamboo_forest"
+    "regions_unexplored:barley_fields"
   ]
 }

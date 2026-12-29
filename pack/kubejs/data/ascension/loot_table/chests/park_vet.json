@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jurassicreborn:empty_syringe"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jurassicreborn:plaster_and_bandage"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:white_wool"
+        }
+      ]
+    }
+  ]
+}

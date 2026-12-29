@@ -123,17 +123,21 @@ def main():
             else:
                 json.loads(jp.read_text(encoding="utf-8"))
 
-        lt_rel = ws["loot_table"].split(":", 1)[1]
-        lt_path = DATA / "loot_table" / f"{lt_rel}.json"
-        if not lt_path.is_file():
-            errors.append(f"Missing structure loot table: {lt_path}")
-        else:
-            lt_data = json.loads(lt_path.read_text(encoding="utf-8"))
-            for pool in lt_data.get("pools", []):
-                for entry in pool.get("entries", []):
-                    name = entry.get("name")
-                    if name and known_items is not None and not name.startswith("minecraft:") and name not in known_items:
-                        errors.append(f"Unverified loot item {name} in {lt_path.name}")
+        expected = [ws["loot_table"], *ws.get("additional_loot_tables", [])]
+        if sorted(set(lts)) != sorted(expected):
+            errors.append(f"Unexpected loot tables in {sid}: {lts}")
+        for table in expected:
+            lt_rel = table.split(":", 1)[1]
+            lt_path = DATA / "loot_table" / f"{lt_rel}.json"
+            if not lt_path.is_file():
+                errors.append(f"Missing structure loot table: {lt_path}")
+            else:
+                lt_data = json.loads(lt_path.read_text(encoding="utf-8"))
+                for pool in lt_data.get("pools", []):
+                    for entry in pool.get("entries", []):
+                        name = entry.get("name")
+                        if name and known_items is not None and not name.startswith("minecraft:") and name not in known_items:
+                            errors.append(f"Unverified loot item {name} in {lt_path.name}")
 
         if known_biomes is not None:
             for bm in ws["biomes"]:

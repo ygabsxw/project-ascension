@@ -1,5 +1,97 @@
 # Estado do desenvolvimento
 
+## Complexo de Pesquisa Abandonado
+
+- A estrutura `ascension:field_lab` passou de 11 × 7 × 9 para 91 × 24 × 73 blocos (X, Y, Z). O laboratório original virou posto de entrada. O prédio central reúne mineralogia, botânica, óptica, eletrônica, arquivo e rádio. Uma passarela envidraçada leva aos alojamentos com oito camas e refeitório. Duas estufas e uma ala de experimentos com tanques e prensas completam o campus. Geração em seis biomas abertos.
+- Quatorze baús com tabelas distintas. A chance original de chip de telemetria fica no posto de entrada. A análise do NBT verificou apoios e tampas livres, acesso aos 14 baús e travessia da passarela com cada uma das duas subidas bloqueada separadamente.
+- Auditoria de estruturas e testes de distribuição dos três perfis aprovados. O visualizador abre no complexo e permite isolar o térreo e o andar superior. Texturas encontradas para os 181 IDs do catálogo. Testadas em canvas simulado as 16 construções e as vistas do complexo e do bunker.
+- Dezesseis arquivos instalados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Versão anterior em dist/field/before. Pendente verificar em jogo o terreno, os cultivos e o loot em regiões novas com `/locate structure ascension:field_lab`.
+
+## Complexo Industrial Subterrâneo Abandonado
+
+- A estrutura `ascension:industrial_bunker` passou de 13 × 8 × 13 para 79 × 36 × 59 blocos (X, Y, Z). O bunker original serve de portaria. Uma segunda entrada dá acesso ao poço de emergência. Geração em seis biomas abertos, com o piso da portaria na altura do terreno e galerias fechadas sob a superfície.
+- Doze salas em três subsolos ligados por escadaria, túneis e poço de serviço. Amarelo indica segurança, arquivo, alojamento e suprimentos. Laranja indica produção, oficina, carga e despacho. Ciano indica turbinas, controle elétrico, bombas e refrigeração. O maquinário é cenográfico. Dois baús originais e doze novos com tabelas temáticas.
+- A análise do NBT identificou e permitiu corrigir a altura livre sobre a escadaria. O teste final alcançou os 14 baús de cada entrada e da portaria com o poço secundário bloqueado. Conferidos apoios das escadas, tampas e continuidade da vedação subterrânea. Auditoria de estruturas e testes dos três perfis aprovados.
+- O visualizador abre no subsolo de produção e permite isolar os três andares, a superfície ou o conjunto completo. As cinco vistas e a seleção dos 16 modelos foram testadas em canvas simulado. Texturas encontradas para os 175 IDs do catálogo.
+- Quinze arquivos atualizados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Cópia anterior em dist/bunker/before. Pendente em jogo verificar relevo, cavernas, abertura das portas e sorteios em regiões novas com `/locate structure ascension:industrial_bunker`.
+
+## Base Marciana Abandonada
+
+- A estrutura `ascension:mars_colony_outpost` passou de 13 × 8 × 13 para 99 × 30 × 75 blocos (X, Y, Z). O posto original integra uma base com dois laboratórios ligados por galeria envidraçada, alojamento com seis beliches, duas estufas, seis conjuntos solares, dois veículos e área de lançamento com torre e tanques. Beliches, veículos e painéis são cenográficos.
+- O baú original mantém a chance de amostra marciana e chip de telemetria. Onze tabelas novas incluem uma plataforma `ad_astra:launch_pad` garantida no topo da torre, destinada à marca branca de 3 × 3. O teste estático confirmou espaço vertical acima da marca, rotas entre as quatro bordas e os doze baús, apoios e tampas livres.
+- Auditoria das estruturas e testes dos três perfis aprovados. O visualizador abre em Marte, com texturas para os 174 IDs do catálogo. Abertura, zoom, giro e cinco cortes testados em canvas simulado.
+- Treze arquivos atualizados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Cópia anterior em dist/mars/before. Pendente em jogo conferir terreno, comportamento das plantações, acesso, loot e instalação da plataforma. Em Marte, usar `/locate structure ascension:mars_colony_outpost`.
+
+## Nave Lunar Acidentada
+
+- A estrutura `ascension:lunar_crashed_probe` passou de 11 × 6 × 11 para 93 × 25 × 69 blocos (X, Y, Z), incluindo a cratera. O impacto separou a popa da seção de comando. Há três motores na popa, um motor arrancado, fragmentos de painéis, compartimento de carga e laboratórios de geologia e criogenia. A nave é um cenário estático em `ad_astra:lunar_wastelands`.
+- A sonda original mantém a única tabela com a chance de amostra lunar e chip de telemetria. Nove novos baús têm recompensas temáticas. A análise do NBT verificou rotas entre as quatro bordas e os dez baús, apoios e espaço sobre as tampas.
+- Auditoria das estruturas e testes de distribuição dos três perfis aprovados. O visualizador abre na nave e encontrou texturas para os 168 IDs do catálogo. Abertura, zoom, rotação e cinco cortes testados em canvas simulado.
+- Onze arquivos instalados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Cópia anterior em dist/lunar/before. Pendente em jogo conferir encaixe da cratera, travessia na gravidade lunar e loot em regiões novas. Na Lua, usar `/locate structure ascension:lunar_crashed_probe`.
+
+## Parque de Dinossauros Abandonado
+
+- A estrutura `ascension:genesis_research_paddock` passou de 15 × 8 × 15 para 97 × 22 × 81 blocos (X, Y, Z). O parque aparece em seis biomas abertos. O recinto original virou quarentena entre os laboratórios de botânica e veterinária. Quatro habitats têm cercas rompidas e quatro torres ligadas por uma passarela. O parque conta a história da fuga com rastros, um veículo abandonado e fósseis, sem gerar entidades.
+- Doze baús. O pasto, a mata, o pântano e o cânion garantem respectivamente uma vértebra caudal de apatossauro, uma garra de velociraptor, um dente de espinossauro e um de estegossauro do Jurassic Reborn. A tabela original permanece no mirante de quarentena.
+- A análise do NBT encontrou acesso aos doze baús desde a entrada sul e espaço sobre as tampas. Conferidas as quatro tabelas de fósseis. Auditoria das estruturas e testes dos três perfis aprovados. O visualizador abre no parque, com texturas para os 162 IDs do catálogo. Zoom, giro e cinco cortes testados com canvas simulado.
+- Quatorze arquivos instalados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Versão anterior em dist/park/before. Pendente em jogo conferir o encaixe no terreno, acessos e sorteios em regiões novas com `/locate structure ascension:genesis_research_paddock`.
+
+## Complexo Paleontológico Abandonado
+
+- A estrutura `ascension:genesis_digsite_lab` passou de 15 × 7 × 13 para 89 × 21 × 65 blocos (X, Y, Z). Gera em desertos, savanas, planícies e pradarias do Regions Unexplored. Duas escavações em degraus exibem esqueletos de braquiossauro e tricerátops. A trincheira de âmbar e a tenda originais integram o conjunto com dois laboratórios, três novas tendas, escavadeira, pórtico e esteira cenográficos.
+- Onze baús, incluindo o saque original de Genesis. Cada escavação principal garante uma peça do Jurassic Reborn da respectiva espécie. O NBT contém dois esqueletos contínuos de 188 e 99 blocos. A análise de caminhos a partir da entrada sul alcançou os onze baús com espaço para abrir as tampas.
+- Auditoria das estruturas e testes dos três pacotes aprovados. O visualizador abre em vista elevada sobre as fossas, com texturas para os 150 IDs do catálogo. Zoom, rotação e cinco cortes verificados em canvas simulado.
+- Treze arquivos instalados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Versão anterior em dist/dig/before. Pendente em jogo conferir relevo, acesso à escavadeira e sorteios em áreas novas com `/locate structure ascension:genesis_digsite_lab`.
+
+## Base de Pesquisa Abissal Abandonada
+
+- A estrutura `ascension:abyssal_research_station` passou de 13 × 8 × 13 para 83 × 18 × 73 blocos (X, Y, Z). Sete módulos ligados por oito galerias envidraçadas incluem o núcleo original, dois laboratórios, sonar e arquivo, alojamento com oito camas, bombas e acesso às docas. Duas baías inundadas com iluminação e antecâmaras de portas duplas recebem submarinos.
+- Geração limitada a três biomas oceânicos profundos com altura relativa ao fundo, sem elevação artificial do terreno e com `liquid_settings` definido como `ignore_waterlogging`. A tabela especial original continua em um único baú. Outros nove usam tabelas temáticas.
+- A análise do NBT encontrou rotas até todos os dez baús a partir de ambas as entradas e nenhuma abertura direta para água nos interiores secos. Auditoria de estruturas e testes dos três pacotes aprovados. O visualizador abre na base, oculta a água das baías para mostrar os acessos e carregou referências de textura para 140 IDs. Zoom, giro e cinco cortes testados em canvas simulado.
+- Doze arquivos instalados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Cópia anterior em dist/abyss/before. Pendente no jogo verificar relevo e profundidade, entrada com submarino, comportamento da água e sorteios. Usar `/locate structure ascension:abyssal_research_station` em áreas novas.
+
+## Plataforma de Petróleo Abandonada
+
+- A estrutura `ascension:ocean_platform` passou de 13 × 11 × 13 para 75 × 48 × 59 blocos (X, Y, Z). O cais reaproveita a plataforma antiga. Duas torres escaláveis, tubulações rompidas, tanques, oficina, refeitório, sala de controle, oito camas no alojamento e heliponto com balizamento compõem o complexo. Os equipamentos industriais são cenográficos.
+- O cais mantém a tabela original e nove tabelas novas distribuem suprimentos pelas áreas de exploração. Na análise do NBT, as duas entradas pelo mar dão acesso aos dez baús com tampas livres. Verificados os apoios das escadas e das nove camas, incluindo a do cais.
+- Auditoria das estruturas e testes de distribuição aprovados. O visualizador abre na plataforma com mar ilustrativo e encontrou texturas para os 132 IDs do catálogo. Abertura, zoom, rotação e cinco cortes verificados em canvas simulado.
+- Onze arquivos instalados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Cópia anterior em dist/rig/before. Pendente conferir geração na água, escalada e sorteios em jogo. Em regiões novas, localizar com `/locate structure ascension:ocean_platform`.
+
+## Porto Abandonado
+
+- Nova estrutura oceânica `ascension:abandoned_port` de 85 × 27 × 61 blocos (X, Y, Z). A doca do Create também serve de alfândega no porto. A versão gerada inclui dois armazéns, três píeres, dois guindastes, doze contêineres contando o embarcado, um cargueiro e um pesqueiro. Navios e guindastes são estáticos.
+- Dez tabelas temáticas de loot. A análise do NBT encontrou caminhos das três escadas de desembarque até os dez baús, espaço para abrir as tampas e cascos fechados ao redor dos porões na linha submersa.
+- O visualizador abre no porto, com superfície do mar ilustrativa e descarte de faces ocultas. Cobertura de texturas para 129 IDs e teste com canvas simulado das 16 construções. Auditoria de estruturas e testes de distribuição dos três perfis aprovados.
+- Quinze arquivos novos instalados e conferidos no Core do CurseForge e na cópia local. Pendente conferir altura do cais, entrada de água, acesso e loot em jogo, em regiões novas. Para localizar com comandos, usar `/locate structure ascension:abandoned_port`.
+
+## Estação Ferroviária Abandonada
+
+- A estrutura `ascension:rail_depot` passou de 15 × 8 × 11 para 77 × 20 × 43 blocos (X, Y, Z). Integra a antiga sala de despacho, bilheteria com relógio, três plataformas com passarela e três linhas em biomas abertos. A locomotiva e os quatro vagões são cenários estáticos com interiores acessíveis.
+- Oito baús usam a tabela de despacho existente e sete tabelas temáticas. No NBT, a verificação de acesso a partir da borda oeste alcançou os oito baús e os três desembarques da passarela. Conferidos o espaço das tampas e os 231 trilhos apoiados.
+- A auditoria das estruturas e os testes dos três pacotes passaram. Na revisão da estação, o visualizador passou a abrir nela, com texturas para os 124 tipos de bloco do catálogo e orientação corrigida dos trilhos. Abertura, zoom e corte testados em canvas simulado.
+- Dez arquivos instalados e conferidos em cada cópia Core (CurseForge e dist/0.8.0-core/client). Backup em dist/station/before. Pendente conferir em jogo o terreno nas regiões novas, o sorteio do loot e o comportamento dos trilhos após geração.
+
+## Aeroporto abandonado
+
+- O ID de geração `ascension:aeronautics_hangar` passa a colocar um aeroporto de 73 × 21 × 43 blocos em seis biomas de terreno aberto. O conjunto incorpora os dois hangares com avarias, pista 09/27, terminal, torre e aeronave abandonada. A planta independente do Create continua disponível para impressão.
+- Cinco baús usam tabelas distintas de peças aeronáuticas, oficina, bagagens, navegação e carga. A auditoria agora verifica todas as tabelas referenciadas no manifesto. O teste estático percorreu os cinco acessos a partir da pista e conferiu o espaço sobre as tampas.
+- O visualizador abre no aeroporto com zoom centrado no cursor e deslocamento por Shift e arraste. A geração encontrou texturas para os 115 IDs do catálogo. Vista inicial, zoom e corte testados com canvas simulado.
+- Auditoria de estruturas e testes de distribuição aprovados. Sete arquivos conferidos em cada cópia Core, no CurseForge e em dist/0.8.0-core/client. Backup anterior em dist/airport/before.
+- Pendente em jogo — confirmar terreno e rotações em regiões novas, acesso à torre e sorteios dos baús.
+
+## Visualizador com texturas locais
+
+- O visualizador usa as texturas do Minecraft 1.21.1 e dos mods do perfil Core. A geração local encontrou texturas para os 104 IDs de bloco usados nas 15 construções. O HTML gerado fica em `dist/visualizador/index.html`.
+- O visualizador simplifica a geometria, a seleção de texturas por face e a iluminação. A confirmação visual com o renderizador do Minecraft continua pendente.
+
+## 29/12/2026 — Revisão das construções da 0.8.0
+
+- Regeneradas as dez estruturas do mundo e os cinco projetos do Create com as dimensões e identificadores existentes. A revisão inclui treliças e pistas iluminadas, cúpula submarina, guindastes, escavação com costelas expostas, mirante, painéis solares, varanda e chaminé. Removidos pisos internos que obstruíam a passagem e adicionadas escadas de acesso ao bunker e à plataforma. Os materiais exigidos pelos projetos mudaram. As tabelas de saque e as regras de geração foram preservadas.
+- O comando `python3 tools/visualizador/build.py` gera `dist/visualizador/index.html` para inspeção offline dos arquivos NBT, com rotação, zoom, corte por camada e formas e cores aproximadas.
+- `python3 tools/audit_structures.py` passou nos 15 modelos. Verificados os apoios de lanternas e portas e o espaço acima dos baús nos NBT. O teste do visualizador com canvas simulado percorreu os 15 modelos em duas vistas. `python3 tests/release.py` regenerou e validou os três perfis e os pacotes de servidor.
+- Atualizados e conferidos os 15 NBT originais do perfil isolado Project Ascension 0.8.0 Core no CurseForge e da cópia local em `dist/0.8.0-core/client`. Originais preservados em `dist/visualizador/backup`. Nenhum mundo foi editado.
+- **Pendente em jogo** — conferir encaixe no terreno, acessos, iluminação e impressão no Schematicannon. Reiniciar o jogo e usar áreas ainda não geradas ou um mundo novo para ver as estruturas revisadas. As construções já colocadas permanecem como estavam.
+
 ## 29/12/2026 — Fase 8 · QA e release
 
 **Implementação concluída. Candidata local 0.8.0, sem publicação.** A base das fases anteriores ficou no commit `5e889fc` e os arquivos de distribuição e testes em `e3e92d2`, com ajustes de memória em `281089a`. Os 226 mods e as decisões de progressão da fase 7 foram preservados. A validação abrange os cenários abaixo. O aceite cooperativo continua pendente.
