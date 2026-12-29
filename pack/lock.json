@@ -1,0 +1,808 @@
+{
+  "schema": 1,
+  "name": "Project Ascension – Núcleo",
+  "version": "0.1.0-core",
+  "platform": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge",
+    "neoforge": "21.1.269",
+    "java_major": 21,
+    "installer": {
+      "filename": "neoforge-21.1.269-installer.jar",
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar",
+      "size": 6992420,
+      "hashes": {
+        "sha1": "39b3e7c8218de489a460a7a2bd9f0709aa3146cf",
+        "sha256": "055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c"
+      }
+    }
+  },
+  "mods": [
+    {
+      "project_id": "uXXizFIs",
+      "version_id": "x7kQWVju",
+      "version": "7.0.3-neoforge",
+      "file_id": "gC9tI9mZ",
+      "filename": "ferritecore-7.0.3-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+      "size": 121559,
+      "hashes": {
+        "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+        "sha512": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "aC3cM3Vq",
+      "version_id": "9I21YYxf",
+      "version": "1.21-2.26.1-neoforge",
+      "file_id": "8p3lSnJ6",
+      "filename": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/9I21YYxf/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "size": 73938,
+      "hashes": {
+        "sha1": "6dae57f4f50f7808d2ed9a18f6cd1c0d4640c6bc",
+        "sha512": "f95c0cc881211ee0442434976775e07aae40b4a2ba4e3a85455bc57ca9d3c991e239cd98374a8abd442dc9c378dcd9001e2caa1bf69991d424b5652dd7f3483b"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "CwZ8q37q",
+      "version_id": "GBQG9g6R",
+      "version": "0.9.5",
+      "channel": "beta",
+      "file_id": "BS248n30",
+      "filename": "aeroclaims-0.9.5.jar",
+      "url": "https://cdn.modrinth.com/data/CwZ8q37q/versions/GBQG9g6R/aeroclaims-0.9.5.jar",
+      "size": 257220,
+      "hashes": {
+        "sha1": "2c7fc26273d7648e15d264e9c9f005c538868a37",
+        "sha512": "f4bffa672b51df643156a85b93442e046defb3f6d1b8ae3b38d652e7265b567ce4e312f58d3d421bfff39ef952c3073a86e903dc0c60eb806a3b544853faa358"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "lhGA9TYQ",
+      "version_id": "xGfBrBzj",
+      "version": "13.0.12+neoforge",
+      "channel": "release",
+      "file_id": "U4F64l8W",
+      "filename": "architectury-13.0.12-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+      "size": 584731,
+      "hashes": {
+        "sha512": "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f",
+        "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "oWaK0Q19",
+      "version_id": "demX2roU",
+      "version": "1.3.3+mc1.21.1",
+      "channel": "release",
+      "file_id": "42AgOqn0",
+      "filename": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+      "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+      "size": 33133981,
+      "hashes": {
+        "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+        "sha512": "e28026fd6447b997f2c9b81c1d939094cf26c5c8572c6194b65282106f17257729efaecec670d0f2c84c6d7b2160102b08abb4e5822cf0fc01a4f4c74e5640a8"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "T9PomCSv",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "mva5q4qZ",
+      "version_id": "ZL3n46XL",
+      "version": "3.4.8",
+      "channel": "beta",
+      "file_id": "MdcQ8vHW",
+      "filename": "create_submarine-3.4.8.jar",
+      "url": "https://cdn.modrinth.com/data/mva5q4qZ/versions/ZL3n46XL/create_submarine-3.4.8.jar",
+      "size": 12435647,
+      "hashes": {
+        "sha1": "5c1ae9efd408e8be0d373b36e37a0416ba4b2a19",
+        "sha512": "5e573aee265da263ddf183dc809c5ccb4fdd2b9d66663ba1edde17df8152ee3cae65d7c89f756282bdf4bdce4d87c607df8eeccd20354a069aef95ca3ee2e6c7"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "p19vrgc2",
+          "file_name": null,
+          "dependency_type": "embedded"
+        },
+        {
+          "version_id": null,
+          "project_id": "oWaK0Q19",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "AANobbMI",
+          "file_name": null,
+          "dependency_type": "required",
+          "sides": [
+            "client"
+          ]
+        },
+        {
+          "version_id": null,
+          "project_id": "T9PomCSv",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "ndHYMY2K",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "project_id": "LNytGWDc",
+      "version_id": "UjX6dr61",
+      "version": "6.0.10+mc1.21.1",
+      "channel": "release",
+      "file_id": "V876RuGl",
+      "filename": "create-1.21.1-6.0.10.jar",
+      "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+      "size": 19123767,
+      "hashes": {
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "uCdwusMi",
+      "version_id": "tEprc6zx",
+      "version": "3.5.0-1.21.1",
+      "channel": "release",
+      "file_id": "wKZmvKK1",
+      "filename": "DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/tEprc6zx/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+      "size": 30336220,
+      "hashes": {
+        "sha512": "0d939a77f8431c2c609617633b13c7fd9bc407c2a1c5fd73b8362e55c64705544e7bd2d0944f5c2069fce7cd081f7334f4e5a231cdc5cdaf156b7420e83e130b",
+        "sha1": "796018fcae060183766e11ae803f8064c722b9e3"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "u6dRKJwZ",
+      "version_id": "Eynzc0hl",
+      "version": "19.76.1.484",
+      "channel": "release",
+      "file_id": "ghR87TYH",
+      "filename": "jei-1.21.1-neoforge-19.76.1.484.jar",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar",
+      "size": 7104181,
+      "hashes": {
+        "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+        "sha512": "ba1534370217b888f4cec4381139029745ff99339fe8b0a787c10d9aa1544d178fa621766a26b01a4ea6503a249e1a3ae20275de5787aa107dff4ac007d9a9e8"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "BOHUKqOz",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "7tEfOcA7",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "umyGl7zF",
+      "version_id": "GDXCpKlp",
+      "version": "2101.7.2-build.381",
+      "channel": "release",
+      "file_id": "89dLg9bP",
+      "filename": "kubejs-neoforge-2101.7.2-build.381.jar",
+      "url": "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar",
+      "size": 2295092,
+      "hashes": {
+        "sha1": "b282ba250cdd247f319c016df02ff9e600caadb1",
+        "sha512": "f8286f9f371d0c1fb2b37e56b1dbb359dcfc5a9064a7384cbf6722450f5b5a77f05f55688d7a338b500a6f49590d51e3d3541664dfc0296e50fe573a34e5a529"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "sk9knFPE",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "iHLDc0eo",
+          "file_name": null,
+          "dependency_type": "embedded"
+        }
+      ]
+    },
+    {
+      "project_id": "7tEfOcA7",
+      "version_id": "SRjy4ICI",
+      "version": "0.7.6",
+      "channel": "beta",
+      "file_id": "WRcn51hX",
+      "filename": "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/SRjy4ICI/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+      "size": 347841,
+      "hashes": {
+        "sha512": "66c19ab4325f1e1291ec9e1c8b3c8b66c6f8deac45084eba4d2b8a4b9d1e22e4365da68963e489cf66a6fc9a8c8858b2eb09ef0ab8c18bd9ccd5d507dbd10396",
+        "sha1": "1253984011719f6b2f34836b68c0fd0bfbba96dd"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "sk9knFPE",
+      "version_id": "SqkDvOLG",
+      "version": "2101.2.8-build.91+Rhino-1.21",
+      "channel": "beta",
+      "file_id": "iH3z14VK",
+      "filename": "rhino-2101.2.8-build.91.jar",
+      "url": "https://cdn.modrinth.com/data/sk9knFPE/versions/SqkDvOLG/rhino-2101.2.8-build.91.jar",
+      "size": 980936,
+      "hashes": {
+        "sha1": "56eab1d464ed0811c64040c64bd047df5cbc3aad",
+        "sha512": "e3d92f663bc07872a83b0a6474b30a75230e9f92a2844fd98da1842ec9a79712bcb7d8e76574cc11ae3aeceb47f2933c60ddd6cf41f3ad7027bd573623730945"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "T9PomCSv",
+      "version_id": "vmXpTRHT",
+      "version": "2.0.7+mc1.21.1",
+      "channel": "release",
+      "file_id": "EnAa09cr",
+      "filename": "sable-neoforge-1.21.1-2.0.7.jar",
+      "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/vmXpTRHT/sable-neoforge-1.21.1-2.0.7.jar",
+      "size": 13035732,
+      "hashes": {
+        "sha512": "3256611d44bb29e496e529adbaa00e9c7afea63b8f78241ee75bc8109d84526e32d92f040affa5491b8d4e5165d3c307474256607fe10545eb7ee130dd31f3eb",
+        "sha1": "862dac46490b223a6fa1b3034a4689161a02a44c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "qy8EtCnG",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "3KUWeVhG",
+          "file_name": null,
+          "dependency_type": "embedded"
+        }
+      ]
+    },
+    {
+      "project_id": "AANobbMI",
+      "version_id": "npJ9iftz",
+      "version": "mc1.21.1-0.8.15-neoforge",
+      "channel": "release",
+      "file_id": "ZVYHhZXx",
+      "filename": "sodium-neoforge-0.8.15+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/npJ9iftz/sodium-neoforge-0.8.15%2Bmc1.21.1.jar",
+      "size": 1298426,
+      "hashes": {
+        "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e",
+        "sha512": "6908e26136de93527135ac8985e2db6908a44f4d6177caae384a435a9cc1ca5f8f9bea8caa074ccee683284c5ee3512d30129011ae990eebacdab7a5ef8715a4"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "fJ183v3D",
+      "version_id": "tcD1DJlf",
+      "version": "2.1.3",
+      "channel": "release",
+      "file_id": "j7JYTPlp",
+      "filename": "SSRD-2.1.3-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/fJ183v3D/versions/tcD1DJlf/SSRD-2.1.3-1.21.1.jar",
+      "size": 139346,
+      "hashes": {
+        "sha1": "33069983cd2dd0637ec98e3f01e0999c45aba6e8",
+        "sha512": "0409e0b555cb04a2a52e214743a88c772dd1291fabc99d07b03828cecec7b1f5b1d146d9538afba8af757290e79381163f347f37ac4aa550e8b30127ac3c2aa8"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "fxxUqruK",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "T9PomCSv",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "uCdwusMi",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "AANobbMI",
+          "file_name": null,
+          "dependency_type": "required",
+          "sides": [
+            "client"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "ftb-chunks-neoforge",
+      "version_id": "2101.1.25",
+      "version": "2101.1.25",
+      "file_id": "dev.ftb.mods:ftb-chunks-neoforge:2101.1.25",
+      "filename": "ftb-chunks-neoforge-2101.1.25.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-chunks-neoforge/2101.1.25/ftb-chunks-neoforge-2101.1.25.jar",
+      "size": 671428,
+      "hashes": {
+        "sha1": "41188aab15ee24572ed045e3af9ff49732fae227",
+        "sha512": "4681d66607811057fe4c2122cba2ec960ee946926880d559a703ba9879567c184d514035adf0631d33bfea63a178513659fc40c52a37e7c5e0ba48a5e9b20ed3"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "lhGA9TYQ",
+          "mod_id": "architectury",
+          "version_id": null,
+          "version_range": "[13.0.11,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": "ftb-library-neoforge",
+          "mod_id": "ftblibrary",
+          "version_id": null,
+          "version_range": "[2101.1.41,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": "ftb-teams-neoforge",
+          "mod_id": "ftbteams",
+          "version_id": null,
+          "version_range": "[2101.1.9,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": null,
+          "mod_id": "ftbbackups3",
+          "version_id": null,
+          "version_range": "[21.1.3,)",
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "project_id": "ftb-library-neoforge",
+      "version_id": "2101.1.41",
+      "version": "2101.1.41",
+      "file_id": "dev.ftb.mods:ftb-library-neoforge:2101.1.41",
+      "filename": "ftb-library-neoforge-2101.1.41.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.41/ftb-library-neoforge-2101.1.41.jar",
+      "size": 1709635,
+      "hashes": {
+        "sha1": "74f01c5288fa370996e18260597b46ec58bc4c55",
+        "sha512": "aa924709204103a4bd60186e463d0172448c8f4806eb8799bf6facb80d98e9987581df50865033c9e7423d495836509e2b9ef7a9e5800480e0c02d3d4218820c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "lhGA9TYQ",
+          "mod_id": "architectury",
+          "version_id": null,
+          "version_range": "[13.0.11,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": null,
+          "mod_id": "ftbxmodcompat",
+          "version_id": null,
+          "version_range": "[21.1.14,)",
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "project_id": "ftb-quests-neoforge",
+      "version_id": "2101.1.42",
+      "version": "2101.1.42",
+      "file_id": "dev.ftb.mods:ftb-quests-neoforge:2101.1.42",
+      "filename": "ftb-quests-neoforge-2101.1.42.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/2101.1.42/ftb-quests-neoforge-2101.1.42.jar",
+      "size": 1748879,
+      "hashes": {
+        "sha1": "d9572906eaf9d35737ccef7c9fcea5b1681b7950",
+        "sha512": "e458a70ce2eae777a406ace7775b05b4e49881a914e7680be70dc598548240ec117ef255035f5b9fa4742cd106d91c41737078a0265f34683b7603c95f80c709"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "lhGA9TYQ",
+          "mod_id": "architectury",
+          "version_id": null,
+          "version_range": "[13.0.11,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": "ftb-library-neoforge",
+          "mod_id": "ftblibrary",
+          "version_id": null,
+          "version_range": "[2101.1.41,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": "ftb-teams-neoforge",
+          "mod_id": "ftbteams",
+          "version_id": null,
+          "version_range": "[2101.1.9,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": null,
+          "mod_id": "ftbxmodcompat",
+          "version_id": null,
+          "version_range": "[21.1.7,)",
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "project_id": "ftb-teams-neoforge",
+      "version_id": "2101.1.12",
+      "version": "2101.1.12",
+      "file_id": "dev.ftb.mods:ftb-teams-neoforge:2101.1.12",
+      "filename": "ftb-teams-neoforge-2101.1.12.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/2101.1.12/ftb-teams-neoforge-2101.1.12.jar",
+      "size": 308430,
+      "hashes": {
+        "sha1": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306",
+        "sha512": "c2c8853615c1ec97e0ace07c320db8f0ad4a18c59746e1d30c86f7af0e6ad36d9bbfe0ca6a365aa63d29244e1690323296fb29d99a38bab97e2c19181a57e376"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "lhGA9TYQ",
+          "mod_id": "architectury",
+          "version_id": null,
+          "version_range": "[13.0.8,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": "ftb-library-neoforge",
+          "mod_id": "ftblibrary",
+          "version_id": null,
+          "version_range": "[2101.1.37,)",
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "ftb-ultimine-neoforge",
+      "version_id": "2101.1.17",
+      "version": "2101.1.17",
+      "file_id": "dev.ftb.mods:ftb-ultimine-neoforge:2101.1.17",
+      "filename": "ftb-ultimine-neoforge-2101.1.17.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ultimine-neoforge/2101.1.17/ftb-ultimine-neoforge-2101.1.17.jar",
+      "size": 188562,
+      "hashes": {
+        "sha1": "ed37944a71b80bba3c65558cbbb83b88a65ec5ec",
+        "sha512": "821fe73d32417169eba29b85ec202e8198e526f0b95a8cd173ac843f48fc2db28e40e4602b7f044c4c7d38d4ba5acf35120703ded4eff29a44951b1aeffb542b"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "lhGA9TYQ",
+          "mod_id": "architectury",
+          "version_id": null,
+          "version_range": "[13.0.11,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": "ftb-library-neoforge",
+          "mod_id": "ftblibrary",
+          "version_id": null,
+          "version_range": "[2101.1.41,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": null,
+          "mod_id": "ftbezcrystals",
+          "version_id": null,
+          "version_range": "[21.1.1,)",
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "project_id": "ftb-xmod-compat-neoforge",
+      "version_id": "21.1.15",
+      "version": "21.1.15",
+      "file_id": "dev.ftb.mods:ftb-xmod-compat-neoforge:21.1.15",
+      "filename": "ftb-xmod-compat-neoforge-21.1.15.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-xmod-compat-neoforge/21.1.15/ftb-xmod-compat-neoforge-21.1.15.jar",
+      "size": 156168,
+      "hashes": {
+        "sha1": "8c5fe7c6f070ef82603a9a95ee84bd6bfac4e38f",
+        "sha512": "e766c5663a3bf7fc3baf92fb87577b4219cdf4a89da34adf12298c7957ba8fa74fde6f187eb77b210f22c6345019bfe192433d81c4065dd68c1ba3b7335fc9a3"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "lhGA9TYQ",
+          "mod_id": "architectury",
+          "version_id": null,
+          "version_range": "[13.0.8,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": "ftb-library-neoforge",
+          "mod_id": "ftblibrary",
+          "version_id": null,
+          "version_range": "[2101.1.41,)",
+          "dependency_type": "required"
+        },
+        {
+          "project_id": "ftb-quests-neoforge",
+          "mod_id": "ftbquests",
+          "version_id": null,
+          "version_range": "[2101.1.40,)",
+          "dependency_type": "optional"
+        },
+        {
+          "project_id": "ftb-chunks-neoforge",
+          "mod_id": "ftbchunks",
+          "version_id": null,
+          "version_range": "[2101.1.13,)",
+          "dependency_type": "optional"
+        },
+        {
+          "project_id": null,
+          "mod_id": "ftbranks",
+          "version_id": null,
+          "version_range": "[2101.1.2,)",
+          "dependency_type": "optional"
+        },
+        {
+          "project_id": null,
+          "mod_id": "ftbeconomy",
+          "version_id": null,
+          "version_range": "[21.1.1-SNAPSHOT,)",
+          "dependency_type": "optional"
+        },
+        {
+          "project_id": "u6dRKJwZ",
+          "mod_id": "jei",
+          "version_id": null,
+          "version_range": "[19.53.0.425,)",
+          "dependency_type": "optional"
+        },
+        {
+          "project_id": "umyGl7zF",
+          "mod_id": "kubejs",
+          "version_id": null,
+          "version_range": "[2100.7.0,)",
+          "dependency_type": "optional"
+        },
+        {
+          "project_id": null,
+          "mod_id": "luckperms",
+          "version_id": null,
+          "version_range": "[5.4.112,)",
+          "dependency_type": "optional"
+        },
+        {
+          "project_id": null,
+          "mod_id": "waystones",
+          "version_id": null,
+          "version_range": "[21.1.5,)",
+          "dependency_type": "optional"
+        },
+        {
+          "project_id": null,
+          "mod_id": "sg_economy",
+          "version_id": null,
+          "version_range": "[1.1.0,)",
+          "dependency_type": "optional"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "scope": "Núcleo e física da fase 1. Candidatos futuros em MODLIST.md.",
+  "mods": [
+    {
+      "name": "FerriteCore",
+      "slug": "ferrite-core",
+      "provider": "modrinth",
+      "project_id": "uXXizFIs",
+      "mod_id": "ferritecore",
+      "license": "MIT",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Otimização comum aos dois lados, sem alterações de conteúdo no mundo."
+    },
+    {
+      "name": "Mouse Tweaks",
+      "slug": "mouse-tweaks",
+      "provider": "modrinth",
+      "project_id": "aC3cM3Vq",
+      "mod_id": "mousetweaks",
+      "license": "BSD-3-Clause",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Qualidade de vida e validação do filtro de mods exclusivamente cliente."
+    },
+    {
+      "name": "Create Aeronautics: Claims",
+      "slug": "aeroclaims",
+      "provider": "modrinth",
+      "project_id": "CwZ8q37q",
+      "mod_id": "aeroclaims",
+      "license": "MIT",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Proteção de veículos com FTB Teams e Chunks."
+    },
+    {
+      "name": "Architectury API",
+      "slug": "architectury-api",
+      "provider": "modrinth",
+      "project_id": "lhGA9TYQ",
+      "mod_id": "architectury",
+      "license": "LGPL-3.0-only",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Biblioteca obrigatória da suíte FTB."
+    },
+    {
+      "name": "Create Aeronautics",
+      "slug": "create-aeronautics",
+      "provider": "modrinth",
+      "project_id": "oWaK0Q19",
+      "mod_id": "aeronautics_bundled",
+      "license": "LicenseRef-Simulated-Project-License",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Inclui Aeronautics, Simulated e Offroad."
+    },
+    {
+      "name": "Create Deep Seas [BETA]",
+      "slug": "create-deep-seas",
+      "provider": "modrinth",
+      "project_id": "mva5q4qZ",
+      "mod_id": "create_submarine",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Módulos marítimos. Sodium obrigatório apenas no cliente segundo o JAR."
+    },
+    {
+      "name": "Create",
+      "slug": "create",
+      "provider": "modrinth",
+      "project_id": "LNytGWDc",
+      "mod_id": "create",
+      "license": "LicenseRef-Create-Mod-License",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Inclui Flywheel, Ponder e Registrate."
+    },
+    {
+      "name": "Distant Horizons",
+      "slug": "distanthorizons",
+      "provider": "modrinth",
+      "project_id": "uCdwusMi",
+      "mod_id": "distanthorizons",
+      "license": "LGPL-3.0-only",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "LOD opcional no perfil visual."
+    },
+    {
+      "name": "Just Enough Items (JEI)",
+      "slug": "jei",
+      "provider": "modrinth",
+      "project_id": "u6dRKJwZ",
+      "mod_id": "jei",
+      "license": "MIT",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "19.76.1.484 carregado no servidor com FTB XMod Compat e MezzConfig."
+    },
+    {
+      "name": "KubeJS",
+      "slug": "kubejs",
+      "provider": "modrinth",
+      "project_id": "umyGl7zF",
+      "mod_id": "kubejs",
+      "license": "LGPL-3.0-only",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Scripts e integração FTB. Better Advanced Tooltips build.1 embutido e detectado no boot."
+    },
+    {
+      "name": "MezzConfig",
+      "slug": "mezzconfig",
+      "provider": "modrinth",
+      "project_id": "7tEfOcA7",
+      "mod_id": "mezz_config",
+      "license": "MIT",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Configuração exigida pelo JEI."
+    },
+    {
+      "name": "Rhino",
+      "slug": "rhino",
+      "provider": "modrinth",
+      "project_id": "sk9knFPE",
+      "mod_id": "rhino",
+      "license": "MPL-2.0",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Motor JavaScript exigido pelo KubeJS."
+    },
+    {
+      "name": "Sable",
+      "slug": "sable",
+      "provider": "modrinth",
+      "project_id": "T9PomCSv",
+      "mod_id": "sable",
+      "license": "LicenseRef-PolyForm-Shield-License-1.0.0",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Física Rapier validada no servidor Apple M5."
+    },
+    {
+      "name": "Sodium",
+      "slug": "sodium",
+      "provider": "modrinth",
+      "project_id": "AANobbMI",
+      "mod_id": "sodium",
+      "license": "LicenseRef-Polyform-Shield-1.0.0",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Renderizador exigido por Deep Seas e SSRD no cliente."
+    },
+    {
+      "name": "Separate Sable Render Distance (Create Aeronautics Addon)",
+      "slug": "ssrd",
+      "provider": "modrinth",
+      "project_id": "fJ183v3D",
+      "mod_id": "ssrd",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Distância dos veículos nos dois lados. Sodium exigido no cliente."
+    },
+    {
+      "name": "FTB Chunks",
+      "slug": "ftb-chunks",
+      "provider": "ftb-maven",
+      "project_id": "ftb-chunks-neoforge",
+      "mod_id": "ftbchunks",
+      "license": "All Rights Reserved",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Suíte FTB para equipes, claims, quests e integração do núcleo."
+    },
+    {
+      "name": "FTB Library",
+      "slug": "ftb-library",
+      "provider": "ftb-maven",
+      "project_id": "ftb-library-neoforge",
+      "mod_id": "ftblibrary",
+      "license": "All Rights Reserved",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Suíte FTB para equipes, claims, quests e integração do núcleo."
+    },
+    {
+      "name": "FTB Quests",
+      "slug": "ftb-quests",
+      "provider": "ftb-maven",
+      "project_id": "ftb-quests-neoforge",
+      "mod_id": "ftbquests",
+      "license": "All Rights Reserved",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Suíte FTB para equipes, claims, quests e integração do núcleo."
+    },
+    {
+      "name": "FTB Teams",
+      "slug": "ftb-teams",
+      "provider": "ftb-maven",
+      "project_id": "ftb-teams-neoforge",
+      "mod_id": "ftbteams",
+      "license": "All Rights Reserved",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Suíte FTB para equipes, claims, quests e integração do núcleo."
+    },
+    {
+      "name": "FTB Ultimine",
+      "slug": "ftb-ultimine",
+      "provider": "ftb-maven",
+      "project_id": "ftb-ultimine-neoforge",
+      "mod_id": "ftbultimine",
+      "license": "All Rights Reserved",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Suíte FTB para equipes, claims, quests e integração do núcleo."
+    },
+    {
+      "name": "FTB XMod Compat",
+      "slug": "ftb-xmod-compat",
+      "provider": "ftb-maven",
+      "project_id": "ftb-xmod-compat-neoforge",
+      "mod_id": "ftbxmodcompat",
+      "license": "All Rights Reserved",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Suíte FTB para equipes, claims, quests e integração do núcleo."
+    }
+  ]
+}

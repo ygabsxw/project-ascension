@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Valida, exporta e prepara o núcleo fixado do Project Ascension."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+from tempfile import NamedTemporaryFile
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+from zipfile import ZipFile, ZipInfo
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK = ROOT / "pack"
+DIST = ROOT / "dist"
+DISTANT_HORIZONS = "uCdwusMi"
+SSRD = "fJ183v3D"
+PROFILES = {
+    "core": {DISTANT_HORIZONS},
+    "visual": set(),
+    "fallback": {DISTANT_HORIZONS, SSRD},
+}
+SIDES = ("client", "server")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def describe(data):
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def check_artifact(artifact, algorithms):
+    require(
+        re.fullmatch(r"[a-zA-Z0-9_.+\-]+\.jar", artifact["filename"]),
+        f"Nome de JAR inválido: {artifact['filename']}",
+    )
+    require(type(artifact["size"]) is int and artifact["size"] > 0, "Tamanho inválido")
+    require(set(artifact["hashes"]) == set(algorithms), "Algoritmos de hash incorretos")
+    for algorithm in algorithms:
+        length = hashlib.new(algorithm).digest_size * 2
+        require(
+            re.fullmatch(rf"[0-9a-f]{{{length}}}", artifact["hashes"][algorithm]),
+            f"Hash {algorithm} inválido: {artifact['filename']}",
+        )
+
+
+def load_lock():
+    lock = json.loads((PACK / "lock.json").read_text(encoding="utf-8"))
+    catalog = json.loads((PACK / "catalog.json").read_text(encoding="utf-8"))
+    require(lock["schema"] == catalog["schema"] == 1, "Esquema desconhecido")
+    platform = lock["platform"]
+    loader = platform["neoforge"]
+    require(
+        platform["minecraft"] == "1.21.1" and platform["loader"] == "neoforge"
+        and re.fullmatch(r"21\.1\.\d+", loader) and platform["java_major"] == 21,
+        "Plataforma fora do alvo do projeto",
+    )
+    installer = platform["installer"]
+    check_artifact(installer, ("sha1", "sha256"))
+    installer_name = f"neoforge-{loader}-installer.jar"
+    maven = "https://maven.neoforged.net/releases/net/neoforged/neoforge"
+    require(
+        installer["filename"] == installer_name
+        and installer["url"] == f"{maven}/{loader}/{installer_name}",
+        "Instalador não corresponde à versão oficial do NeoForge",
+    )
+
+    entries = {entry["project_id"]: entry for entry in catalog["mods"]}
+    mods = {mod["project_id"]: mod for mod in lock["mods"]}
+    require(len(entries) == len(catalog["mods"]), "Projeto duplicado no catálogo")
+    require(len(mods) == len(lock["mods"]), "Projeto duplicado no lock")
+    require(
+        set(mods) == {key for key, entry in entries.items() if entry["status"] == "resolved"},
+        "Catálogo e lock divergem",
+    )
+    filenames = {mod["filename"].casefold() for mod in mods.values()}
+    require(len(filenames) == len(mods), "Nome de JAR duplicado")
+
+    for project, mod in mods.items():
+        check_artifact(mod, ("sha1", "sha512"))
+        provider = entries[project]["provider"]
+        version = mod["version_id"]
+        if provider == "ftb-maven":
+            require(re.fullmatch(r"ftb-[a-z-]+-neoforge", project), "Projeto FTB inválido")
+            require(re.fullmatch(r"[0-9.]+", version) and mod["version"] == version, "Versão FTB inválida")
+            require(mod["file_id"] == f"dev.ftb.mods:{project}:{version}", "Coordenada FTB inválida")
+            require(mod["filename"] == f"{project}-{version}.jar", "JAR FTB inválido")
+            base = f"https://maven.ftb.dev/releases/dev/ftb/mods/{project}/{version}/"
+        else:
+            require(provider == "modrinth", f"Fonte desconhecida: {project}")
+            for identifier in (project, version, mod["file_id"]):
+                require(re.fullmatch(r"[a-zA-Z0-9]{8}", identifier), f"ID inválido: {identifier}")
+            base = f"https://cdn.modrinth.com/data/{project}/versions/{version}/"
+        require(mod["url"] == base + quote(mod["filename"]), f"URL inválida: {project}")
+        sides = set(mod["sides"])
+        require(sides and sides <= set(SIDES), f"Lados incorretos: {project}")
+        for side in SIDES:
+            upstream = mod["upstream_environment"][side]
+            require(upstream in ("required", "optional", "unsupported"), f"Lado inválido: {project}")
+            require(
+                (upstream != "required" or side in sides)
+                and (upstream != "unsupported" or side not in sides),
+                f"Lado contraria metadados do projeto: {project}/{side}",
+            )
+    return lock
+
+
+def check_minimum(target, constraint):
+    # Os manifestos FTB fixados usam limites inferiores inclusivos.
+    minimum = re.fullmatch(r"\[(\d+(?:\.\d+)*),\)", constraint)
+    installed = re.match(r"\d+(?:\.\d+)*", target["version"])
+    require(minimum and installed, f"Faixa ou versão desconhecida: {constraint}")
+    require(
+        tuple(map(int, installed[0].split("."))) >= tuple(map(int, minimum[1].split("."))),
+        f"{target['filename']} não satisfaz {constraint}",
+    )
+
+
+def select_profile(lock, profile):
+    mods = {
+        mod["project_id"]: mod for mod in lock["mods"]
+        if mod["project_id"] not in PROFILES[profile]
+    }
+    for project, mod in mods.items():
+        for dependency in mod["dependencies"]:
+            kind = dependency["dependency_type"]
+            target = mods.get(dependency["project_id"])
+            if kind == "optional" and not target:
+                continue
+            if kind not in ("required", "optional"):
+                continue
+            sides = set(dependency.get("sides", mod["sides"]))
+            require(
+                target and (kind == "optional" or sides <= set(target["sides"]))
+                and dependency["version_id"] in (None, target["version_id"]),
+                f"Dependência ausente ou divergente: {project}",
+            )
+            if dependency.get("version_range"):
+                check_minimum(target, dependency["version_range"])
+    version = lock["version"].removesuffix("-core")
+    return {**lock, "version": f"{version}-{profile}", "name": f"{lock['name']} ({profile})",
+            "mods": list(mods.values())}
+
+
+def configs(profile):
+    for name in ("aeroclaims-server.toml", "ftbchunks-world.snbt", "ssrd-common.toml"):
+        if profile != "fallback" or name != "ssrd-common.toml":
+            yield PACK / "config" / name
+
+
+def local_folder(folder):
+    require(folder.resolve() == folder, f"Pasta local redirecionada: {folder}")
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def verify_file(artifact, path):
+    require(path.is_file() and not path.is_symlink(), f"Arquivo ausente ou redirecionado: {path}")
+    require(path.stat().st_size == artifact["size"], f"Tamanho divergente: {path.name}")
+    for algorithm, expected in artifact["hashes"].items():
+        with path.open("rb") as stream:
+            actual = hashlib.file_digest(stream, algorithm).hexdigest()
+        require(actual == expected, f"Hash {algorithm} divergente: {path.name}")
+
+
+def download(artifact, path):
+    if path.exists() or path.is_symlink():
+        verify_file(artifact, path)
+        return
+    request = Request(artifact["url"], headers={"User-Agent": "Project-Ascension/0.1.0 (local pack)"})
+    stream = NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False)
+    temporary = Path(stream.name)
+    try:
+        with stream, urlopen(request, timeout=30) as response:
+            shutil.copyfileobj(response, stream)
+        verify_file(artifact, temporary)
+        try:
+            path.hardlink_to(temporary)
+        except FileExistsError:
+            verify_file(artifact, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def files_for(lock, side):
+    return [mod for mod in lock["mods"] if side in mod["sides"]]
+
+
+def inspect_instance(lock, side, prepare, profile):
+    local = DIST / profile
+    mods_dir = local_folder(local / side / "mods")
+    mods = files_for(lock, side)
+    expected = {mod["filename"] for mod in mods}
+    extras = sorted(
+        path.name for path in mods_dir.iterdir()
+        if path.suffix.lower() == ".jar" and path.name not in expected
+    )
+    require(not extras, f"JARs fora do lock em {mods_dir}: {', '.join(extras)}")
+    for mod in mods:
+        path = mods_dir / mod["filename"]
+        if prepare:
+            download(mod, path)
+        else:
+            verify_file(mod, path)
+    config_dir = local_folder(mods_dir.parent / "config")
+    for source in configs(profile):
+        destination = config_dir / source.name
+        require(not destination.is_symlink(), f"Configuração redirecionada: {destination}")
+        if prepare and not destination.exists():
+            with destination.open("xb") as stream:
+                stream.write(source.read_bytes())
+        require(destination.is_file(), f"Configuração ausente: {destination}")
+    if side == "server":
+        installer = lock["platform"]["installer"]
+        path = local_folder(local / "downloads") / installer["filename"]
+        if prepare:
+            download(installer, path)
+            props = mods_dir.parent / "server.properties"
+            require(not props.is_symlink(), f"Configuração redirecionada: {props}")
+            try:
+                with props.open("xb") as stream:
+                    stream.write((PACK / "server-overrides" / props.name).read_bytes())
+            except FileExistsError:
+                pass
+        else:
+            verify_file(installer, path)
+    print(f"{side}: {len(mods)} JAR(s) de mod validado(s) em {mods_dir.parent.relative_to(ROOT)}")
+
+
+def build(lock, profile):
+    local_folder(DIST)
+    platform = lock["platform"]
+    index = {
+        "formatVersion": 1,
+        "game": "minecraft",
+        "versionId": lock["version"],
+        "name": lock["name"],
+        "summary": "Fase 1 — núcleo e física.",
+        "dependencies": {"minecraft": platform["minecraft"], "neoforge": platform["neoforge"]},
+        "files": [
+            {
+                "path": f"mods/{mod['filename']}",
+                "hashes": mod["hashes"],
+                "env": {
+                    side: "required" if side in mod["sides"] else "unsupported" for side in SIDES
+                },
+                "downloads": [mod["url"]],
+                "fileSize": mod["size"],
+            }
+            for mod in lock["mods"]
+        ],
+    }
+    archive = DIST / f"project-ascension-{lock['version']}.mrpack"
+    server_lock = DIST / f"server-lock-{profile}.json"
+    for path in (archive, server_lock):
+        require(not path.is_symlink(), f"Saída redirecionada: {path}")
+    with ZipFile(archive, "w") as bundle:
+        bundle.writestr(ZipInfo("modrinth.index.json"), describe(index))
+        for source in configs(profile):
+            bundle.writestr(ZipInfo(f"overrides/config/{source.name}"), source.read_bytes())
+        props = PACK / "server-overrides" / "server.properties"
+        bundle.writestr(ZipInfo("server-overrides/server.properties"), props.read_bytes())
+    server_lock.write_text(describe({**lock, "mods": files_for(lock, "server")}), encoding="utf-8")
+    print(f"Exportados {archive.relative_to(ROOT)} e {server_lock.relative_to(ROOT)}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", choices=PROFILES, default="core")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("check", help="Valida catálogo e lock sem rede")
+    commands.add_parser("build", help="Gera .mrpack e lock de servidor sem rede")
+    for command, help_text in (
+        ("prepare", "Prepara uma instância isolada a partir do lock"),
+        ("verify", "Confere os arquivos de uma instância sem rede"),
+    ):
+        subparser = commands.add_parser(command, help=help_text)
+        subparser.add_argument("side", choices=SIDES + ("both",))
+    args = parser.parse_args()
+
+    try:
+        lock = select_profile(load_lock(), args.profile)
+        if args.command == "check":
+            print(f"Catálogo e lock válidos ({len(lock['mods'])} mods)")
+        elif args.command == "build":
+            build(lock, args.profile)
+        else:
+            for side in SIDES if args.side == "both" else (args.side,):
+                inspect_instance(lock, side, prepare=args.command == "prepare", profile=args.profile)
+    except (KeyError, TypeError, ValueError, OSError) as error:
+        parser.exit(1, f"Erro: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

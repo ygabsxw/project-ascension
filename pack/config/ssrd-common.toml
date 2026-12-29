@@ -1,0 +1,3 @@
+physicsRenderDistance = 64
+minPhysicsRenderDistance = 16
+maxPhysicsRenderDistance = 4096
