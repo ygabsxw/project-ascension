@@ -3,7 +3,7 @@
 **Nome provisório:** Project Ascension (alternativa: Project Epoch).  
 **Base:** Minecraft Java Edition 1.21.1, NeoForge 21.1.x, Java 21.  
 **Brief consolidado:** 28/12/2026.  
-**Estado:** fase 1 com servidor validado e teste gráfico pendente. Consulte o [guia de instalação](../README.md) e os [resultados de validação](PROGRESS.md).
+**Estado:** fase 8, candidata local 0.8.0. Consulte o [guia de instalação](../README.md) e os [resultados de validação](PROGRESS.md).
 
 Modpack original de tecnologia e automação inspirado na liberdade de packs kitchen-sink, com dez eras, exploração terrestre, marítima, aérea e espacial, engenharia genética, magia, natureza e construção. Para jogar solo ou cooperativamente com um amigo, expansível para pequenos grupos. Não recriar um modpack existente nem redistribuir seus scripts, artes ou quests.
 
