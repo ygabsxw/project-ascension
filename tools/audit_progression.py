@@ -38,20 +38,23 @@ def main():
                 if sd["restrictions"]["dropFromInventory"] or sd["restrictions"]["preventPickup"] or sd["restrictions"]["hideInJei"]:
                     errors.append(f"Anti-frustration flag violated in {era['id']}")
 
-    # 2. Check DAG of milestone crafting recipes in 01_ascension_progression.js
+    # 2. Check DAG of milestone crafting recipes in 01_ascension_progression.js + 03_ascension_phase14_integration.js
     recipe_js = (KUBEJS / "server_scripts" / "01_ascension_progression.js").read_text(encoding="utf-8")
-    recipe_blocks = re.findall(
-        r'event\.shaped\(\s*"([^"]+)"\s*,\s*\[[^\]]+\]\s*,\s*\{([^}]+)\}\s*\)(?:\.keepIngredient\([^)]+\))?\.id\(\s*"([^"]+)"\s*\)',
-        recipe_js,
-        re.S,
-    )
-    print(f"Parsed {len(recipe_blocks)} progression recipes in 01_ascension_progression.js")
+    p14_js_path = KUBEJS / "server_scripts" / "03_ascension_phase14_integration.js"
+    if p14_js_path.is_file():
+        p14_js = p14_js_path.read_text(encoding="utf-8")
+    else:
+        p14_js = ""
+    recipe_pat = r'event\.shaped\(\s*"([^"]+)"\s*,\s*\[[^\]]+\]\s*,\s*\{([^}]+)\}\s*\)(?:\.keepIngredient\([^)]+\))?\.id\(\s*"([^"]+)"\s*\)'
+    recipe_blocks = re.findall(recipe_pat, recipe_js, re.S)
+    p14_blocks = re.findall(recipe_pat, p14_js, re.S)
+    print(f"Parsed {len(recipe_blocks)} progression recipes in 01_ascension_progression.js + {len(p14_blocks)} in 03_ascension_phase14_integration.js")
     if len(recipe_blocks) < 20:
         errors.append(f"Expected >=20 progression recipes, found {len(recipe_blocks)}")
 
     routes_by_output = {}
     recipe_inputs = {}
-    for out_raw, map_body, rid in recipe_blocks:
+    for out_raw, map_body, rid in recipe_blocks + p14_blocks:
         out_id = out_raw.split()[-1]
         inputs = re.findall(r'"([^"]+)"', map_body)
         routes_by_output.setdefault(out_id, []).append(rid)
@@ -65,6 +68,20 @@ def main():
                 inp_era = item_unlock_era.get(inp, 1)
                 if inp_era > out_era:
                     errors.append(f"CYCLE/SOFTLOCK: recipe {rid} (output {out_id} at Era {out_era}) requires {inp} gated at Era {inp_era}!")
+
+    # Validate datapack recipes under pack/kubejs/data/ascension/recipe/*.json
+    dp_recipe_dir = KUBEJS / "data" / "ascension" / "recipe"
+    dp_recipes = sorted(dp_recipe_dir.glob("*.json")) if dp_recipe_dir.is_dir() else []
+    if not dp_recipes:
+        errors.append("Missing datapack recipes in pack/kubejs/data/ascension/recipe/")
+    for rf in dp_recipes:
+        try:
+            rdata = json.loads(rf.read_text(encoding="utf-8"))
+            if "type" not in rdata or "result" not in rdata:
+                errors.append(f"Invalid datapack recipe JSON (missing type/result): {rf.name}")
+        except Exception as exc:
+            errors.append(f"Corrupt datapack recipe JSON {rf.name}: {exc}")
+    print(f"Validated {len(dp_recipes)} datapack recipe JSON(s): {[p.name for p in dp_recipes]}")
 
     for era in spec["eras"]:
         if era["number"] >= 2:
@@ -319,22 +336,23 @@ def main():
             if d not in known_dims:
                 errors.append(f"Unknown dimension ID in FTB Quests: {d}")
 
-    # Verify baseline Phase 10 quest IDs and quest links are 100% preserved
-    baseline_path = ROOT / "dist" / "p11" / "baseline_quest_ids.json"
-    if baseline_path.is_file():
-        base = json.loads(baseline_path.read_text(encoding="utf-8"))
-        missing_q = set(base["quest_ids"]) - set(q_deps.keys())
-        if missing_q:
-            errors.append(f"Baseline quest IDs lost ({len(missing_q)}): {sorted(missing_q)[:5]}")
-        current_links = set()
-        for cf in chapter_files:
-            txt_cf = cf.read_text(encoding="utf-8")
-            if "\tquest_links: [\n" in txt_cf:
-                ql_sec = txt_cf.split("\tquest_links: [\n", 1)[1].split("\n\t]", 1)[0]
-                current_links.update(re.findall(r'\n\t\t\tid:\s*"([A-F0-9]{16})"', ql_sec))
-        missing_l = set(base["link_ids"]) - current_links
-        if missing_l:
-            errors.append(f"Baseline quest_link IDs lost ({len(missing_l)}): {sorted(missing_l)[:5]}")
+    # Verify baseline quest IDs and quest links are 100% preserved (latest baseline first)
+    for b_rel in ("dist/p11/baseline_quest_ids.json", "dist/p14/baseline_quest_ids.json"):
+        baseline_path = ROOT / b_rel
+        if baseline_path.is_file():
+            base = json.loads(baseline_path.read_text(encoding="utf-8"))
+            missing_q = set(base["quest_ids"]) - set(q_deps.keys())
+            if missing_q:
+                errors.append(f"Baseline ({b_rel}) quest IDs lost ({len(missing_q)}): {sorted(missing_q)[:5]}")
+            current_links = set()
+            for cf in chapter_files:
+                txt_cf = cf.read_text(encoding="utf-8")
+                if "\tquest_links: [\n" in txt_cf:
+                    ql_sec = txt_cf.split("\tquest_links: [\n", 1)[1].split("\n\t]", 1)[0]
+                    current_links.update(re.findall(r'\n\t\t\tid:\s*"([A-F0-9]{16})"', ql_sec))
+            missing_l = set(base["link_ids"]) - current_links
+            if missing_l:
+                errors.append(f"Baseline ({b_rel}) quest_link IDs lost ({len(missing_l)}): {sorted(missing_l)[:5]}")
 
     structs_path = ROOT / "dist" / "p3" / "dumps" / "structures.json"
     if structs_path.is_file():

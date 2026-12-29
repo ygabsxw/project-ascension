@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.7.0",
+  "version": "0.9.0",
   "description": "Definição canônica das 10 eras, estágios compartilhados Chapters/FTB Teams, rotas alternativas, política EMC e loot do Project Ascension.",
   "eras": [
     {
@@ -317,7 +317,8 @@
         "botania:gaia_ingot",
         "iceandfire:dragonsteel_fire_ingot",
         "iceandfire:dragonsteel_ice_ingot",
-        "iceandfire:dragonsteel_lightning_ingot"
+        "iceandfire:dragonsteel_lightning_ingot",
+        "ad_astra_giselle_addon:gravity_normalizer"
       ]
     },
     {
@@ -575,6 +576,10 @@
     "lightmanscurrency:coin_gold",
     "lightmanscurrency:coin_emerald",
     "lightmanscurrency:coin_diamond",
-    "lightmanscurrency:coin_netherite"
+    "lightmanscurrency:coin_netherite",
+    "ad_astra_giselle_addon:gravity_normalizer",
+    "create_mechanical_extruder:mechanical_extruder",
+    "create_mechanical_extruder:mechanical_brass_extruder",
+    "createbigcannons:nethersteel_ingot"
   ]
 }

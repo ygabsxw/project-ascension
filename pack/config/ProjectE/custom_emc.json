@@ -374,6 +374,22 @@
       "emc": 0
     },
     {
+      "id": "ad_astra_giselle_addon:gravity_normalizer",
+      "emc": 0
+    },
+    {
+      "id": "create_mechanical_extruder:mechanical_extruder",
+      "emc": 0
+    },
+    {
+      "id": "create_mechanical_extruder:mechanical_brass_extruder",
+      "emc": 0
+    },
+    {
+      "id": "createbigcannons:nethersteel_ingot",
+      "emc": 0
+    },
+    {
       "id": "minecraft:stone",
       "emc": 1
     },

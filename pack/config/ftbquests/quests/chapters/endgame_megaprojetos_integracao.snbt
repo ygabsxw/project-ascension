@@ -1,0 +1,327 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "endgame_megaprojetos_integracao"
+	group: "113CF6BCDD285672"
+	icon: { id: "ascension:ascension_core" }
+	id: "73D631A89E858951"
+	order_index: 19
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"A Fase 14 conecta Create, Mekanism, AE2, TFMG, Diesel Generators, PneumaticCraft, Oritech, MI, Jurassic Reborn, Ars e Botania sem obrigar nenhum mod secundário."
+				"Combustíveis: petróleo bruto e diesel/gasolina/querosene equivalentes alimentam a Fuel Refinery e foguetes do Ad Astra (1:1). Placas/lingotes seguem o Almost Unified."
+				"ProjectE & Reliquary: mantemos 42 materiais com EMC explícito (timePedBonus = 2). Tome of Knowledge e loops de duplicação de diamante/esmeralda/Nether Star foram bloqueados."
+			]
+			icon: { id: "ascension:digital_processor" }
+			id: "5EC7C59ACD3F348B"
+			optional: true
+			rewards: [
+				{
+					id: "788B6DCD7F73AC99"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Combustíveis unificados, rotas alternativas e automação pós-descoberta"
+			tasks: [
+				{
+					id: "51043F0C524313FE"
+					title: "[Checklist manual] Entendi as cadeias cruzadas e as rotas alternativas do modpack."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Integração Fase 14 & Política Sem Loops"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5EC7C59ACD3F348B"]
+			description: [
+				"Objetivo opcional: monte uma linha integrada (Create + Mekanism/MI/Oritech) ligada ao AE2 ou RS2 com padrões para placas, ligas, circuitos e sobras organizadas."
+				"Como validar: peça 64 conjuntos de um componente intermediário pelo terminal digital sem interferir manualmente e mantenha o TPS próximo de 20."
+				"Dica: separe produção em chunks dedicados e respeite o limite de chunk loading da equipe."
+			]
+			icon: { id: "ae2:controller" }
+			id: "74D7D09979C97DBB"
+			optional: true
+			rewards: [
+				{
+					id: "114CCA477E416FF9"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "7F16ACE6AB1F0E36"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Autocrafting em escala e processamento contínuo"
+			tasks: [
+				{
+					id: "3D365CE66FC7044D"
+					title: "[Checklist manual] Concluí minha megafábrica automática integrada ao armazenamento digital."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 1 · Megafábrica Automática"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5EC7C59ACD3F348B"]
+			description: [
+				"Objetivo opcional: opere o fluxo completo do Jurassic Reborn (fóssil → limpeza → DNA → sequenciamento → síntese → embrião → incubação) em um parque organizado."
+				"Dica da Fase 14: use as receitas em lote de plaster_and_bandage, empty_syringe e a rota industrial do DNA Extractor para abastecer seus laboratórios."
+				"Estrutura: combine os schematics de Centro de Visitantes, Recinto de Herbívoros, Recinto de Carnívoros e Aviário Geodésico."
+			]
+			icon: { id: "jurassicreborn:dna_extractor" }
+			id: "7F75A548A8972790"
+			optional: true
+			rewards: [
+				{
+					id: "76F88D9E691B8DE8"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "3CEF94D1B0AC2B89"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Genética ativa, recintos e segurança biológica"
+			tasks: [
+				{
+					id: "1E79C096132D0E48"
+					title: "[Checklist manual] Inaugurei um parque Genesis com recintos seguros e cadeia genética ativa."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 2 · Parque Genesis Completo"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5EC7C59ACD3F348B"]
+			description: [
+				"Objetivo opcional: funde uma colônia MineColonies ou restaure uma Cidade Moderna Abandonada (ascension:abandoned_modern_city) com iluminação, ruas e suprimentos."
+				"Dica: aproveite o Building Gadgets 2 e a biblioteca de schematics (Casa Moderna, Prédio, Parque, Estação) para erguer bairros inteiros rapidamente."
+				"Segurança: configure permissões de claims e defesas antes de expandir os limites da cidade."
+			]
+			icon: { id: "minecolonies:supplycampdeployer" }
+			id: "11DD93A62A614BB3"
+			optional: true
+			rewards: [
+				{
+					id: "39CC4EC75560DBAF"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "72663E1491B011C8"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Colônia viva ou revitalização urbana"
+			tasks: [
+				{
+					id: "58CE8C52A29E47AD"
+					title: "[Checklist manual] Estabeleci uma cidade ou colônia habitada e funcional."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 3 · Cidade Habitada"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5EC7C59ACD3F348B"]
+			description: [
+				"Objetivo opcional: conecte pelo menos duas bases ou minas usando trilhos Create, estação (create:track_station) e horários automáticos de carga e descarga."
+				"Dica: use os schematics Estação Ferroviária e Ponte em Arco para atravessar rios e vales com visual limpo."
+				"Teste real: valide a ida e volta do trem carregado sem perder vagões ao atravessar chunks."
+			]
+			icon: { id: "create:track_station" }
+			id: "69582EC68D0B8212"
+			optional: true
+			rewards: [
+				{
+					id: "2AD42D947CA6F6B1"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "1C0C25D0AAD52EE5"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Trens Create com horários e descarga automática"
+			tasks: [
+				{
+					id: "2041F864495B9776"
+					title: "[Checklist manual] Minha rede ferroviária opera automaticamente entre dois terminais."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 4 · Rede Ferroviária Intercontinental"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5EC7C59ACD3F348B"]
+			description: [
+				"Objetivo opcional: construa e teste em movimento uma frota com aeronave (Aeronautics), embarcação (High Seas) e submarino (Deep Seas) com hangar e doca."
+				"Dica: use os cascos da biblioteca de schematics e siga as instruções de Super Glue, lastro, controle e combustível em 'Ascension - Plantas.txt'."
+				"Segurança: faça testes em área aberta, sempre com reserva de combustível e oxigênio."
+			]
+			icon: { id: "aeronautics:white_envelope" }
+			id: "1052DE5654B9FCF6"
+			optional: true
+			rewards: [
+				{
+					id: "5D5D3A45409E2D0E"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "2BE046E65B8B09AD"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aeronautics, High Seas e Deep Seas integrados"
+			tasks: [
+				{
+					id: "3B27EC66A7C4B86C"
+					title: "[Checklist manual] Montei, pilotei e atraquei com segurança veículos aéreos e navais."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 5 · Frota Aérea e Naval"
+			x: 10.0d
+			y: 2.1d
+		}
+		{
+			dependencies: ["5EC7C59ACD3F348B"]
+			description: [
+				"Objetivo opcional: construa uma base seca no fundo do oceano com doca para submarino, difusor de oxigênio (create_submarine:oxygene_diffuser) e rota de emergência."
+				"Dica: a Fase 14 adiciona uma rota mágica opcional para ascension:abyssal_catalyst (Ars + Botania + oceano) além da rota tecnológica e do loot marinho."
+				"Exploração: visite Atlantis (ascension:submerged_atlantis_district) e traga relíquias para decorar sua estação."
+			]
+			icon: { id: "create_submarine:oxygene_diffuser" }
+			id: "46712E11964B40D5"
+			optional: true
+			rewards: [
+				{
+					id: "27F7AACA7C4CF994"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "60A5E2CAC0BE5C12"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Engenharia submarina em águas profundas"
+			tasks: [
+				{
+					id: "1E7EBF263099BE82"
+					title: "[Checklist manual] Construí uma base abissal selada com acesso seguro por submarino."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 6 · Base Abissal Pressurizada"
+			x: 7.5d
+			y: 2.1d
+		}
+		{
+			dependencies: ["5EC7C59ACD3F348B"]
+			description: [
+				"Objetivo opcional: mantenha uma base pressurizada na Lua, Marte ou planeta exterior com Oxygen Distributor, energia estável e automação pós-descoberta."
+				"Pós-descoberta: Desh (Lua), Ostrum (Marte) e Calorite (Era VIII com Quantum Core) só podem ser automatizados depois que você obtiver amostras/recursos reais."
+				"Retorno: mantenha sempre uma Waystone ou foguete abastecido na plataforma de lançamento."
+			]
+			icon: { id: "ad_astra:oxygen_distributor" }
+			id: "2A6B3CE9F9A7A1F7"
+			optional: true
+			rewards: [
+				{
+					id: "4636F9A2164D76A6"
+					xp: 220
+					type: "xp"
+				}
+				{
+					id: "7D7DBE246D077787"
+					table_id: 2295478896320405159L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Oxigênio, energia e logística fora da Terra"
+			tasks: [
+				{
+					id: "7D9028A88565C6EC"
+					title: "[Checklist manual] Minha colônia espacial é autossustentável em oxigênio e energia."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 7 · Colônia Espacial Autossustentável"
+			x: 5.0d
+			y: 2.1d
+		}
+		{
+			dependencies: [
+				"74D7D09979C97DBB"
+				"2A6B3CE9F9A7A1F7"
+			]
+			description: [
+				"Objetivo opcional máximo: conclua uma das duas rotas finais (Draconic Chaotic ou Re:Avaritia Infinity), teste a Fusão Orbital (8M FE) e forje o Núcleo de Ascensão."
+				"Dica: o Chaos Shard e a fusão orbital (ascension:orbital_fusion) recompensam infraestrutura sólida; nenhum dos 8 megaprojetos é obrigatório para concluir a campanha."
+				"Parabéns por explorar cada camada do Project Ascension!"
+			]
+			icon: { id: "draconicevolution:chaos_shard" }
+			id: "44126304CA3B32A8"
+			optional: true
+			rewards: [
+				{
+					id: "612091205067BF54"
+					xp: 350
+					type: "xp"
+				}
+				{
+					id: "2F910EC3E065BCDB"
+					table_id: 2295478896320405159L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Chaos Guardian, Fusão Orbital e Núcleo de Ascensão"
+			tasks: [
+				{
+					id: "78E9BCE648627CCA"
+					title: "[Checklist manual] Concluí o Desafio Cósmico e obtive o Núcleo de Ascensão!"
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 8 · Desafio Cósmico"
+			x: 2.5d
+			y: 2.1d
+		}
+	]
+	subtitle: ["Cadeias cruzadas da Fase 14 e os 8 grandes desafios pós-campanha (100% opcionais)"]
+	title: "Endgame · Integração & Megaprojetos Opcionais"
+}

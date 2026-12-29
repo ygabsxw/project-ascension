@@ -1,5 +1,36 @@
 # Estado do desenvolvimento
 
+## 29/12/2026 — Fase 14 · Integração de receitas, eras e balanceamento · 0.9.0
+
+**Implementação da fase 14 concluída localmente (sem commit/push automático e sem iniciar a fase 15).** Base `0.8.0` e Fases 9–13 integralmente preservadas: `pack/lock.json` intocado (`352/353/351` nos perfis principais + `cosmonautics`), `10` eras, `14` itens `ascension:*`, `46` receitas base, `orbital_fusion.json`, `42` valores positivos de EMC, `43` estruturas / `36` schematics e todas as `592` quests / `69` capítulos / `14` links / `7` tabelas anteriores (`dist/p14/baseline/` e `dist/p14/baseline_quest_ids.json`). Detalhes completos em [docs/phase14-progression-balancing.md](../docs/phase14-progression-balancing.md).
+
+### Entrega e decisões técnicas
+
+- **Política de eras, EMC e unificação:** `pack/progression/eras.json` atualizado para `version: "0.9.0"`; `ad_astra_giselle_addon:gravity_normalizer` gateado na Era VIII; **+4 exclusões explícitas de EMC** (`93 → 97`, `139` entradas em `pack/config/ProjectE/custom_emc.json`, `42` valores positivos preservados): `gravity_normalizer`, `mechanical_extruder`, `mechanical_brass_extruder` e `nethersteel_ingot`. `pack/config/almostunified/unification/materials.json` mantém as 10 prioridades originais e acrescenta `ad_astra` e `bigreactors`.
+- **Auditoria anti-exploit e compatibilidade:**
+  - `adastraplanets`: 23/23 `laser_drill_ore` já restringem `dimension_filter.whitelist` ao planeta real (`0` no Overworld/vazio); 23/23 `productivebees:bee_conversion` exigem `c:storage_blocks/<metal>`.
+  - `projecte:tome`: já desabilitado por `craftableTome = false` em `common.toml` e com trava dupla via `event.remove({ output: "projecte:tome" })`.
+  - **`reliquary:alkahestry_tome`:** identificadas e removidas **3 receitas de duplicação abusiva/loop EMC positivo**: `diamond` (`+100%` EMC via redstone), `emerald` (`+700%` EMC via redstone) e `nether_star` (duplicação de boss drop).
+  - Mappers recursivos do ProjectE e limites de aceleração (`timePedBonus = 2`, `justdirethings` `minimum_machine_tick_speed = 4`, `industrialforegoingsouls` `ACCELERATION_TICK = 2`) conferidos e preservados.
+- **Cadeias cruzadas ([03_ascension_phase14_integration.js](../pack/kubejs/server_scripts/03_ascension_phase14_integration.js) + datapack):**
+  - Unificação de fluidos `ad_astra:oil` e `ad_astra:fuel` (Oritech, MI, PneumaticCraft, TFMG, Diesel Generators) e 2 receitas `ad_astra:refining` 1:1 (`p14_refine_diesel_to_fuel.json` e `p14_refine_gasoline_to_fuel.json`, `5 mB → 5 mB`, `30 FE`).
+  - `8` receitas `ascension:p14_*`: químicos AE2↔Mekanism (`appmek:chemical_storage_cell_4k`), ponte Create+Mekanism+AE2 (`digital_processor`), genética industrial (`plaster_and_bandage` `8x`, `empty_syringe` `6x`, `dna_extractor`), magia alternativa opcional (`abyssal_catalyst`), fallback pesquisável Era V (`ancient_telemetry_chip`) e automação pós-descoberta Era VIII (`4x calorite_ingot` preservando `quantum_core`).
+- **Quests e auditoria:** novo capítulo opcional PT-BR `endgame_megaprojetos_integracao.snbt` ([p14_endgame_integration.py](../tools/questbook_data/p14_endgame_integration.py)) com guia da Fase 14 e os 8 megaprojetos opcionais (`[Checklist manual]`, recompensas apenas de tabelas utilitárias existentes) → **`9` grupos (`10` runtime), `70` capítulos, `601` quests acíclicas, `14` links e `7` tabelas**. [tools/audit_progression.py](../tools/audit_progression.py) endurecido para validar `03_ascension_phase14_integration.js`, `pack/kubejs/data/ascension/recipe/*.json` e o baseline `dist/p14/baseline_quest_ids.json`.
+
+### Evidências desta rodada
+
+- **Auditorias e pacotes:** `generate_progression.py`, `generate_questbook.py`, `audit_progression.py` (`0` erros, `601` quests, `97` exclusões EMC, `3` JSONs datapack), `audit_structures.py` (`0` erros, `43` tipos / `168` templates / `36` schematics) e `tests/release.py` (`OK: perfis principais e laboratório reproduzíveis, separação cliente/servidor e backup`).
+- **Servidor dedicado isolado (`dist/p14/server_final.log`, `exit 0`):** `Done (41.683s)`, **`Loaded 4/4 KubeJS server scripts in 0.022 s with 0 errors and 0 warnings`**, **`Added 55 recipes, removed 17 recipes, modified 14 recipes, with 0 failed recipes`**, `Loaded 9 datapack stage definitions`, **`FTB Quests: Loaded 10 chapter groups, 70 chapters, 601 quests, 7 reward tables`**, `spark tps` `20.0, 20.0, 20.0, 20.0, 20.0` (CPU processo `16%`).
+- **Reabertura (`dist/p14/server_reopen.log`, `exit 0`):** `Done (14.752s)`, `4/4` scripts KubeJS com `0` erros/warnings, `55` adicionadas / `17` removidas / `0` falhas, `70` capítulos / `601` quests, `spark tps` `20.0, 20.0, 20.0, 20.0, 20.0` (CPU processo `19%`).
+
+### Pendências e próximas três ações (Fase 15)
+
+- **Testes manuais pendentes:** fusão orbital real (`8M FE` + 8 injetores), autocrafting com `keepIngredient` em sobrevivência, validação visual das novas receitas na `ad_astra:fuel_refinery`/JEI, inspeção GUI do capítulo de megaprojetos e teste cooperativo com duas contas. Observação menor: `ProjectE/mapping.toml` gera aviso `is not correct. Correcting` no servidor porque `Ice and Fire CE` injeta `IceAndFireDragonForgeMapper` dentro de `Crafting-Mapper` (que permanece `enabled = false`).
+- **Próximas 3 ações (iniciar em nova sessão para Fase 15):**
+  1. Executar otimização, profiling de RAM/JEI/FPS nos três perfis (`core`, `visual` com DH+SSRD, `fallback`) no Apple M5 e ajustar `ProjectE/mapping.toml` se desejado para silenciar o aviso de `IceAndFireDragonForgeMapper`.
+  2. Realizar bateria de QA multiplayer (2 contas: equipe, claims, Lootr, reconexão, backup/restauração) e smoke tests de sobrevivência da campanha.
+  3. Atualizar `README.md`, `SERVIDOR.md`, `CHANGELOG.md`, `MODLIST.md`/`lista-de-mods.md`, guia de migração e gerar a candidata final `0.9.0` revisada.
+
 ## 29/12/2026 — Fase 13 · Veículos e espaço · 0.9.0
 
 **Implementação da fase 13 concluída. Validação de servidor aprovada e testes interativos detalhados abaixo.**
