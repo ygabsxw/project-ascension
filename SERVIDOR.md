@@ -1,0 +1,25 @@
+# Project Ascension 0.8.0 · Servidor dedicado
+
+Use o ZIP de servidor do perfil escolhido. Clientes core e visual usam os mesmos 217 mods de servidor. Para fallback, todos devem trocar juntos (216 mods sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação.
+
+## Primeira instalação
+
+1. Confira o SHA-256 do ZIP pelo arquivo SHA256 do perfil. Extraia em uma pasta nova e curta, como `C:\Ascension`. Abra um terminal nela. Confira `java -version` e `python3 --version`. No Windows, substitua `python3` por `py -3`.
+2. Execute `python3 tools/install_server.py` com internet. O instalador baixa e confere os mods, depois instala o NeoForge. Em caso de falha, repita. Se a origem negar um arquivo, procure o projeto e o ID exatos em `server-lock.json`, obtenha o arquivo pelo canal oficial e coloque-o em `mods/` com o nome indicado. O instalador NeoForge fica em `downloads/`. Confira com `python3 tools/install_server.py --verify`. Essa verificação offline cobre os mods e o instalador. Um arquivo divergente deve ser separado e investigado antes de tentar novamente.
+3. Em `user_jvm_args.txt`, comece com `-Xms2G` e `-Xmx7G`, uma opção por linha. Em máquina com 16 GB, use solo ou hospede em outro computador se também for jogar. Execute `sh run.sh nogui` no macOS/Linux ou `.\run.bat nogui` no Windows. Leia a [EULA](https://aka.ms/MinecraftEULA). Apenas se aceitar, ajuste o arquivo gerado `eula.txt` para `eula=true` e repita o comando.
+4. Aguarde `Done`. No console, use `whitelist add NomeDoJogador` para cada participante. Conecte em Multijogador com `127.0.0.1:25565` na mesma máquina. Use `list` para conferir a sessão e `stop` para salvar e encerrar.
+
+## Cooperativo
+
+O padrão é local, com autenticação online, lista de acesso obrigatória, quatro vagas, PvP desligado, visão 8 e simulação 5. Para rede privada, com o servidor parado, troque `server-ip=127.0.0.1` pelo endereço da interface privada da máquina e limite o acesso à rede dos convidados. Mantenha autenticação e lista de acesso. Não é necessário publicar o servidor.
+
+Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no mapa de FTB Chunks. Os limites base são 150 chunks protegidos e 12 mantidos ativos. Force apenas os essenciais. Experimente controle e desmontagem de um veículo dentro e fora da área protegida com um colega antes de confiar cargas valiosas. Verifique uma recompensa de era com os dois presentes, reconecte e confira o livro. O progresso também pode ser feito solo.
+
+## Backup, recuperação e atualização
+
+- Use o nome padrão `world`. Pare com `stop` e aguarde o processo terminar. Execute `python3 tools/backup.py save . ../ascension-01.zip`. Use um nome novo a cada sessão importante e antes de atualizações. Mantenha pelo menos três cópias recentes e uma externa. Guarde também o ZIP de instalação da versão correspondente.
+- O backup inclui mundo, dimensões, sublevels, dados FTB, configurações, KubeJS, permissões e lock quando presente. Mantenha-o privado. Mods, bibliotecas, credenciais e aceite da EULA ficam de fora. O bloqueio do mundo é uma proteção adicional. Faça backup apenas com o jogo parado.
+- Teste em pasta inexistente com `python3 tools/backup.py restore ../recuperacao ../ascension-01.zip`. Copie para ela a pasta `tools` do ZIP da mesma versão e o `server-lock.json` original se ausente. Entre nessa pasta e repita a instalação. Confira o endereço privado e a whitelist antes de iniciar. Verifique inventário, equipe, era, veículo e dimensões. Preserve a instância anterior.
+- Para atualizar, instale a nova versão separadamente e copie apenas o mundo restaurado para ela antes do primeiro início. Revise regras locais e permissões, mantendo as receitas e configurações novas. Valide antes de migrar. Para voltar, use a cópia intacta e a versão anterior. Não abra um mundo atualizado em versão antiga.
+
+Se faltar memória, reduza distâncias e chunks ativos. Em erro de conexão compare os perfis e os mods comuns. Em falha de carregamento, guarde `logs/latest.log` e o relatório de crash, removendo dados pessoais antes de compartilhar. Evite recarregar dados com jogadores ativos.

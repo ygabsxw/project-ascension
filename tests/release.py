@@ -1,0 +1,90 @@
+"""Offline release checks. Run with python3 tests/release.py from the project."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import tomllib
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import backup
+import pack
+
+
+def check_profiles():
+    lock = pack.load_lock()
+    servers = {}
+    for profile in pack.PROFILES:
+        selected = pack.select_profile(lock, profile)
+        pack.build(selected, profile)
+        checksum = pack.DIST / f"SHA256-{profile}.txt"
+        first = checksum.read_bytes()
+        pack.build(selected, profile)
+        assert first == checksum.read_bytes(), "Build não determinístico"
+        for row in first.decode().splitlines():
+            digest, name = row.split("  ")
+            assert hashlib.sha256((pack.DIST / name).read_bytes()).hexdigest() == digest
+        base = pack.DIST / f"project-ascension-{selected['version']}"
+        with ZipFile(str(base) + ".mrpack") as client, ZipFile(str(base) + "-server.zip") as server:
+            for bundle in [server, client]:
+                names = bundle.namelist()
+                assert len(set(names)) == len(names) and bundle.testzip() is None
+                assert not any(n.endswith((".jar", "eula.txt", ".log")) or "99_phase" in n for n in names)
+            index = json.loads(client.read("modrinth.index.json"))
+            assert index["versionId"] == selected["version"]
+            assert index["dependencies"] == {k: lock["platform"][k] for k in ("minecraft", "neoforge")}
+            mods = {"mods/" + m["filename"]: m for m in pack.files_for(selected, "client")}
+            assert len(index["files"]) == len(mods)
+            for entry in index["files"]:
+                mod = mods.pop(entry["path"])
+                assert entry["hashes"] == mod["hashes"] and entry["fileSize"] == mod["size"]
+                assert entry["downloads"] == [mod["url"]]
+                for side in pack.SIDES:
+                    assert entry["env"][side] == ("required" if side in mod["sides"] else "unsupported")
+            servers[profile] = json.loads(server.read("server-lock.json"))["mods"]
+            assert servers[profile] == pack.files_for(selected, "server")
+            assert not any(n.startswith(("kubejs/client_scripts/", "schematics/")) for n in server.namelist())
+            dh = "overrides/config/DistantHorizons.toml"
+            assert (dh in client.namelist()) == (profile == "visual")
+            assert "config/DistantHorizons.toml" not in server.namelist()
+            if profile == "visual":
+                cfg = tomllib.loads(client.read(dh).decode())
+                assert cfg["common"]["worldGenerator"]["generatorPlan"] == "DISABLED"
+                assert cfg["client"]["advanced"]["graphics"]["quality"]["lodChunkRenderDistanceRadius"] == 64
+            for side, bundle, prefix in (("server", server, ""), ("client", client, "overrides/")):
+                for source, rel in pack.overrides(profile, side):
+                    assert bundle.read(prefix + rel.as_posix()) == source.read_bytes()
+                assert (prefix + "config/ssrd-common.toml" in bundle.namelist()) == (profile != "fallback")
+            props = dict(line.split("=", 1) for line in server.read("server.properties").decode().splitlines())
+            assert props["online-mode"] == props["white-list"] == props["enforce-whitelist"] == "true"
+            assert props["server-ip"] == "127.0.0.1" and props["pvp"] == "false"
+    assert servers["core"] == servers["visual"]
+    assert servers["fallback"] == [m for m in servers["core"] if m["project_id"] != pack.SSRD]
+
+
+def check_backup():
+    with TemporaryDirectory() as folder:
+        base = Path(folder).resolve()
+        source, restored, archive = base / "source", base / "copy", base / "test.zip"
+        (source / "world/sublevels").mkdir(parents=True)
+        (source / "world/level.dat").write_bytes(b"level")
+        (source / "server.properties").write_text("level-name=world\n")
+        backup.save(source, archive)
+        backup.restore(restored, archive)
+        assert (restored / "world/sublevels").is_dir()
+        assert (restored / "world/level.dat").read_bytes() == b"level"
+        assert not (restored / "world/session.lock").exists()
+        for operation, target in ((backup.save, source), (backup.restore, restored)):
+            try:
+                operation(target, archive)
+            except FileExistsError:
+                continue
+            raise AssertionError("Destino existente reutilizado")
+
+
+if __name__ == "__main__":
+    check_profiles()
+    check_backup()
+    print("OK: três perfis reproduzíveis, separação cliente/servidor e backup")

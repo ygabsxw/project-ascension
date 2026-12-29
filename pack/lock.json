@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Project Ascension",
-  "version": "0.7.0-core",
-  "summary": "Fase 7 — EMC seletivo, fusão orbital e duas rotas para o Núcleo da Ascensão.",
+  "version": "0.8.0-core",
+  "summary": "Project Ascension 0.8.0 — dez eras, 185 missões PT-BR e duas rotas finais.",
   "platform": {
     "minecraft": "1.21.1",
     "loader": "neoforge",

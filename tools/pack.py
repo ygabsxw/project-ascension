@@ -189,12 +189,19 @@ def configs(profile):
         yield path, rel
 
 
-def kubejs_files():
-    yield from iter_tree(PACK / "kubejs")
-
-
-def schematic_files():
-    yield from iter_tree(PACK / "schematics")
+def overrides(profile, side):
+    for source, rel in configs(profile):
+        yield source, Path("config") / rel
+    for source, rel in iter_tree(PACK / "kubejs"):
+        if side == "server" and rel.parts[0] == "client_scripts":
+            continue
+        yield source, Path("kubejs") / rel
+    if side == "client":
+        for source, rel in iter_tree(PACK / "schematics"):
+            yield source, Path("schematics") / rel
+        yield from iter_tree(PACK / "client-overrides" / profile)
+    else:
+        yield from iter_tree(PACK / "server-overrides")
 
 
 def local_folder(folder):
@@ -216,7 +223,7 @@ def download(artifact, path):
     if path.exists() or path.is_symlink():
         verify_file(artifact, path)
         return
-    request = Request(artifact["url"], headers={"User-Agent": "Project-Ascension/0.1.0 (local pack)"})
+    request = Request(artifact["url"], headers={"User-Agent": "Project-Ascension/0.8.0 (local pack)"})
     stream = NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False)
     temporary = Path(stream.name)
     try:
@@ -235,8 +242,8 @@ def files_for(lock, side):
     return [mod for mod in lock["mods"] if side in mod["sides"]]
 
 
-def inspect_instance(lock, side, prepare, profile):
-    local = DIST / profile
+def inspect_instance(lock, side, prepare, profile, versioned=False):
+    local = DIST / (lock["version"] if versioned else profile)
     mods_dir = local_folder(local / side / "mods")
     mods = files_for(lock, side)
     expected = {mod["filename"] for mod in mods}
@@ -248,56 +255,40 @@ def inspect_instance(lock, side, prepare, profile):
     for mod in mods:
         path = mods_dir / mod["filename"]
         if prepare:
+            cached = DIST / profile / side / "mods" / mod["filename"]
+            if versioned and not path.exists() and cached.is_file():
+                verify_file(mod, cached)
+                with cached.open("rb") as source, path.open("xb") as target:
+                    shutil.copyfileobj(source, target)
             download(mod, path)
         else:
             verify_file(mod, path)
-    config_dir = local_folder(mods_dir.parent / "config")
-    for source, rel in configs(profile):
-        destination = config_dir / rel
-        require(not destination.is_symlink(), f"Configuração redirecionada: {destination}")
+    for source, rel in overrides(profile, side):
+        destination = mods_dir.parent / rel
+        require(destination.resolve() == destination, f"Arquivo redirecionado: {destination}")
         if prepare and not destination.exists():
             destination.parent.mkdir(parents=True, exist_ok=True)
             with destination.open("xb") as stream:
                 stream.write(source.read_bytes())
-        require(destination.is_file(), f"Configuração ausente: {destination}")
-    kubejs_list = list(kubejs_files())
-    if kubejs_list:
-        kubejs_dir = local_folder(mods_dir.parent / "kubejs")
-        for source, rel in kubejs_list:
-            destination = kubejs_dir / rel
-            require(not destination.is_symlink(), f"Script redirecionado: {destination}")
-            if prepare and not destination.exists():
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                with destination.open("xb") as stream:
-                    stream.write(source.read_bytes())
-            require(destination.is_file(), f"Script ausente: {destination}")
-    if side == "client":
-        schematics_list = list(schematic_files())
-        if schematics_list:
-            schematics_dir = local_folder(mods_dir.parent / "schematics")
-            for source, rel in schematics_list:
-                destination = schematics_dir / rel
-                require(not destination.is_symlink(), f"Schematic redirecionado: {destination}")
-                if prepare and not destination.exists():
-                    destination.parent.mkdir(parents=True, exist_ok=True)
-                    with destination.open("xb") as stream:
-                        stream.write(source.read_bytes())
-                require(destination.is_file(), f"Schematic ausente: {destination}")
+        require(destination.is_file(), f"Arquivo ausente: {destination}")
+        if rel.parts[0] in ("kubejs", "schematics"):
+            require(destination.read_bytes() == source.read_bytes(), f"Arquivo desatualizado: {rel}")
     if side == "server":
         installer = lock["platform"]["installer"]
         path = local_folder(local / "downloads") / installer["filename"]
         if prepare:
             download(installer, path)
-            props = mods_dir.parent / "server.properties"
-            require(not props.is_symlink(), f"Configuração redirecionada: {props}")
-            try:
-                with props.open("xb") as stream:
-                    stream.write((PACK / "server-overrides" / props.name).read_bytes())
-            except FileExistsError:
-                pass
         else:
             verify_file(installer, path)
     print(f"{side}: {len(mods)} JAR(s) de mod validado(s) em {mods_dir.parent.relative_to(ROOT)}")
+
+
+def zip_entry(name):
+    # Keep the same origin and permissions in ZIP headers on Windows and Unix.
+    entry = ZipInfo(name)
+    entry.create_system = 3
+    entry.external_attr = 0o100644 << 16
+    return entry
 
 
 def build(lock, profile):
@@ -325,20 +316,28 @@ def build(lock, profile):
     }
     archive = DIST / f"project-ascension-{lock['version']}.mrpack"
     server_lock = DIST / f"server-lock-{profile}.json"
-    for path in (archive, server_lock):
+    server = DIST / f"project-ascension-{lock['version']}-server.zip"
+    checksums = DIST / f"SHA256-{profile}.txt"
+    for path in (archive, server_lock, server, checksums):
         require(not path.is_symlink(), f"Saída redirecionada: {path}")
     with ZipFile(archive, "w") as bundle:
-        bundle.writestr(ZipInfo("modrinth.index.json"), describe(index))
-        for source, rel in configs(profile):
-            bundle.writestr(ZipInfo(f"overrides/config/{rel.as_posix()}"), source.read_bytes())
-        for source, rel in kubejs_files():
-            bundle.writestr(ZipInfo(f"overrides/kubejs/{rel.as_posix()}"), source.read_bytes())
-        for source, rel in schematic_files():
-            bundle.writestr(ZipInfo(f"overrides/schematics/{rel.as_posix()}"), source.read_bytes())
+        bundle.writestr(zip_entry("modrinth.index.json"), describe(index))
+        for source, rel in overrides(profile, "client"):
+            bundle.writestr(zip_entry(f"overrides/{rel.as_posix()}"), source.read_bytes())
         props = PACK / "server-overrides" / "server.properties"
-        bundle.writestr(ZipInfo("server-overrides/server.properties"), props.read_bytes())
-    server_lock.write_text(describe({**lock, "mods": files_for(lock, "server")}), encoding="utf-8")
-    print(f"Exportados {archive.relative_to(ROOT)} e {server_lock.relative_to(ROOT)}")
+        bundle.writestr(zip_entry("server-overrides/server.properties"), props.read_bytes())
+    server_lock.write_bytes(describe({**lock, "mods": files_for(lock, "server")}).encode())
+    with ZipFile(server, "w") as bundle:
+        bundle.writestr(zip_entry("server-lock.json"), server_lock.read_bytes())
+        for source, rel in overrides(profile, "server"):
+            bundle.writestr(zip_entry(rel.as_posix()), source.read_bytes())
+        for name in ("tools/install_server.py", "tools/pack.py", "tools/backup.py",
+                     "SERVIDOR.md", "CHANGELOG.md"):
+            bundle.writestr(zip_entry(name), (ROOT / name).read_bytes())
+    lines = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}"
+             for path in (archive, server, server_lock)]
+    checksums.write_bytes(("\n".join(lines) + "\n").encode())
+    print(f"Exportados {archive.name}, {server.name}, {server_lock.name} e {checksums.name}")
 
 
 def main():
@@ -346,13 +345,15 @@ def main():
     parser.add_argument("--profile", choices=PROFILES, default="core")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="Valida catálogo e lock sem rede")
-    commands.add_parser("build", help="Gera .mrpack e lock de servidor sem rede")
+    commands.add_parser("build", help="Gera cliente, servidor, lock e checksums sem rede")
     for command, help_text in (
         ("prepare", "Prepara uma instância isolada a partir do lock"),
         ("verify", "Confere os arquivos de uma instância sem rede"),
     ):
         subparser = commands.add_parser(command, help=help_text)
         subparser.add_argument("side", choices=SIDES + ("both",))
+        subparser.add_argument("--versioned", action="store_true",
+                               help="Usa dist/<versão>-<perfil> para preservar instâncias anteriores")
     args = parser.parse_args()
 
     try:
@@ -363,7 +364,8 @@ def main():
             build(lock, args.profile)
         else:
             for side in SIDES if args.side == "both" else (args.side,):
-                inspect_instance(lock, side, prepare=args.command == "prepare", profile=args.profile)
+                inspect_instance(lock, side, prepare=args.command == "prepare",
+                                 profile=args.profile, versioned=args.versioned)
     except (KeyError, TypeError, ValueError, OSError) as error:
         parser.exit(1, f"Erro: {error}\n")
 

@@ -1,0 +1,11 @@
+_version = 6
+
+[common.worldGenerator]
+generatorPlan = "DISABLED"
+
+[client.advanced.graphics.quality]
+lodChunkRenderDistanceRadius = 64
+
+[client.advanced.autoUpdater]
+enableAutoUpdater = false
+enableSilentUpdates = false
