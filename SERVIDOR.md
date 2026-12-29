@@ -1,6 +1,6 @@
 # Project Ascension 0.9.0 · Servidor dedicado
 
-Use o ZIP de servidor do perfil escolhido. Clientes core e visual usam os mesmos **313 mods** de servidor. Para fallback, todos devem trocar juntos (**312 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação.
+Use o ZIP de servidor do perfil escolhido. Clientes `core` e `visual` usam os mesmos **328 mods** de servidor. Para `fallback`, todos devem trocar juntos (**327 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
 
 ## Primeira instalação
 

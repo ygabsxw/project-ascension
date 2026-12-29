@@ -35,7 +35,7 @@ def check_profiles():
             index = json.loads(client.read("modrinth.index.json"))
             assert index["versionId"] == selected["version"]
             assert index["dependencies"] == {k: lock["platform"][k] for k in ("minecraft", "neoforge")}
-            mods = {"mods/" + m["filename"]: m for m in pack.files_for(selected, "client")}
+            mods = {"mods/" + m["filename"]: m for m in selected["mods"]}
             assert len(index["files"]) == len(mods)
             for entry in index["files"]:
                 mod = mods.pop(entry["path"])

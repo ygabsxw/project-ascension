@@ -10258,6 +10258,190 @@
           "dependency_type": "required"
         }
       ]
+    },
+    {
+      "project_id": "Wnxd13zP",
+      "version_id": "jo7lDoK4",
+      "file_id": "jo7lDoK4",
+      "version": "19.0.0.1",
+      "filename": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "url": "https://cdn.modrinth.com/data/Wnxd13zP/versions/jo7lDoK4/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "size": 18382,
+      "hashes": {
+        "sha512": "314d8d8e640d73041f27e0f3f2cad7aad8b4c77dbd7fb31700ef7760362261f77085eed5289555c725d99c3f47a114e7290cd608f39c9f0f12ef74958463bdcc",
+        "sha1": "fa2576297c7bd12b28aa7070e8141792bd66da4c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "fALzjamp",
+      "version_id": "LuFhm4eU",
+      "file_id": "LuFhm4eU",
+      "version": "1.4.23",
+      "filename": "Chunky-NeoForge-1.4.23.jar",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/LuFhm4eU/Chunky-NeoForge-1.4.23.jar",
+      "size": 340572,
+      "hashes": {
+        "sha512": "2db769dd723f243a21e1881e7c9f825e9c193da6f2bed454b70cb6fa9e51c57f63fdcf017c0657bbd26f7bba30815413e27c74d3c7be0783390a96ee9baa4bf7",
+        "sha1": "ab0c74743a653020fe2dfc4986b43e893947f3e9"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "DSVgwcji",
+      "version_id": "dGNP90t0",
+      "file_id": "dGNP90t0",
+      "version": "0.5.3",
+      "filename": "AI-Improvements-1.21-0.5.3.jar",
+      "url": "https://cdn.modrinth.com/data/DSVgwcji/versions/dGNP90t0/AI-Improvements-1.21-0.5.3.jar",
+      "size": 28984,
+      "hashes": {
+        "sha512": "ded870e90953ea915d24ac4c81799b95b321dda39936cd4cd620302b48882141fa3b9f1af658bdc6c25dc48de003223b91f3669b69efcc92c8666a3983f0fccc",
+        "sha1": "b4a8e11384454bcc341043b251db7fb5afdfdf45"
+      },
+      "sides": [
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "LQ3K71Q1",
+      "version_id": "T238FZpQ",
+      "file_id": "T238FZpQ",
+      "version": "3.11.4",
+      "filename": "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/T238FZpQ/dynamic-fps-3.11.4%2Bminecraft-1.21.0-neoforge.jar",
+      "size": 220193,
+      "hashes": {
+        "sha512": "8eb18a280b265e598540306275b51a165836f4b14c6c703b6ced11fcac50bfab439e4deb69e222f62614a9f15fa0ef58e5bd84e20e37ae57755d9c2f8b134057",
+        "sha1": "35b17e95b2b65930116ccc83e0cc358ac1bfcf9e"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "g96Z4WVZ",
+      "version_id": "W4WjnUi6",
+      "file_id": "W4WjnUi6",
+      "version": "3.0.3",
+      "filename": "BadOptimizations-3.0.3-1.20.6-1.21.8.jar",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/W4WjnUi6/BadOptimizations-3.0.3-1.20.6-1.21.8.jar",
+      "size": 122628,
+      "hashes": {
+        "sha512": "db597c8c0e33bc01b2bc5af5dfc6398fccc2ff1b63fe0c542f4a083e4a411a81c529b99e76f99f72a6fd6ea6842a0821764f657c983c999819844f0879b90687",
+        "sha1": "a0ed1398f7b6a276635bfdccdebc46789c28e9fb"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "9mtu0sUO",
+      "version_id": "vf74cTxe",
+      "file_id": "vf74cTxe",
+      "version": "v1.0.13-mc1.21.1-neoforge",
+      "filename": "fast-ip-ping-v1.0.13-mc1.21.1-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/9mtu0sUO/versions/vf74cTxe/fast-ip-ping-v1.0.13-mc1.21.1-neoforge.jar",
+      "size": 10412,
+      "hashes": {
+        "sha512": "1dec7b3d5d6cb424c57c42cd6bf050efcc230c5181949c5535ba36e34a6031421d71c2d44606036a9437d1ade588a7a1ae5011f7f82bb78f39e47f199219810a",
+        "sha1": "28c2356b5b95e3e1829234efc12f2b6b31581d4e"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "PtjYWJkn",
+      "version_id": "EFEzBx1v",
+      "file_id": "EFEzBx1v",
+      "version": "mc1.21.1-0.9.7+neoforge",
+      "filename": "sodium-extra-neoforge-0.9.7+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/EFEzBx1v/sodium-extra-neoforge-0.9.7%2Bmc1.21.1.jar",
+      "size": 483383,
+      "hashes": {
+        "sha512": "45234810328b42b9feb5aa4d86c40247d9e8ab1aeaee7aa5c541e0e0a77ca0731034649b7e2b6cd96f076220fb95f5f2d64e87c2e390edfa623570e0a342f6b6",
+        "sha1": "0aec371cd06c476d8983ef9111ef0ae6a35a2c71"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": [
+        {
+          "project_id": "AANobbMI",
+          "version_id": null,
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "Bh37bMuy",
+      "version_id": "j25gmOs5",
+      "file_id": "j25gmOs5",
+      "version": "mc1.21.1-2.2.9+neoforge",
+      "filename": "reeses-sodium-options-neoforge-2.2.9+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/j25gmOs5/reeses-sodium-options-neoforge-2.2.9%2Bmc1.21.1.jar",
+      "size": 266884,
+      "hashes": {
+        "sha512": "e0010f560e6afd4a6fe0ffcf82e3f7d853c4569e03dc7f6e1f78da9131b6c8f9066de3f980394b05f2bd5400f8ae8547641e0f357bd41d6fbbada4f99072c4b4",
+        "sha1": "baa73ea3ddfce10072d1a5f6aea91b23aa207e90"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": [
+        {
+          "project_id": "AANobbMI",
+          "version_id": null,
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
     }
   ]
 }

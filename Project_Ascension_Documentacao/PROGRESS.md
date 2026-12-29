@@ -1,5 +1,30 @@
 # Estado do desenvolvimento
 
+## 29/12/2026 — Fase 15 · Otimização, QA, multiplayer e release · 0.9.0 (candidata local)
+
+**Fase 15 concluída localmente (candidata `0.9.0`, não publicada e não declarada release estável final enquanto testes manuais interativos estiverem pendentes).** Sem commit/push automático e sem alterações em perfis pessoais. Todo o conteúdo das Fases 0–14 foi preservado (`353` mods anteriores com hashes inalterados, `10` eras, `14` itens `ascension:*`, `46` receitas base + `8` Fase 14 + `3` datapack, `42` EMC positivos / `97` exclusões, `43` estruturas / `168` templates / `36` schematics, `70` capítulos / `601` quests). Relatório completo em [docs/phase15-qa-release.md](../docs/phase15-qa-release.md).
+
+### Entrega e decisões técnicas
+
+- **+8 mods de otimização verificados** (`pack/lock.json`: `353 → 361` mods; `pack/catalog.json`: `420` entradas): **Clumps** `19.0.0.1` (`client+server`), **Chunky** `1.4.23` (`client+server`, pré-geração opcional), **AI Improvements** `0.5.3` (`server-only`, respeitando metadados da Modrinth), **Dynamic FPS** `3.11.4` (`client`), **BadOptimizations** `3.0.3` (`client`), **Fast IP Ping** `v1.0.13` (`client`), **Sodium Extra** `0.9.7` (`client`, exato para Sodium `0.8.15`) e **Reese's Sodium Options** `2.2.9` (`client`, exato para Sodium `0.8.15`).
+- **20 candidatos da Fase 15 avaliados e rejeitados/adiados** registrados em `pack/catalog.json` (sem duplicar `Lithium` ou `ImmediatelyFast`): `Embeddium`, `OptiFine`, `Rubidium`, `C2ME`, `More Culling`, `Alternate Current`, `FastSuite`, `FastWorkbench`, `FastFurnace`, `Noisium`, `ServerCore`, `Iris`, `Observable`, `Krypton`, `Connectivity`, `Debugify`, `Memory Leak Fix`, `Smooth Boot Reloaded`, `LazyDFU` e `Let Me Despawn`.
+- **Contagens finais dos 4 perfis:** `core` (`359` cliente / `328` servidor / `360` índice `.mrpack`), `visual` (`360/328/361`), `fallback` (`358/327/359`), `cosmonautics` (`21/19/21`). [tests/release.py](../tests/release.py) ajustado para validar mods `server-only` listados no `modrinth.index.json` com `env.client = "unsupported"`.
+- **Configuração ProjectE:** adicionada seção `[mappers.Crafting-Mapper.IceAndFireDragonForgeMapper]` com `enabled = false` em [mapping.toml](../pack/config/ProjectE/mapping.toml), eliminando o aviso `is not correct. Correcting` no boot do servidor.
+- **Documentação final atualizada:** [docs/phase15-qa-release.md](../docs/phase15-qa-release.md), [README.md](../README.md), [SERVIDOR.md](../SERVIDOR.md), [CHANGELOG.md](../CHANGELOG.md) e [docs/lista-de-mods.md](../docs/lista-de-mods.md).
+
+### Evidências desta rodada
+
+- **Validações offline:** `pack.py check` nos 4 perfis (`core`, `visual`, `fallback`, `cosmonautics`), `audit_progression.py` (`0` erros, `601` quests, `97` exclusões EMC), `audit_structures.py` (`0` erros, `43` tipos / `168` templates / `36` schematics) e `tests/release.py` (`OK: perfis principais e laboratório reproduzíveis, separação cliente/servidor e backup`).
+- **Servidor dedicado isolado (`dist/p15/server_final.log`, `328` JARs, `exit 0`):** `Done (34.769s)`, `AI-Improvements 0.5.3`, `Chunky 1.4.23` e `Clumps 19.0.0.1` carregados, `0` aviso em `ProjectE/mapping.toml`, `4/4` scripts KubeJS (`0` erros/warnings, `55` adicionadas / `17` removidas / `0` falhas), `9` estágios Chapters, `FTB Quests` (`10` grupos, `70` capítulos, `601` quests, `7` tabelas), `spark tps` **`20.0, 20.0, 20.0, 20.0, 20.0`** (CPU processo `20%`).
+- **Backup e restauração real (`tools/backup.py`):** `save` (`dist/p15/world-backup-p15.zip`, `8,2 MB`) → `restore` em `dist/p15/server-restored` → boot (`dist/p15/server_restored.log`, `exit 0`): `Done (15.646s)`, `4/4` KubeJS `0` erros, `70` capítulos / `601` quests, `spark tps` **`20.0`**.
+- **Cliente gráfico isolado Apple M5 (`dist/p15/client_core.log`, `359` JARs, `-Xms2G -Xmx9G -XX:+UseStringDeduplication`, `exit 0`):** `GL info: Apple M5`, `7/7` novos mods cliente/comuns carregados (`Sodium Extra: 36 options available`, `BadOptimizations` auto-desativou caching de entidades com `twilightforest`), `KubeJS` startup `2/2` e client `2/2` (`0` erros/warnings), `Sound engine started` em `161,6s`, `alive_after_10s=True`, **`0` `OutOfMemoryError`, `0` `CrashReport`, `0` `FATAL`, `0` `MixinApplyError`**, `0` processos Java residuais.
+
+### Pendências manuais antes de declarar release estável
+
+1. Teste cooperativo com **2 contas reais** (FTB Teams, eras compartilhadas, reconexão, Lootr, permissões de veículos/AeroClaims, Simple Voice Chat UDP `24454`).
+2. Teste de **voo/navegação em movimento** atravessando chunks nos perfis `visual` (DH+SSRD), `core` e `fallback`.
+3. Teste em **Windows 16 GB (Legion i9/RTX 4070)**, importação gráfica no **Prism Launcher** e amostragem de campanha em sobrevivência (Fusão Orbital `8M FE`, `keepIngredient` em autocrafting, `ad_astra:fuel_refinery`, terreno das estruturas da Fase 12).
+
 ## 29/12/2026 — Fase 14 · Integração de receitas, eras e balanceamento · 0.9.0
 
 **Implementação da fase 14 concluída localmente (sem commit/push automático e sem iniciar a fase 15).** Base `0.8.0` e Fases 9–13 integralmente preservadas: `pack/lock.json` intocado (`352/353/351` nos perfis principais + `cosmonautics`), `10` eras, `14` itens `ascension:*`, `46` receitas base, `orbital_fusion.json`, `42` valores positivos de EMC, `43` estruturas / `36` schematics e todas as `592` quests / `69` capítulos / `14` links / `7` tabelas anteriores (`dist/p14/baseline/` e `dist/p14/baseline_quest_ids.json`). Detalhes completos em [docs/phase14-progression-balancing.md](../docs/phase14-progression-balancing.md).

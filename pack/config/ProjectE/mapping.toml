@@ -158,6 +158,11 @@ logFoundExploits = true
 			#Determines whether this Recipe Type Mapper is enabled.
 			enabled = true
 
+		#Recipe mapper for Ice and Fire DragonForge recipes
+		[mappers.Crafting-Mapper.IceAndFireDragonForgeMapper]
+			#Determines whether this Recipe Type Mapper is enabled.
+			enabled = false
+
 	#Set EMC=0 for everything in the c:raw_materials tag.
 	[mappers.Raw-Ore-Blacklist-Mapper]
 		#Determines whether this EMC Mapper is enabled.

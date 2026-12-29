@@ -4325,6 +4325,262 @@
       "status": "resolved",
       "reason": "Controle de voo e assistência de atitude sobre Sable.",
       "source": "https://modrinth.com/mod/IGVrnkhH"
+    },
+    {
+      "name": "Clumps",
+      "slug": "clumps",
+      "provider": "modrinth",
+      "project_id": "Wnxd13zP",
+      "mod_id": "clumps",
+      "license": "MIT",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 15 (otimização): agrupa orbes de XP reduzindo entidades em farms; MIT, baixo risco.",
+      "source": "https://modrinth.com/mod/clumps"
+    },
+    {
+      "name": "Chunky",
+      "slug": "chunky",
+      "provider": "modrinth",
+      "project_id": "fALzjamp",
+      "mod_id": "chunky",
+      "license": "GPL-3.0-only",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 15 (admin): pré-geração administrativa opcional de chunks com raio limitado e backup prévio; GPL-3.0.",
+      "source": "https://modrinth.com/mod/chunky"
+    },
+    {
+      "name": "AI Improvements: Performance Tuning",
+      "slug": "ai-improvements",
+      "provider": "modrinth",
+      "project_id": "DSVgwcji",
+      "mod_id": "aiimprovements",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 15 (otimização): otimiza tarefas de IA em ambos os lados (inclui servidor integrado solo); sem alterar comportamento de dinossauros/pets.",
+      "source": "https://modrinth.com/mod/ai-improvements"
+    },
+    {
+      "name": "Dynamic FPS",
+      "slug": "dynamic-fps",
+      "provider": "modrinth",
+      "project_id": "LQ3K71Q1",
+      "mod_id": "dynamic_fps",
+      "license": "MIT",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 15 (otimização cliente): reduz uso de GPU/CPU quando a janela está minimizada ou em segundo plano; MIT.",
+      "source": "https://modrinth.com/mod/dynamic-fps"
+    },
+    {
+      "name": "BadOptimizations",
+      "slug": "badoptimizations",
+      "provider": "modrinth",
+      "project_id": "g96Z4WVZ",
+      "mod_id": "badoptimizations",
+      "license": "ISC",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 15 (otimização cliente): micro-otimizações de renderização e cache de luz/entidades; ISC.",
+      "source": "https://modrinth.com/mod/badoptimizations"
+    },
+    {
+      "name": "Fast IP Ping",
+      "slug": "fast-ip-ping",
+      "provider": "modrinth",
+      "project_id": "9mtu0sUO",
+      "mod_id": "fastipping",
+      "license": "LGPL-3.0-only",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 15 (otimização cliente): evita stall de DNS ao listar servidores multiplayer; LGPL-3.0.",
+      "source": "https://modrinth.com/mod/fast-ip-ping"
+    },
+    {
+      "name": "Sodium Extra",
+      "slug": "sodium-extra",
+      "provider": "modrinth",
+      "project_id": "PtjYWJkn",
+      "mod_id": "sodium_extra",
+      "license": "LGPL-3.0-only",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 15 (config/perf cliente): controles extras de partículas e animações compatíveis exatamente com Sodium 0.8.15; LGPL-3.0.",
+      "source": "https://modrinth.com/mod/sodium-extra"
+    },
+    {
+      "name": "Reese's Sodium Options",
+      "slug": "reeses-sodium-options",
+      "provider": "modrinth",
+      "project_id": "Bh37bMuy",
+      "mod_id": "reeses_sodium_options",
+      "license": "MIT",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 15 (config cliente): menu pesquisável e organizado de opções do Sodium compatível exatamente com Sodium 0.8.15; MIT.",
+      "source": "https://modrinth.com/mod/reeses-sodium-options"
+    },
+    {
+      "name": "Embeddium",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Não empilhar com Sodium 0.8.15 (exigido por Create Deep Seas e SSRD).",
+      "slug": "embeddium",
+      "project_id": "p15-eval-embeddium"
+    },
+    {
+      "name": "OptiFine",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Proprietário e incompatível com Sodium, Flywheel, Sable e Distant Horizons.",
+      "slug": "optifine",
+      "project_id": "p15-eval-optifine"
+    },
+    {
+      "name": "Rubidium",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Descontinuado e incompatível com Sodium 0.8.15.",
+      "slug": "rubidium",
+      "project_id": "p15-eval-rubidium"
+    },
+    {
+      "name": "C2ME",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Experimental; risco de concorrência em worldgen com Sable/estruturas modulares/Ad Astra.",
+      "slug": "c2me",
+      "project_id": "p15-eval-c2me"
+    },
+    {
+      "name": "More Culling",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: risco de artefatos de oclusão com Copycats+, FramedBlocks, veículos Sable e vidros.",
+      "slug": "more-culling",
+      "project_id": "p15-eval-more-culling"
+    },
+    {
+      "name": "Alternate Current",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: pode alterar ordem de redstone em máquinas Create/contraptions.",
+      "slug": "alternate-current",
+      "project_id": "p15-eval-alternate-current"
+    },
+    {
+      "name": "FastSuite",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: redundante/risco de conflito com cache de receitas ModernFix + KubeJS.",
+      "slug": "fastsuite",
+      "project_id": "p15-eval-fastsuite"
+    },
+    {
+      "name": "FastWorkbench",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: risco de conflito com ModernFix + KubeJS + receitas customizadas.",
+      "slug": "fastworkbench",
+      "project_id": "p15-eval-fastworkbench"
+    },
+    {
+      "name": "FastFurnace",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: benefício marginal sobre ModernFix com risco de edge cases em recipes modded.",
+      "slug": "fastfurnace",
+      "project_id": "p15-eval-fastfurnace"
+    },
+    {
+      "name": "Noisium",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: otimizações de ruído de worldgen podem interferir em dimensões Ad Astra Planets/Undergarden.",
+      "slug": "noisium",
+      "project_id": "p15-eval-noisium"
+    },
+    {
+      "name": "ServerCore",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: altera spawn/ativação de entidades; validar somente com carga multiplayer real.",
+      "slug": "servercore",
+      "project_id": "p15-eval-servercore"
+    },
+    {
+      "name": "Iris",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado para perfil visual futuro: conflitos documentados com Aeronautics/SSRD/Metal/DH.",
+      "slug": "iris",
+      "project_id": "p15-eval-iris"
+    },
+    {
+      "name": "Observable",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: spark já cobre profiling de servidor e cliente sem adicionar dependência Kotlin extra.",
+      "slug": "observable",
+      "project_id": "p15-eval-observable"
+    },
+    {
+      "name": "Krypton",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Sem release oficial NeoForge 1.21.1; KryptonFNP existe como port não oficial omitido.",
+      "slug": "krypton",
+      "project_id": "p15-eval-krypton"
+    },
+    {
+      "name": "Connectivity",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Indisponível na Modrinth para 1.21.1 NeoForge; pode mascarar erros reais de rede.",
+      "slug": "connectivity",
+      "project_id": "p15-eval-connectivity"
+    },
+    {
+      "name": "Debugify",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Sem release oficial NeoForge 1.21.1 na Modrinth.",
+      "slug": "debugify",
+      "project_id": "p15-eval-debugify"
+    },
+    {
+      "name": "Memory Leak Fix",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Sem release oficial NeoForge 1.21.1 na Modrinth; ModernFix cobre parte dos caches.",
+      "slug": "memory-leak-fix",
+      "project_id": "p15-eval-memory-leak-fix"
+    },
+    {
+      "name": "Smooth Boot Reloaded",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Omitido: desnecessário com JVM Java 21 moderna e ModernFix.",
+      "slug": "smooth-boot-reloaded",
+      "project_id": "p15-eval-smooth-boot-reloaded"
+    },
+    {
+      "name": "LazyDFU",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Obsoleto em 1.21.1 (vanilla já faz compilação lazy de DFU).",
+      "slug": "lazydfu",
+      "project_id": "p15-eval-lazydfu"
+    },
+    {
+      "name": "Let Me Despawn",
+      "priority": "P2",
+      "status": "rejected",
+      "reason": "Fase 15: Adiado: exige lista manual estrita para não remover pets, dinossauros, NPCs e veículos.",
+      "slug": "let-me-despawn",
+      "project_id": "p15-eval-let-me-despawn"
     }
   ]
 }

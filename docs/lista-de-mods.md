@@ -418,3 +418,18 @@ O perfil experimental Cosmonautics tem um catálogo separado dos três perfis pr
 | Untamed Wilds | Fase 10: apenas port não oficial inicial; fauna coberta por Naturalist, Alex's Mobs, Ecologics, Critters and Companions e Friends&Foes. |
 | Unusual Prehistory 2 | Reserva beta; evitada duplicação de fósseis/dinossauros com Jurassic Reborn. |
 | YUNG's Better Caves | Fase 10: omitido para preservar o gerador de cavernas vanilla/Alex's Caves/Deeper & Darker sem risco de alteração drástica de worldgen. |
+
+## Fase 15 — Otimização e Administração (`+8` mods → `361` no lock)
+
+| Mod | Versão | Lado | Licença | Função |
+|---|---|---|---|---|
+| Clumps | `19.0.0.1` | client + server | MIT | Agrupa orbes de XP |
+| Chunky | `1.4.23` | client + server | GPL-3.0-only | Pré-geração administrativa opcional |
+| AI Improvements | `0.5.3` | server-only | ARR | Otimização de IA no servidor |
+| Dynamic FPS | `3.11.4` | client-only | MIT | Economia de GPU/CPU em segundo plano |
+| BadOptimizations | `3.0.3` | client-only | ISC | Micro-otimizações de renderização/cache |
+| Fast IP Ping | `v1.0.13-mc1.21.1-neoforge` | client-only | LGPL-3.0-only | Evita travamento DNS no menu multiplayer |
+| Sodium Extra | `mc1.21.1-0.9.7+neoforge` | client-only | LGPL-3.0-only | Opções extras compatíveis com Sodium `0.8.15` |
+| Reese's Sodium Options | `mc1.21.1-2.2.9+neoforge` | client-only | MIT | Menu pesquisável para Sodium `0.8.15` |
+
+Totais finais da candidata `0.9.0`: **`361` mods no `lock.json`** (`core`: `359/328`, `visual`: `360/328`, `fallback`: `358/327`, `cosmonautics`: `21/19`). Detalhes em [phase15-qa-release.md](phase15-qa-release.md).

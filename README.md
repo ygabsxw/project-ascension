@@ -1,19 +1,19 @@
 # Project Ascension
 
-A **versão 0.9.0** (candidata local — Fase 13 · Veículos e espaço) expande a base `0.8.0` de 226 para **353 mods** para Minecraft Java **1.21.1**, NeoForge **21.1.269** e **Java 21**. As **592 missões** em português (**69 capítulos**, **9 grupos lógicos**, **7 tabelas de recompensa**) orientam a progressão por dez eras e todas as trilhas de engenharia, espaço, exploração, magia, Genesis, colônias e decoração. Use o ProjectE para materiais comuns, escolha Mekanism ou Oritech para a Matriz Cósmica e conclua o Núcleo da Ascensão pelo Chaos Guardian ou pela mesa extrema do Re:Avaritia. O núcleo é reutilizável na produção de Infinity Ingots.
+A **versão 0.9.0** (candidata local — Fases 9–15 concluídas) expande a base `0.8.0` de 226 para **361 mods** para Minecraft Java **1.21.1**, NeoForge **21.1.269** e **Java 21**. As **601 missões** em português (**70 capítulos**, **9 grupos lógicos / 10 no runtime**, **7 tabelas de recompensa**) orientam a progressão por dez eras e todas as trilhas de engenharia, espaço, exploração (**43 tipos / 168 templates / 36 schematics**), magia, Genesis, colônias, decoração e os **8 megaprojetos opcionais de endgame**. Use o ProjectE para os 42 materiais comuns, escolha Mekanism ou Oritech para a Matriz Cósmica e conclua o Núcleo da Ascensão pelo Chaos Guardian ou pela mesa extrema do Re:Avaritia. O núcleo é reutilizável na produção de Infinity Ingots.
 
-[Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md) · [Livro de Quests Completo (Fase 11)](docs/phase11-questbook.md) · [Mundo, Magia, Deco & QoL (Fase 10)](docs/phase10-world-magic-deco-qol.md) · [Expansão Tech (Fase 9)](docs/phase9-tech-expansion.md) · [Lista de mods](docs/lista-de-mods.md) · [Estruturas & Schematics da Fase 6](docs/phase6-structures.md)
+[Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md) · [QA, Otimização & Release (Fase 15)](docs/phase15-qa-release.md) · [Integração & Balanceamento (Fase 14)](docs/phase14-progression-balancing.md) · [Veículos & Espaço (Fase 13)](docs/phase13-vehicles-space.md) · [Livro de Quests (Fase 11)](docs/phase11-questbook.md) · [Mundo, Magia, Deco & QoL (Fase 10)](docs/phase10-world-magic-deco-qol.md) · [Expansão Tech (Fase 9)](docs/phase9-tech-expansion.md) · [Lista de mods](docs/lista-de-mods.md)
 
 ## Escolher o perfil
 
-| Perfil | Cliente | Servidor | Uso |
-|---|---:|---:|---|
-| `core` | 352 | 325 | Primeiro teste no Mac ou Windows, Sodium e SSRD |
-| `visual` | 353 | 325 | Acrescenta Distant Horizons no cliente. Usa o mesmo servidor de core |
-| `fallback` | 351 | 324 | Se houver falha do SSRD, use este perfil nos dois lados. Mantém Sodium para Deep Seas |
-| `cosmonautics` | 21 | 19 | Laboratório espacial separado com um mundo novo |
+| Perfil | Cliente | Servidor | Índice `.mrpack` | Uso |
+|---|---:|---:|---:|---|
+| `core` | 359 | 328 | 360 | Primeiro teste no Mac ou Windows, Sodium `0.8.15` e SSRD `2.1.3` |
+| `visual` | 360 | 328 | 361 | Acrescenta Distant Horizons `3.5.0` no cliente. Usa o mesmo servidor de `core` |
+| `fallback` | 358 | 327 | 359 | Se houver falha do SSRD, use este perfil nos dois lados. Mantém Sodium para Deep Seas |
+| `cosmonautics` | 21 | 19 | 21 | Laboratório espacial separado com um mundo novo |
 
-As contagens indicam JARs externos. O perfil experimental `cosmonautics` tem mundo novo, 21 JARs de cliente, destinos próprios e três missões da oficina orbital. A campanha principal usa Ad Astra e conserva os mesmos destinos e tiers. [Veículos, plantas e laboratório](docs/phase13-vehicles-space.md) No Mac M5 de 16 GB, configure **2.048 MiB de memória mínima e 9.216 MiB de máxima** para jogar solo, com Java 21 ARM64 e o argumento adicional `-XX:+UseStringDeduplication`. No Prism, ajuste em **Edit → Settings → Java**. No Windows, use Java 21 x64. O mesmo ajuste é um ponto de partida no Legion de 16 GB, ainda sem teste nessa máquina. Feche aplicativos pesados e evite rodar o dedicado junto. Comece com 8 chunks de renderização e 5 de simulação.
+As contagens indicam JARs externos. O perfil `core` inclui `AI Improvements` apenas no servidor (`env.client=unsupported`), por isso o índice `.mrpack` lista 1 entrada a mais que os JARs de cliente. O perfil experimental `cosmonautics` tem mundo novo, 21 JARs de cliente, destinos próprios e três missões da oficina orbital. A campanha principal usa Ad Astra e conserva os mesmos destinos e tiers. [Veículos, plantas e laboratório](docs/phase13-vehicles-space.md) No Mac M5 de 16 GB, configure **2.048 MiB de memória mínima e 9.216 MiB de máxima** para jogar solo, com Java 21 ARM64 e o argumento adicional `-XX:+UseStringDeduplication`. No Prism, ajuste em **Edit → Settings → Java**. No Windows, use Java 21 x64. O mesmo ajuste é um ponto de partida no Legion de 16 GB, ainda sem teste nessa máquina. Feche aplicativos pesados e evite rodar o dedicado junto. Comece com 8 chunks de renderização e 5 de simulação.
 
 O ModernFix carrega modelos sob demanda. O Every Compat guarda os recursos gerados em disco no primeiro início. Reserve espaço no SSD e aguarde a geração do cache. Mesmo após entrar no mundo, o JEI pode demorar para exibir as receitas. Na reabertura de teste no Mac, a indexação levou cerca de 89 segundos. Em perfil novo, confirme que os arquivos `config/modernfix-mixins.properties` e `config/everycomp-client.toml` vieram com o pacote. O SSRD começa em 64 chunks. O perfil visual vem configurado para 64 chunks de LOD e geração distante desligada. Se necessário, reduza a qualidade no menu do DH. São parâmetros iniciais para o teste, sem shaders. [Perfis de hardware](Project_Ascension_Documentacao/PERFORMANCE.md)
 
