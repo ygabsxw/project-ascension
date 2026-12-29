@@ -11,7 +11,13 @@
       "unlocks_stage": "ascension:era_2",
       "milestone_item": "minecraft:iron_pickaxe",
       "routes": [
-        { "id": "vanilla_tools", "label": "Mineração e fundição vanilla (ferro)", "items": ["minecraft:iron_pickaxe"] }
+        {
+          "id": "vanilla_tools",
+          "label": "Mineração e fundição vanilla (ferro)",
+          "items": [
+            "minecraft:iron_pickaxe"
+          ]
+        }
       ],
       "gated_items": []
     },
@@ -23,8 +29,22 @@
       "unlocks_stage": "ascension:era_3",
       "milestone_item": "ascension:mechanical_assembly",
       "routes": [
-        { "id": "create_metal", "label": "Rota A — Create (Liga de Andesito e Latão)", "items": ["create:brass_casing", "create:andesite_alloy", "create:brass_ingot"] },
-        { "id": "industrial_metal", "label": "Rota B — Metalurgia Industrial (Aço, Bronze e IE)", "items": ["immersiveengineering:component_iron"] }
+        {
+          "id": "create_metal",
+          "label": "Rota A — Create (Liga de Andesito e Latão)",
+          "items": [
+            "create:brass_casing",
+            "create:andesite_alloy",
+            "create:brass_ingot"
+          ]
+        },
+        {
+          "id": "industrial_metal",
+          "label": "Rota B — Metalurgia Industrial (Aço, Bronze e IE)",
+          "items": [
+            "immersiveengineering:component_iron"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:mechanical_assembly"
@@ -38,8 +58,24 @@
       "unlocks_stage": "ascension:era_4",
       "milestone_item": "ascension:electrical_core",
       "routes": [
-        { "id": "create_power", "label": "Rota A — Create Crafts & Additions (Alternador SU→FE)", "items": ["createaddition:alternator", "createaddition:copper_spool", "create:electron_tube"] },
-        { "id": "industrial_power", "label": "Rota B — Immersive Engineering / Powah (Dínamo)", "items": ["immersiveengineering:dynamo", "immersiveengineering:coil_lv", "powah:dielectric_casing"] }
+        {
+          "id": "create_power",
+          "label": "Rota A — Create Crafts & Additions (Alternador SU→FE)",
+          "items": [
+            "createaddition:alternator",
+            "createaddition:copper_spool",
+            "create:electron_tube"
+          ]
+        },
+        {
+          "id": "industrial_power",
+          "label": "Rota B — Immersive Engineering / Powah (Dínamo)",
+          "items": [
+            "immersiveengineering:dynamo",
+            "immersiveengineering:coil_lv",
+            "powah:dielectric_casing"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:electrical_core"
@@ -53,13 +89,42 @@
       "unlocks_stage": "ascension:era_5",
       "milestone_item": "ascension:digital_processor",
       "routes": [
-        { "id": "mekanism_elec", "label": "Rota A — Mekanism (Circuito Avançado)", "items": ["mekanism:advanced_control_circuit", "mekanism:alloy_reinforced", "mekanism:steel_casing"] },
-        { "id": "mi_elec", "label": "Rota B — Modern Industrialization (Circuito Eletrônico)", "items": ["modern_industrialization:electronic_circuit", "modern_industrialization:advanced_machine_hull"] },
-        { "id": "oritech_elec", "label": "Rota C — Oritech & Ender IO (Unidade de Processamento)", "items": ["oritech:processing_unit", "oritech:biosteel_ingot", "enderio:double_layer_capacitor"] }
+        {
+          "id": "mekanism_elec",
+          "label": "Rota A — Mekanism (Circuito Avançado)",
+          "items": [
+            "mekanism:advanced_control_circuit",
+            "mekanism:alloy_reinforced",
+            "mekanism:steel_casing"
+          ]
+        },
+        {
+          "id": "mi_elec",
+          "label": "Rota B — Modern Industrialization (Circuito Eletrônico)",
+          "items": [
+            "modern_industrialization:electronic_circuit",
+            "modern_industrialization:advanced_machine_hull"
+          ]
+        },
+        {
+          "id": "oritech_elec",
+          "label": "Rota C — Oritech & Ender IO (Unidade de Processamento)",
+          "items": [
+            "oritech:processing_unit",
+            "oritech:biosteel_ingot",
+            "enderio:double_layer_capacitor"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:digital_processor",
-        "projecte:philosophers_stone"
+        "projecte:philosophers_stone",
+        "fluxnetworks:flux_plug",
+        "fluxnetworks:flux_point",
+        "fluxnetworks:flux_controller",
+        "buildinggadgets2:gadget_copy_paste",
+        "ars_elemental:mark_of_mastery",
+        "naturesaura:sky_ingot"
       ]
     },
     {
@@ -70,13 +135,43 @@
       "unlocks_stage": "ascension:era_6",
       "milestone_item": "ascension:industrial_controller",
       "routes": [
-        { "id": "ae2_digital", "label": "Rota A — Applied Energistics 2 (Controlador ME)", "items": ["ae2:controller", "ae2:engineering_processor", "ae2:fluix_crystal"] },
-        { "id": "rs_digital", "label": "Rota B — Refined Storage (Controlador RS)", "items": ["refinedstorage:controller", "refinedstorage:advanced_processor", "refinedstorage:quartz_enriched_iron"] }
+        {
+          "id": "ae2_digital",
+          "label": "Rota A — Applied Energistics 2 (Controlador ME)",
+          "items": [
+            "ae2:controller",
+            "ae2:engineering_processor",
+            "ae2:fluix_crystal"
+          ]
+        },
+        {
+          "id": "rs_digital",
+          "label": "Rota B — Refined Storage (Controlador RS)",
+          "items": [
+            "refinedstorage:controller",
+            "refinedstorage:advanced_processor",
+            "refinedstorage:quartz_enriched_iron"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:industrial_controller",
         "projecte:transmutation_table",
-        "projecte:transmutation_tablet"
+        "projecte:transmutation_tablet",
+        "entangled:block",
+        "tesseract:tesseract",
+        "quarryplus:quarry",
+        "rftoolsutility:matter_transmitter",
+        "rftoolsutility:matter_receiver",
+        "justdirethings:celestigem",
+        "everyminingdimension:teleport_overworld_mining_dimension",
+        "everyminingdimension:teleport_nether_mining_dimension",
+        "everyminingdimension:teleport_end_mining_dimension",
+        "botania:terrasteel_ingot",
+        "botania:alfheim_portal",
+        "reliquary:alkahestry_tome",
+        "undergarden:forgotten_ingot",
+        "deep_aether:stratus_ingot"
       ]
     },
     {
@@ -87,8 +182,23 @@
       "unlocks_stage": "ascension:era_7",
       "milestone_item": "ascension:aerospace_controller",
       "routes": [
-        { "id": "mekanism_nuclear", "label": "Rota A — Mekanism Fissão / Energia", "items": ["mekanismgenerators:fission_reactor_casing", "mekanism:elite_control_circuit"] },
-        { "id": "reactors_nuclear", "label": "Rota B — Extreme Reactors / Powah / PneumaticCraft", "items": ["bigreactors:basic_reactorcontroller", "powah:crystal_niotic", "pneumaticcraft:printed_circuit_board"] }
+        {
+          "id": "mekanism_nuclear",
+          "label": "Rota A — Mekanism Fissão / Energia",
+          "items": [
+            "mekanismgenerators:fission_reactor_casing",
+            "mekanism:elite_control_circuit"
+          ]
+        },
+        {
+          "id": "reactors_nuclear",
+          "label": "Rota B — Extreme Reactors / Powah / PneumaticCraft",
+          "items": [
+            "bigreactors:basic_reactorcontroller",
+            "powah:crystal_niotic",
+            "pneumaticcraft:printed_circuit_board"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:aerospace_controller",
@@ -96,7 +206,16 @@
         "ad_astra:tier_1_rocket",
         "projecte:condenser_mk1",
         "projecte:collector_mk1",
-        "projecte:relay_mk1"
+        "projecte:relay_mk1",
+        "industrialforegoingsouls:soul_laser_base",
+        "industrialforegoingsouls:soul_surge",
+        "mffs:projector",
+        "quarryplus:adv_quarry",
+        "naturesaura:depth_ingot",
+        "reliquary:phoenix_down",
+        "reliquary:angelic_feather",
+        "cataclysm_spellbooks:abyss_spell_book",
+        "cataclysm_spellbooks:ignis_spell_book"
       ]
     },
     {
@@ -108,8 +227,24 @@
       "milestone_item": "ascension:orbital_beacon",
       "required_dimension": "ad_astra:moon",
       "routes": [
-        { "id": "lunar_route", "label": "Rota A — Expedição Lunar (Desh + Amostra Lunar)", "items": ["ad_astra:desh_ingot", "ascension:lunar_sample", "powah:crystal_spirited"] },
-        { "id": "martian_route", "label": "Rota B — Expedição Marciana (Ostrum + Amostra Marciana)", "items": ["ad_astra:ostrum_ingot", "ascension:martian_sample", "mekanism:alloy_atomic"] }
+        {
+          "id": "lunar_route",
+          "label": "Rota A — Expedição Lunar (Desh + Amostra Lunar)",
+          "items": [
+            "ad_astra:desh_ingot",
+            "ascension:lunar_sample",
+            "powah:crystal_spirited"
+          ]
+        },
+        {
+          "id": "martian_route",
+          "label": "Rota B — Expedição Marciana (Ostrum + Amostra Marciana)",
+          "items": [
+            "ad_astra:ostrum_ingot",
+            "ascension:martian_sample",
+            "mekanism:alloy_atomic"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:lunar_sample",
@@ -131,8 +266,24 @@
       "unlocks_stage": "ascension:era_9",
       "milestone_item": "ascension:quantum_core",
       "routes": [
-        { "id": "quantum_mekanism", "label": "Rota A — Mekanism Ultimate + Draconic Wyvern + Calorite", "items": ["ad_astra:calorite_ingot", "draconicevolution:wyvern_core", "mekanism:ultimate_control_circuit"] },
-        { "id": "quantum_mi", "label": "Rota B — Modern Industrialization + Draconic Wyvern + Calorite", "items": ["ad_astra:calorite_ingot", "draconicevolution:wyvern_core", "modern_industrialization:digital_circuit"] }
+        {
+          "id": "quantum_mekanism",
+          "label": "Rota A — Mekanism Ultimate + Draconic Wyvern + Calorite",
+          "items": [
+            "ad_astra:calorite_ingot",
+            "draconicevolution:wyvern_core",
+            "mekanism:ultimate_control_circuit"
+          ]
+        },
+        {
+          "id": "quantum_mi",
+          "label": "Rota B — Modern Industrialization + Draconic Wyvern + Calorite",
+          "items": [
+            "ad_astra:calorite_ingot",
+            "draconicevolution:wyvern_core",
+            "modern_industrialization:digital_circuit"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:quantum_core",
@@ -159,7 +310,14 @@
         "draconicevolution:wyvern_sword",
         "draconicevolution:wyvern_bow",
         "avaritia:crystal_matrix_ingot",
-        "avaritia:crystal_matrix"
+        "avaritia:crystal_matrix",
+        "justdirethings:eclipsealloy_ingot",
+        "justdirethings:time_wand",
+        "megacells:item_storage_cell_256m",
+        "botania:gaia_ingot",
+        "iceandfire:dragonsteel_fire_ingot",
+        "iceandfire:dragonsteel_ice_ingot",
+        "iceandfire:dragonsteel_lightning_ingot"
       ]
     },
     {
@@ -170,8 +328,24 @@
       "unlocks_stage": "ascension:era_10",
       "milestone_item": "ascension:cosmic_matrix",
       "routes": [
-        { "id": "cosmic_antimatter", "label": "Rota A — Mekanism Antimatéria + Draconic Awakened + Red Matter", "items": ["mekanism:pellet_antimatter", "draconicevolution:awakened_core", "projecte:red_matter"] },
-        { "id": "cosmic_oritech", "label": "Rota B — Oritech Compensador + Draconic Awakened + Red Matter", "items": ["oritech:heisenberg_compensator", "draconicevolution:awakened_core", "projecte:red_matter"] }
+        {
+          "id": "cosmic_antimatter",
+          "label": "Rota A — Mekanism Antimatéria + Draconic Awakened + Red Matter",
+          "items": [
+            "mekanism:pellet_antimatter",
+            "draconicevolution:awakened_core",
+            "projecte:red_matter"
+          ]
+        },
+        {
+          "id": "cosmic_oritech",
+          "label": "Rota B — Oritech Compensador + Draconic Awakened + Red Matter",
+          "items": [
+            "oritech:heisenberg_compensator",
+            "draconicevolution:awakened_core",
+            "projecte:red_matter"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:cosmic_matrix",
@@ -213,8 +387,24 @@
       "unlocks_stage": null,
       "milestone_item": "ascension:ascension_core",
       "routes": [
-        { "id": "ascension_chaotic", "label": "Rota A — Draconic Chaotic + Dracônio Desperto + Liga de Pressão", "items": ["draconicevolution:chaotic_core", "draconicevolution:awakened_draconium_ingot", "ascension:pressure_alloy"] },
-        { "id": "ascension_infinity", "label": "Rota B — Re:Avaritia Infinity + Liga de Pressão", "items": ["avaritia:neutron_ingot", "avaritia:infinity_catalyst", "ascension:pressure_alloy"] }
+        {
+          "id": "ascension_chaotic",
+          "label": "Rota A — Draconic Chaotic + Dracônio Desperto + Liga de Pressão",
+          "items": [
+            "draconicevolution:chaotic_core",
+            "draconicevolution:awakened_draconium_ingot",
+            "ascension:pressure_alloy"
+          ]
+        },
+        {
+          "id": "ascension_infinity",
+          "label": "Rota B — Re:Avaritia Infinity + Liga de Pressão",
+          "items": [
+            "avaritia:neutron_ingot",
+            "avaritia:infinity_catalyst",
+            "ascension:pressure_alloy"
+          ]
+        }
       ],
       "gated_items": [
         "ascension:ascension_core",
@@ -345,6 +535,46 @@
     "avaritia:neutron_ingot",
     "avaritia:infinity_catalyst",
     "avaritia:infinity_ingot",
-    "projecte:tome"
+    "projecte:tome",
+    "fluxnetworks:flux_plug",
+    "fluxnetworks:flux_point",
+    "fluxnetworks:flux_controller",
+    "buildinggadgets2:gadget_copy_paste",
+    "entangled:block",
+    "tesseract:tesseract",
+    "quarryplus:quarry",
+    "quarryplus:adv_quarry",
+    "rftoolsutility:matter_transmitter",
+    "rftoolsutility:matter_receiver",
+    "justdirethings:celestigem",
+    "justdirethings:eclipsealloy_ingot",
+    "justdirethings:time_wand",
+    "everyminingdimension:teleport_overworld_mining_dimension",
+    "everyminingdimension:teleport_nether_mining_dimension",
+    "everyminingdimension:teleport_end_mining_dimension",
+    "industrialforegoingsouls:soul_laser_base",
+    "industrialforegoingsouls:soul_surge",
+    "mffs:projector",
+    "megacells:item_storage_cell_256m",
+    "ars_elemental:mark_of_mastery",
+    "naturesaura:sky_ingot",
+    "botania:terrasteel_ingot",
+    "botania:alfheim_portal",
+    "reliquary:alkahestry_tome",
+    "undergarden:forgotten_ingot",
+    "deep_aether:stratus_ingot",
+    "naturesaura:depth_ingot",
+    "reliquary:phoenix_down",
+    "reliquary:angelic_feather",
+    "cataclysm_spellbooks:abyss_spell_book",
+    "cataclysm_spellbooks:ignis_spell_book",
+    "botania:gaia_ingot",
+    "iceandfire:dragonsteel_fire_ingot",
+    "iceandfire:dragonsteel_ice_ingot",
+    "iceandfire:dragonsteel_lightning_ingot",
+    "lightmanscurrency:coin_gold",
+    "lightmanscurrency:coin_emerald",
+    "lightmanscurrency:coin_diamond",
+    "lightmanscurrency:coin_netherite"
   ]
 }

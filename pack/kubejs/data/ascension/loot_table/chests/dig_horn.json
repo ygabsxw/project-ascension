@@ -19,7 +19,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:triceratops_horn_fossil"
+          "name": "jurassicreborn:bones/triceratops_horn"
         }
       ]
     }

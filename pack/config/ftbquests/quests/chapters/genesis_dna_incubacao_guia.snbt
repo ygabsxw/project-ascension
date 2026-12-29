@@ -1,0 +1,289 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "genesis_dna_incubacao_guia"
+	group: "292D530A162DABE7"
+	icon: { id: "jurassicreborn:dna_sequencer" }
+	id: "213FB1B645FC0198"
+	order_index: 0
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: ressuscitar criaturas pré-históricas reais usando exclusivamente Jurassic Reborn 1.4.2."
+				"Onde achar fósseis: mineração profunda, Complexo Paleontológico (ascension:genesis_digsite_lab) e Parque Abandonado (ascension:genesis_research_paddock)!"
+				"Nota: Jurassic Revived e Unusual Prehistory 2 permanecem fora para evitar duplicação genética."
+			]
+			icon: { id: "jurassicreborn:amber" }
+			id: "6D942454B5BBA201"
+			optional: true
+			rewards: [
+				{
+					id: "16A1D3FF03555463"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Fósseis → DNA → Embrião → Filhote"
+			tasks: [
+				{
+					id: "4C8404C43C9319CA"
+					title: "[Checklist manual] Entendi as etapas do pipeline genético do Jurassic Reborn."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Ciência Genética (Jurassic Reborn)"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D942454B5BBA201"]
+			description: [
+				"Como encontrar: escave blocos de fóssil e âmbar (ou explore os 2 complexos Genesis da Fase 6!)."
+				"Dica: guarde fósseis de diferentes partes do corpo e visite as 4 áreas do parque abandonado (verifique loot em regiões novas)."
+				"Próximo passo: limpe os fósseis na Cleaning Station antes de moê-los."
+			]
+			icon: { id: "jurassicreborn:amber" }
+			id: "1E07C2334BB8E3C5"
+			optional: true
+			rewards: [
+				{
+					id: "7DD4EE3A59C1CC07"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "A matéria-prima da vida antiga"
+			tasks: [
+				{
+					id: "6E6DABC4BA68F8F2"
+					item: { count: 1, id: "jurassicreborn:amber" }
+					type: "item"
+				}
+			]
+			title: "Coleta de Fósseis & Âmbar"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E07C2334BB8E3C5"]
+			description: [
+				"Como usar: forneça água + fóssil bruto (encased fossil) na Cleaning Station para revelar o osso limpo da espécie!"
+				"Dica: automatize água com um Mechanical Pump ou Pipez para processar lotes rápidos."
+				"Próximo passo: leve o osso limpo ao Fossil Grinder."
+			]
+			icon: { id: "jurassicreborn:cleaning_station" }
+			id: "2D5E0C31BD92DEAD"
+			optional: true
+			rewards: [
+				{
+					id: "182BF89DEC7487C9"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Remova sujeira com água"
+			tasks: [
+				{
+					id: "488BBEE29A742AA4"
+					item: { count: 1, id: "jurassicreborn:cleaning_station" }
+					type: "item"
+				}
+			]
+			title: "Cleaning Station · Limpeza de Fósseis"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2D5E0C31BD92DEAD"]
+			description: [
+				"Como usar: triture ossos limpos no Fossil Grinder para obter tecido/pó orgânico compatível com o extrator."
+				"Verificação: confira no JEI as receitas específicas de cada espécie!"
+				"Erro comum: colocar fóssil ainda sujo — sempre passe pela Cleaning Station antes."
+			]
+			icon: { id: "jurassicreborn:fossil_grinder" }
+			id: "159BB2232802C5E2"
+			optional: true
+			rewards: [
+				{
+					id: "2EC45C79034E1E6A"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Prepare o pó para extração"
+			tasks: [
+				{
+					id: "3E7456BB983F3667"
+					item: { count: 1, id: "jurassicreborn:fossil_grinder" }
+					type: "item"
+				}
+			]
+			title: "Fossil Grinder · Trituração"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["159BB2232802C5E2"]
+			description: [
+				"Como usar: alimente com FE, insira pó de fóssil ou âmbar + Storage Disc vazio para extrair o código genético."
+				"Dica: âmbar de insetos costuma fornecer ótima qualidade inicial de DNA!"
+				"Próximo passo: leve o disco ao DNA Sequencer."
+			]
+			icon: { id: "jurassicreborn:dna_extractor" }
+			id: "728B8C6B3CCD5325"
+			optional: true
+			rewards: [
+				{
+					id: "2D6516BEB449D804"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Isole a fita genética"
+			tasks: [
+				{
+					id: "77B500F6DFBC0FA0"
+					item: { count: 1, id: "jurassicreborn:dna_extractor" }
+					type: "item"
+				}
+			]
+			title: "DNA Extractor · Extração de DNA"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["728B8C6B3CCD5325"]
+			description: [
+				"Como funciona: combina amostras da mesma espécie no Sequencer para aumentar a porcentagem de pureza do DNA!"
+				"Dica: quanto mais próxima de 100%, maior a chance de sucesso ao sintetizar e incubar."
+				"Próximo passo: gere a fita completa no DNA Synthesizer."
+			]
+			icon: { id: "jurassicreborn:dna_sequencer" }
+			id: "1D44F722729900D8"
+			optional: true
+			rewards: [
+				{
+					id: "13BEDED460B5B16C"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Eleve a qualidade até 100%"
+			tasks: [
+				{
+					id: "378B424BD713E7E4"
+					item: { count: 1, id: "jurassicreborn:dna_sequencer" }
+					type: "item"
+				}
+			]
+			title: "DNA Sequencer · Sequenciamento"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1D44F722729900D8"]
+			description: [
+				"Como usar: insira o disco sequenciado e nucleotídeos/componentes para produzir a amostra de DNA pronta para embrião."
+				"Dica: mantenha energia estável (FE) para não interromper o processo."
+				"Próximo passo: transforme o DNA em embrião na Embryonic Machine!"
+			]
+			icon: { id: "jurassicreborn:dna_synthesizer" }
+			id: "5D4F32341790D3E1"
+			optional: true
+			rewards: [
+				{
+					id: "315220006C36A075"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Construa a molécula completa"
+			tasks: [
+				{
+					id: "25BCC2A673D58E77"
+					item: { count: 1, id: "jurassicreborn:dna_synthesizer" }
+					type: "item"
+				}
+			]
+			title: "DNA Synthesizer · Síntese de Genoma"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["5D4F32341790D3E1"]
+			description: [
+				"Fluxo: DNA sintetizado → Embryonic Machine (seringa de embrião) → Embryo Calcification Machine (ovo calcificado!)."
+				"Dica: use um ovo vanilla + embrião quando solicitado pela receita da espécie no JEI."
+				"Verificação: confirme no tooltip do ovo o nome da espécie e a integridade genética."
+			]
+			icon: { id: "jurassicreborn:embryonic_machine" }
+			id: "64795021DD361CE6"
+			optional: true
+			rewards: [
+				{
+					id: "7E2CBEECF0B3C520"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Crie o ovo viável"
+			tasks: [
+				{
+					id: "1026D46FEDE4F432"
+					item: { count: 1, id: "jurassicreborn:embryonic_machine" }
+					type: "item"
+				}
+				{
+					id: "30403AEFB5763880"
+					item: { count: 1, id: "jurassicreborn:embryo_calcification_machine" }
+					type: "item"
+				}
+			]
+			title: "Embryonic Machine & Calcification"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["64795021DD361CE6"]
+			description: [
+				"Objetivo: incubar/cultivar seu primeiro animal pré-histórico e prepará-lo para o recinto seguro!"
+				"Atenção: não solte carnívoros perto da sua base ou de animais de fazenda antes de cercar o paddock!"
+				"Próximo passo: siga para 'Projeto Genesis · Parque, Recintos & Controle'!"
+			]
+			icon: { id: "jurassicreborn:feeder" }
+			id: "6EFCE57163F181B7"
+			optional: true
+			rewards: [
+				{
+					id: "2524385F03D26229"
+					xp: 130
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Cuide bem do filhote!"
+			tasks: [
+				{
+					id: "28CA8B2D95CC991E"
+					title: "[Checklist manual] Concluí o ciclo fóssil → DNA → embrião e trouxe minha primeira criatura à vida!"
+					type: "checkmark"
+				}
+			]
+			title: "Check: Primeiro Dinossauro Nascido!"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Pipeline genético completo do Jurassic Reborn do fóssil ao primeiro filhote vivo"]
+	title: "Projeto Genesis · Fósseis, DNA, Síntese & Incubação"
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "regions_unexplored:clover_plains",
+    "regions_unexplored:prairie",
+    "regions_unexplored:grassland",
+    "regions_unexplored:barley_fields"
+  ]
+}

@@ -1,0 +1,227 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "create_marinha_abissal"
+	group: "591025DFA36F34D9"
+	icon: { id: "create_submarine:sonar" }
+	id: "162A8D692BC98640"
+	order_index: 8
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: construir barcos (High Seas) e submarinos selados (Deep Seas) para explorar o abismo."
+				"Atenção crítica: o oxigênio e a pressão do Deep Seas são independentes do Space Suit do Ad Astra!"
+				"Dica: teste sempre em águas rasas antes de descer para oceanos profundos ou bases abissais."
+			]
+			icon: { id: "create_submarine:sonar" }
+			id: "77F9ABC36FAD07D4"
+			optional: true
+			rewards: [
+				{
+					id: "13C2949B5A6BBA62"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "NÃO confunda oxigênio Deep Seas vs Ad Astra!"
+			tasks: [
+				{
+					id: "2E6997EDD741E17D"
+					title: "[Checklist manual] Entendi a diferença entre oxigênio marinho (Deep Seas) e espacial (Ad Astra)."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Navegação & Mergulho Real"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["77F9ABC36FAD07D4"]
+			description: [
+				"Como montar: construa casco fechado com madeira leve, posicione sails, rudder (leme) e anchor (âncora)."
+				"Operação: baixe a âncora ao estacionar no porto para a correnteza não levar o barco embora!"
+				"Verificação: navegue em linha reta, faça curva completa com o leme e ancore com segurança."
+			]
+			icon: { id: "create_high_seas:rudder" }
+			id: "4D26BDB06C23168D"
+			optional: true
+			rewards: [
+				{
+					id: "270EBDEFF6EA4D5E"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Seu primeiro barco funcional"
+			tasks: [
+				{
+					id: "18B18DA588F2A767"
+					item: { count: 1, id: "create_high_seas:rudder" }
+					type: "item"
+				}
+				{
+					id: "2762800E5AB0532A"
+					item: { count: 1, id: "create_high_seas:anchor" }
+					type: "item"
+				}
+				{
+					id: "597B11F408DEC419"
+					item: { count: 1, id: "create_high_seas:white_sail" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "High Seas · Velas, Leme e Âncora"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4D26BDB06C23168D"]
+			description: [
+				"O que são: ballast_tank e ballast_vent regulam quanta água entra/sai para subir ou descer."
+				"Como montar: distribua tanques de lastro igualmente entre proa e popa para o casco não inclinar!"
+				"Erro comum: lastro desequilibrado faz o submarino afundar de bico."
+			]
+			icon: { id: "create_submarine:ballast_tank" }
+			id: "77EC88F0A751B88C"
+			optional: true
+			rewards: [
+				{
+					id: "61D10B4210DE51E3"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Submersão e emersão controladas"
+			tasks: [
+				{
+					id: "2070E14745C6698A"
+					item: { count: 1, id: "create_submarine:ballast_tank" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "5E5E9032E85538B3"
+					item: { count: 1, id: "create_submarine:ballast_vent" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Submarino · Lastro & Válvulas"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["77EC88F0A751B88C"]
+			description: [
+				"O que montar: submarine_propeller na popa, oxygene_diffuser no interior selado e sonar na cabine."
+				"Segurança: leve sempre diving_chestplate, diving_leggings e oxygen_bucket extras para emergências!"
+				"Verificação: verifique a vedação da escotilha antes de mergulhar além de Y=20."
+			]
+			icon: { id: "create_submarine:submarine_propeller" }
+			id: "152D110756A7057B"
+			optional: true
+			rewards: [
+				{
+					id: "21B77ABFF0B27D09"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Equipamentos de expedição abissal"
+			tasks: [
+				{
+					id: "74606F3900238716"
+					item: { count: 1, id: "create_submarine:submarine_propeller" }
+					type: "item"
+				}
+				{
+					id: "45EC8EC3FB9893F0"
+					item: { count: 1, id: "create_submarine:oxygene_diffuser" }
+					type: "item"
+				}
+				{
+					id: "6805F70BD0E6C601"
+					item: { count: 1, id: "create_submarine:sonar" }
+					type: "item"
+				}
+			]
+			title: "Propulsão, Sonar & Oxigênio"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["152D110756A7057B"]
+			description: [
+				"Como usar: vista diving_chestplate e diving_leggings para explorar ruínas e coletar loot fora da cabine."
+				"Dica: deixe iluminação e Waystone na base abissal para facilitar o retorno."
+				"Próximo passo: localize a Estação Abissal Abandonada (ascension:abyssal_research_station)!"
+			]
+			icon: { id: "create_submarine:diving_chestplate" }
+			id: "337C8AE94B5F10DB"
+			optional: true
+			rewards: [
+				{
+					id: "175BA05EA297938E"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Saia do submarino com segurança"
+			tasks: [
+				{
+					id: "377CB0DC0655B721"
+					item: { count: 1, id: "create_submarine:diving_chestplate" }
+					type: "item"
+				}
+				{
+					id: "326A2D9E858770DC"
+					item: { count: 1, id: "create_submarine:diving_leggings" }
+					type: "item"
+				}
+			]
+			title: "Traje de Mergulho de Emergência"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["337C8AE94B5F10DB"]
+			description: [
+				"Roteiro: sele a cabine, imerja lentamente, verifique ar e pressão, navegue com o sonar e retorne à superfície."
+				"Dica: salve e reabra o mundo com o submarino ancorado para confirmar persistência."
+				"Próximo passo: explore os oceanos no capítulo Exploração Oceânica."
+			]
+			icon: { id: "create_submarine:diving_chestplate" }
+			id: "1223F07CF978C29D"
+			optional: true
+			rewards: [
+				{
+					id: "1299EBC2BF1BC7F8"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Validação completa da embarcação"
+			tasks: [
+				{
+					id: "2668E96A636EF55E"
+					title: "[Checklist manual] Realizei mergulho de teste, retorno à superfície e conferi vedação/oxigênio."
+					type: "checkmark"
+				}
+			]
+			title: "Check: Mergulho & Retorno Seguro"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Flutuabilidade, lastro, oxigênio subaquático, sonar e expedição oceânica"]
+	title: "Deep Seas & High Seas · Navios, Submarinos & Abismo"
+}

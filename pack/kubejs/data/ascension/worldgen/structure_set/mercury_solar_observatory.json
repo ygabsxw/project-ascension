@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:mercury_solar_observatory",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 16,
+    "salt": 120504
+  }
+}

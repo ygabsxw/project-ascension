@@ -1,0 +1,9 @@
+# Limita o impulso adicional em voo sem alterar a cinética do Create.
+[thrusterGeneral]
+maxPropulsionSpeed = 30.0
+
+[creativeTools]
+autoGlueMaxBlocks = 1024
+contraptionMoverMaxBlocks = 2048
+contraptionClonerMaxBlocks = 2048
+contraptionRemoverMaxBlocks = 2048

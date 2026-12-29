@@ -34,6 +34,13 @@
     "draconicevolution:wyvern_sword",
     "draconicevolution:wyvern_bow",
     "avaritia:crystal_matrix_ingot",
-    "avaritia:crystal_matrix"
+    "avaritia:crystal_matrix",
+    "justdirethings:eclipsealloy_ingot",
+    "justdirethings:time_wand",
+    "megacells:item_storage_cell_256m",
+    "botania:gaia_ingot",
+    "iceandfire:dragonsteel_fire_ingot",
+    "iceandfire:dragonsteel_ice_ingot",
+    "iceandfire:dragonsteel_lightning_ingot"
   ]
 }

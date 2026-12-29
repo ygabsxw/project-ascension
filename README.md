@@ -1,26 +1,27 @@
 # Project Ascension
 
-A **versão 0.8.0** (candidata local) mantém os 226 mods para Minecraft Java **1.21.1**, NeoForge **21.1.269** e **Java 21**. As 185 missões em português orientam a progressão por dez eras. Use o ProjectE para materiais comuns, escolha Mekanism ou Oritech para a Matriz Cósmica e conclua o Núcleo da Ascensão pelo Chaos Guardian ou pela mesa extrema do Re:Avaritia. O núcleo é reutilizável na produção de Infinity Ingots.
+A **versão 0.9.0** (candidata local — Fase 13 · Veículos e espaço) expande a base `0.8.0` de 226 para **353 mods** para Minecraft Java **1.21.1**, NeoForge **21.1.269** e **Java 21**. As **592 missões** em português (**69 capítulos**, **9 grupos lógicos**, **7 tabelas de recompensa**) orientam a progressão por dez eras e todas as trilhas de engenharia, espaço, exploração, magia, Genesis, colônias e decoração. Use o ProjectE para materiais comuns, escolha Mekanism ou Oritech para a Matriz Cósmica e conclua o Núcleo da Ascensão pelo Chaos Guardian ou pela mesa extrema do Re:Avaritia. O núcleo é reutilizável na produção de Infinity Ingots.
 
-[Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md) · [Arquitetura da Fase 4](docs/phase4-progression.md) · [Livro de Quests da Fase 5](docs/phase5-questbook.md) · [Estruturas & Schematics da Fase 6](docs/phase6-structures.md)
+[Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md) · [Livro de Quests Completo (Fase 11)](docs/phase11-questbook.md) · [Mundo, Magia, Deco & QoL (Fase 10)](docs/phase10-world-magic-deco-qol.md) · [Expansão Tech (Fase 9)](docs/phase9-tech-expansion.md) · [Lista de mods](docs/lista-de-mods.md) · [Estruturas & Schematics da Fase 6](docs/phase6-structures.md)
 
 ## Escolher o perfil
 
 | Perfil | Cliente | Servidor | Uso |
 |---|---:|---:|---|
-| `core` | 225 | 217 | Primeiro teste no Mac ou Windows, Sodium e SSRD |
-| `visual` | 226 | 217 | Acrescenta Distant Horizons no cliente. Usa o mesmo servidor de core |
-| `fallback` | 224 | 216 | Se houver falha do SSRD, use este perfil nos dois lados. Mantém Sodium para Deep Seas |
+| `core` | 352 | 325 | Primeiro teste no Mac ou Windows, Sodium e SSRD |
+| `visual` | 353 | 325 | Acrescenta Distant Horizons no cliente. Usa o mesmo servidor de core |
+| `fallback` | 351 | 324 | Se houver falha do SSRD, use este perfil nos dois lados. Mantém Sodium para Deep Seas |
+| `cosmonautics` | 21 | 19 | Laboratório espacial separado com um mundo novo |
 
-As contagens indicam JARs externos. No Mac M5 de 16 GB, configure **2.048 MiB de memória mínima e 9.216 MiB de máxima** para jogar solo, com Java 21 ARM64 e o argumento adicional `-XX:+UseStringDeduplication`. No Prism, ajuste em **Edit → Settings → Java**. No Windows, use Java 21 x64. O mesmo ajuste é um ponto de partida no Legion de 16 GB, ainda sem teste nessa máquina. Feche aplicativos pesados e evite rodar o dedicado junto. Comece com 8 chunks de renderização e 5 de simulação.
+As contagens indicam JARs externos. O perfil experimental `cosmonautics` tem mundo novo, 21 JARs de cliente, destinos próprios e três missões da oficina orbital. A campanha principal usa Ad Astra e conserva os mesmos destinos e tiers. [Veículos, plantas e laboratório](docs/phase13-vehicles-space.md) No Mac M5 de 16 GB, configure **2.048 MiB de memória mínima e 9.216 MiB de máxima** para jogar solo, com Java 21 ARM64 e o argumento adicional `-XX:+UseStringDeduplication`. No Prism, ajuste em **Edit → Settings → Java**. No Windows, use Java 21 x64. O mesmo ajuste é um ponto de partida no Legion de 16 GB, ainda sem teste nessa máquina. Feche aplicativos pesados e evite rodar o dedicado junto. Comece com 8 chunks de renderização e 5 de simulação.
 
 O ModernFix carrega modelos sob demanda. O Every Compat guarda os recursos gerados em disco no primeiro início. Reserve espaço no SSD e aguarde a geração do cache. Mesmo após entrar no mundo, o JEI pode demorar para exibir as receitas. Na reabertura de teste no Mac, a indexação levou cerca de 89 segundos. Em perfil novo, confirme que os arquivos `config/modernfix-mixins.properties` e `config/everycomp-client.toml` vieram com o pacote. O SSRD começa em 64 chunks. O perfil visual vem configurado para 64 chunks de LOD e geração distante desligada. Se necessário, reduza a qualidade no menu do DH. São parâmetros iniciais para o teste, sem shaders. [Perfis de hardware](Project_Ascension_Documentacao/PERFORMANCE.md)
 
 ## Instalar o cliente
 
 1. Se já recebeu o arquivo `.mrpack`, passe para o passo 2. Para gerar a partir do código, na raiz do projeto, com Python 3.11 ou superior, rode `python3 tools/pack.py build`. Para outro perfil, use por exemplo `python3 tools/pack.py --profile visual build`. No Windows, pode usar `py -3` em lugar de `python3`.
-2. No Prism Launcher, use **Add Instance → Import** com `dist/project-ascension-0.8.0-core.mrpack` ou o arquivo do perfil escolhido. Confira o Java em **Edit → Settings → Java → Test**. O índice usa Modrinth, Maven do FTB, CurseForge CDN e GitHub Releases. A importação gráfica no Prism ainda precisa de validação. [Importar no Prism](https://prismlauncher.org/wiki/help-pages/zip-import/)
-3. Para CurseForge ou se o launcher recusar alguma origem, crie um perfil vazio com as versões acima. Execute `python3 tools/pack.py --profile core prepare client --versioned` e copie as pastas `mods`, `config`, `kubejs` e `schematics` de `dist/0.8.0-core/client/` para o perfil novo antes de abri-lo. Substitua `core` pelo perfil desejado no comando e no caminho. Confira com `python3 tools/pack.py --profile core verify client --versioned`. [Criar perfil no CurseForge](https://support.curseforge.com/support/solutions/articles/9000196904-creating-a-custom-profile-modpack)
+2. No Prism Launcher, use **Add Instance → Import** com `dist/project-ascension-0.9.0-core.mrpack` ou o arquivo do perfil escolhido. Confira o Java em **Edit → Settings → Java → Test**. O índice usa Modrinth, Maven do FTB, CurseForge CDN e GitHub Releases. A importação gráfica no Prism ainda precisa de validação. [Importar no Prism](https://prismlauncher.org/wiki/help-pages/zip-import/)
+3. Para CurseForge ou se o launcher recusar alguma origem, crie um perfil vazio com as versões acima. Execute `python3 tools/pack.py --profile core prepare client --versioned` e copie as pastas `mods`, `config`, `kubejs` e `schematics` de `dist/0.9.0-core/client/` para o perfil novo antes de abri-lo. Substitua `core` pelo perfil desejado no comando e no caminho. Confira com `python3 tools/pack.py --profile core verify client --versioned`. [Criar perfil no CurseForge](https://support.curseforge.com/support/solutions/articles/9000196904-creating-a-custom-profile-modpack)
 4. Entre com a conta licenciada, crie um mundo descartável no criativo e siga o roteiro abaixo. Mantenha cada perfil em uma instância separada.
 
 ## Primeira partida
@@ -32,13 +33,13 @@ O ModernFix carrega modelos sob demanda. O Every Compat guarda os recursos gerad
 
 ## Servidor e recuperação
 
-Extraia `dist/project-ascension-0.8.0-core-server.zip` em uma pasta nova e rode `python3 tools/install_server.py` dentro dela. Consulte o [manual do servidor](SERVIDOR.md) para Java, EULA, whitelist, rede privada e backup. Em solo, saia do jogo e copie a pasta da instância com `saves` antes de atualizar. Faça o primeiro teste em cópia.
+Extraia `dist/project-ascension-0.9.0-core-server.zip` em uma pasta nova e rode `python3 tools/install_server.py` dentro dela. Consulte o [manual do servidor](SERVIDOR.md) para Java, EULA, whitelist, rede privada e backup. Em solo, saia do jogo e copie a pasta da instância com `saves` antes de atualizar. Faça o primeiro teste em cópia.
 
 [Versões e limites de QA](docs/phase8-qa.md) · [Histórico](CHANGELOG.md)
 
 ## Roteiro de validação no cliente
 
-- Em `core`, consulte uma receita no JEI (incluindo os itens `ascension:*` e suas rotas alternativas) e use a rotação de uma roda d'água para acionar uma prensa do Create. Abra o livro **FTB Quests** (6 grupos, 28 capítulos, 185 missões em PT-BR — comece por *Bem-vindo, FTB & Sobrevivência* e *Mapa Geral das Dez Eras*), teste os 5 schematics prontos na **Schematic Table** do Create, confira `/locate structure ascension:field_lab` (ou `abyssal_research_station` / `genesis_digsite_lab` / `lunar_crashed_probe`) e teste o desbloqueio de estágios em equipe (`Chapters` + `FTB Teams`), claim e reconexão.
+- Em `core`, consulte uma receita no JEI (incluindo os itens `ascension:*` e suas rotas alternativas) e use a rotação de uma roda d'água para acionar uma prensa do Create. Abra o livro **FTB Quests** (**9 grupos lógicos / 10 no runtime, 69 capítulos, 592 missões, 7 tabelas de recompensa** em PT-BR — comece por *Bem-vindo, FTB & Sobrevivência*, *Mapa Geral das Dez Eras* e *Guia das Dez Eras · Rotas, Estratégias & Sem Grind*), teste as plantas da biblioteca na **Schematic Table** do Create, confira `/locate structure ascension:field_lab` (ou `abyssal_research_station` / `genesis_digsite_lab` / `lunar_crashed_probe`) e teste o desbloqueio de estágios em equipe (`Chapters` + `FTB Teams`), claim e reconexão.
 - Use o Ponder da versão instalada para montar um veículo do Aeronautics. Pilote, faça uma curva, pouse e salve. Reabra e confira posição, assento, montagem e controle. Confira acesso aos controles dentro e fora do claim com outro jogador quando disponível.
 - Em Deep Seas, teste casco, vedação, oxigênio, imersão, retorno à superfície e reabertura. Registre qualquer falha com o perfil e o `logs/latest.log` da instância.
 - Em `visual`, observe o veículo cruzar a distância normal de renderização e voltar. Verifique desaparecimento, duplicação e oclusão pelo terreno. Se falhar, repita em `core`. Se persistir, compare com `fallback` nos dois lados.

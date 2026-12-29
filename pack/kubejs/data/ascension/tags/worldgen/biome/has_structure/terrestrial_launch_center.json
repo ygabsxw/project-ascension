@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:desert",
+    "minecraft:savanna",
+    "minecraft:plains",
+    "minecraft:badlands",
+    "regions_unexplored:joshua_desert",
+    "regions_unexplored:prairie"
+  ]
+}

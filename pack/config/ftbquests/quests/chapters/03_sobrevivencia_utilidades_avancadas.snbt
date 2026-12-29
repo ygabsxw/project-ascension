@@ -1,0 +1,470 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "03_sobrevivencia_utilidades_avancadas"
+	group: "45BE7723ABCB00D9"
+	icon: { id: "sophisticatedbackpacks:backpack" }
+	id: "115BF93E4A00A9E1"
+	order_index: 2
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: dominar utilidades essenciais que eliminam retrabalho de inventário antes de escalar fábricas."
+				"Pré-requisito: nenhum — disponível desde a Era I. Use R/U no JEI para consultar receitas e usos."
+				"Dica: mochilas, gavetas e Waystones funcionam tanto em solo quanto em cooperativo com FTB Teams."
+			]
+			icon: { id: "sophisticatedbackpacks:backpack" }
+			id: "1835ADA23F78E90B"
+			optional: true
+			rewards: [
+				{
+					id: "675C88DABC058E78"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Objetivo, pré-requisitos e legenda"
+			tasks: [
+				{
+					id: "3BDB68634105EF3B"
+					title: "[Checklist manual] Li o objetivo do guia de utilidades."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Sobrevivência & Organização"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1835ADA23F78E90B"]
+			description: [
+				"O que é: mochila portátil que pode ser aberta por atalho ou vestida no slot Curios."
+				"Como usar: coloque sophisticatedbackpacks:backpack no slot costas e verifique a tecla de abrir em Opções → Controles."
+				"Erro comum: conflito de tecla com outro mod; pesquise 'Backpack' no menu de controles para ajustar."
+			]
+			icon: { id: "sophisticatedbackpacks:backpack" }
+			id: "2E3385D64B5E744A"
+			optional: true
+			rewards: [
+				{
+					id: "77E3556ADC307AAA"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "1120B3E676839932"
+					table_id: 2501419527979719763L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mais espaço logo nos primeiros dias"
+			tasks: [
+				{
+					id: "49DF248A1AD7BB72"
+					item: { count: 1, id: "sophisticatedbackpacks:backpack" }
+					type: "item"
+				}
+			]
+			title: "Mochila Básica (Backpack)"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E3385D64B5E744A"]
+			description: [
+				"O que é: upgrades diretos da mochila mantendo todos os itens dentro ao subir de tier."
+				"Como montar: cerque a mochila anterior com o metal correspondente na crafting table (copper/iron/gold/diamond/netherite)."
+				"Próximo passo: adicione upgrades de coleta, compacto e alimentação para expedições longas."
+			]
+			icon: { id: "sophisticatedbackpacks:iron_backpack" }
+			id: "440CE6174AD45BD9"
+			optional: true
+			rewards: [
+				{
+					id: "48F8C848C92DC564"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escalone capacidade conforme explora"
+			tasks: [
+				{
+					id: "4486B17695586FB6"
+					item: { count: 1, id: "sophisticatedbackpacks:iron_backpack" }
+					type: "item"
+				}
+			]
+			title: "Mochilas de Ferro, Ouro e Diamante"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["440CE6174AD45BD9"]
+			description: [
+				"O que é: Pickup Upgrade e Magnet Upgrade puxam itens do chão direto para dentro da mochila."
+				"Como configurar: abra a aba do upgrade dentro da mochila, escolha 'Allow' ou 'Block' e adicione filtros."
+				"Dica: combine com Void Upgrade para descartar excesso de pedregulho em minerações com Ultimine."
+			]
+			icon: { id: "sophisticatedbackpacks:pickup_upgrade" }
+			id: "23DBAE3A5D92B9EF"
+			optional: true
+			rewards: [
+				{
+					id: "2F2D9CF5C5BFC6A6"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Pare de deixar minérios para trás"
+			tasks: [
+				{
+					id: "70959B01BB2484B4"
+					item: { count: 1, id: "sophisticatedbackpacks:pickup_upgrade" }
+					type: "item"
+				}
+			]
+			title: "Upgrade de Coleta & Ímã"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23DBAE3A5D92B9EF"]
+			description: [
+				"O que é: Compacting transforma barras/minérios em blocos; Feeding consome comida da mochila automaticamente."
+				"Como verificar: cave alguns carvões/redstones e confira se já viraram blocos dentro da mochila."
+				"Dica: coloque comida simples no slot de alimentação antes de enfrentar dungeons ou o Nether."
+			]
+			icon: { id: "sophisticatedbackpacks:compacting_upgrade" }
+			id: "512E37590560D1B2"
+			optional: true
+			rewards: [
+				{
+					id: "111C6B5A440900B2"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Minérios em bloco e comida automática"
+			tasks: [
+				{
+					id: "1C2FC8124E568C23"
+					item: { count: 1, id: "sophisticatedbackpacks:compacting_upgrade" }
+					type: "item"
+				}
+				{
+					id: "3A34B5B227C19685"
+					item: { count: 1, id: "sophisticatedbackpacks:feeding_upgrade" }
+					type: "item"
+				}
+			]
+			title: "Upgrade de Compactação & Alimentação"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["512E37590560D1B2"]
+			description: [
+				"O que é: Crafting Upgrade embute uma mesa 3x3 dentro da própria mochila."
+				"Por quê: evita carregar mesas avulsas em expedições espaciais, abissais ou cavernas do Alex's Caves."
+				"Próximo passo: considere auto_smelting_upgrade ou everlastig_upgrade no midgame."
+			]
+			icon: { id: "sophisticatedbackpacks:crafting_upgrade" }
+			id: "17C9834FE209C8D7"
+			optional: true
+			rewards: [
+				{
+					id: "52F0F14151A0013C"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Crafting em qualquer dimensão"
+			tasks: [
+				{
+					id: "6BCB10399719B756"
+					item: { count: 1, id: "sophisticatedbackpacks:crafting_upgrade" }
+					type: "item"
+				}
+			]
+			title: "Upgrade de Bancada Portátil"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["17C9834FE209C8D7"]
+			description: [
+				"O que é: gavetas 1x1, 2x1 e 2x2 dedicadas a grandes volumes de itens iguais."
+				"Como usar: clique direito guarda, clique esquerdo retira; Shift+esquerdo retira um pack inteiro."
+				"Por quê: usar gavetas para pedregulho, minérios e culturas reduz muito o lag e economiza células AE2/RS."
+			]
+			icon: { id: "functionalstorage:oak_1" }
+			id: "1EA82DE8DC2108AA"
+			optional: true
+			rewards: [
+				{
+					id: "2ACFFF33AD2E0A1A"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Armazenamento em massa por tipo"
+			tasks: [
+				{
+					id: "21CEA2C33458288F"
+					item: { count: 1, id: "functionalstorage:oak_1" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "3A2333D66B1B3ADF"
+					item: { count: 1, id: "functionalstorage:oak_4" }
+					type: "item"
+				}
+			]
+			title: "Gavetas (Functional Storage)"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1EA82DE8DC2108AA"]
+			description: [
+				"O que é: gaveta que converte automaticamente entre 3 formas comprimíveis de um material."
+				"Como montar: insira o primeiro lingote ou bloco e veja as 3 divisões atualizarem instantaneamente."
+				"Erro comum: tentar usar itens sem receita reversível 3x3; use gaveta comum 1x1 para esses."
+			]
+			icon: { id: "functionalstorage:compacting_drawer" }
+			id: "13AF0399C85A25BC"
+			optional: true
+			rewards: [
+				{
+					id: "241C8F022EEBC343"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Pepita, lingote e bloco no mesmo espaço"
+			tasks: [
+				{
+					id: "7A2C9010430DCDA4"
+					item: { count: 1, id: "functionalstorage:compacting_drawer" }
+					type: "item"
+				}
+			]
+			title: "Compacting Drawer"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["13AF0399C85A25BC"]
+			description: [
+				"O que é: o controlador centraliza dezenas de gavetas em um só bloco de acesso para tubos/AE2/RS."
+				"Como configurar: clique com a Linking Tool no controlador e depois em cada gaveta (ou arraste em área)."
+				"Próximo passo: conecte um Storage Bus (AE2) ou External Storage (RS2) ao controlador na Era V!"
+			]
+			icon: { id: "functionalstorage:storage_controller" }
+			id: "4D9B721D1D5FCAAB"
+			optional: true
+			rewards: [
+				{
+					id: "537A8B3881F13267"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um único ponto para toda a parede"
+			tasks: [
+				{
+					id: "42B5BD42E07A92BC"
+					item: { count: 1, id: "functionalstorage:storage_controller" }
+					type: "item"
+				}
+				{
+					id: "1D7934BC002200FF"
+					item: { count: 1, id: "functionalstorage:linking_tool" }
+					type: "item"
+				}
+			]
+			title: "Storage Controller & Linking Tool"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["4D9B721D1D5FCAAB"]
+			description: [
+				"O que é: Copper/Gold/Diamond/Netherite upgrades multiplicam capacidade; Void destrói excedente com segurança."
+				"Por quê: uma fazenda sem Void Upgrade pode lotar esteiras e travar o servidor/base."
+				"Dica: trave o slot da gaveta antes de ligar o Void para garantir que o item certo fique protegido."
+			]
+			icon: { id: "functionalstorage:copper_upgrade" }
+			id: "4B1C292DCA85CBD5"
+			optional: true
+			rewards: [
+				{
+					id: "2C57CC29CB122F8A"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Evite entupir fazendas automáticas"
+			tasks: [
+				{
+					id: "354A8763B4C50F49"
+					item: { count: 1, id: "functionalstorage:copper_upgrade" }
+					type: "item"
+				}
+				{
+					id: "5F0043DC82D3E3E4"
+					item: { count: 1, id: "functionalstorage:void_upgrade" }
+					type: "item"
+				}
+			]
+			title: "Upgrades de Gaveta & Void"
+			x: 0.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["4B1C292DCA85CBD5"]
+			description: [
+				"O que é: monólitos de teletransporte com custo de XP proporcional à distância."
+				"Como usar: ative cada Waystone com clique direito; leve uma reserva ao explorar Lua, Marte ou dungeons."
+				"Dica: use Warp Stone ou Warp Scroll para voltar à base quando sua mochila estiver cheia."
+			]
+			icon: { id: "waystones:waystone" }
+			id: "21E6CBF8AA1A6CFD"
+			optional: true
+			rewards: [
+				{
+					id: "226755D6D220C0ED"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ligue base, minas e dimensões"
+			tasks: [
+				{
+					id: "352FBAF4E6A71040"
+					item: { count: 1, id: "waystones:waystone" }
+					type: "item"
+				}
+				{
+					id: "515C0B8C8FC90A96"
+					item: { count: 1, id: "waystones:warp_stone" }
+					type: "item"
+				}
+			]
+			title: "Waystones · Viagem Rápida"
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["21E6CBF8AA1A6CFD"]
+			description: [
+				"O que é: portas, teclados (Keypad), leitores de cartão (Keycard) e blocos reforçados."
+				"Como usar: coloque keypad_door/keypad_chest e defina sua senha na primeira abertura."
+				"Dica: em multiplayer, combine SecurityCraft com FTB Chunks claims para segurança em camadas."
+			]
+			icon: { id: "securitycraft:keypad_door_item" }
+			id: "1C334C78C82D596D"
+			optional: true
+			rewards: [
+				{
+					id: "15CA143E09C5867D"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Controle de acesso além dos claims"
+			tasks: [
+				{
+					id: "26AE0DE89F576C89"
+					item: { count: 1, id: "securitycraft:keypad_door_item" }
+					type: "item"
+				}
+				{
+					id: "27F5DE3D174F2CDB"
+					item: { count: 1, id: "securitycraft:keypad_chest" }
+					type: "item"
+				}
+			]
+			title: "SecurityCraft · Proteção de Portas e Baús"
+			x: 2.4d
+			y: 3.8d
+		}
+		{
+			dependencies: ["1C334C78C82D596D"]
+			description: [
+				"O que fazer: crie ou aceite o convite da equipe no FTB Teams antes de resgatar marcos de era."
+				"Proteção: abra o mapa FTB Chunks, clique para proteger até 150 chunks e force-load apenas os essenciais (máx. 12)."
+				"Diagnóstico: se um amigo entrar depois na equipe, teste reconectar para confirmar sincronia de estágios."
+			]
+			icon: { id: "ftbfiltersystem:smart_filter" }
+			id: "285BFCE53807E3D6"
+			optional: true
+			rewards: [
+				{
+					id: "7AB643D2145C673B"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Evite perda de progresso em equipe"
+			tasks: [
+				{
+					id: "6B6F1AAA10A3FE4B"
+					title: "[Checklist manual] Conferi minha equipe FTB Teams, claims e atalhos (Ultimine/Quests/Mapa)."
+					type: "checkmark"
+				}
+			]
+			title: "Checklist Cooperativo (FTB Teams & Chunks)"
+			x: 4.8d
+			y: 3.8d
+		}
+		{
+			dependencies: ["285BFCE53807E3D6"]
+			description: [
+				"Como funciona: ao morrer, o mod Corpse guarda tudo em um corpo seguro no local até você voltar."
+				"Dica: confira o histórico de mortes no menu do Corpse e marque o ponto no Xaero's World Map."
+				"Próximo passo: avance para o guia de rotas das dez eras ou para Create/Tech."
+			]
+			icon: { id: "minecraft:compass" }
+			id: "58D62158DAECBBBC"
+			optional: true
+			rewards: [
+				{
+					id: "5ACC5A9FA8F273B4"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Recupere itens após acidentes"
+			tasks: [
+				{
+					id: "1989CF327793E427"
+					title: "[Checklist manual] Localizei o menu de teclas do Xaero e do Corpse."
+					type: "checkmark"
+				}
+			]
+			title: "Segurança em Viagens & Corpse"
+			x: 7.2d
+			y: 3.8d
+		}
+	]
+	subtitle: ["Mochilas, drawers, Waystones, SecurityCraft, equipe e organização de base"]
+	title: "Sobrevivência, Armazenamento & Segurança (Guia Prático)"
+}

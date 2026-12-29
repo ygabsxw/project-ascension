@@ -1,0 +1,296 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "create_trens_ferrovias"
+	group: "591025DFA36F34D9"
+	icon: { id: "create:track_station" }
+	id: "6DB1FCD0E8206575"
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: construir trens automatizados para levar minérios, petróleo e pacotes entre bases."
+				"Por quê: trens do Create atravessam chunks descarregados automaticamente sem lag de chunkloaders!"
+				"Dica: combine Create Trains com Steam 'n' Rails para estilos Locometal, switches e semáforos."
+			]
+			icon: { id: "create:track_station" }
+			id: "2286FC5A57E3B927"
+			optional: true
+			rewards: [
+				{
+					id: "2661692C00DCB96F"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Transporte pesado em longa distância"
+			tasks: [
+				{
+					id: "5D297CABED82FE1A"
+					item: { count: 1, id: "create:track_station" }
+					type: "item"
+				}
+			]
+			title: "Guia: Rede Ferroviária"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2286FC5A57E3B927"]
+			description: [
+				"Como usar: clique em um ponto inicial e estenda até o destino (até 32 blocos por trecho, ou mais em reta)."
+				"Erro comum: curvas muito fechadas em declive — mantenha raios amplos para trens compridos."
+				"Dica: coloque blocos decorativos embaixo usando o modo de preenchimento do próprio trilho."
+			]
+			icon: { id: "create:track" }
+			id: "57705D3E0F66767B"
+			optional: true
+			rewards: [
+				{
+					id: "13C574DAF3271B38"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Curvas suaves e rampas"
+			tasks: [
+				{
+					id: "35FED26BA9559A44"
+					item: { count: 1, id: "create:track" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Trilhos (Train Track)"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["57705D3E0F66767B"]
+			description: [
+				"Como montar: clique no trilho com o bloco Track Station e posicione a estação ao lado da linha."
+				"Uso: clique direito na estação, clique em 'Create New Train', coloque os Bogeys e monte o vagão com cola (Super Glue)."
+				"Dica: dê nomes claros às estações (ex.: 'Mina_Norte', 'Porto_Central') para facilitar horários."
+			]
+			icon: { id: "create:track_station" }
+			id: "603C7661167E842F"
+			optional: true
+			rewards: [
+				{
+					id: "55FCFBB0081F2F5E"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Crie, monte e pare trens"
+			tasks: [
+				{
+					id: "67D1A676A1E99DA1"
+					item: { count: 1, id: "create:track_station" }
+					type: "item"
+				}
+			]
+			title: "Estação (Track Station)"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["603C7661167E842F"]
+			description: [
+				"Como montar: posicione Train Controls voltados para a frente (use 2 em sentidos opostos para trens ida-e-volta!)."
+				"Operação: clique direito para dirigir com WASD; espaço apita. Para automação, coloque um Blaze/mob/Conductor num assento atrás."
+				"Erro comum: esquecer o assento atrás dos controles ao tentar usar um Schedule automático."
+			]
+			icon: { id: "create:controls" }
+			id: "22A9B3A510DD0EB2"
+			optional: true
+			rewards: [
+				{
+					id: "5C72C6900002D640"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Pilote ou entregue para o maquinista"
+			tasks: [
+				{
+					id: "48400A0ABAF5D145"
+					item: { count: 1, id: "create:controls" }
+					type: "item"
+				}
+			]
+			title: "Train Controls & Assento"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["22A9B3A510DD0EB2"]
+			description: [
+				"Como usar: clique direito no ar para editar paradas (Travel to Station) e condições (esperar 10s, cheio/vazio)."
+				"Ativação: clique com o Schedule no motorista do trem (Conductor/mob)."
+				"Verificação: confira se o trem sai da estação, para corretamente na próxima e retorna sem avisos vermelhos."
+			]
+			icon: { id: "create:schedule" }
+			id: "773F9AB5AB51470D"
+			optional: true
+			rewards: [
+				{
+					id: "1E27425ED0A67F2A"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Automação 100% sem jogador"
+			tasks: [
+				{
+					id: "1032461E647A0DF4"
+					item: { count: 1, id: "create:schedule" }
+					type: "item"
+				}
+			]
+			title: "Train Schedule · Horários"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["773F9AB5AB51470D"]
+			description: [
+				"Como usar: coloque Track Signals dividindo a linha em blocos exclusivos (um trem por bloco)."
+				"Dica: em cruzamentos, use Chain Signal na entrada para nenhum trem bloquear a intersecção."
+				"Erro comum: sentido da seta invertido — use sempre a mesma direção de mão nos trilhos duplos."
+			]
+			icon: { id: "create:track_signal" }
+			id: "7C130690A428CB5A"
+			optional: true
+			rewards: [
+				{
+					id: "20DECAB41982CC44"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Evite colisões em linhas compartilhadas"
+			tasks: [
+				{
+					id: "71CE90769A8E361F"
+					item: { count: 1, id: "create:track_signal" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "1456FA841491EF81"
+					item: { count: 1, id: "create:track_observer" }
+					type: "item"
+				}
+			]
+			title: "Track Signals · Sinais de Via"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["7C130690A428CB5A"]
+			description: [
+				"Como montar: alinhe uma Portable Storage Interface no vagão e outra fixa a 1–2 blocos na estação."
+				"Por quê: ao parar, elas se conectam sozinhas e transferem itens ou fluidos para Vaults/Tanks."
+				"Dica: no Schedule, adicione a condição 'Inactivity' (5s) para o trem sair assim que terminar de carregar."
+			]
+			icon: { id: "create:portable_storage_interface" }
+			id: "2A06461448C56625"
+			optional: true
+			rewards: [
+				{
+					id: "289F2FA66110644E"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Portable Storage Interface em estações"
+			tasks: [
+				{
+					id: "533EB6B59AB79D43"
+					item: { count: 1, id: "create:portable_storage_interface" }
+					type: "item"
+				}
+			]
+			title: "Carga e Descarga Automática"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2A06461448C56625"]
+			description: [
+				"O que adiciona: blocos Locometal, Track Switches (agulhas de desvio), Big Buffer e chapéus de maquinista."
+				"Como usar: dê um Conductor Cap a um golem/boneco ou use nos controles para operação temática."
+				"Próximo passo: conecte a estação ao seu porto ou aeroporto com Packager/Frogport!"
+			]
+			icon: { id: "railways:big_buffer" }
+			id: "16776A1FC2296E6D"
+			optional: true
+			rewards: [
+				{
+					id: "2ABD52AA8083F1AE"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Locometal, Buffer e Conductor"
+			tasks: [
+				{
+					id: "5F2FAD6639BC6E9E"
+					item: { count: 1, id: "railways:big_buffer" }
+					type: "item"
+				}
+				{
+					id: "458CAA9746C5917D"
+					item: { count: 1, id: "railways:black_conductor_cap" }
+					type: "item"
+				}
+			]
+			title: "Steam 'n' Rails · Estética e Switches"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["16776A1FC2296E6D"]
+			description: [
+				"Objetivo: operar um trem real indo de A para B, transferindo carga e voltando em horário automático."
+				"Verificação: cheque se atravessa curvas, túneis e sinais sem descarrilar ou travar."
+				"Próximo passo: conecte mais estações ou explore petróleo TFMG e aviação."
+			]
+			icon: { id: "create:track_station" }
+			id: "54998B957AFFAA0C"
+			optional: true
+			rewards: [
+				{
+					id: "2F9F4243017B480A"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Rota ida-e-volta validada"
+			tasks: [
+				{
+					id: "7341E04BC214C240"
+					title: "[Checklist manual] Operei um trem com Schedule e descarga automática entre duas estações."
+					type: "checkmark"
+				}
+			]
+			title: "Check: Primeiro Trem Automático"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Trilhos, bogeys, estações, horários, sinais, carga/descarga e rede ferroviária"]
+	title: "Create · Trens, Ferrovias & Steam 'n' Rails"
+}

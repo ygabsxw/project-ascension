@@ -1,0 +1,321 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_energia_reatores_guia"
+	group: "113CF6BCDD285672"
+	icon: { id: "powah:energizing_orb" }
+	id: "2B37A6897C376F75"
+	order_index: 16
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional/Rota Principal] Objetivo: escolher geradores limpos e escaláveis para alimentar AE2, Mekanism, espaço e fusão."
+				"Regra de ouro: use Energy Meter para diagnosticar gargalos de transferência em qualquer cabo!"
+				"Distribuição: combine Flux Networks (sem fio) ou Ender Cells (Powah) para cruzar dimensões."
+			]
+			icon: { id: "powah:dielectric_paste" }
+			id: "3B72FFF4CB4D908B"
+			optional: true
+			rewards: [
+				{
+					id: "2026234FBB4747D7"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Do início modesto ao milhão de FE/t"
+			tasks: [
+				{
+					id: "1122BF8930C1C367"
+					item: { count: 1, id: "powah:dielectric_paste" }
+					type: "item"
+				}
+			]
+			title: "Guia: Escalonando Energia (FE)"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B72FFF4CB4D908B"]
+			description: [
+				"Como montar: coloque a Energizing Orb no centro e aponte 1–4 Energizing Rods alimentados por FE contra ela."
+				"Por quê: produz Energized Steel, Blazing Crystal, Niotic, Spirited e Nitro — base do mod inteiro!"
+				"Automação: use Pattern Provider (AE2) em modo 'Blocking' para nunca misturar receitas dentro da Orb."
+			]
+			icon: { id: "powah:energizing_orb" }
+			id: "5CF2083C22A740B6"
+			optional: true
+			rewards: [
+				{
+					id: "34AA6BE6294E0B14"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transforme recursos em cristais energizados"
+			tasks: [
+				{
+					id: "6A392A1659C828D2"
+					item: { count: 1, id: "powah:energizing_orb" }
+					type: "item"
+				}
+				{
+					id: "5BA9CFC907F5731C"
+					item: { count: 1, id: "powah:energizing_rod_basic" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Powah · Energizing Orb & Rods"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5CF2083C22A740B6"]
+			description: [
+				"Como usar: coloque Thermo Generator sobre Lava/Blazing Crystal Block com água (ou Sink) bombeada continuamente!"
+				"Dica: um único Thermo Generator Nitro já alimenta uma base inteira de Era IV–V sem combustível sólido."
+				"Verificação: confira na GUI se a barra de líquido refrigerante está sempre cheia."
+			]
+			icon: { id: "powah:magmator_basic" }
+			id: "14E7111CF7D8B5F6"
+			optional: true
+			rewards: [
+				{
+					id: "24E90F69EE734F1C"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Energia passiva compacta"
+			tasks: [
+				{
+					id: "20AD09ED149295F8"
+					item: { count: 1, id: "powah:magmator_basic" }
+					type: "item"
+				}
+				{
+					id: "7D2B9DE08D729D87"
+					item: { count: 1, id: "powah:ender_cell_basic" }
+					type: "item"
+				}
+			]
+			title: "Powah · Thermo Generator & Magmator"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["14E7111CF7D8B5F6"]
+			description: [
+				"Como montar: segure 36 Reactor blocks e clique no chão — ele se monta sozinho em 3×4×3!"
+				"Combustível: Uraninite + água + carvão + redstone + gelo seco (Dry Ice) para máxima eficiência."
+				"Dica: Ender Gate encosta direto na máquina e puxa energia da Ender Cell sem cabos!"
+			]
+			icon: { id: "powah:reactor_basic" }
+			id: "46A44C4B36CD94A3"
+			optional: true
+			rewards: [
+				{
+					id: "7AE44BDC092BF83E"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Energia compacta em bloco único"
+			tasks: [
+				{
+					id: "4496CD6CCD6514FC"
+					item: { count: 1, id: "powah:reactor_basic" }
+					type: "item"
+				}
+				{
+					id: "1B4E31406EED37AA"
+					item: { count: 1, id: "powah:reactor_nitro" }
+					type: "item"
+				}
+				{
+					id: "7CC34BA50F81A483"
+					item: { count: 1, id: "powah:battery_nitro" }
+					type: "item"
+				}
+			]
+			title: "Powah · Reactor & Ender Gate"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["46A44C4B36CD94A3"]
+			description: [
+				"Como montar: caixa oca de basic_reactorcasing (mín. 3×3×3) com Controller, Fuel Rods, Control Rods e Power Port."
+				"Combustível: Yellorium (unificado com Uranium!) → gera Cyanite como subproduto para turbinas!"
+				"Dica: insira ou retraia Control Rods para equilibrar temperatura e economia de combustível."
+			]
+			icon: { id: "bigreactors:basic_reactorcasing" }
+			id: "59F2A695D4DBC00F"
+			optional: true
+			rewards: [
+				{
+					id: "730B03927BB6DA25"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Energia limpa e sem explosão"
+			tasks: [
+				{
+					id: "498C5170E675CA40"
+					item: { count: 1, id: "bigreactors:basic_reactorcasing" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "78D83E25560A9B82"
+					item: { count: 1, id: "bigreactors:basic_reactorcontroller" }
+					type: "item"
+				}
+				{
+					id: "10710B25CA8A9ACF"
+					item: { count: 1, id: "bigreactors:basic_reactorfuelrod" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "18E9CB1CFC8C66CB"
+					item: { count: 1, id: "bigreactors:yellorium_ingot" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Extreme Reactors · Reator Básico"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["59F2A695D4DBC00F"]
+			description: [
+				"Como montar: reator em modo vapor alimenta a Reinforced Turbine com dezenas de blades e bobinas de metal nobre."
+				"Progressão: Cyanite → Blutonium → Insanite para turbinas de altíssima eficiência."
+				"Verificação: mantenha a velocidade do rotor próxima da faixa ideal verde (~900 ou ~1800 RPM)."
+			]
+			icon: { id: "bigreactors:reinforced_turbinecontroller" }
+			id: "608C8E875BB7AF76"
+			optional: true
+			rewards: [
+				{
+					id: "1A81A08BD7877E57"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Multiplique a saída do reator"
+			tasks: [
+				{
+					id: "44F00DEE669DF3AD"
+					item: { count: 1, id: "bigreactors:reinforced_turbinecontroller" }
+					type: "item"
+				}
+				{
+					id: "55D4FB98AB0730B7"
+					item: { count: 1, id: "bigreactors:cyanite_ingot" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Extreme Reactors · Turbina & Insanite"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["608C8E875BB7AF76"]
+			description: [
+				"Como montar: conecte Fuel Turbine Controller + Fuel Tanks + até 50 Turbine Generators (tiers 1–5) em formato livre!"
+				"Vantagem: aceita biodiesel, gasolina, syngas e diversos combustíveis industriais do pack."
+				"Dica: use Syngas Producer (wood/coal → syngas) para energia renovável limpa."
+			]
+			icon: { id: "advgenerators:fuel_turbine_controller" }
+			id: "16A98326C9C4BA43"
+			optional: true
+			rewards: [
+				{
+					id: "237ABFA920683D59"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Turbinas modulares a gás/combustível"
+			tasks: [
+				{
+					id: "6A82463167E2C9E1"
+					item: { count: 1, id: "advgenerators:fuel_turbine_controller" }
+					type: "item"
+				}
+				{
+					id: "5A7240AF5E21A7E8"
+					item: { count: 1, id: "advgenerators:fuel_tank" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "6A55B80A9F9370FD"
+					item: { count: 1, id: "advgenerators:turbine_tier1" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Advanced Generators Reforged"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["16A98326C9C4BA43"]
+			description: [
+				"Como usar: Flux Plug (envia), Flux Point (recebe), Flux Controller (habilita recarga do inventário/armadura)."
+				"Configuração segura (Fase 9): máximo de 5 redes por jogador e chunk loading desligado por padrão para proteger o TPS."
+				"Alternativa: Wireless Chargers (recarga local por alcance) para estações específicas."
+			]
+			icon: { id: "fluxnetworks:flux_plug" }
+			id: "183D25D78B2863DF"
+			optional: true
+			rewards: [
+				{
+					id: "5189F9A6B9A450A2"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Flux Networks + Wireless Chargers"
+			tasks: [
+				{
+					id: "59ED57AB16662812"
+					item: { count: 1, id: "fluxnetworks:flux_plug" }
+					type: "item"
+				}
+				{
+					id: "2BD7C12F1172486F"
+					item: { count: 1, id: "fluxnetworks:flux_point" }
+					type: "item"
+				}
+				{
+					id: "597BA2F3365C2178"
+					item: { count: 1, id: "fluxnetworks:flux_controller" }
+					type: "item"
+				}
+			]
+			title: "Redes Sem Fio & Recarga Portátil"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Tiers Starter→Nitro, Energizing Orb, reatores, turbinas e diagnóstico"]
+	title: "Energia FE · Powah, Extreme Reactors & Adv. Generators"
+}

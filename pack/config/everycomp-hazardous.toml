@@ -1,0 +1,48 @@
+[woodtype]
+	#Exclude WoodType from all of Modules (Phase 10 cross-compat pruning; 100% of 0.8.0/Phase 9 blocks preserved)
+	blacklist = [
+		"beachparty:.*",
+		"botania:.*",
+		"deep_aether:.*",
+		"domum_ornamentum:.*",
+		"ecologics:.*",
+		"iceandfire:.*",
+		"mynethersdelight:.*",
+		"naturesaura:.*",
+		"undergarden:.*",
+	]
+
+[leavestype]
+	#Exclude LeavesType from all of Modules (Phase 10 cross-compat pruning)
+	blacklist = [
+		"ars_elemental:.*",
+		"beachparty:.*",
+		"botania:.*",
+		"deep_aether:.*",
+		"ecologics:.*",
+		"iceandfire:.*",
+		"mcwholidays:.*",
+		"naturesaura:.*",
+		"undergarden:.*",
+	]
+
+[block]
+	#Exclude a specific WoodType/LeavesType block
+	blacklist = []
+
+[entryset]
+	#Exclude EntrySet from the module for All of WoodType or LeavesType
+	blacklist = []
+
+[module]
+	#Exclude Phase 10 cross-compat modules from EveryCompat (each mod keeps 100% of its native blocks)
+	blacklist = [
+		"decorative_blocks",
+		"friendsandfoes",
+		"lightmanscurrency",
+		"refurbished_furniture",
+	]
+
+[other]
+	#WARNING: CLIENT & SERVER must match
+	include_all_wood_modules = true

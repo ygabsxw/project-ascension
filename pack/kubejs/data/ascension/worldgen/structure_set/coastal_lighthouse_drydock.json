@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:coastal_lighthouse_drydock",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 64,
+    "separation": 28,
+    "salt": 120305
+  }
+}

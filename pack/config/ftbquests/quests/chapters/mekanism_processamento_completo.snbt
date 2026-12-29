@@ -1,0 +1,486 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "mekanism_processamento_completo"
+	group: "113CF6BCDD285672"
+	icon: { id: "mekanism:metallurgic_infuser" }
+	id: "7465F5F3C00E9B12"
+	order_index: 9
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional/Rota Principal] Objetivo: montar energia estável, multiplicação de minérios, fábricas rápidas e Digital Miner."
+				"Dica: todas as máquinas Mekanism usam a aba lateral 'Side Config' para configurar entrada (azul), saída (vermelho) e energia (verde)."
+				"Compat: 'Just Enough Mekanism Multiblocks' mostra o layout exato de cada multibloco direto no JEI!"
+			]
+			icon: { id: "mekanism:metallurgic_infuser" }
+			id: "44ACE00F3F1B3BE4"
+			optional: true
+			rewards: [
+				{
+					id: "68155C4696D8E315"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Por que escolher Mekanism?"
+			tasks: [
+				{
+					id: "74B1467E3C96D504"
+					title: "[Checklist manual] Entendi a configuração lateral (Side Config) do Mekanism."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Mekanism Passo a Passo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["44ACE00F3F1B3BE4"]
+			description: [
+				"Como usar: Heat Generator ao lado de lava ou Wind Generator em altura elevada (ex.: Y=140+)."
+				"Dica: o vento gera muito mais FE em montanhas ou no alto da base."
+				"Próximo passo: armazene energia em um Basic Energy Cube antes de ligar máquinas pesadas."
+			]
+			icon: { id: "mekanismgenerators:heat_generator" }
+			id: "483228316C401146"
+			optional: true
+			rewards: [
+				{
+					id: "2DA95D082011F211"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "FE simples sem complicação"
+			tasks: [
+				{
+					id: "79F0A4A43167AE9D"
+					item: { count: 1, id: "mekanismgenerators:heat_generator" }
+					type: "item"
+				}
+				{
+					id: "3F740B419DDB6403"
+					item: { count: 1, id: "mekanismgenerators:wind_generator" }
+					type: "item"
+				}
+			]
+			title: "Energia Inicial: Heat & Wind Generator"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["483228316C401146"]
+			description: [
+				"O que são: Universal Cable (FE), Mechanical Pipe (fluidos), Pressurized Tube (gases) e Logistical Transporter (itens)."
+				"Configuração: use o Configurator (Shift+clique direito) para alternar Pull / Push / Normal nas pontas."
+				"Dica: prefira atualizar para Advanced/Elite assim que automatizar ligas!"
+			]
+			icon: { id: "mekanism:basic_universal_cable" }
+			id: "411AE6FFA7EE029E"
+			optional: true
+			rewards: [
+				{
+					id: "2AA268DD5D1F5190"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transporte por cor e tier"
+			tasks: [
+				{
+					id: "55641404D9806B8C"
+					item: { count: 1, id: "mekanism:basic_universal_cable" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "3BB271A0A7843076"
+					item: { count: 1, id: "mekanism:basic_logistical_transporter" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Cabos, Tubos & Logistical Transporter"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["411AE6FFA7EE029E"]
+			description: [
+				"Como funciona: infunde Redstone (Infused Alloy), Carvão (Steel) ou Diamante (Reinforced Alloy) em metais."
+				"Dica econômica: passe Redstone/Carvão na Enrichment Chamber antes para render 8x mais infusão!"
+				"Erro comum: esquecer de esvaziar o gás/infusão anterior (botão 'Dump' na GUI)."
+			]
+			icon: { id: "mekanism:metallurgic_infuser" }
+			id: "5A26CA8EB749AB59"
+			optional: true
+			rewards: [
+				{
+					id: "27CE6A980CA6DD04"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "A máquina mais importante do início"
+			tasks: [
+				{
+					id: "4E6FF8C176C8DD57"
+					item: { count: 1, id: "mekanism:metallurgic_infuser" }
+					type: "item"
+				}
+			]
+			title: "Metallurgic Infuser"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5A26CA8EB749AB59"]
+			description: [
+				"Fluxo 2x: Minério bruto → Enrichment Chamber (poeira) → Energized Smelter (lingote)."
+				"Crusher: transforma lingotes em poeiras, orgânicos em Bio Fuel e pedregulho em cascalho/areia."
+				"Próximo passo: evolua ambas para Factories para processar 3, 5, 7 ou 9 itens simultâneos!"
+			]
+			icon: { id: "mekanism:enrichment_chamber" }
+			id: "7592C9467A2E78BB"
+			optional: true
+			rewards: [
+				{
+					id: "42193A3E404C4659"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Duplique minérios e limpe poeiras"
+			tasks: [
+				{
+					id: "5C1F7B470A6C81AA"
+					item: { count: 1, id: "mekanism:enrichment_chamber" }
+					type: "item"
+				}
+				{
+					id: "52C8677FDA2A9856"
+					item: { count: 1, id: "mekanism:crusher" }
+					type: "item"
+				}
+				{
+					id: "30211A133CFCCB1E"
+					item: { count: 1, id: "mekanism:energized_smelter" }
+					type: "item"
+				}
+			]
+			title: "Enrichment Chamber & Crusher (2x)"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7592C9467A2E78BB"]
+			description: [
+				"Como funciona: separa Água em Hidrogênio (H₂) e Oxigênio (O₂). Hidrogênio alimenta o Gas-Burning Generator e o Jetpack!"
+				"Próximo passo: leve Oxigênio à Purification Chamber para iniciar processamento 3x de minérios."
+				"Dica: use 'Dump Excess' em um gás secundário se o tanque cheio estiver travando a produção."
+			]
+			icon: { id: "mekanism:electrolytic_separator" }
+			id: "51C3F3DE2A9C2DE7"
+			optional: true
+			rewards: [
+				{
+					id: "2BA08667E03C5EEA"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Hidrogênio, Oxigênio e Etileno"
+			tasks: [
+				{
+					id: "29EDDBA184730479"
+					item: { count: 1, id: "mekanism:electrolytic_separator" }
+					type: "item"
+				}
+			]
+			title: "Electrolytic Separator & Gases"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["51C3F3DE2A9C2DE7"]
+			description: [
+				"Fluxo 3x: Minério → Purification Chamber (+O₂) → Crusher → Enrichment Chamber → Energized Smelter."
+				"Por quê: oferece excelente ganho de minério sem a complexidade química do 4x/5x."
+				"Verificação: configure Auto-Eject ON em todas as máquinas da fila para não depender de tubos Pull."
+			]
+			icon: { id: "mekanism:purification_chamber" }
+			id: "2DE2BC4E407E58F9"
+			optional: true
+			rewards: [
+				{
+					id: "62042FDCA57A005C"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rendimento 3x barato e rápido"
+			tasks: [
+				{
+					id: "6A9AA8CBA42D6BEB"
+					item: { count: 1, id: "mekanism:purification_chamber" }
+					type: "item"
+				}
+			]
+			title: "Processamento 3x (Purification Chamber)"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2DE2BC4E407E58F9"]
+			description: [
+				"Fluxo: Bio Fuel (Crusher) + Água + H₂ → Pressurized Reaction Chamber (PRC) → Ethylene + Substrate!"
+				"Bônus: Substrate gera HDPE Pellets/Sheets para o MekaSuit e QIO; Ethylene toca o Gas-Burning Generator!"
+				"Erro comum: faltar água ou H₂ no PRC e parar a usina."
+			]
+			icon: { id: "mekanism:pressurized_reaction_chamber" }
+			id: "391F1502A955F7B4"
+			optional: true
+			rewards: [
+				{
+					id: "1B28A9C9D8647AE6"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Energia forte com Etileno (Ethylene)"
+			tasks: [
+				{
+					id: "6619928A0E7C9811"
+					item: { count: 1, id: "mekanism:pressurized_reaction_chamber" }
+					type: "item"
+				}
+				{
+					id: "7A4694BDA45AB1FB"
+					item: { count: 1, id: "mekanismgenerators:gas_burning_generator" }
+					type: "item"
+				}
+			]
+			title: "PRC & Gas-Burning Generator"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["391F1502A955F7B4"]
+			description: [
+				"Como usar: aplique Tier Installer sobre máquinas básicas para liberar 5 ou 7 slots simultâneos."
+				"Ative 'Auto-Sort' na GUI da fábrica para distribuir pilhas igualmente entre os slots."
+				"Dica: adicione Speed Upgrades e Energy Upgrades (sempre em pares!) para não estourar consumo FE."
+			]
+			icon: { id: "mekanism:advanced_smelting_factory" }
+			id: "3B02C9AB0888DF9A"
+			optional: true
+			rewards: [
+				{
+					id: "3B47020EAD2CC139"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Paralelismo sem espalhar 20 máquinas"
+			tasks: [
+				{
+					id: "7958157E592DF28F"
+					item: { count: 1, id: "mekanism:advanced_smelting_factory" }
+					type: "item"
+				}
+				{
+					id: "4238408E1ED5D298"
+					item: { count: 1, id: "mekanism:elite_enriching_factory" }
+					type: "item"
+				}
+			]
+			title: "Factories (Advanced & Elite)"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["3B02C9AB0888DF9A"]
+			description: [
+				"Fluxo 5x: Minério → Chemical Dissolution (+H₂SO₄) → Chemical Washer (+Água) → Chemical Crystallizer → Injection → Purification → Crusher → Enrich → Smelt."
+				"Por quê: excelente projeto de engenharia avançada para bases que mineram grandes lotes."
+				"Lembrete: 100% opcional — 2x/3x já conclui a campanha sem dificuldade."
+			]
+			icon: { id: "mekanism:chemical_dissolution_chamber" }
+			id: "10655EF049A6B7BC"
+			optional: true
+			rewards: [
+				{
+					id: "277FC7EE4DF926C1"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cadeia química completa"
+			tasks: [
+				{
+					id: "303CD77FA428B28C"
+					item: { count: 1, id: "mekanism:chemical_dissolution_chamber" }
+					type: "item"
+				}
+				{
+					id: "7BBD181559BE2AE2"
+					item: { count: 1, id: "mekanism:chemical_washer" }
+					type: "item"
+				}
+				{
+					id: "75450471ED456B08"
+					item: { count: 1, id: "mekanism:chemical_crystallizer" }
+					type: "item"
+				}
+			]
+			title: "Processamento 4x/5x (Opcional)"
+			x: 0.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["10655EF049A6B7BC"]
+			description: [
+				"O que é: o Digital Miner extrai apenas os minérios filtrados (ex.: tag '#c:ores/osmium') em raio configurável sem destruir a paisagem!"
+				"Dica: ligue 'Silk Touch' quando quiser trazer blocos inteiros ou combine com Energy/Speed Upgrades."
+				"Robit: assistente portátil com crafting, fornalha, bigorna e baú que segue você."
+			]
+			icon: { id: "mekanism:digital_miner" }
+			id: "243F73FFA678C3EC"
+			optional: true
+			rewards: [
+				{
+					id: "2FC2D709AB1F8894"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mineração seletiva por tag"
+			tasks: [
+				{
+					id: "351F3C2E11EBC58B"
+					item: { count: 1, id: "mekanism:digital_miner" }
+					type: "item"
+				}
+				{
+					id: "1C94B74539668301"
+					item: { count: 1, id: "mekanism:robit" }
+					type: "item"
+				}
+			]
+			title: "Digital Miner & Robit"
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["243F73FFA678C3EC"]
+			description: [
+				"Como usar: defina um canal único compartilhado para enviar energia/recursos através de dimensões!"
+				"Dica: ideal para alimentar estações na Lua/Marte ou reatores distantes."
+				"Verificação: confira se o modo Send/Receive de cada tipo (Item/Fluid/Energy/Chemical) está correto."
+			]
+			icon: { id: "mekanism:quantum_entangloporter" }
+			id: "4A57D3B4814B7883"
+			optional: true
+			rewards: [
+				{
+					id: "2C51E5AF43CD53A2"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Teleporte de FE, itens, fluidos e gases"
+			tasks: [
+				{
+					id: "4A3AA9109780A6B1"
+					item: { count: 1, id: "mekanism:quantum_entangloporter" }
+					type: "item"
+				}
+			]
+			title: "Quantum Entangloporter"
+			x: 2.4d
+			y: 3.8d
+		}
+		{
+			dependencies: ["4A57D3B4814B7883"]
+			description: [
+				"O que são: QIO Drive Array guarda discos quânticos; QIO Dashboard e Portable Dashboard dão acesso remoto."
+				"Integração: use junto ao AE2/RS ou como estoque separado de itens massivos."
+				"Dica: também requer Polônio (gerado no próximo capítulo: Nuclear & Antimatéria)."
+			]
+			icon: { id: "mekanism:qio_drive_array" }
+			id: "1F4D1203BA9C1173"
+			optional: true
+			rewards: [
+				{
+					id: "23CC24E3CDA2A4B7"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Milhões de itens sem canais"
+			tasks: [
+				{
+					id: "465512F131620FBD"
+					item: { count: 1, id: "mekanism:qio_drive_array" }
+					type: "item"
+				}
+				{
+					id: "5E9652F3EC942205"
+					item: { count: 1, id: "mekanism:qio_dashboard" }
+					type: "item"
+				}
+			]
+			title: "QIO · Armazenamento Quântico"
+			x: 4.8d
+			y: 3.8d
+		}
+		{
+			dependencies: ["1F4D1203BA9C1173"]
+			description: [
+				"O que adicionam: mais máquinas avançadas de fábrica (mekmm) e compatibilidade de processamento para minérios de outros mods (moremekanismprocessing)."
+				"Dica: pesquise '@mekmm' no JEI para ver receitas otimizadas de replicação/processamento em lote."
+				"Verificação: confira um minério não-Mekanism no JEI para ver se ganhou rota 2x/3x."
+			]
+			icon: { id: "mekanism:steel_casing" }
+			id: "694EC17B80D47330"
+			optional: true
+			rewards: [
+				{
+					id: "2A67A75976BEDBD1"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Addons integrados na Fase 9"
+			tasks: [
+				{
+					id: "752ADDCE50FA9332"
+					title: "[Checklist manual] Consultei as máquinas de '@mekmm' e rotas de '@moremekanismprocessing' no JEI."
+					type: "checkmark"
+				}
+			]
+			title: "Mekanism: More Machine & Processing"
+			x: 7.2d
+			y: 3.8d
+		}
+	]
+	subtitle: ["Infuser, fábricas, gases, More Machine, More Processing, Digital Miner e QIO"]
+	title: "Mekanism · Energia, Processamento 2x–5x & QIO"
+}

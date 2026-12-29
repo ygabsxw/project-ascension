@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:industrial_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 68,
+    "separation": 28,
+    "salt": 120107,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    }
+  }
+}

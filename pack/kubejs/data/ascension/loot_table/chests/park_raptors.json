@@ -19,7 +19,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:velociraptor_claw_fossil"
+          "name": "jurassicreborn:bones/velociraptor_claw"
         }
       ]
     }

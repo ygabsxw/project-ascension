@@ -1,0 +1,354 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "world_p10_colonias_estacoes_culinaria"
+	group: "4810E88036EA4D54"
+	icon: { id: "minecolonies:blockhuttownhall" }
+	id: "6698DAE81A9E29CA"
+	order_index: 4
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: posicionar um Supply Camp (minecolonies:supplycampdeployer) e depois construir o Town Hall (minecolonies:blockhuttownhall) para fundar sua colônia."
+				"Por quê: aldeões construtores, fazendeiros, lenhadores e guardas coletam recursos e constroem edifícios reais automaticamente com blueprints do Structurize."
+				"Dica: escolha terreno plano fora do spawn principal e longe de áreas onde sua base Create/Sable precisa de espaço."
+			]
+			id: "2A271B7E739D0BE4"
+			optional: true
+			rewards: [
+				{
+					id: "6A03ABAAD553254B"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "77CAC0653D02F3C0"
+					table_id: 2501419527979719763L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			subtitle: "Comece com Supply Camp e Town Hall (100% opcional)"
+			tasks: [
+				{
+					id: "697B0EAFDE76E759"
+					item: { count: 1, id: "minecolonies:supplycampdeployer" }
+					type: "item"
+				}
+				{
+					id: "213519611DFD3690"
+					item: { count: 1, id: "minecolonies:blockhuttownhall" }
+					type: "item"
+				}
+			]
+			title: "MineColonies · Sua Própria Vila Viva"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2A271B7E739D0BE4"]
+			description: [
+				"Objetivo: fabricar o Architect's Cutter (domum_ornamentum:architectscutter) e um Multi-Piston (multipiston:multipistonblock)."
+				"Como usar: combine dois blocos no Architect's Cutter para gerar paredes, telhados, portas e molduras em centenas de combinações — usado por obras do MineColonies e livre para qualquer base."
+			]
+			id: "372351DC92937BA4"
+			optional: true
+			rewards: [
+				{
+					id: "5BF81E47C0DA9006"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Materiais customizáveis exigidos pela colônia e ótimos para decoração"
+			tasks: [
+				{
+					id: "6515D0D18D0A6E27"
+					item: { count: 1, id: "domum_ornamentum:architectscutter" }
+					type: "item"
+				}
+				{
+					id: "1040327D0F305109"
+					item: { count: 1, id: "multipiston:multipistonblock" }
+					type: "item"
+				}
+			]
+			title: "Domum Ornamentum & Multi-Piston"
+			x: 2.2d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar um Calendar (sereneseasons:calendar) e, opcionalmente, um Season Sensor (sereneseasons:season_sensor)."
+				"Configuração do pack: out_of_season_crop_behavior = 0 (crescem mais devagar, sem morrer!) e underground_fertility_level = 64 para estufas e bases subterrâneas."
+				"Dica: passe o mouse sobre sementes para ver em quais estações elas são férteis."
+			]
+			id: "7BF3F456ECB70886"
+			optional: true
+			rewards: [
+				{
+					id: "558EBE6A30CC33F6"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cultivos fora de estação crescem mais devagar, mas nunca quebram!"
+			tasks: [
+				{
+					id: "28C7338E7E148260"
+					item: { count: 1, id: "sereneseasons:calendar" }
+					type: "item"
+				}
+				{
+					id: "3DEADFAE187AF687"
+					item: { count: 1, id: "sereneseasons:season_sensor" }
+					type: "item"
+				}
+			]
+			title: "Serene Seasons · Estações sem Frustração"
+			x: 2.2d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar o Cooking Pot (farm_and_charm:cooking_pot) e o Stove (farm_and_charm:stove) do Farm & Charm."
+				"Por quê: este mod alimenta as receitas da padaria, do jantar elegante e da cervejaria da coleção Let's Do."
+			]
+			id: "45EAD8C839E2B0ED"
+			optional: true
+			rewards: [
+				{
+					id: "2E65A040F519E5D9"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Base compartilhada de Bakery, Candlelight e Brewery"
+			tasks: [
+				{
+					id: "254CA69576DE0A77"
+					item: { count: 1, id: "farm_and_charm:cooking_pot" }
+					type: "item"
+				}
+				{
+					id: "5AE3038C4216AA7A"
+					item: { count: 1, id: "farm_and_charm:stove" }
+					type: "item"
+				}
+			]
+			title: "Let's Do: Farm & Charm · Cozinha Completa"
+			x: 4.6d
+			y: -1.5d
+		}
+		{
+			dependencies: ["45EAD8C839E2B0ED"]
+			description: [
+				"Objetivo: montar uma Baker Station (bakery:baker_station), uma Cooking Pan (candlelight:cooking_pan) ou uma Wooden Brewing Station (brewery:wooden_brewingstation)."
+				"Dica: use o JEI filtrando '@bakery', '@candlelight' e '@brewery' para explorar pratos com ótimos bônus de saturação e decoração acolhedora."
+			]
+			id: "50545E1A631A0454"
+			optional: true
+			rewards: [
+				{
+					id: "285827F6EA1C59C9"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Bakery, Candlelight e Brewery integrados ao Farm & Charm"
+			tasks: [
+				{
+					id: "2B75A9552F47EDDE"
+					item: { count: 1, id: "bakery:baker_station" }
+					type: "item"
+				}
+				{
+					id: "1043C0E003CA11D3"
+					item: { count: 1, id: "candlelight:cooking_pan" }
+					type: "item"
+				}
+				{
+					id: "3BF4AF0745E15937"
+					item: { count: 1, id: "brewery:wooden_brewingstation" }
+					type: "item"
+				}
+			]
+			title: "Padaria, Restaurante & Cervejaria"
+			x: 7.0d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar uma Grill (camping:grill) ou uma Beach Chair (beachparty:beach_chair)."
+				"Uso: acampamentos com sacos de dormir coloridos facilitam longas explorações; itens de Beachparty decoram ilhas, portos e praias."
+			]
+			id: "1E9990737469F4F4"
+			optional: true
+			rewards: [
+				{
+					id: "713A29D26C35F704"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Barracas, mochilas e mobília costeira para expedições"
+			tasks: [
+				{
+					id: "40D52FA298C6C6FA"
+					item: { count: 1, id: "camping:grill" }
+					type: "item"
+				}
+				{
+					id: "1FFA4426E0832AFB"
+					item: { count: 1, id: "beachparty:beach_chair" }
+					type: "item"
+				}
+			]
+			title: "Acampamento & Praia (Camping / Beachparty)"
+			x: 4.6d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Objetivo: experimentar pratos do Nether (mynethersdelight:blazier), do End (ends_delight:chorus_cookie) ou dos oceanos (oceansdelight:bowl_of_guardian_soup)."
+				"Por quê: transforma drops de exploração em refeições nutritivas que recompensam viagens além do Overworld."
+			]
+			id: "4D3B5377A2E69141"
+			optional: true
+			rewards: [
+				{
+					id: "417C9B6A3A5B375E"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "My Nether's Delight, End's Delight e Ocean's Delight"
+			tasks: [
+				{
+					id: "29E59C1D725F9AF6"
+					item: { count: 1, id: "mynethersdelight:blazier" }
+					type: "item"
+				}
+				{
+					id: "4F61465EBA3331CF"
+					item: { count: 1, id: "ends_delight:chorus_cookie" }
+					type: "item"
+				}
+				{
+					id: "5B0A0DB30731F7E0"
+					item: { count: 1, id: "oceansdelight:bowl_of_guardian_soup" }
+					type: "item"
+				}
+			]
+			title: "Culinária de Dimensões (Farmer's Delight Addons)"
+			x: 7.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Objetivo: coletar um Coconut Slice (ecologics:coconut_slice) ou uma Pearl (crittersandcompanions:pearl) durante sua exploração."
+				"Nota: Friends&Foes adiciona golems e mobs votados com habitats e cabanas compatíveis com Repurposed Structures. Use o JEBr no JEI para ver comidas de domesticação!"
+			]
+			id: "322950982ACD5F19"
+			optional: true
+			rewards: [
+				{
+					id: "26952EEF0E9F593A"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mais vida em praias, desertos, pântanos e cavernas"
+			tasks: [
+				{
+					id: "1B6F6394983BF2A2"
+					item: { count: 1, id: "ecologics:coconut_slice" }
+					type: "item"
+				}
+				{
+					id: "363990286FA0A8AD"
+					item: { count: 1, id: "crittersandcompanions:pearl" }
+					type: "item"
+				}
+			]
+			title: "Ecossistemas Vivos: Ecologics, Friends&Foes & Critters"
+			x: 9.4d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar um Feeding Trough (animal_feeding_trough:feeding_trough), uma Collar Tag (redomesticate:collar_tag) ou um Deed of Ownership (redomesticate:deed_of_ownership)."
+				"Como funciona: abasteça o cocho com trigo, cenoura ou sementes — os animais próximos se reproduzem sozinhos até o limite natural sem lag!"
+			]
+			id: "199BAAD3D16F2644"
+			optional: true
+			rewards: [
+				{
+					id: "3EC026C404A052E0"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Animal Feeding Trough e Redomesticate (substituto de Domestication Innovation)"
+			tasks: [
+				{
+					id: "5AAA285EE938B56D"
+					item: { count: 1, id: "animal_feeding_trough:feeding_trough" }
+					type: "item"
+				}
+				{
+					id: "4D73E6C504E80C4B"
+					item: { count: 1, id: "redomesticate:collar_tag" }
+					type: "item"
+				}
+				{
+					id: "379EF484688FF385"
+					item: { count: 1, id: "redomesticate:deed_of_ownership" }
+					type: "item"
+				}
+			]
+			title: "Cocho Automático & Manejo de Pets"
+			x: 9.4d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Sem obrigação: YUNG's Bridges gera pontes naturais sobre rios e cânions, enquanto YUNG's Extras adiciona poços, obeliscos e detalhes de pântano/deserto."
+				"Dica: marque esta quest ao encontrar sua primeira ponte natural ou detalhe YUNG's pelo Overworld!"
+			]
+			icon: { id: "minecraft:oak_planks" }
+			id: "5F42152286520434"
+			optional: true
+			rewards: [
+				{
+					id: "1ACF56FE7CBC093E"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Exploração terrestre mais variada e fotogênica"
+			tasks: [
+				{
+					id: "3756B53A07BC830D"
+					title: "Explorei pontes e estruturas extras no Overworld!"
+					type: "checkmark"
+				}
+			]
+			title: "Pontes e Detalhes (YUNG's Bridges & Extras)"
+			x: 11.6d
+			y: 0.0d
+		}
+	]
+	subtitle: ["MineColonies, Serene Seasons, Let's Do, Farmer's Delight e manejo animal (opcional)"]
+	title: "Colônias, Estações, Culinária & Fauna"
+}

@@ -1,0 +1,3 @@
+# Defesa opcional. Preserve terreno e bases no perfil padrão.
+[munitions]
+damageRestriction = "NO_DAMAGE"

@@ -1,0 +1,57 @@
+"""Linhas de teste e expedições paralelas à campanha."""
+from questbook_data.p11_common import make_track_chapter, step
+
+def vehicle_chapter():
+    return make_track_chapter("oficina_de_veiculos", "Oficina de veículos",
+        "Escolha uma carga, teste a rota e prepare a volta", "create:super_glue", [
+        step("p13_patio", "Pátio de testes", "Controle e proteção",
+             "Prepare pista plana, espaço de frenagem e área sem claims alheios.",
+             "Use a Schematic Table para posicionar a planta. Cole o casco sem o piso e use o Ponder da peça que monta o conjunto.",
+             "Teste freio, direção, desmontagem e reabertura sem carga. Mantenha a opção de voltar a pé.",
+             item="create:super_glue", deps=[], xp=30),
+        step("p13_mina", "Da mina ao depósito", "Offroad com carga",
+             "Use a caminhonete como primeiro projeto. Coloque wheel_mount e tire em pares, com a carga baixa entre os eixos.",
+             "Transporte um lote da mina ao depósito e repita a frenagem com a mesma distância.",
+             "Se perder tração, reduza a carga e as rampas. Alimente oficinas de consumo contínuo pela ferrovia.",
+             check="Fiz ida, descarga e retorno usando Offroad.", deps=["p13_patio"], xp=45),
+        step("p13_rail", "Linha de minério", "Estações e horários",
+             "Monte um vagão de carga na estação e distribua os baús sobre os bogeys. Interiors e Bells & Whistles servem ao carro de passageiros.",
+             "Ligue o carregador da mina ao descarregador da fábrica. No Schedule use condição de carga ou tempo limite.",
+             "Teste as agulhas e a parada de retorno antes de acrescentar outro trem. Carregue apenas os chunks indispensáveis.",
+             check="Um trem fez o ciclo das duas estações.", deps=["p13_mina"], xp=55),
+        step("p13_mar", "Rota costeira e resgate", "High Seas e Deep Seas",
+             "Monte o cargueiro com rudder, anchor e vela. Transporte provisões e marque a doca no mapa.",
+             "No submarino, use lastro em pares e encha a reserva do Oxygen Diffuser em superfície. Teste em água rasa com traje de mergulho.",
+             "Se perder propulsão, primeiro esvazie o lastro e emerja. Tenha reserva individual de ar e um ponto de encontro na costa.",
+             check="Completei o trajeto costeiro e um mergulho com retorno.", deps=["p13_patio"], xp=55),
+        step("p13_ar", "Abastecimento aéreo", "Aeronautics e Propulsion: Simulated",
+             "Comece com hélice, centro de massa conhecido e pista longa. Siga o Ponder da hélice e dos controles.",
+             "No projeto avançado, alinhe o empuxo ao centro de massa e alimente os propulsores com fluido aceito no JEI. Teste o controle de atitude separadamente.",
+             "Core serve para comparar falhas de visibilidade no Visual. Se persistirem, use Fallback nos dois lados em uma cópia.",
+             check="Fiz circuito, aproximação, pouso e reabertura.", deps=["p13_patio"], xp=55),
+        step("p13_ast", "Expedição com margem", "Ad Astra e Giselle",
+             "Prepare um foguete do tier pedido pelo destino. Use o carregador de combustível de Giselle em terra e confira o nível antes de sentar.",
+             "Leve traje, reserva de O₂ e combustível suficiente para o retorno. Reserve plataforma de lançamento e um ponto de pouso livre.",
+             "Na descida, freie antes de tocar o chão. Use a missão de dimensão para confirmar a chegada e volte com uma carga de amostras.",
+             dim=("ad_astra:moon", "Chegar à Lua"), icon="ad_astra:tier_1_rocket", deps=[], xp=60),
+    ])
+
+def laboratory_chapter():
+    return make_track_chapter("laboratorio_orbital", "Laboratório orbital",
+        "Ensaios do Create: Cosmonautics", "rocketnautics:rocket_thruster", [
+        step("p13_cosmo_capsule", "Cápsula de ensaio", "Foguete físico",
+             "Use um mundo novo deste perfil. Escolha uma clareira longe de construções e claims.",
+             "Compare a massa com a indicação de empuxo no Ponder. Monte com propulsão simétrica, estabilização e Sputnik.",
+             "Faça um voo baixo, aborte e confirme que o casco, o assento e a carga chegam juntos ao solo.",
+             item="rocketnautics:rocket_thruster", xp=25),
+        step("p13_cosmo_space", "Saída da atmosfera", "Deep Space",
+             "Prepare equipamento espacial antes de cruzar a altitude de transferência.",
+             "Mantenha combustível para manobras e retorno. Faça o primeiro teste sem carga importante e anote a orientação antes da transição.",
+             "Compare posição, carga e controle depois de salvar e reabrir.",
+             dim=("rocketnautics:deep_space","Chegar ao espaço profundo"), xp=40),
+        step("p13_cosmo_moon", "Pouso e retorno do laboratório", "Lua do Cosmonautics",
+             "Use o corpo lunar da navegação do Cosmonautics. Planeje a chegada e freie com antecedência.",
+             "Confirme passageiros, carga e oxigênio antes da partida de volta. Preserve uma cópia do mundo antes do primeiro ensaio.",
+             "Aponte em direção ao corpo de origem e revise a orientação antes da reentrada.",
+             dim=("rocketnautics:moon","Chegar à Lua do laboratório"), xp=50),
+    ])

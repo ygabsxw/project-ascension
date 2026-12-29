@@ -23,6 +23,14 @@ PROFILES = {
     "visual": set(),
     "fallback": {DISTANT_HORIZONS, SSRD},
 }
+EXPERIMENTAL_PROFILE = "cosmonautics"
+EXPERIMENTAL_MODS = {
+    "uXXizFIs", "aC3cM3Vq", "CwZ8q37q", "lhGA9TYQ", "oWaK0Q19", "mva5q4qZ",
+    "LNytGWDc", "u6dRKJwZ", "umyGl7zF", "7tEfOcA7", "sk9knFPE", "T9PomCSv",
+    "AANobbMI", "fJ183v3D", "ftb-chunks-neoforge", "ftb-library-neoforge",
+    "ftb-quests-neoforge", "ftb-teams-neoforge", "ftb-ultimine-neoforge",
+    "ftb-xmod-compat-neoforge",
+}
 SIDES = ("client", "server")
 
 
@@ -98,7 +106,7 @@ def load_lock():
             require(re.fullmatch(r"\d+", project), f"Projeto CurseForge inválido: {project}")
             require(re.fullmatch(r"\d+", mod["file_id"]), f"Arquivo CurseForge inválido: {project}")
             fid = mod["file_id"]
-            base = f"https://mediafilez.forgecdn.net/files/{fid[:4]}/{int(fid[4:])}/"
+            base = f"https://mediafilez.forgecdn.net/files/{fid[:-3]}/{int(fid[-3:])}/"
         elif provider == "github":
             require(
                 re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", project),
@@ -149,10 +157,20 @@ def check_minimum(target, constraint):
 
 
 def select_profile(lock, profile):
-    mods = {
-        mod["project_id"]: mod for mod in lock["mods"]
-        if mod["project_id"] not in PROFILES[profile]
-    }
+    if profile == EXPERIMENTAL_PROFILE:
+        mods = {mod["project_id"]: mod for mod in lock["mods"]
+                if mod["project_id"] in EXPERIMENTAL_MODS}
+        require(set(mods) == EXPERIMENTAL_MODS, "Base do sandbox incompleta")
+        cosmo = json.loads((PACK / "experimental/cosmonautics.json").read_text(encoding="utf-8"))
+        check_artifact(cosmo, ("sha1", "sha512"))
+        expected = f"https://cdn.modrinth.com/data/micg1iTH/versions/ra9FEsE4/{quote(cosmo['filename'])}"
+        require(cosmo["project_id"] == "micg1iTH" and cosmo["version_id"] == "ra9FEsE4"
+                and cosmo["url"] == expected and set(cosmo["sides"]) == set(SIDES),
+                "Artefato do sandbox divergente")
+        mods[cosmo["project_id"]] = cosmo
+    else:
+        mods = {mod["project_id"]: mod for mod in lock["mods"]
+                if mod["project_id"] not in PROFILES[profile]}
     for project, mod in mods.items():
         for dependency in mod["dependencies"]:
             kind = dependency["dependency_type"]
@@ -190,6 +208,10 @@ def configs(profile):
 
 
 def overrides(profile, side):
+    if profile == EXPERIMENTAL_PROFILE:
+        yield from iter_tree(PACK / "experimental" / profile / "common")
+        yield from iter_tree(PACK / "experimental" / profile / side)
+        return
     for source, rel in configs(profile):
         yield source, Path("config") / rel
     for source, rel in iter_tree(PACK / "kubejs"):
@@ -325,7 +347,8 @@ def build(lock, profile):
         bundle.writestr(zip_entry("modrinth.index.json"), describe(index))
         for source, rel in overrides(profile, "client"):
             bundle.writestr(zip_entry(f"overrides/{rel.as_posix()}"), source.read_bytes())
-        props = PACK / "server-overrides" / "server.properties"
+        props = (PACK / "experimental" / profile / "server/server.properties"
+                 if profile == EXPERIMENTAL_PROFILE else PACK / "server-overrides/server.properties")
         bundle.writestr(zip_entry("server-overrides/server.properties"), props.read_bytes())
     server_lock.write_bytes(describe({**lock, "mods": files_for(lock, "server")}).encode())
     with ZipFile(server, "w") as bundle:
@@ -343,7 +366,7 @@ def build(lock, profile):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=PROFILES, default="core")
+    parser.add_argument("--profile", choices=(*PROFILES, EXPERIMENTAL_PROFILE), default="core")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="Valida catálogo e lock sem rede")
     commands.add_parser("build", help="Gera cliente, servidor, lock e checksums sem rede")

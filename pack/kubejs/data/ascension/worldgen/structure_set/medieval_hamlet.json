@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:medieval_hamlet",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 62,
+    "separation": 26,
+    "salt": 120106,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    }
+  }
+}

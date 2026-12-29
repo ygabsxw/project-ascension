@@ -1,0 +1,234 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "social_economia_qol_guia"
+	group: "65ED7D6F58850F04"
+	icon: { id: "exposure:camera" }
+	id: "23C16289F544A29F"
+	order_index: 1
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: conhecer todos os recursos de fotografia, economia opcional, voz, organização e administração."
+				"Tudo aqui é livre desde o início — use o que fizer sentido para o seu estilo de jogo!"
+				"Dica: pressione V para o Simple Voice Chat e revise teclas no menu de Controles."
+			]
+			icon: { id: "exposure:camera" }
+			id: "770E48B269318F2B"
+			optional: true
+			rewards: [
+				{
+					id: "1BC99F861BE811EE"
+					xp: 45
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Aproveite o pack com amigos ou solo"
+			tasks: [
+				{
+					id: "1C1D1662407FB12A"
+					title: "[Checklist manual] Conheci as ferramentas sociais e de QoL da Fase 10."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Ferramentas Sociais & QoL"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["770E48B269318F2B"]
+			description: [
+				"Como usar: monte Vending Machines, Shelf Traders e um ATM para gerenciar moedas e compras seguras em multiplayer!"
+				"Balanceamento: moedas de ouro, esmeralda, diamante e netherita são excluídas do ProjectE para evitar loops."
+				"Dica: ótimo para servidores comunitários e Roleplay de cidades."
+			]
+			icon: { id: "lightmanscurrency:atm" }
+			id: "37831C2336E83282"
+			optional: true
+			rewards: [
+				{
+					id: "75962F2F557DB889"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Comércio opcional entre jogadores"
+			tasks: [
+				{
+					id: "1C795E2B1D2C6BC1"
+					item: { count: 1, id: "lightmanscurrency:atm" }
+					type: "item"
+				}
+				{
+					id: "1F73D1DF4C4EB17B"
+					item: { count: 1, id: "lightmanscurrency:vending_machine" }
+					type: "item"
+				}
+			]
+			title: "Lightman's Currency · Economia & Lojas"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37831C2336E83282"]
+			description: [
+				"Como usar: carregue um filme na Camera, tire fotos (com zoom e filtros!), revele e guarde em um Album ou moldura na parede."
+				"Ideia: crie uma galeria com fotos da Lua, Marte, seu primeiro avião e seu parque Genesis!"
+				"Dica: lembre-se de levar filme reserva nas expedições!"
+			]
+			icon: { id: "exposure:camera" }
+			id: "3D0AC28E339E99A0"
+			optional: true
+			rewards: [
+				{
+					id: "2F574C51805D0FDE"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Eternize sua jornada!"
+			tasks: [
+				{
+					id: "11DC220C08DBDCEE"
+					item: { count: 1, id: "exposure:camera" }
+					type: "item"
+				}
+				{
+					id: "7F2ED2C6C97EC4B4"
+					item: { count: 1, id: "exposure:album" }
+					type: "item"
+				}
+			]
+			title: "Exposure · Fotografia Realista"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D0AC28E339E99A0"]
+			description: [
+				"Ativação: pressione V no jogo para escolher microfone, volume, push-to-talk e grupos de equipe."
+				"Servidor: porta UDP dedicada 24454, opcional para conectar (force_voice_chat=false) e gravação desligada por padrão (allow_recording=false)."
+				"Dica: combinado com Sound Physics Remastered e AmbientSounds, cavernas ganham eco real!"
+			]
+			icon: { id: "minecraft:jukebox" }
+			id: "1BEC1C9392D501BD"
+			optional: true
+			rewards: [
+				{
+					id: "75CCE23BEC306F3A"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Áudio realista com Sound Physics"
+			tasks: [
+				{
+					id: "28625A4CF033B807"
+					title: "[Checklist manual] Configurei meu áudio ou mantive a voz desativada."
+					type: "checkmark"
+				}
+			]
+			title: "Simple Voice Chat · Voz por Proximidade"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BEC1C9392D501BD"]
+			description: [
+				"Inventory Profiles Next (IPN): ordena inventários/baús, troca ferramentas gastas e bloqueia slots favoritos."
+				"Crafting Tweaks: botões rápidos para girar, balancear e limpar a grade 3×3."
+				"Shulker Box Tooltip: veja tudo dentro de Shulker Boxes apenas passando o mouse!"
+			]
+			icon: { id: "minecraft:shulker_box" }
+			id: "15E26583A23E24C9"
+			optional: true
+			rewards: [
+				{
+					id: "1D6DC0A0274C4DE2"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Organização em 1 clique"
+			tasks: [
+				{
+					id: "2AAA599BEBDAA8FF"
+					title: "[Checklist manual] Testei organização automática de baús e atalhos da bancada."
+					type: "checkmark"
+				}
+			]
+			title: "Inventário & Crafting (IPN, Crafting Tweaks, Shulker Tooltip)"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["15E26583A23E24C9"]
+			description: [
+				"JER: geração de minérios, drops de mobs e baús de dungeons. JEP: profissões e bancadas de aldeões."
+				"JEBr: itens de reprodução/domesticação de animais. JEI Integration Reborn: durabilidade, queima e tags nos tooltips!"
+				"Dica: sempre aperte R (receita) ou U (uso) sobre qualquer item."
+			]
+			icon: { id: "minecraft:writable_book" }
+			id: "13A1676A7E367A55"
+			optional: true
+			rewards: [
+				{
+					id: "5189D33843CE4470"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Informação completa sem sair do jogo"
+			tasks: [
+				{
+					id: "63581B2B3261CAAC"
+					title: "[Checklist manual] Consultei abas do JER/JEP/JEBr dentro do JEI."
+					type: "checkmark"
+				}
+			]
+			title: "JEI Turbinado (JER, JEP, JEBr & Integration Reborn)"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["13A1676A7E367A55"]
+			description: [
+				"FTB Filter System: crie Smart Filters avançados reutilizáveis em tags/mod/NBT."
+				"FTB Ranks: defina cargos e permissões no servidor dedicado. FTB Backups 2: salva ZIP a cada 2h (máx 3, só com jogadores online!)."
+				"Lembrete: para atualizações de versão, sempre pare o servidor e use também tools/backup.py!"
+			]
+			icon: { id: "ftbfiltersystem:smart_filter" }
+			id: "4BAF44E99BD297AC"
+			optional: true
+			rewards: [
+				{
+					id: "6A7DE47E18DE345E"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Segurança para mundos de longo prazo"
+			tasks: [
+				{
+					id: "720B20B61A84376F"
+					item: { count: 1, id: "ftbfiltersystem:smart_filter" }
+					type: "item"
+				}
+			]
+			title: "FTB Admin · Filter System, Ranks & Backups 2"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Lightman's Currency, Exposure, Simple Voice Chat, IPN, Crafting Tweaks, JEI addons e FTB Admin"]
+	title: "Social, Economia, Fotografia, Voz & Qualidade de Vida"
+}

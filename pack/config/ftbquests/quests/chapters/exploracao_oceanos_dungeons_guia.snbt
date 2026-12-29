@@ -1,0 +1,254 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "exploracao_oceanos_dungeons_guia"
+	group: "5A31534C146836A1"
+	icon: { id: "minecraft:trident" }
+	id: "68809C245BFFC4BE"
+	order_index: 8
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Em multiplayer, o mod Lootr garante que CADA jogador tenha seu próprio saque em baús de estruturas!"
+				"Dica: não destrua baús Lootr — deixe para os amigos abrirem também."
+				"Use o Explorer's Compass para rastrear qualquer dungeon específica."
+			]
+			icon: { id: "minecraft:chest" }
+			id: "6FEB94908FAD9BCE"
+			optional: true
+			rewards: [
+				{
+					id: "1BB273FC5638971E"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Recompensas individuais com Lootr!"
+			tasks: [
+				{
+					id: "5A9B2C638EE79CEF"
+					title: "[Checklist manual] Entendi o funcionamento de baús individuais Lootr."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Exploração Terrestre & Aquática"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6FEB94908FAD9BCE"]
+			description: [
+				"O que adicionam: recifes ricos, tubarões, peixes tropicais, naufrágios e profundidade ampliada para submarinos."
+				"Equipamento: leve respiração aquática, Depth Strider ou mergulhe com Deep Seas."
+				"Próximo passo: visite o Underwater Village ou o Better Ocean Monument (YUNG's)."
+			]
+			icon: { id: "minecraft:prismarine_shard" }
+			id: "32F173D39E4DD04F"
+			optional: true
+			rewards: [
+				{
+					id: "3907E65ABBBA0B13"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fauna abissal e oceanos mais fundos"
+			tasks: [
+				{
+					id: "2A84E94532FE9D58"
+					title: "[Checklist manual] Explorei um oceano profundo com fauna Hybrid Aquatic."
+					type: "checkmark"
+				}
+			]
+			title: "Oceanos: Hybrid Aquatic & Deeper Oceans"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["32F173D39E4DD04F"]
+			description: [
+				"O que é: novas varas (Ferro, Ouro, Diamante, Neptunium), iscas e dezenas de peixes exclusivos de biomas."
+				"Uso: excelente fonte de comida no início e ótimo passatempo em portos/praias."
+				"Dica: use a Tackle Box para guardar linhas, anzóis e iscas juntos."
+			]
+			icon: { id: "aquaculture:iron_fishing_rod" }
+			id: "1C3CAF4599270823"
+			optional: true
+			rewards: [
+				{
+					id: "4A8760755128529B"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Varas customizadas e peixes raros"
+			tasks: [
+				{
+					id: "1E71F5D8F5DD8664"
+					item: { count: 1, id: "aquaculture:iron_fishing_rod" }
+					type: "item"
+				}
+			]
+			title: "Aquaculture 2 · Pesca Avançada"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1C3CAF4599270823"]
+			description: [
+				"O que adicionam: vilas submersas raras, blocos decorativos de praia/oceano e novas mecânicas marinhas."
+				"Dica: ótima parada de expedição entre o Porto e a Base Abissal."
+				"Próximo passo: combine com Ocean's Delight para receitas culinárias do mar!"
+			]
+			icon: { id: "minecraft:heart_of_the_sea" }
+			id: "222A91CEC3DE23F5"
+			optional: true
+			rewards: [
+				{
+					id: "1A6FE735EBB8743D"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cidades submersas e blocos de prisma"
+			tasks: [
+				{
+					id: "4256B1E96ED27F0B"
+					title: "[Checklist manual] Visitei uma estrutura costeira ou vila submersa."
+					type: "checkmark"
+				}
+			]
+			title: "Upgrade Aquatic & Underwater Village"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["222A91CEC3DE23F5"]
+			description: [
+				"Como encontrar: vasculhe cabanas subterrâneas por Cave Tablets → decodifique na Spelunkery Table para gerar o mapa!"
+				"Destaques: Magnetic Caves, Primordial Caves (dinossauros!), Toxic Caves, Abyssal Chasm, Forlorn Hollows e Candy Cavity."
+				"Aviso: traga armadura de diamante+ e Waystone — os mobs são bem mais fortes que no Overworld!"
+			]
+			icon: { id: "minecraft:deepslate" }
+			id: "3E38D8F6939D59CB"
+			optional: true
+			rewards: [
+				{
+					id: "670D35B20E4C0537"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Seis biomas subterrâneos gigantes"
+			tasks: [
+				{
+					id: "360C7D9B536A14D4"
+					title: "[Checklist manual] Descobri uma caverna temática do Alex's Caves."
+					type: "checkmark"
+				}
+			]
+			title: "Alex's Caves · Cavernas Temáticas"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["3E38D8F6939D59CB"]
+			description: [
+				"O que são: palácios aéreos, mosteiros, fundições e frota naval com desafios intensos e muito loot!"
+				"Dica: ótimo local para testar seu Jetpack, feitiços ou armaduras avançadas."
+				"Erro comum: invadir cedo demais sem escudo, comida e arco/magia."
+			]
+			icon: { id: "minecraft:diamond_sword" }
+			id: "67DB6C96D48EEEA7"
+			optional: true
+			rewards: [
+				{
+					id: "539AB3FA61195276"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fortalezas e navios colossais"
+			tasks: [
+				{
+					id: "1C80D58584589DF3"
+					title: "[Checklist manual] Conquistei uma grande fortaleza ou navio do Dungeons Arise."
+					type: "checkmark"
+				}
+			]
+			title: "When Dungeons Arise & Seven Seas"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["67DB6C96D48EEEA7"]
+			description: [
+				"Inclui: Mineshafts, Dungeons, Strongholds, Ocean Monuments, Desert/Jungle Temples, Nether Fortresses, End Island, Bridges e Extras."
+				"Dica: o End Island renovado deixa a luta contra o Ender Dragon muito mais imersiva!"
+				"Próximo passo: explore Dungeons and Taverns, Dungeon Crawl e Repurposed Structures."
+			]
+			icon: { id: "minecraft:ender_eye" }
+			id: "112E0AD78F67832E"
+			optional: true
+			rewards: [
+				{
+					id: "200800AD0C78D586"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Estruturas vanilla totalmente refeitas"
+			tasks: [
+				{
+					id: "63ACD8533E5C060F"
+					title: "[Checklist manual] Explorei pelo menos 2 estruturas reformuladas do YUNG's."
+					type: "checkmark"
+				}
+			]
+			title: "Coleção YUNG's + Bridges & Extras"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["112E0AD78F67832E"]
+			description: [
+				"Como funciona: Dungeon Crawl gera andares progressivamente mais difíceis cheios de spawners e tesouros."
+				"Dica: use tochas (ou Sojourner's Staff do Reliquary) e uma mochila com Feeding Upgrade."
+				"Próximo passo: desafie dimensões e chefes no capítulo de Magia & Bosses!"
+			]
+			icon: { id: "minecraft:golden_apple" }
+			id: "2446BD6D86CBD6CC"
+			optional: true
+			rewards: [
+				{
+					id: "4A9D3D59A62A3AE3"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Torres, vilas e masmorras em andares"
+			tasks: [
+				{
+					id: "70806FDADA06BEBC"
+					title: "[Checklist manual] Limpei pelo menos um andar de Dungeon Crawl ou torre Dungeons & Taverns."
+					type: "checkmark"
+				}
+			]
+			title: "Dungeons and Taverns & Dungeon Crawl"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Hybrid Aquatic, Aquaculture, Deeper Oceans, Alex's Caves, Arise, YUNG's e Lootr"]
+	title: "Exploração · Oceanos, Cavernas, YUNG's & Dungeons"
+}

@@ -1,0 +1,317 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "combate_bosses_dimensoes_guia"
+	group: "4810E88036EA4D54"
+	icon: { id: "cataclysm:ignitium_ingot" }
+	id: "6D4F40C484D52ACA"
+	order_index: 9
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: explorar 6+ dimensões mágicas/hostis e desafiar os maiores chefes do modpack."
+				"Dica: reforce suas armas/armaduras na Reforging Table (Apotheosis) e equipe Artifacts/Relics nos slots Curios!"
+				"Aviso: traga Waystone, mochila com Feeding Upgrade e bastante poções antes de enfrentar bosses."
+			]
+			icon: { id: "apotheosis:simple_reforging_table" }
+			id: "27CD98B2E5326A18"
+			optional: true
+			rewards: [
+				{
+					id: "2ECF7C7558C0C6EC"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Prepare-se com Apotheosis & Relics!"
+			tasks: [
+				{
+					id: "7772E80CAFF649E3"
+					item: { count: 1, id: "apotheosis:simple_reforging_table" }
+					type: "item"
+				}
+			]
+			title: "Guia: Aventura, Combate & Equipamento"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27CD98B2E5326A18"]
+			description: [
+				"Como entrar: cave um quadrado 2×2 cheio de água, cerque com flores e jogue 1 Diamante!"
+				"Progressão: a floresta exige derrotar chefes em ordem (use Magic Map para achar estruturas): Naga → Lich!"
+				"Dica: não ignore o aviso de proteção nos biomas bloqueados — siga a ordem dos troféus."
+			]
+			icon: { id: "twilightforest:naga_trophy" }
+			id: "2C163182AB6CDCF1"
+			optional: true
+			rewards: [
+				{
+					id: "58BCCA2E5869A159"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Portal 2×2 de água cercado por flores"
+			tasks: [
+				{
+					id: "24FBDF6352EFB82A"
+					dimension: "twilightforest:twilight_forest"
+					title: "Entrar na Twilight Forest"
+					type: "dimension"
+				}
+			]
+			title: "Twilight Forest · Início (Naga & Lich)"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2C163182AB6CDCF1"]
+			description: [
+				"Dica: traga escudo ou magia de fogo/gelo para o Hydra e resistência a projéteis para o Ur-Ghast."
+				"Recompensa: troféus épicos e materiais exclusivos para decoração e combate."
+				"Próximo passo: suba aos céus no The Aether e Deep Aether!"
+			]
+			icon: { id: "twilightforest:hydra_trophy" }
+			id: "584735A55D6C2FB4"
+			optional: true
+			rewards: [
+				{
+					id: "34CD5E9F1F506277"
+					xp: 105
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Minoshroom → Hydra → Ur-Ghast → Snow Queen"
+			tasks: [
+				{
+					id: "20262F5C5ED57E85"
+					item: { count: 1, id: "twilightforest:hydra_trophy" }
+					type: "item"
+				}
+				{
+					id: "7C308B88AA9D0B91"
+					item: { count: 1, id: "twilightforest:snow_queen_trophy" }
+					type: "item"
+				}
+			]
+			title: "Twilight Forest · Chefes Finais"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["584735A55D6C2FB4"]
+			description: [
+				"Como entrar: construa um portal estilo Nether usando Glowstone e ative com um Balde d'Água!"
+				"Progressão: Ambrosium → Zanite → Gravitite; explore os novos biomas celestes do Deep Aether (Skyjade e Stratus — Era V)."
+				"Dica: traga blocos extras para fazer pontes entre ilhas flutuantes e paraquedas!"
+			]
+			icon: { id: "deep_aether:skyjade" }
+			id: "18113E2A4F64B0A3"
+			optional: true
+			rewards: [
+				{
+					id: "7BE45488672372B3"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Portal de Glowstone + Balde d'Água"
+			tasks: [
+				{
+					id: "3FC70C2C0EF716C5"
+					dimension: "aether:the_aether"
+					title: "Entrar no The Aether"
+					type: "dimension"
+				}
+			]
+			title: "The Aether & Deep Aether"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["18113E2A4F64B0A3"]
+			description: [
+				"Como achar: use Flame/Mech/Void/Abyss/Desert Eyes para localizar arenas colossais de chefes!"
+				"Recompensas: Ignitium, Witherite e Cursium Ingots — alguns dos equipamentos mais fortes fora do endgame cósmico."
+				"Dica: nunca subestime o Ignis ou o Leviathan — traga armadura top e cura!"
+			]
+			icon: { id: "cataclysm:flame_eye" }
+			id: "2CFD01B572EB1927"
+			optional: true
+			rewards: [
+				{
+					id: "7A766FE3C2ECE4D3"
+					xp: 115
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Olhos localizadores e ligas lendárias"
+			tasks: [
+				{
+					id: "456AEAF7660FC33A"
+					item: { count: 1, id: "cataclysm:flame_eye" }
+					type: "item"
+				}
+				{
+					id: "64469CA03EAE0006"
+					item: { count: 1, id: "cataclysm:ignitium_ingot" }
+					type: "item"
+				}
+			]
+			title: "L'Ender's Cataclysm · Chefes de Elite"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2CFD01B572EB1927"]
+			description: [
+				"Mowzie's: encontre Frostmaw, Ferrous Wroughtnaut (ataque apenas quando a arma cravar no chão!) e Umvuthi."
+				"Deeper & Darker: derrote o Warden para Heart of the Deep e abra o portal da Ancient City para o Otherside (Soul Elytra!)."
+				"Dica: leve Echo Shards e equipamentos de furtividade."
+			]
+			icon: { id: "deeperdarker:heart_of_the_deep" }
+			id: "3C446C95BA72A693"
+			optional: true
+			rewards: [
+				{
+					id: "1C42F755DA47B053"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mini-chefes e o Otherside (Warden)"
+			tasks: [
+				{
+					id: "2943138C750B15F4"
+					dimension: "deeperdarker:otherside"
+					title: "Entrar no Otherside"
+					type: "dimension"
+				}
+			]
+			title: "Mowzie's Mobs & Deeper and Darker"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["3C446C95BA72A693"]
+			description: [
+				"Proteção do pack: griefing de dragões/ciclopes/serpentes está DESLIGADO (griefing=false) e distância segura do spawn é 1.500 blocos!"
+				"Progressão: estude no Bestiary → cace dragões Fogo/Gelo/Raio → forje Dragonsteel (Era VIII)."
+				"Dica: Dragonseeker ajuda a rastrear ninhos distantes quando estiver pronto!"
+			]
+			icon: { id: "iceandfire:bestiary" }
+			id: "1C2A63D264DE34C4"
+			optional: true
+			rewards: [
+				{
+					id: "33BEFD3A9DC710D0"
+					xp: 105
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Bestiário, Dragonsteel e Tide Trident"
+			tasks: [
+				{
+					id: "4E5F7B4B96B6A12F"
+					item: { count: 1, id: "iceandfire:bestiary" }
+					type: "item"
+				}
+				{
+					id: "53A3A1C0C1B29F11"
+					item: { count: 1, id: "iceandfire:tide_trident" }
+					type: "item"
+				}
+			]
+			title: "Ice and Fire CE · Dragões (Griefing OFF!)"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1C2A63D264DE34C4"]
+			description: [
+				"Bumblezone: arremesse uma Ender Pearl em uma colmeia! Saia descendo abaixo de Y=0 ou subindo acima de Y=256."
+				"Undergarden: portal de Stone Bricks aceso com Catalyst! Minere Cloggrum, Froststeel, Utherium e Forgotten (Era V)."
+				"Dica: traga a Honey Compass para encontrar estruturas de abelhas."
+			]
+			icon: { id: "the_bumblezone:honey_compass" }
+			id: "7CEE53CC262E75DF"
+			optional: true
+			rewards: [
+				{
+					id: "4BED5840A554ADEB"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Duas dimensões opcionais ricas"
+			tasks: [
+				{
+					id: "5BD4DDC53F2C0C3B"
+					item: { count: 1, id: "the_bumblezone:honey_compass" }
+					type: "item"
+				}
+				{
+					id: "12DA4DA90A68ABD1"
+					item: { count: 1, id: "undergarden:catalyst" }
+					type: "item"
+				}
+			]
+			title: "The Bumblezone & The Undergarden"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["7CEE53CC262E75DF"]
+			description: [
+				"Como usar: Salvaging Table desmonta itens mágicos em Gem Dust/materiais; Reforging Table aplica afixos Raros/Épicos/Míticos!"
+				"Dica: combine com Gem Cutting Table e Sigil of Socketing para encaixar gemas lendárias."
+				"Verificação: confira as estatísticas extras (vida, dano, velocidade, alcance) na dica do item."
+			]
+			icon: { id: "apotheosis:reforging_table" }
+			id: "203D46B23D6B59E9"
+			optional: true
+			rewards: [
+				{
+					id: "59B56DD433A2949B"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Turbine qualquer arma/armadura"
+			tasks: [
+				{
+					id: "1E882BA6C05D8FFF"
+					item: { count: 1, id: "apotheosis:reforging_table" }
+					type: "item"
+				}
+				{
+					id: "57873C951514DD08"
+					item: { count: 1, id: "apotheosis:gem_cutting_table" }
+					type: "item"
+				}
+				{
+					id: "566804ECD2A34DE5"
+					item: { count: 1, id: "apotheosis:salvaging_table" }
+					type: "item"
+				}
+			]
+			title: "Apotheosis · Gemas, Afixos & Forja"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Twilight Forest, Aether + Deep Aether, Cataclysm, Mowzie's, Deeper & Darker, IAF CE, Bumblezone, Undergarden"]
+	title: "Dimensões, Chefes, Dragões & Apotheosis"
+}

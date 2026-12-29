@@ -14,7 +14,11 @@
 		}
 		{
 			id: "113CF6BCDD285672"
-			title: "Tecnologia, Automação & Endgame"
+			title: "Tecnologia, Indústria & Endgame"
+		}
+		{
+			id: "59C8B28EB9BEA3D6"
+			title: "AE2, RS2, Logística & Computação"
 		}
 		{
 			id: "5A31534C146836A1"
@@ -22,7 +26,15 @@
 		}
 		{
 			id: "4810E88036EA4D54"
-			title: "Magia, Genesis & Projetos"
+			title: "Magia & Dimensões"
+		}
+		{
+			id: "292D530A162DABE7"
+			title: "Genesis, Fazenda & Colônias"
+		}
+		{
+			id: "65ED7D6F58850F04"
+			title: "Construção, Economia & QoL"
 		}
 	]
 }

@@ -1,0 +1,15 @@
+{
+  "name": "ascension:city_res_tail",
+  "fallback": "ascension:city_term_st",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:city_st_res_end",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

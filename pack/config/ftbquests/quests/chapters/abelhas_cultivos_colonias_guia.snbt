@@ -1,0 +1,297 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "abelhas_cultivos_colonias_guia"
+	group: "292D530A162DABE7"
+	icon: { id: "productivebees:advanced_oak_beehive" }
+	id: "42D64B9482AA0BF4"
+	order_index: 3
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: automatizar metais/gemas com Abelhas ou Cultivos Místicos e construir uma vila viva no MineColonies."
+				"Dica: ambas as rotas (Bees e Mystical) respeitam a política de eras e EMC — não quebram a descoberta inicial!"
+				"Use o JEBr (Just Enough Breeding) no JEI para ver comidas de domesticação de qualquer animal."
+			]
+			icon: { id: "productivebees:advanced_oak_beehive" }
+			id: "415B622ED57DD231"
+			optional: true
+			rewards: [
+				{
+					id: "788B93D7563BBCEE"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Recursos renováveis sem minerar sempre"
+			tasks: [
+				{
+					id: "4C1A17F2B4CBFED7"
+					title: "[Checklist manual] Escolhi explorar Abelhas, Cultivos, Fauna ou MineColonies."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Produção Biológica & Colônia Viva"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["415B622ED57DD231"]
+			description: [
+				"Como usar: capture abelhas com Bee Cage, instale na Advanced Beehive (+ Expansion Box) e coloque o bloco-flor na frente!"
+				"Processamento: envie os Honeycombs para Centrifuge / Heated Centrifuge para gerar lingotes, gemas ou poeiras."
+				"Dica: Upgrades de Productivity multiplicam drasticamente a produção!"
+			]
+			icon: { id: "productivebees:advanced_oak_beehive" }
+			id: "26993B5035A47C0D"
+			optional: true
+			rewards: [
+				{
+					id: "1851F87B8AF0DA0B"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Seu primeiro favo de recursos"
+			tasks: [
+				{
+					id: "4EF9A7D5B0210DCF"
+					item: { count: 1, id: "productivebees:advanced_oak_beehive" }
+					type: "item"
+				}
+				{
+					id: "48B6F5B8BE182E68"
+					item: { count: 1, id: "productivebees:powered_centrifuge" }
+					type: "item"
+				}
+				{
+					id: "7B40503D31A97AB7"
+					item: { count: 1, id: "productivebees:catcher" }
+					type: "item"
+				}
+			]
+			title: "Productive Bees · Colmeia Avançada & Centrífuga"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["26993B5035A47C0D"]
+			description: [
+				"Modular Bees: monte uma colmeia multibloco com modular_beehive_core, alveary, feeder, stacker e overclocker para escalar sem lag!"
+				"Sinergia: visite The Bumblezone (Ender Pearl na colmeia) para materiais apícolas raros."
+				"Nota: a adição do Modular Bees também corrigiu a receita de honeycomb_imperial!"
+			]
+			icon: { id: "modularbees:modular_beehive_core" }
+			id: "49FAB6D0044B2699"
+			optional: true
+			rewards: [
+				{
+					id: "1B0B62567DBF7327"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Colmeias multibloco industriais (Fase 9)"
+			tasks: [
+				{
+					id: "406EC7C6FD825646"
+					item: { count: 1, id: "modularbees:modular_beehive_core" }
+					type: "item"
+				}
+				{
+					id: "2358227D944A6B68"
+					item: { count: 1, id: "modularbees:modular_beehive_alveary" }
+					type: "item"
+				}
+			]
+			title: "Modular Bees & The Bumblezone"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["49FAB6D0044B2699"]
+			description: [
+				"Início: minere Prosperity Shards e Inferium Essence; monte Infusion Altar cercado por 8 Infusion Pedestals."
+				"Progressão: Inferium → Prudentium → Tertium → Imperium → Supremium → Insanium (Agradditions)!"
+				"Dica: use Master Infusion Crystal (durabilidade infinita) + Growth Accelerators abaixo da terra arada!"
+			]
+			icon: { id: "mysticalagriculture:infusion_altar" }
+			id: "7D887DCF8607BB70"
+			optional: true
+			rewards: [
+				{
+					id: "57B8C3C8B3EE8ECF"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cultive metais, essências e recursos"
+			tasks: [
+				{
+					id: "2F6482B57A270658"
+					item: { count: 1, id: "mysticalagriculture:infusion_altar" }
+					type: "item"
+				}
+				{
+					id: "1026990B5E59CF75"
+					item: { count: 1, id: "mysticalagriculture:infusion_pedestal" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "5DFE4CDEA0B82F1B"
+					item: { count: 1, id: "mysticalagriculture:inferium_essence" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Mystical Agriculture · Altar de Infusão"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D887DCF8607BB70"]
+			description: [
+				"O que adiciona: essência Insanium e blocos Crux necessários embaixo da terra para sementes avançadas (ex.: Dragon Scale, Nether Star)."
+				"Dica: combine com Garden Cloche ou Harvester Create para colheita 100% automática!"
+				"Lembrete: 100% opcional — excelente suporte ao endgame."
+			]
+			icon: { id: "mysticalagradditions:insanium_essence" }
+			id: "39D525297E75FEBF"
+			optional: true
+			rewards: [
+				{
+					id: "16632C99BD5D4F91"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sementes de elite"
+			tasks: [
+				{
+					id: "2F9E69D03580B6B3"
+					item: { count: 1, id: "mysticalagradditions:insanium_essence" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "46CC04BD671E65BB"
+					item: { count: 1, id: "mysticalagradditions:nether_star_shard" }
+					type: "item"
+				}
+			]
+			title: "Mystical Agradditions · Insanium & Crux"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["39D525297E75FEBF"]
+			description: [
+				"Manejo: use Animal Feeding Trough para alimentar/reproduzir automaticamente e Redomesticate (Collar Tag / Deed) para proteger pets!"
+				"Ecossistemas: Naturalist, Alex's Mobs, Ecologics, Friends&Foes e Critters deixam o mundo muito mais vivo."
+				"Dica: use o JEBr no JEI para ver comidas e biomas de cada criatura."
+			]
+			icon: { id: "animal_feeding_trough:feeding_trough" }
+			id: "53C36A1D51628533"
+			optional: true
+			rewards: [
+				{
+					id: "43E857697D204738"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cochos automáticos e proteção de pets"
+			tasks: [
+				{
+					id: "11FFD39A745BF9C5"
+					item: { count: 1, id: "animal_feeding_trough:feeding_trough" }
+					type: "item"
+				}
+				{
+					id: "59DF4F3DAFAE6763"
+					item: { count: 1, id: "redomesticate:collar_tag" }
+					type: "item"
+				}
+			]
+			title: "Fauna & Manejo (Ecologics, Friends&Foes, Critters)"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["53C36A1D51628533"]
+			description: [
+				"Passos: posicione o Supply Camp → coloque o Town Hall → construa Builder's Hut, Tavern/Residence e Forester!"
+				"Como funciona: use a Build Tool (Structurize) para visualizar o prédio inteiro em 3D antes de confirmar a obra."
+				"Dica: entregue ferramentas e recursos no baú do Builder para ele erguer a vila sozinho!"
+			]
+			icon: { id: "minecolonies:supplycampdeployer" }
+			id: "46EB1586EB3D2CDB"
+			optional: true
+			rewards: [
+				{
+					id: "3642BB0C01FA1216"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Primeiros cidadãos e casas"
+			tasks: [
+				{
+					id: "34C59C1EED4D19A1"
+					item: { count: 1, id: "minecolonies:supplycampdeployer" }
+					type: "item"
+				}
+				{
+					id: "415D52964FB0584D"
+					item: { count: 1, id: "minecolonies:blockhuttownhall" }
+					type: "item"
+				}
+			]
+			title: "MineColonies · Fundação & Construtor"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["46EB1586EB3D2CDB"]
+			description: [
+				"Evolução: adicione Guard Towers contra invasões, Restaurant (comida), University (pesquisas!), Warehouse e Courier!"
+				"Integração: Advanced Peripherals traz o Colony Integrator para monitorar pedidos da vila via CC: Tweaked!"
+				"Check: acompanhe uma obra completa do construtor e celebre sua colônia ativa!"
+			]
+			icon: { id: "domum_ornamentum:architectscutter" }
+			id: "50224279A2C60153"
+			optional: true
+			rewards: [
+				{
+					id: "1B242C523D5A2377"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Vila autossustentável"
+			tasks: [
+				{
+					id: "12BE85254B9B52A1"
+					title: "[Checklist manual] Fundei uma colônia MineColonies e acompanhei a construção de um edifício."
+					type: "checkmark"
+				}
+			]
+			title: "MineColonies · Guardas, Pesquisa & Logística"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Productive Bees, Modular Bees, Mystical Agradditions, animais e sua colônia viva"]
+	title: "Abelhas, Mystical Agriculture, Fauna & MineColonies"
+}

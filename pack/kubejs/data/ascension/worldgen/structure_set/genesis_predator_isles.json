@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:genesis_predator_isles",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 92,
+    "separation": 42,
+    "salt": 120406,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    }
+  }
+}

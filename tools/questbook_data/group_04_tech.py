@@ -806,4 +806,294 @@ def build_group_04_tech() -> list[dict]:
         ],
     }
 
-    return [ch_energy, ch_mek, ch_alt, ch_net, ch_auto, ch_pe, ch_end]
+    # 8. Fase 9 — Redes, Logística Avançada, Campos de Força & Utilidades
+    ch_p9_nets = {
+        "filename": "tech_p9_redes_logistica",
+        "title": "Expansão Tech · Flux, LaserIO, Transporte & MFFS",
+        "subtitle": "Energia FE sem fio, logística a laser, acesso remoto, contenção e utilidades",
+        "icon": "fluxnetworks:flux_controller",
+        "quests": [
+            quest(
+                "p9_flux", 0, -2.0,
+                "Flux Networks · Energia FE Sem Fio (Era IV)",
+                "Plugs, Points e recarga sem fio em qualquer dimensão",
+                [
+                    "Objetivo: fabricar Flux Plug (fluxnetworks:flux_plug), Flux Point (fluxnetworks:flux_point) e Flux Controller (fluxnetworks:flux_controller — integrado ao Núcleo Elétrico na Era IV).",
+                    "Como usar: ligue um Flux Plug à saída do seu gerador/bateria para enviar FE à rede; coloque um Flux Point na máquina que deseja alimentar. O Flux Controller libera Wireless Charging no inventário!",
+                    "Nota de equilíbrio: o chunk loading nativo do Flux Networks foi desativado — use os chunks forçados do FTB Chunks (até 12 por equipe)."
+                ],
+                [
+                    make_item_task("p9_fplug", "fluxnetworks:flux_plug"),
+                    make_item_task("p9_fpoint", "fluxnetworks:flux_point"),
+                    make_item_task("p9_fctrl", "fluxnetworks:flux_controller"),
+                ],
+                rewards=[make_xp_reward("p9_flux", 140), make_item_reward("p9_flux", "fluxnetworks:flux_dust", 16)],
+                shape="gear",
+            ),
+            quest(
+                "p9_laserio", 2.5, -2.0,
+                "LaserIO · Logística Total por Feixes",
+                "Itens, fluidos, energia, químicos e redstone em 1 único bloco",
+                [
+                    "Objetivo: fabricar Laser Node (laserio:laser_node), Laser Wrench (laserio:laser_wrench) e cartões de item/fluido/energia.",
+                    "Por quê usar: em vez de empilhar 4 tipos de tubos ao redor de uma máquina, o LaserIO transfere itens, fluidos, FE e redstone simultaneamente por canais coloridos configuráveis com filtros e Overclockers!",
+                    "Dica: conecte dois Laser Nodes apontando com a Laser Wrench (Shift + clique direito para alternar modo)."
+                ],
+                [
+                    make_item_task("p9_lnode", "laserio:laser_node", 2),
+                    make_item_task("p9_lwrench", "laserio:laser_wrench"),
+                    make_item_task("p9_lcard", "laserio:card_item"),
+                ],
+                rewards=[make_xp_reward("p9_laserio", 120)],
+            ),
+            quest(
+                "p9_entangled_tess", 5.0, -2.0,
+                "Entangled & Tesseract · Acesso Remoto (Era V)",
+                "Conecte blocos e transfira recursos entre bases e planetas",
+                [
+                    "Objetivo: fabricar Entangled Block (entangled:block) ou Tesseract (tesseract:tesseract) — ambos integrados ao Processador Digital na Era V.",
+                    "Diferença: o Entangled Block espelha TODAS as faces de um único bloco/tanque/máquina à distância (inclusive entre dimensões); o Tesseract cria canais nomeados de envio/recebimento de itens, fluidos e FE.",
+                    "Aviso: não substitui a primeira viagem espacial! Use para abastecer colônias já conquistadas."
+                ],
+                [
+                    make_item_task("p9_ent", "entangled:block"),
+                    make_item_task("p9_tess", "tesseract:tesseract"),
+                ],
+                deps=["p9_flux"],
+                rewards=[make_xp_reward("p9_entangled_tess", 180)],
+            ),
+            quest(
+                "p9_enderstorage", 0, 0.0,
+                "Ender Storage · Baús e Tanques por Código de Cor",
+                "Logística interdimensional simples com 3 lãs coloridas",
+                [
+                    "Objetivo: fabricar Ender Chest (enderstorage:ender_chest), Ender Tank (enderstorage:ender_tank) ou Ender Pouch.",
+                    "Como usar: clique com corantes nos 3 fechos superiores do baú/tanque para criar um canal exclusivo. Use um Diamante no fecho frontal para torná-lo privado (pessoal/equipe)."
+                ],
+                [
+                    make_item_task("p9_echest", "enderstorage:ender_chest"),
+                    make_item_task("p9_etank", "enderstorage:ender_tank"),
+                ],
+                rewards=[make_xp_reward("p9_enderstorage", 110)],
+                optional=True,
+            ),
+            quest(
+                "p9_wireless_util", 2.5, 0.0,
+                "Wireless Chargers, Energy Meter & Trash Cans",
+                "Diagnóstico de energia, recarga local e descarte limpo",
+                [
+                    "Objetivo: conhecer três utilitários leves para qualquer fábrica:",
+                    "- Wireless Chargers (wirelesschargers:basic_wireless_player_charger): recarrega ferramentas no inventário na base.",
+                    "- Energy Meter (energymeter:meter): mede exatamente quantos FE/t passam por uma linha de cabos.",
+                    "- Trash Cans (trashcans:ultimate_trash_can): descarta excedentes de itens, fluidos e energia com filtro — e o TrashSlot adiciona lixeira direto no inventário!"
+                ],
+                [
+                    make_item_task("p9_wchg", "wirelesschargers:basic_wireless_player_charger"),
+                    make_item_task("p9_emeter", "energymeter:meter"),
+                    make_item_task("p9_trash", "trashcans:ultimate_trash_can"),
+                ],
+                rewards=[make_xp_reward("p9_wireless_util", 100)],
+                optional=True,
+            ),
+            quest(
+                "p9_rftools_util", 5.0, 0.0,
+                "RFTools Utility · Crafter & Teleporte (Era V)",
+                "Crafters ultrarrápidos e Matter Transmitter/Receiver",
+                [
+                    "Objetivo: conhecer o Crafter Tier 3 (rftoolsutility:crafter3) e o sistema de teleporte energético (rftoolsutility:matter_transmitter + matter_receiver + dialing_device — Era V).",
+                    "Dica: o Crafter Tier 3 processa até 8 receitas encadeadas num único bloco sem precisar de AE2/RS — ótimo para compactar essências do Mystical Agriculture!"
+                ],
+                [
+                    make_item_task("p9_crafter", "rftoolsutility:crafter3"),
+                    make_item_task("p9_dial", "rftoolsutility:dialing_device"),
+                ],
+                rewards=[make_xp_reward("p9_rftools_util", 140)],
+                optional=True,
+            ),
+            quest(
+                "p9_mffs", 2.5, 2.0,
+                "MFFS · Campos de Força e Contenção (Era VI)",
+                "Projetores, Coercion Deriver e segurança energética",
+                [
+                    "Objetivo: montar um Coercion Deriver (mffs:coercion_deriver), Fortron Capacitor (mffs:fortron_capacitor) e Force Field Projector (mffs:projector — Era VI).",
+                    "Por quê usar: cria cúpulas e paredes de energia configuráveis para conter reatores, áreas de teste ou recintos de carnívoros do Projeto Genesis!"
+                ],
+                [
+                    make_item_task("p9_mffs_d", "mffs:coercion_deriver"),
+                    make_item_task("p9_mffs_c", "mffs:fortron_capacitor"),
+                    make_item_task("p9_mffs_p", "mffs:projector"),
+                ],
+                rewards=[make_xp_reward("p9_mffs", 220)],
+                optional=True,
+            ),
+            quest(
+                "p9_building_gadgets", 0, 2.0,
+                "Building Gadgets 2 · Construção de Megafábricas",
+                "Building, Exchanging, Cut & Paste e Copy & Paste (Era IV)",
+                [
+                    "Objetivo: fabricar o Building Gadget (buildinggadgets2:gadget_building) e o Template Manager (buildinggadgets2:template_manager).",
+                    "Como usar: selecione blocos com Shift + clique direito e use a tecla de menu do gadget para trocar modo (parede, coluna, escada). O Copy & Paste Gadget libera na Era IV!"
+                ],
+                [
+                    make_item_task("p9_bg", "buildinggadgets2:gadget_building"),
+                    make_item_task("p9_tm", "buildinggadgets2:template_manager"),
+                ],
+                rewards=[make_xp_reward("p9_building_gadgets", 120)],
+                optional=True,
+            ),
+            quest(
+                "p9_compact_mining", 5.0, 2.0,
+                "Compact Machines & Every Mining Dimension",
+                "Salas compactas para automação limpa e dimensão de mineração (Era V)",
+                [
+                    "Objetivo: conhecer as salas dimensionais do Compact Machines (compactmachines:personal_shrinking_device + new_machine) e a dimensão dedicada de mineração (everyminingdimension:teleport_overworld_mining_dimension — Era V).",
+                    "Nota de design: a dimensão de mineração ajuda a poupar a paisagem do Overworld após chegar à Era V, mas NUNCA substitui a exploração espacial para Desh, Ostrum ou Calorite!"
+                ],
+                [
+                    make_item_task("p9_cm_psd", "compactmachines:personal_shrinking_device"),
+                    make_item_task("p9_cm_blk", "compactmachines:new_machine"),
+                ],
+                rewards=[make_xp_reward("p9_compact_mining", 160)],
+                optional=True,
+            ),
+        ],
+    }
+
+    # 9. Fase 9 — Indústria Expandida, Mekanism+, AE2/RS2+, QuarryPlus & Abelhas Modulares
+    ch_p9_ind = {
+        "filename": "tech_p9_industria_ae_rs",
+        "title": "Expansão Tech · Fundição, JDT, Mekanism+ & AE2/RS2+",
+        "subtitle": "Productive Metalworks, Just Dire Things, Advanced Generators, QuarryPlus e addons digitais",
+        "icon": "productivemetalworks:black_foundry_controller",
+        "quests": [
+            quest(
+                "p9_metalworks", 0, -2.0,
+                "Productive Metalworks · Fundição Multibloco",
+                "Derreta minérios, faça ligas e molhe peças em moldes",
+                [
+                    "Objetivo: montar uma fundição básica com Foundry Controller (productivemetalworks:black_foundry_controller ou qualquer cor), Foundry Tap (productivemetalworks:foundry_tap) e Casting Table.",
+                    "Por quê usar: excelente alternativa visual e eficiente para criar ligas e fundir minérios em paralelo ao Create, Mekanism e IE!"
+                ],
+                [
+                    make_item_task("p9_pm_ctrl", "productivemetalworks:black_foundry_controller"),
+                    make_item_task("p9_pm_tap", "productivemetalworks:foundry_tap"),
+                    make_item_task("p9_pm_tbl", "productivemetalworks:casting_table"),
+                ],
+                rewards=[make_xp_reward("p9_metalworks", 120)],
+            ),
+            quest(
+                "p9_advgen", 2.5, -2.0,
+                "Advanced Generators Reforged · Turbinas Modulares",
+                "Geração industrial com combustíveis líquidos, vapor e Syngas",
+                [
+                    "Objetivo: conhecer as turbinas multibloco do Advanced Generators Reforged — Gas Turbine (advgenerators:fuel_turbine_controller) ou Steam Turbine (advgenerators:steam_turbine_controller).",
+                    "Dica: escale a potência adicionando blocos Turbine Tier 1–5 conforme sua produção de combustível/vapor crescer!"
+                ],
+                [
+                    make_item_task("p9_ag_ctrl", "advgenerators:fuel_turbine_controller"),
+                    make_item_task("p9_ag_t1", "advgenerators:turbine_tier1"),
+                ],
+                rewards=[make_xp_reward("p9_advgen", 140)],
+                optional=True,
+            ),
+            quest(
+                "p9_jdt", 5.0, -2.0,
+                "Just Dire Things · Goo, Ligas & Automação",
+                "Ferricore → Blazegold → Celestigem (Era V) → Eclipse Alloy (Era VIII)",
+                [
+                    "Objetivo: iniciar o Just Dire Things com Primogel Goo (justdirethings:gooblock_tier1) para transformar ferro em Ferricore Ingot (justdirethings:ferricore_ingot).",
+                    "Equilíbrio: as máquinas têm velocidade mínima ajustada em 4 ticks para preservar o TPS. Celestigem libera na Era V; Eclipse Alloy e Time Wand liberam na Era VIII."
+                ],
+                [
+                    make_item_task("p9_jdt_goo", "justdirethings:gooblock_tier1"),
+                    make_item_task("p9_jdt_fer", "justdirethings:ferricore_ingot", 4),
+                ],
+                rewards=[make_xp_reward("p9_jdt", 130)],
+            ),
+            quest(
+                "p9_mek_plus", 0, 0.0,
+                "Mekanism: More Machine & More Mekanism Processing",
+                "Reciclador, Estação de Plantio, Coletor Ambiente e mais minérios",
+                [
+                    "Objetivo: experimentar as novas máquinas do Mekanism: More Machine (mekmm:recycler, mekmm:planting_station, mekmm:ambient_gas_collector).",
+                    "Bônus: o More Mekanism Processing estende automaticamente as cadeias de processamento do Mekanism para minérios de outros mods (como alumínio e outros metais compatíveis)."
+                ],
+                [
+                    make_item_task("p9_mek_rec", "mekmm:recycler"),
+                    make_item_task("p9_mek_plt", "mekmm:planting_station"),
+                ],
+                rewards=[make_xp_reward("p9_mek_plus", 140)],
+                optional=True,
+            ),
+            quest(
+                "p9_ae2_plus", 2.5, 0.0,
+                "AE2 Expandido · Químicos, Wireless, Requester & MEGA",
+                "Applied Mekanistics, ae2wtlib, ME Requester, Import/Export Card e Analyser",
+                [
+                    "Objetivo: levar sua rede AE2 ao nível de megafábrica com os novos addons:",
+                    "- Applied Mekanistics (appmek:chemical_storage_cell_4k): armazena gases e químicos do Mekanism direto no ME Drive!",
+                    "- AE2 Wireless Terminals (ae2wtlib:wireless_universal_terminal): junta Crafting/Pattern/Access em 1 terminal.",
+                    "- ME Requester (merequester:requester): mantém estoque automático de peças via autocrafting.",
+                    "- AE2 Network Analyser (ae2netanalyser:network_analyser) e AE2 Import Export Card (ae2importexportcard:import_card).",
+                    "- MEGA Cells (megacells:item_storage_cell_1m) e AE2 Things (ae2things:disk_drive_1k) para armazenamento massivo (256M na Era VIII)."
+                ],
+                [
+                    make_item_task("p9_appmek", "appmek:chemical_storage_cell_4k"),
+                    make_item_task("p9_mereq", "merequester:requester"),
+                    make_item_task("p9_aen", "ae2netanalyser:network_analyser"),
+                ],
+                rewards=[make_xp_reward("p9_ae2_plus", 180)],
+                shape="gear",
+            ),
+            quest(
+                "p9_rs2_plus", 5.0, 0.0,
+                "Refined Storage 2 Expandido · Paridade com AE2",
+                "Universal Grid, Cable Tiers, Refined Types, Curios e JEI Integration",
+                [
+                    "Objetivo: equipar seu Refined Storage 2 com o mesmo nível de conforto do AE2:",
+                    "- Universal Grid (universalgrid:wireless_universal_grid): grade sem fio compatível com slot Curios.",
+                    "- Cable Tiers (cabletiers:black_elite_exporter): exportadores, importadores e autocrafters ultrarrápidos.",
+                    "- Refined Types (refinedtypes:64k_energy_storage_disk): armazenamento digital de energia e almas."
+                ],
+                [
+                    make_item_task("p9_ugrid", "universalgrid:wireless_universal_grid"),
+                    make_item_task("p9_ctier", "cabletiers:black_elite_exporter"),
+                ],
+                rewards=[make_xp_reward("p9_rs2_plus", 160)],
+                optional=True,
+            ),
+            quest(
+                "p9_quarry_souls", 0, 2.0,
+                "QuarryPlus & Industrial Foregoing: Souls",
+                "Mineração pesada (Era V/VI) e aceleração por almas (Era VI)",
+                [
+                    "Objetivo: conhecer a QuarryPlus (quarryplus:quarry — Era V, adv_quarry na Era VI) e o Soul Laser Base / Soul Surge do Industrial Foregoing: Souls (industrialforegoingsouls:soul_laser_base — Era VI).",
+                    "Equilíbrio: o Soul Surge está calibrado para +2 ticks extras, acelerando máquinas sem comprometer o TPS do servidor!"
+                ],
+                [
+                    make_item_task("p9_qp", "quarryplus:quarry"),
+                    make_item_task("p9_ifs", "industrialforegoingsouls:soul_laser_base"),
+                ],
+                rewards=[make_xp_reward("p9_quarry_souls", 220)],
+                optional=True,
+            ),
+            quest(
+                "p9_modbees_mmr", 2.5, 2.0,
+                "Modular Bees & Modular Machinery Reborn",
+                "Colmeias multibloco e máquinas customizáveis para megafábricas",
+                [
+                    "Objetivo: conhecer duas plataformas multibloco de alta escala:",
+                    "- Modular Bees (modularbees:modular_beehive_core + modular_centrifuge_core): substitui dezenas de colmeias por um único multibloco otimizado para TPS!",
+                    "- Modular Machinery Reborn (modular_machinery_reborn:controller + blueprint): estrutura base para multiblocos industriais e expansões de endgame."
+                ],
+                [
+                    make_item_task("p9_mbee", "modularbees:modular_beehive_core"),
+                    make_item_task("p9_mmr", "modular_machinery_reborn:controller"),
+                ],
+                rewards=[make_xp_reward("p9_modbees_mmr", 180)],
+                optional=True,
+            ),
+        ],
+    }
+
+    return [ch_energy, ch_mek, ch_alt, ch_net, ch_auto, ch_pe, ch_end, ch_p9_nets, ch_p9_ind]

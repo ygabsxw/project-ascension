@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.6.0",
+  "version": "0.9.0",
   "author": "Project Ascension Team (geração programática original)",
   "license": "CC0-1.0 (assets originais do Project Ascension, sem cópia de terceiros)",
   "data_version": 3955,
@@ -370,6 +370,2925 @@
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/mars_colony_outpost.nbt",
       "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:abandoned_modern_city",
+      "category": "urbano",
+      "title": "Cidade Moderna Abandonada",
+      "phase": 12,
+      "size": [
+        45,
+        24,
+        45
+      ],
+      "blocks_non_air": 122433,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:grassland",
+        "regions_unexplored:barley_fields"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 9,
+      "spacing": 84,
+      "separation": 38,
+      "loot_table": "ascension:chests/p12_city_plaza",
+      "additional_loot_tables": [
+        "ascension:chests/p12_city_residential",
+        "ascension:chests/p12_city_commercial",
+        "ascension:chests/p12_city_hospital",
+        "ascension:chests/p12_city_school",
+        "ascension:chests/p12_city_admin",
+        "ascension:chests/p12_city_substation",
+        "ascension:chests/p12_city_evac",
+        "ascension:chests/p12_city_vault",
+        "ascension:chests/p12_city_rooftop",
+        "ascension:chests/p12_city_armory"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/city_plaza.nbt",
+      "templates": [
+        {
+          "location": "ascension:city_plaza",
+          "pool": "ascension:abandoned_modern_city",
+          "weight": 1,
+          "size": [
+            45,
+            24,
+            45
+          ],
+          "blocks_non_air": 2850,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_plaza.nbt"
+        },
+        {
+          "location": "ascension:city_av_dt_a",
+          "pool": "ascension:city_av_dt",
+          "weight": 3,
+          "size": [
+            19,
+            13,
+            25
+          ],
+          "blocks_non_air": 1081,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_av_dt_a.nbt"
+        },
+        {
+          "location": "ascension:city_av_dt_jam",
+          "pool": "ascension:city_av_dt",
+          "weight": 3,
+          "size": [
+            19,
+            13,
+            25
+          ],
+          "blocks_non_air": 1281,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_av_dt_jam.nbt"
+        },
+        {
+          "location": "ascension:city_av_dt_access",
+          "pool": "ascension:city_av_dt",
+          "weight": 2,
+          "size": [
+            19,
+            13,
+            25
+          ],
+          "blocks_non_air": 1040,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_av_dt_access.nbt"
+        },
+        {
+          "location": "ascension:city_x_av_st",
+          "pool": "ascension:city_x_dt",
+          "weight": 1,
+          "size": [
+            19,
+            9,
+            13
+          ],
+          "blocks_non_air": 340,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_x_av_st.nbt"
+        },
+        {
+          "location": "ascension:city_av_mx_a",
+          "pool": "ascension:city_av_mx",
+          "weight": 2,
+          "size": [
+            19,
+            13,
+            25
+          ],
+          "blocks_non_air": 1030,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_av_mx_a.nbt"
+        },
+        {
+          "location": "ascension:city_av_mx_jam",
+          "pool": "ascension:city_av_mx",
+          "weight": 2,
+          "size": [
+            19,
+            13,
+            25
+          ],
+          "blocks_non_air": 1283,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_av_mx_jam.nbt"
+        },
+        {
+          "location": "ascension:city_av_mx_sink",
+          "pool": "ascension:city_av_mx",
+          "weight": 1,
+          "size": [
+            19,
+            13,
+            25
+          ],
+          "blocks_non_air": 1005,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_av_mx_sink.nbt"
+        },
+        {
+          "location": "ascension:city_taper",
+          "pool": "ascension:city_taper",
+          "weight": 1,
+          "size": [
+            19,
+            11,
+            11
+          ],
+          "blocks_non_air": 416,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_taper.nbt"
+        },
+        {
+          "location": "ascension:city_st_mx_a",
+          "pool": "ascension:city_st_mx",
+          "weight": 2,
+          "size": [
+            13,
+            11,
+            25
+          ],
+          "blocks_non_air": 452,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_st_mx_a.nbt"
+        },
+        {
+          "location": "ascension:city_st_mx_b",
+          "pool": "ascension:city_st_mx",
+          "weight": 1,
+          "size": [
+            13,
+            11,
+            25
+          ],
+          "blocks_non_air": 449,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_st_mx_b.nbt"
+        },
+        {
+          "location": "ascension:city_x_st",
+          "pool": "ascension:city_x_st",
+          "weight": 2,
+          "size": [
+            13,
+            9,
+            13
+          ],
+          "blocks_non_air": 201,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_x_st.nbt"
+        },
+        {
+          "location": "ascension:city_t_st",
+          "pool": "ascension:city_x_st",
+          "weight": 2,
+          "size": [
+            13,
+            9,
+            13
+          ],
+          "blocks_non_air": 334,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_t_st.nbt"
+        },
+        {
+          "location": "ascension:city_st_res_a",
+          "pool": "ascension:city_st_res",
+          "weight": 2,
+          "size": [
+            13,
+            11,
+            17
+          ],
+          "blocks_non_air": 613,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_st_res_a.nbt"
+        },
+        {
+          "location": "ascension:city_st_res_b",
+          "pool": "ascension:city_st_res",
+          "weight": 2,
+          "size": [
+            13,
+            11,
+            17
+          ],
+          "blocks_non_air": 488,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_st_res_b.nbt"
+        },
+        {
+          "location": "ascension:city_st_res_end",
+          "pool": "ascension:city_res_next",
+          "weight": 2,
+          "size": [
+            13,
+            11,
+            17
+          ],
+          "blocks_non_air": 596,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_st_res_end.nbt"
+        },
+        {
+          "location": "ascension:city_x_res",
+          "pool": "ascension:city_res_next",
+          "weight": 1,
+          "size": [
+            13,
+            9,
+            13
+          ],
+          "blocks_non_air": 337,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_x_res.nbt"
+        },
+        {
+          "location": "ascension:city_term_culdesac",
+          "pool": "ascension:city_res_next",
+          "weight": 3,
+          "size": [
+            13,
+            10,
+            13
+          ],
+          "blocks_non_air": 327,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_term_culdesac.nbt"
+        },
+        {
+          "location": "ascension:city_term_pocket",
+          "pool": "ascension:city_res_next",
+          "weight": 1,
+          "size": [
+            13,
+            10,
+            11
+          ],
+          "blocks_non_air": 304,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_term_pocket.nbt"
+        },
+        {
+          "location": "ascension:city_st_res_end",
+          "pool": "ascension:city_res_tail",
+          "weight": 1,
+          "size": [
+            13,
+            11,
+            17
+          ],
+          "blocks_non_air": 596,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_st_res_end.nbt"
+        },
+        {
+          "location": "ascension:city_term_av",
+          "pool": "ascension:city_term_av",
+          "weight": 2,
+          "size": [
+            19,
+            10,
+            9
+          ],
+          "blocks_non_air": 258,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_term_av.nbt"
+        },
+        {
+          "location": "ascension:city_term_av_rubble",
+          "pool": "ascension:city_term_av",
+          "weight": 1,
+          "size": [
+            19,
+            10,
+            9
+          ],
+          "blocks_non_air": 431,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_term_av_rubble.nbt"
+        },
+        {
+          "location": "ascension:city_term_st",
+          "pool": "ascension:city_term_st",
+          "weight": 2,
+          "size": [
+            13,
+            10,
+            7
+          ],
+          "blocks_non_air": 132,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_term_st.nbt"
+        },
+        {
+          "location": "ascension:city_term_culdesac",
+          "pool": "ascension:city_term_st",
+          "weight": 1,
+          "size": [
+            13,
+            10,
+            13
+          ],
+          "blocks_non_air": 327,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_term_culdesac.nbt"
+        },
+        {
+          "location": "ascension:city_term_pocket",
+          "pool": "ascension:city_term_st",
+          "weight": 1,
+          "size": [
+            13,
+            10,
+            11
+          ],
+          "blocks_non_air": 304,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_term_pocket.nbt"
+        },
+        {
+          "location": "ascension:city_term_stub",
+          "pool": "ascension:city_term_st",
+          "weight": 1,
+          "size": [
+            13,
+            10,
+            2
+          ],
+          "blocks_non_air": 40,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_term_stub.nbt"
+        },
+        {
+          "location": "ascension:city_dt_tower_a",
+          "pool": "ascension:city_lots_dt",
+          "weight": 2,
+          "size": [
+            25,
+            56,
+            29
+          ],
+          "blocks_non_air": 8697,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_tower_a.nbt"
+        },
+        {
+          "location": "ascension:city_dt_tower_b",
+          "pool": "ascension:city_lots_dt",
+          "weight": 2,
+          "size": [
+            25,
+            34,
+            29
+          ],
+          "blocks_non_air": 7878,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_tower_b.nbt"
+        },
+        {
+          "location": "ascension:city_dt_bank",
+          "pool": "ascension:city_lots_dt",
+          "weight": 2,
+          "size": [
+            25,
+            18,
+            29
+          ],
+          "blocks_non_air": 3432,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_bank.nbt"
+        },
+        {
+          "location": "ascension:city_dt_admin",
+          "pool": "ascension:city_lots_dt",
+          "weight": 2,
+          "size": [
+            25,
+            30,
+            29
+          ],
+          "blocks_non_air": 6014,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_admin.nbt"
+        },
+        {
+          "location": "ascension:city_dt_hotel_a",
+          "pool": "ascension:city_lots_dt",
+          "weight": 2,
+          "size": [
+            25,
+            40,
+            29
+          ],
+          "blocks_non_air": 8902,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_hotel_a.nbt"
+        },
+        {
+          "location": "ascension:city_dt_hotel_b",
+          "pool": "ascension:city_lots_dt",
+          "weight": 2,
+          "size": [
+            25,
+            34,
+            29
+          ],
+          "blocks_non_air": 7147,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_hotel_b.nbt"
+        },
+        {
+          "location": "ascension:city_dt_store_a",
+          "pool": "ascension:city_lots_dt",
+          "weight": 2,
+          "size": [
+            25,
+            22,
+            29
+          ],
+          "blocks_non_air": 5137,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_store_a.nbt"
+        },
+        {
+          "location": "ascension:city_dt_gallery",
+          "pool": "ascension:city_lots_dt",
+          "weight": 2,
+          "size": [
+            25,
+            14,
+            29
+          ],
+          "blocks_non_air": 3648,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_gallery.nbt"
+        },
+        {
+          "location": "ascension:city_mx_shops_a",
+          "pool": "ascension:city_lots_mx",
+          "weight": 3,
+          "size": [
+            25,
+            24,
+            23
+          ],
+          "blocks_non_air": 5065,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_shops_a.nbt"
+        },
+        {
+          "location": "ascension:city_mx_shops_b",
+          "pool": "ascension:city_lots_mx",
+          "weight": 3,
+          "size": [
+            25,
+            26,
+            23
+          ],
+          "blocks_non_air": 5506,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_shops_b.nbt"
+        },
+        {
+          "location": "ascension:city_mx_clinic_a",
+          "pool": "ascension:city_lots_mx",
+          "weight": 2,
+          "size": [
+            25,
+            14,
+            23
+          ],
+          "blocks_non_air": 2715,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_clinic_a.nbt"
+        },
+        {
+          "location": "ascension:city_mx_clinic_b",
+          "pool": "ascension:city_lots_mx",
+          "weight": 1,
+          "size": [
+            25,
+            18,
+            23
+          ],
+          "blocks_non_air": 3110,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_clinic_b.nbt"
+        },
+        {
+          "location": "ascension:city_mx_school_a",
+          "pool": "ascension:city_lots_mx",
+          "weight": 2,
+          "size": [
+            25,
+            14,
+            23
+          ],
+          "blocks_non_air": 2547,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_school_a.nbt"
+        },
+        {
+          "location": "ascension:city_mx_school_b",
+          "pool": "ascension:city_lots_mx",
+          "weight": 1,
+          "size": [
+            25,
+            18,
+            23
+          ],
+          "blocks_non_air": 3667,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_school_b.nbt"
+        },
+        {
+          "location": "ascension:city_mx_police",
+          "pool": "ascension:city_lots_mx",
+          "weight": 2,
+          "size": [
+            25,
+            16,
+            23
+          ],
+          "blocks_non_air": 2623,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_police.nbt"
+        },
+        {
+          "location": "ascension:city_mx_fire",
+          "pool": "ascension:city_lots_mx",
+          "weight": 1,
+          "size": [
+            25,
+            26,
+            23
+          ],
+          "blocks_non_air": 2999,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_fire.nbt"
+        },
+        {
+          "location": "ascension:city_mx_parking",
+          "pool": "ascension:city_lots_mx",
+          "weight": 1,
+          "size": [
+            25,
+            14,
+            23
+          ],
+          "blocks_non_air": 2010,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_parking.nbt"
+        },
+        {
+          "location": "ascension:city_mx_gas",
+          "pool": "ascension:city_lots_mx",
+          "weight": 1,
+          "size": [
+            25,
+            10,
+            23
+          ],
+          "blocks_non_air": 1311,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_gas.nbt"
+        },
+        {
+          "location": "ascension:city_mx_substation",
+          "pool": "ascension:city_lots_mx",
+          "weight": 1,
+          "size": [
+            25,
+            12,
+            23
+          ],
+          "blocks_non_air": 1165,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_substation.nbt"
+        },
+        {
+          "location": "ascension:city_mx_park",
+          "pool": "ascension:city_lots_mx",
+          "weight": 2,
+          "size": [
+            25,
+            12,
+            23
+          ],
+          "blocks_non_air": 1316,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_park.nbt"
+        },
+        {
+          "location": "ascension:city_mx_court",
+          "pool": "ascension:city_lots_mx",
+          "weight": 1,
+          "size": [
+            25,
+            10,
+            23
+          ],
+          "blocks_non_air": 973,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_court.nbt"
+        },
+        {
+          "location": "ascension:city_res_town_a",
+          "pool": "ascension:city_lots_res",
+          "weight": 3,
+          "size": [
+            17,
+            18,
+            19
+          ],
+          "blocks_non_air": 1814,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_res_town_a.nbt"
+        },
+        {
+          "location": "ascension:city_res_town_b",
+          "pool": "ascension:city_lots_res",
+          "weight": 2,
+          "size": [
+            17,
+            20,
+            19
+          ],
+          "blocks_non_air": 2376,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_res_town_b.nbt"
+        },
+        {
+          "location": "ascension:city_res_house_a",
+          "pool": "ascension:city_lots_res",
+          "weight": 3,
+          "size": [
+            17,
+            16,
+            19
+          ],
+          "blocks_non_air": 1481,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_res_house_a.nbt"
+        },
+        {
+          "location": "ascension:city_res_house_b",
+          "pool": "ascension:city_lots_res",
+          "weight": 2,
+          "size": [
+            17,
+            16,
+            19
+          ],
+          "blocks_non_air": 1442,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_res_house_b.nbt"
+        },
+        {
+          "location": "ascension:city_res_apt_a",
+          "pool": "ascension:city_lots_res",
+          "weight": 2,
+          "size": [
+            17,
+            28,
+            19
+          ],
+          "blocks_non_air": 3301,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_res_apt_a.nbt"
+        },
+        {
+          "location": "ascension:city_res_apt_b",
+          "pool": "ascension:city_lots_res",
+          "weight": 1,
+          "size": [
+            17,
+            22,
+            19
+          ],
+          "blocks_non_air": 2679,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_res_apt_b.nbt"
+        },
+        {
+          "location": "ascension:city_res_playground",
+          "pool": "ascension:city_lots_res",
+          "weight": 1,
+          "size": [
+            17,
+            10,
+            19
+          ],
+          "blocks_non_air": 685,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_res_playground.nbt"
+        },
+        {
+          "location": "ascension:city_lot_vacant",
+          "pool": "ascension:city_lots_res",
+          "weight": 1,
+          "size": [
+            17,
+            8,
+            9
+          ],
+          "blocks_non_air": 255,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_lot_vacant.nbt"
+        },
+        {
+          "location": "ascension:city_lot_vacant",
+          "pool": "ascension:city_lots_filler",
+          "weight": 2,
+          "size": [
+            17,
+            8,
+            9
+          ],
+          "blocks_non_air": 255,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_lot_vacant.nbt"
+        },
+        {
+          "location": "ascension:city_lot_strip",
+          "pool": "ascension:city_lots_filler",
+          "weight": 1,
+          "size": [
+            17,
+            6,
+            5
+          ],
+          "blocks_non_air": 115,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_lot_strip.nbt"
+        },
+        {
+          "location": "ascension:city_sewer_25",
+          "pool": "ascension:city_sewer_25",
+          "weight": 1,
+          "size": [
+            7,
+            5,
+            25
+          ],
+          "blocks_non_air": 566,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_25.nbt"
+        },
+        {
+          "location": "ascension:city_sewer_25m",
+          "pool": "ascension:city_sewer_25m",
+          "weight": 1,
+          "size": [
+            13,
+            5,
+            25
+          ],
+          "blocks_non_air": 783,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_25m.nbt"
+        },
+        {
+          "location": "ascension:city_sewer_11",
+          "pool": "ascension:city_sewer_11",
+          "weight": 1,
+          "size": [
+            7,
+            5,
+            11
+          ],
+          "blocks_non_air": 249,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_11.nbt"
+        },
+        {
+          "location": "ascension:city_sewer_x_av",
+          "pool": "ascension:city_sewer_x_av",
+          "weight": 1,
+          "size": [
+            19,
+            5,
+            13
+          ],
+          "blocks_non_air": 545,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_x_av.nbt"
+        },
+        {
+          "location": "ascension:city_sewer_cap13",
+          "pool": "ascension:city_sewer_cap13",
+          "weight": 1,
+          "size": [
+            13,
+            5,
+            13
+          ],
+          "blocks_non_air": 242,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_cap13.nbt"
+        },
+        {
+          "location": "ascension:city_sewer_sink",
+          "pool": "ascension:city_sewer_sink",
+          "weight": 1,
+          "size": [
+            7,
+            5,
+            25
+          ],
+          "blocks_non_air": 603,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_sink.nbt"
+        },
+        {
+          "location": "ascension:city_vault",
+          "pool": "ascension:city_vault",
+          "weight": 1,
+          "size": [
+            15,
+            5,
+            13
+          ],
+          "blocks_non_air": 672,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_vault.nbt"
+        },
+        {
+          "location": "ascension:city_sewer_plaza",
+          "pool": "ascension:city_sewer_plaza",
+          "weight": 1,
+          "size": [
+            45,
+            5,
+            45
+          ],
+          "blocks_non_air": 1993,
+          "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_plaza.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:residential_suburb",
+      "category": "urbano",
+      "title": "Bairro Residencial Abandonado",
+      "phase": 12,
+      "size": [
+        54,
+        28,
+        44
+      ],
+      "blocks_non_air": 46806,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:grassland",
+        "regions_unexplored:barley_fields"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 66,
+      "separation": 28,
+      "loot_table": "ascension:chests/p12_city_residential",
+      "additional_loot_tables": [
+        "ascension:chests/p12_suburb_attic",
+        "ascension:chests/p12_suburb_vault",
+        "ascension:chests/p12_city_hospital"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:residential_suburb_a",
+          "pool": "ascension:residential_suburb",
+          "weight": 3,
+          "size": [
+            54,
+            28,
+            44
+          ],
+          "blocks_non_air": 18808,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_a.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_b",
+          "pool": "ascension:residential_suburb",
+          "weight": 2,
+          "size": [
+            36,
+            30,
+            48
+          ],
+          "blocks_non_air": 14220,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_b.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_c",
+          "pool": "ascension:residential_suburb",
+          "weight": 2,
+          "size": [
+            44,
+            22,
+            44
+          ],
+          "blocks_non_air": 13778,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_c.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:abandoned_hospital",
+      "category": "urbano",
+      "title": "Hospital Regional Abandonado",
+      "phase": 12,
+      "size": [
+        60,
+        27,
+        54
+      ],
+      "blocks_non_air": 47050,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:grassland",
+        "regions_unexplored:barley_fields"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 74,
+      "separation": 32,
+      "loot_table": "ascension:chests/p12_city_hospital",
+      "additional_loot_tables": [
+        "ascension:chests/p12_hospital_pharmacy",
+        "ascension:chests/p12_hospital_vault",
+        "ascension:chests/p12_quarantine_checkpoint"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:abandoned_hospital_a",
+          "pool": "ascension:abandoned_hospital",
+          "weight": 3,
+          "size": [
+            60,
+            27,
+            54
+          ],
+          "blocks_non_air": 26765,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_a.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_b",
+          "pool": "ascension:abandoned_hospital",
+          "weight": 2,
+          "size": [
+            48,
+            36,
+            48
+          ],
+          "blocks_non_air": 20285,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:shopping_arcade",
+      "category": "urbano",
+      "title": "Shopping e Centro Comercial Abandonado",
+      "phase": 12,
+      "size": [
+        62,
+        26,
+        52
+      ],
+      "blocks_non_air": 51782,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:grassland",
+        "regions_unexplored:barley_fields"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 72,
+      "separation": 32,
+      "loot_table": "ascension:chests/p12_city_commercial",
+      "additional_loot_tables": [
+        "ascension:chests/p12_mall_food",
+        "ascension:chests/p12_mall_cache"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:shopping_arcade_a",
+          "pool": "ascension:shopping_arcade",
+          "weight": 3,
+          "size": [
+            62,
+            26,
+            52
+          ],
+          "blocks_non_air": 26690,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_a.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_b",
+          "pool": "ascension:shopping_arcade",
+          "weight": 2,
+          "size": [
+            56,
+            20,
+            60
+          ],
+          "blocks_non_air": 25092,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:metro_station_ruin",
+      "category": "urbano",
+      "title": "Estação de Metrô Subterrânea",
+      "phase": 12,
+      "size": [
+        64,
+        31,
+        40
+      ],
+      "blocks_non_air": 110674,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:grassland",
+        "regions_unexplored:barley_fields"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 70,
+      "separation": 30,
+      "loot_table": "ascension:chests/p12_metro_station",
+      "additional_loot_tables": [
+        "ascension:chests/p12_metro_staff",
+        "ascension:chests/p12_metro_cache",
+        "ascension:chests/p12_city_hospital"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:metro_station_ruin_a",
+          "pool": "ascension:metro_station_ruin",
+          "weight": 3,
+          "size": [
+            64,
+            31,
+            40
+          ],
+          "blocks_non_air": 49800,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_a.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_b",
+          "pool": "ascension:metro_station_ruin",
+          "weight": 2,
+          "size": [
+            56,
+            31,
+            52
+          ],
+          "blocks_non_air": 60874,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:medieval_hamlet",
+      "category": "urbano",
+      "title": "Vila Medieval em Ruínas",
+      "phase": 12,
+      "size": [
+        55,
+        28,
+        49
+      ],
+      "blocks_non_air": 45996,
+      "biomes": [
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:flower_forest",
+        "minecraft:taiga",
+        "minecraft:plains",
+        "regions_unexplored:autumnal_maple_forest",
+        "regions_unexplored:deciduous_forest",
+        "regions_unexplored:maple_forest",
+        "regions_unexplored:boreal_taiga"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 62,
+      "separation": 26,
+      "loot_table": "ascension:chests/p12_medieval_hamlet",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:medieval_hamlet_a",
+          "pool": "ascension:medieval_hamlet",
+          "weight": 3,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 14194,
+          "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_a.nbt"
+        },
+        {
+          "location": "ascension:medieval_hamlet_b",
+          "pool": "ascension:medieval_hamlet",
+          "weight": 2,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 16533,
+          "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_b.nbt"
+        },
+        {
+          "location": "ascension:medieval_hamlet_c",
+          "pool": "ascension:medieval_hamlet",
+          "weight": 2,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 15269,
+          "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_c.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:industrial_village",
+      "category": "urbano",
+      "title": "Vila Operária Industrial",
+      "phase": 12,
+      "size": [
+        55,
+        28,
+        49
+      ],
+      "blocks_non_air": 45266,
+      "biomes": [
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:flower_forest",
+        "minecraft:taiga",
+        "minecraft:plains",
+        "regions_unexplored:autumnal_maple_forest",
+        "regions_unexplored:deciduous_forest",
+        "regions_unexplored:maple_forest",
+        "regions_unexplored:boreal_taiga"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 68,
+      "separation": 28,
+      "loot_table": "ascension:chests/p12_industrial_village",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:industrial_village_a",
+          "pool": "ascension:industrial_village",
+          "weight": 3,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 13935,
+          "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_a.nbt"
+        },
+        {
+          "location": "ascension:industrial_village_b",
+          "pool": "ascension:industrial_village",
+          "weight": 2,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 16315,
+          "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_b.nbt"
+        },
+        {
+          "location": "ascension:industrial_village_c",
+          "pool": "ascension:industrial_village",
+          "weight": 2,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 15016,
+          "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_c.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:abandoned_nuclear_plant",
+      "category": "industrial",
+      "title": "Usina Nuclear Cenográfica Abandonada",
+      "phase": 12,
+      "size": [
+        124,
+        60,
+        108
+      ],
+      "blocks_non_air": 155149,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "minecraft:badlands",
+        "minecraft:windswept_hills",
+        "regions_unexplored:prairie",
+        "regions_unexplored:dry_bushland",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:joshua_desert"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 82,
+      "separation": 36,
+      "loot_table": "ascension:chests/p12_nuclear_scenic",
+      "additional_loot_tables": [
+        "ascension:chests/p12_nuclear_core",
+        "ascension:chests/p12_nuclear_control",
+        "ascension:chests/p12_nuclear_hazmat",
+        "ascension:chests/p12_nuclear_workshop",
+        "ascension:chests/p12_nuclear_admin"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:abandoned_nuclear_plant_a",
+          "pool": "ascension:abandoned_nuclear_plant",
+          "weight": 3,
+          "size": [
+            124,
+            60,
+            108
+          ],
+          "blocks_non_air": 76636,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_b",
+          "pool": "ascension:abandoned_nuclear_plant",
+          "weight": 2,
+          "size": [
+            128,
+            62,
+            104
+          ],
+          "blocks_non_air": 78513,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:oil_refinery_complex",
+      "category": "industrial",
+      "title": "Refinaria Petroquímica Abandonada",
+      "phase": 12,
+      "size": [
+        100,
+        52,
+        86
+      ],
+      "blocks_non_air": 113323,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "minecraft:badlands",
+        "minecraft:windswept_hills",
+        "regions_unexplored:prairie",
+        "regions_unexplored:dry_bushland",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:joshua_desert"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 74,
+      "separation": 32,
+      "loot_table": "ascension:chests/p12_oil_refinery",
+      "additional_loot_tables": [
+        "ascension:chests/p12_refinery_core",
+        "ascension:chests/p12_refinery_lab",
+        "ascension:chests/p12_refinery_control"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:oil_refinery_complex_a",
+          "pool": "ascension:oil_refinery_complex",
+          "weight": 3,
+          "size": [
+            100,
+            52,
+            86
+          ],
+          "blocks_non_air": 38022,
+          "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_a.nbt"
+        },
+        {
+          "location": "ascension:oil_refinery_complex_b",
+          "pool": "ascension:oil_refinery_complex",
+          "weight": 2,
+          "size": [
+            96,
+            50,
+            84
+          ],
+          "blocks_non_air": 36392,
+          "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_b.nbt"
+        },
+        {
+          "location": "ascension:oil_refinery_complex_c",
+          "pool": "ascension:oil_refinery_complex",
+          "weight": 2,
+          "size": [
+            92,
+            54,
+            88
+          ],
+          "blocks_non_air": 38909,
+          "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_c.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:automotive_factory",
+      "category": "industrial",
+      "title": "Fábrica de Automóveis e Eletrônicos",
+      "phase": 12,
+      "size": [
+        104,
+        40,
+        86
+      ],
+      "blocks_non_air": 89081,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "minecraft:badlands",
+        "minecraft:windswept_hills",
+        "regions_unexplored:prairie",
+        "regions_unexplored:dry_bushland",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:joshua_desert"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 76,
+      "separation": 34,
+      "loot_table": "ascension:chests/p12_auto_factory",
+      "additional_loot_tables": [
+        "ascension:chests/p12_auto_core",
+        "ascension:chests/p12_auto_office"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:automotive_factory_a",
+          "pool": "ascension:automotive_factory",
+          "weight": 3,
+          "size": [
+            104,
+            40,
+            86
+          ],
+          "blocks_non_air": 42365,
+          "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_a.nbt"
+        },
+        {
+          "location": "ascension:automotive_factory_b",
+          "pool": "ascension:automotive_factory",
+          "weight": 2,
+          "size": [
+            96,
+            36,
+            92
+          ],
+          "blocks_non_air": 46716,
+          "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:deep_mining_shaft",
+      "category": "industrial",
+      "title": "Mina Profunda e Laboratório de Materiais",
+      "phase": 12,
+      "size": [
+        76,
+        74,
+        64
+      ],
+      "blocks_non_air": 357021,
+      "biomes": [
+        "minecraft:windswept_hills",
+        "minecraft:windswept_gravelly_hills",
+        "minecraft:stony_peaks",
+        "minecraft:badlands",
+        "minecraft:savanna_plateau",
+        "minecraft:taiga",
+        "regions_unexplored:arid_mountains",
+        "regions_unexplored:highland_fields"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 64,
+      "separation": 28,
+      "loot_table": "ascension:chests/p12_deep_mine",
+      "additional_loot_tables": [
+        "ascension:chests/p12_mine_core",
+        "ascension:chests/p12_mine_workshop",
+        "ascension:chests/p12_mine_office"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/deep_mining_shaft_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:deep_mining_shaft_a",
+          "pool": "ascension:deep_mining_shaft",
+          "weight": 3,
+          "size": [
+            76,
+            74,
+            64
+          ],
+          "blocks_non_air": 171811,
+          "nbt_file": "pack/kubejs/data/ascension/structure/deep_mining_shaft_a.nbt"
+        },
+        {
+          "location": "ascension:deep_mining_shaft_b",
+          "pool": "ascension:deep_mining_shaft",
+          "weight": 2,
+          "size": [
+            80,
+            70,
+            72
+          ],
+          "blocks_non_air": 185210,
+          "nbt_file": "pack/kubejs/data/ascension/structure/deep_mining_shaft_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:hydroelectric_dam",
+      "category": "industrial",
+      "title": "Complexo Hidrelétrico Abandonado",
+      "phase": 12,
+      "size": [
+        92,
+        44,
+        76
+      ],
+      "blocks_non_air": 254282,
+      "biomes": [
+        "minecraft:river",
+        "regions_unexplored:cold_river",
+        "regions_unexplored:ancient_delta",
+        "minecraft:stony_shore"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 68,
+      "separation": 30,
+      "loot_table": "ascension:chests/p12_hydro_dam",
+      "additional_loot_tables": [
+        "ascension:chests/p12_hydro_core",
+        "ascension:chests/p12_hydro_control"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/hydroelectric_dam_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:hydroelectric_dam_a",
+          "pool": "ascension:hydroelectric_dam",
+          "weight": 3,
+          "size": [
+            92,
+            44,
+            76
+          ],
+          "blocks_non_air": 125854,
+          "nbt_file": "pack/kubejs/data/ascension/structure/hydroelectric_dam_a.nbt"
+        },
+        {
+          "location": "ascension:hydroelectric_dam_b",
+          "pool": "ascension:hydroelectric_dam",
+          "weight": 2,
+          "size": [
+            88,
+            58,
+            80
+          ],
+          "blocks_non_air": 128428,
+          "nbt_file": "pack/kubejs/data/ascension/structure/hydroelectric_dam_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:abandoned_data_center",
+      "category": "industrial",
+      "title": "Centro de Dados e Depósito Logístico",
+      "phase": 12,
+      "size": [
+        55,
+        28,
+        49
+      ],
+      "blocks_non_air": 45533,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "minecraft:badlands",
+        "minecraft:windswept_hills",
+        "regions_unexplored:prairie",
+        "regions_unexplored:dry_bushland",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:joshua_desert"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 72,
+      "separation": 30,
+      "loot_table": "ascension:chests/p12_data_center",
+      "additional_loot_tables": [
+        "ascension:chests/p12_auto_factory"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:abandoned_data_center_a",
+          "pool": "ascension:abandoned_data_center",
+          "weight": 3,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 17228,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_a.nbt"
+        },
+        {
+          "location": "ascension:abandoned_data_center_b",
+          "pool": "ascension:abandoned_data_center",
+          "weight": 2,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 13140,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_b.nbt"
+        },
+        {
+          "location": "ascension:abandoned_data_center_c",
+          "pool": "ascension:abandoned_data_center",
+          "weight": 2,
+          "size": [
+            55,
+            28,
+            49
+          ],
+          "blocks_non_air": 15165,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_c.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:submerged_atlantis_district",
+      "category": "mar",
+      "title": "Cidade Submersa Modular / Atlântida",
+      "phase": 12,
+      "size": [
+        45,
+        24,
+        45
+      ],
+      "blocks_non_air": 47226,
+      "biomes": [
+        "minecraft:deep_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:deep_lukewarm_ocean"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "jigsaw_depth": 3,
+      "spacing": 76,
+      "separation": 34,
+      "loot_table": "ascension:chests/p12_atlantis_sanctuary",
+      "additional_loot_tables": [
+        "ascension:chests/p12_atlantis_archive",
+        "ascension:chests/p12_atlantis_garden",
+        "ascension:chests/p12_atlantis_dwelling",
+        "ascension:chests/p12_atlantis_berth",
+        "ascension:chests/p12_atlantis_temple"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_sanctuary_hub.nbt",
+      "templates": [
+        {
+          "location": "ascension:atlantis_sanctuary_hub",
+          "pool": "ascension:submerged_atlantis_district",
+          "weight": 1,
+          "size": [
+            45,
+            24,
+            45
+          ],
+          "blocks_non_air": 13690,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_sanctuary_hub.nbt"
+        },
+        {
+          "location": "ascension:atlantis_avenue_colonnade",
+          "pool": "ascension:atlantis_ways",
+          "weight": 3,
+          "size": [
+            15,
+            18,
+            29
+          ],
+          "blocks_non_air": 1753,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_avenue_colonnade.nbt"
+        },
+        {
+          "location": "ascension:atlantis_avenue_aqueduct",
+          "pool": "ascension:atlantis_ways",
+          "weight": 2,
+          "size": [
+            15,
+            18,
+            29
+          ],
+          "blocks_non_air": 2108,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_avenue_aqueduct.nbt"
+        },
+        {
+          "location": "ascension:atlantis_avenue_ruined",
+          "pool": "ascension:atlantis_ways",
+          "weight": 2,
+          "size": [
+            15,
+            18,
+            29
+          ],
+          "blocks_non_air": 1807,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_avenue_ruined.nbt"
+        },
+        {
+          "location": "ascension:atlantis_sacred_way",
+          "pool": "ascension:atlantis_sacred_way",
+          "weight": 1,
+          "size": [
+            15,
+            18,
+            29
+          ],
+          "blocks_non_air": 1742,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_sacred_way.nbt"
+        },
+        {
+          "location": "ascension:atlantis_avenue_harbor",
+          "pool": "ascension:atlantis_harbor_way",
+          "weight": 1,
+          "size": [
+            15,
+            18,
+            29
+          ],
+          "blocks_non_air": 1767,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_avenue_harbor.nbt"
+        },
+        {
+          "location": "ascension:atlantis_temple_shrine",
+          "pool": "ascension:atlantis_temple",
+          "weight": 1,
+          "size": [
+            31,
+            22,
+            31
+          ],
+          "blocks_non_air": 8499,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_temple_shrine.nbt"
+        },
+        {
+          "location": "ascension:atlantis_sub_berth",
+          "pool": "ascension:atlantis_berths",
+          "weight": 1,
+          "size": [
+            25,
+            18,
+            31
+          ],
+          "blocks_non_air": 6731,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_sub_berth.nbt"
+        },
+        {
+          "location": "ascension:atlantis_statue_terrace",
+          "pool": "ascension:atlantis_ends",
+          "weight": 2,
+          "size": [
+            19,
+            18,
+            17
+          ],
+          "blocks_non_air": 1100,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_statue_terrace.nbt"
+        },
+        {
+          "location": "ascension:atlantis_fallen_gate",
+          "pool": "ascension:atlantis_ends",
+          "weight": 2,
+          "size": [
+            15,
+            16,
+            13
+          ],
+          "blocks_non_air": 807,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_fallen_gate.nbt"
+        },
+        {
+          "location": "ascension:atlantis_dome_garden",
+          "pool": "ascension:atlantis_pods",
+          "weight": 3,
+          "size": [
+            19,
+            17,
+            19
+          ],
+          "blocks_non_air": 1603,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_dome_garden.nbt"
+        },
+        {
+          "location": "ascension:atlantis_dome_archive",
+          "pool": "ascension:atlantis_pods",
+          "weight": 2,
+          "size": [
+            19,
+            16,
+            19
+          ],
+          "blocks_non_air": 3529,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_dome_archive.nbt"
+        },
+        {
+          "location": "ascension:atlantis_residences",
+          "pool": "ascension:atlantis_pods",
+          "weight": 3,
+          "size": [
+            19,
+            14,
+            19
+          ],
+          "blocks_non_air": 2090,
+          "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_residences.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:cargo_shipwreck",
+      "category": "mar",
+      "title": "Grande Naufrágio Cargueiro",
+      "phase": 12,
+      "size": [
+        112,
+        30,
+        46
+      ],
+      "blocks_non_air": 39161,
+      "biomes": [
+        "minecraft:deep_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:deep_lukewarm_ocean"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "jigsaw_depth": 1,
+      "spacing": 58,
+      "separation": 24,
+      "loot_table": "ascension:chests/p12_cargo_shipwreck",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/cargo_shipwreck_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:cargo_shipwreck_a",
+          "pool": "ascension:cargo_shipwreck",
+          "weight": 3,
+          "size": [
+            112,
+            30,
+            46
+          ],
+          "blocks_non_air": 23342,
+          "nbt_file": "pack/kubejs/data/ascension/structure/cargo_shipwreck_a.nbt"
+        },
+        {
+          "location": "ascension:cargo_shipwreck_b",
+          "pool": "ascension:cargo_shipwreck",
+          "weight": 2,
+          "size": [
+            84,
+            30,
+            30
+          ],
+          "blocks_non_air": 15819,
+          "nbt_file": "pack/kubejs/data/ascension/structure/cargo_shipwreck_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:research_vessel_wreck",
+      "category": "mar",
+      "title": "Navio de Pesquisa Naufragado e Lab Marinho",
+      "phase": 12,
+      "size": [
+        74,
+        28,
+        32
+      ],
+      "blocks_non_air": 25890,
+      "biomes": [
+        "minecraft:deep_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:deep_lukewarm_ocean"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "jigsaw_depth": 1,
+      "spacing": 64,
+      "separation": 28,
+      "loot_table": "ascension:chests/p12_research_vessel",
+      "additional_loot_tables": [
+        "ascension:chests/p12_atlantis_archive"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/research_vessel_wreck_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:research_vessel_wreck_a",
+          "pool": "ascension:research_vessel_wreck",
+          "weight": 3,
+          "size": [
+            74,
+            28,
+            32
+          ],
+          "blocks_non_air": 13387,
+          "nbt_file": "pack/kubejs/data/ascension/structure/research_vessel_wreck_a.nbt"
+        },
+        {
+          "location": "ascension:research_vessel_wreck_b",
+          "pool": "ascension:research_vessel_wreck",
+          "weight": 2,
+          "size": [
+            76,
+            26,
+            40
+          ],
+          "blocks_non_air": 12503,
+          "nbt_file": "pack/kubejs/data/ascension/structure/research_vessel_wreck_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:crashed_submarine",
+      "category": "mar",
+      "title": "Submarino Acidentado e Estação Abissal Avançada",
+      "phase": 12,
+      "size": [
+        70,
+        26,
+        30
+      ],
+      "blocks_non_air": 22558,
+      "biomes": [
+        "minecraft:deep_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:deep_lukewarm_ocean"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "jigsaw_depth": 1,
+      "spacing": 62,
+      "separation": 26,
+      "loot_table": "ascension:chests/p12_crashed_submarine",
+      "additional_loot_tables": [
+        "ascension:chests/p12_atlantis_archive"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/crashed_submarine_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:crashed_submarine_a",
+          "pool": "ascension:crashed_submarine",
+          "weight": 3,
+          "size": [
+            70,
+            26,
+            30
+          ],
+          "blocks_non_air": 10037,
+          "nbt_file": "pack/kubejs/data/ascension/structure/crashed_submarine_a.nbt"
+        },
+        {
+          "location": "ascension:crashed_submarine_b",
+          "pool": "ascension:crashed_submarine",
+          "weight": 2,
+          "size": [
+            52,
+            26,
+            46
+          ],
+          "blocks_non_air": 12521,
+          "nbt_file": "pack/kubejs/data/ascension/structure/crashed_submarine_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:coastal_lighthouse_drydock",
+      "category": "mar",
+      "title": "Farol Costeiro e Doca Seca de Submarinos",
+      "phase": 12,
+      "size": [
+        58,
+        48,
+        48
+      ],
+      "blocks_non_air": 64760,
+      "biomes": [
+        "minecraft:beach",
+        "minecraft:stony_shore",
+        "regions_unexplored:grassy_beach",
+        "regions_unexplored:gravel_beach"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 64,
+      "separation": 28,
+      "loot_table": "ascension:chests/p12_lighthouse_drydock",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:coastal_lighthouse_drydock_a",
+          "pool": "ascension:coastal_lighthouse_drydock",
+          "weight": 3,
+          "size": [
+            58,
+            48,
+            48
+          ],
+          "blocks_non_air": 29398,
+          "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_a.nbt"
+        },
+        {
+          "location": "ascension:coastal_lighthouse_drydock_b",
+          "pool": "ascension:coastal_lighthouse_drydock",
+          "weight": 2,
+          "size": [
+            58,
+            46,
+            50
+          ],
+          "blocks_non_air": 35362,
+          "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:genesis_island_complex",
+      "category": "genesis",
+      "title": "Complexo Insular Gênese (centro de operações, estradas e alas)",
+      "phase": 12,
+      "size": [
+        47,
+        27,
+        47
+      ],
+      "blocks_non_air": 61364,
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:bamboo_jungle",
+        "minecraft:savanna",
+        "minecraft:mangrove_swamp",
+        "regions_unexplored:bayou",
+        "regions_unexplored:eucalyptus_forest",
+        "regions_unexplored:bamboo_forest",
+        "regions_unexplored:baobab_savanna"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 3,
+      "spacing": 80,
+      "separation": 36,
+      "loot_table": "ascension:chests/p12_genesis_ops",
+      "additional_loot_tables": [
+        "ascension:chests/p12_genesis_genetics",
+        "ascension:chests/p12_genesis_visitor",
+        "ascension:chests/p12_genesis_armory",
+        "ascension:chests/p12_genesis_canteen",
+        "ascension:chests/p12_genesis_workshop",
+        "ascension:chests/p12_genesis_vet",
+        "ascension:chests/p12_genesis_fossil"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/genesis_ops_hub.nbt",
+      "templates": [
+        {
+          "location": "ascension:genesis_ops_hub",
+          "pool": "ascension:genesis_island_complex",
+          "weight": 1,
+          "size": [
+            47,
+            27,
+            47
+          ],
+          "blocks_non_air": 13042,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_ops_hub.nbt"
+        },
+        {
+          "location": "ascension:genesis_road_fenced",
+          "pool": "ascension:genesis_roads",
+          "weight": 3,
+          "size": [
+            15,
+            12,
+            20
+          ],
+          "blocks_non_air": 1173,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_road_fenced.nbt"
+        },
+        {
+          "location": "ascension:genesis_road_breach",
+          "pool": "ascension:genesis_roads",
+          "weight": 3,
+          "size": [
+            15,
+            12,
+            20
+          ],
+          "blocks_non_air": 1315,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_road_breach.nbt"
+        },
+        {
+          "location": "ascension:genesis_road_culvert",
+          "pool": "ascension:genesis_roads",
+          "weight": 2,
+          "size": [
+            15,
+            12,
+            20
+          ],
+          "blocks_non_air": 1059,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_road_culvert.nbt"
+        },
+        {
+          "location": "ascension:genesis_junction_a",
+          "pool": "ascension:genesis_junctions",
+          "weight": 1,
+          "size": [
+            15,
+            14,
+            33
+          ],
+          "blocks_non_air": 1886,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_junction_a.nbt"
+        },
+        {
+          "location": "ascension:genesis_junction_b",
+          "pool": "ascension:genesis_junctions",
+          "weight": 1,
+          "size": [
+            15,
+            14,
+            33
+          ],
+          "blocks_non_air": 1837,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_junction_b.nbt"
+        },
+        {
+          "location": "ascension:genesis_wing_genetics",
+          "pool": "ascension:genesis_wings",
+          "weight": 3,
+          "size": [
+            33,
+            20,
+            32
+          ],
+          "blocks_non_air": 6875,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_genetics.nbt"
+        },
+        {
+          "location": "ascension:genesis_wing_herbivore",
+          "pool": "ascension:genesis_wings",
+          "weight": 3,
+          "size": [
+            33,
+            20,
+            32
+          ],
+          "blocks_non_air": 4756,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_herbivore.nbt"
+        },
+        {
+          "location": "ascension:genesis_wing_vet",
+          "pool": "ascension:genesis_wings",
+          "weight": 3,
+          "size": [
+            33,
+            20,
+            32
+          ],
+          "blocks_non_air": 6299,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_vet.nbt"
+        },
+        {
+          "location": "ascension:genesis_wing_maintenance",
+          "pool": "ascension:genesis_wings",
+          "weight": 2,
+          "size": [
+            33,
+            16,
+            32
+          ],
+          "blocks_non_air": 4671,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_maintenance.nbt"
+        },
+        {
+          "location": "ascension:genesis_wing_bunker",
+          "pool": "ascension:genesis_wings",
+          "weight": 2,
+          "size": [
+            33,
+            24,
+            32
+          ],
+          "blocks_non_air": 8902,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_bunker.nbt"
+        },
+        {
+          "location": "ascension:genesis_term_gate",
+          "pool": "ascension:genesis_terminators",
+          "weight": 2,
+          "size": [
+            31,
+            20,
+            21
+          ],
+          "blocks_non_air": 3005,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_term_gate.nbt"
+        },
+        {
+          "location": "ascension:genesis_term_washout",
+          "pool": "ascension:genesis_terminators",
+          "weight": 2,
+          "size": [
+            31,
+            14,
+            21
+          ],
+          "blocks_non_air": 3515,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_term_washout.nbt"
+        },
+        {
+          "location": "ascension:genesis_term_overlook",
+          "pool": "ascension:genesis_terminators",
+          "weight": 2,
+          "size": [
+            31,
+            18,
+            21
+          ],
+          "blocks_non_air": 3029,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_term_overlook.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:genesis_visitor_center",
+      "category": "genesis",
+      "title": "Centro de Visitantes Gênese (rotunda da amonite ou salão do tempo profundo)",
+      "phase": 12,
+      "size": [
+        57,
+        30,
+        52
+      ],
+      "blocks_non_air": 31828,
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:bamboo_jungle",
+        "minecraft:savanna",
+        "minecraft:mangrove_swamp",
+        "regions_unexplored:bayou",
+        "regions_unexplored:eucalyptus_forest",
+        "regions_unexplored:bamboo_forest",
+        "regions_unexplored:baobab_savanna"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 72,
+      "separation": 32,
+      "loot_table": "ascension:chests/p12_genesis_visitor",
+      "additional_loot_tables": [
+        "ascension:chests/p12_genesis_canteen",
+        "ascension:chests/p12_genesis_fossil",
+        "ascension:chests/p12_genesis_genetics",
+        "ascension:chests/p12_genesis_armory"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:genesis_visitor_center_a",
+          "pool": "ascension:genesis_visitor_center",
+          "weight": 3,
+          "size": [
+            57,
+            30,
+            52
+          ],
+          "blocks_non_air": 16365,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_a.nbt"
+        },
+        {
+          "location": "ascension:genesis_visitor_center_b",
+          "pool": "ascension:genesis_visitor_center",
+          "weight": 2,
+          "size": [
+            63,
+            28,
+            44
+          ],
+          "blocks_non_air": 15463,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:genesis_aviary_dome",
+      "category": "genesis",
+      "title": "Viveiro Gênese (cúpula geodésica do céu ou tenda de malha das asas)",
+      "phase": 12,
+      "size": [
+        78,
+        38,
+        66
+      ],
+      "blocks_non_air": 63689,
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:bamboo_jungle",
+        "minecraft:savanna",
+        "minecraft:mangrove_swamp",
+        "regions_unexplored:bayou",
+        "regions_unexplored:eucalyptus_forest",
+        "regions_unexplored:bamboo_forest",
+        "regions_unexplored:baobab_savanna"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 70,
+      "separation": 30,
+      "loot_table": "ascension:chests/p12_genesis_aviary",
+      "additional_loot_tables": [
+        "ascension:chests/p12_genesis_armory",
+        "ascension:chests/p12_genesis_vet"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aviary_dome_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:genesis_aviary_dome_a",
+          "pool": "ascension:genesis_aviary_dome",
+          "weight": 1,
+          "size": [
+            78,
+            38,
+            66
+          ],
+          "blocks_non_air": 36124,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aviary_dome_a.nbt"
+        },
+        {
+          "location": "ascension:genesis_aviary_dome_b",
+          "pool": "ascension:genesis_aviary_dome",
+          "weight": 1,
+          "size": [
+            86,
+            36,
+            50
+          ],
+          "blocks_non_air": 27565,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aviary_dome_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:genesis_aquatic_lagoon",
+      "category": "genesis",
+      "title": "Lagoa de répteis aquáticos",
+      "phase": 12,
+      "size": [
+        61,
+        26,
+        51
+      ],
+      "blocks_non_air": 54451,
+      "biomes": [
+        "minecraft:beach",
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:swamp",
+        "minecraft:mangrove_swamp",
+        "regions_unexplored:bayou",
+        "regions_unexplored:ancient_delta"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 70,
+      "separation": 30,
+      "loot_table": "ascension:chests/p12_genesis_lagoon",
+      "additional_loot_tables": [
+        "ascension:chests/p12_genesis_visitor"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aquatic_lagoon_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:genesis_aquatic_lagoon_a",
+          "pool": "ascension:genesis_aquatic_lagoon",
+          "weight": 1,
+          "size": [
+            61,
+            26,
+            51
+          ],
+          "blocks_non_air": 27066,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aquatic_lagoon_a.nbt"
+        },
+        {
+          "location": "ascension:genesis_aquatic_lagoon_b",
+          "pool": "ascension:genesis_aquatic_lagoon",
+          "weight": 1,
+          "size": [
+            61,
+            26,
+            51
+          ],
+          "blocks_non_air": 27385,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aquatic_lagoon_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:genesis_monorail_quarantine",
+      "category": "genesis",
+      "title": "Monotrilho e quarentena",
+      "phase": 12,
+      "size": [
+        63,
+        26,
+        51
+      ],
+      "blocks_non_air": 31851,
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:bamboo_jungle",
+        "minecraft:savanna",
+        "minecraft:mangrove_swamp",
+        "regions_unexplored:bayou",
+        "regions_unexplored:eucalyptus_forest",
+        "regions_unexplored:bamboo_forest",
+        "regions_unexplored:baobab_savanna"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 74,
+      "separation": 32,
+      "loot_table": "ascension:chests/p12_genesis_quarantine",
+      "additional_loot_tables": [
+        "ascension:chests/p12_genesis_workshop"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:genesis_monorail_quarantine_a",
+          "pool": "ascension:genesis_monorail_quarantine",
+          "weight": 1,
+          "size": [
+            63,
+            26,
+            51
+          ],
+          "blocks_non_air": 15446,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_a.nbt"
+        },
+        {
+          "location": "ascension:genesis_monorail_quarantine_b",
+          "pool": "ascension:genesis_monorail_quarantine",
+          "weight": 1,
+          "size": [
+            63,
+            26,
+            51
+          ],
+          "blocks_non_air": 16405,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:genesis_predator_isles",
+      "category": "genesis",
+      "title": "Ilhas Gênese · Rochedo da Vigia e Atol da Quarentena",
+      "phase": 12,
+      "size": [
+        81,
+        49,
+        75
+      ],
+      "blocks_non_air": 215798,
+      "biomes": [
+        "minecraft:warm_ocean",
+        "minecraft:lukewarm_ocean"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 92,
+      "separation": 42,
+      "loot_table": "ascension:chests/p12_genesis_workshop",
+      "additional_loot_tables": [
+        "ascension:chests/p12_genesis_genetics",
+        "ascension:chests/p12_genesis_ops",
+        "ascension:chests/p12_genesis_armory"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/genesis_predator_rock.nbt",
+      "templates": [
+        {
+          "location": "ascension:genesis_predator_rock",
+          "pool": "ascension:genesis_predator_isles",
+          "weight": 1,
+          "size": [
+            81,
+            49,
+            75
+          ],
+          "blocks_non_air": 107454,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_predator_rock.nbt"
+        },
+        {
+          "location": "ascension:genesis_predator_atoll",
+          "pool": "ascension:genesis_predator_isles",
+          "weight": 1,
+          "size": [
+            81,
+            49,
+            75
+          ],
+          "blocks_non_air": 108344,
+          "nbt_file": "pack/kubejs/data/ascension/structure/genesis_predator_atoll.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:terrestrial_launch_center",
+      "category": "espaco",
+      "title": "Centro de Lançamento Terrestre",
+      "phase": 12,
+      "size": [
+        67,
+        38,
+        53
+      ],
+      "blocks_non_air": 35625,
+      "biomes": [
+        "minecraft:desert",
+        "minecraft:savanna",
+        "minecraft:plains",
+        "minecraft:badlands",
+        "regions_unexplored:joshua_desert",
+        "regions_unexplored:prairie"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 78,
+      "separation": 34,
+      "loot_table": "ascension:chests/p12_launch_center",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:terrestrial_launch_center_a",
+          "pool": "ascension:terrestrial_launch_center",
+          "weight": 3,
+          "size": [
+            67,
+            38,
+            53
+          ],
+          "blocks_non_air": 16774,
+          "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_a.nbt"
+        },
+        {
+          "location": "ascension:terrestrial_launch_center_b",
+          "pool": "ascension:terrestrial_launch_center",
+          "weight": 2,
+          "size": [
+            67,
+            38,
+            53
+          ],
+          "blocks_non_air": 18851,
+          "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:lunar_mining_colony",
+      "category": "espaco",
+      "title": "Colônia e mina lunar",
+      "phase": 12,
+      "size": [
+        59,
+        30,
+        49
+      ],
+      "blocks_non_air": 35882,
+      "biomes": [
+        "ad_astra:lunar_wastelands"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 38,
+      "separation": 16,
+      "loot_table": "ascension:chests/p12_lunar_colony",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:lunar_mining_colony_a",
+          "pool": "ascension:lunar_mining_colony",
+          "weight": 3,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 12463,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt"
+        },
+        {
+          "location": "ascension:lunar_mining_colony_b",
+          "pool": "ascension:lunar_mining_colony",
+          "weight": 2,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 12423,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_b.nbt"
+        },
+        {
+          "location": "ascension:lunar_mining_colony_c",
+          "pool": "ascension:lunar_mining_colony",
+          "weight": 2,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 10996,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:venus_atmospheric_lab",
+      "category": "espaco",
+      "title": "Laboratório Atmosférico de Vênus",
+      "phase": 12,
+      "size": [
+        59,
+        30,
+        49
+      ],
+      "blocks_non_air": 21902,
+      "biomes": [
+        "ad_astra:venus_wastelands",
+        "ad_astra:infernal_venus_barrens"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 36,
+      "separation": 16,
+      "loot_table": "ascension:chests/p12_venus_lab",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:venus_atmospheric_lab_a",
+          "pool": "ascension:venus_atmospheric_lab",
+          "weight": 3,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 10927,
+          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt"
+        },
+        {
+          "location": "ascension:venus_atmospheric_lab_b",
+          "pool": "ascension:venus_atmospheric_lab",
+          "weight": 2,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 10975,
+          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:mercury_solar_observatory",
+      "category": "espaco",
+      "title": "Base e Observatório Solar de Mercúrio",
+      "phase": 12,
+      "size": [
+        59,
+        30,
+        49
+      ],
+      "blocks_non_air": 26059,
+      "biomes": [
+        "ad_astra:mercury_deltas"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 36,
+      "separation": 16,
+      "loot_table": "ascension:chests/p12_mercury_obs",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:mercury_solar_observatory_a",
+          "pool": "ascension:mercury_solar_observatory",
+          "weight": 3,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 13009,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt"
+        },
+        {
+          "location": "ascension:mercury_solar_observatory_b",
+          "pool": "ascension:mercury_solar_observatory",
+          "weight": 2,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 13050,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:glacio_cryo_outpost",
+      "category": "espaco",
+      "title": "Estação criogênica de Glacio",
+      "phase": 12,
+      "size": [
+        59,
+        30,
+        49
+      ],
+      "blocks_non_air": 26282,
+      "biomes": [
+        "ad_astra:glacio_snowy_barrens",
+        "ad_astra:glacio_ice_peaks"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 38,
+      "separation": 16,
+      "loot_table": "ascension:chests/p12_glacio_cryo",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:glacio_cryo_outpost_a",
+          "pool": "ascension:glacio_cryo_outpost",
+          "weight": 3,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 13137,
+          "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_a.nbt"
+        },
+        {
+          "location": "ascension:glacio_cryo_outpost_b",
+          "pool": "ascension:glacio_cryo_outpost",
+          "weight": 2,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 13145,
+          "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:outer_planets_sanctuary",
+      "category": "espaco",
+      "title": "Ruínas Alienígenas, Antimatéria e Santuário Cósmico",
+      "phase": 12,
+      "size": [
+        55,
+        33,
+        51
+      ],
+      "blocks_non_air": 35546,
+      "biomes": [
+        "adastraplanets:europa_ice_shell",
+        "adastraplanets:titan_highlands",
+        "adastraplanets:titan_dunes",
+        "adastraplanets:enceladus_snow_plains",
+        "adastraplanets:ganymede_grooved_terrain",
+        "adastraplanets:callisto_craters",
+        "adastraplanets:triton_polar_cap",
+        "adastraplanets:pluto_heart",
+        "adastraplanets:eris_mirror"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 36,
+      "separation": 16,
+      "loot_table": "ascension:chests/p12_outer_sanctuary",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:outer_planets_sanctuary_a",
+          "pool": "ascension:outer_planets_sanctuary",
+          "weight": 3,
+          "size": [
+            55,
+            33,
+            51
+          ],
+          "blocks_non_air": 10564,
+          "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_a.nbt"
+        },
+        {
+          "location": "ascension:outer_planets_sanctuary_b",
+          "pool": "ascension:outer_planets_sanctuary",
+          "weight": 2,
+          "size": [
+            55,
+            33,
+            51
+          ],
+          "blocks_non_air": 11539,
+          "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_b.nbt"
+        },
+        {
+          "location": "ascension:outer_planets_sanctuary_c",
+          "pool": "ascension:outer_planets_sanctuary",
+          "weight": 2,
+          "size": [
+            55,
+            33,
+            51
+          ],
+          "blocks_non_air": 13443,
+          "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_c.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:orbital_derelict",
+      "category": "espaco",
+      "title": "Estação orbital e cargueiro à deriva",
+      "phase": 12,
+      "size": [
+        75,
+        31,
+        55
+      ],
+      "blocks_non_air": 13773,
+      "biomes": [
+        "ad_astra:orbit"
+      ],
+      "heightmap": null,
+      "jigsaw_depth": 1,
+      "spacing": 72,
+      "separation": 36,
+      "loot_table": "ascension:chests/p12_orbital",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt",
+      "templates": [
+        {
+          "location": "ascension:orbital_derelict_station",
+          "pool": "ascension:orbital_derelict",
+          "weight": 3,
+          "size": [
+            75,
+            31,
+            55
+          ],
+          "blocks_non_air": 7000,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt"
+        },
+        {
+          "location": "ascension:orbital_derelict_freighter",
+          "pool": "ascension:orbital_derelict",
+          "weight": 2,
+          "size": [
+            75,
+            31,
+            55
+          ],
+          "blocks_non_air": 6773,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_freighter.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:mars_biosphere",
+      "category": "espaco",
+      "title": "Biosfera marciana",
+      "phase": 12,
+      "size": [
+        59,
+        30,
+        49
+      ],
+      "blocks_non_air": 26405,
+      "biomes": [
+        "ad_astra:martian_wastelands"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 76,
+      "separation": 34,
+      "loot_table": "ascension:chests/p12_martian_garden",
+      "additional_loot_tables": [],
+      "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt",
+      "templates": [
+        {
+          "location": "ascension:mars_biosphere_a",
+          "pool": "ascension:mars_biosphere",
+          "weight": 2,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 13205,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt"
+        },
+        {
+          "location": "ascension:mars_biosphere_b",
+          "pool": "ascension:mars_biosphere",
+          "weight": 1,
+          "size": [
+            59,
+            30,
+            49
+          ],
+          "blocks_non_air": 13200,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_b.nbt"
+        }
+      ],
+      "license": "CC0-1.0"
     }
   ],
   "player_schematics": [
@@ -515,6 +3434,1187 @@
       },
       "nbt_file": "pack/schematics/ascension_research_lab.nbt",
       "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_modern_house",
+      "title": "Casa Moderna",
+      "description": "Casa de dois andares com terraço e piscina.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        26,
+        16,
+        21
+      ],
+      "total_blocks": 2770,
+      "materials": {
+        "minecraft:smooth_stone": 622,
+        "minecraft:white_concrete": 488,
+        "minecraft:gray_concrete": 256,
+        "minecraft:oak_planks": 248,
+        "minecraft:polished_diorite": 206,
+        "minecraft:polished_andesite": 202,
+        "minecraft:light_blue_stained_glass_pane": 178,
+        "minecraft:smooth_stone_slab": 97,
+        "minecraft:polished_andesite_stairs": 86,
+        "minecraft:andesite_wall": 62,
+        "minecraft:polished_andesite_slab": 45,
+        "minecraft:water": 40,
+        "minecraft:glass_pane": 38,
+        "minecraft:light_gray_carpet": 34,
+        "minecraft:birch_door": 24,
+        "refurbished_furniture:light_ceiling_light": 20,
+        "immersiveengineering:sheetmetal_iron": 12,
+        "minecraft:grass_block": 8,
+        "minecraft:stone_bricks": 8,
+        "another_furniture:blue_sofa": 6,
+        "another_furniture:white_lamp": 6,
+        "mcwfences:oak_hedge": 6,
+        "mcwfurnitures:birch_bookshelf": 6,
+        "handcrafted:birch_nightstand": 4,
+        "mcwfurnitures:birch_wardrobe": 4,
+        "minecraft:iron_bars": 4,
+        "refurbished_furniture:white_bath": 4,
+        "mcwfurnitures:birch_modern_desk": 3,
+        "minecraft:oak_stairs": 3,
+        "beautify:birch_picture_frame": 2,
+        "cluttered:book_open": 2,
+        "factory_blocks:fan": 2,
+        "handcrafted:birch_fancy_bed": 2,
+        "mcwfurnitures:birch_coffee_table": 2,
+        "mcwfurnitures:birch_drawer": 2,
+        "minecraft:lantern": 2,
+        "minecraft:light_gray_bed": 2,
+        "minecraft:potted_bamboo": 2,
+        "refurbished_furniture:birch_chair": 2,
+        "refurbished_furniture:light_gray_kitchen_cabinetry": 2,
+        "refurbished_furniture:light_gray_kitchen_drawer": 2,
+        "refurbished_furniture:white_toilet": 2,
+        "supplementaries:book_pile": 2,
+        "cluttered:card_index": 1,
+        "mcwfurnitures:birch_double_drawer": 1,
+        "minecraft:azure_bluet": 1,
+        "minecraft:cornflower": 1,
+        "minecraft:lightning_rod": 1,
+        "minecraft:potted_azalea_bush": 1,
+        "minecraft:potted_fern": 1,
+        "minecraft:potted_oxeye_daisy": 1,
+        "refurbished_furniture:birch_cutting_board": 1,
+        "refurbished_furniture:birch_storage_cabinet": 1,
+        "refurbished_furniture:birch_table": 1,
+        "refurbished_furniture:computer": 1,
+        "refurbished_furniture:dark_freezer": 1,
+        "refurbished_furniture:dark_fridge": 1,
+        "refurbished_furniture:dark_microwave": 1,
+        "refurbished_furniture:dark_range_hood": 1,
+        "refurbished_furniture:dark_stove": 1,
+        "refurbished_furniture:light_gray_kitchen_sink": 1,
+        "refurbished_furniture:white_basin": 1,
+        "regions_unexplored:blue_lupine": 1,
+        "regions_unexplored:fireweed": 1,
+        "supplementaries:notice_board": 1
+      },
+      "nbt_file": "pack/schematics/ascension_modern_house.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_manor_mansion",
+      "title": "Mansão Senhorial",
+      "description": "Mansão de dois andares com pórtico, escadaria e biblioteca.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        31,
+        25,
+        25
+      ],
+      "total_blocks": 4121,
+      "materials": {
+        "minecraft:stone_bricks": 1159,
+        "minecraft:spruce_planks": 670,
+        "minecraft:bricks": 570,
+        "minecraft:stone_brick_stairs": 554,
+        "minecraft:white_terracotta": 370,
+        "mcwwindows:bricks_window": 238,
+        "minecraft:stone_brick_slab": 211,
+        "minecraft:brown_carpet": 111,
+        "minecraft:quartz_pillar": 36,
+        "mcwlights:white_ceiling_light": 32,
+        "minecraft:bookshelf": 30,
+        "minecraft:grass_block": 20,
+        "minecraft:spruce_door": 20,
+        "refurbished_furniture:spruce_chair": 10,
+        "another_furniture:white_lamp": 7,
+        "handcrafted:spruce_nightstand": 6,
+        "cluttered:book_open": 5,
+        "handcrafted:spruce_fancy_bed": 4,
+        "mcwfurnitures:spruce_wardrobe": 4,
+        "another_furniture:blue_sofa": 3,
+        "beautify:spruce_picture_frame": 3,
+        "mcwfurnitures:spruce_counter": 3,
+        "mcwfurnitures:spruce_drawer": 3,
+        "mcwfurnitures:spruce_modern_desk": 3,
+        "refurbished_furniture:spruce_table": 3,
+        "cluttered:card_index": 2,
+        "mcwfurnitures:spruce_bookshelf": 2,
+        "minecraft:brown_bed": 2,
+        "minecraft:cornflower": 2,
+        "minecraft:lantern": 2,
+        "minecraft:potted_azalea_bush": 2,
+        "minecraft:potted_bamboo": 2,
+        "refurbished_furniture:light_blue_bath": 2,
+        "refurbished_furniture:light_freezer": 2,
+        "refurbished_furniture:light_fridge": 2,
+        "refurbished_furniture:light_stove": 2,
+        "refurbished_furniture:oak_kitchen_cabinetry": 2,
+        "refurbished_furniture:oak_kitchen_drawer": 2,
+        "handcrafted:stackable_book": 1,
+        "mcwfurnitures:spruce_coffee_table": 1,
+        "mcwfurnitures:spruce_desk": 1,
+        "minecraft:azure_bluet": 1,
+        "minecraft:fern": 1,
+        "minecraft:oxeye_daisy": 1,
+        "minecraft:potted_dead_bush": 1,
+        "minecraft:short_grass": 1,
+        "minecraft:white_carpet": 1,
+        "refurbished_furniture:light_blue_basin": 1,
+        "refurbished_furniture:light_blue_toilet": 1,
+        "refurbished_furniture:light_microwave": 1,
+        "refurbished_furniture:light_range_hood": 1,
+        "refurbished_furniture:oak_kitchen_sink": 1,
+        "refurbished_furniture:spruce_cutting_board": 1,
+        "refurbished_furniture:television": 1,
+        "regions_unexplored:blue_lupine": 1,
+        "regions_unexplored:clover": 1,
+        "regions_unexplored:daisy": 1,
+        "regions_unexplored:fireweed": 1
+      },
+      "nbt_file": "pack/schematics/ascension_manor_mansion.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_apartment_block",
+      "title": "Prédio de Apartamentos",
+      "description": "Bloco de quatro andares com poço de escada.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        23,
+        27,
+        21
+      ],
+      "total_blocks": 4943,
+      "materials": {
+        "minecraft:spruce_planks": 924,
+        "minecraft:stone_bricks": 746,
+        "minecraft:white_terracotta": 622,
+        "minecraft:bricks": 454,
+        "mcwwindows:bricks_window": 336,
+        "immersiveengineering:clinker_brick": 319,
+        "minecraft:gray_concrete": 288,
+        "minecraft:stone_brick_slab": 224,
+        "minecraft:polished_andesite": 179,
+        "minecraft:stone_brick_stairs": 179,
+        "minecraft:smooth_stone": 120,
+        "minecraft:brown_carpet": 93,
+        "minecraft:iron_bars": 82,
+        "minecraft:brick_wall": 66,
+        "mcwlights:white_ceiling_light": 40,
+        "minecraft:birch_door": 36,
+        "mcwfurnitures:spruce_bookshelf": 16,
+        "minecraft:barrel": 16,
+        "minecraft:oak_door": 12,
+        "another_furniture:white_lamp": 10,
+        "refurbished_furniture:spruce_chair": 10,
+        "another_furniture:green_sofa": 9,
+        "another_furniture:spruce_shelf": 8,
+        "mcwfurnitures:spruce_drawer": 7,
+        "handcrafted:spruce_nightstand": 6,
+        "immersiveengineering:sheetmetal_iron": 6,
+        "mcwfurnitures:spruce_wardrobe": 6,
+        "another_furniture:gray_sofa": 5,
+        "mcwfurnitures:spruce_counter": 5,
+        "handcrafted:spruce_fancy_bed": 4,
+        "mcwfurnitures:spruce_coffee_table": 4,
+        "minecraft:potted_fern": 4,
+        "refurbished_furniture:light_gray_bath": 4,
+        "refurbished_furniture:spruce_cutting_board": 4,
+        "refurbished_furniture:spruce_table": 4,
+        "refurbished_furniture:television": 4,
+        "another_furniture:blue_sofa": 3,
+        "beautify:spruce_picture_frame": 3,
+        "cluttered:book_open": 3,
+        "cluttered:cardboard_box_open": 3,
+        "mcwfurnitures:spruce_modern_desk": 3,
+        "minecraft:potted_azalea_bush": 3,
+        "minecraft:potted_bamboo": 3,
+        "minecraft:potted_dead_bush": 3,
+        "minecraft:spruce_slab": 3,
+        "refurbished_furniture:light_freezer": 3,
+        "refurbished_furniture:light_fridge": 3,
+        "refurbished_furniture:light_microwave": 3,
+        "refurbished_furniture:light_range_hood": 3,
+        "refurbished_furniture:light_stove": 3,
+        "minecraft:brown_bed": 2,
+        "minecraft:lantern": 2,
+        "refurbished_furniture:birch_kitchen_cabinetry": 2,
+        "refurbished_furniture:birch_kitchen_drawer": 2,
+        "refurbished_furniture:gray_kitchen_cabinetry": 2,
+        "refurbished_furniture:gray_kitchen_drawer": 2,
+        "refurbished_furniture:light_blue_bath": 2,
+        "refurbished_furniture:light_gray_basin": 2,
+        "refurbished_furniture:light_gray_kitchen_cabinetry": 2,
+        "refurbished_furniture:light_gray_kitchen_drawer": 2,
+        "refurbished_furniture:light_gray_toilet": 2,
+        "refurbished_furniture:oak_crate": 2,
+        "refurbished_furniture:oak_kitchen_cabinetry": 2,
+        "refurbished_furniture:oak_kitchen_drawer": 2,
+        "supplementaries:sack": 2,
+        "another_furniture:service_bell": 1,
+        "factory_blocks:fan": 1,
+        "factory_blocks:vent": 1,
+        "minecraft:lightning_rod": 1,
+        "minecraft:potted_oxeye_daisy": 1,
+        "refurbished_furniture:birch_kitchen_sink": 1,
+        "refurbished_furniture:computer": 1,
+        "refurbished_furniture:dark_freezer": 1,
+        "refurbished_furniture:dark_fridge": 1,
+        "refurbished_furniture:dark_microwave": 1,
+        "refurbished_furniture:dark_range_hood": 1,
+        "refurbished_furniture:dark_stove": 1,
+        "refurbished_furniture:gray_kitchen_sink": 1,
+        "refurbished_furniture:light_blue_basin": 1,
+        "refurbished_furniture:light_blue_toilet": 1,
+        "refurbished_furniture:light_gray_kitchen_sink": 1,
+        "refurbished_furniture:oak_kitchen_sink": 1,
+        "refurbished_furniture:plate": 1,
+        "supplementaries:clock_block": 1
+      },
+      "nbt_file": "pack/schematics/ascension_apartment_block.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_train_station",
+      "title": "Estação Ferroviária",
+      "description": "Plataforma coberta com duas vias e edifício de bilheteria.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        29,
+        11,
+        15
+      ],
+      "total_blocks": 1288,
+      "materials": {
+        "minecraft:stone_bricks": 335,
+        "minecraft:deepslate_tile_slab": 217,
+        "minecraft:bricks": 155,
+        "minecraft:gravel": 145,
+        "minecraft:smooth_stone": 125,
+        "minecraft:brick_stairs": 90,
+        "minecraft:deepslate_tiles": 59,
+        "minecraft:rail": 58,
+        "minecraft:polished_deepslate": 30,
+        "minecraft:yellow_concrete": 29,
+        "minecraft:brick_slab": 15,
+        "minecraft:oak_stairs": 11,
+        "minecraft:glass": 9,
+        "minecraft:spruce_planks": 5,
+        "minecraft:lantern": 4,
+        "minecraft:barrel": 1
+      },
+      "nbt_file": "pack/schematics/ascension_train_station.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_arch_bridge",
+      "title": "Ponte em Arco",
+      "description": "Ponte de pedra de 33 blocos com guarda-corpo e iluminação.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        33,
+        12,
+        7
+      ],
+      "total_blocks": 432,
+      "materials": {
+        "minecraft:stone_bricks": 273,
+        "minecraft:polished_andesite": 93,
+        "minecraft:stone_brick_wall": 62,
+        "minecraft:lantern": 4
+      },
+      "nbt_file": "pack/schematics/ascension_arch_bridge.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_public_park",
+      "title": "Praça e Parque Público",
+      "description": "Parque com fonte, árvores, bancos e postes.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        21,
+        8,
+        21
+      ],
+      "total_blocks": 546,
+      "materials": {
+        "minecraft:grass_block": 320,
+        "minecraft:gravel": 96,
+        "minecraft:oak_leaves": 68,
+        "minecraft:stone_bricks": 25,
+        "minecraft:oak_log": 16,
+        "minecraft:stone_brick_wall": 12,
+        "minecraft:lantern": 4,
+        "minecraft:spruce_stairs": 4,
+        "minecraft:water": 1
+      },
+      "nbt_file": "pack/schematics/ascension_public_park.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_modular_factory",
+      "title": "Fábrica Modular",
+      "description": "Galpão com telhado dente-de-serra e portão largo para linhas Create.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        25,
+        12,
+        19
+      ],
+      "total_blocks": 1938,
+      "materials": {
+        "minecraft:smooth_stone": 507,
+        "minecraft:polished_andesite": 451,
+        "minecraft:glass_pane": 264,
+        "minecraft:light_gray_concrete": 254,
+        "minecraft:deepslate_tiles": 136,
+        "minecraft:glass": 136,
+        "minecraft:stone_bricks": 64,
+        "minecraft:polished_deepslate": 58,
+        "factory_blocks:large_pipes": 30,
+        "minecraft:yellow_concrete": 16,
+        "minecraft:lantern": 12,
+        "minecraft:stone_brick_slab": 6,
+        "minecraft:barrel": 2,
+        "minecraft:crafting_table": 2
+      },
+      "nbt_file": "pack/schematics/ascension_modular_factory.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_logistics_warehouse",
+      "title": "Armazém Logístico",
+      "description": "Armazém com três docas e porta-paletes.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        27,
+        11,
+        17
+      ],
+      "total_blocks": 1789,
+      "materials": {
+        "minecraft:polished_andesite": 451,
+        "minecraft:smooth_stone_slab": 451,
+        "minecraft:orange_terracotta": 283,
+        "minecraft:glass_pane": 228,
+        "minecraft:spruce_planks": 200,
+        "minecraft:polished_deepslate": 57,
+        "minecraft:stone_bricks": 48,
+        "minecraft:stripped_spruce_log": 48,
+        "minecraft:lantern": 9,
+        "minecraft:barrel": 8,
+        "minecraft:stone_brick_slab": 6
+      },
+      "nbt_file": "pack/schematics/ascension_logistics_warehouse.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_electronics_lab",
+      "title": "Laboratório de Eletrônica",
+      "description": "Sala limpa dividida para AE2, RS2 e computação.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        23,
+        11,
+        19
+      ],
+      "total_blocks": 1550,
+      "materials": {
+        "minecraft:light_gray_concrete": 463,
+        "minecraft:white_concrete": 268,
+        "minecraft:smooth_quartz": 228,
+        "minecraft:polished_andesite": 152,
+        "minecraft:cyan_stained_glass_pane": 80,
+        "minecraft:polished_deepslate_wall": 64,
+        "minecraft:cyan_terracotta": 52,
+        "minecraft:polished_deepslate_stairs": 48,
+        "minecraft:polished_deepslate_slab": 47,
+        "minecraft:smooth_quartz_slab": 47,
+        "immersiveengineering:sheetmetal_iron": 12,
+        "minecraft:birch_door": 12,
+        "refurbished_furniture:light_ceiling_light": 7,
+        "handcrafted:kitchen_hood": 6,
+        "cluttered:book_open": 5,
+        "mcwfurnitures:birch_modern_desk": 5,
+        "minecraft:glass": 4,
+        "minecraft:iron_bars": 4,
+        "minecraft:brewing_stand": 3,
+        "refurbished_furniture:birch_chair": 3,
+        "beautify:botanist_workbench": 2,
+        "cluttered:assorted_glass_jars": 2,
+        "factory_blocks:fan": 2,
+        "mcwfurnitures:birch_bookshelf": 2,
+        "minecraft:cauldron": 2,
+        "minecraft:lantern": 2,
+        "refurbished_furniture:computer": 2,
+        "refurbished_furniture:light_fridge": 2,
+        "refurbished_furniture:white_kitchen_sink": 2,
+        "supplementaries:jar": 2,
+        "another_furniture:birch_shelf": 1,
+        "cluttered:card_index": 1,
+        "cluttered:cardboard_box_open": 1,
+        "factory_blocks:vent": 1,
+        "immersiveengineering:wooden_barrel": 1,
+        "mcwfurnitures:birch_double_drawer": 1,
+        "minecraft:anvil": 1,
+        "minecraft:barrel": 1,
+        "minecraft:cartography_table": 1,
+        "minecraft:chain": 1,
+        "minecraft:crafting_table": 1,
+        "minecraft:grindstone": 1,
+        "minecraft:lightning_rod": 1,
+        "minecraft:potted_bamboo": 1,
+        "minecraft:smithing_table": 1,
+        "refurbished_furniture:birch_storage_cabinet": 1,
+        "refurbished_furniture:workbench": 1,
+        "supplementaries:book_pile": 1,
+        "supplementaries:notice_board": 1,
+        "supplementaries:sack": 1
+      },
+      "nbt_file": "pack/schematics/ascension_electronics_lab.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_scenic_reactor_hall",
+      "title": "Usina Cenográfica",
+      "description": "Salão com cúpula de contenção para abrigar reatores Mekanism/Extreme Reactors.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        23,
+        16,
+        23
+      ],
+      "total_blocks": 1976,
+      "materials": {
+        "minecraft:polished_andesite": 521,
+        "minecraft:smooth_stone": 352,
+        "minecraft:light_gray_concrete": 318,
+        "minecraft:white_concrete": 278,
+        "minecraft:glass_pane": 237,
+        "minecraft:polished_deepslate": 98,
+        "minecraft:stone_bricks": 70,
+        "minecraft:yellow_concrete": 61,
+        "minecraft:cyan_stained_glass": 25,
+        "minecraft:lantern": 10,
+        "minecraft:stone_brick_slab": 6
+      },
+      "nbt_file": "pack/schematics/ascension_scenic_reactor_hall.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_greenhouse",
+      "title": "Estufa",
+      "description": "Estufa abobadada com canteiros irrigados.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        17,
+        9,
+        13
+      ],
+      "total_blocks": 768,
+      "materials": {
+        "minecraft:glass": 440,
+        "minecraft:stone_bricks": 149,
+        "minecraft:dark_prismarine": 68,
+        "minecraft:farmland": 54,
+        "minecraft:stripped_spruce_log": 30,
+        "minecraft:water": 18,
+        "minecraft:glowstone": 6,
+        "minecraft:barrel": 1,
+        "minecraft:composter": 1,
+        "minecraft:lantern": 1
+      },
+      "nbt_file": "pack/schematics/ascension_greenhouse.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_farm_barn",
+      "title": "Celeiro e Fazenda",
+      "description": "Celeiro com baias e portões duplos.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        19,
+        12,
+        15
+      ],
+      "total_blocks": 1215,
+      "materials": {
+        "minecraft:spruce_planks": 500,
+        "minecraft:dark_oak_stairs": 270,
+        "minecraft:red_terracotta": 220,
+        "minecraft:glass_pane": 102,
+        "minecraft:stripped_spruce_log": 35,
+        "minecraft:stone_bricks": 30,
+        "minecraft:oak_fence": 18,
+        "minecraft:dark_oak_slab": 15,
+        "minecraft:hay_block": 12,
+        "minecraft:lantern": 7,
+        "minecraft:stone_brick_slab": 6
+      },
+      "nbt_file": "pack/schematics/ascension_farm_barn.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_airport_terminal",
+      "title": "Terminal de Aeroporto",
+      "description": "Terminal envidraçado, torre de controle e faixa de pista.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        41,
+        21,
+        29
+      ],
+      "total_blocks": 3425,
+      "materials": {
+        "minecraft:smooth_stone": 781,
+        "minecraft:gray_concrete": 722,
+        "minecraft:white_concrete": 518,
+        "minecraft:polished_diorite": 353,
+        "minecraft:black_concrete": 181,
+        "minecraft:light_gray_concrete": 156,
+        "minecraft:cyan_stained_glass": 128,
+        "minecraft:light_blue_stained_glass_pane": 102,
+        "minecraft:andesite_wall": 80,
+        "minecraft:polished_andesite_stairs": 60,
+        "minecraft:polished_andesite_slab": 59,
+        "minecraft:smooth_stone_slab": 57,
+        "another_furniture:birch_shelf": 29,
+        "mcwfurnitures:spruce_wardrobe": 28,
+        "minecraft:birch_door": 16,
+        "refurbished_furniture:light_ceiling_light": 16,
+        "mcwfurnitures:birch_counter": 15,
+        "immersiveengineering:sheetmetal_iron": 12,
+        "minecraft:ladder": 12,
+        "minecraft:polished_deepslate": 12,
+        "minecraft:barrel": 10,
+        "minecraft:polished_andesite": 7,
+        "refurbished_furniture:birch_chair": 6,
+        "refurbished_furniture:oak_crate": 6,
+        "another_furniture:blue_sofa": 4,
+        "another_furniture:green_sofa": 4,
+        "minecraft:iron_bars": 4,
+        "minecraft:lantern": 4,
+        "minecraft:oak_stairs": 4,
+        "mcwfurnitures:birch_modern_desk": 3,
+        "minecraft:light_gray_carpet": 3,
+        "refurbished_furniture:computer": 3,
+        "another_furniture:service_bell": 2,
+        "cluttered:cardboard_box_open": 2,
+        "factory_blocks:fan": 2,
+        "mcwfurnitures:birch_bookshelf": 2,
+        "minecraft:potted_fern": 2,
+        "supplementaries:clock_block": 2,
+        "supplementaries:sack": 2,
+        "cluttered:briefcase_blank": 1,
+        "cluttered:card_index": 1,
+        "factory_blocks:vent": 1,
+        "mcwfurnitures:birch_double_drawer": 1,
+        "mcwfurnitures:birch_glass_table": 1,
+        "minecraft:lightning_rod": 1,
+        "minecraft:potted_azalea_bush": 1,
+        "minecraft:potted_dead_bush": 1,
+        "minecraft:spruce_stairs": 1,
+        "refurbished_furniture:birch_crate": 1,
+        "refurbished_furniture:birch_storage_cabinet": 1,
+        "refurbished_furniture:birch_table": 1,
+        "refurbished_furniture:light_freezer": 1,
+        "refurbished_furniture:light_fridge": 1,
+        "refurbished_furniture:light_stove": 1,
+        "supplementaries:notice_board": 1
+      },
+      "nbt_file": "pack/schematics/ascension_airport_terminal.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_large_hangar",
+      "title": "Hangar Grande",
+      "description": "Hangar em arco de 31×27 para aeronaves Aeronautics.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        31,
+        15,
+        27
+      ],
+      "total_blocks": 2075,
+      "materials": {
+        "minecraft:gray_concrete": 811,
+        "minecraft:deepslate_tiles": 682,
+        "minecraft:light_gray_concrete": 263,
+        "minecraft:polished_deepslate": 155,
+        "minecraft:light_blue_stained_glass": 60,
+        "minecraft:iron_bars": 30,
+        "minecraft:smooth_stone": 30,
+        "minecraft:yellow_concrete": 26,
+        "minecraft:barrel": 6,
+        "minecraft:lantern": 6,
+        "minecraft:sea_lantern": 6
+      },
+      "nbt_file": "pack/schematics/ascension_large_hangar.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_port_warehouse",
+      "title": "Armazém Portuário",
+      "description": "Píer sobre estacas com armazém e guindaste.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        23,
+        11,
+        19
+      ],
+      "total_blocks": 937,
+      "materials": {
+        "minecraft:spruce_planks": 427,
+        "minecraft:deepslate_tiles": 170,
+        "minecraft:bricks": 96,
+        "minecraft:glass_pane": 75,
+        "minecraft:polished_deepslate": 53,
+        "minecraft:stripped_dark_oak_log": 30,
+        "minecraft:barrel": 24,
+        "minecraft:stone_bricks": 20,
+        "minecraft:yellow_concrete": 18,
+        "minecraft:lantern": 12,
+        "minecraft:stone_brick_slab": 6,
+        "minecraft:chain": 4,
+        "minecraft:oak_fence": 2
+      },
+      "nbt_file": "pack/schematics/ascension_port_warehouse.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_submarine_drydock",
+      "title": "Doca Seca de Submarinos",
+      "description": "Câmara 15×7×29 com comporta e berços para submarinos Deep Seas.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        21,
+        12,
+        31
+      ],
+      "total_blocks": 2238,
+      "materials": {
+        "minecraft:stone_bricks": 2058,
+        "minecraft:light_gray_concrete": 105,
+        "minecraft:stripped_dark_oak_log": 42,
+        "minecraft:orange_concrete": 23,
+        "minecraft:ladder": 7,
+        "minecraft:chain": 3
+      },
+      "nbt_file": "pack/schematics/ascension_submarine_drydock.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_underwater_habitat",
+      "title": "Habitat Subaquático",
+      "description": "Cúpula com entrada por moonpool. Drene e confira a vedação.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        17,
+        11,
+        17
+      ],
+      "total_blocks": 615,
+      "materials": {
+        "minecraft:light_blue_stained_glass": 280,
+        "minecraft:prismarine_bricks": 181,
+        "minecraft:dark_prismarine": 141,
+        "minecraft:oak_stairs": 8,
+        "minecraft:barrel": 2,
+        "minecraft:crafting_table": 1,
+        "minecraft:lantern": 1,
+        "minecraft:sea_lantern": 1
+      },
+      "nbt_file": "pack/schematics/ascension_underwater_habitat.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_aquarium",
+      "title": "Aquário",
+      "description": "Pavilhão com dois tanques de exibição.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        23,
+        10,
+        15
+      ],
+      "total_blocks": 1573,
+      "materials": {
+        "minecraft:smooth_quartz": 337,
+        "minecraft:smooth_stone": 337,
+        "minecraft:glass": 264,
+        "minecraft:white_concrete": 222,
+        "minecraft:glass_pane": 177,
+        "minecraft:water": 98,
+        "minecraft:dark_prismarine": 53,
+        "minecraft:stone_bricks": 42,
+        "minecraft:sand": 20,
+        "minecraft:oak_stairs": 8,
+        "minecraft:lantern": 7,
+        "minecraft:stone_brick_slab": 6,
+        "minecraft:sea_lantern": 2
+      },
+      "nbt_file": "pack/schematics/ascension_aquarium.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_park_visitor_center",
+      "title": "Centro de Visitantes",
+      "description": "Rotunda original com escultura de fósseis.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        25,
+        14,
+        21
+      ],
+      "total_blocks": 1590,
+      "materials": {
+        "minecraft:polished_andesite": 383,
+        "minecraft:dark_oak_planks": 335,
+        "minecraft:cut_sandstone": 214,
+        "minecraft:glass_pane": 144,
+        "minecraft:stripped_dark_oak_log": 142,
+        "minecraft:smooth_sandstone": 134,
+        "minecraft:weathered_cut_copper": 112,
+        "minecraft:stone_bricks": 36,
+        "minecraft:polished_blackstone": 27,
+        "minecraft:bone_block": 17,
+        "minecraft:bookshelf": 16,
+        "minecraft:jungle_planks": 8,
+        "minecraft:lantern": 8,
+        "minecraft:oak_stairs": 8,
+        "minecraft:stone_brick_slab": 6
+      },
+      "nbt_file": "pack/schematics/ascension_park_visitor_center.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_herbivore_paddock",
+      "title": "Recinto de Herbívoros",
+      "description": "Cercado 25×25 com lago e feno.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        25,
+        7,
+        25
+      ],
+      "total_blocks": 1369,
+      "materials": {
+        "minecraft:grass_block": 589,
+        "minecraft:oak_leaves": 278,
+        "minecraft:oak_fence": 273,
+        "minecraft:stone_bricks": 91,
+        "minecraft:water": 36,
+        "minecraft:jungle_planks": 20,
+        "minecraft:jungle_slab": 20,
+        "minecraft:glass": 18,
+        "minecraft:hay_block": 18,
+        "minecraft:oak_log": 12,
+        "minecraft:jungle_log": 8,
+        "minecraft:jungle_door": 4,
+        "minecraft:lantern": 2
+      },
+      "nbt_file": "pack/schematics/ascension_herbivore_paddock.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_carnivore_paddock",
+      "title": "Recinto de Carnívoros",
+      "description": "Recinto 25×25 com muro de 8 blocos, iluminação e portão reforçado.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        25,
+        11,
+        25
+      ],
+      "total_blocks": 1751,
+      "materials": {
+        "minecraft:iron_bars": 629,
+        "minecraft:grass_block": 600,
+        "minecraft:oak_leaves": 278,
+        "minecraft:stone_bricks": 89,
+        "minecraft:polished_deepslate": 37,
+        "minecraft:coarse_dirt": 25,
+        "minecraft:jungle_planks": 20,
+        "minecraft:jungle_slab": 20,
+        "minecraft:glass": 18,
+        "minecraft:oak_log": 12,
+        "minecraft:sea_lantern": 9,
+        "minecraft:jungle_log": 8,
+        "minecraft:jungle_door": 4,
+        "minecraft:lantern": 2
+      },
+      "nbt_file": "pack/schematics/ascension_carnivore_paddock.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_geodesic_aviary",
+      "title": "Aviário Geodésico",
+      "description": "Cúpula de vidro 25×25 com rocha de ninhos.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        25,
+        16,
+        25
+      ],
+      "total_blocks": 2571,
+      "materials": {
+        "minecraft:glass": 1182,
+        "minecraft:moss_block": 513,
+        "minecraft:polished_deepslate": 339,
+        "minecraft:oak_leaves": 271,
+        "minecraft:andesite": 175,
+        "minecraft:hay_block": 25,
+        "minecraft:jungle_planks": 20,
+        "minecraft:jungle_slab": 20,
+        "minecraft:oak_log": 12,
+        "minecraft:jungle_log": 8,
+        "minecraft:jungle_door": 4,
+        "minecraft:lantern": 2
+      },
+      "nbt_file": "pack/schematics/ascension_geodesic_aviary.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_lunar_dome_colony",
+      "title": "Colônia Lunar/Marciana",
+      "description": "Duas cúpulas ligadas por túnel; vede e adicione Oxygen Distributor.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        29,
+        11,
+        17
+      ],
+      "total_blocks": 1020,
+      "materials": {
+        "minecraft:light_gray_concrete": 414,
+        "minecraft:light_blue_stained_glass": 304,
+        "minecraft:white_concrete": 280,
+        "minecraft:smooth_stone": 10,
+        "minecraft:oak_stairs": 4,
+        "minecraft:barrel": 2,
+        "minecraft:birch_door": 2,
+        "minecraft:lantern": 2,
+        "minecraft:sea_lantern": 2
+      },
+      "nbt_file": "pack/schematics/ascension_lunar_dome_colony.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_orbital_station_module",
+      "title": "Módulo de Estação Orbital",
+      "description": "Módulo cilíndrico com escotilhas e painéis.",
+      "kind": "static_building",
+      "phase": 12,
+      "size": [
+        25,
+        9,
+        9
+      ],
+      "total_blocks": 539,
+      "materials": {
+        "minecraft:white_concrete": 390,
+        "minecraft:light_gray_concrete": 83,
+        "minecraft:blue_stained_glass": 42,
+        "minecraft:glass": 8,
+        "minecraft:barrel": 4,
+        "minecraft:glass_pane": 4,
+        "minecraft:sea_lantern": 4,
+        "minecraft:smooth_stone": 4
+      },
+      "nbt_file": "pack/schematics/ascension_orbital_station_module.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_vehicle_offroad_truck",
+      "title": "Casco de Caminhonete Offroad",
+      "description": "Casco estático. Instale controles e propulsão manualmente e teste em área isolada.",
+      "kind": "vehicle_shell",
+      "phase": 12,
+      "size": [
+        9,
+        5,
+        5
+      ],
+      "total_blocks": 105,
+      "materials": {
+        "minecraft:polished_deepslate": 45,
+        "minecraft:orange_concrete": 36,
+        "minecraft:spruce_fence": 10,
+        "minecraft:light_blue_stained_glass": 5,
+        "minecraft:black_concrete": 4,
+        "minecraft:glass": 3,
+        "minecraft:sea_lantern": 2
+      },
+      "nbt_file": "pack/schematics/ascension_vehicle_offroad_truck.nbt",
+      "license": "CC0-1.0",
+      "assembly": {
+        "mods": [
+          "Create",
+          "Create Aeronautics (Offroad)",
+          "Sable"
+        ],
+        "montagem": "Imprima o casco, substitua os 4 blocos pretos por rodas/suspensões Offroad, instale o assento e o controlador na cabine, aplique Super Glue (create:super_glue) em todo o chassi e monte pelo controlador.",
+        "massa": "105 blocos antes da conversão. A massa depende dos materiais. Centralize a carga entre os eixos e teste a suspensão primeiro com a caçamba vazia.",
+        "propulsao": "Use offroad:wheel_mount e offroad:tire. Teste a tração com os dois eixos alinhados e torque baixo.",
+        "controle": "Assento + controlador Offroad; teste em terreno plano antes de subir encostas.",
+        "combustivel": "Conforme o motor escolhido (combustível líquido ou energia rotacional).",
+        "seguranca": "Não monte dentro de claims alheios; desmonte antes de sair do mundo em multiplayer lotado.",
+        "desmontagem": "Pare o veículo, use o controlador para desmontar e quebre a cola com a chave (Wrench)."
+      }
+    },
+    {
+      "id": "ascension_vehicle_prop_plane",
+      "title": "Casco de Avião a Hélice",
+      "description": "Casco estático. Instale controles e propulsão manualmente e teste em área isolada.",
+      "kind": "vehicle_shell",
+      "phase": 12,
+      "size": [
+        15,
+        5,
+        13
+      ],
+      "total_blocks": 122,
+      "materials": {
+        "minecraft:white_concrete": 99,
+        "minecraft:red_concrete": 10,
+        "minecraft:light_blue_stained_glass": 5,
+        "minecraft:polished_deepslate": 5,
+        "minecraft:black_concrete": 3
+      },
+      "nbt_file": "pack/schematics/ascension_vehicle_prop_plane.nbt",
+      "license": "CC0-1.0",
+      "assembly": {
+        "mods": [
+          "Create",
+          "Create Aeronautics",
+          "Sable"
+        ],
+        "montagem": "Imprima o casco, coloque a hélice/propulsor Aeronautics no bloco de nariz (polished_deepslate), assento + controle na cabine envidraçada, rodas nos 3 blocos pretos, Super Glue em tudo e monte.",
+        "massa": "122 blocos antes da conversão. A massa depende dos materiais. Substitua o concreto das asas por superfícies leves e simétricas. Confira o centro de massa antes de decolar.",
+        "propulsao": "Acople aeronautics:wooden_propeller ao aeronautics:propeller_bearing e teste o sentido de rotação.",
+        "controle": "Controle de voo Aeronautics; superfícies do leme (vermelho) podem receber rolamentos de controle.",
+        "combustivel": "Conforme motor/propulsor escolhido.",
+        "seguranca": "Teste a decolagem em pista longa (veja o schematic de aeroporto/hangar); voe com Distant Horizons desligado se o FPS cair.",
+        "desmontagem": "Pouse, pare a hélice e desmonte pelo controlador."
+      }
+    },
+    {
+      "id": "ascension_vehicle_cargo_boat",
+      "title": "Casco de Barco de Carga",
+      "description": "Casco estático. Instale controles e propulsão manualmente e teste em área isolada.",
+      "kind": "vehicle_shell",
+      "phase": 12,
+      "size": [
+        19,
+        7,
+        7
+      ],
+      "total_blocks": 230,
+      "materials": {
+        "minecraft:spruce_planks": 155,
+        "minecraft:barrel": 36,
+        "minecraft:white_concrete": 31,
+        "minecraft:stripped_spruce_log": 4,
+        "minecraft:glass": 3,
+        "minecraft:lantern": 1
+      },
+      "nbt_file": "pack/schematics/ascension_vehicle_cargo_boat.nbt",
+      "license": "CC0-1.0",
+      "assembly": {
+        "mods": [
+          "Create",
+          "Create: High Seas",
+          "Sable"
+        ],
+        "montagem": "Imprima na água rasa ou numa doca seca, instale vela High Seas (create_high_seas) no mastro, leme na casa de comando, Super Glue no casco e monte.",
+        "massa": "230 blocos antes da conversão. A massa depende dos materiais. Distribua a carga nos dois bordos e verifique a linha de flutuação.",
+        "propulsao": "Vela High Seas ou propulsor Create submerso.",
+        "controle": "Monte create_high_seas:rudder na popa e teste a âncora antes de navegar.",
+        "combustivel": "Vento (vela) ou energia rotacional.",
+        "seguranca": "Imprima sem carga. Confira os barris e faça a primeira viagem em águas abrigadas.",
+        "desmontagem": "Atraque, desmonte pelo timão e quebre a cola."
+      }
+    },
+    {
+      "id": "ascension_vehicle_exploration_submarine",
+      "title": "Casco de Submarino de Exploração",
+      "description": "Casco estático. Instale controles e propulsão manualmente e teste em área isolada.",
+      "kind": "vehicle_shell",
+      "phase": 12,
+      "size": [
+        17,
+        7,
+        7
+      ],
+      "total_blocks": 271,
+      "materials": {
+        "minecraft:yellow_concrete": 249,
+        "minecraft:light_blue_stained_glass": 11,
+        "minecraft:glass": 5,
+        "minecraft:polished_deepslate": 3,
+        "minecraft:sea_lantern": 2,
+        "minecraft:oak_trapdoor": 1
+      },
+      "nbt_file": "pack/schematics/ascension_vehicle_exploration_submarine.nbt",
+      "license": "CC0-1.0",
+      "assembly": {
+        "mods": [
+          "Create",
+          "Create: Deep Seas",
+          "Sable"
+        ],
+        "montagem": "Imprima numa doca seca (schematic ascension_submarine_drydock), instale propulsor Deep Seas na popa (polished_deepslate), lastro e controle Deep Seas no interior, Super Glue no casco selado e monte antes de inundar a doca.",
+        "massa": "271 blocos antes da conversão. A massa depende dos materiais. Instale ballast_tank e ballast_vent aos pares na proa e na popa. Teste a emersão antes de levar carga.",
+        "propulsao": "Monte create_submarine:submarine_propeller na popa. Confira a rotação antes de soltar as amarras.",
+        "controle": "Instale create_submarine:sonar na cabine e create_submarine:oxygene_diffuser no compartimento vedado.",
+        "combustivel": "Energia rotacional/elétrica conforme o propulsor.",
+        "seguranca": "Use o traje do Deep Seas e leve oxigênio de reserva. Confira a escotilha em água rasa.",
+        "desmontagem": "Volte à doca seca, esvazie a água se necessário e desmonte pelo console."
+      }
+    },
+    {
+      "id": "ascension_vehicle_ore_wagon",
+      "title": "Vagão de minério",
+      "description": "Casco estático para montagem em oficina.",
+      "kind": "vehicle_shell",
+      "phase": 13,
+      "size": [
+        9,
+        8,
+        19
+      ],
+      "total_blocks": 243,
+      "materials": {
+        "minecraft:polished_deepslate": 111,
+        "minecraft:spruce_planks": 74,
+        "minecraft:dark_oak_slab": 34,
+        "minecraft:barrel": 16,
+        "minecraft:iron_bars": 6,
+        "minecraft:yellow_concrete": 2
+      },
+      "nbt_file": "pack/schematics/ascension_vehicle_ore_wagon.nbt",
+      "license": "CC0-1.0",
+      "assembly": {
+        "montagem": "Alinhe os dois marcadores amarelos sobre os pontos de bogey. Monte pela Train Station. Aplique Super Glue apenas ao vagão.",
+        "massa": "243 blocos antes da conversão. A massa depende dos materiais. Distribua os barris entre os dois bogeys. Use um segundo vagão se faltar espaço.",
+        "propulsao": "Trem do Create. Adicione locomotiva com Train Controls.",
+        "controle": "Train Controls manual ou Schedule com parada e condição de transferência.",
+        "combustivel": "Confira a propulsão do mod e o Schedule da rota selecionada.",
+        "seguranca": "Teste o gabarito em curvas e cruzamentos. Mantenha a via livre.",
+        "desmontagem": "Pare na Train Station da montagem, esvazie os barris e desmonte."
+      }
+    },
+    {
+      "id": "ascension_vehicle_rescue_catamaran",
+      "title": "Catamarã de resgate",
+      "description": "Casco estático para montagem em oficina.",
+      "kind": "vehicle_shell",
+      "phase": 13,
+      "size": [
+        15,
+        10,
+        24
+      ],
+      "total_blocks": 611,
+      "materials": {
+        "minecraft:spruce_planks": 187,
+        "minecraft:dark_oak_planks": 112,
+        "minecraft:red_terracotta": 112,
+        "minecraft:smooth_stone": 72,
+        "minecraft:white_concrete": 54,
+        "minecraft:iron_bars": 51,
+        "minecraft:light_blue_stained_glass": 10,
+        "minecraft:barrel": 8,
+        "minecraft:oak_stairs": 3,
+        "minecraft:birch_door": 2
+      },
+      "nbt_file": "pack/schematics/ascension_vehicle_rescue_catamaran.nbt",
+      "license": "CC0-1.0",
+      "assembly": {
+        "montagem": "Cole os dois cascos ao piso suspenso. Instale rudder na popa, anchor no convés e propulsão pelo Ponder do High Seas.",
+        "massa": "611 blocos antes da conversão. A massa depende dos materiais. Distribua suprimentos e mergulhadores entre os dois bordos.",
+        "propulsao": "Vela ou Boat Engine do High Seas.",
+        "controle": "Leme na cabine e acesso à âncora no convés.",
+        "combustivel": "Use a fonte indicada para o motor no JEI ou teste a vela com vento.",
+        "seguranca": "Teste em águas rasas. Deixe livre a rampa traseira para resgate.",
+        "desmontagem": "Atraque em local raso, baixe a âncora e desmonte pelo controle."
+      }
+    },
+    {
+      "id": "ascension_vehicle_freight_airship",
+      "title": "Dirigível cargueiro",
+      "description": "Casco estático para montagem em oficina.",
+      "kind": "vehicle_shell",
+      "phase": 13,
+      "size": [
+        21,
+        15,
+        27
+      ],
+      "total_blocks": 899,
+      "materials": {
+        "minecraft:white_wool": 266,
+        "minecraft:spruce_planks": 201,
+        "minecraft:orange_wool": 169,
+        "minecraft:spruce_slab": 79,
+        "minecraft:birch_planks": 78,
+        "minecraft:spruce_fence": 46,
+        "minecraft:stripped_spruce_log": 28,
+        "minecraft:barrel": 12,
+        "minecraft:light_blue_stained_glass": 10,
+        "minecraft:yellow_concrete": 8,
+        "minecraft:birch_door": 2
+      },
+      "nbt_file": "pack/schematics/ascension_vehicle_freight_airship.nbt",
+      "license": "CC0-1.0",
+      "assembly": {
+        "montagem": "Troque a camada superior de lã por envelopes do Aeronautics conforme o Ponder. Monte propulsores nos apoios amarelos.",
+        "massa": "899 blocos antes da conversão. A massa depende dos materiais. Comece vazio. Compare massa, sustentação e empuxo após adicionar carga.",
+        "propulsao": "Par de hélices ou propulsores do Propulsion: Simulated.",
+        "controle": "Piloto com assistência de atitude opcional de Flight Control. Teste cada eixo separadamente.",
+        "combustivel": "Motor rotacional para hélices ou fluido aceito pelo propulsor. Reserve margem de retorno.",
+        "seguranca": "Voe baixo em área livre. Limite altitude, recuse aproximação com perda de controle e leve equipamento de resgate.",
+        "desmontagem": "Pouse, isole propulsão e alimentação e desmonte depois de imobilizar o aparelho."
+      }
     }
   ]
 }

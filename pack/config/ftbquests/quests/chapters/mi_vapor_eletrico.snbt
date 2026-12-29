@@ -1,0 +1,291 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "mi_vapor_eletrico"
+	group: "113CF6BCDD285672"
+	icon: { id: "modern_industrialization:bronze_boiler" }
+	id: "1F9BF6B201DF1B1E"
+	order_index: 11
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: avançar do vapor (Bronze/Aço) para a era elétrica (LV → MV → HV → EV)."
+				"Por quê: MI ensina linhas de produção limpas com um sistema próprio de tubulação onde itens, fluidos e energia dividem o mesmo bloco!"
+				"Dica: faça um estoque de engrenagens, placas e parafusos cedo usando máquinas automáticas."
+			]
+			icon: { id: "modern_industrialization:bronze_boiler" }
+			id: "26A0EEDF2DB633A8"
+			optional: true
+			rewards: [
+				{
+					id: "5BBE0BAD9640FF9C"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Engenharia industrial metódica"
+			tasks: [
+				{
+					id: "16805B2686C5D338"
+					title: "[Checklist manual] Entendi o foco em linhas contínuas e tubulações do MI."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Modern Industrialization"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["26A0EEDF2DB633A8"]
+			description: [
+				"Como usar: forneça água + combustível sólido para gerar Vapor (Steam)."
+				"Dica: coloque várias máquinas de bronze encostadas na caldeira ou ligue com Fluid Pipes."
+				"Verificação: passe o cursor sobre o tanque de saída e confirme geração estável de Steam."
+			]
+			icon: { id: "modern_industrialization:bronze_boiler" }
+			id: "7F6959AC9FF4B85E"
+			optional: true
+			rewards: [
+				{
+					id: "66C44C1F7E9D88BB"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Seu primeiro motor a vapor"
+			tasks: [
+				{
+					id: "753247199EB07559"
+					item: { count: 1, id: "modern_industrialization:bronze_boiler" }
+					type: "item"
+				}
+			]
+			title: "Caldeira de Bronze (Bronze Boiler)"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7F6959AC9FF4B85E"]
+			description: [
+				"Por quê: dobra rendimento de minérios, produz placas com 1 lingote e cria misturas de bronze/aço mais baratas."
+				"Entrada/saída: use a chave MI (Wrench) para definir o lado de saída automática (Auto-Extract) de cada máquina."
+				"Próximo passo: fabrique o Coke Oven e o Steam Blast Furnace para entrar na era do Aço."
+			]
+			icon: { id: "modern_industrialization:bronze_compressor" }
+			id: "2ABF816E4469375A"
+			optional: true
+			rewards: [
+				{
+					id: "25B59C490A8AFA20"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Compressor, Macerator, Mixer & Furnace"
+			tasks: [
+				{
+					id: "3C72290E0391D90B"
+					item: { count: 1, id: "modern_industrialization:bronze_compressor" }
+					type: "item"
+				}
+				{
+					id: "1583FFE5A767613E"
+					item: { count: 1, id: "modern_industrialization:bronze_macerator" }
+					type: "item"
+				}
+				{
+					id: "53910006DF7B126A"
+					item: { count: 1, id: "modern_industrialization:bronze_mixer" }
+					type: "item"
+				}
+			]
+			title: "Oficina a Vapor (Bronze)"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2ABF816E4469375A"]
+			description: [
+				"Como montar: siga o guia visual do JEI/Rei ou bloco-guia dentro da GUI para posicionar cada bloco do multibloco."
+				"Por quê: aço destrava caldeiras mais fortes, Steel Packer, Steam Quarry e máquinas elétricas LV."
+				"Erro comum: colocar o Hatch errado (Bronze em vez de Steel) e o multibloco não formar."
+			]
+			icon: { id: "modern_industrialization:coke_oven" }
+			id: "64B1FB39FEDC0489"
+			optional: true
+			rewards: [
+				{
+					id: "3E6E329C6F70B250"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aço em escala no MI"
+			tasks: [
+				{
+					id: "12E60949E52CC4BE"
+					item: { count: 1, id: "modern_industrialization:coke_oven" }
+					type: "item"
+				}
+				{
+					id: "4729A6204F233D56"
+					item: { count: 1, id: "modern_industrialization:steam_blast_furnace" }
+					type: "item"
+				}
+			]
+			title: "Coke Oven & Steam Blast Furnace"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["64B1FB39FEDC0489"]
+			description: [
+				"O que são: steel_boiler gera mais vapor; steel_macerator/packer aceleram peças; steam_quarry minera minérios com uma Drill!"
+				"Dica: use item_pipe e fluid_pipe com cores distintas para manter redes organizadas."
+				"Próximo passo: converta vapor em EU/eletricidade com a LV Steam Turbine."
+			]
+			icon: { id: "modern_industrialization:steel_boiler" }
+			id: "3F3D09D6C9D30C2A"
+			optional: true
+			rewards: [
+				{
+					id: "7B2243EDD3E3DD6C"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mineração a vapor automatizada"
+			tasks: [
+				{
+					id: "32B4CFB9B23B816D"
+					item: { count: 1, id: "modern_industrialization:steel_boiler" }
+					type: "item"
+				}
+				{
+					id: "1AC6F67BA161CA9E"
+					item: { count: 1, id: "modern_industrialization:steam_quarry" }
+					type: "item"
+				}
+			]
+			title: "Era do Aço & Steam Quarry"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["3F3D09D6C9D30C2A"]
+			description: [
+				"Como funciona: a turbina transforma Steam em energia elétrica MI (EU), alimentando máquinas elétricas rápidas."
+				"Regra de tier: cada máquina aceita sua voltagem ou superior com transformadores/hulls adequados."
+				"Dica: máquinas elétricas do MI aceleram conforme rodam continuamente ('overclock' progressivo!)."
+			]
+			icon: { id: "modern_industrialization:lv_steam_turbine" }
+			id: "37CF62B6C6DE696E"
+			optional: true
+			rewards: [
+				{
+					id: "3F7DB3DB51DAD048"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Entrando nos tiers LV → MV → HV → EV"
+			tasks: [
+				{
+					id: "14BD4D41AF222E55"
+					item: { count: 1, id: "modern_industrialization:lv_steam_turbine" }
+					type: "item"
+				}
+				{
+					id: "235873871F8C685F"
+					item: { count: 1, id: "modern_industrialization:electric_macerator" }
+					type: "item"
+				}
+				{
+					id: "241AF18FE55F5486"
+					item: { count: 1, id: "modern_industrialization:electric_compressor" }
+					type: "item"
+				}
+			]
+			title: "Transição Elétrica: LV Steam Turbine"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["37CF62B6C6DE696E"]
+			description: [
+				"Por quê: até 3 tubos coloridos diferentes podem ocupar o mesmo espaço de 1 bloco!"
+				"Como configurar: clique com Wrench na conexão para alternar IN / OUT / BOTH e clique com item no filtro."
+				"Dica: ótimo para alimentar linhas de química complexas sem virar bagunça."
+			]
+			icon: { id: "modern_industrialization:item_pipe" }
+			id: "2825D08185507AD3"
+			optional: true
+			rewards: [
+				{
+					id: "1F0A1EF18210B9D0"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Redes compactas no mesmo bloco"
+			tasks: [
+				{
+					id: "29D55B9133B1594A"
+					item: { count: 1, id: "modern_industrialization:item_pipe" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "175C42D69BB31C1D"
+					item: { count: 1, id: "modern_industrialization:fluid_pipe" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Tubos MI (Item & Fluid Pipes)"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2825D08185507AD3"]
+			description: [
+				"Objetivo: operar uma mini-fábrica MI alimentada por vapor ou LV sem intervenção manual."
+				"Dica: verifique se os tubos coloridos têm modo IN/OUT configurado corretamente com a Wrench."
+				"Próximo passo: avance para o capítulo de Multiblocos MI & Extended Industrialization!"
+			]
+			icon: { id: "modern_industrialization:electric_mixer" }
+			id: "15A612B26F542F78"
+			optional: true
+			rewards: [
+				{
+					id: "345BE47EAE8A255C"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Produção automática de placas/lingotes"
+			tasks: [
+				{
+					id: "1FE0760DE7F26E6B"
+					title: "[Checklist manual] Montei linha de vapor/LV no MI com auto-extract e tubos configurados."
+					type: "checkmark"
+				}
+			]
+			title: "Check: Linha Vapor → LV Funcionando"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Caldeiras a vapor, tubos, transição LV/MV/HV/EV e automação limpa"]
+	title: "Modern Industrialization · Vapor, Bronze, Aço & Tiers"
+}

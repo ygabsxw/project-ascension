@@ -1,0 +1,375 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "mekanism_nuclear_antimateria"
+	group: "113CF6BCDD285672"
+	icon: { id: "mekanism:pellet_antimatter" }
+	id: "7CCD7DBDE49C8EA9"
+	order_index: 10
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional/Rota Era VI–VIII] Objetivo: gerar vapor/energia imensa, produzir Polônio/Plutônio e sintetizar Antimatéria com segurança."
+				"Regra de ouro: construa o reator LONGE da sua base principal, sempre com 1 chunk protegido e circuito automático de desligamento (SCRAM)!"
+				"Dica: use o JEI ('Just Enough Mekanism Multiblocks') para revisar cada camada antes de ligar."
+			]
+			icon: { id: "mekanismgenerators:fission_reactor_casing" }
+			id: "486540D68F3BC4C1"
+			optional: true
+			rewards: [
+				{
+					id: "6A2C9698C19949A7"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "NUNCA ligue Fissão sem água e SCRAM!"
+			tasks: [
+				{
+					id: "1160FE70EBFA5964"
+					title: "[Checklist manual] Escolhi local seguro e preparei abastecimento contínuo de água/sódio."
+					type: "checkmark"
+				}
+			]
+			title: "Aviso de Segurança Nuclear"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["486540D68F3BC4C1"]
+			description: [
+				"Componentes: Fission Reactor Casing, Glass, Fuel Assembly, Control Rod Assembly e pelo menos 4 Reactor Ports."
+				"Portas: 1 entrada Fissile Fuel, 1 entrada Coolant (Água), 1 saída Vapor/Coolant quente e 1 saída Nuclear Waste!"
+				"Erro comum: esquecer a saída de Nuclear Waste — quando enche, a temperatura dispara!"
+			]
+			icon: { id: "mekanismgenerators:fission_reactor_casing" }
+			id: "256E96D36EFD467D"
+			optional: true
+			rewards: [
+				{
+					id: "610C0284CFDFF896"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Estrutura mínima 3×4×3 até 18×18×18"
+			tasks: [
+				{
+					id: "26A58B33C9711582"
+					item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "11143F3A50267EE5"
+					item: { count: 1, id: "mekanismgenerators:fission_fuel_assembly" }
+					type: "item"
+				}
+			]
+			title: "Carcaça & Combustível (Fission Reactor)"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["256E96D36EFD467D"]
+			description: [
+				"Como montar: coloque 2 Fission Reactor Logic Adapters: um em modo 'High Temperature' / 'Damage Critical' emitindo redstone e outro em modo 'Activation'!"
+				"Por quê: se acabar água ou sobrar lixo, o reator desliga SOZINHO em vez de explodir e irradiar o chunk."
+				"Verificação: simule corte de redstone com taxa mínima (0.1 mB/t) antes de subir a potência."
+			]
+			icon: { id: "mekanismgenerators:fission_reactor_logic_adapter" }
+			id: "76B424115ECE3BBB"
+			optional: true
+			rewards: [
+				{
+					id: "161B496ED9CD93BF"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Desligamento automático se esquentar"
+			tasks: [
+				{
+					id: "436655B86ECE50F0"
+					item: { count: 1, id: "mekanismgenerators:fission_reactor_logic_adapter" }
+					type: "item"
+				}
+			]
+			title: "Circuito SCRAM (Logic Adapter)"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["76B424115ECE3BBB"]
+			description: [
+				"Como montar: monte Turbine Casing com Turbine Rotor + Blades, Rotational Complex, Pressure Dispersers, Saturating Condensers e Electromagnetic Coils."
+				"Dica: quanto mais condensadores, mais água retorna direto para o reator em circuito fechado!"
+				"Check: confira se o fluxo de vapor da turbina supera a saída máxima do reator."
+			]
+			icon: { id: "mekanismgenerators:turbine_casing" }
+			id: "1256B66274362375"
+			optional: true
+			rewards: [
+				{
+					id: "6BE122D62AFABF2F"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transforme vapor em milhões de FE/t"
+			tasks: [
+				{
+					id: "25654D7ADE15F253"
+					item: { count: 1, id: "mekanismgenerators:turbine_casing" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "3A6E70211ED26889"
+					item: { count: 1, id: "mekanismgenerators:turbine_rotor" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Turbina Industrial"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1256B66274362375"]
+			description: [
+				"Segurança: armazene Nuclear Waste SOMENTE em Radioactive Waste Barrels. NUNCA quebre um barril cheio!"
+				"Polônio: bombeie Nuclear Waste para um Solar Neutron Activator sob o céu aberto (ou em dimensão de dia perpétuo) → Polonium Gas → PRC → Polonium Pellet."
+				"Plutônio: envie Nuclear Waste ao Isotopic Centrifuge → Plutonium Gas → PRC → Plutonium Pellet."
+			]
+			icon: { id: "mekanism:radioactive_waste_barrel" }
+			id: "14FBA5CC1C3B151A"
+			optional: true
+			rewards: [
+				{
+					id: "3C1CBD801E0A21EE"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transforme Nuclear Waste em Polônio"
+			tasks: [
+				{
+					id: "5DEF6706F3C6BF13"
+					item: { count: 1, id: "mekanism:radioactive_waste_barrel" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "69E512032E7CA8B4"
+					item: { count: 1, id: "mekanism:solar_neutron_activator" }
+					type: "item"
+				}
+				{
+					id: "1B32F9B2A8F939E8"
+					item: { count: 1, id: "mekanism:isotopic_centrifuge" }
+					type: "item"
+				}
+			]
+			title: "Lixo Nuclear & Solar Neutron Activator"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["14FBA5CC1C3B151A"]
+			description: [
+				"Uso: Polônio alimenta o SPS (Antimatéria), QIO e MekaSuit. Plutônio entra em receitas de reator e matriz cósmica."
+				"Lembrete: ambos os pellets não possuem EMC no ProjectE — automatize a linha nuclear!"
+				"Dica: verifique se o Solar Neutron Activator está protegido contra chuva/mobs apenas com vidro acima."
+			]
+			icon: { id: "mekanism:pellet_polonium" }
+			id: "130E6A9710A630B2"
+			optional: true
+			rewards: [
+				{
+					id: "244935AB3A21D29B"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Insumos da Era VIII"
+			tasks: [
+				{
+					id: "71CF1BE7FF127198"
+					item: { count: 1, id: "mekanism:pellet_polonium" }
+					type: "item"
+				}
+				{
+					id: "4ECE009D258B4955"
+					item: { count: 1, id: "mekanism:pellet_plutonium" }
+					type: "item"
+				}
+			]
+			title: "Pellets de Polônio & Plutônio"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["130E6A9710A630B2"]
+			description: [
+				"Como montar: esfera oca de SPS Casing + SPS Port + Supercharged Coils recebendo energia imensa (FE) e Polonium Gas."
+				"Consumo: cada mB de Antimatéria exige milhões de FE — use Turbina, Extreme Reactors ou Fusão para alimentar!"
+				"Saída: leve o gás de Antimatéria ao Chemical Crystallizer para obter Antimatter Pellets."
+			]
+			icon: { id: "mekanism:sps_casing" }
+			id: "21A23D525AD76DB8"
+			optional: true
+			rewards: [
+				{
+					id: "1DADC4F72672BB44"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Síntese de Antimatéria"
+			tasks: [
+				{
+					id: "42FD4A189C14D35C"
+					item: { count: 1, id: "mekanism:sps_casing" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "7B24A9F261AFBB65"
+					item: { count: 1, id: "mekanism:supercharged_coil" }
+					type: "item"
+				}
+				{
+					id: "2E3F1D2707B3DF39"
+					item: { count: 1, id: "mekanism:pellet_antimatter" }
+					type: "item"
+				}
+			]
+			title: "SPS · Supercritical Phase Shifter"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["21A23D525AD76DB8"]
+			description: [
+				"Combustível: Deuterium (Heavy Water) + Tritium (Lithium → Solar Neutron Activator) dentro de um Hohlraum."
+				"Ignição: dispare um feixe de Laser Amplifier carregado contra a Laser Focus Matrix com o Hohlraum carregado no Controller."
+				"Resultado: gera dezenas de milhões de FE/t sem risco de explosão radioativa!"
+			]
+			icon: { id: "mekanismgenerators:fusion_reactor_controller" }
+			id: "66DAB08C4F71F32B"
+			optional: true
+			rewards: [
+				{
+					id: "177382D735348090"
+					xp: 140
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Energia praticamente infinita"
+			tasks: [
+				{
+					id: "2EF7E7F1DE8BF4F7"
+					item: { count: 1, id: "mekanismgenerators:fusion_reactor_controller" }
+					type: "item"
+				}
+				{
+					id: "1B5047B8965F6599"
+					item: { count: 1, id: "mekanismgenerators:fusion_reactor_frame" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "1F56BCB2A347DE55"
+					item: { count: 1, id: "mekanismgenerators:hohlraum" }
+					type: "item"
+				}
+				{
+					id: "29B6CAD0AB71887D"
+					item: { count: 1, id: "mekanismgenerators:laser_focus_matrix" }
+					type: "item"
+				}
+			]
+			title: "Fusão D-T · Reator Supremo"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["66DAB08C4F71F32B"]
+			description: [
+				"Por quê: absorve radiação, dano letal, permite voo, visão noturna, respiração aquática e mineração instantânea (com módulos instalados)."
+				"Como carregar: use Wireless Chargers, Chargepad ou Flux Networks (slot armadura)."
+				"Atenção: o MekaSuit é gateado conforme Era VIII e não tem EMC."
+			]
+			icon: { id: "mekanism:mekasuit_helmet" }
+			id: "1C5EF78E9091D4BB"
+			optional: true
+			rewards: [
+				{
+					id: "1581A4DB7E7D3587"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Armadura e ferramenta modulares de elite"
+			tasks: [
+				{
+					id: "7D719D73155EDF78"
+					item: { count: 1, id: "mekanism:mekasuit_helmet" }
+					type: "item"
+				}
+				{
+					id: "42646FEDB8A0C60B"
+					item: { count: 1, id: "mekanism:meka_tool" }
+					type: "item"
+				}
+			]
+			title: "MekaSuit & Meka-Tool"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1C5EF78E9091D4BB"]
+			description: [
+				"Verificação: ligue em taxa baixa, confirme água/vapor/lixo estáveis e teste o corte automático do SCRAM."
+				"Dica: se for usar turbina, confirme que o fluxo de vapor e retorno de água estão equilibrados."
+				"Próximo passo: siga para a Matriz Cósmica (Era IX) ou explore Modern Industrialization / Oritech!"
+			]
+			icon: { id: "mekanismgenerators:fusion_reactor_controller" }
+			id: "2AE7E21E7AC5E17A"
+			optional: true
+			rewards: [
+				{
+					id: "4BA6F47794050395"
+					xp: 140
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Operação estável comprovada"
+			tasks: [
+				{
+					id: "7179F5FA6F0231E1"
+					title: "[Checklist manual] Testei Fissão/Turbina (com SCRAM) ou Fusão em operação estável."
+					type: "checkmark"
+				}
+			]
+			title: "Check: Reator + SCRAM Testados"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Reator de Fissão com SCRAM, Turbina, lixo radioativo, Polônio, Fusão D-T e MekaSuit"]
+	title: "Mekanism · Fissão Segura, SPS, Antimatéria & Fusão"
+}

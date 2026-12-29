@@ -1,0 +1,257 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "construcao_decoracao_guia"
+	group: "65ED7D6F58850F04"
+	icon: { id: "buildinggadgets2:gadget_copy_paste" }
+	id: "5A2D23E575F2C7A3"
+	order_index: 0
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: conhecer todo o arsenal arquitetônico, de microdetalhes a megafábricas."
+				"Dica de desempenho: graças à poda seletiva do Every Compat (Fase 10), os blocos nativos de todos os mods estão disponíveis sem explodir o atlas!"
+				"Use Building Gadgets 2 + Construction Sticks + Schematicannon para construir rápido."
+			]
+			icon: { id: "buildinggadgets2:gadget_building" }
+			id: "1EF0C37A830E9547"
+			optional: true
+			rewards: [
+				{
+					id: "3BA89D9F665FA5AE"
+					xp: 45
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "100% livre desde a Era I!"
+			tasks: [
+				{
+					id: "292A94ADCD6D8DE5"
+					item: { count: 1, id: "buildinggadgets2:gadget_building" }
+					type: "item"
+				}
+			]
+			title: "Guia: Liberdade Total para Construir"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1EF0C37A830E9547"]
+			description: [
+				"Como usar: mesas do Chipped, Chisel (Chisel Reborn) ou Rechiseled Chisel (+ Rechiseled: Create) convertem blocos vanilla instantaneamente!"
+				"Dica: excelente para evitar paredes cinzas de pedregulho em fábricas e túneis."
+				"Próximo passo: combine com FramedBlocks e Copycats+ para rampas e arcos."
+			]
+			icon: { id: "chipped:carpenters_table" }
+			id: "487D70C4874CC82B"
+			optional: true
+			rewards: [
+				{
+					id: "5774C5243AA96AB6"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Milhares de texturas para qualquer bloco"
+			tasks: [
+				{
+					id: "2795B0D5B8276F90"
+					item: { count: 1, id: "chipped:carpenters_table" }
+					type: "item"
+				}
+				{
+					id: "64C54372594FCA4D"
+					item: { count: 1, id: "rechiseled:chisel" }
+					type: "item"
+				}
+			]
+			title: "Variações: Chipped, Chisel Reborn & Rechiseled"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["487D70C4874CC82B"]
+			description: [
+				"FramedBlocks: aplique qualquer bloco sólido com clique direito em rampas, painéis, pilares e escadas (use Framed Hammer para limpar)."
+				"Copycats+: compatível com Create/Sable! Domum Ornamentum: Architect's Cutter combina dois blocos em peças únicas."
+				"Dica: use Factory Blocks para galpões industriais com estética autêntica."
+			]
+			icon: { id: "framedblocks:framed_cube" }
+			id: "5E49D1736A35F7B5"
+			optional: true
+			rewards: [
+				{
+					id: "5520B59D48547489"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Qualquer textura em qualquer geometria"
+			tasks: [
+				{
+					id: "1CAA2ED6F5AFECFF"
+					item: { count: 1, id: "framedblocks:framed_cube" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "2870DCE0AB1830DB"
+					item: { count: 1, id: "domum_ornamentum:architectscutter" }
+					type: "item"
+				}
+			]
+			title: "Formas: FramedBlocks, Copycats+ & Domum"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5E49D1736A35F7B5"]
+			description: [
+				"Inclui: Roofs, Bridges, Doors, Windows, Fences & Walls, Furniture, Lights & Lamps, Paths & Pavings, Paintings, Stairs, Trapdoors e Holidays!"
+				"Dica: pesquise '@mcw' no JEI para navegar rapidamente por cada categoria."
+				"Próximo passo: mobilie interiores modernos com MrCrayfish Refurbished e Handcrafted."
+			]
+			icon: { id: "mcwfurnitures:oak_chair" }
+			id: "225859742DDDD556"
+			optional: true
+			rewards: [
+				{
+					id: "21E6D55F4BB00CC9"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Telhados, pontes, portas, janelas e luzes"
+			tasks: [
+				{
+					id: "792F2119980508D3"
+					item: { count: 1, id: "mcwfurnitures:oak_chair" }
+					type: "item"
+				}
+			]
+			title: "Coleção Macaw's + Holidays"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["225859742DDDD556"]
+			description: [
+				"MrCrayfish Refurbished: móveis funcionais (geladeira, fogão, computador, sofá, televisão) com energia elétrica própria."
+				"Handcrafted, Another Furniture, Beautify e Cluttered completam quadros, almofadas, plantas, estantes e detalhes acolhedores!"
+				"Dica: Supplementaries (+ Squared) e Amendments adicionam placas, globos, ganchos e cordas."
+			]
+			icon: { id: "refurbished_furniture:computer" }
+			id: "312451DE37F51742"
+			optional: true
+			rewards: [
+				{
+					id: "3FAE39B7C6D7C5CF"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Casas, escritórios e laboratórios"
+			tasks: [
+				{
+					id: "324283B8DE2914C7"
+					item: { count: 1, id: "refurbished_furniture:computer" }
+					type: "item"
+				}
+				{
+					id: "36E8D7CD5B59D979"
+					item: { count: 1, id: "supplementaries:globe" }
+					type: "item"
+				}
+			]
+			title: "Interiores: Refurbished, Handcrafted, Another Furniture & Cluttered"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["312451DE37F51742"]
+			description: [
+				"Simply Light: painéis, barras e blocos modernos ultra-limpos para fábricas e bases espaciais."
+				"Additional Lights e Decorative Blocks Reborn: braseiros, lustres, lamparinas rústicas, paliçadas e suportes de madeira."
+				"Dica: esconda fontes de luz no teto para deixar salas amplas com iluminação uniforme."
+			]
+			icon: { id: "simplylight:illuminant_block" }
+			id: "72A92DB04A08E264"
+			optional: true
+			rewards: [
+				{
+					id: "36D89C57BDB430D2"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Adeus spam de tochas!"
+			tasks: [
+				{
+					id: "10342C7E925BE46B"
+					item: { count: 1, id: "simplylight:illuminant_block" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "1BD063C35D1EEDA1"
+					item: { count: 1, id: "additional_lights:al_lamp_stone" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "78050DCBC76CE88B"
+					item: { count: 1, id: "decorative_blocks:chandelier" }
+					type: "item"
+				}
+			]
+			title: "Iluminação: Simply Light, Additional Lights & Decorative Blocks"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["72A92DB04A08E264"]
+			description: [
+				"Construction Sticks: estende fileiras, muros e pisos puxando blocos do inventário."
+				"Building Gadgets 2: Building, Exchanging, Cut-Paste, Copy-Paste (Era IV) e Destruction Gadget — alimentados por FE!"
+				"Dica: verifique o botão Undo antes de colar grandes áreas perto de máquinas."
+			]
+			icon: { id: "constructionstick:iron_stick" }
+			id: "7626F49619C0A7BE"
+			optional: true
+			rewards: [
+				{
+					id: "3DF2608D8E1EAC21"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ergue paredes e copia módulos inteiros"
+			tasks: [
+				{
+					id: "4A31955251DFE035"
+					item: { count: 1, id: "constructionstick:iron_stick" }
+					type: "item"
+				}
+				{
+					id: "1820DC367C1ECD22"
+					item: { count: 1, id: "buildinggadgets2:gadget_exchanging" }
+					type: "item"
+				}
+			]
+			title: "Ferramentas de Escala: Gadgets 2 & Construction Sticks"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Chipped, Chisel, Rechiseled, FramedBlocks, Macaw's, Refurbished, Building Gadgets 2 & Luzes"]
+	title: "Construção, Arquitetura & Decoração (Guia Completo)"
+}

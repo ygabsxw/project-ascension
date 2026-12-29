@@ -9,7 +9,8 @@ from zipfile import ZipFile
 def load_textures(block_ids):
     root = Path.home() / "Documents/curseforge/minecraft"
     vanilla = root / "Install/versions/1.21.1/1.21.1.jar"
-    mods = root / "Instances/Project Ascension 0.8.0 Core/mods"
+    current = Path(__file__).resolve().parents[2] / "dist/0.9.0-core/client/mods"
+    mods = current if current.is_dir() else root / "Instances/Project Ascension 0.8.0 Core/mods"
     assets = {}
     for jar in (vanilla, *sorted(mods.glob("*.jar"))):
         if jar.is_file():

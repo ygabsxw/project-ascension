@@ -1,6 +1,6 @@
-# Project Ascension 0.8.0 · Servidor dedicado
+# Project Ascension 0.9.0 · Servidor dedicado
 
-Use o ZIP de servidor do perfil escolhido. Clientes core e visual usam os mesmos 217 mods de servidor. Para fallback, todos devem trocar juntos (216 mods sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação.
+Use o ZIP de servidor do perfil escolhido. Clientes core e visual usam os mesmos **313 mods** de servidor. Para fallback, todos devem trocar juntos (**312 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação.
 
 ## Primeira instalação
 
@@ -14,6 +14,12 @@ Use o ZIP de servidor do perfil escolhido. Clientes core e visual usam os mesmos
 O padrão é local, com autenticação online, lista de acesso obrigatória, quatro vagas, PvP desligado, visão 8 e simulação 5. Para rede privada, com o servidor parado, troque `server-ip=127.0.0.1` pelo endereço da interface privada da máquina e limite o acesso à rede dos convidados. Mantenha autenticação e lista de acesso. Não é necessário publicar o servidor.
 
 Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no mapa de FTB Chunks. Os limites base são 150 chunks protegidos e 12 mantidos ativos. Force apenas os essenciais. Experimente controle e desmontagem de um veículo dentro e fora da área protegida com um colega antes de confiar cargas valiosas. Verifique uma recompensa de era com os dois presentes, reconecte e confira o livro. O progresso também pode ser feito solo.
+
+### Voz por proximidade e ferramentas FTB Admin (Fase 10)
+
+- **Simple Voice Chat (`config/voicechat/voicechat-server.properties`):** usa a porta **UDP `24454`** (independente da TCP `25565`). Por padrão herda `server-ip` de `server.properties` (`127.0.0.1`/rede privada), não obriga clientes a terem o mod (`force_voice_chat=false`) e mantém gravação desativada (`allow_recording=false`). Em rede privada/VPN, libere UDP `24454` apenas para os participantes confiáveis.
+- **FTB Ranks & FTB Filter System:** disponíveis para cargos/permissões em servidor e filtros inteligentes reutilizáveis de itens.
+- **FTB Backups 2 (`config/ftbbackups2.json`):** política conservadora complementar ao `tools/backup.py` (backup ZIP a cada 2h, máximo `3` cópias, somente se houver jogador online desde o último backup e espaço livre mínimo de `2048 MB`).
 
 ## Backup, recuperação e atualização
 

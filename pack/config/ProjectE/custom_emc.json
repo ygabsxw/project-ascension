@@ -214,6 +214,166 @@
       "emc": 0
     },
     {
+      "id": "fluxnetworks:flux_plug",
+      "emc": 0
+    },
+    {
+      "id": "fluxnetworks:flux_point",
+      "emc": 0
+    },
+    {
+      "id": "fluxnetworks:flux_controller",
+      "emc": 0
+    },
+    {
+      "id": "buildinggadgets2:gadget_copy_paste",
+      "emc": 0
+    },
+    {
+      "id": "entangled:block",
+      "emc": 0
+    },
+    {
+      "id": "tesseract:tesseract",
+      "emc": 0
+    },
+    {
+      "id": "quarryplus:quarry",
+      "emc": 0
+    },
+    {
+      "id": "quarryplus:adv_quarry",
+      "emc": 0
+    },
+    {
+      "id": "rftoolsutility:matter_transmitter",
+      "emc": 0
+    },
+    {
+      "id": "rftoolsutility:matter_receiver",
+      "emc": 0
+    },
+    {
+      "id": "justdirethings:celestigem",
+      "emc": 0
+    },
+    {
+      "id": "justdirethings:eclipsealloy_ingot",
+      "emc": 0
+    },
+    {
+      "id": "justdirethings:time_wand",
+      "emc": 0
+    },
+    {
+      "id": "everyminingdimension:teleport_overworld_mining_dimension",
+      "emc": 0
+    },
+    {
+      "id": "everyminingdimension:teleport_nether_mining_dimension",
+      "emc": 0
+    },
+    {
+      "id": "everyminingdimension:teleport_end_mining_dimension",
+      "emc": 0
+    },
+    {
+      "id": "industrialforegoingsouls:soul_laser_base",
+      "emc": 0
+    },
+    {
+      "id": "industrialforegoingsouls:soul_surge",
+      "emc": 0
+    },
+    {
+      "id": "mffs:projector",
+      "emc": 0
+    },
+    {
+      "id": "megacells:item_storage_cell_256m",
+      "emc": 0
+    },
+    {
+      "id": "ars_elemental:mark_of_mastery",
+      "emc": 0
+    },
+    {
+      "id": "naturesaura:sky_ingot",
+      "emc": 0
+    },
+    {
+      "id": "botania:terrasteel_ingot",
+      "emc": 0
+    },
+    {
+      "id": "botania:alfheim_portal",
+      "emc": 0
+    },
+    {
+      "id": "reliquary:alkahestry_tome",
+      "emc": 0
+    },
+    {
+      "id": "undergarden:forgotten_ingot",
+      "emc": 0
+    },
+    {
+      "id": "deep_aether:stratus_ingot",
+      "emc": 0
+    },
+    {
+      "id": "naturesaura:depth_ingot",
+      "emc": 0
+    },
+    {
+      "id": "reliquary:phoenix_down",
+      "emc": 0
+    },
+    {
+      "id": "reliquary:angelic_feather",
+      "emc": 0
+    },
+    {
+      "id": "cataclysm_spellbooks:abyss_spell_book",
+      "emc": 0
+    },
+    {
+      "id": "cataclysm_spellbooks:ignis_spell_book",
+      "emc": 0
+    },
+    {
+      "id": "botania:gaia_ingot",
+      "emc": 0
+    },
+    {
+      "id": "iceandfire:dragonsteel_fire_ingot",
+      "emc": 0
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_ingot",
+      "emc": 0
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_ingot",
+      "emc": 0
+    },
+    {
+      "id": "lightmanscurrency:coin_gold",
+      "emc": 0
+    },
+    {
+      "id": "lightmanscurrency:coin_emerald",
+      "emc": 0
+    },
+    {
+      "id": "lightmanscurrency:coin_diamond",
+      "emc": 0
+    },
+    {
+      "id": "lightmanscurrency:coin_netherite",
+      "emc": 0
+    },
+    {
       "id": "minecraft:stone",
       "emc": 1
     },

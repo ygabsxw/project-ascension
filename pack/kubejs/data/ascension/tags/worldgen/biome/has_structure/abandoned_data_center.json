@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:windswept_hills",
+    "regions_unexplored:prairie",
+    "regions_unexplored:dry_bushland",
+    "regions_unexplored:baobab_savanna",
+    "regions_unexplored:joshua_desert"
+  ]
+}

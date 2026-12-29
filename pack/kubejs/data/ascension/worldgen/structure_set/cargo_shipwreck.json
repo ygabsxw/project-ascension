@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:cargo_shipwreck",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 58,
+    "separation": 24,
+    "salt": 120302
+  }
+}

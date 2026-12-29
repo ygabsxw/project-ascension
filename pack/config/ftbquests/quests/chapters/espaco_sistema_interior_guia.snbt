@@ -1,0 +1,304 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "espaco_sistema_interior_guia"
+	group: "5A31534C146836A1"
+	icon: { id: "ad_astra:tier_2_rocket" }
+	id: "1ECF11ED5B611786"
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Guia Obrigatório Era VII] 1) Traje espacial completo com 100% O₂. 2) Tanques/baldes extras de oxigênio. 3) 3+ baldes de Fuel no inventário do foguete."
+				"4) Launch Pad reserva para recolocar o foguete no planeta. 5) Waystone + Warp Scroll para volta de emergência!"
+				"Lander: ao descer, SEGURE ESPAÇO para frear antes de tocar o solo ou a cápsula explode!"
+			]
+			icon: { id: "ad_astra:space_helmet" }
+			id: "4C9077142DF871CF"
+			optional: true
+			rewards: [
+				{
+					id: "76989548C6480933"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "NUNCA decole sem revisar os 5 itens!"
+			tasks: [
+				{
+					id: "258BB8B88A2D192C"
+					title: "[Checklist manual] Montei meu kit de sobrevivência e retorno antes de decolar."
+					type: "checkmark"
+				}
+			]
+			title: "Checklist Obrigatório Pré-Voo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C9077142DF871CF"]
+			description: [
+				"Como ir: lance o Tier 1 Rocket e escolha 'Earth Orbit' no mapa estelar (ad_astra:earth_orbit)."
+				"Dica: leve blocos e crie sua estação espacial com Oxygen Distributor e painéis solares (eficiência altíssima em órbita!)."
+				"Verificação: confira com o TI-69 (ad_astra:ti_69) a ausência de oxigênio fora da estação."
+			]
+			icon: { id: "ad_astra:solar_panel" }
+			id: "5757C6D7103FCF35"
+			optional: true
+			rewards: [
+				{
+					id: "70F3A9CA5565FB61"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gravidade zero e vista panorâmica"
+			tasks: [
+				{
+					id: "52EA5C321E4AAFE8"
+					dimension: "ad_astra:earth_orbit"
+					title: "Visitar Órbita Terrestre"
+					type: "dimension"
+				}
+			]
+			title: "Órbita Terrestre & Estação Espacial"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5757C6D7103FCF35"]
+			description: [
+				"Riscos: sem oxigênio, baixa gravidade, mobs espaciais. Recursos: Desh Ore, Ice Shard, vilas lunares."
+				"Objetivo: coletar Amostra Lunar (também presente em ascension:lunar_crashed_probe!) e retornar para liberar automação pós-descoberta."
+				"Dica: leve uma Waystone e marque a base lunar assim que pousar!"
+			]
+			icon: { id: "ad_astra:desh_ingot" }
+			id: "221A36C3F6842DE6"
+			optional: true
+			rewards: [
+				{
+					id: "680C886DC6D1ECB0"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Primeiro planeta (Tier 1)"
+			tasks: [
+				{
+					id: "11EBD9816F009A7F"
+					dimension: "ad_astra:moon"
+					title: "Pousar na Lua (ad_astra:moon)"
+					type: "dimension"
+				}
+			]
+			title: "Lua · Desh & Amostra Lunar"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["221A36C3F6842DE6"]
+			description: [
+				"Como montar: sala selada + Airlock + Oxygen Distributor com FE e água; clique 'Show Oxygen' para checar vazamentos."
+				"Rover: ótimo para percorrer grandes crateras e encontrar vilas e a nave acidentada!"
+				"Próximo passo: use Desh para fabricar o Tier 2 Rocket rumo a Marte."
+			]
+			icon: { id: "ad_astra:oxygen_distributor" }
+			id: "6C03F583A69A860E"
+			optional: true
+			rewards: [
+				{
+					id: "357DEFFB286EA23F"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Base sustentável e exploração rápida"
+			tasks: [
+				{
+					id: "7F346A14E7C141AB"
+					item: { count: 1, id: "ad_astra:oxygen_distributor" }
+					type: "item"
+				}
+				{
+					id: "175483D3A863F346"
+					item: { count: 1, id: "ad_astra:tier_1_rover" }
+					type: "item"
+				}
+			]
+			title: "Lua · Domo Pressurizado & Rover"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C03F583A69A860E"]
+			description: [
+				"Riscos: atmosfera rarefeita, tempestades de poeira, gravidade baixa. Recursos: Ostrum Ore, Ice Shard."
+				"Objetivo: explorar Templos de Marte ou a Base Marciana Abandonada (ascension:mars_colony_outpost) e trazer a Amostra Marciana."
+				"Bônus: trazida à base, a amostra libera síntese automática de Ostrum!"
+			]
+			icon: { id: "ad_astra:ostrum_ingot" }
+			id: "479027E1946A002F"
+			optional: true
+			rewards: [
+				{
+					id: "1F4A0D430DC2F6D4"
+					xp: 105
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Planeta Vermelho (Tier 2)"
+			tasks: [
+				{
+					id: "1F469466571F4139"
+					dimension: "ad_astra:mars"
+					title: "Pousar em Marte (ad_astra:mars)"
+					type: "dimension"
+				}
+			]
+			title: "Marte · Ostrum & Amostra Marciana"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["479027E1946A002F"]
+			description: [
+				"Por quê: Vênus e Mercúrio têm temperaturas extremas — o traje comum queima instantaneamente!"
+				"Como usar: vista o conjunto Netherite Space Suit completo (ou Jet Suit no Tier 4!) antes de pousar."
+				"Próximo passo: explore Vênus e Mercúrio para coletar Calorite!"
+			]
+			icon: { id: "ad_astra:netherite_space_helmet" }
+			id: "53A64442EAA178B8"
+			optional: true
+			rewards: [
+				{
+					id: "13D75243647F7735"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Proteção térmica para mundos hostis"
+			tasks: [
+				{
+					id: "18E579267FAF93B4"
+					item: { count: 1, id: "ad_astra:netherite_space_helmet" }
+					type: "item"
+				}
+				{
+					id: "4FF959BE765D842A"
+					item: { count: 1, id: "ad_astra:netherite_space_suit" }
+					type: "item"
+				}
+			]
+			title: "Netherite Space Suit & Tier 3 Rocket"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["53A64442EAA178B8"]
+			description: [
+				"Riscos: chuva ácida tóxica, calor mortal, Pyglins hostis. Recursos: Calorite Ore (raro e valioso!)."
+				"Dica: construa um pequeno bunker subterrâneo logo após pousar e não esqueça o Launch Pad!"
+				"Próximo passo: use Calorite para fabricar o Tier 4 Rocket e o Jet Suit."
+			]
+			icon: { id: "ad_astra:calorite_ingot" }
+			id: "1218548C3DFBAFF3"
+			optional: true
+			rewards: [
+				{
+					id: "305FC293C7F91634"
+					xp: 115
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Planeta quente (Tier 3)"
+			tasks: [
+				{
+					id: "6C38E3674A63E7FC"
+					dimension: "ad_astra:venus"
+					title: "Pousar em Vênus (ad_astra:venus)"
+					type: "dimension"
+				}
+			]
+			title: "Vênus · Calorite & Chuva Ácida"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1218548C3DFBAFF3"]
+			description: [
+				"Riscos: temperatura diurna escaldante — prefira operar em abrigos fechados ou durante a noite."
+				"Vantagem: radiação solar fortíssima para gerar FE e boas reservas de minérios."
+				"Próximo passo: construa o Tier 4 Rocket e avance para o Sistema Solar Exterior!"
+			]
+			icon: { id: "ad_astra:tier_4_rocket" }
+			id: "59BDDCE2E18CA5D1"
+			optional: true
+			rewards: [
+				{
+					id: "4B470AE2EEB2EFDF"
+					xp: 115
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mineração rápida de metais"
+			tasks: [
+				{
+					id: "7EEA0261962CA3F5"
+					dimension: "ad_astra:mercury"
+					title: "Pousar em Mercúrio (ad_astra:mercury)"
+					type: "dimension"
+				}
+			]
+			title: "Mercúrio · Extremo Calor & Solar"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["59BDDCE2E18CA5D1"]
+			description: [
+				"Por quê: o Jet Suit fornece voo propulsado, proteção térmica e resistência extrema em qualquer planeta."
+				"Cryo Fuel: use Cryo Freezer para transformar gelo em Cryo Fuel muito mais eficiente para foguetes avançados."
+				"Próximo passo: abra o capítulo 'Sistema Solar Exterior'!"
+			]
+			icon: { id: "ad_astra:jet_suit" }
+			id: "57F48264FCA305EA"
+			optional: true
+			rewards: [
+				{
+					id: "4F2BA192634AED40"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Voo espacial e Cryo Fuel"
+			tasks: [
+				{
+					id: "5234CCEEBE35A771"
+					item: { count: 1, id: "ad_astra:jet_suit" }
+					type: "item"
+				}
+				{
+					id: "47B84F675999B18D"
+					item: { count: 1, id: "ad_astra:cryo_freezer" }
+					type: "item"
+				}
+			]
+			title: "Jet Suit & Cryo Freezer"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Órbita Terrestre, Lua, Marte, Mercúrio e Vênus — riscos, recursos e retorno seguro"]
+	title: "Espaço · Sistema Solar Interior & Checklist de Retorno"
+}

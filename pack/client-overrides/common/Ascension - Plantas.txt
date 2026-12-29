@@ -1,0 +1,843 @@
+PROJECT ASCENSION  •  BIBLIOTECA DE CONSTRUÇÃO
+Escolha o arquivo .nbt em schematics na Schematic Table do Create. Confira a prévia e a área livre.
+Use a lista do Schematicannon para separar os itens. As quantidades abaixo contam blocos no projeto.
+Portas, camas, plantas e fluidos podem exigir quantidades diferentes ou acabamento à mão.
+Confira vedação, iluminação, energia e oxigênio no local. Não conte com inventários ou máquinas configuradas.
+Os veículos são cascos estáticos. Conclua a montagem com o Ponder e o capítulo de veículos antes de testar.
+Os arquivos são construções originais do Project Ascension sob CC0-1.0.
+
+CASA STARTER (ERA I)
+ascension_starter_house.nbt   •   9 × 7 × 9
+Abrigo inicial 100% vanilla com bancada, fornalha, cama e telhado.
+    150 × minecraft:oak_planks
+     49 × minecraft:spruce_slab
+     36 × minecraft:spruce_stairs
+     32 × minecraft:cobblestone
+     16 × minecraft:stripped_spruce_log
+     11 × minecraft:glass
+      6 × minecraft:spruce_fence
+      4 × minecraft:bricks
+      3 × minecraft:red_carpet
+      2 × minecraft:oak_door
+      2 × minecraft:red_bed
+      1 × minecraft:bookshelf
+      1 × minecraft:brick_wall
+      1 × minecraft:chest
+      1 × minecraft:crafting_table
+      1 × minecraft:furnace
+      1 × minecraft:lantern
+      1 × minecraft:oak_stairs
+
+GALPÃO INDUSTRIAL
+ascension_workshop_hall.nbt   •   15 × 8 × 13
+Vão livre amplo com claraboia e portão largo para linhas Create/Mekanism/AE2.
+    175 × minecraft:polished_andesite
+    161 × minecraft:stone_bricks
+    124 × minecraft:deepslate_brick_slab
+     86 × minecraft:glass
+     56 × minecraft:bricks
+     31 × minecraft:polished_deepslate
+     25 × minecraft:yellow_terracotta
+      4 × minecraft:lantern
+
+HANGAR DE AERONAVES
+ascension_airship_hangar.nbt   •   17 × 10 × 15
+Hangar com piso de pista e teto em arco para montar veículos Aeronautics/Offroad.
+    237 × minecraft:gray_concrete
+    165 × minecraft:deepslate_bricks
+    102 × minecraft:deepslate_tiles
+     87 × minecraft:cyan_terracotta
+     80 × minecraft:light_blue_stained_glass
+     48 × minecraft:polished_andesite
+     44 × minecraft:smooth_stone
+     32 × minecraft:yellow_concrete
+     23 × minecraft:glass
+      8 × minecraft:sea_lantern
+      8 × minecraft:smooth_stone_slab
+      6 × minecraft:lantern
+
+DOCA COSTEIRA
+ascension_coastal_dock.nbt   •   15 × 6 × 11
+Píer com armazém coberto e amarração para barcos High Seas e submarinos Deep Seas.
+    154 × minecraft:spruce_planks
+     58 × minecraft:dark_oak_slab
+     47 × minecraft:oak_planks
+     19 × minecraft:stripped_dark_oak_log
+      4 × minecraft:lantern
+      4 × minecraft:oak_fence
+      4 × minecraft:spruce_fence
+      4 × minecraft:stripped_spruce_log
+      3 × minecraft:barrel
+      3 × minecraft:blue_wool
+      3 × minecraft:white_wool
+      2 × minecraft:glass
+      2 × minecraft:oak_door
+      1 × minecraft:chain
+      1 × minecraft:chest
+
+LABORATÓRIO CIENTÍFICO
+ascension_research_lab.nbt   •   13 × 7 × 11
+Laboratório limpo e iluminado para máquinas do Projeto Genesis ou química.
+    150 × minecraft:white_concrete
+    137 × minecraft:polished_andesite
+    124 × minecraft:smooth_stone_slab
+     48 × minecraft:glass
+     46 × minecraft:cyan_stained_glass
+     20 × minecraft:gray_concrete
+     15 × minecraft:cyan_concrete
+      6 × minecraft:polished_deepslate
+      2 × minecraft:amethyst_cluster
+      2 × minecraft:iron_door
+      2 × minecraft:lantern
+      2 × minecraft:sea_lantern
+      2 × minecraft:stone_button
+      1 × minecraft:bookshelf
+      1 × minecraft:crafting_table
+
+CASA MODERNA
+ascension_modern_house.nbt   •   26 × 16 × 21
+Casa de dois andares com terraço e piscina.
+    622 × minecraft:smooth_stone
+    488 × minecraft:white_concrete
+    256 × minecraft:gray_concrete
+    248 × minecraft:oak_planks
+    206 × minecraft:polished_diorite
+    202 × minecraft:polished_andesite
+    178 × minecraft:light_blue_stained_glass_pane
+     97 × minecraft:smooth_stone_slab
+     86 × minecraft:polished_andesite_stairs
+     62 × minecraft:andesite_wall
+     45 × minecraft:polished_andesite_slab
+     40 × minecraft:water
+     38 × minecraft:glass_pane
+     34 × minecraft:light_gray_carpet
+     24 × minecraft:birch_door
+     20 × refurbished_furniture:light_ceiling_light
+     12 × immersiveengineering:sheetmetal_iron
+      8 × minecraft:grass_block
+      8 × minecraft:stone_bricks
+      6 × another_furniture:blue_sofa
+      6 × another_furniture:white_lamp
+      6 × mcwfences:oak_hedge
+      6 × mcwfurnitures:birch_bookshelf
+      4 × handcrafted:birch_nightstand
+      4 × mcwfurnitures:birch_wardrobe
+      4 × minecraft:iron_bars
+      4 × refurbished_furniture:white_bath
+      3 × mcwfurnitures:birch_modern_desk
+      3 × minecraft:oak_stairs
+      2 × beautify:birch_picture_frame
+      2 × cluttered:book_open
+      2 × factory_blocks:fan
+      2 × handcrafted:birch_fancy_bed
+      2 × mcwfurnitures:birch_coffee_table
+      2 × mcwfurnitures:birch_drawer
+      2 × minecraft:lantern
+      2 × minecraft:light_gray_bed
+      2 × minecraft:potted_bamboo
+      2 × refurbished_furniture:birch_chair
+      2 × refurbished_furniture:light_gray_kitchen_cabinetry
+      2 × refurbished_furniture:light_gray_kitchen_drawer
+      2 × refurbished_furniture:white_toilet
+      2 × supplementaries:book_pile
+      1 × cluttered:card_index
+      1 × mcwfurnitures:birch_double_drawer
+      1 × minecraft:azure_bluet
+      1 × minecraft:cornflower
+      1 × minecraft:lightning_rod
+      1 × minecraft:potted_azalea_bush
+      1 × minecraft:potted_fern
+      1 × minecraft:potted_oxeye_daisy
+      1 × refurbished_furniture:birch_cutting_board
+      1 × refurbished_furniture:birch_storage_cabinet
+      1 × refurbished_furniture:birch_table
+      1 × refurbished_furniture:computer
+      1 × refurbished_furniture:dark_freezer
+      1 × refurbished_furniture:dark_fridge
+      1 × refurbished_furniture:dark_microwave
+      1 × refurbished_furniture:dark_range_hood
+      1 × refurbished_furniture:dark_stove
+      1 × refurbished_furniture:light_gray_kitchen_sink
+      1 × refurbished_furniture:white_basin
+      1 × regions_unexplored:blue_lupine
+      1 × regions_unexplored:fireweed
+      1 × supplementaries:notice_board
+
+MANSÃO SENHORIAL
+ascension_manor_mansion.nbt   •   31 × 25 × 25
+Mansão de dois andares com pórtico, escadaria e biblioteca.
+   1159 × minecraft:stone_bricks
+    670 × minecraft:spruce_planks
+    570 × minecraft:bricks
+    554 × minecraft:stone_brick_stairs
+    370 × minecraft:white_terracotta
+    238 × mcwwindows:bricks_window
+    211 × minecraft:stone_brick_slab
+    111 × minecraft:brown_carpet
+     36 × minecraft:quartz_pillar
+     32 × mcwlights:white_ceiling_light
+     30 × minecraft:bookshelf
+     20 × minecraft:grass_block
+     20 × minecraft:spruce_door
+     10 × refurbished_furniture:spruce_chair
+      7 × another_furniture:white_lamp
+      6 × handcrafted:spruce_nightstand
+      5 × cluttered:book_open
+      4 × handcrafted:spruce_fancy_bed
+      4 × mcwfurnitures:spruce_wardrobe
+      3 × another_furniture:blue_sofa
+      3 × beautify:spruce_picture_frame
+      3 × mcwfurnitures:spruce_counter
+      3 × mcwfurnitures:spruce_drawer
+      3 × mcwfurnitures:spruce_modern_desk
+      3 × refurbished_furniture:spruce_table
+      2 × cluttered:card_index
+      2 × mcwfurnitures:spruce_bookshelf
+      2 × minecraft:brown_bed
+      2 × minecraft:cornflower
+      2 × minecraft:lantern
+      2 × minecraft:potted_azalea_bush
+      2 × minecraft:potted_bamboo
+      2 × refurbished_furniture:light_blue_bath
+      2 × refurbished_furniture:light_freezer
+      2 × refurbished_furniture:light_fridge
+      2 × refurbished_furniture:light_stove
+      2 × refurbished_furniture:oak_kitchen_cabinetry
+      2 × refurbished_furniture:oak_kitchen_drawer
+      1 × handcrafted:stackable_book
+      1 × mcwfurnitures:spruce_coffee_table
+      1 × mcwfurnitures:spruce_desk
+      1 × minecraft:azure_bluet
+      1 × minecraft:fern
+      1 × minecraft:oxeye_daisy
+      1 × minecraft:potted_dead_bush
+      1 × minecraft:short_grass
+      1 × minecraft:white_carpet
+      1 × refurbished_furniture:light_blue_basin
+      1 × refurbished_furniture:light_blue_toilet
+      1 × refurbished_furniture:light_microwave
+      1 × refurbished_furniture:light_range_hood
+      1 × refurbished_furniture:oak_kitchen_sink
+      1 × refurbished_furniture:spruce_cutting_board
+      1 × refurbished_furniture:television
+      1 × regions_unexplored:blue_lupine
+      1 × regions_unexplored:clover
+      1 × regions_unexplored:daisy
+      1 × regions_unexplored:fireweed
+
+PRÉDIO DE APARTAMENTOS
+ascension_apartment_block.nbt   •   23 × 27 × 21
+Bloco de quatro andares com poço de escada.
+    924 × minecraft:spruce_planks
+    746 × minecraft:stone_bricks
+    622 × minecraft:white_terracotta
+    454 × minecraft:bricks
+    336 × mcwwindows:bricks_window
+    319 × immersiveengineering:clinker_brick
+    288 × minecraft:gray_concrete
+    224 × minecraft:stone_brick_slab
+    179 × minecraft:polished_andesite
+    179 × minecraft:stone_brick_stairs
+    120 × minecraft:smooth_stone
+     93 × minecraft:brown_carpet
+     82 × minecraft:iron_bars
+     66 × minecraft:brick_wall
+     40 × mcwlights:white_ceiling_light
+     36 × minecraft:birch_door
+     16 × mcwfurnitures:spruce_bookshelf
+     16 × minecraft:barrel
+     12 × minecraft:oak_door
+     10 × another_furniture:white_lamp
+     10 × refurbished_furniture:spruce_chair
+      9 × another_furniture:green_sofa
+      8 × another_furniture:spruce_shelf
+      7 × mcwfurnitures:spruce_drawer
+      6 × handcrafted:spruce_nightstand
+      6 × immersiveengineering:sheetmetal_iron
+      6 × mcwfurnitures:spruce_wardrobe
+      5 × another_furniture:gray_sofa
+      5 × mcwfurnitures:spruce_counter
+      4 × handcrafted:spruce_fancy_bed
+      4 × mcwfurnitures:spruce_coffee_table
+      4 × minecraft:potted_fern
+      4 × refurbished_furniture:light_gray_bath
+      4 × refurbished_furniture:spruce_cutting_board
+      4 × refurbished_furniture:spruce_table
+      4 × refurbished_furniture:television
+      3 × another_furniture:blue_sofa
+      3 × beautify:spruce_picture_frame
+      3 × cluttered:book_open
+      3 × cluttered:cardboard_box_open
+      3 × mcwfurnitures:spruce_modern_desk
+      3 × minecraft:potted_azalea_bush
+      3 × minecraft:potted_bamboo
+      3 × minecraft:potted_dead_bush
+      3 × minecraft:spruce_slab
+      3 × refurbished_furniture:light_freezer
+      3 × refurbished_furniture:light_fridge
+      3 × refurbished_furniture:light_microwave
+      3 × refurbished_furniture:light_range_hood
+      3 × refurbished_furniture:light_stove
+      2 × minecraft:brown_bed
+      2 × minecraft:lantern
+      2 × refurbished_furniture:birch_kitchen_cabinetry
+      2 × refurbished_furniture:birch_kitchen_drawer
+      2 × refurbished_furniture:gray_kitchen_cabinetry
+      2 × refurbished_furniture:gray_kitchen_drawer
+      2 × refurbished_furniture:light_blue_bath
+      2 × refurbished_furniture:light_gray_basin
+      2 × refurbished_furniture:light_gray_kitchen_cabinetry
+      2 × refurbished_furniture:light_gray_kitchen_drawer
+      2 × refurbished_furniture:light_gray_toilet
+      2 × refurbished_furniture:oak_crate
+      2 × refurbished_furniture:oak_kitchen_cabinetry
+      2 × refurbished_furniture:oak_kitchen_drawer
+      2 × supplementaries:sack
+      1 × another_furniture:service_bell
+      1 × factory_blocks:fan
+      1 × factory_blocks:vent
+      1 × minecraft:lightning_rod
+      1 × minecraft:potted_oxeye_daisy
+      1 × refurbished_furniture:birch_kitchen_sink
+      1 × refurbished_furniture:computer
+      1 × refurbished_furniture:dark_freezer
+      1 × refurbished_furniture:dark_fridge
+      1 × refurbished_furniture:dark_microwave
+      1 × refurbished_furniture:dark_range_hood
+      1 × refurbished_furniture:dark_stove
+      1 × refurbished_furniture:gray_kitchen_sink
+      1 × refurbished_furniture:light_blue_basin
+      1 × refurbished_furniture:light_blue_toilet
+      1 × refurbished_furniture:light_gray_kitchen_sink
+      1 × refurbished_furniture:oak_kitchen_sink
+      1 × refurbished_furniture:plate
+      1 × supplementaries:clock_block
+
+ESTAÇÃO FERROVIÁRIA
+ascension_train_station.nbt   •   29 × 11 × 15
+Plataforma coberta com duas vias e edifício de bilheteria.
+    335 × minecraft:stone_bricks
+    217 × minecraft:deepslate_tile_slab
+    155 × minecraft:bricks
+    145 × minecraft:gravel
+    125 × minecraft:smooth_stone
+     90 × minecraft:brick_stairs
+     59 × minecraft:deepslate_tiles
+     58 × minecraft:rail
+     30 × minecraft:polished_deepslate
+     29 × minecraft:yellow_concrete
+     15 × minecraft:brick_slab
+     11 × minecraft:oak_stairs
+      9 × minecraft:glass
+      5 × minecraft:spruce_planks
+      4 × minecraft:lantern
+      1 × minecraft:barrel
+
+PONTE EM ARCO
+ascension_arch_bridge.nbt   •   33 × 12 × 7
+Ponte de pedra de 33 blocos com guarda-corpo e iluminação.
+    273 × minecraft:stone_bricks
+     93 × minecraft:polished_andesite
+     62 × minecraft:stone_brick_wall
+      4 × minecraft:lantern
+
+PRAÇA E PARQUE PÚBLICO
+ascension_public_park.nbt   •   21 × 8 × 21
+Parque com fonte, árvores, bancos e postes.
+    320 × minecraft:grass_block
+     96 × minecraft:gravel
+     68 × minecraft:oak_leaves
+     25 × minecraft:stone_bricks
+     16 × minecraft:oak_log
+     12 × minecraft:stone_brick_wall
+      4 × minecraft:lantern
+      4 × minecraft:spruce_stairs
+      1 × minecraft:water
+
+FÁBRICA MODULAR
+ascension_modular_factory.nbt   •   25 × 12 × 19
+Galpão com telhado dente-de-serra e portão largo para linhas Create.
+    507 × minecraft:smooth_stone
+    451 × minecraft:polished_andesite
+    264 × minecraft:glass_pane
+    254 × minecraft:light_gray_concrete
+    136 × minecraft:deepslate_tiles
+    136 × minecraft:glass
+     64 × minecraft:stone_bricks
+     58 × minecraft:polished_deepslate
+     30 × factory_blocks:large_pipes
+     16 × minecraft:yellow_concrete
+     12 × minecraft:lantern
+      6 × minecraft:stone_brick_slab
+      2 × minecraft:barrel
+      2 × minecraft:crafting_table
+
+ARMAZÉM LOGÍSTICO
+ascension_logistics_warehouse.nbt   •   27 × 11 × 17
+Armazém com três docas e porta-paletes.
+    451 × minecraft:polished_andesite
+    451 × minecraft:smooth_stone_slab
+    283 × minecraft:orange_terracotta
+    228 × minecraft:glass_pane
+    200 × minecraft:spruce_planks
+     57 × minecraft:polished_deepslate
+     48 × minecraft:stone_bricks
+     48 × minecraft:stripped_spruce_log
+      9 × minecraft:lantern
+      8 × minecraft:barrel
+      6 × minecraft:stone_brick_slab
+
+LABORATÓRIO DE ELETRÔNICA
+ascension_electronics_lab.nbt   •   23 × 11 × 19
+Sala limpa dividida para AE2, RS2 e computação.
+    463 × minecraft:light_gray_concrete
+    268 × minecraft:white_concrete
+    228 × minecraft:smooth_quartz
+    152 × minecraft:polished_andesite
+     80 × minecraft:cyan_stained_glass_pane
+     64 × minecraft:polished_deepslate_wall
+     52 × minecraft:cyan_terracotta
+     48 × minecraft:polished_deepslate_stairs
+     47 × minecraft:polished_deepslate_slab
+     47 × minecraft:smooth_quartz_slab
+     12 × immersiveengineering:sheetmetal_iron
+     12 × minecraft:birch_door
+      7 × refurbished_furniture:light_ceiling_light
+      6 × handcrafted:kitchen_hood
+      5 × cluttered:book_open
+      5 × mcwfurnitures:birch_modern_desk
+      4 × minecraft:glass
+      4 × minecraft:iron_bars
+      3 × minecraft:brewing_stand
+      3 × refurbished_furniture:birch_chair
+      2 × beautify:botanist_workbench
+      2 × cluttered:assorted_glass_jars
+      2 × factory_blocks:fan
+      2 × mcwfurnitures:birch_bookshelf
+      2 × minecraft:cauldron
+      2 × minecraft:lantern
+      2 × refurbished_furniture:computer
+      2 × refurbished_furniture:light_fridge
+      2 × refurbished_furniture:white_kitchen_sink
+      2 × supplementaries:jar
+      1 × another_furniture:birch_shelf
+      1 × cluttered:card_index
+      1 × cluttered:cardboard_box_open
+      1 × factory_blocks:vent
+      1 × immersiveengineering:wooden_barrel
+      1 × mcwfurnitures:birch_double_drawer
+      1 × minecraft:anvil
+      1 × minecraft:barrel
+      1 × minecraft:cartography_table
+      1 × minecraft:chain
+      1 × minecraft:crafting_table
+      1 × minecraft:grindstone
+      1 × minecraft:lightning_rod
+      1 × minecraft:potted_bamboo
+      1 × minecraft:smithing_table
+      1 × refurbished_furniture:birch_storage_cabinet
+      1 × refurbished_furniture:workbench
+      1 × supplementaries:book_pile
+      1 × supplementaries:notice_board
+      1 × supplementaries:sack
+
+USINA CENOGRÁFICA
+ascension_scenic_reactor_hall.nbt   •   23 × 16 × 23
+Salão com cúpula de contenção para abrigar reatores Mekanism/Extreme Reactors.
+    521 × minecraft:polished_andesite
+    352 × minecraft:smooth_stone
+    318 × minecraft:light_gray_concrete
+    278 × minecraft:white_concrete
+    237 × minecraft:glass_pane
+     98 × minecraft:polished_deepslate
+     70 × minecraft:stone_bricks
+     61 × minecraft:yellow_concrete
+     25 × minecraft:cyan_stained_glass
+     10 × minecraft:lantern
+      6 × minecraft:stone_brick_slab
+
+ESTUFA
+ascension_greenhouse.nbt   •   17 × 9 × 13
+Estufa abobadada com canteiros irrigados.
+    440 × minecraft:glass
+    149 × minecraft:stone_bricks
+     68 × minecraft:dark_prismarine
+     54 × minecraft:farmland
+     30 × minecraft:stripped_spruce_log
+     18 × minecraft:water
+      6 × minecraft:glowstone
+      1 × minecraft:barrel
+      1 × minecraft:composter
+      1 × minecraft:lantern
+
+CELEIRO E FAZENDA
+ascension_farm_barn.nbt   •   19 × 12 × 15
+Celeiro com baias e portões duplos.
+    500 × minecraft:spruce_planks
+    270 × minecraft:dark_oak_stairs
+    220 × minecraft:red_terracotta
+    102 × minecraft:glass_pane
+     35 × minecraft:stripped_spruce_log
+     30 × minecraft:stone_bricks
+     18 × minecraft:oak_fence
+     15 × minecraft:dark_oak_slab
+     12 × minecraft:hay_block
+      7 × minecraft:lantern
+      6 × minecraft:stone_brick_slab
+
+TERMINAL DE AEROPORTO
+ascension_airport_terminal.nbt   •   41 × 21 × 29
+Terminal envidraçado, torre de controle e faixa de pista.
+    781 × minecraft:smooth_stone
+    722 × minecraft:gray_concrete
+    518 × minecraft:white_concrete
+    353 × minecraft:polished_diorite
+    181 × minecraft:black_concrete
+    156 × minecraft:light_gray_concrete
+    128 × minecraft:cyan_stained_glass
+    102 × minecraft:light_blue_stained_glass_pane
+     80 × minecraft:andesite_wall
+     60 × minecraft:polished_andesite_stairs
+     59 × minecraft:polished_andesite_slab
+     57 × minecraft:smooth_stone_slab
+     29 × another_furniture:birch_shelf
+     28 × mcwfurnitures:spruce_wardrobe
+     16 × minecraft:birch_door
+     16 × refurbished_furniture:light_ceiling_light
+     15 × mcwfurnitures:birch_counter
+     12 × immersiveengineering:sheetmetal_iron
+     12 × minecraft:ladder
+     12 × minecraft:polished_deepslate
+     10 × minecraft:barrel
+      7 × minecraft:polished_andesite
+      6 × refurbished_furniture:birch_chair
+      6 × refurbished_furniture:oak_crate
+      4 × another_furniture:blue_sofa
+      4 × another_furniture:green_sofa
+      4 × minecraft:iron_bars
+      4 × minecraft:lantern
+      4 × minecraft:oak_stairs
+      3 × mcwfurnitures:birch_modern_desk
+      3 × minecraft:light_gray_carpet
+      3 × refurbished_furniture:computer
+      2 × another_furniture:service_bell
+      2 × cluttered:cardboard_box_open
+      2 × factory_blocks:fan
+      2 × mcwfurnitures:birch_bookshelf
+      2 × minecraft:potted_fern
+      2 × supplementaries:clock_block
+      2 × supplementaries:sack
+      1 × cluttered:briefcase_blank
+      1 × cluttered:card_index
+      1 × factory_blocks:vent
+      1 × mcwfurnitures:birch_double_drawer
+      1 × mcwfurnitures:birch_glass_table
+      1 × minecraft:lightning_rod
+      1 × minecraft:potted_azalea_bush
+      1 × minecraft:potted_dead_bush
+      1 × minecraft:spruce_stairs
+      1 × refurbished_furniture:birch_crate
+      1 × refurbished_furniture:birch_storage_cabinet
+      1 × refurbished_furniture:birch_table
+      1 × refurbished_furniture:light_freezer
+      1 × refurbished_furniture:light_fridge
+      1 × refurbished_furniture:light_stove
+      1 × supplementaries:notice_board
+
+HANGAR GRANDE
+ascension_large_hangar.nbt   •   31 × 15 × 27
+Hangar em arco de 31×27 para aeronaves Aeronautics.
+    811 × minecraft:gray_concrete
+    682 × minecraft:deepslate_tiles
+    263 × minecraft:light_gray_concrete
+    155 × minecraft:polished_deepslate
+     60 × minecraft:light_blue_stained_glass
+     30 × minecraft:iron_bars
+     30 × minecraft:smooth_stone
+     26 × minecraft:yellow_concrete
+      6 × minecraft:barrel
+      6 × minecraft:lantern
+      6 × minecraft:sea_lantern
+
+ARMAZÉM PORTUÁRIO
+ascension_port_warehouse.nbt   •   23 × 11 × 19
+Píer sobre estacas com armazém e guindaste.
+    427 × minecraft:spruce_planks
+    170 × minecraft:deepslate_tiles
+     96 × minecraft:bricks
+     75 × minecraft:glass_pane
+     53 × minecraft:polished_deepslate
+     30 × minecraft:stripped_dark_oak_log
+     24 × minecraft:barrel
+     20 × minecraft:stone_bricks
+     18 × minecraft:yellow_concrete
+     12 × minecraft:lantern
+      6 × minecraft:stone_brick_slab
+      4 × minecraft:chain
+      2 × minecraft:oak_fence
+
+DOCA SECA DE SUBMARINOS
+ascension_submarine_drydock.nbt   •   21 × 12 × 31
+Câmara 15×7×29 com comporta e berços para submarinos Deep Seas.
+   2058 × minecraft:stone_bricks
+    105 × minecraft:light_gray_concrete
+     42 × minecraft:stripped_dark_oak_log
+     23 × minecraft:orange_concrete
+      7 × minecraft:ladder
+      3 × minecraft:chain
+
+HABITAT SUBAQUÁTICO
+ascension_underwater_habitat.nbt   •   17 × 11 × 17
+Cúpula com entrada por moonpool. Drene e confira a vedação.
+    280 × minecraft:light_blue_stained_glass
+    181 × minecraft:prismarine_bricks
+    141 × minecraft:dark_prismarine
+      8 × minecraft:oak_stairs
+      2 × minecraft:barrel
+      1 × minecraft:crafting_table
+      1 × minecraft:lantern
+      1 × minecraft:sea_lantern
+
+AQUÁRIO
+ascension_aquarium.nbt   •   23 × 10 × 15
+Pavilhão com dois tanques de exibição.
+    337 × minecraft:smooth_quartz
+    337 × minecraft:smooth_stone
+    264 × minecraft:glass
+    222 × minecraft:white_concrete
+    177 × minecraft:glass_pane
+     98 × minecraft:water
+     53 × minecraft:dark_prismarine
+     42 × minecraft:stone_bricks
+     20 × minecraft:sand
+      8 × minecraft:oak_stairs
+      7 × minecraft:lantern
+      6 × minecraft:stone_brick_slab
+      2 × minecraft:sea_lantern
+
+CENTRO DE VISITANTES
+ascension_park_visitor_center.nbt   •   25 × 14 × 21
+Rotunda original com escultura de fósseis.
+    383 × minecraft:polished_andesite
+    335 × minecraft:dark_oak_planks
+    214 × minecraft:cut_sandstone
+    144 × minecraft:glass_pane
+    142 × minecraft:stripped_dark_oak_log
+    134 × minecraft:smooth_sandstone
+    112 × minecraft:weathered_cut_copper
+     36 × minecraft:stone_bricks
+     27 × minecraft:polished_blackstone
+     17 × minecraft:bone_block
+     16 × minecraft:bookshelf
+      8 × minecraft:jungle_planks
+      8 × minecraft:lantern
+      8 × minecraft:oak_stairs
+      6 × minecraft:stone_brick_slab
+
+RECINTO DE HERBÍVOROS
+ascension_herbivore_paddock.nbt   •   25 × 7 × 25
+Cercado 25×25 com lago e feno.
+    589 × minecraft:grass_block
+    278 × minecraft:oak_leaves
+    273 × minecraft:oak_fence
+     91 × minecraft:stone_bricks
+     36 × minecraft:water
+     20 × minecraft:jungle_planks
+     20 × minecraft:jungle_slab
+     18 × minecraft:glass
+     18 × minecraft:hay_block
+     12 × minecraft:oak_log
+      8 × minecraft:jungle_log
+      4 × minecraft:jungle_door
+      2 × minecraft:lantern
+
+RECINTO DE CARNÍVOROS
+ascension_carnivore_paddock.nbt   •   25 × 11 × 25
+Recinto 25×25 com muro de 8 blocos, iluminação e portão reforçado.
+    629 × minecraft:iron_bars
+    600 × minecraft:grass_block
+    278 × minecraft:oak_leaves
+     89 × minecraft:stone_bricks
+     37 × minecraft:polished_deepslate
+     25 × minecraft:coarse_dirt
+     20 × minecraft:jungle_planks
+     20 × minecraft:jungle_slab
+     18 × minecraft:glass
+     12 × minecraft:oak_log
+      9 × minecraft:sea_lantern
+      8 × minecraft:jungle_log
+      4 × minecraft:jungle_door
+      2 × minecraft:lantern
+
+AVIÁRIO GEODÉSICO
+ascension_geodesic_aviary.nbt   •   25 × 16 × 25
+Cúpula de vidro 25×25 com rocha de ninhos.
+   1182 × minecraft:glass
+    513 × minecraft:moss_block
+    339 × minecraft:polished_deepslate
+    271 × minecraft:oak_leaves
+    175 × minecraft:andesite
+     25 × minecraft:hay_block
+     20 × minecraft:jungle_planks
+     20 × minecraft:jungle_slab
+     12 × minecraft:oak_log
+      8 × minecraft:jungle_log
+      4 × minecraft:jungle_door
+      2 × minecraft:lantern
+
+COLÔNIA LUNAR/MARCIANA
+ascension_lunar_dome_colony.nbt   •   29 × 11 × 17
+Duas cúpulas ligadas por túnel; vede e adicione Oxygen Distributor.
+    414 × minecraft:light_gray_concrete
+    304 × minecraft:light_blue_stained_glass
+    280 × minecraft:white_concrete
+     10 × minecraft:smooth_stone
+      4 × minecraft:oak_stairs
+      2 × minecraft:barrel
+      2 × minecraft:birch_door
+      2 × minecraft:lantern
+      2 × minecraft:sea_lantern
+
+MÓDULO DE ESTAÇÃO ORBITAL
+ascension_orbital_station_module.nbt   •   25 × 9 × 9
+Módulo cilíndrico com escotilhas e painéis.
+    390 × minecraft:white_concrete
+     83 × minecraft:light_gray_concrete
+     42 × minecraft:blue_stained_glass
+      8 × minecraft:glass
+      4 × minecraft:barrel
+      4 × minecraft:glass_pane
+      4 × minecraft:sea_lantern
+      4 × minecraft:smooth_stone
+
+CASCO DE CAMINHONETE OFFROAD
+ascension_vehicle_offroad_truck.nbt   •   9 × 5 × 5
+Casco estático. Instale controles e propulsão manualmente e teste em área isolada.
+Mods — Create, Create Aeronautics (Offroad), Sable
+Montagem — Imprima o casco, substitua os 4 blocos pretos por rodas/suspensões Offroad, instale o assento e o controlador na cabine, aplique Super Glue (create:super_glue) em todo o chassi e monte pelo controlador.
+Massa — 105 blocos antes da conversão. A massa depende dos materiais. Centralize a carga entre os eixos e teste a suspensão primeiro com a caçamba vazia.
+Propulsão — Use offroad:wheel_mount e offroad:tire. Teste a tração com os dois eixos alinhados e torque baixo.
+Controle — Assento + controlador Offroad; teste em terreno plano antes de subir encostas.
+Combustível — Conforme o motor escolhido (combustível líquido ou energia rotacional).
+Segurança — Não monte dentro de claims alheios; desmonte antes de sair do mundo em multiplayer lotado.
+Desmontagem — Pare o veículo, use o controlador para desmontar e quebre a cola com a chave (Wrench).
+     45 × minecraft:polished_deepslate
+     36 × minecraft:orange_concrete
+     10 × minecraft:spruce_fence
+      5 × minecraft:light_blue_stained_glass
+      4 × minecraft:black_concrete
+      3 × minecraft:glass
+      2 × minecraft:sea_lantern
+
+CASCO DE AVIÃO A HÉLICE
+ascension_vehicle_prop_plane.nbt   •   15 × 5 × 13
+Casco estático. Instale controles e propulsão manualmente e teste em área isolada.
+Mods — Create, Create Aeronautics, Sable
+Montagem — Imprima o casco, coloque a hélice/propulsor Aeronautics no bloco de nariz (polished_deepslate), assento + controle na cabine envidraçada, rodas nos 3 blocos pretos, Super Glue em tudo e monte.
+Massa — 122 blocos antes da conversão. A massa depende dos materiais. Substitua o concreto das asas por superfícies leves e simétricas. Confira o centro de massa antes de decolar.
+Propulsão — Acople aeronautics:wooden_propeller ao aeronautics:propeller_bearing e teste o sentido de rotação.
+Controle — Controle de voo Aeronautics; superfícies do leme (vermelho) podem receber rolamentos de controle.
+Combustível — Conforme motor/propulsor escolhido.
+Segurança — Teste a decolagem em pista longa (veja o schematic de aeroporto/hangar); voe com Distant Horizons desligado se o FPS cair.
+Desmontagem — Pouse, pare a hélice e desmonte pelo controlador.
+     99 × minecraft:white_concrete
+     10 × minecraft:red_concrete
+      5 × minecraft:light_blue_stained_glass
+      5 × minecraft:polished_deepslate
+      3 × minecraft:black_concrete
+
+CASCO DE BARCO DE CARGA
+ascension_vehicle_cargo_boat.nbt   •   19 × 7 × 7
+Casco estático. Instale controles e propulsão manualmente e teste em área isolada.
+Mods — Create, Create: High Seas, Sable
+Montagem — Imprima na água rasa ou numa doca seca, instale vela High Seas (create_high_seas) no mastro, leme na casa de comando, Super Glue no casco e monte.
+Massa — 230 blocos antes da conversão. A massa depende dos materiais. Distribua a carga nos dois bordos e verifique a linha de flutuação.
+Propulsão — Vela High Seas ou propulsor Create submerso.
+Controle — Monte create_high_seas:rudder na popa e teste a âncora antes de navegar.
+Combustível — Vento (vela) ou energia rotacional.
+Segurança — Imprima sem carga. Confira os barris e faça a primeira viagem em águas abrigadas.
+Desmontagem — Atraque, desmonte pelo timão e quebre a cola.
+    155 × minecraft:spruce_planks
+     36 × minecraft:barrel
+     31 × minecraft:white_concrete
+      4 × minecraft:stripped_spruce_log
+      3 × minecraft:glass
+      1 × minecraft:lantern
+
+CASCO DE SUBMARINO DE EXPLORAÇÃO
+ascension_vehicle_exploration_submarine.nbt   •   17 × 7 × 7
+Casco estático. Instale controles e propulsão manualmente e teste em área isolada.
+Mods — Create, Create: Deep Seas, Sable
+Montagem — Imprima numa doca seca (schematic ascension_submarine_drydock), instale propulsor Deep Seas na popa (polished_deepslate), lastro e controle Deep Seas no interior, Super Glue no casco selado e monte antes de inundar a doca.
+Massa — 271 blocos antes da conversão. A massa depende dos materiais. Instale ballast_tank e ballast_vent aos pares na proa e na popa. Teste a emersão antes de levar carga.
+Propulsão — Monte create_submarine:submarine_propeller na popa. Confira a rotação antes de soltar as amarras.
+Controle — Instale create_submarine:sonar na cabine e create_submarine:oxygene_diffuser no compartimento vedado.
+Combustível — Energia rotacional/elétrica conforme o propulsor.
+Segurança — Use o traje do Deep Seas e leve oxigênio de reserva. Confira a escotilha em água rasa.
+Desmontagem — Volte à doca seca, esvazie a água se necessário e desmonte pelo console.
+    249 × minecraft:yellow_concrete
+     11 × minecraft:light_blue_stained_glass
+      5 × minecraft:glass
+      3 × minecraft:polished_deepslate
+      2 × minecraft:sea_lantern
+      1 × minecraft:oak_trapdoor
+
+VAGÃO DE MINÉRIO
+ascension_vehicle_ore_wagon.nbt   •   9 × 8 × 19
+Casco estático para montagem em oficina.
+Montagem — Alinhe os dois marcadores amarelos sobre os pontos de bogey. Monte pela Train Station. Aplique Super Glue apenas ao vagão.
+Massa — 243 blocos antes da conversão. A massa depende dos materiais. Distribua os barris entre os dois bogeys. Use um segundo vagão se faltar espaço.
+Propulsão — Trem do Create. Adicione locomotiva com Train Controls.
+Controle — Train Controls manual ou Schedule com parada e condição de transferência.
+Combustível — Confira a propulsão do mod e o Schedule da rota selecionada.
+Segurança — Teste o gabarito em curvas e cruzamentos. Mantenha a via livre.
+Desmontagem — Pare na Train Station da montagem, esvazie os barris e desmonte.
+    111 × minecraft:polished_deepslate
+     74 × minecraft:spruce_planks
+     34 × minecraft:dark_oak_slab
+     16 × minecraft:barrel
+      6 × minecraft:iron_bars
+      2 × minecraft:yellow_concrete
+
+CATAMARÃ DE RESGATE
+ascension_vehicle_rescue_catamaran.nbt   •   15 × 10 × 24
+Casco estático para montagem em oficina.
+Montagem — Cole os dois cascos ao piso suspenso. Instale rudder na popa, anchor no convés e propulsão pelo Ponder do High Seas.
+Massa — 611 blocos antes da conversão. A massa depende dos materiais. Distribua suprimentos e mergulhadores entre os dois bordos.
+Propulsão — Vela ou Boat Engine do High Seas.
+Controle — Leme na cabine e acesso à âncora no convés.
+Combustível — Use a fonte indicada para o motor no JEI ou teste a vela com vento.
+Segurança — Teste em águas rasas. Deixe livre a rampa traseira para resgate.
+Desmontagem — Atraque em local raso, baixe a âncora e desmonte pelo controle.
+    187 × minecraft:spruce_planks
+    112 × minecraft:dark_oak_planks
+    112 × minecraft:red_terracotta
+     72 × minecraft:smooth_stone
+     54 × minecraft:white_concrete
+     51 × minecraft:iron_bars
+     10 × minecraft:light_blue_stained_glass
+      8 × minecraft:barrel
+      3 × minecraft:oak_stairs
+      2 × minecraft:birch_door
+
+DIRIGÍVEL CARGUEIRO
+ascension_vehicle_freight_airship.nbt   •   21 × 15 × 27
+Casco estático para montagem em oficina.
+Montagem — Troque a camada superior de lã por envelopes do Aeronautics conforme o Ponder. Monte propulsores nos apoios amarelos.
+Massa — 899 blocos antes da conversão. A massa depende dos materiais. Comece vazio. Compare massa, sustentação e empuxo após adicionar carga.
+Propulsão — Par de hélices ou propulsores do Propulsion: Simulated.
+Controle — Piloto com assistência de atitude opcional de Flight Control. Teste cada eixo separadamente.
+Combustível — Motor rotacional para hélices ou fluido aceito pelo propulsor. Reserve margem de retorno.
+Segurança — Voe baixo em área livre. Limite altitude, recuse aproximação com perda de controle e leve equipamento de resgate.
+Desmontagem — Pouse, isole propulsão e alimentação e desmonte depois de imobilizar o aparelho.
+    266 × minecraft:white_wool
+    201 × minecraft:spruce_planks
+    169 × minecraft:orange_wool
+     79 × minecraft:spruce_slab
+     78 × minecraft:birch_planks
+     46 × minecraft:spruce_fence
+     28 × minecraft:stripped_spruce_log
+     12 × minecraft:barrel
+     10 × minecraft:light_blue_stained_glass
+      8 × minecraft:yellow_concrete
+      2 × minecraft:birch_door

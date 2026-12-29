@@ -1,0 +1,34 @@
+{
+	icon: { id: "minecraft:amethyst_shard" }
+	id: "7EDA2CADEB6E9C94"
+	loot_size: 1
+	order_index: 5
+	rewards: [
+		{
+			id: "6D039E226D35F9E0"
+			item: { count: 16, id: "minecraft:lapis_lazuli" }
+			weight: 2.0f
+		}
+		{
+			id: "75E6D86DBAB01732"
+			item: { count: 12, id: "minecraft:amethyst_shard" }
+			weight: 1.8f
+		}
+		{
+			id: "28F6AE4E5D212F60"
+			item: { count: 8, id: "minecraft:book" }
+			weight: 1.6f
+		}
+		{
+			id: "77F4708EA158006A"
+			item: { count: 16, id: "minecraft:glowstone_dust" }
+			weight: 1.5f
+		}
+		{
+			id: "56442CFFD09F4B3B"
+			item: { count: 6, id: "minecraft:gold_ingot" }
+			weight: 1.2f
+		}
+	]
+	title: "Suprimentos Arcanos Básicos"
+}

@@ -19,7 +19,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:apatosaurus_tail_vertebrae_fossil"
+          "name": "jurassicreborn:bones/apatosaurus_tail_vertebrae"
         }
       ]
     }

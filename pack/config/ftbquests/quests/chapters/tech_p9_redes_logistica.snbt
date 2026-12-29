@@ -1,0 +1,331 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_p9_redes_logistica"
+	group: "113CF6BCDD285672"
+	icon: { id: "fluxnetworks:flux_controller" }
+	id: "4AA61440FA93F3E0"
+	order_index: 7
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar Flux Plug (fluxnetworks:flux_plug), Flux Point (fluxnetworks:flux_point) e Flux Controller (fluxnetworks:flux_controller — integrado ao Núcleo Elétrico na Era IV)."
+				"Como usar: ligue um Flux Plug à saída do seu gerador/bateria para enviar FE à rede; coloque um Flux Point na máquina que deseja alimentar. O Flux Controller libera Wireless Charging no inventário!"
+				"Nota de equilíbrio: o chunk loading nativo do Flux Networks foi desativado — use os chunks forçados do FTB Chunks (até 12 por equipe)."
+			]
+			id: "34DA76D1619AD112"
+			rewards: [
+				{
+					id: "2DF2E35FE239C034"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "238D2E4477A32DCD"
+					item: { count: 16, id: "fluxnetworks:flux_dust" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			subtitle: "Plugs, Points e recarga sem fio em qualquer dimensão"
+			tasks: [
+				{
+					id: "4C77408C79BA5268"
+					item: { count: 1, id: "fluxnetworks:flux_plug" }
+					type: "item"
+				}
+				{
+					id: "7BD03B27FF72BF0A"
+					item: { count: 1, id: "fluxnetworks:flux_point" }
+					type: "item"
+				}
+				{
+					id: "706C16B0228E5572"
+					item: { count: 1, id: "fluxnetworks:flux_controller" }
+					type: "item"
+				}
+			]
+			title: "Flux Networks · Energia FE Sem Fio (Era IV)"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			description: [
+				"Objetivo: fabricar Laser Node (laserio:laser_node), Laser Wrench (laserio:laser_wrench) e cartões de item/fluido/energia."
+				"Por quê usar: em vez de empilhar 4 tipos de tubos ao redor de uma máquina, o LaserIO transfere itens, fluidos, FE e redstone simultaneamente por canais coloridos configuráveis com filtros e Overclockers!"
+				"Dica: conecte dois Laser Nodes apontando com a Laser Wrench (Shift + clique direito para alternar modo)."
+			]
+			id: "22C914BC114917A6"
+			rewards: [
+				{
+					id: "4DBD88F1E5250C5D"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Itens, fluidos, energia, químicos e redstone em 1 único bloco"
+			tasks: [
+				{
+					id: "2B2E726980E44325"
+					item: { count: 1, id: "laserio:laser_node" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "66AEF0A63BE37898"
+					item: { count: 1, id: "laserio:laser_wrench" }
+					type: "item"
+				}
+				{
+					id: "3DD7B31E3585B777"
+					item: { count: 1, id: "laserio:card_item" }
+					type: "item"
+				}
+			]
+			title: "LaserIO · Logística Total por Feixes"
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["34DA76D1619AD112"]
+			description: [
+				"Objetivo: fabricar Entangled Block (entangled:block) ou Tesseract (tesseract:tesseract) — ambos integrados ao Processador Digital na Era V."
+				"Diferença: o Entangled Block espelha TODAS as faces de um único bloco/tanque/máquina à distância (inclusive entre dimensões); o Tesseract cria canais nomeados de envio/recebimento de itens, fluidos e FE."
+				"Aviso: não substitui a primeira viagem espacial! Use para abastecer colônias já conquistadas."
+			]
+			id: "4C917AB95909648C"
+			rewards: [
+				{
+					id: "15122528E927E94B"
+					xp: 180
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Conecte blocos e transfira recursos entre bases e planetas"
+			tasks: [
+				{
+					id: "5BB90B7E23CEB4D7"
+					item: { count: 1, id: "entangled:block" }
+					type: "item"
+				}
+				{
+					id: "5A898631F9C02EBF"
+					item: { count: 1, id: "tesseract:tesseract" }
+					type: "item"
+				}
+			]
+			title: "Entangled & Tesseract · Acesso Remoto (Era V)"
+			x: 5.0d
+			y: -2.0d
+		}
+		{
+			description: [
+				"Objetivo: fabricar Ender Chest (enderstorage:ender_chest), Ender Tank (enderstorage:ender_tank) ou Ender Pouch."
+				"Como usar: clique com corantes nos 3 fechos superiores do baú/tanque para criar um canal exclusivo. Use um Diamante no fecho frontal para torná-lo privado (pessoal/equipe)."
+			]
+			id: "44DF204A77F5E370"
+			optional: true
+			rewards: [
+				{
+					id: "7F837B89AD718757"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Logística interdimensional simples com 3 lãs coloridas"
+			tasks: [
+				{
+					id: "4D041736821EC537"
+					item: { count: 1, id: "enderstorage:ender_chest" }
+					type: "item"
+				}
+				{
+					id: "3D3ED1FD35EBEFB1"
+					item: { count: 1, id: "enderstorage:ender_tank" }
+					type: "item"
+				}
+			]
+			title: "Ender Storage · Baús e Tanques por Código de Cor"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"Objetivo: conhecer três utilitários leves para qualquer fábrica:"
+				"- Wireless Chargers (wirelesschargers:basic_wireless_player_charger): recarrega ferramentas no inventário na base."
+				"- Energy Meter (energymeter:meter): mede exatamente quantos FE/t passam por uma linha de cabos."
+				"- Trash Cans (trashcans:ultimate_trash_can): descarta excedentes de itens, fluidos e energia com filtro — e o TrashSlot adiciona lixeira direto no inventário!"
+			]
+			id: "28CB0E3A415A911C"
+			optional: true
+			rewards: [
+				{
+					id: "3458CB4A2A6D3C7E"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Diagnóstico de energia, recarga local e descarte limpo"
+			tasks: [
+				{
+					id: "71CDDBE59DCD65F5"
+					item: { count: 1, id: "wirelesschargers:basic_wireless_player_charger" }
+					type: "item"
+				}
+				{
+					id: "6442D0D319646CFA"
+					item: { count: 1, id: "energymeter:meter" }
+					type: "item"
+				}
+				{
+					id: "74104557E14164BA"
+					item: { count: 1, id: "trashcans:ultimate_trash_can" }
+					type: "item"
+				}
+			]
+			title: "Wireless Chargers, Energy Meter & Trash Cans"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			description: [
+				"Objetivo: conhecer o Crafter Tier 3 (rftoolsutility:crafter3) e o sistema de teleporte energético (rftoolsutility:matter_transmitter + matter_receiver + dialing_device — Era V)."
+				"Dica: o Crafter Tier 3 processa até 8 receitas encadeadas num único bloco sem precisar de AE2/RS — ótimo para compactar essências do Mystical Agriculture!"
+			]
+			id: "110652F309677226"
+			optional: true
+			rewards: [
+				{
+					id: "34A9711FD04C66B2"
+					xp: 140
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Crafters ultrarrápidos e Matter Transmitter/Receiver"
+			tasks: [
+				{
+					id: "75EA2C5B462E8932"
+					item: { count: 1, id: "rftoolsutility:crafter3" }
+					type: "item"
+				}
+				{
+					id: "2DFFCAFAFFA71A96"
+					item: { count: 1, id: "rftoolsutility:dialing_device" }
+					type: "item"
+				}
+			]
+			title: "RFTools Utility · Crafter & Teleporte (Era V)"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"Objetivo: montar um Coercion Deriver (mffs:coercion_deriver), Fortron Capacitor (mffs:fortron_capacitor) e Force Field Projector (mffs:projector — Era VI)."
+				"Por quê usar: cria cúpulas e paredes de energia configuráveis para conter reatores, áreas de teste ou recintos de carnívoros do Projeto Genesis!"
+			]
+			id: "17A55463993C31EF"
+			optional: true
+			rewards: [
+				{
+					id: "509AAA36CA7D0AD1"
+					xp: 220
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Projetores, Coercion Deriver e segurança energética"
+			tasks: [
+				{
+					id: "7A5B9931596731D8"
+					item: { count: 1, id: "mffs:coercion_deriver" }
+					type: "item"
+				}
+				{
+					id: "4CFAC19E179DAF17"
+					item: { count: 1, id: "mffs:fortron_capacitor" }
+					type: "item"
+				}
+				{
+					id: "3A38465337E88F96"
+					item: { count: 1, id: "mffs:projector" }
+					type: "item"
+				}
+			]
+			title: "MFFS · Campos de Força e Contenção (Era VI)"
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			description: [
+				"Objetivo: fabricar o Building Gadget (buildinggadgets2:gadget_building) e o Template Manager (buildinggadgets2:template_manager)."
+				"Como usar: selecione blocos com Shift + clique direito e use a tecla de menu do gadget para trocar modo (parede, coluna, escada). O Copy & Paste Gadget libera na Era IV!"
+			]
+			id: "44C3568A1FC3D69A"
+			optional: true
+			rewards: [
+				{
+					id: "31CB64A45CFF68DD"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Building, Exchanging, Cut & Paste e Copy & Paste (Era IV)"
+			tasks: [
+				{
+					id: "2559ACEC293E8813"
+					item: { count: 1, id: "buildinggadgets2:gadget_building" }
+					type: "item"
+				}
+				{
+					id: "31B282AA8A9D3290"
+					item: { count: 1, id: "buildinggadgets2:template_manager" }
+					type: "item"
+				}
+			]
+			title: "Building Gadgets 2 · Construção de Megafábricas"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			description: [
+				"Objetivo: conhecer as salas dimensionais do Compact Machines (compactmachines:personal_shrinking_device + new_machine) e a dimensão dedicada de mineração (everyminingdimension:teleport_overworld_mining_dimension — Era V)."
+				"Nota de design: a dimensão de mineração ajuda a poupar a paisagem do Overworld após chegar à Era V, mas NUNCA substitui a exploração espacial para Desh, Ostrum ou Calorite!"
+			]
+			id: "1F2B0A92A78F0132"
+			optional: true
+			rewards: [
+				{
+					id: "3BEB1AEC5D8F6FF9"
+					xp: 160
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Salas compactas para automação limpa e dimensão de mineração (Era V)"
+			tasks: [
+				{
+					id: "418F1CEFDC2D295C"
+					item: { count: 1, id: "compactmachines:personal_shrinking_device" }
+					type: "item"
+				}
+				{
+					id: "1D6A7EB5F6E1C408"
+					item: { count: 1, id: "compactmachines:new_machine" }
+					type: "item"
+				}
+			]
+			title: "Compact Machines & Every Mining Dimension"
+			x: 5.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["Energia FE sem fio, logística a laser, acesso remoto, contenção e utilidades"]
+	title: "Expansão Tech · Flux, LaserIO, Transporte & MFFS"
+}

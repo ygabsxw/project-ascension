@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic Phase 6 Structure & Schematic Generator for Project Ascension (0.6.0).
+"""Deterministic generator for the original structures and the Phase 12 expansion.
 
 Generates 100% original (CC0-1.0 / Project Ascension internal) assets:
 - 11 worldgen structures across Land (4), Ocean (3), Genesis (2), Space (2) in pack/kubejs/data/ascension/:
@@ -10,6 +10,7 @@ Generates 100% original (CC0-1.0 / Project Ascension internal) assets:
   - tags/worldgen/biome/has_structure/<id>.json
   - loot_table/chests/structure_<id>.json
 - 5 player-facing Create Schematicannon blueprints in pack/schematics/*.nbt (pure safe static blocks)
+- Phase 12 families, modular pools, printable additions and assembly guide in the client.
 - Asset/license/material manifest in pack/structures/manifest.json
 """
 import json
@@ -1234,8 +1235,8 @@ def build_paleo_complex() -> StructureCanvas:
 
 
 DIG_SUPPLIES = {
-    "dig_neck": ["jurassicreborn:brachiosaurus_neck_vertebrae_fossil", "minecraft:bone", "minecraft:calcite"],
-    "dig_horn": ["jurassicreborn:triceratops_horn_fossil", "minecraft:bone", "minecraft:flint"],
+    "dig_neck": ["jurassicreborn:bones/brachiosaurus_neck_vertebrae", "minecraft:bone", "minecraft:calcite"],
+    "dig_horn": ["jurassicreborn:bones/triceratops_horn", "minecraft:bone", "minecraft:flint"],
     "dig_prep": ["jurassicreborn:plaster_and_bandage", "minecraft:glass_bottle", "minecraft:brush", "minecraft:clay_ball"],
     "dig_records": ["minecraft:book", "minecraft:paper", "minecraft:map", "minecraft:ink_sac"],
     "dig_camp": ["minecraft:leather", "minecraft:string", "minecraft:torch", "minecraft:stick"],
@@ -1535,10 +1536,10 @@ def build_genesis_park() -> StructureCanvas:
 
 
 PARK_SUPPLIES = {
-    "park_giants": ["jurassicreborn:apatosaurus_tail_vertebrae_fossil", "minecraft:wheat", "minecraft:carrot"],
-    "park_raptors": ["jurassicreborn:velociraptor_claw_fossil", "minecraft:leather", "minecraft:bone"],
-    "park_swamp": ["jurassicreborn:spinosaurus_tooth_fossil", "minecraft:cod", "minecraft:prismarine_shard"],
-    "park_canyon": ["jurassicreborn:stegosaurus_tooth_fossil", "minecraft:bone", "minecraft:calcite"],
+    "park_giants": ["jurassicreborn:bones/apatosaurus_tail_vertebrae", "minecraft:wheat", "minecraft:carrot"],
+    "park_raptors": ["jurassicreborn:bones/velociraptor_claw", "minecraft:leather", "minecraft:bone"],
+    "park_swamp": ["jurassicreborn:bones/spinosaurus_tooth", "minecraft:cod", "minecraft:prismarine_shard"],
+    "park_canyon": ["jurassicreborn:bones/stegosaurus_tooth", "minecraft:bone", "minecraft:calcite"],
     "park_botany": ["jurassicreborn:plant_fossil", "minecraft:glass_bottle", "minecraft:paper", "minecraft:fern"],
     "park_vet": ["jurassicreborn:empty_syringe", "jurassicreborn:plaster_and_bandage", "minecraft:white_wool"],
     "park_west": ["minecraft:spyglass", "minecraft:map", "minecraft:torch", "minecraft:bread"],
@@ -3266,6 +3267,172 @@ LOOT_TABLES["mars_launch"]["pools"].append({
 })
 
 
+def _pool_json(name, fallback, elements, projection="rigid"):
+    return {
+        "name": f"ascension:{name}",
+        "fallback": fallback,
+        "elements": [
+            {
+                "weight": weight,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": f"ascension:{loc}",
+                    "projection": projection,
+                    "processors": "minecraft:empty",
+                },
+            }
+            for loc, weight in elements
+        ],
+    }
+
+
+def generate_phase12(manifest):
+    """Phase 12 (0.9.0): modular cities/industry/ocean/Genesis/space + Schematicannon library.
+
+    Appends to the manifest without touching the 11 preserved structures or 5 preserved schematics.
+    """
+    from structures_p12 import P12_LOOT_TABLES, P12_STRUCTURE_SPECS
+
+    manifest["version"] = "0.9.0"
+    for lkey, ldata in P12_LOOT_TABLES.items():
+        write_json(DATA / "loot_table" / "chests" / f"{lkey}.json", ldata)
+
+    for spec in P12_STRUCTURE_SPECS:
+        sid = spec["id"]
+        templates = []
+
+        def emit(pool_name, elements):
+            for loc, weight, builder in elements:
+                canvas = builder()
+                path = DATA / "structure" / f"{loc}.nbt"
+                write_gzip_nbt(path, canvas.to_nbt())
+                templates.append({
+                    "location": f"ascension:{loc}",
+                    "pool": f"ascension:{pool_name}",
+                    "weight": weight,
+                    "size": [canvas.sx, canvas.sy, canvas.sz],
+                    "blocks_non_air": sum(canvas.material_counts().values()),
+                    "nbt_file": path.relative_to(ROOT).as_posix(),
+                })
+
+        emit(sid, spec["elements"])
+        write_json(DATA / "worldgen" / "template_pool" / f"{sid}.json",
+                   _pool_json(sid, "minecraft:empty", [(l, w) for l, w, _ in spec["elements"]]))
+        for pool_name, pool in spec.get("extra_pools", {}).items():
+            emit(pool_name, pool["elements"])
+            write_json(DATA / "worldgen" / "template_pool" / f"{pool_name}.json",
+                       _pool_json(pool_name, pool["fallback"], [(l, w) for l, w, _ in pool["elements"]]))
+
+        write_json(DATA / "tags" / "worldgen" / "biome" / "has_structure" / f"{sid}.json",
+                   {"replace": False, "values": spec["biomes"]})
+        write_json(DATA / "worldgen" / "structure" / f"{sid}.json", {
+            "type": "minecraft:jigsaw",
+            "biomes": f"#ascension:has_structure/{sid}",
+            "step": "surface_structures",
+            "spawn_overrides": {},
+            "terrain_adaptation": spec["terrain_adaptation"],
+            "start_pool": f"ascension:{sid}",
+            **({"liquid_settings": "ignore_waterlogging"} if spec["ignore_waterlogging"] else {}),
+            "size": spec["jigsaw_size"],
+            "start_height": {"absolute": spec["start_y"]},
+            **({"project_start_to_heightmap": spec["heightmap"]} if spec["heightmap"] else {}),
+            "max_distance_from_center": spec["max_distance_from_center"],
+            "use_expansion_hack": False,
+        })
+        write_json(DATA / "worldgen" / "structure_set" / f"{sid}.json", {
+            "structures": [{"structure": f"ascension:{sid}", "weight": 1}],
+            "placement": {
+                "type": "minecraft:random_spread",
+                "spacing": spec["spacing"],
+                "separation": spec["separation"],
+                "salt": spec["salt"],
+                # Keep settlement lots out of vanilla village grid cells, without
+                # applying exclusions to ocean floors or extraterrestrial biomes.
+                **({"exclusion_zone": {"other_set": "minecraft:villages",
+                                        "chunk_count": 8 if spec.get("extra_pools") else 5}}
+                   if spec["category"] in ("urbano", "industrial", "genesis")
+                   or sid == "terrestrial_launch_center" else {}),
+            },
+        })
+        start = templates[0]
+        manifest["worldgen_structures"].append({
+            "id": f"ascension:{sid}",
+            "category": spec["category"],
+            "title": spec["title"],
+            "phase": 12,
+            "size": start["size"],
+            "blocks_non_air": sum(t["blocks_non_air"] for t in templates),
+            "biomes": spec["biomes"],
+            "heightmap": spec["heightmap"],
+            "jigsaw_depth": spec["jigsaw_size"],
+            "spacing": spec["spacing"],
+            "separation": spec["separation"],
+            "loot_table": spec["loot_table"],
+            "additional_loot_tables": spec["additional_loot_tables"],
+            "nbt_file": start["nbt_file"],
+            "templates": templates,
+            "license": "CC0-1.0",
+        })
+
+    generate_phase12_plans(manifest)
+
+
+def generate_phase12_plans(manifest):
+    from structures_p12 import P12_SCHEMATIC_SPECS, VEHICLE_ASSEMBLY
+    from structures_p12.schematics import printable
+    from structures_p12.vehicle_plans import PLANS
+
+    catalog = P12_SCHEMATIC_SPECS + [
+        (name, title, "Casco estático para montagem em oficina.", "vehicle_shell", printable(builder))
+        for name, title, builder, _ in PLANS
+    ]
+    new_guides = {name: guide for name, _, _, guide in PLANS}
+    guides = VEHICLE_ASSEMBLY | new_guides
+    for sc_id, title, desc, kind, builder in catalog:
+        canvas = builder()
+        sc_path = SCHEMATICS / f"{sc_id}.nbt"
+        write_gzip_nbt(sc_path, canvas.to_nbt())
+        entry = {
+            "id": sc_id,
+            "title": title,
+            "description": desc,
+            "kind": kind,
+            "phase": 13 if sc_id in new_guides else 12,
+            "size": [canvas.sx, canvas.sy, canvas.sz],
+            "total_blocks": sum(canvas.material_counts().values()),
+            "materials": canvas.material_counts(),
+            "nbt_file": sc_path.relative_to(ROOT).as_posix(),
+            "license": "CC0-1.0",
+        }
+        if sc_id in guides:
+            guide = guides[sc_id]
+            entry["assembly"] = dict(guide, massa=f"{entry['total_blocks']} blocos antes da conversão. "
+                                     "A massa depende dos materiais. " + guide["massa"])
+        manifest["player_schematics"].append(entry)
+
+
+    # Ship the bill of materials outside the Create file picker, also in offline profiles.
+    lines = [
+        "PROJECT ASCENSION  •  BIBLIOTECA DE CONSTRUÇÃO",
+        "Escolha o arquivo .nbt em schematics na Schematic Table do Create. Confira a prévia e a área livre.",
+        "Use a lista do Schematicannon para separar os itens. As quantidades abaixo contam blocos no projeto.",
+        "Portas, camas, plantas e fluidos podem exigir quantidades diferentes ou acabamento à mão.",
+        "Confira vedação, iluminação, energia e oxigênio no local. Não conte com inventários ou máquinas configuradas.",
+        "Os veículos são cascos estáticos. Conclua a montagem com o Ponder e o capítulo de veículos antes de testar.",
+        "Os arquivos são construções originais do Project Ascension sob CC0-1.0.",
+    ]
+    for plan in manifest["player_schematics"]:
+        size = " × ".join(map(str,plan["size"]))
+        lines.extend(["", plan["title"].upper(), f"{plan['id']}.nbt   •   {size}", plan["description"]])
+        for key, value in plan.get("assembly", {}).items():
+            label = {"propulsao":"Propulsão","seguranca":"Segurança","combustivel":"Combustível"}.get(key,key.capitalize())
+            lines.append(label+" — "+(", ".join(value) if isinstance(value,list) else value))
+        lines.extend(f"  {n:5} × {block}" for block,n in plan["materials"].items())
+    guide = PACK / "client-overrides" / "common" / "Ascension - Plantas.txt"
+    guide.parent.mkdir(parents=True, exist_ok=True)
+    guide.write_text("\n".join(lines)+"\n", encoding="utf-8")
+
+
 def main():
     worldgen_specs = [
         # (id, category, title_pt, builder, biomes, heightmap, start_y, terrain_adaptation, spacing, separation, salt, loot_key)
@@ -3400,7 +3567,13 @@ def main():
             "license": "CC0-1.0",
         })
 
+    generate_phase12(manifest)
     write_json(PACK / "structures" / "manifest.json", manifest)
+    print(
+        f"Phase 12: {len(manifest['worldgen_structures'])} worldgen structure types, "
+        f"{sum(len(w.get('templates', [w])) for w in manifest['worldgen_structures'])} templates, "
+        f"{len(manifest['player_schematics'])} schematics."
+    )
     print(
         f"Generated Phase 6 structures: {len(worldgen_specs)} worldgen structures, "
         f"{len(LOOT_TABLES)} structure loot tables, {len(schematic_specs)} Create schematics, "

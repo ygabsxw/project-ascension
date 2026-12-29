@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:outer_planets_sanctuary",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 16,
+    "salt": 120506
+  }
+}

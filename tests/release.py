@@ -66,6 +66,30 @@ def check_profiles():
     assert servers["fallback"] == [m for m in servers["core"] if m["project_id"] != pack.SSRD]
 
 
+def check_cosmonautics_profile():
+    lock = pack.load_lock()
+    main_projects = {mod["project_id"] for mod in lock["mods"]}
+    profile = pack.EXPERIMENTAL_PROFILE
+    selected = pack.select_profile(lock, profile)
+    pack.build(selected, profile)
+    checksum = pack.DIST / f"SHA256-{profile}.txt"
+    first = checksum.read_bytes()
+    pack.build(selected, profile)
+    assert first == checksum.read_bytes(), "Build experimental não determinístico"
+    base = pack.DIST / f"project-ascension-{selected['version']}"
+    chapter = "config/ftbquests/quests/chapters/laboratorio_orbital.snbt"
+    with ZipFile(str(base) + ".mrpack") as client, ZipFile(str(base) + "-server.zip") as server:
+        index = json.loads(client.read("modrinth.index.json"))
+        assert "micg1iTH" not in main_projects
+        assert len(index["files"]) == len(pack.EXPERIMENTAL_MODS) + 1
+        assert any("cosmonautics-" in mod["path"] for mod in index["files"])
+        assert not any("adastra" in mod["path"] for mod in index["files"])
+        assert "overrides/" + chapter in client.namelist() and chapter in server.namelist()
+        assert not any("atlas_expedicoes.snbt" in path or "kubejs/" in path for path in server.namelist())
+        assert b"level-name=cosmonautics-lab" in server.read("server.properties")
+        assert client.testzip() is None and server.testzip() is None
+
+
 def check_backup():
     with TemporaryDirectory() as folder:
         base = Path(folder).resolve()
@@ -88,5 +112,6 @@ def check_backup():
 
 if __name__ == "__main__":
     check_profiles()
+    check_cosmonautics_profile()
     check_backup()
-    print("OK: três perfis reproduzíveis, separação cliente/servidor e backup")
+    print("OK: perfis principais e laboratório reproduzíveis, separação cliente/servidor e backup")

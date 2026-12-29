@@ -1,0 +1,189 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "endgame_projecte_guia"
+	group: "113CF6BCDD285672"
+	icon: { id: "projecte:philosophers_stone" }
+	id: "7A24D5A6A23E575E"
+	order_index: 17
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional/Rota de Apoio] O ProjectE foi calibrado para eliminar grind repetitivo de recursos básicos sem quebrar a campanha."
+				"Regras reais: exatamente 42 materiais/combustíveis possuem EMC explícito; inferência recursiva desligada; 93 exclusões explícitas!"
+				"Dica: Watch of Flowing Time tem bônus limitado a 2 ticks para proteger TPS e economia."
+			]
+			icon: { id: "projecte:philosophers_stone" }
+			id: "502BB82E28BBF394"
+			optional: true
+			rewards: [
+				{
+					id: "7F37D3AFC430B3ED"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Acelera o básico, nunca pula eras!"
+			tasks: [
+				{
+					id: "2B04937BC364592B"
+					item: { count: 1, id: "projecte:philosophers_stone" }
+					type: "item"
+				}
+			]
+			title: "Guia: Política ProjectE do Pack"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["502BB82E28BBF394"]
+			description: [
+				"Como usar: jogue qualquer um dos 42 materiais permitidos no slot de aprendizado (centro/fogo) para registrar e converter em EMC!"
+				"Upgrade: Transmutation Tablet é a versão portátil — leve sempre com você!"
+				"Verificação: confira no JEI a linha 'EMC:' nos itens antes de tentar transmutar."
+			]
+			icon: { id: "projecte:transmutation_table" }
+			id: "63EFA9E8B98FC9A9"
+			optional: true
+			rewards: [
+				{
+					id: "7C4F3F18678FDF06"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Armazenamento e conversão dos 42 itens"
+			tasks: [
+				{
+					id: "3A9A723BFAE910C6"
+					item: { count: 1, id: "projecte:transmutation_table" }
+					type: "item"
+				}
+				{
+					id: "15271889E3F8B5C6"
+					item: { count: 1, id: "projecte:transmutation_tablet" }
+					type: "item"
+				}
+			]
+			title: "Transmutation Table & Tablet"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63EFA9E8B98FC9A9"]
+			description: [
+				"Como funciona: Energy Condenser MK1/MK2 consome itens com EMC (ou energia de Collectors) e replica automaticamente o item alvo permitido!"
+				"Dica: excelente para fabricar grandes quantidades de pedra, concreto, vidro e metais comuns para megaconstruções."
+				"Erro comum: colocar um item SEM EMC no slot alvo do Condenser — ele não produzirá nada."
+			]
+			icon: { id: "projecte:alchemical_chest" }
+			id: "7B388B015FD05779"
+			optional: true
+			rewards: [
+				{
+					id: "1AE67E4DB63169D7"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Produção em lote por EMC"
+			tasks: [
+				{
+					id: "7124127A6E9044FA"
+					item: { count: 1, id: "projecte:alchemical_chest" }
+					type: "item"
+				}
+				{
+					id: "5088D53C05611C9C"
+					item: { count: 1, id: "projecte:condenser_mk1" }
+					type: "item"
+				}
+			]
+			title: "Alchemical Chest & Energy Condenser"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B388B015FD05779"]
+			description: [
+				"Fluxo: Energy Collectors (MK1–MK3) sob luz solar/glowstone enviam EMC via Relays para uma Klein Star ou Condenser!"
+				"Klein Star: Ein → Zwei → Drei → Vier → Sphere → Omega armazenam milhões de EMC portáteis."
+				"Dica: use um Energy Collector + Relay para carregar combustível alquímico passivamente."
+			]
+			icon: { id: "projecte:collector_mk1" }
+			id: "623381E51FBCC78E"
+			optional: true
+			rewards: [
+				{
+					id: "1DA3C5CA7D73881B"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Baterias de EMC e geração solar"
+			tasks: [
+				{
+					id: "1E04DB364208653F"
+					item: { count: 1, id: "projecte:collector_mk1" }
+					type: "item"
+				}
+				{
+					id: "264EBCE4F9DE8B51"
+					item: { count: 1, id: "projecte:relay_mk1" }
+					type: "item"
+				}
+				{
+					id: "7ED4D982EB09B4A9"
+					item: { count: 1, id: "projecte:klein_star_ein" }
+					type: "item"
+				}
+			]
+			title: "Collectors, Relays & Klein Stars"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["623381E51FBCC78E"]
+			description: [
+				"Uso: forje ferramentas e armaduras Dark/Red Matter de durabilidade infinita e altíssimo desempenho."
+				"Nota: Dark/Red Matter e Gem Armor são recompensas merecidas após construir sua infraestrutura de era — sem grind artificial!"
+				"Próximo passo: siga para Draconic Evolution & Re:Avaritia!"
+			]
+			icon: { id: "projecte:dark_matter" }
+			id: "46CDD0E1F8BDC5A3"
+			optional: true
+			rewards: [
+				{
+					id: "1B51C56E0BE07792"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Equipamentos de elite alcançáveis"
+			tasks: [
+				{
+					id: "399B45A1A6C2B8DF"
+					item: { count: 1, id: "projecte:dark_matter" }
+					type: "item"
+				}
+				{
+					id: "12E4C5A193B4D60C"
+					item: { count: 1, id: "projecte:red_matter" }
+					type: "item"
+				}
+			]
+			title: "Dark Matter & Red Matter"
+			x: 9.6d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Philosopher's Stone, Transmutation Table, 42 materiais com EMC, Klein Stars e Gem Armor"]
+	title: "ProjectE · Alquimia Balanceada & Matéria Vermelha"
+}

@@ -15,6 +15,15 @@
     "ad_astra:tier_1_rocket",
     "projecte:condenser_mk1",
     "projecte:collector_mk1",
-    "projecte:relay_mk1"
+    "projecte:relay_mk1",
+    "industrialforegoingsouls:soul_laser_base",
+    "industrialforegoingsouls:soul_surge",
+    "mffs:projector",
+    "quarryplus:adv_quarry",
+    "naturesaura:depth_ingot",
+    "reliquary:phoenix_down",
+    "reliquary:angelic_feather",
+    "cataclysm_spellbooks:abyss_spell_book",
+    "cataclysm_spellbooks:ignis_spell_book"
   ]
 }

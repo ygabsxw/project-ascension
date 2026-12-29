@@ -31,10 +31,19 @@ from questbook_data.group_05_06_space_world_magic import (
     build_group_05_space_exploration,
     build_group_06_magic_genesis_projects,
 )
+from questbook_data.p11_intro_campaign import build_p11_intro_campaign
+from questbook_data.p11_create_vehicles import build_p11_create_vehicles
+from questbook_data.p11_mekanism_mi_oritech import build_p11_mekanism_mi_oritech
+from questbook_data.p11_tech_ae_rs import build_p11_tech_ae_rs
+from questbook_data.p11_space_exploration import build_p11_space_exploration
+from questbook_data.p12_expeditions import expeditions
+from questbook_data.p13_vehicles import vehicle_chapter
+from questbook_data.p11_magic_genesis import build_p11_magic_genesis
+from questbook_data.p11_farm_deco_endgame import build_p11_farm_deco_endgame
 
 
 def build_reward_tables() -> list[dict]:
-    """4 balanced support reward tables — strictly basic consumables/building/spares, NEVER gated/milestone items."""
+    """7 balanced support reward tables — strictly basic consumables/building/spares, NEVER gated/milestone items."""
     return [
         {
             "filename": "suprimentos_basicos",
@@ -97,6 +106,48 @@ def build_reward_tables() -> list[dict]:
                 {"item": "minecraft:dark_oak_log", "count": 32, "weight": 1.5},
             ],
         },
+        {
+            "filename": "suprimentos_culinaria",
+            "title": "Suprimentos de Fazenda & Culinária",
+            "icon": "minecraft:bread",
+            "loot_size": 1,
+            "order_index": 4,
+            "rewards": [
+                {"item": "minecraft:wheat_seeds", "count": 16, "weight": 2.0},
+                {"item": "minecraft:carrot", "count": 12, "weight": 1.8},
+                {"item": "minecraft:potato", "count": 12, "weight": 1.8},
+                {"item": "minecraft:bone_meal", "count": 24, "weight": 1.6},
+                {"item": "minecraft:bread", "count": 16, "weight": 1.5},
+            ],
+        },
+        {
+            "filename": "suprimentos_magia",
+            "title": "Suprimentos Arcanos Básicos",
+            "icon": "minecraft:amethyst_shard",
+            "loot_size": 1,
+            "order_index": 5,
+            "rewards": [
+                {"item": "minecraft:lapis_lazuli", "count": 16, "weight": 2.0},
+                {"item": "minecraft:amethyst_shard", "count": 12, "weight": 1.8},
+                {"item": "minecraft:book", "count": 8, "weight": 1.6},
+                {"item": "minecraft:glowstone_dust", "count": 16, "weight": 1.5},
+                {"item": "minecraft:gold_ingot", "count": 6, "weight": 1.2},
+            ],
+        },
+        {
+            "filename": "suprimentos_espaco",
+            "title": "Suprimentos de Expedição Espacial",
+            "icon": "minecraft:cooked_beef",
+            "loot_size": 1,
+            "order_index": 6,
+            "rewards": [
+                {"item": "minecraft:iron_block", "count": 2, "weight": 1.5},
+                {"item": "minecraft:glass", "count": 32, "weight": 1.8},
+                {"item": "minecraft:coal_block", "count": 4, "weight": 1.8},
+                {"item": "minecraft:cooked_beef", "count": 16, "weight": 2.0},
+                {"item": "minecraft:ender_pearl", "count": 4, "weight": 1.4},
+            ],
+        },
     ]
 
 
@@ -106,13 +157,25 @@ def generate_questbook():
     for era in spec["eras"]:
         forbidden_rewards.update(era["gated_items"])
 
+    p11_intro = build_p11_intro_campaign()
+    p11_create = build_p11_create_vehicles()
+    p11_mmo = build_p11_mekanism_mi_oritech()
+    p11_tars = build_p11_tech_ae_rs()
+    p11_sp = build_p11_space_exploration()
+    p11_mg = build_p11_magic_genesis()
+    p11_fde = build_p11_farm_deco_endgame()
+
+    # Split Phase 11 chapters cleanly into preserved 6 groups + 3 new thematic groups (9 total)
     groups = [
-        ("group.intro_guide", "Guia & Primeiros Passos", build_group_01_intro()),
-        ("group.main_campaign", "Campanha Principal — Dez Eras", build_group_02_eras()),
-        ("group.create_vehicles", "Engenharia Create & Veículos", build_group_03_create()),
-        ("group.tech_endgame", "Tecnologia, Automação & Endgame", build_group_04_tech()),
-        ("group.space_exploration", "Espaço & Exploração", build_group_05_space_exploration()),
-        ("group.magic_genesis_projects", "Magia, Genesis & Projetos", build_group_06_magic_genesis_projects()),
+        ("group.intro_guide", "Guia & Primeiros Passos", build_group_01_intro() + [p11_intro[0]]),
+        ("group.main_campaign", "Campanha Principal — Dez Eras", build_group_02_eras() + [p11_intro[1]]),
+        ("group.create_vehicles", "Engenharia Create & Veículos", build_group_03_create() + p11_create + [vehicle_chapter()]),
+        ("group.tech_endgame", "Tecnologia, Indústria & Endgame", build_group_04_tech() + p11_mmo + p11_tars[:3] + p11_fde[2:4]),
+        ("group.ae_rs_logistics", "AE2, RS2, Logística & Computação", p11_tars[3:]),
+        ("group.space_exploration", "Espaço & Exploração", build_group_05_space_exploration() + p11_sp + [expeditions()]),
+        ("group.magic_genesis_projects", "Magia & Dimensões", build_group_06_magic_genesis_projects() + p11_mg[:3]),
+        ("group.genesis_colonies", "Genesis, Fazenda & Colônias", p11_mg[3:] + p11_fde[:2]),
+        ("group.building_qol", "Construção, Economia & QoL", p11_fde[4:]),
     ]
     reward_tables = build_reward_tables()
 

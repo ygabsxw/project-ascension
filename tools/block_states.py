@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Extract block-state definitions from the vanilla client JAR and the Core mod JARs.
+
+The structure generators use many decorative blocks from mods. Their block IDs and
+property values must match what the game registers. Blockstate JSON files list the
+properties that change the model, so they give a reliable, local source for the IDs
+and for most property values. The result is cached in dist/p12/blockstates.json.
+
+Usage:
+    python3 tools/block_states.py            # rebuild the cache
+    python3 tools/block_states.py mcwroofs   # list the blocks of one namespace
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT / "dist/p12/blockstates.json"
+VANILLA = Path.home() / "Documents/curseforge/minecraft/Install/versions/1.21.1/1.21.1.jar"
+MOD_DIRS = (ROOT / "dist/0.9.0-core/client/mods",)
+NAME = re.compile(r"^assets/([a-z0-9_.-]+)/blockstates/([a-z0-9_./-]+)\.json$")
+
+# Properties that do not change the model, so blockstate files omit them.
+# They are accepted on any block whose vanilla family normally carries them.
+HIDDEN_PROPS = {"waterlogged", "powered", "occupied", "persistent", "distance", "open",
+                "in_wall", "triggered", "enabled", "locked", "delay", "bottom", "drag",
+                "signal_fire", "has_book", "unstable", "note", "instrument", "lit"}
+
+
+H4 = ["north", "south", "east", "west"]
+# Blocks rendered by block entities keep an empty blockstate file; their properties come from the game code.
+BUILTIN = {
+    "chest": {"facing": H4, "type": ["single", "left", "right"]},
+    "trapped_chest": {"facing": H4, "type": ["single", "left", "right"]},
+    "ender_chest": {"facing": H4},
+    "bed": {"facing": H4, "part": ["head", "foot"]},
+    "shulker_box": {"facing": H4 + ["up", "down"]},
+    "sign": {"rotation": [str(i) for i in range(16)]},
+    "wall_sign": {"facing": H4},
+    "hanging_sign": {"rotation": [str(i) for i in range(16)], "attached": ["true", "false"]},
+    "wall_hanging_sign": {"facing": H4},
+    "banner": {"rotation": [str(i) for i in range(16)]},
+    "wall_banner": {"facing": H4},
+    "decorated_pot": {"facing": H4, "cracked": ["true", "false"]},
+    "conduit": {},
+    "skull": {"rotation": [str(i) for i in range(16)]},
+    "head": {"rotation": [str(i) for i in range(16)]},
+    "wall_head": {"facing": H4},
+    "wall_skull": {"facing": H4},
+}
+
+
+def builtin_props(block: str):
+    short = block.split(":", 1)[1]
+    for suffix in sorted(BUILTIN, key=len, reverse=True):
+        if short == suffix or short.endswith("_" + suffix):
+            return BUILTIN[suffix]
+    return None
+
+
+def jars():
+    if VANILLA.is_file():
+        yield VANILLA
+    for directory in MOD_DIRS:
+        yield from sorted(directory.glob("*.jar"))
+
+
+def parse_state(data: dict) -> dict[str, set[str]]:
+    props: dict[str, set[str]] = {}
+    for key in data.get("variants", {}):
+        for part in filter(None, key.split(",")):
+            if "=" in part:
+                name, value = part.split("=", 1)
+                props.setdefault(name, set()).add(value)
+
+    def walk(cond):
+        if not isinstance(cond, dict):
+            return
+        for name, value in cond.items():
+            if name in ("OR", "AND"):
+                for sub in value:
+                    walk(sub)
+            else:
+                for v in str(value).split("|"):
+                    props.setdefault(name, set()).add(v)
+
+    for part in data.get("multipart", []):
+        walk(part.get("when", {}))
+    return props
+
+
+def build() -> dict:
+    states: dict[str, dict[str, list[str]]] = {}
+    for jar in jars():
+        try:
+            archive = ZipFile(jar)
+        except Exception:
+            continue
+        with archive:
+            for name in archive.namelist():
+                match = NAME.match(name)
+                if not match:
+                    continue
+                try:
+                    data = json.loads(archive.read(name))
+                except Exception:
+                    continue
+                block = f"{match.group(1)}:{match.group(2)}"
+                props = parse_state(data)
+                merged = states.setdefault(block, {})
+                for prop, values in props.items():
+                    merged[prop] = sorted(set(merged.get(prop, [])) | values)
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(states, sort_keys=True, separators=(",", ":")))
+    return states
+
+
+def load() -> dict:
+    if not CACHE.is_file():
+        return build()
+    return json.loads(CACHE.read_text())
+
+
+def check(block: str, props: dict[str, str], states: dict | None = None) -> list[str]:
+    """Return problems with one block state (unknown block, property or value)."""
+    states = states if states is not None else load()
+    if block in ("minecraft:air", "minecraft:structure_void", "minecraft:jigsaw", "minecraft:water",
+                 "minecraft:lava", "minecraft:cave_air"):
+        return []
+    known = states.get(block)
+    if known is None:
+        return [f"bloco desconhecido {block}"]
+    errors = []
+    if block.startswith("minecraft:") and not known:
+        known = builtin_props(block) or known
+    for prop, value in props.items():
+        if prop in known:
+            # Multipart files only list the value that adds a model part ("true").
+            if known[prop] == ["true"] and value == "false":
+                continue
+            if value == "none" and set(known[prop]) <= {"low", "tall"}:
+                continue
+            if value not in known[prop]:
+                errors.append(f"{block}[{prop}={value}] valor fora de {known[prop]}")
+        elif prop not in HIDDEN_PROPS:
+            errors.append(f"{block}[{prop}] propriedade desconhecida")
+    return errors
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        data = load()
+        for ns in sys.argv[1:]:
+            for block in sorted(b for b in data if b.startswith(ns + ":") or ns in b):
+                print(block, json.dumps(data[block], separators=(",", ":")))
+    else:
+        result = build()
+        print(f"{len(result)} blocos com blockstate em {CACHE.relative_to(ROOT)}")

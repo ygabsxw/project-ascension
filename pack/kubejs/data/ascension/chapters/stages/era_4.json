@@ -11,6 +11,12 @@
   },
   "items": [
     "ascension:digital_processor",
-    "projecte:philosophers_stone"
+    "projecte:philosophers_stone",
+    "fluxnetworks:flux_plug",
+    "fluxnetworks:flux_point",
+    "fluxnetworks:flux_controller",
+    "buildinggadgets2:gadget_copy_paste",
+    "ars_elemental:mark_of_mastery",
+    "naturesaura:sky_ingot"
   ]
 }

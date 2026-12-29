@@ -1,0 +1,323 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_enderio_if_aa"
+	group: "113CF6BCDD285672"
+	icon: { id: "enderio:alloy_smelter" }
+	id: "33E1C2182DF13F29"
+	order_index: 15
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: combinar os três mods mais práticos para farms, ligas, conduits e cristais."
+				"Dica: máquinas Ender IO aceitam capacitores (Basic → Double-Layer → Octadic) para multiplicar velocidade."
+				"Nota: nesta versão 8.x do Ender IO, o conduit unificado é 'enderio:conduit'."
+			]
+			icon: { id: "enderio:alloy_smelter" }
+			id: "4E65811D6AF0A8B1"
+			optional: true
+			rewards: [
+				{
+					id: "6F9FC86F0FB601E9"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Ender IO + IF + Actually Additions"
+			tasks: [
+				{
+					id: "5B93B664E59DBAF5"
+					title: "[Checklist manual] Conheci os usos principais de Ender IO, IF e Actually Additions."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Trio de Automação Compacta"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4E65811D6AF0A8B1"]
+			description: [
+				"Por quê: Alloy Smelter funde 3 ingredientes em ligas (Dark Steel, Soularium, Vibrant Alloy); SAG Mill tritura com bônus de Flint/Balls."
+				"Dica: adicione Double-Layer ou Octadic Capacitor no slot inferior para voar!"
+				"Próximo passo: produza Conduit Binder para ligar múltiplos conduits no mesmo bloco."
+			]
+			icon: { id: "enderio:alloy_smelter" }
+			id: "2BA768D2DDA54BBB"
+			optional: true
+			rewards: [
+				{
+					id: "712ACC95C1E7962F"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Poeiras, ligas e Dark Steel"
+			tasks: [
+				{
+					id: "5B2FFDC75EA84E9D"
+					item: { count: 1, id: "enderio:alloy_smelter" }
+					type: "item"
+				}
+				{
+					id: "4C41F7FB0791E7F3"
+					item: { count: 1, id: "enderio:sag_mill" }
+					type: "item"
+				}
+				{
+					id: "777AA0765DB5428A"
+					item: { count: 1, id: "enderio:basic_capacitor" }
+					type: "item"
+				}
+			]
+			title: "Ender IO · Alloy Smelter & SAG Mill"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2BA768D2DDA54BBB"]
+			description: [
+				"Como usar: use Yeta Wrench para ocultar camadas e configurar canais de cor (IN/OUT) com facilidade."
+				"Dica: conduítes com fachadas (Facade) deixam sua base industrial super limpa."
+				"Teleporte: Travel Anchor + Staff of Travelling permitem cruzar andares instantaneamente!"
+			]
+			icon: { id: "enderio:conduit" }
+			id: "3CEA712C26ADEC66"
+			optional: true
+			rewards: [
+				{
+					id: "55FC30C972AFE715"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Itens, fluidos, energia e redstone juntos"
+			tasks: [
+				{
+					id: "2320F07CF043FB2A"
+					item: { count: 1, id: "enderio:conduit" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "15F2DC15ECFD023D"
+					item: { count: 1, id: "enderio:yeta_wrench" }
+					type: "item"
+				}
+				{
+					id: "5C2F64FDC7FBE4AF"
+					item: { count: 1, id: "enderio:travel_anchor" }
+					type: "item"
+				}
+			]
+			title: "Ender IO · Conduits & Yeta Wrench"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3CEA712C26ADEC66"]
+			description: [
+				"Como funcionam: Soul Binder infunde almas de Soul Vial em itens; Powered Spawner gera mobs por FE!"
+				"Dica: controle o spawner com redstone para evitar lag de entidades."
+				"Verificação: abasteça Slice'N'Splice com machado + tesoura para cabeças/chips."
+			]
+			icon: { id: "enderio:slice_and_splice" }
+			id: "1445620BA4C9A49A"
+			optional: true
+			rewards: [
+				{
+					id: "16925DF1E2BCE01D"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Spawner elétrico e cabeças"
+			tasks: [
+				{
+					id: "758F56FCD32D8539"
+					item: { count: 1, id: "enderio:slice_and_splice" }
+					type: "item"
+				}
+				{
+					id: "493FFEED5B17666A"
+					item: { count: 1, id: "enderio:soul_binder" }
+					type: "item"
+				}
+				{
+					id: "67B3B90AB4F7C8F9"
+					item: { count: 1, id: "enderio:powered_spawner" }
+					type: "item"
+				}
+			]
+			title: "Ender IO · Slice'N'Splice & Soul Binder"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1445620BA4C9A49A"]
+			description: [
+				"Fluxo: Fluid Extractor na frente de um tronco (ex.: Acacia/Oak) → Latex → Latex Processing Unit (+Água) → Tiny Dry Rubber → cozinhar → Plastic!"
+				"Dica: coloque Speed/Efficiency Addons e alimente continuamente com troncos via Placer/Deployer."
+				"Próximo passo: use Plastic na Dissolution Chamber para subir frames (Simple → Advanced → Supreme)."
+			]
+			icon: { id: "industrialforegoing:fluid_extractor" }
+			id: "1D3666501CED02D1"
+			optional: true
+			rewards: [
+				{
+					id: "636FEBA2DE6E5BFB"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Base de todas as máquinas IF"
+			tasks: [
+				{
+					id: "6A39CB381D2F3D66"
+					item: { count: 1, id: "industrialforegoing:fluid_extractor" }
+					type: "item"
+				}
+				{
+					id: "717051BB8DDE10CB"
+					item: { count: 1, id: "industrialforegoing:latex_processing_unit" }
+					type: "item"
+				}
+				{
+					id: "24D22E94EE6EDC7F"
+					item: { count: 1, id: "industrialforegoing:plastic" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "IF · Látex & Plástico"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1D3666501CED02D1"]
+			description: [
+				"Dissolution Chamber: fabrica machine frames e upgrades avançados combinando até 8 itens + fluido."
+				"Mob Crusher: elimina mobs numa área, coleta drops + Liquid Essence (XP) sem risco de lag!"
+				"Erro comum: esquecer Range Addon se a sala de mob farm for maior que 3×3."
+			]
+			icon: { id: "industrialforegoing:dissolution_chamber" }
+			id: "2E811539219AC5ED"
+			optional: true
+			rewards: [
+				{
+					id: "53E0C513DB977F80"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Essência líquida e farms limpas"
+			tasks: [
+				{
+					id: "7A0FD99ACA49761D"
+					item: { count: 1, id: "industrialforegoing:dissolution_chamber" }
+					type: "item"
+				}
+				{
+					id: "6E02BBEC75615C43"
+					item: { count: 1, id: "industrialforegoing:mob_crusher" }
+					type: "item"
+				}
+			]
+			title: "IF · Dissolution Chamber & Mob Crusher"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2E811539219AC5ED"]
+			description: [
+				"Como montar: coloque Ore Laser Base cercada por Laser Drills apontados para ela (alimentados por FE)."
+				"IF Souls (Fase 9): Soul Laser Base extrai almas (config KILL_WARDEN=false!) e Soul Surge acelera máquinas com limite seguro de 2 ticks."
+				"Dica: use lentes coloridas na Laser Base para focar minérios específicos."
+			]
+			icon: { id: "industrialforegoing:laser_drill" }
+			id: "79DE579E2EB43261"
+			optional: true
+			rewards: [
+				{
+					id: "1461A206EFE9AA34"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Minérios do vazio e aceleração controlada"
+			tasks: [
+				{
+					id: "722888C44E1578A6"
+					item: { count: 1, id: "industrialforegoing:laser_drill" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "10F44A487321BAD1"
+					item: { count: 1, id: "industrialforegoing:ore_laser_base" }
+					type: "item"
+				}
+				{
+					id: "6EA25C164BADC576"
+					item: { count: 1, id: "industrialforegoingsouls:soul_laser_base" }
+					type: "item"
+				}
+			]
+			title: "IF · Ore/Fluid Laser Base & Souls"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["79DE579E2EB43261"]
+			description: [
+				"Como usar: dispare o feixe do Atomic Reconstructor em diamantes, ferro, redstone ou carvão para gerar cristais (Diamatine, Restonia, Enori, Void)."
+				"Empowerer: cerque o bloco central com 4 Display Stands com feixe de energia contínuo!"
+				"Dica: use Lens of the Miner/Detonation apenas com espaço livre."
+			]
+			icon: { id: "actuallyadditions:atomic_reconstructor" }
+			id: "45D05D131A11B78E"
+			optional: true
+			rewards: [
+				{
+					id: "1ABD3BC0BFCDA93E"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cristais e lasers Actually Additions"
+			tasks: [
+				{
+					id: "324952BF052EB447"
+					item: { count: 1, id: "actuallyadditions:atomic_reconstructor" }
+					type: "item"
+				}
+				{
+					id: "583C4B81BA52C5CC"
+					item: { count: 1, id: "actuallyadditions:empowerer" }
+					type: "item"
+				}
+				{
+					id: "62CBD53548E2FA11"
+					item: { count: 1, id: "actuallyadditions:display_stand" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "AA · Atomic Reconstructor & Empowerer"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Conduits, ligas, plástico, Laser Drill, IF Souls, Atomic Reconstructor e Empowerer"]
+	title: "Ender IO, Industrial Foregoing & Actually Additions"
+}

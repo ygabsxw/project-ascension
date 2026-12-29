@@ -1,0 +1,224 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "agricultura_culinaria_guia"
+	group: "292D530A162DABE7"
+	icon: { id: "farmersdelight:cooking_pot" }
+	id: "58609D94ED52A9CD"
+	order_index: 2
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: explorar estações do ano, culinária de dimensões e a coleção Let's Do completa."
+				"Configuração amiga (Fase 10): em Serene Seasons, plantas fora de estação crescem mais devagar (comportamento 0), NUNCA quebram!"
+				"Dica: bases subterrâneas/estufas até Y=64 têm fertilidade garantida o ano todo."
+			]
+			icon: { id: "sereneseasons:calendar" }
+			id: "5C66E2EED3826CA5"
+			optional: true
+			rewards: [
+				{
+					id: "4E416E1E6AF62D1E"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Zero punição, máxima variedade!"
+			tasks: [
+				{
+					id: "1DE6CA9674AA5A1E"
+					item: { count: 1, id: "sereneseasons:calendar" }
+					type: "item"
+				}
+			]
+			title: "Guia: Cozinha, Estações & Lazer"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C66E2EED3826CA5"]
+			description: [
+				"Como usar: coloque Cooking Pot sobre um Stove aceso e combine ingredientes conforme o JEI."
+				"Por quê: refeições completas dão o efeito Nourishment/Comfort — excelente antes de bosses e dungeons!"
+				"Dica: use Cutting Board com faca (Knife) para cortes extras e reciclagem de couro/lã."
+			]
+			icon: { id: "farmersdelight:stove" }
+			id: "2A5EBA53408F0039"
+			optional: true
+			rewards: [
+				{
+					id: "7A5C19ED22AF57AD"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Comidas com bônus de saturação e cura"
+			tasks: [
+				{
+					id: "5AF15DF10DF08C9D"
+					item: { count: 1, id: "farmersdelight:stove" }
+					type: "item"
+				}
+				{
+					id: "79EB75F8EA77306D"
+					item: { count: 1, id: "farmersdelight:cooking_pot" }
+					type: "item"
+				}
+			]
+			title: "Farmer's Delight · Panela, Fogão & Tábua"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2A5EBA53408F0039"]
+			description: [
+				"O que adicionam: pratos exclusivos usando drops do Nether, do End e dos oceanos profundos!"
+				"Dica: coloque uma cozinha dentro da sua base espacial ou submarina para explorar com estilo."
+				"Verificação: pesquise '@mynethersdelight', '@ends_delight' e '@oceansdelight' no JEI."
+			]
+			icon: { id: "mynethersdelight:blazier" }
+			id: "2E7E5FCAD7339079"
+			optional: true
+			rewards: [
+				{
+					id: "1138AE91ECBE9004"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "My Nether's, End's & Ocean's Delight"
+			tasks: [
+				{
+					id: "496E6E4E64AAA651"
+					item: { count: 1, id: "mynethersdelight:blazier" }
+					type: "item"
+				}
+				{
+					id: "7DDDCB7C2E40DD16"
+					item: { count: 1, id: "ends_delight:chorus_cookie" }
+					type: "item"
+				}
+				{
+					id: "439865219CB27A29"
+					item: { count: 1, id: "oceansdelight:bowl_of_guardian_soup" }
+					type: "item"
+				}
+			]
+			title: "Culinária de Dimensões (FD Addons)"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E7E5FCAD7339079"]
+			description: [
+				"Base: Farm & Charm fornece Stove, Cooking Pot, Roaster e Mincer usados pelos addons."
+				"Expansão: Bakery (pães, tortas, doces) e Candlelight (jantares elegantes, mesas, máquinas de escrever decorativas)."
+				"Dica: coloque Silos para armazenar grandes colheitas rústicas!"
+			]
+			icon: { id: "farm_and_charm:cooking_pot" }
+			id: "1168C516CD2491CB"
+			optional: true
+			rewards: [
+				{
+					id: "143AF65596863956"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Padaria e restaurante completo"
+			tasks: [
+				{
+					id: "28C9F16066C1608A"
+					item: { count: 1, id: "farm_and_charm:cooking_pot" }
+					type: "item"
+				}
+				{
+					id: "1ABC2A6123A82C2C"
+					item: { count: 1, id: "bakery:baker_station" }
+					type: "item"
+				}
+				{
+					id: "29B6F7CF07EA3359"
+					item: { count: 1, id: "candlelight:cooking_pan" }
+					type: "item"
+				}
+			]
+			title: "Let's Do: Farm & Charm, Bakery & Candlelight"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1168C516CD2491CB"]
+			description: [
+				"O que adicionam: barris de vinho/cerveja, fogão de montanha, queijos do Meadow e chás relaxantes com buffs."
+				"Dica: excelente temática para tavernas em vilas ou colônias do MineColonies!"
+				"Verificação: confira cada receita filtrando o @namespace no JEI."
+			]
+			icon: { id: "brewery:wooden_brewingstation" }
+			id: "2624E08CFBAEBE24"
+			optional: true
+			rewards: [
+				{
+					id: "7DB39090695F55E8"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Vinícola, queijaria, chás e cervejaria"
+			tasks: [
+				{
+					id: "53C136CCA2FBCA8A"
+					item: { count: 1, id: "brewery:wooden_brewingstation" }
+					type: "item"
+				}
+			]
+			title: "Let's Do: Vinery, Meadow, HerbalBrews & Brewery"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2624E08CFBAEBE24"]
+			description: [
+				"Uso: Beachparty traz cadeiras, rádio e bar de praia; Camping traz barracas, sacos de dormir coloridos, grill e mochilas."
+				"Dica: ótimo kit de viagem para descansar longe da base sem alterar seu spawn definitivo!"
+				"Próximo passo: automatize fazendas com Create Harvester ou Garden Cloche (IE)!"
+			]
+			icon: { id: "camping:grill" }
+			id: "16365254A73E6A3D"
+			optional: true
+			rewards: [
+				{
+					id: "38DD38551CD94C0F"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Praia, barracas e expedições"
+			tasks: [
+				{
+					id: "5DA2C6E5128B3E54"
+					item: { count: 1, id: "camping:grill" }
+					type: "item"
+				}
+				{
+					id: "2446B5B61A0AF4D2"
+					item: { count: 1, id: "beachparty:beach_chair" }
+					type: "item"
+				}
+			]
+			title: "Let's Do: Beachparty & Camping"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Serene Seasons, Farmer's Delight + Addons e toda a coleção Let's Do"]
+	title: "Agricultura, Estações & Culinária (Guia Completo)"
+}

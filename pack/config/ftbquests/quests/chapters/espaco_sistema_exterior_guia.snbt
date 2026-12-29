@@ -1,0 +1,482 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "espaco_sistema_exterior_guia"
+	group: "5A31534C146836A1"
+	icon: { id: "adastraplanets:tier_10_rocket" }
+	id: "4403E7B86111B787"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional/Era VIII+] Objetivo: explorar todos os mundos externos adicionados por Ad Astra e Ad Astra: Planets."
+				"Preparação: use Jet Suit, Cryo Fuel, Quantum Entangloporter/Tesseract e Waystones em cada base!"
+				"Nota: cada planeta possui gravidade, oxigênio e temperatura próprios — sempre cheque com o TI-69."
+			]
+			icon: { id: "ad_astra:glacio_globe" }
+			id: "10E474E9B68DE617"
+			optional: true
+			rewards: [
+				{
+					id: "155BD850E0AD52DF"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Ad Astra + Ad Astra: Planets (Tiers 4–10)"
+			tasks: [
+				{
+					id: "5C3FD278E5E1EDC8"
+					title: "[Checklist manual] Preparei Jet Suit, Cryo Fuel e Waystones para o espaço profundo."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Sistema Solar Exterior"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["10E474E9B68DE617"]
+			description: [
+				"Riscos: frio severo e terreno acidentado. Vantagem: atmosfera respirável! Excelente para grande colônia industrial espacial."
+				"Dica: Glacio oferece ótima geração de minérios básicos e gelo para Cryo Fuel."
+				"Próximo passo: fabrique foguetes Tiers 5–10 (Ad Astra: Planets) para chegar aos gigantes gasosos."
+			]
+			icon: { id: "ad_astra:glacio_globe" }
+			id: "227A316A7F067DBC"
+			optional: true
+			rewards: [
+				{
+					id: "37C73E36A32056DB"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Frio extremo e bons recursos"
+			tasks: [
+				{
+					id: "57B66B7BE464B5E0"
+					dimension: "ad_astra:glacio"
+					title: "Pousar em Glacio"
+					type: "dimension"
+				}
+			]
+			title: "Glacio · Mundo Gelado (Tier 4)"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["227A316A7F067DBC"]
+			description: [
+				"Como montar: construa na NASA Workbench usando ligas avançadas e Cryo Fuel."
+				"Verificação: abasteça completamente antes de decolar e leve um Launch Pad extra!"
+				"Dica: use FTB Chunks para proteger sua base de pouso."
+			]
+			icon: { id: "adastraplanets:tier_5_rocket" }
+			id: "5DB8CABB1738F1E1"
+			optional: true
+			rewards: [
+				{
+					id: "2964AAB00C916107"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rumo a Júpiter e suas luas"
+			tasks: [
+				{
+					id: "3A9A52D3F0F7E963"
+					item: { count: 1, id: "adastraplanets:tier_5_rocket" }
+					type: "item"
+				}
+				{
+					id: "21C0410E7DAD7BB9"
+					item: { count: 1, id: "adastraplanets:tier_6_rocket" }
+					type: "item"
+				}
+			]
+			title: "Foguetes Tiers 5–6 (Ad Astra: Planets)"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5DB8CABB1738F1E1"]
+			description: [
+				"Riscos: gravidade quase nula — cuidado ao pular sem Jet Suit!"
+				"Uso: ótimos pontos intermediários para antenas, estações de energia ou depósitos orbitais."
+				"Dica: marque sempre com Waystone para não perder a coordenada."
+			]
+			icon: { id: "ad_astra:ostrum_ingot" }
+			id: "33C3E4716B6A8240"
+			optional: true
+			rewards: [
+				{
+					id: "212DBA8AD9D4CFB7"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Postos avançados de baixa gravidade"
+			tasks: [
+				{
+					id: "180ACD3CFCEA3558"
+					dimension: "adastraplanets:phobos"
+					title: "Visitar Fobos"
+					type: "dimension"
+				}
+			]
+			title: "Fobos & Deimos (Luas de Marte)"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["33C3E4716B6A8240"]
+			description: [
+				"Riscos: ausência de atmosfera e superfície esburacada."
+				"Dica: ótimo cenário para uma base secreta ou depósito de combustíveis."
+				"Próximo passo: siga para o sistema de Júpiter!"
+			]
+			icon: { id: "ad_astra:ostrum_ingot" }
+			id: "4EBDB348C6A7C163"
+			optional: true
+			rewards: [
+				{
+					id: "331FDF82D1099C79"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Segunda lua marciana"
+			tasks: [
+				{
+					id: "3798E65EE26A078F"
+					dimension: "adastraplanets:deimos"
+					title: "Visitar Deimos"
+					type: "dimension"
+				}
+			]
+			title: "Deimos · Satélite de Marte"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4EBDB348C6A7C163"]
+			description: [
+				"Riscos: calor/lava em Io e tempestades atmosféricas em Júpiter — mantenha Jet Suit carregado!"
+				"Dica: leve escadas/blocos resistentes e evite parar sobre lagos de magma."
+				"Próximo passo: explore as luas geladas Europa, Ganimedes e Calisto."
+			]
+			icon: { id: "ad_astra:calorite_ingot" }
+			id: "12A5177C13747B62"
+			optional: true
+			rewards: [
+				{
+					id: "20C39F5849C038FA"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mundo vulcânico e alta gravidade"
+			tasks: [
+				{
+					id: "28DCA7706D461461"
+					dimension: "adastraplanets:io"
+					title: "Pousar em Io (Júpiter)"
+					type: "dimension"
+				}
+			]
+			title: "Júpiter & Io"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["12A5177C13747B62"]
+			description: [
+				"Riscos: frio extremo e escuridão — leve boa iluminação (Simply Light / lanternas)."
+				"Uso: excelente local para colônia científica e extração de gelo."
+				"Dica: construa cabines seladas logo após pousar."
+			]
+			icon: { id: "minecraft:blue_ice" }
+			id: "2B6570C7F18A9570"
+			optional: true
+			rewards: [
+				{
+					id: "73B9AC80496DC92B"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gelo e mistério abissal"
+			tasks: [
+				{
+					id: "1D5E31C995C361E6"
+					dimension: "adastraplanets:europa"
+					title: "Pousar em Europa"
+					type: "dimension"
+				}
+			]
+			title: "Europa (Lua Gelada de Júpiter)"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2B6570C7F18A9570"]
+			description: [
+				"Riscos: frio, vácuo e longas planícies — use Rover ou Jet Suit."
+				"Objetivo: completar sua cartografia do sistema joviano."
+				"Próximo passo: suba para Saturno e suas famosas luas!"
+			]
+			icon: { id: "minecraft:packed_ice" }
+			id: "653CEE96518AF98C"
+			optional: true
+			rewards: [
+				{
+					id: "20F1C782BF6B39A9"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "As maiores luas jovianas"
+			tasks: [
+				{
+					id: "60461E32587775FE"
+					dimension: "adastraplanets:ganymede"
+					title: "Pousar em Ganimedes"
+					type: "dimension"
+				}
+			]
+			title: "Ganimedes & Calisto"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["653CEE96518AF98C"]
+			description: [
+				"Dica: leve sempre peças de reposição e comida na mochila com Feeding Upgrade."
+				"Verificação: confira no TI-69 se há oxigênio antes de tirar o capacete."
+				"Próximo passo: fabrique foguete Tier 7–8 para Saturno."
+			]
+			icon: { id: "minecraft:cobblestone" }
+			id: "2F0ACD3D714DC5D5"
+			optional: true
+			rewards: [
+				{
+					id: "28501CCDF3C842DB"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fronteira rochosa de Júpiter"
+			tasks: [
+				{
+					id: "3AD2B22EBC1BE182"
+					dimension: "adastraplanets:callisto"
+					title: "Pousar em Calisto"
+					type: "dimension"
+				}
+			]
+			title: "Calisto"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2F0ACD3D714DC5D5"]
+			description: [
+				"Riscos: temperatura negativa intensa e neblina espessa em Titã."
+				"Uso: uma das localizações mais fotogênicas do pack — leve sua câmera do Exposure!"
+				"Próximo passo: visite Encélado, Reia e Jápeto."
+			]
+			icon: { id: "exposure:camera" }
+			id: "266906DED2619067"
+			optional: true
+			rewards: [
+				{
+					id: "496A37BEB41F3897"
+					xp: 130
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Expedição ao gigante dos anéis"
+			tasks: [
+				{
+					id: "5E57F16525BC4BDE"
+					dimension: "adastraplanets:titan"
+					title: "Pousar em Titã (Saturno)"
+					type: "dimension"
+				}
+			]
+			title: "Saturno & Titã"
+			x: 0.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["266906DED2619067"]
+			description: [
+				"Objetivo: mapear os satélites gelados do sistema de Saturno."
+				"Dica: deixe uma foto de cada lua no seu álbum da base!"
+				"Próximo passo: siga para Urano (Miranda, Titânia, Oberon)."
+			]
+			icon: { id: "minecraft:snow_block" }
+			id: "304D8EA17CA82E0E"
+			optional: true
+			rewards: [
+				{
+					id: "2814515A965EC95C"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Luas geladas de Saturno"
+			tasks: [
+				{
+					id: "70A1156782782B50"
+					dimension: "adastraplanets:enceladus"
+					title: "Pousar em Encélado"
+					type: "dimension"
+				}
+			]
+			title: "Encélado, Reia & Jápeto"
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["304D8EA17CA82E0E"]
+			description: [
+				"Riscos: escuridão e frio extremo. Mantenha energia do traje acima de 50%."
+				"Dica: leve um módulo de recarga portátil ou Flux Point + bateria!"
+				"Próximo passo: Netuno e Tritão."
+			]
+			icon: { id: "adastraplanets:tier_8_rocket" }
+			id: "330071D8EAA250CC"
+			optional: true
+			rewards: [
+				{
+					id: "7D3656D7EF272003"
+					xp: 135
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gelo distante (Tier 8–9)"
+			tasks: [
+				{
+					id: "7490882C5E0712B1"
+					dimension: "adastraplanets:miranda"
+					title: "Pousar em Miranda (Urano)"
+					type: "dimension"
+				}
+			]
+			title: "Urano · Miranda, Titânia & Oberon"
+			x: 2.4d
+			y: 3.8d
+		}
+		{
+			dependencies: ["330071D8EAA250CC"]
+			description: [
+				"Riscos: tempestades criogênicas e gravidade reduzida em Tritão."
+				"Uso: excelente desafio de engenharia para postos avançados remotos."
+				"Próximo passo: Plutão/Caronte e Éris/Disnomia!"
+			]
+			icon: { id: "adastraplanets:tier_9_rocket" }
+			id: "6B95E943E6B96C7F"
+			optional: true
+			rewards: [
+				{
+					id: "50C6EF45785C70C6"
+					xp: 140
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Beira do sistema solar"
+			tasks: [
+				{
+					id: "11A197C38E8C3FE6"
+					dimension: "adastraplanets:triton"
+					title: "Pousar em Tritão (Netuno)"
+					type: "dimension"
+				}
+			]
+			title: "Netuno & Tritão"
+			x: 4.8d
+			y: 3.8d
+		}
+		{
+			dependencies: ["6B95E943E6B96C7F"]
+			description: [
+				"Objetivo supremo espacial: pousar na fronteira congelada mais distante do pack!"
+				"Equipamento: use o Tier 10 Rocket (adastraplanets:tier_10_rocket) e traje completo recarregado."
+				"Parabéns ao explorar o sistema solar inteiro!"
+			]
+			icon: { id: "adastraplanets:tier_10_rocket" }
+			id: "173F8730064BA7DA"
+			optional: true
+			rewards: [
+				{
+					id: "27E71E642F8F2922"
+					xp: 180
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Os confins do cosmos (Tier 10)"
+			tasks: [
+				{
+					id: "1D0338548E5E6180"
+					dimension: "adastraplanets:pluto"
+					title: "Pousar em Plutão"
+					type: "dimension"
+				}
+			]
+			title: "Plutão, Caronte, Éris & Disnomia"
+			x: 7.2d
+			y: 3.8d
+		}
+		{
+			dependencies: ["173F8730064BA7DA"]
+			description: [
+				"Riscos: frio máximo e distância recorde."
+				"Dica: plante uma bandeira ou marco com placa e tire uma foto com Exposure!"
+				"Lembrete: 100% opcional — você não precisa disso para concluir a Era X."
+			]
+			icon: { id: "adastraplanets:tier_10_rocket" }
+			id: "7074CC1D59863AFE"
+			optional: true
+			rewards: [
+				{
+					id: "5CBFB52AE00FAA57"
+					xp: 200
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Último posto fora do cinturão"
+			tasks: [
+				{
+					id: "4CB287DD8789C447"
+					dimension: "adastraplanets:eris"
+					title: "Pousar em Éris"
+					type: "dimension"
+				}
+			]
+			title: "Fronteira Final: Éris & Disnomia"
+			x: 9.6d
+			y: 3.8d
+		}
+	]
+	subtitle: ["Júpiter, Saturno, Urano, Netuno, Plutão, Éris e suas luas (IDs reais verificados)"]
+	title: "Espaço · Glacio & Sistema Solar Exterior (Planets)"
+}

@@ -12,6 +12,20 @@
   "items": [
     "ascension:industrial_controller",
     "projecte:transmutation_table",
-    "projecte:transmutation_tablet"
+    "projecte:transmutation_tablet",
+    "entangled:block",
+    "tesseract:tesseract",
+    "quarryplus:quarry",
+    "rftoolsutility:matter_transmitter",
+    "rftoolsutility:matter_receiver",
+    "justdirethings:celestigem",
+    "everyminingdimension:teleport_overworld_mining_dimension",
+    "everyminingdimension:teleport_nether_mining_dimension",
+    "everyminingdimension:teleport_end_mining_dimension",
+    "botania:terrasteel_ingot",
+    "botania:alfheim_portal",
+    "reliquary:alkahestry_tome",
+    "undergarden:forgotten_ingot",
+    "deep_aether:stratus_ingot"
   ]
 }

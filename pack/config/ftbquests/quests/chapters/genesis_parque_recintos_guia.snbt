@@ -1,0 +1,224 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "genesis_parque_recintos_guia"
+	group: "292D530A162DABE7"
+	icon: { id: "jurassicreborn:feeder" }
+	id: "29F00B17184413F3"
+	order_index: 1
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional/Megaprojeto] Objetivo: transformar suas criaturas criadas em um complexo seguro e visitável."
+				"Estrutura sugerida: Laboratório Central → Quarentena → Herbívoros → Carnívoros → Aquário → Aviário → Safári/Monotrilho!"
+				"Dica: combine MFFS (Era VI) para barreiras de energia invisíveis em recintos de predadores!"
+			]
+			icon: { id: "jurassicreborn:attraction_sign_safari_tour" }
+			id: "7CB5241771CB8701"
+			optional: true
+			rewards: [
+				{
+					id: "122B104540222DE2"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Identidade própria, sem copiar franquias!"
+			tasks: [
+				{
+					id: "2A7C9BC6734063E8"
+					title: "[Checklist manual] Desenhei o mapa básico do meu parque Genesis original."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Construa Seu Parque Original"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB5241771CB8701"]
+			description: [
+				"Como usar: coloque o Feeder (jurassicreborn:feeder) dentro de cada recinto e abasteça com plantas ou carne conforme a dieta!"
+				"Automação: ligue um Functional Storage ou esteira Create/LaserIO para manter comida sempre cheia."
+				"Erro comum: colocar carne em recinto de herbívoro (ou vice-versa) e deixar os animais com fome."
+			]
+			icon: { id: "jurassicreborn:feeder" }
+			id: "6DB3FDBA9B8D03C6"
+			optional: true
+			rewards: [
+				{
+					id: "4150DD4DDC81CE17"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Herbívoros vs Carnívoros"
+			tasks: [
+				{
+					id: "539C91EA2E510BE2"
+					item: { count: 1, id: "jurassicreborn:feeder" }
+					type: "item"
+				}
+			]
+			title: "Feeders · Alimentação Automática"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DB3FDBA9B8D03C6"]
+			description: [
+				"Materiais: combine blocos reforçados (SecurityCraft), vidros grossos, Bar Panels (Decorative Blocks Reborn) e MFFS!"
+				"Dica: sempre use portas duplas (antecâmara / airlock) na entrada de recintos de predadores grandes."
+				"Verificação: confira se nenhuma árvore encosta na cerca permitindo escalada ou salto."
+			]
+			icon: { id: "decorative_blocks:bar_panel" }
+			id: "108D25365E05BF81"
+			optional: true
+			rewards: [
+				{
+					id: "7C00CF8EF3591050"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Evite fugas catastróficas"
+			tasks: [
+				{
+					id: "2B8DE327F1970D41"
+					item: { count: 1, id: "decorative_blocks:bar_panel" }
+					type: "item"
+				}
+			]
+			title: "Cercas, Portões & Contenção"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["108D25365E05BF81"]
+			description: [
+				"Sugestão: use biomas verdes, lagos rasos, samambaias e placas Gold Plaque (Supplementaries²) identificando cada espécie."
+				"Dica: deixe passarelas elevadas para observação segura dos visitantes!"
+				"Próximo passo: planeje o recinto de carnívoros isolado e com torre de vigilância."
+			]
+			icon: { id: "suppsquared:gold_plaque" }
+			id: "16CAF6E3231F8760"
+			optional: true
+			rewards: [
+				{
+					id: "3DDEFC669985070D"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ambientes vivos e amplos"
+			tasks: [
+				{
+					id: "1312FB3A3BB71E5E"
+					item: { count: 1, id: "suppsquared:gold_plaque" }
+					type: "item"
+				}
+			]
+			title: "Recinto de Herbívoros & Paisagismo"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["16CAF6E3231F8760"]
+			description: [
+				"Sugestão: tanque profundo de vidro conectado, iluminação submarina (Simply Light / lanternas) e passarela submersa!"
+				"Dica: combine espécies do Jurassic Reborn com fauna decorativa do Hybrid Aquatic."
+				"Verificação: confirme que não há blocos vazando água na área de observação."
+			]
+			icon: { id: "simplylight:illuminant_block" }
+			id: "3845409A177DF7F2"
+			optional: true
+			rewards: [
+				{
+					id: "636B353D1A92F198"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Criaturas aquáticas pré-históricas"
+			tasks: [
+				{
+					id: "1665D60BD4AA3890"
+					title: "[Checklist manual] Projetei ou construí a área aquática/lagoa do parque."
+					type: "checkmark"
+				}
+			]
+			title: "Aquário Marinho & Lagoa"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["3845409A177DF7F2"]
+			description: [
+				"Sugestão: construa uma cúpula envidraçada alta usando FramedBlocks/Chipped e um posto veterinário próximo para quarentena."
+				"Dica: luz natural e vegetação aérea deixam o aviário incrível nas fotos do Exposure!"
+				"Próximo passo: adicione uma sala de controle e um passeio de trem ou carro Offroad!"
+			]
+			icon: { id: "framedblocks:framed_cube" }
+			id: "1D6088F036C95B66"
+			optional: true
+			rewards: [
+				{
+					id: "215C2EA463E2E773"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cúpula alta + tratamento"
+			tasks: [
+				{
+					id: "33828E660BE96914"
+					title: "[Checklist manual] Planejei o aviário e/ou ala veterinária/quarentena."
+					type: "checkmark"
+				}
+			]
+			title: "Aviário & Centro Veterinário"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1D6088F036C95B66"]
+			description: [
+				"Ideia: use computadores/monitores do CC: Tweaked para exibir status de portões, energia, alarmes e luzes de emergência!"
+				"Transporte: monte um monotrilho Create Trains ou um veículo de safári Offroad para percorrer o parque com os amigos!"
+				"Parabéns — tire uma foto com Exposure e compartilhe sua obra!"
+			]
+			icon: { id: "computercraft:monitor_advanced" }
+			id: "3402CFBC33D2467B"
+			optional: true
+			rewards: [
+				{
+					id: "3A081CF1907EA816"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Tecnologia encontrando paleontologia"
+			tasks: [
+				{
+					id: "16DED93753E88768"
+					title: "[Checklist manual] Integrei iluminação/alarme, sala de controle ou rota de safári no parque."
+					type: "checkmark"
+				}
+			]
+			title: "Sala de Controle (CC: Tweaked) & Safári"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Alimentação, contenção, segurança, CC: Tweaked e arquitetura de parque original"]
+	title: "Projeto Genesis · Recintos, Aquário, Aviário & Safári"
+}

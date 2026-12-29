@@ -1,0 +1,264 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "mi_multiblocos_endgame"
+	group: "113CF6BCDD285672"
+	icon: { id: "modern_industrialization:electric_blast_furnace" }
+	id: "18A9DF2273D9E2ED"
+	order_index: 12
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: dominar os grandes multiblocos de refino, fissão e Extended Industrialization."
+				"Dica: cada multibloco do MI mostra exatamente onde falta bloco usando o projetor embutido na GUI!"
+				"Nota: use o Almost Unified para garantir compatibilidade entre placas/lingotes MI, IE e Mekanism."
+			]
+			icon: { id: "modern_industrialization:electric_blast_furnace" }
+			id: "29F6490C63C01666"
+			optional: true
+			rewards: [
+				{
+					id: "19FB245E8F7CC882"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Multiblocos, química e alta tensão"
+			tasks: [
+				{
+					id: "27346C4ECF19403D"
+					title: "[Checklist manual] Sei visualizar o esquema 3D de multiblocos dentro da GUI do MI."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Indústria Pesada MI"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["29F6490C63C01666"]
+			description: [
+				"Como montar: estrutura com heatproof machine casing + bobinas (Cupronickel → Kanthal) + Input/Output/Energy Hatches."
+				"Por quê: produz aço rápido, alumínio, titânio e ligas de alta temperatura."
+				"Erro comum: colocar energia insuficiente — o EBF perde progresso se ficar sem EU!"
+			]
+			icon: { id: "modern_industrialization:electric_blast_furnace" }
+			id: "4200D5B841EDC6AD"
+			optional: true
+			rewards: [
+				{
+					id: "15FDF875DDAA16EC"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ligas quentes e metais avançados"
+			tasks: [
+				{
+					id: "6E5AF4FE16C0639F"
+					item: { count: 1, id: "modern_industrialization:electric_blast_furnace" }
+					type: "item"
+				}
+			]
+			title: "Electric Blast Furnace (EBF)"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4200D5B841EDC6AD"]
+			description: [
+				"Fluxo: Oil Drilling Rig extrai óleo cru → Distillation Tower fraciona em Naphtha, Sulfuric Light/Heavy Fuel e gás."
+				"Por quê: abastece geradores EV/Diesel, plásticos, borrachas e componentes eletrônicos avançados."
+				"Dica: lembre-se de conectar saída separada para cada camada de fluido da torre."
+			]
+			icon: { id: "modern_industrialization:oil_drilling_rig" }
+			id: "537B74B9CBE8BC93"
+			optional: true
+			rewards: [
+				{
+					id: "596E135124389181"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Petroquímica completa MI"
+			tasks: [
+				{
+					id: "4D144142DF491055"
+					item: { count: 1, id: "modern_industrialization:oil_drilling_rig" }
+					type: "item"
+				}
+				{
+					id: "480ECB2F507BD171"
+					item: { count: 1, id: "modern_industrialization:distillation_tower" }
+					type: "item"
+				}
+			]
+			title: "Oil Drilling Rig & Distillation Tower"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["537B74B9CBE8BC93"]
+			description: [
+				"O que fazem: Electric Quarry minera por drills; Vacuum Freezer resfria lingotes quentes; Implosion Compressor cria gemas/ligas com TNT industrial."
+				"Dica: alimente com EV Diesel Generator ou Large Steam Turbine para operação contínua."
+				"Próximo passo: escale com Extended Industrialization!"
+			]
+			icon: { id: "modern_industrialization:electric_quarry" }
+			id: "202077F37FA375F9"
+			optional: true
+			rewards: [
+				{
+					id: "6D45B37DBC65A002"
+					xp: 105
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Produção industrial de elite"
+			tasks: [
+				{
+					id: "72769A26FDCF54FC"
+					item: { count: 1, id: "modern_industrialization:electric_quarry" }
+					type: "item"
+				}
+				{
+					id: "2D0C522253D8D528"
+					item: { count: 1, id: "modern_industrialization:vacuum_freezer" }
+					type: "item"
+				}
+				{
+					id: "4BADC64B3A7EC86F"
+					item: { count: 1, id: "modern_industrialization:implosion_compressor" }
+					type: "item"
+				}
+			]
+			title: "Electric Quarry, Freezer & Implosion"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["202077F37FA375F9"]
+			description: [
+				"O que adiciona: Large Electric Macerator/Smelter, Electric Farmer, Solar Boiler, Tesla Tower e Processing Array!"
+				"Por quê: o Processing Array empacota dezenas de cópias da mesma máquina num único multibloco sem lag!"
+				"Dica: excelente para otimizar TPS no late-game."
+			]
+			icon: { id: "extended_industrialization:processing_array" }
+			id: "30C1CAA579D3E506"
+			optional: true
+			rewards: [
+				{
+					id: "50BD4F2481711EB6"
+					xp: 105
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Processing Array & Máquinas Largas"
+			tasks: [
+				{
+					id: "2A67362B4EC12962"
+					item: { count: 1, id: "extended_industrialization:processing_array" }
+					type: "item"
+				}
+				{
+					id: "3D8AC71E004A9C97"
+					item: { count: 1, id: "extended_industrialization:large_electric_macerator" }
+					type: "item"
+				}
+				{
+					id: "10078193F6DC9B2D"
+					item: { count: 1, id: "extended_industrialization:tesla_tower" }
+					type: "item"
+				}
+			]
+			title: "Extended Industrialization"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["30C1CAA579D3E506"]
+			description: [
+				"Como montar: grade de Nuclear Casing + Hatches de combustível/água; controle calor e neutrões com placas de grafite/controle."
+				"Recompensa: produz materiais nucleares, vapor para Large Steam Turbine e prepara o Fusion Reactor."
+				"Cuidado: confira simulações no JEI/wiki interna antes de inserir combustível de alta densidade."
+			]
+			icon: { id: "modern_industrialization:nuclear_reactor" }
+			id: "252364DE49D35655"
+			optional: true
+			rewards: [
+				{
+					id: "5B37337FE06BBAD6"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Energia maciça em larga escala"
+			tasks: [
+				{
+					id: "425F099A4E49640A"
+					item: { count: 1, id: "modern_industrialization:nuclear_reactor" }
+					type: "item"
+				}
+				{
+					id: "72B2C0A7F74C149B"
+					item: { count: 1, id: "modern_industrialization:large_steam_turbine" }
+					type: "item"
+				}
+				{
+					id: "62D4AF293B343B0A"
+					item: { count: 1, id: "modern_industrialization:fusion_reactor" }
+					type: "item"
+				}
+			]
+			title: "Reator Nuclear & Fusão MI"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["252364DE49D35655"]
+			description: [
+				"O que são: equipamentos quânticos de altíssima proteção e Replicator industrial (quando liberado nas eras avançadas)."
+				"Lembrete: 100% opcional para a campanha — ótimo desafio paralelo de engenharia."
+				"Verificação: confira custos no JEI e automatize cada peça no AE2/RS."
+			]
+			icon: { id: "modern_industrialization:quantum_helmet" }
+			id: "1CC3CBABC48849B8"
+			optional: true
+			rewards: [
+				{
+					id: "2EC66314903CD1D0"
+					xp: 130
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "O topo da árvore MI"
+			tasks: [
+				{
+					id: "39FE2DBB75B85F70"
+					item: { count: 1, id: "modern_industrialization:quantum_helmet" }
+					type: "item"
+				}
+				{
+					id: "211DDC56181CCEC3"
+					item: { count: 1, id: "modern_industrialization:replicator" }
+					type: "item"
+				}
+			]
+			title: "Quantum Armor & Replicator"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["EBF, Distillation Tower, Petroquímica, Extended MI, Reator Nuclear e Quantum"]
+	title: "Modern & Extended Industrialization · Multiblocos & Endgame"
+}

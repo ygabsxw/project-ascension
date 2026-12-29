@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest",
+    "minecraft:taiga",
+    "minecraft:plains",
+    "regions_unexplored:autumnal_maple_forest",
+    "regions_unexplored:deciduous_forest",
+    "regions_unexplored:maple_forest",
+    "regions_unexplored:boreal_taiga"
+  ]
+}

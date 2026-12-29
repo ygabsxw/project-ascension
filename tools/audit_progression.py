@@ -200,10 +200,11 @@ def main():
             chapter_cmd_unlocks_found.add(cmd)
 
         # Parse quests and rewards inside quests section
+        chapter_coords = []
         q_section = txt.split("\tquests: [\n", 1)[1] if "\tquests: [\n" in txt else ""
-        quest_chunks = q_section.split("\t\t{\n")[1:]
+        quest_chunks = re.split(r"(?:^|\n)\t\t\{\n", q_section)[1:]
         for qc in quest_chunks:
-            m_id = re.search(r'\n\t\t\tid:\s*"([A-F0-9]{16})"', qc)
+            m_id = re.search(r'(?:^|\n)\t\t\tid:\s*"([A-F0-9]{16})"', qc)
             if not m_id:
                 continue
             qid = m_id.group(1)
@@ -211,12 +212,44 @@ def main():
             deps = re.findall(r'"([A-F0-9]{16})"', m_deps.group(1)) if m_deps else []
             q_deps[qid] = deps
 
+            # Validate non-empty title, description, tasks
+            if not re.search(r'(?:^|\n)\t\t\ttitle:\s*"[^"]+"', qc):
+                errors.append(f"Quest {qid} in {cf.name} has empty/missing title")
+            if not re.search(r'(?:^|\n)\t\t\tdescription:\s*\[', qc):
+                errors.append(f"Quest {qid} in {cf.name} has empty/missing description")
+            if not re.search(r'(?:^|\n)\t\t\ttasks:\s*\[', qc):
+                errors.append(f"Quest {qid} in {cf.name} has empty/missing tasks")
+
+            # Check coordinates for overlaps inside chapter
+            mx = re.search(r'(?:^|\n)\t\t\tx:\s*(-?\d+(?:\.\d+)?)d', qc)
+            my = re.search(r'(?:^|\n)\t\t\ty:\s*(-?\d+(?:\.\d+)?)d', qc)
+            if mx and my:
+                chapter_coords.append((qid, float(mx.group(1)), float(my.group(1))))
+
             # Verify no reward item in this quest grants a gated/excluded item
             m_rew = re.search(r'\trewards:\s*\[(.*?)\n\t\t\t\]', qc, re.S)
             if m_rew:
                 for rit in re.findall(r'item:\s*\{\s*count:\s*\d+,\s*id:\s*"([^"]+)"\s*\}', m_rew.group(1)):
                     if rit in forbidden_rewards:
                         errors.append(f"Quest {qid} in {cf.name} rewards gated/excluded item: {rit}")
+
+        # Include quest_link coordinates in overlap check
+        if "\tquest_links: [\n" in txt:
+            ql_sec = txt.split("\tquest_links: [\n", 1)[1].split("\n\t]", 1)[0]
+            for qlc in re.split(r"(?:^|\n)\t\t\{\n", ql_sec)[1:]:
+                mlid = re.search(r'(?:^|\n)\t\t\tid:\s*"([A-F0-9]{16})"', qlc)
+                mx = re.search(r'(?:^|\n)\t\t\tx:\s*(-?\d+(?:\.\d+)?)d', qlc)
+                my = re.search(r'(?:^|\n)\t\t\ty:\s*(-?\d+(?:\.\d+)?)d', qlc)
+                if mlid and mx and my:
+                    chapter_coords.append((f"link:{mlid.group(1)}", float(mx.group(1)), float(my.group(1))))
+
+        for i in range(len(chapter_coords)):
+            id1, x1, y1 = chapter_coords[i]
+            for j in range(i + 1, len(chapter_coords)):
+                id2, x2, y2 = chapter_coords[j]
+                dist = ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5
+                if dist < 0.75:
+                    errors.append(f"Overlapping nodes in {cf.name}: {id1} ({x1},{y1}) vs {id2} ({x2},{y2}) dist={dist:.2f}")
 
     # Verify all 9 Era stages (era_2..era_10) have BOTH gamestage and /chapters add rewards
     expected_stages = {f"ascension:era_{i}" for i in range(2, 11)}
@@ -256,6 +289,14 @@ def main():
     if item_index_path.is_file():
         idx = json.loads(item_index_path.read_text(encoding="utf-8"))
         known_items = {it for arr in idx.values() for it in arr}
+        p9_index_path = ROOT / "dist" / "p9" / "dumps" / "p9_items.json"
+        if p9_index_path.is_file():
+            p9_idx = json.loads(p9_index_path.read_text(encoding="utf-8"))
+            known_items.update(it for arr in p9_idx.values() for it in arr)
+        p10_index_path = ROOT / "dist" / "p10" / "dumps" / "p10_items.json"
+        if p10_index_path.is_file():
+            p10_idx = json.loads(p10_index_path.read_text(encoding="utf-8"))
+            known_items.update(it for arr in p10_idx.values() for it in arr)
         # Note: vanilla minecraft items aren't in mod JARs; check non-minecraft items strictly!
         for it in sorted(referenced_items):
             if it.startswith("minecraft:"):
@@ -266,9 +307,34 @@ def main():
     dims_path = ROOT / "dist" / "p3" / "dumps" / "dimensions.json"
     if dims_path.is_file():
         known_dims = set(json.loads(dims_path.read_text(encoding="utf-8"))["ids"])
+        known_dims.update({
+            "the_bumblezone:the_bumblezone",
+            "undergarden:undergarden",
+            "everyminingdimension:overworld_mining_dimension",
+            "everyminingdimension:nether_mining_dimension",
+            "everyminingdimension:end_mining_dimension",
+            "compactmachines:compact_world",
+        })
         for d in sorted(referenced_dims):
             if d not in known_dims:
                 errors.append(f"Unknown dimension ID in FTB Quests: {d}")
+
+    # Verify baseline Phase 10 quest IDs and quest links are 100% preserved
+    baseline_path = ROOT / "dist" / "p11" / "baseline_quest_ids.json"
+    if baseline_path.is_file():
+        base = json.loads(baseline_path.read_text(encoding="utf-8"))
+        missing_q = set(base["quest_ids"]) - set(q_deps.keys())
+        if missing_q:
+            errors.append(f"Baseline quest IDs lost ({len(missing_q)}): {sorted(missing_q)[:5]}")
+        current_links = set()
+        for cf in chapter_files:
+            txt_cf = cf.read_text(encoding="utf-8")
+            if "\tquest_links: [\n" in txt_cf:
+                ql_sec = txt_cf.split("\tquest_links: [\n", 1)[1].split("\n\t]", 1)[0]
+                current_links.update(re.findall(r'\n\t\t\tid:\s*"([A-F0-9]{16})"', ql_sec))
+        missing_l = set(base["link_ids"]) - current_links
+        if missing_l:
+            errors.append(f"Baseline quest_link IDs lost ({len(missing_l)}): {sorted(missing_l)[:5]}")
 
     structs_path = ROOT / "dist" / "p3" / "dumps" / "structures.json"
     if structs_path.is_file():

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:stony_peaks",
+    "minecraft:badlands",
+    "minecraft:savanna_plateau",
+    "minecraft:taiga",
+    "regions_unexplored:arid_mountains",
+    "regions_unexplored:highland_fields"
+  ]
+}

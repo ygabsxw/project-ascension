@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:submerged_atlantis_district",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 76,
+    "separation": 34,
+    "salt": 120301
+  }
+}

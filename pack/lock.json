@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Project Ascension",
-  "version": "0.8.0-core",
-  "summary": "Project Ascension 0.8.0 — dez eras, 185 missões PT-BR e duas rotas finais.",
+  "version": "0.9.0-core",
+  "summary": "Project Ascension 0.9.0 — estruturas, exploração e oficina de veículos.",
   "platform": {
     "minecraft": "1.21.1",
     "loader": "neoforge",
@@ -7026,6 +7026,3238 @@
       ],
       "channel": "release",
       "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "qDJXZJTz",
+      "version_id": "EmJ97umJ",
+      "version": "1.21.1-1.4.3",
+      "file_id": "ae1a2a65",
+      "filename": "mekmm-1.21.1-1.4.3.jar",
+      "url": "https://cdn.modrinth.com/data/qDJXZJTz/versions/EmJ97umJ/mekmm-1.21.1-1.4.3.jar",
+      "size": 3677829,
+      "hashes": {
+        "sha1": "ae1a2a65c5c844b28ac983ed16d4f8c3427d597a",
+        "sha512": "803695e7b941ddd191da2012a489245503ad0b5471bd3ef345bc2a24a4c0bc402c803446a293b265f55c7a1497a0a4496049302b0da75eab643584d680de2530"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "Ce6I4WUE",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "IiATswDj",
+      "version_id": "TpUCzFaW",
+      "version": "1.6.3",
+      "file_id": "bec4a472",
+      "filename": "Applied-Mekanistics-1.6.3.jar",
+      "url": "https://cdn.modrinth.com/data/IiATswDj/versions/TpUCzFaW/Applied-Mekanistics-1.6.3.jar",
+      "size": 149709,
+      "hashes": {
+        "sha1": "bec4a47269ec23bca2329742e13409bfde69c5c3",
+        "sha512": "1a693c3c05862805bd88cf1265fd4b9b98b2da4efe986c9ff26efa0e675df14373983ffdf7ededb26f07864b6702fabc299ac1a06fb8fa35de0b341b596dbf9b"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "XxWD5pD3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "Ce6I4WUE",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "fVa04tKz",
+      "version_id": "VvkdSVU7",
+      "version": "6.4",
+      "file_id": "9ceb1b59",
+      "filename": "MoreMekanismProcessing-1.21.1-6.4.jar",
+      "url": "https://cdn.modrinth.com/data/fVa04tKz/versions/VvkdSVU7/MoreMekanismProcessing-1.21.1-6.4.jar",
+      "size": 619913,
+      "hashes": {
+        "sha1": "9ceb1b599a0e7fddb65b01207bd0ce90bfe02ba9",
+        "sha512": "fdf9151cda2606625848d32fa0bbd01bcb4db7f53cc9a5526faf1a6d374e70fca913e59591bcadc599364ca9722200a737eab4382b8678936a613976916b962e"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "Ce6I4WUE",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "rylMOguI",
+      "version_id": "Q5PtEXTc",
+      "version": "1.4.1-neoforge-mc1.21",
+      "file_id": "15a4b009",
+      "filename": "entangled-1.4.1-neoforge-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/rylMOguI/versions/Q5PtEXTc/entangled-1.4.1-neoforge-mc1.21.jar",
+      "size": 131085,
+      "hashes": {
+        "sha1": "15a4b0092a36ca6aa31617b92e1856b65732b91c",
+        "sha512": "31057e6c2a56291179ff1b8e85a329a9282720cd1a3db5eb8ba1d0670441d927807db4ac6400284c346369c3f1a9f77b6a0a4d10a175c7db9c247e7ee33a78c0"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "rOUBggPv",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "R6YQjhwo",
+      "version_id": "I0j6WSTx",
+      "version": "1.21-1.10.7",
+      "file_id": "ff5def0f",
+      "filename": "industrial-foregoing-souls-1.21.1-1.10.7.jar",
+      "url": "https://cdn.modrinth.com/data/R6YQjhwo/versions/I0j6WSTx/industrial-foregoing-souls-1.21.1-1.10.7.jar",
+      "size": 136908,
+      "hashes": {
+        "sha1": "ff5def0fd52ac755103a4871aafcf0b80f5a1a51",
+        "sha512": "0766f027e015dd609bd65ba194050e66eda2c3e2774b43dcf4b8b9b11eb3ba9f6966f36fc81a5e2e3c7a81f9319a133695b87552f7cd59caf9e845cebef6eeef"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "1Ro7m06l",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "lWxpUd04",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "nCk7Sfz8",
+      "version_id": "pIUhHk9e",
+      "version": "1.1.0-neoforge-mc1.21",
+      "file_id": "4decea3c",
+      "filename": "wirelesschargers-1.1.0-neoforge-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/nCk7Sfz8/versions/pIUhHk9e/wirelesschargers-1.1.0-neoforge-mc1.21.jar",
+      "size": 322173,
+      "hashes": {
+        "sha1": "4decea3c77c27609809340932b1fa5a6cf509505",
+        "sha512": "ffdd91d479d4027182bb23adb25a54315623ab3ab86cf79159b64fa0ca1a851a8645b92ef575e96de88f79b2823d9275382a74ed88ca8bd97435c13e36eaf814"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "rOUBggPv",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "7n3HbHSE",
+      "version_id": "UFLPcnTE",
+      "version": "1.21-7.0.17",
+      "file_id": "71007ba5",
+      "filename": "rftoolsutility-1.21-7.0.17.jar",
+      "url": "https://cdn.modrinth.com/data/7n3HbHSE/versions/UFLPcnTE/rftoolsutility-1.21-7.0.17.jar",
+      "size": 1438512,
+      "hashes": {
+        "sha1": "71007ba5b68bf24dc20cdbb5ea56bcdea2d5c093",
+        "sha512": "02ce3e184a06558c10ca8f61e4e5e02960fff0bd63f62cf8e5c5725d7d1fce1f435d39c5eaba9df997b85e5ea7df0b758c4a39796efd4f08a057b85868991a00"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "1Zu0uTEE",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "hIO8IsD8",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "Ir9eTVLd",
+      "version_id": "MlUrp3xC",
+      "version": "5.4.44",
+      "file_id": "2a1b3dfd",
+      "filename": "mffs-5.4.44.jar",
+      "url": "https://cdn.modrinth.com/data/Ir9eTVLd/versions/MlUrp3xC/mffs-5.4.44.jar",
+      "size": 3328937,
+      "hashes": {
+        "sha1": "2a1b3dfdf2b6385ec56947a8ad1dcb29ef7d40db",
+        "sha512": "a62f9d295829a59c90767ae0a626e0942693bbc505c13bebabe5933db73fd59272717c7a1b35c77b483f39994b4a102656ff018b99fb5908cb185c11573251ce"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "OUhp5O2m",
+      "version_id": "S2YWmSk0",
+      "version": "1.0.41-neoforge-mc1.21",
+      "file_id": "205f3188",
+      "filename": "tesseract-1.0.41-neoforge-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/OUhp5O2m/versions/S2YWmSk0/tesseract-1.0.41-neoforge-mc1.21.jar",
+      "size": 1208556,
+      "hashes": {
+        "sha1": "205f3188462b2faba2353fd54ab953e71429bf1d",
+        "sha512": "743dc95496ba17a1408edf4422259bfc90e7205ecac1f6f1d0dbe5ea6a81efbe590272d932073589cc17029c2f508ebf71311fab7b006d3c4f5b68dffacbba6c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "rOUBggPv",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "BbrHg80P",
+      "version_id": "iDxzdaLT",
+      "version": "2.13.0.191",
+      "file_id": "5b5fc717",
+      "filename": "EnderStorage-1.21.1-2.13.0.191.jar",
+      "url": "https://cdn.modrinth.com/data/BbrHg80P/versions/iDxzdaLT/EnderStorage-1.21.1-2.13.0.191.jar",
+      "size": 264089,
+      "hashes": {
+        "sha1": "5b5fc717242a9eb2d8b4a5e57ea1a38446722864",
+        "sha512": "4a65d6c2d098e4db61237ff83b68f7d03d5dcd16572c6c12d159c9c1f2f49c7abcc1792432b0bd88589549cec8a4705b292492fbe1913b624537c2e4fbc968f2"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "2gq0ALnz",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "pNabrMMw",
+      "version_id": "2qu7ZbnL",
+      "version": "19.6.1",
+      "file_id": "2c6950e7",
+      "filename": "ae2wtlib-19.6.1.jar",
+      "url": "https://cdn.modrinth.com/data/pNabrMMw/versions/2qu7ZbnL/ae2wtlib-19.6.1.jar",
+      "size": 254263,
+      "hashes": {
+        "sha1": "2c6950e74b01478d5f208dc97ab851880cb26f52",
+        "sha512": "2157e9e2682a750153b8ca6b539a791c4b641884f66296bb82911d46e831069bc3c7bd4028500aa0b792d903068a3aa3184123d8d17e0e40c350be0e224dc7cf"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "XxWD5pD3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "E6BFl96N",
+      "version_id": "aDF1ew8Y",
+      "version": "1.21.1-1.5.1+neoforge",
+      "file_id": "e3a7fdb4",
+      "filename": "merequester-neoforge-1.21.1-1.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/E6BFl96N/versions/aDF1ew8Y/merequester-neoforge-1.21.1-1.5.1.jar",
+      "size": 187816,
+      "hashes": {
+        "sha1": "e3a7fdb4c931afd4f132b99e349c2c619d7b68e5",
+        "sha512": "681e24f40dd215dd99bc912469019d40aa55c6e7d63d76303bfb5bfbeb0d6f0e89eb57a4b47a563c15a095dbd0225fa2bf3fb895bb69e4657d1f989a4acef239"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "XxWD5pD3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "qelfSMnn",
+      "version_id": "CuP91rXX",
+      "version": "1.21.1-1.9.1",
+      "file_id": "1b4fdfe0",
+      "filename": "ae2importexportcard-1.21.1-1.9.1.jar",
+      "url": "https://cdn.modrinth.com/data/qelfSMnn/versions/CuP91rXX/ae2importexportcard-1.21.1-1.9.1.jar",
+      "size": 688670,
+      "hashes": {
+        "sha1": "1b4fdfe01206524912fea28b7dea9e9449673018",
+        "sha512": "1129b0ae543a19d1bfee1ed589ab8603ff0435077e7c2566585edb71e2cd4775e908cb5ec0736c73888ddffc7984a9eddb691ce6edbf1da4756d56bd7cb0f728"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "XxWD5pD3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "jjuIRIVr",
+      "version_id": "RPG4EriK",
+      "version": "4.11.0",
+      "file_id": "ba6fe208",
+      "filename": "megacells-4.11.0.jar",
+      "url": "https://cdn.modrinth.com/data/jjuIRIVr/versions/RPG4EriK/megacells-4.11.0.jar",
+      "size": 1137276,
+      "hashes": {
+        "sha1": "ba6fe208a9172df1c68815fac7b0145f8052853b",
+        "sha512": "a4d35f68a5103443930b132684bb30e715d7c92c8cb3b7c6b4151e728ae05b1d5d8d39ea33df0826f6cb5ca94dca5948a0b220119d76f5597d1e3cb881bfeca0"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "s6zjL86N",
+      "version_id": "Mth1azz7",
+      "version": "1.0.0",
+      "file_id": "c3f92aed",
+      "filename": "refinedstorage-curios-integration-1.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/s6zjL86N/versions/Mth1azz7/refinedstorage-curios-integration-1.0.0.jar",
+      "size": 11177,
+      "hashes": {
+        "sha1": "c3f92aed1475155e83a21fb7e07911878233e15b",
+        "sha512": "868a5c820ad29e66adb92a3691addfccfc4cc6be0a8b6bac5ed4fe930771e67d35de36bb192a69ef3b37b93c35ac87e213a804201a5272a3b9e826cd023a309c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "KDvYkUg3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "vvuO3ImH",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "VzR5wiLo",
+      "version_id": "XFCWSwEt",
+      "version": "1.1.0",
+      "file_id": "80872650",
+      "filename": "refinedstorage-jei-integration-neoforge-1.1.0.jar",
+      "url": "https://cdn.modrinth.com/data/VzR5wiLo/versions/XFCWSwEt/refinedstorage-jei-integration-neoforge-1.1.0.jar",
+      "size": 59782,
+      "hashes": {
+        "sha1": "808726501d2137728424a2543733b2b0e05de638",
+        "sha512": "0b08d6b729802920b1f63f838c14be6f5acabe075765fcf4291842e3294d192ca4c8dbdd462b6c2bc73319fb90e4781dd58b91a9ee53b9fc052bfa7516c4809e"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "KDvYkUg3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "u6dRKJwZ",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "UsLNxQgK",
+      "version_id": "W6kRatKL",
+      "version": "1.21.1-0.7.1",
+      "file_id": "46cf0423",
+      "filename": "cabletiers-neoforge-1.21.1-0.7.1.jar",
+      "url": "https://cdn.modrinth.com/data/UsLNxQgK/versions/W6kRatKL/cabletiers-neoforge-1.21.1-0.7.1.jar",
+      "size": 1532048,
+      "hashes": {
+        "sha1": "46cf04234e644c025d83c85c3bf12e8126b029f0",
+        "sha512": "375c74a1e87b054624aec49a09ee3d4267da7e91abafa07158afef811a26e0ff77eb467e07663f6a088a3af5ffe42214526852f11acf0caba82a3e58af704d84"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "KDvYkUg3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "WvQIise1",
+      "version_id": "9afxScxr",
+      "version": "1.21.1-0.3.2",
+      "file_id": "ce942174",
+      "filename": "refined-types-1.21.1-0.3.2.jar",
+      "url": "https://cdn.modrinth.com/data/WvQIise1/versions/9afxScxr/refined-types-1.21.1-0.3.2.jar",
+      "size": 755931,
+      "hashes": {
+        "sha1": "ce9421742b454f0dbfc43bb99f315ac05e3d6ec0",
+        "sha512": "2cd4f8f2cd9dfdbaa2ae826944b18740183b8f521dc0e9b8850c6f1215864adbf109128651b526f6622b009450121a711316113e3a1d42f52a70c4d7dfcc98a6"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "KDvYkUg3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "MbejSZ2E",
+      "version_id": "wrLe1pXk",
+      "version": "1.21.1-0.6.0+neoforge",
+      "file_id": "9bc13968",
+      "filename": "energymeter-neoforge-1.21.1-0.6.0.jar",
+      "url": "https://cdn.modrinth.com/data/MbejSZ2E/versions/wrLe1pXk/energymeter-neoforge-1.21.1-0.6.0.jar",
+      "size": 398803,
+      "hashes": {
+        "sha1": "9bc13968746081d1af99ea213ac485ecf58daf30",
+        "sha512": "cad4eca26c779fb5b0b2510a5cdf1d6dc6e3fc67235813eb183839694538ad3db412d2ca5cefe1695ae5aabb9e263660a53b490225098fd277713def229ef3b2"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "4QrnfueM",
+      "version_id": "IxjpMV65",
+      "version": "1.1.3-neoforge-mc1.21",
+      "file_id": "a44b9b60",
+      "filename": "trashcans-1.1.3-neoforge-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/4QrnfueM/versions/IxjpMV65/trashcans-1.1.3-neoforge-mc1.21.jar",
+      "size": 173358,
+      "hashes": {
+        "sha1": "a44b9b609bf99025d2cd0060aab072ace8ba90e9",
+        "sha512": "77a3e59ae187093c4b61449ea9f7dd7408f477a7d351388d571a4b658bd6b4613acae66601e9e31f5c42692d3f285344ed8de67b2e950ef6e97ec84aee50d75f"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "rOUBggPv",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "vRYk0bv7",
+      "version_id": "HY8Ybozd",
+      "version": "21.1.11+neoforge-1.21.1",
+      "file_id": "ce09d012",
+      "filename": "trashslot-neoforge-1.21.1-21.1.11.jar",
+      "url": "https://cdn.modrinth.com/data/vRYk0bv7/versions/HY8Ybozd/trashslot-neoforge-1.21.1-21.1.11.jar",
+      "size": 77535,
+      "hashes": {
+        "sha1": "ce09d0128e6a7d225e731e1307f9c1deddac209a",
+        "sha512": "4d3b7e5a103829d4cc5adafa18e05071f59ed1eb16ef198890b615e000aaa2d8447f9651a60c981886cbeb137c96abace32e235527f9d818b06ff7ae473d9cd2"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "MBAkmtvl",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "CbHJ6nd4",
+      "version_id": "KfSHJCSF",
+      "version": "2.0.0-neoforge-1.21.1",
+      "file_id": "9e58659f",
+      "filename": "everyminingdimension-neoforge-1.21.1-2.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/CbHJ6nd4/versions/KfSHJCSF/everyminingdimension-neoforge-1.21.1-2.0.0.jar",
+      "size": 47617,
+      "hashes": {
+        "sha1": "9e58659f1ee86ea46cd2ab7dd4c17a12d2b0ee5f",
+        "sha512": "da0db095cfc7e547f3d53218d39e6f856d93933a6ae7b54411cd8f5885241d2754c0f200e359fcab249c652a1075c5b9f00f6193661766a53d7b05c5288286b3"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "oPdlqv8D",
+      "version_id": "g9OvCkhk",
+      "version": "1.21.1-3.0.27",
+      "file_id": "20f7c7aa",
+      "filename": "modular_machinery_reborn-1.21.1-3.0.27.jar",
+      "url": "https://cdn.modrinth.com/data/oPdlqv8D/versions/g9OvCkhk/modular_machinery_reborn-1.21.1-3.0.27.jar",
+      "size": 2585339,
+      "hashes": {
+        "sha1": "20f7c7aacf20090214231d0dd4c4404cc9b96ea4",
+        "sha512": "12d2dec5d2b7de2e63e084114ffefb12708947b68662b959787ff820168d138e66cd36b98fe7907c85a9a232f2e247a3636dbfb1493110965bcfd1523c21fb82"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "SglcIh0L",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "b1ZV3DIJ",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client"
+          ]
+        }
+      ]
+    },
+    {
+      "project_id": "SglcIh0L",
+      "version_id": "xrg5MjEA",
+      "version": "1.21.1-1.2.1",
+      "file_id": "82a964a6",
+      "filename": "experiencelib-1.21.1-1.2.1.jar",
+      "url": "https://cdn.modrinth.com/data/SglcIh0L/versions/xrg5MjEA/experiencelib-1.21.1-1.2.1.jar",
+      "size": 169856,
+      "hashes": {
+        "sha1": "82a964a6a68519ade986760e964bb3309933671a",
+        "sha512": "4e9757f770fda51495e3f63a1d84cf470994efa5482b32d9807d3903a6f3f07d01019561bdac54706d07722e985911307f357e7c5621c5e038786e7023e29e04"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "248020",
+      "version_id": "6089446",
+      "version": "8.0.0",
+      "file_id": "6089446",
+      "filename": "FluxNetworks-1.21.1-8.0.0.jar",
+      "url": "https://mediafilez.forgecdn.net/files/6089/446/FluxNetworks-1.21.1-8.0.0.jar",
+      "size": 535938,
+      "hashes": {
+        "sha1": "183342f454428084748f2784c8efd748664a9f9c",
+        "sha512": "24c3ecae0e49a4e8fa9ca9cf3f99af36d185f95970249f414c8feb2f18fc2e5b3ad2700e17714c1bc5ebadf440de5dbc98fd4113a85fb9364aa2c5922a8366bf"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "626839",
+      "version_id": "5730007",
+      "version": "1.9.11",
+      "file_id": "5730007",
+      "filename": "laserio-1.9.11.jar",
+      "url": "https://mediafilez.forgecdn.net/files/5730/7/laserio-1.9.11.jar",
+      "size": 1305285,
+      "hashes": {
+        "sha1": "0545bff65926346c9663fe3c397029561a87400f",
+        "sha512": "678f704e409cc8cd652e1f83be1a343f8ad897257d4a002ca556d07bd2a4b28fa0ccb890ef51481626cb8252a66dbd26cb1d787df392df4538f0e522f0cfd9ea"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "1002348",
+      "version_id": "7463040",
+      "version": "1.5.7",
+      "file_id": "7463040",
+      "filename": "justdirethings-1.5.7.jar",
+      "url": "https://mediafilez.forgecdn.net/files/7463/40/justdirethings-1.5.7.jar",
+      "size": 2853190,
+      "hashes": {
+        "sha1": "f0327d7d2f389020063849200a4128ac9dcb52da",
+        "sha512": "43dad52dc8e54bbe27dff31e7a38ccc5c2dc5868c10cd3b8753b7f8dffddf4afdd21d955f95b8d52ad544a9c7f2722bec86eaf0ea4081246caf6d2acb6802f01"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "1770293",
+      "version_id": "9839313",
+      "version": "1.7.0.4-mc1.21.1",
+      "file_id": "9839313",
+      "filename": "AdvancedGeneratorsReforged-1.7.0.4-mc1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9839/313/AdvancedGeneratorsReforged-1.7.0.4-mc1.21.1.jar",
+      "size": 9380720,
+      "hashes": {
+        "sha1": "d4f1b3d2b31081cb8cc79dbd719915430cf9b26a",
+        "sha512": "6d2e375e9cfd50c6bd3a79133471be21b603b143d567c4f506dca5f0e38ea34898685a6852282954f7accd0311930abb7995ed7bf87ee055e2d91756fe7f2906"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "1184570",
+      "version_id": "8558526",
+      "version": "1.21.1-1.15.1",
+      "file_id": "8558526",
+      "filename": "productivemetalworks-1.21.1-1.15.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8558/526/productivemetalworks-1.21.1-1.15.1.jar",
+      "size": 3033210,
+      "hashes": {
+        "sha1": "56fb61c28d5a1d053ae26abb3042bbfd75110c79",
+        "sha512": "4057f946fe943a30c99a660f831ac40a30576b350a54325f7d833780ea23fab3b7e133ea9ab0c6dffd57e3be799127bafa80cd1a0c3dcf210bd03baedb07c888"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "298187",
+      "version_id": "9310471",
+      "version": "21.1.1",
+      "file_id": "9310471",
+      "filename": "buildinggadgets2-21.1.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9310/471/buildinggadgets2-21.1.1.jar",
+      "size": 3861286,
+      "hashes": {
+        "sha1": "85512ea14d1b7cfd9709649568cda158f5bcdac8",
+        "sha512": "574215a764aaca8cddcf53739d9a0ea810eaf1133aa04cf5e3c4f9afda4f606924a8662fe94073edef3bd863f1da192d41253caf789a8bc883ea813661fa7a7b"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "282837",
+      "version_id": "9863029",
+      "version": "21.1.171",
+      "file_id": "9863029",
+      "filename": "AdditionalEnchantedMiner-1.21.1-neoforge-21.1.171.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9863/29/AdditionalEnchantedMiner-1.21.1-neoforge-21.1.171.jar",
+      "size": 764235,
+      "hashes": {
+        "sha1": "955b07a01e76c7607687cb141e1d0c6449eda312",
+        "sha512": "b7528622063b68bb826d7754f227f455c589d1ea8a117d1897adad8e0598e9a25203fafcd5e1c9d0e1edd1484c27d1ae079b2e50b8409a19ad9198ae30e1e5ce"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "320926",
+      "version_id": "6737240",
+      "version": "3.7.1-build-11-with-library",
+      "file_id": "6737240",
+      "filename": "ScalableCatsForce-NeoForge-3.7.1-build-11-with-library.jar",
+      "url": "https://mediafilez.forgecdn.net/files/6737/240/ScalableCatsForce-NeoForge-3.7.1-build-11-with-library.jar",
+      "size": 16872119,
+      "hashes": {
+        "sha1": "b96d133a016dde480458d6102d66353c7eeacf6a",
+        "sha512": "4da264d203d786efb638a6ecab0cb4f974436a72c84c0a9cdb2cb0eec5757dac294c1435deae048d44741098e6aaedb4def508a47d2bd4d010a3441921119806"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "961856",
+      "version_id": "9845453",
+      "version": "1.21-2.1.6-neoforge",
+      "file_id": "9845453",
+      "filename": "AE2NetworkAnalyzer-1.21-2.1.6-neoforge.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9845/453/AE2NetworkAnalyzer-1.21-2.1.6-neoforge.jar",
+      "size": 1690281,
+      "hashes": {
+        "sha1": "51bc7c0cb072195fd0044c67b486c2d80a120b54",
+        "sha512": "17b80b3c3e9a468b78157b1af043fe55281b1eb69fcc244faaa8201214ea2917ad297fedf9f459e401a7a2b2c124997afc2da55778fa540e48327eba775ae4fa"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [
+        {
+          "project_id": "XxWD5pD3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "UhW5uCKw",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "609977",
+      "version_id": "5637783",
+      "version": "1.4.2-beta",
+      "file_id": "5637783",
+      "filename": "AE2-Things-1.4.2-beta.jar",
+      "url": "https://mediafilez.forgecdn.net/files/5637/783/AE2-Things-1.4.2-beta.jar",
+      "size": 66034,
+      "hashes": {
+        "sha1": "593ad26ae4143f529a63cc63b96c6430ebba67c3",
+        "sha512": "0ac412ad702921fe92ceef72267214284958e6880c2d3ac0a50289f328c69e8d8ec91080bd243279bdb04a87298e6c505020baa07e16d123f2d5a988091409b1"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [
+        {
+          "project_id": "XxWD5pD3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "536160",
+      "version_id": "9574527",
+      "version": "1.21.1-0.3.3",
+      "file_id": "9574527",
+      "filename": "universalgrid-neoforge-1.21.1-0.3.3.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9574/527/universalgrid-neoforge-1.21.1-0.3.3.jar",
+      "size": 96720,
+      "hashes": {
+        "sha1": "9c4a5d46f7e6f7cc00d63fa42e0db8f50ecc0e8c",
+        "sha512": "fca6f37199ea1462a6c02ea30c407d2e1b1405862a47c327963be9a52a29009c205d499f88d797b63ced8f198276cb141faf44f89616017b9eae06829fd03a67"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [
+        {
+          "project_id": "gnwGOmBf",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "KDvYkUg3",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "1350380",
+      "version_id": "8705124",
+      "version": "1.21.1-3.4-neoforge",
+      "file_id": "8705124",
+      "filename": "ModularBees-1.21.1-3.4-neoforge.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8705/124/ModularBees-1.21.1-3.4-neoforge.jar",
+      "size": 575830,
+      "hashes": {
+        "sha1": "22751f006a5608cd03b52a3b5faab992880e18fd",
+        "sha512": "5b51faf4262a4054921036f9f580bc80c9030d95fa004144477f5db80bed30323513fd4e59e101e0abe4f592bdc9d7ecab7869b1134ee05e289f76dc38dc124f"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [
+        {
+          "project_id": "UhW5uCKw",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "project_id": "jH6iiqkd",
+          "version_id": null,
+          "dependency_type": "required",
+          "sides": [
+            "client",
+            "server"
+          ]
+        }
+      ],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "224218",
+      "version_id": "7621553",
+      "version": "7.0.81",
+      "file_id": "7621553",
+      "filename": "compactmachines-neoforge-7.0.81.jar",
+      "url": "https://mediafilez.forgecdn.net/files/7621/553/compactmachines-neoforge-7.0.81.jar",
+      "size": 684420,
+      "hashes": {
+        "sha1": "dcffc21e62a82c5d870ab13dc5c92687430d65b5",
+        "sha512": "871851d65e45ed4772485a496e6cf6eeb47e42dcf98297b6bb85622c541ccd36879730da6020803337478337a8f70f8175e8653be187e8ab6ef8c2684dce0b50"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269."
+    },
+    {
+      "project_id": "e0bNACJD",
+      "version_id": "pHEgQQUE",
+      "version": "10.1.0.9",
+      "file_id": "6b98eb4e",
+      "filename": "SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+      "url": "https://cdn.modrinth.com/data/e0bNACJD/versions/pHEgQQUE/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+      "size": 163020,
+      "hashes": {
+        "sha1": "6b98eb4e64344bb8aba424187ed08bf04e59dccf",
+        "sha512": "a85209de65af7999b29af850e05ad3a045c208a005ec3a7e4e66a58f1c9d90fda501ba80a6245209a4aad856ee053c21c4f679efe8c02981746e907915e31fe1"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "s3dmwKy5",
+      "version_id": "S2TfWrZR",
+      "version": "2.1.0.2",
+      "file_id": "e3d4bb80",
+      "filename": "GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+      "size": 90717,
+      "hashes": {
+        "sha1": "e3d4bb80a06f619be989ab529d0cd4e33e076943",
+        "sha512": "7a009ed163d03536fdfaee7b37cb1ec3073204dffcb06a683369aa88da8dbc3780b0ac69d466bb32a3ad9394c97b698d0fda676e1b4dd4edfc50ac5aa2283c32"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "HJetCzWo",
+      "version_id": "1LSn2wdh",
+      "version": "1.1.32",
+      "file_id": "116d6984",
+      "filename": "letsdo-farm_and_charm-neoforge-1.1.32.jar",
+      "url": "https://cdn.modrinth.com/data/HJetCzWo/versions/1LSn2wdh/letsdo-farm_and_charm-neoforge-1.1.32.jar",
+      "size": 3140039,
+      "hashes": {
+        "sha1": "116d6984a0f881c66231e771bb369b076dd42221",
+        "sha512": "365f4636d347dd31c05ddcc5a5d5b04fea8e0c3359676bf1fe9a7ae1ba12e0fea7448799e7beb288299b0e743164cac29b63636a026dde0dab3a4c8d1feb7dc3"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "oNB5jhlA",
+      "version_id": "DCBD28KS",
+      "version": "2.1.12",
+      "file_id": "6eb1920c",
+      "filename": "letsdo-bakery-neoforge-2.1.12.jar",
+      "url": "https://cdn.modrinth.com/data/oNB5jhlA/versions/DCBD28KS/letsdo-bakery-neoforge-2.1.12.jar",
+      "size": 1087926,
+      "hashes": {
+        "sha1": "6eb1920c3d5ee018a344a0fa8595768cd2314078",
+        "sha512": "fbf6ddf6057378063fa8067c50d9dfbc4834bafa373fd1a7ff706d6932e16ed5c922f559f2fc4e3f783e2305dbd76e75d01abfa5e87bd550a4f5e20a3b879227"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "qwbArkQk",
+      "version_id": "QRGqhTOF",
+      "version": "2.1.17",
+      "file_id": "a390938d",
+      "filename": "letsdo-candlelight-neoforge-2.1.17.jar",
+      "url": "https://cdn.modrinth.com/data/qwbArkQk/versions/QRGqhTOF/letsdo-candlelight-neoforge-2.1.17.jar",
+      "size": 2499459,
+      "hashes": {
+        "sha1": "a390938d8b751e784db3d49f4dfe31441a19c1ab",
+        "sha512": "f6faf47d2ed15b648e082afb8240bf6d0536d829372551b4ab78311dc9802f23c8afa0ff6b77495beed2b573138bac3aaa89dfdf58f5996e4983912f02f3c72d"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "GyKzAh3l",
+      "version_id": "U1NOTEFX",
+      "version": "2.1.7",
+      "file_id": "6218123d",
+      "filename": "letsdo-beachparty-neoforge-2.1.7.jar",
+      "url": "https://cdn.modrinth.com/data/GyKzAh3l/versions/U1NOTEFX/letsdo-beachparty-neoforge-2.1.7.jar",
+      "size": 7843285,
+      "hashes": {
+        "sha1": "6218123d96c9528e165799bc199a99d356b5e711",
+        "sha512": "853fbb1883e38e32f8b803268bb30349a6653d876d81c03632be926a35fb3d13a36d1acc47a989451c643af225ef9f4860ea0c24052e4c3a0ac1c50dfc350164"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "b7NV2plI",
+      "version_id": "8lqtVCng",
+      "version": "2.1.15",
+      "file_id": "6803e920",
+      "filename": "letsdo-brewery-neoforge-2.1.15.jar",
+      "url": "https://cdn.modrinth.com/data/b7NV2plI/versions/8lqtVCng/letsdo-brewery-neoforge-2.1.15.jar",
+      "size": 1675265,
+      "hashes": {
+        "sha1": "6803e920e04516e4059b25fe0b07e64fe339a459",
+        "sha512": "1a3bc29595084aa77dbca274f944cf80ffb07bf3a858278b290f5afb256375e74af7844c0fafd4a1cae191cda7de1dc1cdbdb4a4e86a88c659e5bbc2bb943858"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "uJXTNuf0",
+      "version_id": "E6IomKUw",
+      "version": "2.1.7",
+      "file_id": "083a1324",
+      "filename": "letsdo-camping-neoforge-2.1.7.jar",
+      "url": "https://cdn.modrinth.com/data/uJXTNuf0/versions/E6IomKUw/letsdo-camping-neoforge-2.1.7.jar",
+      "size": 782742,
+      "hashes": {
+        "sha1": "083a132482146d1c689cc5e7b7af1bbe6c945616",
+        "sha512": "3c2aa8de836b46f2a2c15827985ad02e4094557e20cb7c3e80c8e24ae937075f963d7a6bc8f971bb098e34fb340b01c1e03b078280ba60b71df6167fe17e0097"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "O53VhQoZ",
+      "version_id": "SGFJBL5q",
+      "version": "1.10.4.1",
+      "file_id": "9c54439d",
+      "filename": "MyNethersDelight-1.21.1-1.10.4.1.jar",
+      "url": "https://cdn.modrinth.com/data/O53VhQoZ/versions/SGFJBL5q/MyNethersDelight-1.21.1-1.10.4.1.jar",
+      "size": 905059,
+      "hashes": {
+        "sha1": "9c54439d65e77c7b4b711831138f81f3a849ff35",
+        "sha512": "36df146974d70fe5f7c92c4aeef613d1e0192efbb550faa88efaa8170212c07f9fc5938961d1b8da489355579910e95fea2cd5ae714b614ce17f1b8e352f0bbf"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "yHN0njMr",
+      "version_id": "YTApg6Hl",
+      "version": "2.6.1+neoforge.1.21.1",
+      "file_id": "0613a535",
+      "filename": "ends_delight-2.6.1+neoforge.1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/yHN0njMr/versions/YTApg6Hl/ends_delight-2.6.1%2Bneoforge.1.21.1.jar",
+      "size": 258124,
+      "hashes": {
+        "sha1": "0613a535d82b7a3d51d0caf0e04b082cb4c062e9",
+        "sha512": "1cb6893f285ce3bc3b2ab19e355ca14bb409e2b078e202ee273e722357494a68b156be097cbd3ceae860e985787fe37b053446bc1258884e831d7b01b4ad76a9"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "DGiq4ZSW",
+      "version_id": "ja5Qg1xw",
+      "version": "1.0.4",
+      "file_id": "2246edd8",
+      "filename": "oceansdelight-neoforge-1.0.4-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/DGiq4ZSW/versions/ja5Qg1xw/oceansdelight-neoforge-1.0.4-1.21.1.jar",
+      "size": 117108,
+      "hashes": {
+        "sha1": "2246edd8fc1bbf60422f5099854c1de0b2a439c9",
+        "sha512": "8079160938175f9d0c1b8f10587c40e3c6b54210511109331f0bb37a845aa90522f60c4e668688e8a0b4023e0464b80d44f50a6af39572fe519d48c9581a9f15"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "NCKpPR0Z",
+      "version_id": "2aCTaWD7",
+      "version": "2.3.12-NeoForge",
+      "file_id": "b3ad6855",
+      "filename": "Ecologics-NeoForge-1.21.1-2.3.12.jar",
+      "url": "https://cdn.modrinth.com/data/NCKpPR0Z/versions/2aCTaWD7/Ecologics-NeoForge-1.21.1-2.3.12.jar",
+      "size": 2186734,
+      "hashes": {
+        "sha1": "b3ad68555801eb7d488cd4f9fff904f8e12bdf4f",
+        "sha512": "b87db8313843a91e1efbbde680d33bc34f5a11fed785aec2a21519f8167ed5dc0ab43ff524cefc51bc33eb55de17384d036bb8368ddd0fad5664d591540be438"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "BOCJKD49",
+      "version_id": "nQ4JATbB",
+      "version": "neoforge-5.0.9+mc1.21.1",
+      "file_id": "5d032f01",
+      "filename": "friendsandfoes-neoforge-5.0.9+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/BOCJKD49/versions/nQ4JATbB/friendsandfoes-neoforge-5.0.9%2Bmc1.21.1.jar",
+      "size": 5294996,
+      "hashes": {
+        "sha1": "5d032f0155db118134406ce3cd9ba065b3d8edac",
+        "sha512": "827b8a575bbd42b2457643b88f9d3cbd66b6f73b2cac0f56d8f1f665e585056f95ceab64c8094fb48aa60805165eacff4ebfe0ce706734590e53174a5743015f"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "Yd4wb5wZ",
+      "version_id": "zEJAY7PW",
+      "version": "2.7.1",
+      "file_id": "ee830e3e",
+      "filename": "crittersandcompanions-neoforge-1.21.1-2.7.1.jar",
+      "url": "https://cdn.modrinth.com/data/Yd4wb5wZ/versions/zEJAY7PW/crittersandcompanions-neoforge-1.21.1-2.7.1.jar",
+      "size": 2100021,
+      "hashes": {
+        "sha1": "ee830e3e94e401d4d2e4ac8d9e65f2f838e7fbb9",
+        "sha512": "2b1d0ef25172f06d17fcd960da555496253b0086f539cfe40e1560b4932ba918fb9a3da2a017f63a93033f9290cef064801def85359aa4ed7b5277dff76fd3e3"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "1eAoo2KR",
+      "version_id": "7TVdVtxF",
+      "version": "3.8.2+1.21.1-neoforge",
+      "file_id": "fe270c9f",
+      "filename": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
+      "size": 1118651,
+      "hashes": {
+        "sha1": "fe270c9f6e0a8142cf316944087f5109cef08bbb",
+        "sha512": "583de19b927ce8050c2b7d5e60b75accc69e325e5aac85c27994c82a9dec2e4e078343fa1d4c3a10d4bd7e0e524e0b3b246a18cf03db01e363a1e6f865adcf48"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "bRFWnJ87",
+      "version_id": "9u4bmtUp",
+      "version": "1.1.2+1.21(.1)-neoforge",
+      "file_id": "6c29bbea",
+      "filename": "animal_feeding_trough-1.1.2+1.21-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/bRFWnJ87/versions/9u4bmtUp/animal_feeding_trough-1.1.2%2B1.21-neoforge.jar",
+      "size": 229880,
+      "hashes": {
+        "sha1": "6c29bbeab4b2c174d9f66d6a3e9ef4e136705c5b",
+        "sha512": "d9d5df677432ae68040ce413c6123e876d77a663ddcdc8bd06ee7d9e4f0b04b67872ce6b639cebc4bbb12259742168820a6a713032e4f1376e98a01f6e23ecb8"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "4QTKALKe",
+      "version_id": "n66nsLWA",
+      "version": "3.0.0+1.21.1-neoforge",
+      "file_id": "9b9186c9",
+      "filename": "redomesticate-3.0.0+1.21.1-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/4QTKALKe/versions/n66nsLWA/redomesticate-3.0.0%2B1.21.1-neoforge.jar",
+      "size": 1049817,
+      "hashes": {
+        "sha1": "9b9186c96cde68b6fe1cef56190aa67b899b8c67",
+        "sha512": "723e63770c4f1c7fe54494bfbeaaceb998be6a27e0742dc16d4813fae81ae593ade430d5eca65d52fb487feb6ab3a42dfa2e6fd9f8ac40bab3a9d0865dfc2930"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "fZ324GMc",
+      "version_id": "LqOllHms",
+      "version": "5.4.0",
+      "file_id": "22a6afd4",
+      "filename": "ars_creo-1.21.1-5.4.0.jar",
+      "url": "https://cdn.modrinth.com/data/fZ324GMc/versions/LqOllHms/ars_creo-1.21.1-5.4.0.jar",
+      "size": 95973,
+      "hashes": {
+        "sha1": "22a6afd4fbe76354acc9c1ba076c89a94d120d94",
+        "sha512": "55204c30088bdfbb8764a50b0bf61aa80aeb234c5200aa5cc35224d1b58940df3e0fbbddc95df5277a60243f1bb8a3f565a0927e956ced1a2147605318a8631b"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "IJI3QuK8",
+      "version_id": "Bdb8HLZ0",
+      "version": "2.1.1-beta",
+      "file_id": "e46e7cf5",
+      "filename": "arseng-2.1.1-beta.jar",
+      "url": "https://cdn.modrinth.com/data/IJI3QuK8/versions/Bdb8HLZ0/arseng-2.1.1-beta.jar",
+      "size": 123229,
+      "hashes": {
+        "sha1": "e46e7cf5c4fc5f48d1b1ea025eb59c484811b2c6",
+        "sha512": "4d6229c3c4f627e9804b2afdbeb58fedf172c70e8704b0fa91cfc4d5073bb13ede99b71cd35ee397a92b891a4f884b63bead4a7fbcbe8513fbc8f29c786f42c2"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "GYK6Gk8R",
+      "version_id": "aQ0r5GD2",
+      "version": "21.3.0",
+      "file_id": "ce2440b6",
+      "filename": "ars_additions-1.21.1-21.3.0.jar",
+      "url": "https://cdn.modrinth.com/data/GYK6Gk8R/versions/aQ0r5GD2/ars_additions-1.21.1-21.3.0.jar",
+      "size": 1458261,
+      "hashes": {
+        "sha1": "ce2440b606acb20b79a42bf7c6c24d163c93241f",
+        "sha512": "3f06e6e838c6a5bb14cb1f475f393c0ceeb7b78a7faf9f73df008adae69f68410382cde4511d2b73c0e99dd38732ba1e5d192aac941bb26f2ab771f8bbdbcc43"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "3FEg0A8D",
+      "version_id": "MuC8YrbF",
+      "version": "1.1.11-1.21",
+      "file_id": "0ebfb1fe",
+      "filename": "cataclysm_spellbooks-1.1.11-1.21.jar",
+      "url": "https://cdn.modrinth.com/data/3FEg0A8D/versions/MuC8YrbF/cataclysm_spellbooks-1.1.11-1.21.jar",
+      "size": 725204,
+      "hashes": {
+        "sha1": "0ebfb1fec53e8188ca1591792590f95a283f79b4",
+        "sha512": "4c9cde2c83cfd61882b39b9fc4b9bf1dc29e433eac49e087e207fab81abb53146190feaf90942796ba3cbdefaceedd512b1ac8faf1a7ce407700406b80ef70e7"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "7Jy4rK9m",
+      "version_id": "TqHb6wO4",
+      "version": "1.2.7.5-1.21.1",
+      "file_id": "1890b948",
+      "filename": "aces_spell_utils-1.2.7.5-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/7Jy4rK9m/versions/TqHb6wO4/aces_spell_utils-1.2.7.5-1.21.1.jar",
+      "size": 401499,
+      "hashes": {
+        "sha1": "1890b948a0e4456b8d4df6c501170be03130759a",
+        "sha512": "b521273ca9500caee79b5b8a71aafaca2ceeb110dbe8e5ccde9b5f5c80c36838bcf730887a35b030c864521696fba539d3bd6762f69e82c4ee7e12707f8c85af"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "7zlUOZvb",
+      "version_id": "ZptEB9xT",
+      "version": "3.2.17",
+      "file_id": "2347eee9",
+      "filename": "azurelib-neo-1.21.1-3.2.17.jar",
+      "url": "https://cdn.modrinth.com/data/7zlUOZvb/versions/ZptEB9xT/azurelib-neo-1.21.1-3.2.17.jar",
+      "size": 1439669,
+      "hashes": {
+        "sha1": "2347eee9bf45425a7d1329fe50392191fc21607a",
+        "sha512": "f71ea7694d35b1fc6bc8cbbbe4a79e78374907d01335d714bd2b88446dda06cb4e51b46f149cc295e78221c66c8ed2a405f0b966629ef6a9a1a5774dec3b941b"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "fQO83PId",
+      "version_id": "sFUkABLR",
+      "version": "1.21.1-2.0.88.1619",
+      "file_id": "d4d78e69",
+      "filename": "reliquary-1.21.1-2.0.88.1619.jar",
+      "url": "https://cdn.modrinth.com/data/fQO83PId/versions/sFUkABLR/reliquary-1.21.1-2.0.88.1619.jar",
+      "size": 2253377,
+      "hashes": {
+        "sha1": "d4d78e69287d6cc7b7bac1326b69181f6b92287c",
+        "sha512": "eef64107ad71ecf0588368e5dca57ccabc9a7d16e9c8fe35d076723d63f89f430d6b4aeddb3b9e79f69bd22ba5562fcc9518c22b8adb7766905544e3ed520eaa"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "4cJkN3aF",
+      "version_id": "kJ1hHmK0",
+      "version": "41.10",
+      "file_id": "58e4f9a0",
+      "filename": "NaturesAura-41.10.jar",
+      "url": "https://cdn.modrinth.com/data/4cJkN3aF/versions/kJ1hHmK0/NaturesAura-41.10.jar",
+      "size": 1553371,
+      "hashes": {
+        "sha1": "58e4f9a07e5320432d11aaa3d876337edeeeb8db",
+        "sha512": "2971065208401b8c138978e556a7081f4e9f97c97618afa77e6d6e7e740324d731bdc35b94914fc531e4f27911c423d52062870017861cebb2deff3bc80f0e15"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "38tpSycf",
+      "version_id": "vFO7yT81",
+      "version": "7.20.5+1.21.1-neoforge",
+      "file_id": "6c1b166e",
+      "filename": "the_bumblezone-7.20.5+1.21.1-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/38tpSycf/versions/vFO7yT81/the_bumblezone-7.20.5%2B1.21.1-neoforge.jar",
+      "size": 83657022,
+      "hashes": {
+        "sha1": "6c1b166ed65f2bb75fa8cd2be490803905d5f4f9",
+        "sha512": "417a56ebe7a812fc3ad6149f3b24f8d07b188871d29c4fdca5767c57da68b6def1b3b27d94e7987f0ac7ac11642a46f6bd158137c53674f6c26830f2bd8a8b91"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "Ejfl5qDL",
+      "version_id": "kMASQao1",
+      "version": "0.9.7",
+      "file_id": "394e6cde",
+      "filename": "The_Undergarden-1.21.1-0.9.7.jar",
+      "url": "https://cdn.modrinth.com/data/Ejfl5qDL/versions/kMASQao1/The_Undergarden-1.21.1-0.9.7.jar",
+      "size": 45296193,
+      "hashes": {
+        "sha1": "394e6cde05cb6894e90786df2c9a09ce668ed421",
+        "sha512": "ade00cecdf37f6af930882bf3bd5be5c12e2d8f9c991c9e4ef1afaf047306e68a5a66ca33c7535ccee9f719bfecb33b9a019cf7bf4b9a3ca352934b5ba8b2366"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "gcHIih5B",
+      "version_id": "MSW5emg8",
+      "version": "1.21.1-1.1.5.1",
+      "file_id": "2cffdb08",
+      "filename": "deep_aether-1.21.1-1.1.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/gcHIih5B/versions/MSW5emg8/deep_aether-1.21.1-1.1.5.1.jar",
+      "size": 46236011,
+      "hashes": {
+        "sha1": "2cffdb08d7cb068186cf0fe766fd937425889af1",
+        "sha512": "f848fee0a8a73d0696bf721753af1b752b067791900a19a949ce9faa0adcf1f03b29f44e5ea945404c4505891b14dadab89009253cd31cc85c241c07fe9c5684"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "Ht4BfYp6",
+      "version_id": "urkCzBf6",
+      "version": "1.21.1-NeoForge-5.1.1",
+      "file_id": "18099c2d",
+      "filename": "YungsBridges-1.21.1-NeoForge-5.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/Ht4BfYp6/versions/urkCzBf6/YungsBridges-1.21.1-NeoForge-5.1.1.jar",
+      "size": 136820,
+      "hashes": {
+        "sha1": "18099c2d54acd16bb8ab90a66f40fa16496d065e",
+        "sha512": "20b07ae4c08974980f976bcae32f18ccb885745d6cd50d4a5d0156eb5c51c29e49f8b2bf7dc2ae160d39b62f2332513bd9850efc5cba13697e36a2ac2848bc3b"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [],
+      "side_override_reason": "Mod carregado em ambos os lados para sincronização/compatibilidade NeoForge 1.21.1 (Fase 10)."
+    },
+    {
+      "project_id": "ZYgyPyfq",
+      "version_id": "N2EpMhR7",
+      "version": "1.21.1-NeoForge-5.1.1",
+      "file_id": "62833733",
+      "filename": "YungsExtras-1.21.1-NeoForge-5.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/ZYgyPyfq/versions/N2EpMhR7/YungsExtras-1.21.1-NeoForge-5.1.1.jar",
+      "size": 198183,
+      "hashes": {
+        "sha1": "62833733aaf407f36bdacf648ed4b2ef9940662b",
+        "sha512": "d4ef831a034977abdcaec40a7662adbc37c32cf141c68245250da501f6ada2ce193c5351166fbcf2ffb1c452b60bfca8ac578963332aa4a1b523e43912b8cb8c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [],
+      "side_override_reason": "Mod carregado em ambos os lados para sincronização/compatibilidade NeoForge 1.21.1 (Fase 10)."
+    },
+    {
+      "project_id": "rH20L2Lp",
+      "version_id": "2mO9Xhpt",
+      "version": "1.1.2",
+      "file_id": "fbe2d223",
+      "filename": "mcw-holidays-1.1.2-mc1.21.1neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/rH20L2Lp/versions/2mO9Xhpt/mcw-holidays-1.1.2-mc1.21.1neoforge.jar",
+      "size": 1012915,
+      "hashes": {
+        "sha1": "fbe2d2239fdab916120357ca3c45f582ca34f71d",
+        "sha512": "439c93fe0a8ca363898b3d3d85e0413d7988927ae0a2716e2c4deed9a4097607087abc09a7dc60ac726d7cab9491d444e296ee57e5f0708ddb8951df2ac911a2"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "hNxmWV9g",
+      "version_id": "MYDVfTT1",
+      "version": "6.0.3",
+      "file_id": "6e409028",
+      "filename": "DecorativeBlocks-Reborn-neoforge-1.21.1-6.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/hNxmWV9g/versions/MYDVfTT1/DecorativeBlocks-Reborn-neoforge-1.21.1-6.0.3.jar",
+      "size": 432989,
+      "hashes": {
+        "sha1": "6e4090288a75d2a8ca695007beb6febe6876db93",
+        "sha512": "8fd6b953257abf075e4886cda45b975a47fa7862b4e800028abd0e9769a0a861c564173ce4dbe096d06592fadd707badb9a927bb9d0caf2a6e0aac98f4cf22b7"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "dCCkNFwE",
+      "version_id": "TKRXtN14",
+      "version": "1.21-1.2.19",
+      "file_id": "0bb8aa05",
+      "filename": "suppsquared-1.21-1.2.19-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/dCCkNFwE/versions/TKRXtN14/suppsquared-1.21-1.2.19-neoforge.jar",
+      "size": 769865,
+      "hashes": {
+        "sha1": "0bb8aa05174ed827b5516a7e3767ba0870cb0b72",
+        "sha512": "d41f9ba37dd601535241dd5c1cf1fbf3be155a6e1546463420bbd335ea1479e38c4c4f501bdb2883cd30217162a61af9cc16ef8ff2a50ba0cba12d09fdb805c0"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "wvMc8AJt",
+      "version_id": "XMHRtEIk",
+      "version": "1.21-2.3.0.6",
+      "file_id": "bb16d428",
+      "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/wvMc8AJt/versions/XMHRtEIk/lightmanscurrency-1.21-2.3.0.6.jar",
+      "size": 8073221,
+      "hashes": {
+        "sha1": "bb16d428902b6d83c5203e9cf50984ef4b9f769a",
+        "sha512": "47ed278271e852ce76cee225b3c8dd762fce4c5a26c4351e449d5553578cd416c056627423597a9cac89228a240c2addf91748d2c5134b902d7da12e41e292a8"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "hB899VmG",
+      "version_id": "tjX0GpFW",
+      "version": "1.9.21",
+      "file_id": "6964c32c",
+      "filename": "exposure-neoforge-1.21.1-1.9.21.jar",
+      "url": "https://cdn.modrinth.com/data/hB899VmG/versions/tjX0GpFW/exposure-neoforge-1.21.1-1.9.21.jar",
+      "size": 2206630,
+      "hashes": {
+        "sha1": "6964c32c57f27297d2d773b2ff6d43b3807fa32a",
+        "sha512": "920602f69d1b115956553a351538a0d75b48fc7a2df3a0c8c9c83b7f046d32a46c7b77ad530f9e4119d3b6e4ed405f76133aedbf3135e5ece12435e14a84fef4"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "fM515JnW",
+      "version_id": "T5hbW7m4",
+      "version": "6.4.1",
+      "file_id": "79d620ef",
+      "filename": "AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/fM515JnW/versions/T5hbW7m4/AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar",
+      "size": 85233801,
+      "hashes": {
+        "sha1": "79d620effc6e99d9158cb9bd3cf6ae965716388a",
+        "sha512": "f423d37e95c82f29c24c1c6983304989f49ed74566aa134f64841062b5621aa0e59bcf40891785d390768f16adc0cf360192eb8d3b1399441b0bafd288525706"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "OsZiaDHq",
+      "version_id": "Z1K0Wxbf",
+      "version": "2.13.59",
+      "file_id": "55c1844b",
+      "filename": "CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/Z1K0Wxbf/CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+      "size": 1245678,
+      "hashes": {
+        "sha1": "55c1844b44b0e9aebffddee811429d1d06db2778",
+        "sha512": "4e37c7729a0d01e937a61ef328a851d14d4c397f27419328a50ce5eaa110155fe72a2eb54bc03060ffe735e671b40213996dde4394338de3dfbc2673b533ed86"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "qyVF9oeo",
+      "version_id": "FzWntP3D",
+      "version": "neoforge-1.21.1-1.5.5",
+      "file_id": "e6e44dad",
+      "filename": "sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
+      "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/FzWntP3D/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
+      "size": 207659,
+      "hashes": {
+        "sha1": "e6e44dad18ace04a0fe7579a54af65a983a9b7bb",
+        "sha512": "970410d5b9eeaf2f821c5656a7ccd546c3bc8f84b914e8f502e7e71d4ee1ab4f527c12e13398508b75cdd78cf4ce457ff751651330c330e344d74c947bdf9567"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "2JAUNCL4",
+      "version_id": "ZTfOTZtM",
+      "version": "1.21.1-2.6.0",
+      "file_id": "c1ae4a2c",
+      "filename": "fallingleaves-1.21.1-2.6.0.jar",
+      "url": "https://cdn.modrinth.com/data/2JAUNCL4/versions/ZTfOTZtM/fallingleaves-1.21.1-2.6.0.jar",
+      "size": 153794,
+      "hashes": {
+        "sha1": "c1ae4a2ca27be388d4c2fc75eff208059eaf4cc9",
+        "sha512": "96c300ebc2110b95c8315467ee7a5d123b9143461ebe0608e6201fe7fb18279e38b87d9fa5321640a394a8f37477c375fd98cac907b6fa9b02c4d6611c02c45c"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "pYFUU6cq",
+      "version_id": "uxteaTuj",
+      "version": "1.6.3",
+      "file_id": "969f2110",
+      "filename": "particular-1.21.1-NeoForge-1.6.3.jar",
+      "url": "https://cdn.modrinth.com/data/pYFUU6cq/versions/uxteaTuj/particular-1.21.1-NeoForge-1.6.3.jar",
+      "size": 408066,
+      "hashes": {
+        "sha1": "969f211007ccf9474a3e148aefb6b1df4f178e8b",
+        "sha512": "60b112536c1805fc489ccbe26cc8b7fe9f760149cbb013dd4168f61c185c2c28feef8e1dec6b4d2c3740a3906fe0c49e9bf7cc7cc00f33ad0b2f262953c24f25"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "z13R7Et1",
+      "version_id": "kOdevgPm",
+      "version": "3.0.0",
+      "file_id": "9786f023",
+      "filename": "visuality-forge-3.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/z13R7Et1/versions/kOdevgPm/visuality-forge-3.0.0.jar",
+      "size": 132898,
+      "hashes": {
+        "sha1": "9786f023733a302b582b7349336e1ab47e93823e",
+        "sha512": "f90754b93efff9fc466351446e916b1aac314e8834985f97725fff9a4978bc5519e3497303c7136a2e8b0aedda36ae674858ddfe3f01b63d1886fa906440e373"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "iJNje1E8",
+      "version_id": "fPiIkYkt",
+      "version": "12.2.11+neoforge",
+      "file_id": "f43fad54",
+      "filename": "SnowRealMagic-1.21.1-NeoForge-12.2.11.jar",
+      "url": "https://cdn.modrinth.com/data/iJNje1E8/versions/fPiIkYkt/SnowRealMagic-1.21.1-NeoForge-12.2.11.jar",
+      "size": 3916002,
+      "hashes": {
+        "sha1": "f43fad548a041a3bb1b12ea80b641d26a31da6c9",
+        "sha512": "8522d2186b04e407fa367e41f0a854f6a0a6e56a2783b34368a69f4ee63d887f4061fb94c642c0723b2d81652ea5c9fa5544979aa881d4b266701ef22019772f"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "ufdDoWPd",
+      "version_id": "YOY80nwg",
+      "version": "15.8.9+neoforge",
+      "file_id": "493b8007",
+      "filename": "Kiwi-1.21.1-NeoForge-15.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/ufdDoWPd/versions/YOY80nwg/Kiwi-1.21.1-NeoForge-15.8.9.jar",
+      "size": 1540731,
+      "hashes": {
+        "sha1": "493b80073c2effffccf35c9e302bf99db9c84a1c",
+        "sha512": "b1be3f9721cf58bd72e10c17a616fe2db3d4cac7c32b86830a32fc1fc10815516f2f3e0e3f4e1dfd94ea71bebce485137af9a64777678172bcf88dd24a4ab2f9"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "9eGKb6K1",
+      "version_id": "2s7zUspF",
+      "version": "neoforge-1.21.1-2.6.22",
+      "file_id": "3b2001d8",
+      "filename": "voicechat-neoforge-1.21.1-2.6.22.jar",
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/2s7zUspF/voicechat-neoforge-1.21.1-2.6.22.jar",
+      "size": 4918442,
+      "hashes": {
+        "sha1": "3b2001d8df61fe6dc03dcd5f5cd4a8f49821feb0",
+        "sha512": "309e3b18e299b2bccf9128dbb05c2603a9860f7cd68858d23f8fdb8265ea85ec7fb1655c95b87c0a9522ae1fd6380b26e4a4c31207f9c7af80870fcc6207abad"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "Q2OqKxDG",
+      "version_id": "FjTYILOi",
+      "version": "0.4.3.21",
+      "file_id": "870521cf",
+      "filename": "BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar",
+      "url": "https://cdn.modrinth.com/data/Q2OqKxDG/versions/FjTYILOi/BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar",
+      "size": 98641,
+      "hashes": {
+        "sha1": "870521cfaa1a4cb6c830e2409e8b9e4cf179aff2",
+        "sha512": "b3deafd146dc3ea6e879fbc92f00de5797319a1aa620fb3b39be64c19271dab2efa07f824cda7139f8c22f2524ea413949357f5469bb6de584d1386de069c6b7"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "9NM0dXub",
+      "version_id": "OWylG33I",
+      "version": "1.6.8",
+      "file_id": "829d33e7",
+      "filename": "AdvancementPlaques-1.21.1-neoforge-1.6.8.jar",
+      "url": "https://cdn.modrinth.com/data/9NM0dXub/versions/OWylG33I/AdvancementPlaques-1.21.1-neoforge-1.6.8.jar",
+      "size": 195730,
+      "hashes": {
+        "sha1": "829d33e71b30e9158d772f5963bb6020f6026d78",
+        "sha512": "94724dd77d005f0a189c4843efcc2800cf3d3e01d1f1ac184c6f6ad7c921aec508e93fa0bfac0e641a74c1629d4e5e4d06b8c1a3e0d8e63f97db89b2f879c106"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "5faXoLqX",
+      "version_id": "fp4uVyPx",
+      "version": "1.3.3",
+      "file_id": "684ec83e",
+      "filename": "Iceberg-1.21.1-neoforge-1.3.3.jar",
+      "url": "https://cdn.modrinth.com/data/5faXoLqX/versions/fp4uVyPx/Iceberg-1.21.1-neoforge-1.3.3.jar",
+      "size": 212936,
+      "hashes": {
+        "sha1": "684ec83e3b13191d0b759d62135ade3e4deea99b",
+        "sha512": "3cbdec94307ad66c496be5293a6b0ad1edc7a0eaa5e65a5cbdb584d2bb202bf88b603dae765110ead0e90a1d42fedaf08828787c03d5e703f780e08aaf2fc9bb"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "1OE8wbN0",
+      "version_id": "kMcz2lDj",
+      "version": "1.0.11",
+      "file_id": "1ae6f7be",
+      "filename": "Prism-1.21.1-neoforge-1.0.11.jar",
+      "url": "https://cdn.modrinth.com/data/1OE8wbN0/versions/kMcz2lDj/Prism-1.21.1-neoforge-1.0.11.jar",
+      "size": 62031,
+      "hashes": {
+        "sha1": "1ae6f7be2ba8f963344dbf27e552920a7bc7a35f",
+        "sha512": "b3539b5dba6414b5f6db126dd703a0923984c1fa11a53e50090eb1b03ec3ef3a09fc048ae2d03b8241e4d182ec4e942cc905d0f3e7366608fd8a0bb2509f55f4"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "8shC1gFX",
+      "version_id": "maXNB1dn",
+      "version": "11.0.3",
+      "file_id": "8fa17df2",
+      "filename": "BetterF3-11.0.3-NeoForge-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/8shC1gFX/versions/maXNB1dn/BetterF3-11.0.3-NeoForge-1.21.1.jar",
+      "size": 481646,
+      "hashes": {
+        "sha1": "8fa17df26d3650416bc124be7a264bc1566a3b26",
+        "sha512": "59c36a882669399dce2110db42df05e8fe935a2e1194c4bac49abffc3129b2e19373dfe3c4a3d2f8b22f21b1d66ad8cbd653944ce0a71ae05d3d65528d1b7514"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "O7RBXm3n",
+      "version_id": "vjuNnHLv",
+      "version": "neoforge-1.21.1-2.2.5",
+      "file_id": "b09d7c08",
+      "filename": "InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar",
+      "url": "https://cdn.modrinth.com/data/O7RBXm3n/versions/vjuNnHLv/InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar",
+      "size": 1295466,
+      "hashes": {
+        "sha1": "b09d7c0820c233ea34af54d0a3ab7ed510b32dcc",
+        "sha512": "521296cc7e4fa48e06eb0c00d430968c7b879946db5b02e632cc724672759ac152e11bd9d320bd09f7418edd6fe4ece521a1a2cac49d7f5687519c69a0bcbf12"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "onSQdWhM",
+      "version_id": "BGe4KMlE",
+      "version": "neoforge-1.21.1-6.6.3",
+      "file_id": "baab9e8c",
+      "filename": "libIPN-neoforge-1.21.1-6.6.3.jar",
+      "url": "https://cdn.modrinth.com/data/onSQdWhM/versions/BGe4KMlE/libIPN-neoforge-1.21.1-6.6.3.jar",
+      "size": 626146,
+      "hashes": {
+        "sha1": "baab9e8cae3d2b77b5e172b5694e465ee9f30d4a",
+        "sha512": "89383465eb8dfa296e7518dd0e6ddc1a242f4537a3183425f2319c79a3e97843ded0f5e13f86b095f2f09beacd2a1f249f554e0f4e18291209720826031a8b93"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "DMu0oBKf",
+      "version_id": "IhkQpEve",
+      "version": "21.1.11+neoforge-1.21.1",
+      "file_id": "b6252039",
+      "filename": "craftingtweaks-neoforge-1.21.1-21.1.11.jar",
+      "url": "https://cdn.modrinth.com/data/DMu0oBKf/versions/IhkQpEve/craftingtweaks-neoforge-1.21.1-21.1.11.jar",
+      "size": 256086,
+      "hashes": {
+        "sha1": "b6252039445978a742f439fc398f2a198b86bd4e",
+        "sha512": "e1869211c2e037bdaadbe9b9f592d4ccfb7ab94d7ba6803629d6525945edc05db973db6bd7568f2af4550ae4616ae6cbb832e1684412ba439d37f523b564d9a7"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "2M01OLQq",
+      "version_id": "IuqNIoAi",
+      "version": "5.1.9+1.21.1-neoforge",
+      "file_id": "bddbccd6",
+      "filename": "shulkerboxtooltip-neoforge-5.1.9+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/2M01OLQq/versions/IuqNIoAi/shulkerboxtooltip-neoforge-5.1.9%2B1.21.1.jar",
+      "size": 381204,
+      "hashes": {
+        "sha1": "bddbccd689529f7f7ab04479e62c5e09b0be6be5",
+        "sha512": "805e4566c63d240d9ec01fa0b785e1b6d5be323db9476a041b96cb026e19496f00d5a14d3a94ce999884e44bc5cd7e725ece6f13f7d5952acc274ffb1fc183ab"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "uEfK2CXF",
+      "version_id": "A2G7NFcD",
+      "version": "1.6.0.57",
+      "file_id": "f1826764",
+      "filename": "JustEnoughResources-NeoForge-1.21.1-1.6.0.57.jar",
+      "url": "https://cdn.modrinth.com/data/uEfK2CXF/versions/A2G7NFcD/JustEnoughResources-NeoForge-1.21.1-1.6.0.57.jar",
+      "size": 292338,
+      "hashes": {
+        "sha1": "f1826764b265e48d6705c223ccdf1e48cddc2a97",
+        "sha512": "2625d3ba42c0ab7ee52443c35cfc4cf256dc089e4fa8bfde5cdbb3f72621abf081d3718d9fda68d375921f618b719fddaa25a01ebf3229e19543d491094f8e5e"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "kB56GtWA",
+      "version_id": "Avs9oGLn",
+      "version": "4.0.5",
+      "file_id": "b97a7420",
+      "filename": "JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar",
+      "url": "https://cdn.modrinth.com/data/kB56GtWA/versions/Avs9oGLn/JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar",
+      "size": 24879,
+      "hashes": {
+        "sha1": "b97a7420738c2ac020ad15e8f6ac472aad288af2",
+        "sha512": "2d9ecd7dbe8a676447009a6943b99f54bb732d084d220c09b79636293e67596f8e0ac1d1a849ad1077126b5e9da4aff31c5bfd81836459190c63b974500c8363"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "9Pk89J3g",
+      "version_id": "tnIqG3cu",
+      "version": "3.3.1",
+      "file_id": "f75b1bc6",
+      "filename": "justenoughbreeding-neoforge-1.21.1-3.3.1.jar",
+      "url": "https://cdn.modrinth.com/data/9Pk89J3g/versions/tnIqG3cu/justenoughbreeding-neoforge-1.21.1-3.3.1.jar",
+      "size": 626813,
+      "hashes": {
+        "sha1": "f75b1bc60dcdc6045b01e1f37746320a8c8ade67",
+        "sha512": "712f023a983e37fab2f0affa677a38c5f7c1c8e2fa75757a73592cbccc1e2240ff0853102487cb3765e3097be1544394113aba22c0ffaad1b92c2963ea126bbd"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "hh0hqGM2",
+      "version_id": "2CbxvXc0",
+      "version": "1.0.2",
+      "file_id": "56b0d130",
+      "filename": "jei_integration_reborn-1.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/hh0hqGM2/versions/2CbxvXc0/jei_integration_reborn-1.0.2.jar",
+      "size": 23669,
+      "hashes": {
+        "sha1": "56b0d1304938e243a7a979983c58c3004b955c95",
+        "sha512": "13c79c37fd2e1f690404a3d1cc86cbd43969ebffac7ac3afe5df0d9e9cb12d01d1b9e6174bb9f74d0354f6d92d46ddb387bc6bed4f27571f8971ebc514ab2d7b"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "Wq5SjeWM",
+      "version_id": "5tFSgsvL",
+      "version": "3.11.2-1.21.1-neoforge",
+      "file_id": "9433f75f",
+      "filename": "fancymenu_neoforge_3.11.2_MC_1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/Wq5SjeWM/versions/5tFSgsvL/fancymenu_neoforge_3.11.2_MC_1.21.1.jar",
+      "size": 37876692,
+      "hashes": {
+        "sha1": "9433f75ff1e4f78d92167c449e814a3435aa11eb",
+        "sha512": "f4ad974bbe681c64af221e8f59e8390ba509315af4cb2d6b558cc6d1452879f8214baa9e9b8d3e8d33a31da19d1777c07bd77d5b0c273c9b68554999c0671c72"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "J81TRJWm",
+      "version_id": "stJDU839",
+      "version": "1.9.9-1.21-neoforge",
+      "file_id": "97771eb2",
+      "filename": "konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "url": "https://cdn.modrinth.com/data/J81TRJWm/versions/stJDU839/konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "size": 618842,
+      "hashes": {
+        "sha1": "97771eb287d5ac7fe667d1df9493d5e54c8ca1fa",
+        "sha512": "378bd12e3c32329abbae5cd514e1d1cc2a3cc3a45979fedb1d4e4c0a6732bdcf4b7d1bf7f7a112074bf288957edf86152c9c090a27d1d5de84a9a7825d3d6511"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "CVT4pFB2",
+      "version_id": "efcdRVZP",
+      "version": "1.0.10-1.21-neoforge",
+      "file_id": "e83052a9",
+      "filename": "melody_neoforge_1.0.10_MC_1.21.jar",
+      "url": "https://cdn.modrinth.com/data/CVT4pFB2/versions/efcdRVZP/melody_neoforge_1.0.10_MC_1.21.jar",
+      "size": 36096,
+      "hashes": {
+        "sha1": "e83052a92c4ca0016bcfe7f0207273983dc84698",
+        "sha512": "3bd96b851a65fa95d92d051851e6a7a415927f718fcb05f0dfb5983eb3ca54edfb842ea85f1497e1b3510b5884181b8f9c6080d2b15642ceadac695011c00ec1"
+      },
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "245506",
+      "version_id": "10564905",
+      "version": "minecolonies-1.1.1457-1.21.1-snapshot",
+      "file_id": "10564905",
+      "filename": "minecolonies-1.1.1457-1.21.1-snapshot.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10564/905/minecolonies-1.1.1457-1.21.1-snapshot.jar",
+      "size": 77988286,
+      "hashes": {
+        "sha1": "853ce80f90d4bdc63da15f6fa3e3dcbd0def4a39",
+        "sha512": "9634b057477fe5ac54712089ab79f482b532f7659db7cff305a41633077b6c969539bc8c2c9149f4e86d8f0cf994589cef9eb8cb5b625bd192c5526462459356"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "298744",
+      "version_id": "10458531",
+      "version": "structurize-1.0.840-1.21.1",
+      "file_id": "10458531",
+      "filename": "structurize-1.0.840-1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10458/531/structurize-1.0.840-1.21.1.jar",
+      "size": 1064829,
+      "hashes": {
+        "sha1": "8bdb7464d30bf529703e7a78c131ee55c9bb3726",
+        "sha512": "172f3b3f46cc891f41b75797ab04a9bab5a35a4459c6e0f62386d28ac4fce2a26a20666a7277857f628c2affbc678979f779e339a04ae26ef1ab1025f0c58933"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "527361",
+      "version_id": "9394376",
+      "version": "domum-ornamentum-1.0.237-snapshot-main",
+      "file_id": "9394376",
+      "filename": "domum-ornamentum-1.0.237-snapshot-main.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9394/376/domum-ornamentum-1.0.237-snapshot-main.jar",
+      "size": 1151617,
+      "hashes": {
+        "sha1": "49b92eb1f5b20fb127406fb848a62cb6afdcfea3",
+        "sha512": "f0d56073a6053ff1318701ec1b9bfcb5aae40be658ec6e7cb4211613dfb170288e4cf408c8ff676d5369bf3789492d1a629ba8736422ee8d2fb9fa0d019e9d60"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "522992",
+      "version_id": "9137005",
+      "version": "blockui-1.0.212-1.21.1-snapshot",
+      "file_id": "9137005",
+      "filename": "blockui-1.0.212-1.21.1-snapshot.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9137/5/blockui-1.0.212-1.21.1-snapshot.jar",
+      "size": 468141,
+      "hashes": {
+        "sha1": "985b739fb0e01ad0bc559c5cd41be45de5cfe2bf",
+        "sha512": "defaae595ade0f82e4be5f426978b71cbe9e7a84301f8f8e4e096581b8aefe3b053d8f5e6e0ee55844c3d4e07f3db781e70aab4663fd222a61e20c30f66cd3a3"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "303278",
+      "version_id": "7097877",
+      "version": "multipiston-1.2.58-1.21.1",
+      "file_id": "7097877",
+      "filename": "multipiston-1.2.58-1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/7097/877/multipiston-1.2.58-1.21.1.jar",
+      "size": 34139,
+      "hashes": {
+        "sha1": "2b63be739da24247328e4052ec91c928230d0390",
+        "sha512": "60007e72516857228c45cbfee14ec18c9c4e89b626ecdd659fff3a146d5dc527d52563645e3348b79820f7eeb0b6d3aeab4394e7b6d6a065666ed04333c05a48"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "897116",
+      "version_id": "7473565",
+      "version": "refurbished_furniture-neoforge-1.21.1-1.0.22",
+      "file_id": "7473565",
+      "filename": "refurbished_furniture-neoforge-1.21.1-1.0.22.jar",
+      "url": "https://mediafilez.forgecdn.net/files/7473/565/refurbished_furniture-neoforge-1.21.1-1.0.22.jar",
+      "size": 7133477,
+      "hashes": {
+        "sha1": "6c209e6b755ff26218efd55aedf2dea49183d29b",
+        "sha512": "fde4f40a3a6439c43df1f522a92a1bd16e4a175966d17efe9dea425d42f7906e7ed7771fd84182b1fd7f3bb86ecd6b969fdca3c4aca4719597e4832e75ae2511"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "549225",
+      "version_id": "7530361",
+      "version": "framework-neoforge-1.21.1-0.13.11",
+      "file_id": "7530361",
+      "filename": "framework-neoforge-1.21.1-0.13.11.jar",
+      "url": "https://mediafilez.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar",
+      "size": 387334,
+      "hashes": {
+        "sha1": "e46eb138fbb13a12f37154fb4ec407d64b326475",
+        "sha512": "bcc662c5588d0bd898f0878913b6d94d13e8fe7d58b54ae4fa15cf584a6ed5a4d202533f71f7ca40affcbd221da3d29d8b3af06329ae84faf75c68da99f27551"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "561470",
+      "version_id": "10384458",
+      "version": "ars_elemental-1.21.1-0.7.12.4",
+      "file_id": "10384458",
+      "filename": "ars_elemental-1.21.1-0.7.12.4.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10384/458/ars_elemental-1.21.1-0.7.12.4.jar",
+      "size": 2525929,
+      "hashes": {
+        "sha1": "7197f332e76d325b825734f0598a5908a36eb32d",
+        "sha512": "817cdd0a5f5a291a5a1389014374941737628fae1ebb2460ce0d07f339df53d0b6d879a307ac8b93dd2f773f357feb1f0ff92f0a24a88a5e14428397b124b648"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "1040076",
+      "version_id": "10680262",
+      "version": "IceAndFireCE-1.21.1-neoforge-2.2.4",
+      "file_id": "10680262",
+      "filename": "IceAndFireCE-1.21.1-neoforge-2.2.4.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10680/262/IceAndFireCE-1.21.1-neoforge-2.2.4.jar",
+      "size": 20965398,
+      "hashes": {
+        "sha1": "a2ad58b5b9ddc1645d0423e01a4b6c5ddea0bc5a",
+        "sha512": "27b061b56c8f8cb624c271b162dd3284847539b234f06672471ec62b5b77713d4075b2e745e0bb1e6ff38a6afc79679c2693d4312978b681614c7eca51f6819d"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "1010827",
+      "version_id": "10400162",
+      "version": "uranus-3.0-1.21.1-neoforge",
+      "file_id": "10400162",
+      "filename": "uranus-3.0-1.21.1-neoforge.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10400/162/uranus-3.0-1.21.1-neoforge.jar",
+      "size": 222386,
+      "hashes": {
+        "sha1": "3c7a3d8c109d36864f7e57fe8f1d482ba53774e7",
+        "sha512": "5253e4fa2bb0e0218ebea6e2014b8a9489ab487cec834b9d01ae1f3c32be2f3a155e3a26495e9bd07a57c99eb906b1b0ca58c86ee5af4d5563c0c9144f17e936"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "1072905",
+      "version_id": "7738312",
+      "version": "jupiter-2.3.7-1.21.1-neoforge",
+      "file_id": "7738312",
+      "filename": "jupiter-2.3.7-1.21.1-neoforge.jar",
+      "url": "https://mediafilez.forgecdn.net/files/7738/312/jupiter-2.3.7-1.21.1-neoforge.jar",
+      "size": 278988,
+      "hashes": {
+        "sha1": "569fb484ea5c8e8d690945ad4cd132131a719751",
+        "sha512": "b91665a0e7e74d7bfdc3903a297bc97477fdeea49c43e03f1de000cbb09422bf35d06a6f67a68c36029be23cd35b753770354967f25b8f09473654ea85473ee0"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "1725641",
+      "version_id": "10586591",
+      "version": "Botania-Revived-1.21.1-3.0.10-NeoForge",
+      "file_id": "10586591",
+      "filename": "Botania-Revived-1.21.1-3.0.10-NeoForge.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10586/591/Botania-Revived-1.21.1-3.0.10-NeoForge.jar",
+      "size": 21395339,
+      "hashes": {
+        "sha1": "066ff47622925a35020f95b50255e76767b5534d",
+        "sha512": "c13f32669132c3c5e448f1462070064a3096c0f9361c0e8dd9078db42a1ed1d14089a36617da6f1645f541ec22436d2b41034f4324cf2d18c9dc87f7a56fd8cd"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "300331",
+      "version_id": "6219029",
+      "version": "simplylight-1.5.3+1.21.1-b4",
+      "file_id": "6219029",
+      "filename": "simplylight-1.5.3+1.21.1-b4.jar",
+      "url": "https://mediafilez.forgecdn.net/files/6219/29/simplylight-1.5.3%2B1.21.1-b4.jar",
+      "size": 1103352,
+      "hashes": {
+        "sha1": "d85bfed3824cb66d258acf11c73edaf11d583223",
+        "sha512": "52b5f4c76edd388a30f8fe7cf08d9ee4cc5bf4d321c0b671df7a47fd548e9f8285ab9415902240206c1cfd04810424257d03e73eb5ab3a5c5a7d35bde311a081"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "384991",
+      "version_id": "6841545",
+      "version": "additional_lights-neoforge-1.21-2.1.10",
+      "file_id": "6841545",
+      "filename": "additional_lights-neoforge-1.21-2.1.10.jar",
+      "url": "https://mediafilez.forgecdn.net/files/6841/545/additional_lights-neoforge-1.21-2.1.10.jar",
+      "size": 514194,
+      "hashes": {
+        "sha1": "8dc485146437e8ac40dd29e10747601fd4e372ca",
+        "sha512": "ebc6855803ab25f310aa39a7cb7f5d3290c372ef6d0578a15f366093ddd6c1c29fc14a3cccf8ff14e85c766ba15dcfd29f6da9bef856cd7283a8d4e991f0a989"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "622737",
+      "version_id": "5501351",
+      "version": "ftbbackups2-neoforge-1.21-1.0.28",
+      "file_id": "5501351",
+      "filename": "ftbbackups2-neoforge-1.21-1.0.28.jar",
+      "url": "https://mediafilez.forgecdn.net/files/5501/351/ftbbackups2-neoforge-1.21-1.0.28.jar",
+      "size": 1936882,
+      "hashes": {
+        "sha1": "878753a228d620c51b2f7a521867cab78fa259fc",
+        "sha512": "18d9411d9298da63018bcfcaebcf0bce7535d32fd0278652b5cc2aced625f5436d53ae3daac2bfccab1d9a9c2280b17d413daed5b1f32b3edb7868d603d65143"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unknown",
+        "server": "unknown"
+      },
+      "dependencies": [],
+      "side_override_reason": "Metadados upstream ausentes/unknown; lados validados no boot real 1.21.1 NeoForge 21.1.269 (Fase 10)."
+    },
+    {
+      "project_id": "ftb-filter-system-neoforge",
+      "version_id": "21.1.5",
+      "version": "21.1.5",
+      "file_id": "dev.ftb.mods:ftb-filter-system-neoforge:21.1.5",
+      "filename": "ftb-filter-system-neoforge-21.1.5.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-filter-system-neoforge/21.1.5/ftb-filter-system-neoforge-21.1.5.jar",
+      "size": 228337,
+      "hashes": {
+        "sha1": "77181915b5850f6e6685f4a3145b0dce84e01f73",
+        "sha512": "09365e6505b02c314f5239dc62af427eb85f01cedf44e4977d45b72ac68a067015d0eff4e032aeb1873a9b8abdd78218be36135e20071ed21b48533d042eef4e"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "ftb-ranks-neoforge",
+      "version_id": "2101.1.5",
+      "version": "2101.1.5",
+      "file_id": "dev.ftb.mods:ftb-ranks-neoforge:2101.1.5",
+      "filename": "ftb-ranks-neoforge-2101.1.5.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ranks-neoforge/2101.1.5/ftb-ranks-neoforge-2101.1.5.jar",
+      "size": 89561,
+      "hashes": {
+        "sha1": "04fc76654d3818e658e35b597a056265b09920c2",
+        "sha512": "05df68240243068d89b8edc60fe21a0d7f961014f429634c481173eb72277248c0707ce0cde72ba2b627c79edf73d0efb8f8009ba84aea2e61498c92958fa873"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "6lvkzFFj",
+      "version_id": "LIHrMxOh",
+      "version": "2100.0.3-build.160",
+      "file_id": "960ae5cf",
+      "filename": "polylib-2100.0.3-build.160-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/6lvkzFFj/versions/LIHrMxOh/polylib-2100.0.3-build.160-neoforge.jar",
+      "size": 1296954,
+      "hashes": {
+        "sha1": "960ae5cf4b797a7e530f89bdc190f0051c668183",
+        "sha512": "b7125a12483b1677caefcf2fbedff1de77135f4c39aad0a43c56bd14d84315674af95b4880e8db67858a6472e30cc724438e6615ef01e82d4463a5c8bc7a1888"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "optional"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "GWp4jCJj",
+      "version_id": "bOiDu0LS",
+      "file_id": "bOiDu0LS",
+      "version": "5.11.7",
+      "filename": "createbigcannons-5.11.7+mc.1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/GWp4jCJj/versions/bOiDu0LS/createbigcannons-5.11.7%2Bmc.1.21.1.jar",
+      "size": 3771506,
+      "hashes": {
+        "sha1": "c90ee0b2142e2c58d233e150cb3a24c7cb07eb2d",
+        "sha512": "24f414dfbb973a0f4d9c9b2aa059edc7bed4d23b4f39eb1f7d23a1d6b437e3b5d64cca6e4b85ff7eb2815743fa711d54ad652bffe96d1eb1234544716006440d"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "B3pb093D",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "N9QToVpw",
+      "version_id": "AEMRNsNS",
+      "file_id": "AEMRNsNS",
+      "version": "2.2.4",
+      "filename": "create_ultimate_factory-2.2.4-neoforge-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/N9QToVpw/versions/AEMRNsNS/create_ultimate_factory-2.2.4-neoforge-1.21.1.jar",
+      "size": 235239,
+      "hashes": {
+        "sha512": "2a1d1e6e27aa0744d131ad12dcc4e3bcae2d5d10c620cc566cb0300c63a66bced1c55be0b636998f3773e3a7b384e74ef06395ec7ee6a90649f7702c9a893b0d",
+        "sha1": "ed0ff71df9bfe3b66b97c51a2834031084300a65"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "btq68HMO",
+      "version_id": "whbguqT1",
+      "file_id": "whbguqT1",
+      "version": "2.6.2",
+      "filename": "create-central-kitchen-2.6.2.jar",
+      "url": "https://cdn.modrinth.com/data/btq68HMO/versions/whbguqT1/create-central-kitchen-2.6.2.jar",
+      "size": 511685,
+      "hashes": {
+        "sha1": "fc25056911ed744f4f7f762f4939d9805aa9f340",
+        "sha512": "187d8d86217825e5812a112b7922603af498427f7a4ba1c71cf5c651d12e7ef2ca046597d72743f61ebd497c82e7f1c79e28c853cd643d1d680093e086354f7f"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "dzb1a5WV",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "hGAlcCDJ",
+      "version_id": "fFDOEXAA",
+      "file_id": "fFDOEXAA",
+      "version": "1.21.1-2.2.2-6.0.10",
+      "filename": "create_mechanical_extruder-1.21.1-2.2.2-6.0.10.jar",
+      "url": "https://cdn.modrinth.com/data/hGAlcCDJ/versions/fFDOEXAA/create_mechanical_extruder-1.21.1-2.2.2-6.0.10.jar",
+      "size": 523501,
+      "hashes": {
+        "sha1": "9de27d604a71a3aeb4f197e725b31fe6af3202f2",
+        "sha512": "efeb01312cb00800cc11e7765759b31058719e6a7c62744b453d242c4da7b75091b68eef2f489054a1244244a63672a46f4822a580eb8d8c64045a189e671827"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "ProvjTA7",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "gJ5afkVv",
+      "version_id": "w0mifib8",
+      "file_id": "w0mifib8",
+      "version": "v0.4.7-1.21.1",
+      "filename": "bellsandwhistles-0.4.7-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/gJ5afkVv/versions/w0mifib8/bellsandwhistles-0.4.7-1.21.1.jar",
+      "size": 193619,
+      "hashes": {
+        "sha1": "85944080f8bd47dad64a8193a70662cd9ddbb200",
+        "sha512": "482ee096477b89ed8ec5ce008a4a8ac0ae853079a4f5ce16ad0e0dd9b2eb12b3326f17acaaca1eae0bc51ad238f4e51c8d5b93ded71fe7240717ac8600041c59"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "r4Knci2k",
+      "version_id": "gBrfZy6S",
+      "file_id": "gBrfZy6S",
+      "version": "0.6.1",
+      "filename": "interiors-1.21.1-neoforge-0.6.1.jar",
+      "url": "https://cdn.modrinth.com/data/r4Knci2k/versions/gBrfZy6S/interiors-1.21.1-neoforge-0.6.1.jar",
+      "size": 486912,
+      "hashes": {
+        "sha512": "68b0d915e41fb0ce9d12a8c580d688a604770ded2b21e963058aa6d80cbc5661c481416d051a541395b5c79f461edcb658046e53cfcfb405179a450662ed01b5",
+        "sha1": "a558777ef4510da2f4d32ca3da6ac7384c9a9940"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "16DuAG4k",
+      "version_id": "V22IxavQ",
+      "file_id": "V22IxavQ",
+      "version": "1.1.2+1.21.1-neoforge",
+      "filename": "create_bitterballen+1.21.1-1.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/16DuAG4k/versions/V22IxavQ/create_bitterballen%2B1.21.1-1.1.2.jar",
+      "size": 1155830,
+      "hashes": {
+        "sha512": "9255c29bd17d786a3f129efeb1eefc3659b0eec969735aa8f7c224ee8528470df9e8e5ae83fbd48dedef5bd0fb134e087b6c25fc686ddd1d33e3493397bcb85a",
+        "sha1": "46da8e97c74940bf1f0ccf47be589c67066040f4"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "ApkoHNO9",
+      "version_id": "wejNGLcX",
+      "file_id": "wejNGLcX",
+      "version": "2.1",
+      "filename": "createpropulsion-2.1.jar",
+      "url": "https://cdn.modrinth.com/data/ApkoHNO9/versions/wejNGLcX/createpropulsion-2.1.jar",
+      "size": 2185379,
+      "hashes": {
+        "sha512": "a5f71c53f3e030084f9e6362ce325524bc5c78e7e8fe8a66783fb4ead9a641f7f14d5b9ef88b70e2ba12b4974e48e0f0cbcfa09df04b717d7162184531e4ed2c",
+        "sha1": "102e89bb34be37f7e856d8f27903bcb67d08dc8e"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "oWaK0Q19",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "T9PomCSv",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "XQDxCBVw",
+      "version_id": "ACL2XPNJ",
+      "file_id": "ACL2XPNJ",
+      "version": "8.1",
+      "filename": "Ad-Astra-Giselle-Addon-neoforge-1.21.1-8.1.jar",
+      "url": "https://cdn.modrinth.com/data/XQDxCBVw/versions/ACL2XPNJ/Ad-Astra-Giselle-Addon-neoforge-1.21.1-8.1.jar",
+      "size": 486266,
+      "hashes": {
+        "sha1": "fb1425a7e4024a485e6790e17f53091610a53eb8",
+        "sha512": "f87db7faf700c8b4f8ee7090060ca2f9999bab34ec384600d8daa4b80d861d5ed5d750a96a318ae1872a8891221cdc22c99265e6ecf6ec91f624a58795ced598"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "RgLrNK7l",
+          "version_id": null,
+          "file_name": null,
+          "dependency_type": "required",
+          "version_range": "[0.0.9,)"
+        },
+        {
+          "project_id": "M1953qlQ",
+          "version_id": null,
+          "file_name": null,
+          "dependency_type": "required",
+          "version_range": "[3.0.11,)"
+        },
+        {
+          "project_id": "3ufwT9JF",
+          "version_id": null,
+          "file_name": null,
+          "dependency_type": "required",
+          "version_range": "[1.16.0,)"
+        }
+      ]
+    },
+    {
+      "project_id": "B3pb093D",
+      "version_id": "hZ6B2Z0x",
+      "file_id": "hZ6B2Z0x",
+      "version": "2.1.2",
+      "filename": "ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/B3pb093D/versions/hZ6B2Z0x/ritchiesprojectilelib-2.1.2%2Bmc.1.21.1-neoforge.jar",
+      "size": 76369,
+      "hashes": {
+        "sha512": "6d64c84505a5a8fbb96d106603065465c5a2314ec09636900c5c1a31014c12fa68f1a41e758313cbf0d6f95d9a1f53bd67339020f7d8db0e184c23f66aee0330",
+        "sha1": "ec2e4996f8bee8714173e603e379fef8a6901765"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "ProvjTA7",
+      "version_id": "GBSlpwLT",
+      "file_id": "GBSlpwLT",
+      "version": "1.21.1-1.1.6",
+      "filename": "mechanicals-1.21.1-1.1.6.jar",
+      "url": "https://cdn.modrinth.com/data/ProvjTA7/versions/GBSlpwLT/mechanicals-1.21.1-1.1.6.jar",
+      "size": 2022181,
+      "hashes": {
+        "sha1": "65818a9a904983c39acfd7b2da3fe784bd35e83b",
+        "sha512": "84bfcd2cbd061eb1516fc2adbca0e599a38372b80ef9f5713de70be48d072243b1c5cb84c13177c35f333b6bcf16aa1f70dbd0964ed18e14c2bff733c531c6bc"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "IGVrnkhH",
+      "version_id": "H2LM8jVe",
+      "file_id": "H2LM8jVe",
+      "version": "0.9.1",
+      "filename": "create_flight_control-neoforge-0.9.1.jar",
+      "url": "https://cdn.modrinth.com/data/IGVrnkhH/versions/H2LM8jVe/create_flight_control-neoforge-0.9.1.jar",
+      "size": 7234799,
+      "hashes": {
+        "sha512": "1efadbc157dedf169151e64597b7c3a330d8c681e92dc1d4bec6a9bcfae562c78db9866f70ce6de32b45b3c45820bb7e886a6ecc2da6b1ec0a1beb546063c56f",
+        "sha1": "df3c2a801aa4952fc7ebcb449af5f99104b4105a"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "project_id": "LNytGWDc",
+          "version_id": null,
+          "file_name": null,
+          "dependency_type": "required",
+          "version_range": "[6.0.10,)"
+        },
+        {
+          "project_id": "8BmcQJ2H",
+          "version_id": null,
+          "file_name": null,
+          "dependency_type": "required",
+          "version_range": "[4.9.3,)"
+        },
+        {
+          "project_id": "T9PomCSv",
+          "version_id": null,
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
     }
   ]
 }

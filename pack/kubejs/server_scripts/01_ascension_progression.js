@@ -373,4 +373,92 @@ ServerEvents.recipes((event) => {
     X: "ascension:cosmic_matrix",
     O: "ascension:orbital_beacon",
   }).id("ascension:ascension_core_infinity");
+
+  // =========================================================================
+  // FASE 9 — Integração Tecnológica (preserva integralmente as 37 receitas 0.8.0)
+  // =========================================================================
+  // Flux Networks (Era IV): controlador sem fio FE integrado ao Núcleo Elétrico
+  event.remove({ output: "fluxnetworks:flux_controller" });
+  event.shaped("fluxnetworks:flux_controller", ["CBC", "FEF", "CBC"], {
+    C: "fluxnetworks:flux_core",
+    B: "fluxnetworks:flux_block",
+    F: "fluxnetworks:flux_dust",
+    E: "ascension:electrical_core",
+  }).id("ascension:flux_controller_p9");
+
+  // Entangled (Era V): acesso remoto integrado ao Processador Digital
+  event.remove({ output: "entangled:block" });
+  event.shaped("entangled:block", ["OEO", "PDP", "OEO"], {
+    O: "minecraft:obsidian",
+    E: "minecraft:ender_chest",
+    P: "minecraft:ender_pearl",
+    D: "ascension:digital_processor",
+  }).id("ascension:entangled_block_p9");
+
+  // Tesseract (Era V): transporte remoto interdimensional integrado ao Processador Digital
+  event.remove({ output: "tesseract:tesseract" });
+  event.shaped("tesseract:tesseract", ["SES", "EDE", "SES"], {
+    S: "#c:ingots/steel",
+    E: "minecraft:ender_eye",
+    D: "ascension:digital_processor",
+  }).id("ascension:tesseract_p9");
+
+  // Industrial Foregoing: Souls (Era VI): Soul Laser Base integrado ao Controlador Industrial
+  event.remove({ output: "industrialforegoingsouls:soul_laser_base" });
+  event.shaped("industrialforegoingsouls:soul_laser_base", ["PEP", "ICI", "SDS"], {
+    P: "industrialforegoing:plastic",
+    E: "minecraft:sculk_catalyst",
+    I: "ascension:industrial_controller",
+    C: "industrialforegoing:machine_frame_supreme",
+    S: "#c:plates/steel",
+    D: "minecraft:diamond_pickaxe",
+  }).id("ascension:soul_laser_base_p9");
+
+  // QuarryPlus (Era V): mineradora automatizada integrada ao Processador Digital
+  event.remove({ output: "quarryplus:quarry" });
+  event.shaped("quarryplus:quarry", ["IGI", "GDG", "SPS"], {
+    I: "#c:ingots/steel",
+    G: "#c:gears/iron",
+    D: "ascension:digital_processor",
+    S: "minecraft:redstone_block",
+    P: "minecraft:diamond_pickaxe",
+  }).id("ascension:quarryplus_quarry_p9");
+
+  // =========================================================================
+  // FASE 10 — Integração Opcional de Magia, Tech & Mundo (preserva 42 receitas)
+  // =========================================================================
+  // Ars Creo: roda cinética de Source integrada ao eixo/engrenagem Create
+  event.shaped("ars_creo:starbuncle_wheel", ["PSP", "CGC", "PSP"], {
+    P: "#c:plates/brass",
+    S: "ars_nouveau:source_gem",
+    C: "create:cogwheel",
+    G: "minecraft:gold_ingot",
+  }).id("ascension:starbuncle_wheel_p10");
+
+  // Ars Énergistique: ME Source Jar opcional conectando Source e AE2
+  event.shaped("arseng:me_source_jar", ["GSG", "JDJ", "GSG"], {
+    G: "#c:glass_blocks",
+    S: "ars_nouveau:source_gem",
+    J: "ars_nouveau:source_jar",
+    D: "ascension:digital_processor",
+  }).id("ascension:me_source_jar_p10");
+
+  // Botania Revived: Terrestrial Agglomeration Plate opcional (Era V / mana + aço)
+  event.shaped("botania:terra_plate", ["LSL", "MDM", "IRI"], {
+    L: "minecraft:lapis_block",
+    S: "#c:ingots/steel",
+    M: "botania:mana_diamond",
+    D: "ascension:electrical_core",
+    I: "botania:manasteel_ingot",
+    R: "botania:mana_pool",
+  }).id("ascension:botania_terra_plate_p10");
+
+  // Reliquary: rota alternativa para Alkahestry Tome com Processador Digital
+  event.shaped("reliquary:alkahestry_tome", ["GEG", "DBD", "GRG"], {
+    G: "minecraft:glowstone",
+    E: "minecraft:ender_eye",
+    D: "ascension:digital_processor",
+    B: "minecraft:book",
+    R: "minecraft:redstone_block",
+  }).id("ascension:reliquary_alkahestry_tome_p10");
 });

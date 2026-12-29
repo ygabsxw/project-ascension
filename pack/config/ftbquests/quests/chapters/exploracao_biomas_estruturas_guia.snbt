@@ -1,0 +1,421 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "exploracao_biomas_estruturas_guia"
+	group: "5A31534C146836A1"
+	icon: { id: "explorerscompass:explorerscompass" }
+	id: "49638671CA537350"
+	order_index: 7
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional/Descoberta] Objetivo: localizar e explorar os 11 complexos originais construídos para o pack!"
+				"Ferramenta: use Explorer's Compass (ou /locate structure ascension:...) e Nature's Compass para biomas Regions Unexplored."
+				"Atenção: várias máquinas/veículos das estruturas são cenográficos — não confundir com máquinas prontas!"
+			]
+			icon: { id: "naturescompass:naturescompass" }
+			id: "4B75C5048B644CC2"
+			optional: true
+			rewards: [
+				{
+					id: "2634E5D6D5F34833"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Terra, Mar, Genesis e Espaço"
+			tasks: [
+				{
+					id: "445070EC1337A358"
+					item: { count: 1, id: "naturescompass:naturescompass" }
+					type: "item"
+				}
+				{
+					id: "271447C69D0E46E2"
+					item: { count: 1, id: "explorerscompass:explorerscompass" }
+					type: "item"
+				}
+			]
+			title: "Guia: As 11 Estruturas do Project Ascension"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4B75C5048B644CC2"]
+			description: [
+				"Onde fica: 6 biomas abertos do Overworld. Contém mineralogia, botânica, óptica, alojamento, estufas e 14 baús temáticos."
+				"Recompensa chave: chance de Ancient Telemetry Chip no posto de entrada!"
+				"Dica: explore com mochila e lanternas — há muito loot útil para o início/midgame."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "2E215F33D494807D"
+			optional: true
+			rewards: [
+				{
+					id: "3820A0B896A034B7"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:field_lab (91×24×73)"
+			tasks: [
+				{
+					id: "58050605972E0B8A"
+					structure: "ascension:field_lab"
+					title: "Descobrir Field Lab"
+					type: "structure"
+				}
+			]
+			title: "Complexo de Pesquisa Abandonado"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E215F33D494807D"]
+			description: [
+				"Onde fica: sob biomas abertos. Doze salas em 3 subsolos (amarelo: segurança, laranja: produção, ciano: turbinas)."
+				"Loot: 14 baús temáticos entre escritórios, oficinas e despacho."
+				"Dica: confira as duas entradas (portaria e poço de emergência) para não perder nenhum andar!"
+			]
+			icon: { id: "minecraft:iron_door" }
+			id: "2216E9492026BEB6"
+			optional: true
+			rewards: [
+				{
+					id: "63AB6D922C499E36"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:industrial_bunker (79×36×59)"
+			tasks: [
+				{
+					id: "275E0F177F22F8D1"
+					structure: "ascension:industrial_bunker"
+					title: "Descobrir Industrial Bunker"
+					type: "structure"
+				}
+			]
+			title: "Bunker Industrial Subterrâneo"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2216E9492026BEB6"]
+			description: [
+				"Onde fica: terreno aberto. Inclui bilheteria, passarela, 3 plataformas, locomotiva e 4 vagões cenográficos."
+				"Loot: 8 baús temáticos incluindo a sala de despacho."
+				"Dica: ótimo local para se inspirar ao construir sua própria rede Create Trains!"
+			]
+			icon: { id: "create:track" }
+			id: "17B25637CC0D1071"
+			optional: true
+			rewards: [
+				{
+					id: "7102859572D8760D"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:rail_depot (77×20×43)"
+			tasks: [
+				{
+					id: "56585A4C559E1BCD"
+					structure: "ascension:rail_depot"
+					title: "Descobrir Estação Ferroviária"
+					type: "structure"
+				}
+			]
+			title: "Estação Ferroviária Abandonada"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["17B25637CC0D1071"]
+			description: [
+				"Onde fica: biomas abertos. Dois hangares, pista 09/27, terminal, torre de controle e aeronave estática."
+				"Loot: 5 baús de peças aeronáuticas, oficina, navegação e carga."
+				"Dica: aproveite a pista plana para testar sua primeira aeronave Aeronautics!"
+			]
+			icon: { id: "aeronautics:wooden_propeller" }
+			id: "39AD17C10B41271B"
+			optional: true
+			rewards: [
+				{
+					id: "295AF181A5861DFE"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:aeronautics_hangar (73×21×43)"
+			tasks: [
+				{
+					id: "1C1C47E3F42077AE"
+					structure: "ascension:aeronautics_hangar"
+					title: "Descobrir Aeroporto Abandonado"
+					type: "structure"
+				}
+			]
+			title: "Aeroporto Abandonado"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39AD17C10B41271B"]
+			description: [
+				"Onde fica: oceanos. Dois armazéns, 3 píeres, 2 guindastes, 12 contêineres, cargueiro e pesqueiro."
+				"Loot: 10 baús temáticos com acesso pelas 3 escadas de desembarque."
+				"Dica: ótima base inicial costeira para construir barcos High Seas!"
+			]
+			icon: { id: "create_high_seas:anchor" }
+			id: "159C42A4C66A456B"
+			optional: true
+			rewards: [
+				{
+					id: "3A41D0C0C744FEBA"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:abandoned_port (85×27×61)"
+			tasks: [
+				{
+					id: "2A2F82B745FA1E61"
+					structure: "ascension:abandoned_port"
+					title: "Descobrir Porto Abandonado"
+					type: "structure"
+				}
+			]
+			title: "Porto Abandonado"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["159C42A4C66A456B"]
+			description: [
+				"Onde fica: alto-mar. Duas torres escaláveis, tanques, alojamento e heliponto iluminado."
+				"Loot: 10 baús distribuídos pelas áreas de operação e cais."
+				"Dica: use Create Diesel Generators perto daqui para explorar poços oceânicos reais!"
+			]
+			icon: { id: "createdieselgenerators:canister" }
+			id: "59970B73A9A44A74"
+			optional: true
+			rewards: [
+				{
+					id: "2120F80D9C7CF9B6"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:ocean_platform (75×48×59)"
+			tasks: [
+				{
+					id: "3031DA5597D0E42D"
+					structure: "ascension:ocean_platform"
+					title: "Descobrir Plataforma Oceânica"
+					type: "structure"
+				}
+			]
+			title: "Plataforma de Petróleo Abandonada"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["59970B73A9A44A74"]
+			description: [
+				"Onde fica: fundo de 3 biomas oceânicos profundos. Sete módulos secos + 2 baías inundadas para submarino!"
+				"Equipamento recomendado: submarino Deep Seas ou traje de mergulho + poção de visão noturna."
+				"Loot: 10 baús temáticos com a tabela especial original no núcleo."
+			]
+			icon: { id: "create_submarine:sonar" }
+			id: "564E48E360B57E7A"
+			optional: true
+			rewards: [
+				{
+					id: "657457B7786176C7"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:abyssal_research_station (83×18×73)"
+			tasks: [
+				{
+					id: "1EC3202766FEA95F"
+					structure: "ascension:abyssal_research_station"
+					title: "Descobrir Base Abissal"
+					type: "structure"
+				}
+			]
+			title: "Base de Pesquisa Abissal"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["564E48E360B57E7A"]
+			description: [
+				"Onde fica: desertos, savanas e pradarias. Duas escavações com esqueletos de braquiossauro e tricerátops."
+				"Loot: 11 baús com fósseis do Jurassic Reborn para iniciar sua genética!"
+				"Próximo passo: siga para o Parque Abandonado (paddock) para coletar mais amostras."
+			]
+			icon: { id: "jurassicreborn:amber" }
+			id: "60128949AAA55BF1"
+			optional: true
+			rewards: [
+				{
+					id: "57EEBBDFAA7C25E9"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:genesis_digsite_lab (89×21×65)"
+			tasks: [
+				{
+					id: "2C41FEE8BB497710"
+					structure: "ascension:genesis_digsite_lab"
+					title: "Descobrir Complexo Paleontológico"
+					type: "structure"
+				}
+			]
+			title: "Complexo Paleontológico (Genesis)"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["60128949AAA55BF1"]
+			description: [
+				"Onde fica: biomas abertos. Quatro habitats com cercas rompidas, passarela, quarentena e laboratórios."
+				"Loot: 12 baús — cada bioma interno garante peças específicas de fósseis Jurassic Reborn!"
+				"Nota: é um sítio narrativo estático (não gera dinossauros vivos — crie os seus no Projeto Genesis!)."
+			]
+			icon: { id: "jurassicreborn:cleaning_station" }
+			id: "1AFA5D3634597EA0"
+			optional: true
+			rewards: [
+				{
+					id: "29DA1D9384B8F29F"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:genesis_research_paddock (97×22×81)"
+			tasks: [
+				{
+					id: "400B21DE31CD5211"
+					structure: "ascension:genesis_research_paddock"
+					title: "Descobrir Parque Genesis"
+					type: "structure"
+				}
+			]
+			title: "Parque de Dinossauros Abandonado"
+			x: 0.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1AFA5D3634597EA0"]
+			description: [
+				"Onde fica: na Lua (ad_astra:lunar_wastelands). Popa separada da cabine, cratera, laboratórios e 10 baús."
+				"Recompensa chave: alta chance de Amostra Lunar e Ancient Telemetry Chip na sonda original!"
+				"Dica: na Lua, use /locate structure ascension:lunar_crashed_probe se quiser encontrar rapidamente."
+			]
+			icon: { id: "ascension:lunar_sample" }
+			id: "58053D7CAB70E9D7"
+			optional: true
+			rewards: [
+				{
+					id: "130B5E63E4B2365F"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:lunar_crashed_probe (93×25×69)"
+			tasks: [
+				{
+					id: "133D23AEDC60211A"
+					structure: "ascension:lunar_crashed_probe"
+					title: "Descobrir Nave Lunar Acidentada"
+					type: "structure"
+				}
+			]
+			title: "Nave Lunar Acidentada"
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["58053D7CAB70E9D7"]
+			description: [
+				"Onde fica: em Marte. Dois laboratórios, estufas, painéis solares, veículos e torre de lançamento!"
+				"Recompensa chave: garante um Launch Pad extra no topo da torre + chance de Amostra Marciana."
+				"Dica: leve oxigênio cheio e Waystone ao explorar Marte!"
+			]
+			icon: { id: "ascension:martian_sample" }
+			id: "68E8716408F350AA"
+			optional: true
+			rewards: [
+				{
+					id: "2D7BC42A32C9EC02"
+					xp: 135
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ascension:mars_colony_outpost (99×30×75)"
+			tasks: [
+				{
+					id: "60134B88FC892BD6"
+					structure: "ascension:mars_colony_outpost"
+					title: "Descobrir Base Marciana"
+					type: "structure"
+				}
+			]
+			title: "Base Marciana Abandonada"
+			x: 2.4d
+			y: 3.8d
+		}
+		{
+			dependencies: ["68E8716408F350AA"]
+			description: [
+				"Como funciona: neste pack, Lost Cities gera em dimensão separada (lostcities:lostcity), preservando o Overworld limpo."
+				"Uso: ótima fonte de sucata, exploração pós-apocalíptica e inspiração urbana."
+				"Dica: use Waystone para criar retorno seguro antes de sair explorando arranha-céus."
+			]
+			icon: { id: "minecraft:brick" }
+			id: "40F9AACF8B44C001"
+			optional: true
+			rewards: [
+				{
+					id: "218C05322B6018D4"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cidades abandonadas em dimensão dedicada"
+			tasks: [
+				{
+					id: "61EE8A7E142438D3"
+					dimension: "lostcities:lostcity"
+					title: "Visitar Lost Cities"
+					type: "dimension"
+				}
+			]
+			title: "Lost Cities · Dimensão Urbana"
+			x: 4.8d
+			y: 3.8d
+		}
+	]
+	subtitle: ["Guia de todas as estruturas próprias ampliadas, bússolas e cidades abandonadas"]
+	title: "Exploração · Biomas, Lost Cities & 11 Estruturas Ascension"
+}

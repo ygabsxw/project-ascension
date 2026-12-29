@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "adastraplanets:europa_ice_shell",
+    "adastraplanets:titan_highlands",
+    "adastraplanets:titan_dunes",
+    "adastraplanets:enceladus_snow_plains",
+    "adastraplanets:ganymede_grooved_terrain",
+    "adastraplanets:callisto_craters",
+    "adastraplanets:triton_polar_cap",
+    "adastraplanets:pluto_heart",
+    "adastraplanets:eris_mirror"
+  ]
+}

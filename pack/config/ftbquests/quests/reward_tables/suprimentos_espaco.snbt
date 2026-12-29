@@ -1,0 +1,34 @@
+{
+	icon: { id: "minecraft:cooked_beef" }
+	id: "1FDB2DE4EC955EA7"
+	loot_size: 1
+	order_index: 6
+	rewards: [
+		{
+			id: "1456369B7D6AA692"
+			item: { count: 2, id: "minecraft:iron_block" }
+			weight: 1.5f
+		}
+		{
+			id: "3A8D7922AB41C562"
+			item: { count: 32, id: "minecraft:glass" }
+			weight: 1.8f
+		}
+		{
+			id: "256A09952589E201"
+			item: { count: 4, id: "minecraft:coal_block" }
+			weight: 1.8f
+		}
+		{
+			id: "6C90088E74AFF12D"
+			item: { count: 16, id: "minecraft:cooked_beef" }
+			weight: 2.0f
+		}
+		{
+			id: "4A5F3E080A9094BA"
+			item: { count: 4, id: "minecraft:ender_pearl" }
+			weight: 1.4f
+		}
+	]
+	title: "Suprimentos de Expedição Espacial"
+}

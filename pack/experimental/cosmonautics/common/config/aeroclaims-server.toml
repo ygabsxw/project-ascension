@@ -1,0 +1,14 @@
+[general]
+	partyProvider = "FTB_TEAMS"
+	claimProvider = "FTB_CHUNKS"
+	providerSlotsForceload = true
+	blocksPerClaim = 250
+	deactivateOnOverflow = false
+	claimMarginBlocks = 0
+	explosionProtection = true
+	kineticBlockProtection = true
+	enableDeleteCommand = false
+	forceloadEnable = true
+	teleportEnable = false
+	teleportCooldownSeconds = 120
+	tempLoadTimeoutSeconds = 120

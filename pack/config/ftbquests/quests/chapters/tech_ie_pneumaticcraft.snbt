@@ -1,0 +1,328 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_ie_pneumaticcraft"
+	group: "113CF6BCDD285672"
+	icon: { id: "immersiveengineering:hammer" }
+	id: "789C213544D0E865"
+	order_index: 14
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: dominar os multiblocos de aço/energia do IE e a mecânica de pressão (bar) do PneumaticCraft."
+				"Regra de ouro PNC: NUNCA ultrapasse o limite de pressão (bar) de um tubo sem Safety Valve — ele explode!"
+				"Ferramentas: Engineer's Hammer (IE) forma multiblocos; Pneumatic Wrench (PNC) ajusta peças."
+			]
+			icon: { id: "immersiveengineering:hammer" }
+			id: "2BF97628B46D2F6C"
+			optional: true
+			rewards: [
+				{
+					id: "606B6AB6579694F6"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Indústria retrô + ar comprimido"
+			tasks: [
+				{
+					id: "4CBBAEEA6EFFA3F5"
+					item: { count: 1, id: "immersiveengineering:hammer" }
+					type: "item"
+				}
+			]
+			title: "Guia: IE & PneumaticCraft"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2BF97628B46D2F6C"]
+			description: [
+				"Como montar: cubo 3×3×3 de cokebrick ou blastbrick e clique no centro com Engineer's Hammer!"
+				"Uso: Coke Oven gera Coal Coke + Creosote (Treated Wood); Blast Furnace converte ferro em aço."
+				"Upgrade: Reinforced Blast Brick aceita pré-aquecedores elétricos para acelerar aço."
+			]
+			icon: { id: "immersiveengineering:cokebrick" }
+			id: "4A2B1FD364BED119"
+			optional: true
+			rewards: [
+				{
+					id: "247AA3EE1F0BB4A2"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aço, creosoto e madeira tratada"
+			tasks: [
+				{
+					id: "5350A8726EB882EF"
+					item: { count: 1, id: "immersiveengineering:cokebrick" }
+					count: 9L
+					type: "item"
+				}
+				{
+					id: "1B27A6E252771210"
+					item: { count: 1, id: "immersiveengineering:blastbrick" }
+					count: 9L
+					type: "item"
+				}
+			]
+			title: "IE · Coke Oven & Blast Furnace"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4A2B1FD364BED119"]
+			description: [
+				"Como usar: use connector_lv/mv/hv com wirecoil correspondente e armazene em Capacitors."
+				"Atenção: fios de alta tensão (HV) causam choque em jogadores — use postes altos ou relays!"
+				"Garden Cloche: cultiva plantas/árvores com água + energia em apenas 1×3 blocos (ótimo para canola/cânhamo/comida)."
+			]
+			icon: { id: "immersiveengineering:connector_lv" }
+			id: "65CB80AF754FDE3F"
+			optional: true
+			rewards: [
+				{
+					id: "21BF7B7100A8039B"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "LV/MV/HV e agricultura compacta"
+			tasks: [
+				{
+					id: "733750F93BB24A92"
+					item: { count: 1, id: "immersiveengineering:connector_lv" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "72BF6679CEB8C54A"
+					item: { count: 1, id: "immersiveengineering:wirecoil_copper" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "55773669603FFA57"
+					item: { count: 1, id: "immersiveengineering:cloche" }
+					type: "item"
+				}
+			]
+			title: "IE · Energia, Fios & Garden Cloche"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65CB80AF754FDE3F"]
+			description: [
+				"Como montar: monte blocos light/heavy/rs_engineering conforme o Engineer's Manual e forme com o Hammer."
+				"Dica: Arc Furnace recicla armaduras e funde ligas extremamente rápido usando eletrodos de grafite."
+				"Verificação: confira os lados de entrada/saída de energia e itens no manual antes de ligar."
+			]
+			icon: { id: "immersiveengineering:light_engineering" }
+			id: "3664BC7BA39C82D4"
+			optional: true
+			rewards: [
+				{
+					id: "4293590CA4387682"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Crusher, Metal Press, Diesel & Arc Furnace"
+			tasks: [
+				{
+					id: "2E13CB5CF17A4F03"
+					item: { count: 1, id: "immersiveengineering:light_engineering" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "44AD249C9F176FC2"
+					item: { count: 1, id: "immersiveengineering:heavy_engineering" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "7E2682E479452E73"
+					item: { count: 1, id: "immersiveengineering:diesel_generator" }
+					type: "item"
+				}
+			]
+			title: "IE · Multiblocos Pesados (Blueprint)"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3664BC7BA39C82D4"]
+			description: [
+				"Início: exploda lingotes de ferro em terreno seguro (com pequena perda) para obter Compressed Iron e monte o Air Compressor."
+				"Como funciona: queime carvão no compressor para subir pressão até ~4.9 bar (use Pressure Gauge para ler!)."
+				"Segurança: sempre instale um Safety Tube Module configurado para liberar excesso aos 4.8 bar!"
+			]
+			icon: { id: "pneumaticcraft:ingot_iron_compressed" }
+			id: "2C511CE786958F7E"
+			optional: true
+			rewards: [
+				{
+					id: "5B1AF9797216C92E"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Seu primeiro circuito de pressão (bar)"
+			tasks: [
+				{
+					id: "2A9E16537CAE3B22"
+					item: { count: 1, id: "pneumaticcraft:ingot_iron_compressed" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "54222422D61B72B5"
+					item: { count: 1, id: "pneumaticcraft:air_compressor" }
+					type: "item"
+				}
+				{
+					id: "1F0E0239D38F79DD"
+					item: { count: 1, id: "pneumaticcraft:safety_tube_module" }
+					type: "item"
+				}
+			]
+			title: "PNC · Iron Compressed & Air Compressor"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2C511CE786958F7E"]
+			description: [
+				"Como montar: caixa oca 3×3×3 (até 5×5×5) de Pressure Chamber Walls + Valve + 2 Interfaces (entrada e saída)."
+				"Uso: transforma materiais comuns em transistores, capacitores e componentes eletrônicos sem explosão!"
+				"Erro comum: colocar as duas Interfaces voltadas para o mesmo lado (uma deve ter 'I' para fora, outra para dentro)."
+			]
+			icon: { id: "pneumaticcraft:pressure_chamber_wall" }
+			id: "7ADB56F3CAD1E087"
+			optional: true
+			rewards: [
+				{
+					id: "1F722C42A9CE848B"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fabricação sob pressão positiva/negativa"
+			tasks: [
+				{
+					id: "19B7F5B1DB97FE38"
+					item: { count: 1, id: "pneumaticcraft:pressure_chamber_wall" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "59ECA1122554E99F"
+					item: { count: 1, id: "pneumaticcraft:pressure_chamber_valve" }
+					type: "item"
+				}
+				{
+					id: "6584914255B6BC31"
+					item: { count: 1, id: "pneumaticcraft:pressure_chamber_interface" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "PNC · Pressure Chamber"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["7ADB56F3CAD1E087"]
+			description: [
+				"Fluxo: Oil → Refinery (LPG/Diesel/Gasoline) → Thermopneumatic Processing Plant → Molten Plastic → Plastic Sheets."
+				"PCB: exponha placas no UV Light Box, grave no Etching Tank e finalize com transistores/capacitores."
+				"Próximo passo: use Amadron Tablet para encomendar itens/blueprints e monte seu primeiro Drone!"
+			]
+			icon: { id: "pneumaticcraft:refinery" }
+			id: "55CCD1B05FA82C3D"
+			optional: true
+			rewards: [
+				{
+					id: "40E0BC46B94E50F9"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Da petroquímica aos circuitos impressos"
+			tasks: [
+				{
+					id: "31EE2178EA7DDFAE"
+					item: { count: 1, id: "pneumaticcraft:refinery" }
+					type: "item"
+				}
+				{
+					id: "5193A707F5AEC80E"
+					item: { count: 1, id: "pneumaticcraft:thermopneumatic_processing_plant" }
+					type: "item"
+				}
+				{
+					id: "4D424A8820C74BAF"
+					item: { count: 1, id: "pneumaticcraft:uv_light_box" }
+					type: "item"
+				}
+				{
+					id: "613ECA6C33850559"
+					item: { count: 1, id: "pneumaticcraft:etching_tank" }
+					type: "item"
+				}
+			]
+			title: "PNC · Refinery, Plastic & PCB"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["55CCD1B05FA82C3D"]
+			description: [
+				"Como usar: programação visual por peças no Programmer para colher, coletar, defender ou transportar."
+				"Dica: o Logistics Drone move itens automaticamente entre baús com Logistic Frames — zero tubos!"
+				"Verificação: teste a pressão da Charging Station antes de liberar o drone para o turno."
+			]
+			icon: { id: "pneumaticcraft:logistics_drone" }
+			id: "77E3F3B2B1BF6E2C"
+			optional: true
+			rewards: [
+				{
+					id: "1A9093B9B2C855F5"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Automação aérea programável"
+			tasks: [
+				{
+					id: "38D2DD6083DF8927"
+					item: { count: 1, id: "pneumaticcraft:logistics_drone" }
+					type: "item"
+				}
+				{
+					id: "2B867E15611B694F"
+					item: { count: 1, id: "pneumaticcraft:amadron_tablet" }
+					type: "item"
+				}
+			]
+			title: "PNC · Drones & Amadron Tablet"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Multiblocos industriais, fios LV/MV/HV, pressão em bar, PCB e drones"]
+	title: "Immersive Engineering & PneumaticCraft (Guia Completo)"
+}

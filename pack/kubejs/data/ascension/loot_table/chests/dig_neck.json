@@ -19,7 +19,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:brachiosaurus_neck_vertebrae_fossil"
+          "name": "jurassicreborn:bones/brachiosaurus_neck_vertebrae"
         }
       ]
     }

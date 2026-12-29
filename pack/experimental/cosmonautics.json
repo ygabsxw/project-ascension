@@ -1,0 +1,43 @@
+{
+  "project_id": "micg1iTH",
+  "version_id": "ra9FEsE4",
+  "file_id": "ra9FEsE4",
+  "version": "26.12.310",
+  "filename": "cosmonautics-26.12.310.jar",
+  "url": "https://cdn.modrinth.com/data/micg1iTH/versions/ra9FEsE4/cosmonautics-26.12.310.jar",
+  "size": 22513684,
+  "hashes": {
+    "sha1": "859c70dd421563fbb894d405f559115da84448f4",
+    "sha512": "e35013f491e7ebd32ae4cb0f77152b5c6e392e9392bbc821e11905bf6d2749e2cc09da1116959cbf331ee33a5caf5a388dcd539a9c1488659c6e21b3752a635c"
+  },
+  "sides": [
+    "client",
+    "server"
+  ],
+  "upstream_environment": {
+    "client": "required",
+    "server": "required"
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/CosmonauticsTeam/Create-Cosmonautics",
+  "dependencies": [
+    {
+      "version_id": null,
+      "project_id": "LNytGWDc",
+      "file_name": null,
+      "dependency_type": "required"
+    },
+    {
+      "version_id": null,
+      "project_id": "oWaK0Q19",
+      "file_name": null,
+      "dependency_type": "required"
+    },
+    {
+      "version_id": null,
+      "project_id": "T9PomCSv",
+      "file_name": null,
+      "dependency_type": "required"
+    }
+  ]
+}

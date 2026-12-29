@@ -1,0 +1,300 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "magia_ars_irons_guia"
+	group: "4810E88036EA4D54"
+	icon: { id: "ars_nouveau:archmage_spell_book" }
+	id: "3922C407B36FED39"
+	order_index: 7
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Objetivo: combinar criação livre de feitiços (Ars Nouveau) com grimórios épicos de combate (Iron's Spells)."
+				"Sinergia: Ars Creo (rotação Create), Ars Énergistique (AE2), Ars Elemental (focos) e Cataclysm: Spellbooks!"
+				"Dica: pesquise '@ars_' e '@irons_spellbooks' no JEI para ver todos os glifos e tintas."
+			]
+			icon: { id: "ars_nouveau:novice_spell_book" }
+			id: "7C75251674473CE4"
+			optional: true
+			rewards: [
+				{
+					id: "48463D95959CFA15"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Magia em paralelo, nunca obrigatória"
+			tasks: [
+				{
+					id: "4D5ED995C6DF4F8B"
+					title: "[Checklist manual] Entendi que a magia é opcional e se integra com Create/AE2."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Artes Arcanas Modulares"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C75251674473CE4"]
+			description: [
+				"Como começar: fabrique Novice Spell Book e Scribing Table para desbloquear novos glifos (Projectile, Break, Leap, Harm, etc.)."
+				"Dica: combine Projectile + Break + Fortune/AOE para mineração mágica ou Self + Heal para cura rápida!"
+				"Upgrade: evolua para Apprentice e Archmage Spell Book para acessar glifos Tier 2–3."
+			]
+			icon: { id: "ars_nouveau:novice_spell_book" }
+			id: "53FB9B74AA7327AA"
+			optional: true
+			rewards: [
+				{
+					id: "3E6BA8DA0FA19A33"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escreva seus próprios feitiços"
+			tasks: [
+				{
+					id: "48BD29A57E3843D6"
+					item: { count: 1, id: "ars_nouveau:novice_spell_book" }
+					type: "item"
+				}
+				{
+					id: "4B69D3990516E731"
+					item: { count: 1, id: "ars_nouveau:scribes_table" }
+					type: "item"
+				}
+			]
+			title: "Ars · Spell Books & Scribing Table"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["53FB9B74AA7327AA"]
+			description: [
+				"Como gerar: coloque Agronomic (plantações), Volcanic (queima/lava) ou Alchemical Sourcelink perto de um Source Jar."
+				"Transporte: use Dominion Wand para vincular Relays e enviar Source por feixe sem cabos!"
+				"Integração: com Ars Énergistique, o ME Source Jar guarda Source dentro da sua rede AE2!"
+			]
+			icon: { id: "ars_nouveau:source_jar" }
+			id: "71BB922AD89E6EC7"
+			optional: true
+			rewards: [
+				{
+					id: "6C57566407F9EE52"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gere e transporte energia mágica (Source)"
+			tasks: [
+				{
+					id: "237ED98910B8E4E4"
+					item: { count: 1, id: "ars_nouveau:source_jar" }
+					type: "item"
+				}
+				{
+					id: "24A7EBD6518A9FC3"
+					item: { count: 1, id: "ars_nouveau:agronomic_sourcelink" }
+					type: "item"
+				}
+				{
+					id: "36E8984B430E68CF"
+					item: { count: 1, id: "ars_nouveau:dominion_wand" }
+					type: "item"
+				}
+			]
+			title: "Ars · Source Jar & Sourcelinks"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["71BB922AD89E6EC7"]
+			description: [
+				"Como montar: coloque Arcane Core sob o Enchanting Apparatus cercado por até 8 Arcane Pedestals."
+				"Uso: fabrica amuletos, armaduras arcanas, encantamentos customizados e upgrades de livro."
+				"Dica: mantenha um Source Jar cheio próximo para receitas que consomem Source."
+			]
+			icon: { id: "ars_nouveau:imbuement_chamber" }
+			id: "1AB0AD043CCB77FB"
+			optional: true
+			rewards: [
+				{
+					id: "42C536329E052C81"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Source Gems e equipamentos arcanos"
+			tasks: [
+				{
+					id: "72DC9ED52276C1BD"
+					item: { count: 1, id: "ars_nouveau:imbuement_chamber" }
+					type: "item"
+				}
+				{
+					id: "5DCC6A4ABB0A957E"
+					item: { count: 1, id: "ars_nouveau:arcane_core" }
+					type: "item"
+				}
+				{
+					id: "6971AF4C8C8080CE"
+					item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
+					type: "item"
+				}
+			]
+			title: "Ars · Imbuement & Enchanting Apparatus"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1AB0AD043CCB77FB"]
+			description: [
+				"Storage Lectern: centraliza baús próximos com Bookwyrms — ótimo armazenamento inicial alternativo!"
+				"Addons: Starbuncle Wheel (Ars Creo) gera rotação Create; Ars Elemental libera focos elementais (Mark of Mastery = Era IV)."
+				"Dica: Advanced Dominion Wand (Ars Additions) facilita configurar dezenas de relays."
+			]
+			icon: { id: "ars_nouveau:storage_lectern" }
+			id: "2A90793B12CB29E5"
+			optional: true
+			rewards: [
+				{
+					id: "5922BF06F6E9A32D"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Armazenamento mágico + Create/Elemental"
+			tasks: [
+				{
+					id: "50B43F422BBC01B0"
+					item: { count: 1, id: "ars_nouveau:storage_lectern" }
+					type: "item"
+				}
+				{
+					id: "5152B8A000A8B5EB"
+					item: { count: 1, id: "ars_creo:starbuncle_wheel" }
+					type: "item"
+				}
+			]
+			title: "Ars · Storage Lectern & Addons"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2A90793B12CB29E5"]
+			description: [
+				"Início: colete Arcane Essence em estruturas/mobs mágicos e monte seu Iron/Gold/Diamond Spell Book."
+				"Tiers: Common → Uncommon → Rare → Epic → Legendary Ink definem a força máxima dos pergaminhos."
+				"Dica: aperte a tecla da roda de feitiços (verifique Controles!) para alternar rapidamente em combate."
+			]
+			icon: { id: "irons_spellbooks:iron_spell_book" }
+			id: "2FB4CBA5860ABD19"
+			optional: true
+			rewards: [
+				{
+					id: "583A798FC56EF001"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Grimórios e tintas de raridade"
+			tasks: [
+				{
+					id: "45CAB875BAF3A4AD"
+					item: { count: 1, id: "irons_spellbooks:iron_spell_book" }
+					type: "item"
+				}
+				{
+					id: "60B57648E9EE5EFE"
+					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Iron's · Spell Books & Arcane Essence"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2FB4CBA5860ABD19"]
+			description: [
+				"Como usar: Scroll Forge cria pergaminhos com Ink + Focus; Inscription Table grava no livro; Arcane Anvil funde níveis e armaduras!"
+				"Dica: Alchemist Cauldron destila tintas superiores a partir de tintas inferiores."
+				"Próximo passo: desafie bosses do Cataclysm para desbloquear Cataclysm: Spellbooks!"
+			]
+			icon: { id: "irons_spellbooks:inscription_table" }
+			id: "7701702B17996CFB"
+			optional: true
+			rewards: [
+				{
+					id: "1FDF09EE32237398"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Crie, melhore e encante feitiços"
+			tasks: [
+				{
+					id: "16D85BC0AB494D2E"
+					item: { count: 1, id: "irons_spellbooks:inscription_table" }
+					type: "item"
+				}
+				{
+					id: "361EA89BB1C5C9C7"
+					item: { count: 1, id: "irons_spellbooks:scroll_forge" }
+					type: "item"
+				}
+				{
+					id: "28FAD86080F616CD"
+					item: { count: 1, id: "irons_spellbooks:arcane_anvil" }
+					type: "item"
+				}
+			]
+			title: "Iron's · Inscription Table, Scroll Forge & Anvil"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["7701702B17996CFB"]
+			description: [
+				"O que adiciona: grimórios e armaduras temáticas de Ignis, Leviathan e outros chefes do L'Ender's Cataclysm!"
+				"Atenção: Abyss Spell Book e Ignis Spell Book ficam em Era VI e excluídos do ProjectE."
+				"Dica: use proteção elemental ou MekaSuit ao enfrentar os chefes originais."
+			]
+			icon: { id: "cataclysm_spellbooks:abyss_spell_book" }
+			id: "111FEEF7BC862D7D"
+			optional: true
+			rewards: [
+				{
+					id: "152C15CBFC6551DA"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ponte épica entre magia e bosses"
+			tasks: [
+				{
+					id: "2E069A15E8909E4A"
+					item: { count: 1, id: "cataclysm_spellbooks:abyss_spell_book" }
+					type: "item"
+				}
+			]
+			title: "Cataclysm: Spellbooks (Era VI)"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Source, feitiços customizados, Ars Elemental/Creo/Énergistique/Additions e Cataclysm Spellbooks"]
+	title: "Magia · Ars Nouveau & Iron's Spells (Guia Completo)"
+}

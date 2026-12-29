@@ -1,0 +1,353 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_logistica_redes_guia"
+	group: "59C8B28EB9BEA3D6"
+	icon: { id: "laserio:laser_node" }
+	id: "50F3D994F50DECC2"
+	order_index: 0
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional] Pipez/EnderIO: simples. LaserIO/XNet: múltiplas faces em 1 bloco. Modular Routers: sem cabos. SFM: scripts em escala!"
+				"Por quê: escolher a ferramenta certa reduz drasticamente entidades, filtros repetitivos e lag de servidor."
+				"Dica: use Trash Cans e TrashSlot para descartar subprodutos inúteis sem lotar o armazenamento."
+			]
+			icon: { id: "laserio:laser_node" }
+			id: "24CC9DCAA7334B79"
+			optional: true
+			rewards: [
+				{
+					id: "126C61F4BFF7BDBC"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Cada ferramenta resolve um problema"
+			tasks: [
+				{
+					id: "1C87A49382D6F81F"
+					title: "[Checklist manual] Comparei os sistemas de logística disponíveis para minha base."
+					type: "checkmark"
+				}
+			]
+			title: "Guia: Escolhendo a Melhor Logística"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["24CC9DCAA7334B79"]
+			description: [
+				"Dica: use Wrench nos cabos Pipez para ativar modo Extract, e upgrades (Basic → Ultimate) para habilitar filtros e alta vazão."
+				"Atenção: não empilhe centenas de cabos Pipez em modo Round-Robin onde um XNet resolveria com 1 canal!"
+				"Verificação: confira se a ponta de extração está com a parte grossa voltada para o inventário."
+			]
+			icon: { id: "pipez:universal_pipe" }
+			id: "5916569DD7928FB7"
+			optional: true
+			rewards: [
+				{
+					id: "7725BB8583655553"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Solução ágil de início/meio"
+			tasks: [
+				{
+					id: "567178DBC1CCDD83"
+					item: { count: 1, id: "pipez:universal_pipe" }
+					type: "item"
+				}
+			]
+			title: "Pipez · Cabos Simples & Rápidos"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5916569DD7928FB7"]
+			description: [
+				"Como usar: ligue tudo com NetCables e Connectors até um Controller alimentado por FE."
+				"Por quê: um único Controller gerencia até 8 canais com prioridades, filtros e condições lógicas sem lag!"
+				"Dica: use cores diferentes para redes separadas e Advanced Connector para acessar qualquer face."
+			]
+			icon: { id: "xnet:controller" }
+			id: "23AF1C2BA8D98ACA"
+			optional: true
+			rewards: [
+				{
+					id: "48368C30C2A9CFD1"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Itens, fluidos, energia e redstone"
+			tasks: [
+				{
+					id: "16F0A094AF020AD0"
+					item: { count: 1, id: "xnet:controller" }
+					type: "item"
+				}
+				{
+					id: "1F032DC15C53D834"
+					item: { count: 1, id: "xnet:netcable_blue" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "2F44D5E65260B143"
+					item: { count: 1, id: "xnet:connector_blue" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "XNet · 8 Canais num Único Cabo"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23AF1C2BA8D98ACA"]
+			description: [
+				"Como usar: conecte Laser Nodes com a Laser Wrench e insira cards (Item, Fluid, Energy, Redstone) em cada face."
+				"Vantagem: Stock Cards mantêm exatamente X itens dentro de uma máquina (perfeito para reatores e autocrafting!)."
+				"Dica: use canais coloridos de 0 a 15 para multiplexar dezenas de rotas no mesmo feixe."
+			]
+			icon: { id: "laserio:laser_node" }
+			id: "11AE7A8A0679D37C"
+			optional: true
+			rewards: [
+				{
+					id: "1AE830D2255DBBF9"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Flexível, visual e sem cabos grossos"
+			tasks: [
+				{
+					id: "210DADAD2B567562"
+					item: { count: 1, id: "laserio:laser_node" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "7D1C249C3119982F"
+					item: { count: 1, id: "laserio:laser_wrench" }
+					type: "item"
+				}
+				{
+					id: "283FE07D11483E08"
+					item: { count: 1, id: "laserio:card_item" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "LaserIO · Logística por Lasers"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["11AE7A8A0679D37C"]
+			description: [
+				"Como usar: insira módulos (Puller, Sender, Breaker, Placer, Vacuum, Activator) e upgrades de Speed/Stack."
+				"Por quê: resolve automações exóticas (ex.: clicar em blocos, sugar itens num raio de 12 blocos) com 1 único bloco!"
+				"Erro comum: esquecer de vincular o Sender Module clicando no baú alvo antes de inserir no roteador."
+			]
+			icon: { id: "modularrouters:modular_router" }
+			id: "3BC2CD4DF48FA2F7"
+			optional: true
+			rewards: [
+				{
+					id: "22DC73C66C706623"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mova itens e automatize blocos à distância"
+			tasks: [
+				{
+					id: "21E78CA5E482E9EA"
+					item: { count: 1, id: "modularrouters:modular_router" }
+					type: "item"
+				}
+				{
+					id: "5EB1A1C4C8CD2F23"
+					item: { count: 1, id: "modularrouters:sender_module_2" }
+					type: "item"
+				}
+				{
+					id: "29736BC0DEA38FF2"
+					item: { count: 1, id: "modularrouters:puller_module_2" }
+					type: "item"
+				}
+			]
+			title: "Modular Routers · Sem Fios"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3BC2CD4DF48FA2F7"]
+			description: [
+				"Como usar: colete Menril, processe em Squeezer/Drying Basin e programe condições no Logic Programmer."
+				"Tunnels/Terminals: Importers/Exporters do Integrated Tunnels transferem até INT_MAX por tick quando configurado!"
+				"Dica: excelente para automações que exigem filtros por NBT, quantidade exata ou energia."
+			]
+			icon: { id: "integrateddynamics:squeezer" }
+			id: "1F1F5E437D6846F0"
+			optional: true
+			rewards: [
+				{
+					id: "6DCE3F1FF3AA57B6"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Menril, variáveis e transferência extrema"
+			tasks: [
+				{
+					id: "2D2A772EEFBEABDE"
+					item: { count: 1, id: "integrateddynamics:squeezer" }
+					type: "item"
+				}
+				{
+					id: "51CC7EA0789E3093"
+					item: { count: 1, id: "integrateddynamics:drying_basin" }
+					type: "item"
+				}
+				{
+					id: "4B8FD82D040429E7"
+					item: { count: 1, id: "integrateddynamics:logic_programmer" }
+					type: "item"
+				}
+			]
+			title: "Integrated Dynamics · Lógica & Vazão Infinita"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1F1F5E437D6846F0"]
+			description: [
+				"Como usar: conecte máquinas com SFM Cables até o Manager, nomeie com Label Gun e escreva regras simples no Disk!"
+				"Exemplo: 'EVERY 20 TICKS DO INPUT FROM chest OUTPUT TO furnace END' — ultra leve para TPS!"
+				"Dica: o próprio mod traz exemplos prontos na interface do Disk."
+			]
+			icon: { id: "sfm:manager" }
+			id: "5C66AF1F43CC6D6D"
+			optional: true
+			rewards: [
+				{
+					id: "644F853955DA1358"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fábricas inteiras em um único programa"
+			tasks: [
+				{
+					id: "68DD894FED39ABE7"
+					item: { count: 1, id: "sfm:manager" }
+					type: "item"
+				}
+				{
+					id: "25F998DC6AA10786"
+					item: { count: 1, id: "sfm:disk" }
+					type: "item"
+				}
+				{
+					id: "35A1C9C62835749E"
+					item: { count: 1, id: "sfm:labelgun" }
+					type: "item"
+				}
+			]
+			title: "Super Factory Manager (SFM)"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["5C66AF1F43CC6D6D"]
+			description: [
+				"Entangled (Era V): espelha qualquer máquina/bloco à distância como se estivesse ao lado!"
+				"Tesseract (Era V): transporta itens, fluidos e energia por canais globais (não confunda com Tesseract API)."
+				"Ender Storage: baús/tanques com códigos de 3 cores sincronizados até em mochilas (Ender Pouch)!"
+			]
+			icon: { id: "entangled:block" }
+			id: "11F033507CDAE944"
+			optional: true
+			rewards: [
+				{
+					id: "523C0B8DFA39438D"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cross-dimensão com respeito a claims"
+			tasks: [
+				{
+					id: "3BDF7C46CCCBD2EE"
+					item: { count: 1, id: "entangled:block" }
+					type: "item"
+				}
+				{
+					id: "7B3FEEC013E361FD"
+					item: { count: 1, id: "tesseract:tesseract" }
+					type: "item"
+				}
+				{
+					id: "6543C3F4099E609E"
+					item: { count: 1, id: "enderstorage:ender_chest" }
+					type: "item"
+				}
+			]
+			title: "Acesso Remoto: Entangled, Tesseract & Ender Storage"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["11F033507CDAE944"]
+			description: [
+				"Compact Machines: construa uma fábrica inteira dentro de uma única sala dimensional compacta (use Personal Shrinking Device)."
+				"Dica: ótimo para manter a superfície limpa e organizar módulos complexos de automação!"
+				"Trash Cans / TrashSlot: descarte imediato e compacto de itens, fluidos ou FE excedente."
+			]
+			icon: { id: "compactmachines:personal_shrinking_device" }
+			id: "7D922971D3800739"
+			optional: true
+			rewards: [
+				{
+					id: "6CAB58D476D4F9C0"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Organize salas e descarte excesso"
+			tasks: [
+				{
+					id: "1D3FB32A0B67B911"
+					item: { count: 1, id: "compactmachines:personal_shrinking_device" }
+					type: "item"
+				}
+				{
+					id: "5864839A15A76A9A"
+					item: { count: 1, id: "trashcans:item_trash_can" }
+					type: "item"
+				}
+			]
+			title: "Compact Machines & Trash Cans"
+			x: 2.4d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Pipez, Modular Routers, Integrated Dynamics, Entangled, Tesseract, Ender Storage"]
+	title: "Logística Avançada · XNet, LaserIO, SFM & Compactação"
+}

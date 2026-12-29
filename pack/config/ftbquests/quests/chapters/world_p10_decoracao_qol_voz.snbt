@@ -1,0 +1,279 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "world_p10_decoracao_qol_voz"
+	group: "4810E88036EA4D54"
+	icon: { id: "refurbished_furniture:computer" }
+	id: "7BBAD981184918FE"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar uma Gold Plaque (suppsquared:gold_plaque) e um Bar Panel (decorative_blocks:bar_panel) para sinalizar e cercar recintos do seu parque pré-histórico junto ao Jurassic Reborn."
+				"Nota: o mod decorativo externo MineJurassic: Hammond's Legacy foi removido na Fase 10 por bloat (355 MB, texturas fora do padrão degradando mipmaps e atlas). Use Domum Ornamentum, FramedBlocks, Simply Light e Supplementaries² para identidade visual original!"
+			]
+			id: "23262D953EF920A0"
+			optional: true
+			rewards: [
+				{
+					id: "73D43019876D088E"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "13AEAA1EC1D4BC1C"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Placas, grades e arquitetura própria para seus recintos"
+			tasks: [
+				{
+					id: "6F2A440F6F101DA3"
+					item: { count: 1, id: "suppsquared:gold_plaque" }
+					type: "item"
+				}
+				{
+					id: "20B19399F26E1A22"
+					item: { count: 1, id: "decorative_blocks:bar_panel" }
+					type: "item"
+				}
+			]
+			title: "Sinalização & Cercas de Parques Originais"
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar um Computer (refurbished_furniture:computer) ou uma Dark Fridge (refurbished_furniture:dark_fridge)."
+				"Dica: utilize o Workbench de móveis e geradores elétricos do mod para ligar fogões, geladeiras, computadores e iluminação."
+			]
+			id: "14A7C278E90F103B"
+			optional: true
+			rewards: [
+				{
+					id: "31B6ED75C09E66D1"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "715C912DA99075A4"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Móveis modernos funcionais para casas e escritórios"
+			tasks: [
+				{
+					id: "301ACA33939575FB"
+					item: { count: 1, id: "refurbished_furniture:computer" }
+					type: "item"
+				}
+				{
+					id: "2A76A54E67B6F8FD"
+					item: { count: 1, id: "refurbished_furniture:dark_fridge" }
+					type: "item"
+				}
+			]
+			title: "MrCrayfish's Furniture: Refurbished"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Objetivo: testar Illuminant Block (simplylight:illuminant_block), Stone Lamp (additional_lights:al_lamp_stone), Chandelier (decorative_blocks:chandelier) ou Gold Plaque (suppsquared:gold_plaque)."
+				"Por quê: combina estética industrial limpa, lamparinas rústicas e sinalização de museus/lojas sem custo de era."
+			]
+			id: "4FD993F102BD2F6A"
+			optional: true
+			rewards: [
+				{
+					id: "5E51E5C5E2A3E8A5"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Simply Light, Additional Lights, Decorative Blocks Reborn & Supplementaries²"
+			tasks: [
+				{
+					id: "1F7422E7C55F70FD"
+					item: { count: 1, id: "simplylight:illuminant_block" }
+					type: "item"
+				}
+				{
+					id: "3EBAF98A11F09113"
+					item: { count: 1, id: "additional_lights:al_lamp_stone" }
+					type: "item"
+				}
+				{
+					id: "2C4D35FF9B6AD77A"
+					item: { count: 1, id: "decorative_blocks:chandelier" }
+					type: "item"
+				}
+				{
+					id: "5B5A88617292F508"
+					item: { count: 1, id: "suppsquared:gold_plaque" }
+					type: "item"
+				}
+			]
+			title: "Iluminação & Detalhes Arquitetônicos"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar um ATM (lightmanscurrency:atm) ou uma Vending Machine (lightmanscurrency:vending_machine)."
+				"Balanceamento: moedas de ouro, esmeralda, diamante e netherita do mod são explicitamente EXCLUÍDAS do ProjectE para evitar inflação/loops!"
+			]
+			id: "75A4946704DDE65D"
+			optional: true
+			rewards: [
+				{
+					id: "18D061A81A72FECD"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Lojas e trocas entre jogadores em multiplayer"
+			tasks: [
+				{
+					id: "1A3C494FEA363542"
+					item: { count: 1, id: "lightmanscurrency:atm" }
+					type: "item"
+				}
+				{
+					id: "6E0E9BACA4678142"
+					item: { count: 1, id: "lightmanscurrency:vending_machine" }
+					type: "item"
+				}
+			]
+			title: "Lightman's Currency · Economia Opcional"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar uma Camera (exposure:camera) e um Album (exposure:album)."
+				"Como usar: carregue um rolo de filme na câmera, tire fotos em campo, revele na crafting table e pendure em molduras ou guarde no álbum!"
+			]
+			id: "352E6200D666E0EC"
+			optional: true
+			rewards: [
+				{
+					id: "53D46C94AF7E34D1"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Registre suas expedições espaciais, bases e parques!"
+			tasks: [
+				{
+					id: "7CDFE1ED3E87CD09"
+					item: { count: 1, id: "exposure:camera" }
+					type: "item"
+				}
+				{
+					id: "187F9351715A04F9"
+					item: { count: 1, id: "exposure:album" }
+					type: "item"
+				}
+			]
+			title: "Exposure · Fotografia & Álbuns"
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Pressione V no jogo para abrir o menu de voz, testar microfone, ativar push-to-talk e criar grupos de equipe."
+				"Privacidade e servidor: gravação desligada por padrão (allow_recording=false), mod opcional para conectar (force_voice_chat=false) e porta UDP dedicada 24454."
+			]
+			icon: { id: "minecraft:note_block" }
+			id: "7447507E82C138A3"
+			optional: true
+			rewards: [
+				{
+					id: "5A9DD5C53201163E"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Opcional em solo e cooperativo (porta UDP 24454)"
+			tasks: [
+				{
+					id: "64373495079D1E09"
+					title: "Configurei ou optei por não usar o Simple Voice Chat"
+					type: "checkmark"
+				}
+			]
+			title: "Simple Voice Chat · Voz por Proximidade"
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Recursos adicionados no cliente/servidor:"
+				"• Inventory Profiles Next (IPN) + Crafting Tweaks: organizar baús, girar/limpar/balancear a grade de crafting."
+				"• JER, JEP e JEBr no JEI: consulte geração de minérios, drops de mobs, profissões de aldeões e comidas de reprodução."
+				"• Shulker Box Tooltip, Better Advancements, Advancement Plaques e BetterF3 para leitura limpa."
+			]
+			icon: { id: "minecraft:chest" }
+			id: "65BB66B8E2C2E13B"
+			optional: true
+			rewards: [
+				{
+					id: "467AD5F796F5A07F"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "IPN, Crafting Tweaks, Shulker Box Tooltip, JER, JEP e JEBr"
+			tasks: [
+				{
+					id: "64859220181FE361"
+					title: "Conheci os novos atalhos de inventário e abas do JEI!"
+					type: "checkmark"
+				}
+			]
+			title: "QoL: Inventário, JEI Turbinado & Shulkers"
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar um Smart Filter (ftbfiltersystem:smart_filter) para reutilizar regras avançadas de filtragem."
+				"Administração: FTB Ranks gerencia cargos/permissões em servidores e FTB Backups 2 mantém até 3 backups automáticos ZIP a cada 2h (complementando tools/backup.py)."
+			]
+			id: "1405AD068785265F"
+			optional: true
+			rewards: [
+				{
+					id: "2620EB3802333781"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Filtros inteligentes, permissões e cópias de segurança"
+			tasks: [
+				{
+					id: "18A5147C9F595B39"
+					item: { count: 1, id: "ftbfiltersystem:smart_filter" }
+					type: "item"
+				}
+			]
+			title: "FTB Admin: Filter System, Ranks & Backups 2"
+			x: 7.5d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Parques Originais, MrCrayfish Refurbished, Iluminação, Lightman's, Exposure e Voz"]
+	title: "Decoração, Parques, Economia, Fotografia & QoL"
+}

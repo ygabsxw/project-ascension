@@ -826,4 +826,453 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
         ],
     }
 
-    return [ch_magic, ch_genesis, ch_farm, ch_arch]
+    # =========================================================================
+    # FASE 10 — Natureza, Magia, Decoração e Qualidade de Vida (3 novos capítulos)
+    # =========================================================================
+    ch_p10_col_cul = {
+        "filename": "world_p10_colonias_estacoes_culinaria",
+        "title": "Colônias, Estações, Culinária & Fauna",
+        "subtitle": "MineColonies, Serene Seasons, Let's Do, Farmer's Delight e manejo animal (opcional)",
+        "icon": "minecolonies:blockhuttownhall",
+        "quests": [
+            quest(
+                "p10c_intro", 0, 0,
+                "MineColonies · Sua Própria Vila Viva",
+                "Comece com Supply Camp e Town Hall (100% opcional)",
+                [
+                    "Objetivo: posicionar um Supply Camp (minecolonies:supplycampdeployer) e depois construir o Town Hall (minecolonies:blockhuttownhall) para fundar sua colônia.",
+                    "Por quê: aldeões construtores, fazendeiros, lenhadores e guardas coletam recursos e constroem edifícios reais automaticamente com blueprints do Structurize.",
+                    "Dica: escolha terreno plano fora do spawn principal e longe de áreas onde sua base Create/Sable precisa de espaço."
+                ],
+                [
+                    make_item_task("p10c_camp", "minecolonies:supplycampdeployer"),
+                    make_item_task("p10c_th", "minecolonies:blockhuttownhall"),
+                ],
+                rewards=[make_xp_reward("p10c_intro", 120), make_table_reward("p10c_intro", "suprimentos_basicos", "choice")],
+                shape="gear", optional=True,
+            ),
+            quest(
+                "p10c_domum", 2.2, -1.5,
+                "Domum Ornamentum & Multi-Piston",
+                "Materiais customizáveis exigidos pela colônia e ótimos para decoração",
+                [
+                    "Objetivo: fabricar o Architect's Cutter (domum_ornamentum:architectscutter) e um Multi-Piston (multipiston:multipistonblock).",
+                    "Como usar: combine dois blocos no Architect's Cutter para gerar paredes, telhados, portas e molduras em centenas de combinações — usado por obras do MineColonies e livre para qualquer base."
+                ],
+                [
+                    make_item_task("p10c_cut", "domum_ornamentum:architectscutter"),
+                    make_item_task("p10c_mp", "multipiston:multipistonblock"),
+                ],
+                deps=["p10c_intro"],
+                rewards=[make_xp_reward("p10c_domum", 80)],
+                optional=True,
+            ),
+            quest(
+                "p10c_seasons", 2.2, 1.5,
+                "Serene Seasons · Estações sem Frustração",
+                "Cultivos fora de estação crescem mais devagar, mas nunca quebram!",
+                [
+                    "Objetivo: fabricar um Calendar (sereneseasons:calendar) e, opcionalmente, um Season Sensor (sereneseasons:season_sensor).",
+                    "Configuração do pack: out_of_season_crop_behavior = 0 (crescem mais devagar, sem morrer!) e underground_fertility_level = 64 para estufas e bases subterrâneas.",
+                    "Dica: passe o mouse sobre sementes para ver em quais estações elas são férteis."
+                ],
+                [
+                    make_item_task("p10c_cal", "sereneseasons:calendar"),
+                    make_item_task("p10c_sens", "sereneseasons:season_sensor"),
+                ],
+                rewards=[make_xp_reward("p10c_seasons", 80)],
+                optional=True,
+            ),
+            quest(
+                "p10c_farm_charm", 4.6, -1.5,
+                "Let's Do: Farm & Charm · Cozinha Completa",
+                "Base compartilhada de Bakery, Candlelight e Brewery",
+                [
+                    "Objetivo: fabricar o Cooking Pot (farm_and_charm:cooking_pot) e o Stove (farm_and_charm:stove) do Farm & Charm.",
+                    "Por quê: este mod alimenta as receitas da padaria, do jantar elegante e da cervejaria da coleção Let's Do."
+                ],
+                [
+                    make_item_task("p10c_pot", "farm_and_charm:cooking_pot"),
+                    make_item_task("p10c_st", "farm_and_charm:stove"),
+                ],
+                rewards=[make_xp_reward("p10c_farm_charm", 90)],
+                optional=True,
+            ),
+            quest(
+                "p10c_letsdo_trio", 7.0, -1.5,
+                "Padaria, Restaurante & Cervejaria",
+                "Bakery, Candlelight e Brewery integrados ao Farm & Charm",
+                [
+                    "Objetivo: montar uma Baker Station (bakery:baker_station), uma Cooking Pan (candlelight:cooking_pan) ou uma Wooden Brewing Station (brewery:wooden_brewingstation).",
+                    "Dica: use o JEI filtrando '@bakery', '@candlelight' e '@brewery' para explorar pratos com ótimos bônus de saturação e decoração acolhedora."
+                ],
+                [
+                    make_item_task("p10c_bak", "bakery:baker_station"),
+                    make_item_task("p10c_pan", "candlelight:cooking_pan"),
+                    make_item_task("p10c_brew", "brewery:wooden_brewingstation"),
+                ],
+                deps=["p10c_farm_charm"],
+                rewards=[make_xp_reward("p10c_letsdo_trio", 110)],
+                optional=True,
+            ),
+            quest(
+                "p10c_camp_beach", 4.6, 1.5,
+                "Acampamento & Praia (Camping / Beachparty)",
+                "Barracas, mochilas e mobília costeira para expedições",
+                [
+                    "Objetivo: fabricar uma Grill (camping:grill) ou uma Beach Chair (beachparty:beach_chair).",
+                    "Uso: acampamentos com sacos de dormir coloridos facilitam longas explorações; itens de Beachparty decoram ilhas, portos e praias."
+                ],
+                [
+                    make_item_task("p10c_grill", "camping:grill"),
+                    make_item_task("p10c_chair", "beachparty:beach_chair"),
+                ],
+                rewards=[make_xp_reward("p10c_camp_beach", 70)],
+                optional=True,
+            ),
+            quest(
+                "p10c_fd_addons", 7.0, 1.5,
+                "Culinária de Dimensões (Farmer's Delight Addons)",
+                "My Nether's Delight, End's Delight e Ocean's Delight",
+                [
+                    "Objetivo: experimentar pratos do Nether (mynethersdelight:blazier), do End (ends_delight:chorus_cookie) ou dos oceanos (oceansdelight:bowl_of_guardian_soup).",
+                    "Por quê: transforma drops de exploração em refeições nutritivas que recompensam viagens além do Overworld."
+                ],
+                [
+                    make_item_task("p10c_mnd", "mynethersdelight:blazier"),
+                    make_item_task("p10c_ed", "ends_delight:chorus_cookie"),
+                    make_item_task("p10c_od", "oceansdelight:bowl_of_guardian_soup"),
+                ],
+                rewards=[make_xp_reward("p10c_fd_addons", 100)],
+                optional=True,
+            ),
+            quest(
+                "p10c_fauna", 9.4, -1.5,
+                "Ecossistemas Vivos: Ecologics, Friends&Foes & Critters",
+                "Mais vida em praias, desertos, pântanos e cavernas",
+                [
+                    "Objetivo: coletar um Coconut Slice (ecologics:coconut_slice) ou uma Pearl (crittersandcompanions:pearl) durante sua exploração.",
+                    "Nota: Friends&Foes adiciona golems e mobs votados com habitats e cabanas compatíveis com Repurposed Structures. Use o JEBr no JEI para ver comidas de domesticação!"
+                ],
+                [
+                    make_item_task("p10c_coco", "ecologics:coconut_slice"),
+                    make_item_task("p10c_pearl", "crittersandcompanions:pearl"),
+                ],
+                rewards=[make_xp_reward("p10c_fauna", 90)],
+                optional=True,
+            ),
+            quest(
+                "p10c_trough", 9.4, 1.5,
+                "Cocho Automático & Manejo de Pets",
+                "Animal Feeding Trough e Redomesticate (substituto de Domestication Innovation)",
+                [
+                    "Objetivo: fabricar um Feeding Trough (animal_feeding_trough:feeding_trough), uma Collar Tag (redomesticate:collar_tag) ou um Deed of Ownership (redomesticate:deed_of_ownership).",
+                    "Como funciona: abasteça o cocho com trigo, cenoura ou sementes — os animais próximos se reproduzem sozinhos até o limite natural sem lag!"
+                ],
+                [
+                    make_item_task("p10c_tr", "animal_feeding_trough:feeding_trough"),
+                    make_item_task("p10c_tag", "redomesticate:collar_tag"),
+                    make_item_task("p10c_deed", "redomesticate:deed_of_ownership"),
+                ],
+                rewards=[make_xp_reward("p10c_trough", 90)],
+                optional=True,
+            ),
+            quest(
+                "p10c_yungs_extra", 11.6, 0.0,
+                "Pontes e Detalhes (YUNG's Bridges & Extras)",
+                "Exploração terrestre mais variada e fotogênica",
+                [
+                    "Sem obrigação: YUNG's Bridges gera pontes naturais sobre rios e cânions, enquanto YUNG's Extras adiciona poços, obeliscos e detalhes de pântano/deserto.",
+                    "Dica: marque esta quest ao encontrar sua primeira ponte natural ou detalhe YUNG's pelo Overworld!"
+                ],
+                [make_checkmark_task("p10c_yungs_extra", "Explorei pontes e estruturas extras no Overworld!")],
+                rewards=[make_xp_reward("p10c_yungs_extra", 60)],
+                icon="minecraft:oak_planks", optional=True,
+            ),
+        ],
+    }
+
+    ch_p10_magic_dims = {
+        "filename": "magic_p10_magia_dimensoes",
+        "title": "Magia Expandida & Novas Dimensões",
+        "subtitle": "Botania Revived, Ice and Fire CE, Ars Addons, Nature's Aura, Reliquary e dimensões",
+        "icon": "botania:terra_plate",
+        "quests": [
+            quest(
+                "p10m_ars_addons", 0, -1.5,
+                "Ars Nouveau × Create × AE2",
+                "Ars Creo, Ars Énergistique, Ars Elemental e Ars Additions",
+                [
+                    "Objetivo: fabricar a Starbuncle Wheel (ars_creo:starbuncle_wheel), o ME Source Jar (arseng:me_source_jar) e o Advanced Dominion Wand (ars_additions:advanced_dominion_wand).",
+                    "Integração: converta energia mágica Source em rotação Create (Ars Creo), armazene Source diretamente na rede AE2 (Ars Énergistique) e desbloqueie focos elementais com Ars Elemental."
+                ],
+                [
+                    make_item_task("p10m_wheel", "ars_creo:starbuncle_wheel"),
+                    make_item_task("p10m_mejar", "arseng:me_source_jar"),
+                    make_item_task("p10m_wand", "ars_additions:advanced_dominion_wand"),
+                ],
+                rewards=[make_xp_reward("p10m_ars_addons", 140)],
+                shape="gear", optional=True,
+            ),
+            quest(
+                "p10m_ars_elem", 2.5, -1.5,
+                "Ars Elemental & Cataclysm: Spellbooks",
+                "Focos elementais e grimórios temáticos de bosses",
+                [
+                    "Objetivo: fabricar o Spell Horn (ars_elemental:spell_horn) ou conquistar o Abyss Spell Book (cataclysm_spellbooks:abyss_spell_book) em desafios do Cataclysm.",
+                    "Atenção de Era: Mark of Mastery (Era IV) e os Spell Books de Cataclysm (Era VI) são opcionais e excluídos do ProjectE."
+                ],
+                [
+                    make_item_task("p10m_horn", "ars_elemental:spell_horn"),
+                    make_item_task("p10m_abyss", "cataclysm_spellbooks:abyss_spell_book"),
+                ],
+                deps=["p10m_ars_addons"],
+                rewards=[make_xp_reward("p10m_ars_elem", 150)],
+                optional=True,
+            ),
+            quest(
+                "p10m_botania", 0, 1.5,
+                "Botania Revived · Mana & Natureza",
+                "Automação elegante com flores geradoras (100% opcional)",
+                [
+                    "Objetivo: fabricar o Lexica Botania (botania:lexicon), uma Pure Daisy (botania:pure_daisy) e uma Mana Pool (botania:mana_pool).",
+                    "Como começar: coloque pedra ou madeira ao redor da Pure Daisy para obter Livingrock/Livingwood. Depois gere mana com Endoflames para encher sua Mana Pool."
+                ],
+                [
+                    make_item_task("p10m_lex", "botania:lexicon"),
+                    make_item_task("p10m_daisy", "botania:pure_daisy"),
+                    make_item_task("p10m_pool", "botania:mana_pool"),
+                ],
+                rewards=[make_xp_reward("p10m_botania", 130)],
+                shape="diamond", optional=True,
+            ),
+            quest(
+                "p10m_botania_terra", 2.5, 1.5,
+                "Botania: Terra Plate & Terrasteel",
+                "Ponte opcional com aço e Electrical Core na Fase 10",
+                [
+                    "Objetivo: fabricar a Terrestrial Agglomeration Plate (botania:terra_plate) — receita integrada com aço e Electrical Core — e avançar rumo a Terrasteel (Era V) e Gaia Ingot (Era VIII).",
+                    "Dica: o portal de Alfheim (botania:alfheim_portal) exige mana contínua e abre trocas avançadas. Itens de endgame do Botania não possuem EMC."
+                ],
+                [make_item_task("p10m_tp", "botania:terra_plate")],
+                deps=["p10m_botania"],
+                rewards=[make_xp_reward("p10m_botania_terra", 160)],
+                optional=True,
+            ),
+            quest(
+                "p10m_naturesaura", 5.0, -1.5,
+                "Nature's Aura · Alquimia Ambiental",
+                "Use a aura viva ao redor da sua base sem destruí-la",
+                [
+                    "Objetivo: fabricar Gold Fiber (naturesaura:gold_fiber), um Nature Altar (naturesaura:nature_altar) e Infused Iron (naturesaura:infused_iron).",
+                    "Dica: não esgote a aura do mesmo chunk sem replantar ou usar geradores de aura — fique atento aos efeitos ambientais!"
+                ],
+                [
+                    make_item_task("p10m_gf", "naturesaura:gold_fiber", 4),
+                    make_item_task("p10m_altar", "naturesaura:nature_altar"),
+                    make_item_task("p10m_ii", "naturesaura:infused_iron"),
+                ],
+                rewards=[make_xp_reward("p10m_naturesaura", 120)],
+                optional=True,
+            ),
+            quest(
+                "p10m_reliquary", 5.0, 1.5,
+                "Reliquary Reincarnations · Relíquias Úteis",
+                "Tochas infinitas, XP portátil e Alkahestry Tome (Era V)",
+                [
+                    "Objetivo: fabricar o Hero's Medallion (reliquary:hero_medallion) para armazenar XP ou o Sojourner's Staff (reliquary:sojourner_staff) para iluminação em expedições.",
+                    "Rota alternativa Fase 10: o Alkahestry Tome possui receita adicional com Digital Processor. Phoenix Down e Angelic Feather ficam em Era VI."
+                ],
+                [
+                    make_item_task("p10m_hero", "reliquary:hero_medallion"),
+                    make_item_task("p10m_staff", "reliquary:sojourner_staff"),
+                ],
+                rewards=[make_xp_reward("p10m_reliquary", 130)],
+                optional=True,
+            ),
+            quest(
+                "p10m_iaf", 7.5, -1.5,
+                "Ice and Fire CE · Dragões (Sem Griefing!)",
+                "Dragões, bestiário e Tide Trident em segurança",
+                [
+                    "Objetivo: fabricar o Bestiary (iceandfire:bestiary) e preparar equipamentos contra dragões e serpentes marinhas.",
+                    "Proteção da base: no Project Ascension, griefing de dragões, ciclopes e serpentes marinhas está DESLIGADO (griefing=false) e a distância segura do spawn é 1.500 blocos!",
+                    "Endgame opcional: lingotes Dragonsteel (Fogo, Gelo e Raio) ficam em Era VIII e fora do ProjectE."
+                ],
+                [
+                    make_item_task("p10m_best", "iceandfire:bestiary"),
+                    make_item_task("p10m_tri", "iceandfire:tide_trident"),
+                ],
+                rewards=[make_xp_reward("p10m_iaf", 160)],
+                shape="diamond", optional=True,
+            ),
+            quest(
+                "p10m_bumble", 7.5, 1.5,
+                "The Bumblezone · Dimensão das Abelhas",
+                "Jogue uma Ender Pearl em uma colmeia para entrar!",
+                [
+                    "Objetivo: obter uma Honey Compass (the_bumblezone:honey_compass) e explorar a dimensão opcional the_bumblezone:the_bumblezone.",
+                    "Como sair: desça abaixo de Y=0 ou suba acima de Y=256 dentro da colmeia para retornar ao Overworld. Excelente sinergia com Productive Bees!"
+                ],
+                [make_item_task("p10m_hc", "the_bumblezone:honey_compass")],
+                rewards=[make_xp_reward("p10m_bumble", 140)],
+                optional=True,
+            ),
+            quest(
+                "p10m_undergarden", 10.0, -1.5,
+                "The Undergarden · Mundo Subterrâneo",
+                "Portal de Stone Bricks aceso com Catalyst",
+                [
+                    "Objetivo: fabricar o Catalyst (undergarden:catalyst) e minerar Cloggrum Ingot (undergarden:cloggrum_ingot) na dimensão undergarden:undergarden.",
+                    "Como entrar: construa uma moldura igual ao portal do Nether usando Stone Bricks e clique com o Catalyst. Forgotten Ingot fica em Era V."
+                ],
+                [
+                    make_item_task("p10m_cat", "undergarden:catalyst"),
+                    make_item_task("p10m_clog", "undergarden:cloggrum_ingot", 4),
+                ],
+                rewards=[make_xp_reward("p10m_undergarden", 150)],
+                optional=True,
+            ),
+            quest(
+                "p10m_deep_aether", 10.0, 1.5,
+                "Deep Aether · Expansão Celeste",
+                "Novos biomas, Skyjade e Stratus no Aether",
+                [
+                    "Objetivo: coletar Skyjade (deep_aether:skyjade) e experimentar o Aercloud Necklace (deep_aether:aercloud_necklace) explorando os novos biomas de The Aether.",
+                    "Dica: o portal do Aether usa Glowstone + Balde d'Água. Stratus Ingot fica em Era V como metal avançado opcional."
+                ],
+                [
+                    make_item_task("p10m_sky", "deep_aether:skyjade", 4),
+                    make_item_task("p10m_neck", "deep_aether:aercloud_necklace"),
+                ],
+                rewards=[make_xp_reward("p10m_deep_aether", 140)],
+                optional=True,
+            ),
+        ],
+    }
+
+    ch_p10_deco_qol = {
+        "filename": "world_p10_decoracao_qol_voz",
+        "title": "Decoração, Parques, Economia, Fotografia & QoL",
+        "subtitle": "Parques Originais, MrCrayfish Refurbished, Iluminação, Lightman's, Exposure e Voz",
+        "icon": "refurbished_furniture:computer",
+        "quests": [
+            quest(
+                "p10d_hammond", 0, -1.5,
+                "Sinalização & Cercas de Parques Originais",
+                "Placas, grades e arquitetura própria para seus recintos",
+                [
+                    "Objetivo: fabricar uma Gold Plaque (suppsquared:gold_plaque) e um Bar Panel (decorative_blocks:bar_panel) para sinalizar e cercar recintos do seu parque pré-histórico junto ao Jurassic Reborn.",
+                    "Nota: o mod decorativo externo MineJurassic: Hammond's Legacy foi removido na Fase 10 por bloat (355 MB, texturas fora do padrão degradando mipmaps e atlas). Use Domum Ornamentum, FramedBlocks, Simply Light e Supplementaries² para identidade visual original!"
+                ],
+                [
+                    make_item_task("p10d_sign", "suppsquared:gold_plaque"),
+                    make_item_task("p10d_bar", "decorative_blocks:bar_panel"),
+                ],
+                rewards=[make_xp_reward("p10d_hammond", 70), make_table_reward("p10d_hammond", "pacote_decoracao", "choice")],
+                optional=True,
+            ),
+            quest(
+                "p10d_refurbished", 0, 1.5,
+                "MrCrayfish's Furniture: Refurbished",
+                "Móveis modernos funcionais para casas e escritórios",
+                [
+                    "Objetivo: fabricar um Computer (refurbished_furniture:computer) ou uma Dark Fridge (refurbished_furniture:dark_fridge).",
+                    "Dica: utilize o Workbench de móveis e geradores elétricos do mod para ligar fogões, geladeiras, computadores e iluminação."
+                ],
+                [
+                    make_item_task("p10d_pc", "refurbished_furniture:computer"),
+                    make_item_task("p10d_fr", "refurbished_furniture:dark_fridge"),
+                ],
+                rewards=[make_xp_reward("p10d_refurbished", 80), make_table_reward("p10d_refurbished", "pacote_decoracao", "random")],
+                optional=True,
+            ),
+            quest(
+                "p10d_lights", 2.5, -1.5,
+                "Iluminação & Detalhes Arquitetônicos",
+                "Simply Light, Additional Lights, Decorative Blocks Reborn & Supplementaries²",
+                [
+                    "Objetivo: testar Illuminant Block (simplylight:illuminant_block), Stone Lamp (additional_lights:al_lamp_stone), Chandelier (decorative_blocks:chandelier) ou Gold Plaque (suppsquared:gold_plaque).",
+                    "Por quê: combina estética industrial limpa, lamparinas rústicas e sinalização de museus/lojas sem custo de era."
+                ],
+                [
+                    make_item_task("p10d_sl", "simplylight:illuminant_block"),
+                    make_item_task("p10d_al", "additional_lights:al_lamp_stone"),
+                    make_item_task("p10d_ch", "decorative_blocks:chandelier"),
+                    make_item_task("p10d_pl", "suppsquared:gold_plaque"),
+                ],
+                rewards=[make_xp_reward("p10d_lights", 80)],
+                optional=True,
+            ),
+            quest(
+                "p10d_economy", 2.5, 1.5,
+                "Lightman's Currency · Economia Opcional",
+                "Lojas e trocas entre jogadores em multiplayer",
+                [
+                    "Objetivo: fabricar um ATM (lightmanscurrency:atm) ou uma Vending Machine (lightmanscurrency:vending_machine).",
+                    "Balanceamento: moedas de ouro, esmeralda, diamante e netherita do mod são explicitamente EXCLUÍDAS do ProjectE para evitar inflação/loops!"
+                ],
+                [
+                    make_item_task("p10d_atm", "lightmanscurrency:atm"),
+                    make_item_task("p10d_vm", "lightmanscurrency:vending_machine"),
+                ],
+                rewards=[make_xp_reward("p10d_economy", 80)],
+                optional=True,
+            ),
+            quest(
+                "p10d_exposure", 5.0, -1.5,
+                "Exposure · Fotografia & Álbuns",
+                "Registre suas expedições espaciais, bases e parques!",
+                [
+                    "Objetivo: fabricar uma Camera (exposure:camera) e um Album (exposure:album).",
+                    "Como usar: carregue um rolo de filme na câmera, tire fotos em campo, revele na crafting table e pendure em molduras ou guarde no álbum!"
+                ],
+                [
+                    make_item_task("p10d_cam", "exposure:camera"),
+                    make_item_task("p10d_alb", "exposure:album"),
+                ],
+                rewards=[make_xp_reward("p10d_exposure", 70)],
+                optional=True,
+            ),
+            quest(
+                "p10d_voice", 5.0, 1.5,
+                "Simple Voice Chat · Voz por Proximidade",
+                "Opcional em solo e cooperativo (porta UDP 24454)",
+                [
+                    "Pressione V no jogo para abrir o menu de voz, testar microfone, ativar push-to-talk e criar grupos de equipe.",
+                    "Privacidade e servidor: gravação desligada por padrão (allow_recording=false), mod opcional para conectar (force_voice_chat=false) e porta UDP dedicada 24454."
+                ],
+                [make_checkmark_task("p10d_voice", "Configurei ou optei por não usar o Simple Voice Chat")],
+                rewards=[make_xp_reward("p10d_voice", 50)],
+                icon="minecraft:note_block", optional=True,
+            ),
+            quest(
+                "p10d_qol_inv", 7.5, -1.5,
+                "QoL: Inventário, JEI Turbinado & Shulkers",
+                "IPN, Crafting Tweaks, Shulker Box Tooltip, JER, JEP e JEBr",
+                [
+                    "Recursos adicionados no cliente/servidor:",
+                    "• Inventory Profiles Next (IPN) + Crafting Tweaks: organizar baús, girar/limpar/balancear a grade de crafting.",
+                    "• JER, JEP e JEBr no JEI: consulte geração de minérios, drops de mobs, profissões de aldeões e comidas de reprodução.",
+                    "• Shulker Box Tooltip, Better Advancements, Advancement Plaques e BetterF3 para leitura limpa."
+                ],
+                [make_checkmark_task("p10d_qol_inv", "Conheci os novos atalhos de inventário e abas do JEI!")],
+                rewards=[make_xp_reward("p10d_qol_inv", 60)],
+                icon="minecraft:chest", optional=True,
+            ),
+            quest(
+                "p10d_ftb_admin", 7.5, 1.5,
+                "FTB Admin: Filter System, Ranks & Backups 2",
+                "Filtros inteligentes, permissões e cópias de segurança",
+                [
+                    "Objetivo: fabricar um Smart Filter (ftbfiltersystem:smart_filter) para reutilizar regras avançadas de filtragem.",
+                    "Administração: FTB Ranks gerencia cargos/permissões em servidores e FTB Backups 2 mantém até 3 backups automáticos ZIP a cada 2h (complementando tools/backup.py)."
+                ],
+                [make_item_task("p10d_flt", "ftbfiltersystem:smart_filter")],
+                rewards=[make_xp_reward("p10d_ftb_admin", 60)],
+                optional=True,
+            ),
+        ],
+    }
+
+    return [ch_magic, ch_genesis, ch_farm, ch_arch, ch_p10_col_cul, ch_p10_magic_dims, ch_p10_deco_qol]

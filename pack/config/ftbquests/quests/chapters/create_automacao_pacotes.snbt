@@ -1,0 +1,794 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "create_automacao_pacotes"
+	group: "591025DFA36F34D9"
+	icon: { id: "create:precision_mechanism" }
+	id: "45698CB27798871C"
+	order_index: 4
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"[Opcional/Rota Principal] Objetivo: aprender cinética, controle de velocidade, processamento e fábrica automática de pacotes."
+				"Dica essencial: segure W sobre quase qualquer bloco do Create para abrir animações interativas (Ponder)!"
+				"Use Engineer's Goggles (create:goggles) para ler SU gerado, SU consumido e RPM diretamente no bloco."
+			]
+			icon: { id: "create:goggles" }
+			id: "7CCFCAB23BC897E7"
+			optional: true
+			rewards: [
+				{
+					id: "27D77E4E97C53124"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Objetivo, Ponder (W) e legenda"
+			tasks: [
+				{
+					id: "42048BC4F36773E8"
+					item: { count: 1, id: "create:goggles" }
+					type: "item"
+				}
+			]
+			title: "Trilha Create · Mecânica & Automação"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CCFCAB23BC897E7"]
+			description: [
+				"O que é: a chave inglesa gira engrenagens, configura sentido e desmonta blocos instantaneamente (Shift+clique direito)."
+				"Erro comum: quebrar peças Create com picareta sem necessidade e perder alinhamento de eixos."
+				"Dica: mantenha a Wrench sempre no primeiro slot ao montar fábricas."
+			]
+			icon: { id: "create:wrench" }
+			id: "7B7DF22326BF11EB"
+			optional: true
+			rewards: [
+				{
+					id: "1AECBF0362B1A58F"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gire, ajuste e remova peças rápido"
+			tasks: [
+				{
+					id: "11C976E76E7FE80F"
+					item: { count: 1, id: "create:wrench" }
+					type: "item"
+				}
+			]
+			title: "Wrench · Ferramenta Obrigatória"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B7DF22326BF11EB"]
+			description: [
+				"Como funciona: a água corrente sobre as pás gera rotação contínua sem gastar combustível."
+				"Erro comum: colocar água parada em todos os lados — o fluxo precisa empurrar as pás na mesma direção."
+				"Verificação: coloque Goggles e confirme o valor positivo de SU/RPM no eixo de saída."
+			]
+			icon: { id: "create:water_wheel" }
+			id: "3467ADAACC79AB58"
+			optional: true
+			rewards: [
+				{
+					id: "53647CD8565B8CBF"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Geração constante de SU (Stress Units)"
+			tasks: [
+				{
+					id: "477105D6DB4F7036"
+					item: { count: 1, id: "create:water_wheel" }
+					type: "item"
+				}
+			]
+			title: "Primeira Energia: Water Wheel"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3467ADAACC79AB58"]
+			description: [
+				"O que é: versão maior da roda d'água, ideal para tocar prensa, mixer e serra juntas."
+				"Como montar: alinhe o fluxo de água pelas laterais externas e conecte com Large Cogwheel se quiser aumentar RPM."
+				"Próximo passo: quando precisar de milhares de SU, evolua para Steam Engine (caldeira + água)."
+			]
+			icon: { id: "create:large_water_wheel" }
+			id: "6BA269F027B69800"
+			optional: true
+			rewards: [
+				{
+					id: "47887D348F9B9416"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mais SU em menor espaço"
+			tasks: [
+				{
+					id: "451BE9355A603FCC"
+					item: { count: 1, id: "create:large_water_wheel" }
+					type: "item"
+				}
+			]
+			title: "Large Water Wheel & Torque"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6BA269F027B69800"]
+			description: [
+				"Como funciona: engrenagem grande → pequena dobra o RPM (mantendo a mesma capacidade total de SU)."
+				"Diagnóstico: se a máquina parar ('Overstressed'), adicione mais geração ou reduza a razão de RPM."
+				"Dica: use Gearbox para curvas de 90° e Clutch/Gearshift para ligar/reverter por redstone."
+			]
+			icon: { id: "create:shaft" }
+			id: "39C86DE2BF1381D3"
+			optional: true
+			rewards: [
+				{
+					id: "587998A49024E33E"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transmissão e troca de velocidade"
+			tasks: [
+				{
+					id: "16AFA58B987297F7"
+					item: { count: 1, id: "create:shaft" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "797AC7CBB1CC085E"
+					item: { count: 1, id: "create:cogwheel" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "1D2E280CEB1E8CA9"
+					item: { count: 1, id: "create:gearbox" }
+					type: "item"
+				}
+			]
+			title: "Shaft, Cogwheel & Gearbox"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39C86DE2BF1381D3"]
+			description: [
+				"Como montar: posicione a prensa 1 bloco acima de um Depot ou esteira (Belt)."
+				"Entrada/saída: coloque o lingote no Depot — a prensa bate automaticamente e gera a placa (Sheet)."
+				"Dica: com Brass Funnel, automatize entrada e saída para linhas contínuas."
+			]
+			icon: { id: "create:mechanical_press" }
+			id: "489C58616023DAC0"
+			optional: true
+			rewards: [
+				{
+					id: "7A3B8BDBDBE9017F"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Placas de ferro, cobre e latão"
+			tasks: [
+				{
+					id: "71D64AB5B8F8F612"
+					item: { count: 1, id: "create:mechanical_press" }
+					type: "item"
+				}
+				{
+					id: "39C46BE966DB9FC5"
+					item: { count: 1, id: "create:depot" }
+					type: "item"
+				}
+			]
+			title: "Mechanical Press & Depot"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["489C58616023DAC0"]
+			description: [
+				"Como montar: posicione o Mixer 1 bloco acima do Basin; exija no mínimo 30 RPM para girar."
+				"Erro comum: tentar fazer Brass sem Blaze Burner aquecido sob o Basin!"
+				"Verificação: coloque cobre + zinco no Basin aquecido e retire Brass Ingots pela saída lateral."
+			]
+			icon: { id: "create:mechanical_mixer" }
+			id: "7098AD55EC094F17"
+			optional: true
+			rewards: [
+				{
+					id: "177AE3A60E5AE5F4"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ligas metálicas e receitas fluidas"
+			tasks: [
+				{
+					id: "325EE0F733BDFD07"
+					item: { count: 1, id: "create:mechanical_mixer" }
+					type: "item"
+				}
+				{
+					id: "21806F3DEE2810DD"
+					item: { count: 1, id: "create:basin" }
+					type: "item"
+				}
+			]
+			title: "Mechanical Mixer & Basin"
+			x: 12.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["7098AD55EC094F17"]
+			description: [
+				"Como obter: clique com Empty Blaze Burner em um Blaze ou Spawner no Nether."
+				"Como usar: coloque carvão/madeira para 'Heated' ou Blaze Cake para 'Super-Heated' (exigido em receitas finais)."
+				"Automação: um Mechanical Arm ou Deployer pode alimentar combustível direto no Burner."
+			]
+			icon: { id: "create:blaze_burner" }
+			id: "446621AEAB2EEA4B"
+			optional: true
+			rewards: [
+				{
+					id: "2D703E42CB245F6C"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Receitas heated e super-heated"
+			tasks: [
+				{
+					id: "675B7BF20BBB32FC"
+					item: { count: 1, id: "create:blaze_burner" }
+					type: "item"
+				}
+			]
+			title: "Blaze Burner · Aquecimento"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["446621AEAB2EEA4B"]
+			description: [
+				"Por quê: Brass destrava filtros, Brass Funnels, Mechanical Arm, Crafter e Smart Chutes."
+				"Como fazer: misture Copper + Zinc no Basin aquecido e aplique o Brass Ingot sobre tronco descascado para Casing."
+				"Próximo passo: substitua funis de andesito pelos de latão para filtrar exatamente quais itens passam."
+			]
+			icon: { id: "create:brass_ingot" }
+			id: "77E9060AC1C3F08E"
+			optional: true
+			rewards: [
+				{
+					id: "65C2A609B12689B7"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Chave da automação inteligente"
+			tasks: [
+				{
+					id: "7DEF635C0823C4E2"
+					item: { count: 1, id: "create:brass_ingot" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "2B9A073A4EC29925"
+					item: { count: 1, id: "create:brass_casing" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Latão (Brass) & Brass Casing"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["77E9060AC1C3F08E"]
+			description: [
+				"Como montar: clique com Belt Connector entre dois Shafts alinhados (horizontal, vertical ou 45°)."
+				"Entrada/saída: use Andesite/Brass Funnel na ponta; configure a direção com a Wrench."
+				"Erro comum: esquecer de ligar energia em um dos Shafts da esteira — ela fica imóvel."
+			]
+			icon: { id: "create:belt_connector" }
+			id: "6E47D259610A1862"
+			optional: true
+			rewards: [
+				{
+					id: "6AEAC1FB7F282E1F"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transporte visual em linha reta"
+			tasks: [
+				{
+					id: "6FFC252C8A9D6BD5"
+					item: { count: 1, id: "create:belt_connector" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "7077F5357D44237B"
+					item: { count: 1, id: "create:brass_funnel" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Mechanical Belt & Funnels"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["6E47D259610A1862"]
+			description: [
+				"Como usar: Brass Tunnel em paralelo divide (round-robin) ou filtra itens para esteiras diferentes."
+				"Vertical: Chute leva para baixo por gravidade; Smart Chute permite filtro e controle por redstone."
+				"Dica: segure o item no slot de filtro do tunnel/chute (ou use Filter item com múltiplos IDs)."
+			]
+			icon: { id: "create:brass_tunnel" }
+			id: "41C0A0AEF93D64B1"
+			optional: true
+			rewards: [
+				{
+					id: "7E2675F08F7FEC52"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Divida fluxos sem travar"
+			tasks: [
+				{
+					id: "67B8C55BF5AD1A80"
+					item: { count: 1, id: "create:brass_tunnel" }
+					type: "item"
+				}
+				{
+					id: "1915DD39F76A7CA9"
+					item: { count: 1, id: "create:smart_chute" }
+					type: "item"
+				}
+			]
+			title: "Tunnels, Chutes & Smart Chutes"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["41C0A0AEF93D64B1"]
+			description: [
+				"Como funciona: o fluxo de ar atravessa água (lavar), lava (fundir), fogueira (defumar) ou soul fire (haunting)."
+				"Dica: lavar cascalho gera pepitas de ferro grátis — excelente automação no início!"
+				"Erro comum: colocar o ventilador sugando em vez de empurrando (inverta a rotação para soprar)."
+			]
+			icon: { id: "create:encased_fan" }
+			id: "2410A254D1A535B0"
+			optional: true
+			rewards: [
+				{
+					id: "14DE5717C0E0AF55"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Lavar, defumar, fundir e assombrar"
+			tasks: [
+				{
+					id: "39914C78494D7BFA"
+					item: { count: 1, id: "create:encased_fan" }
+					type: "item"
+				}
+			]
+			title: "Encased Fan · Processamento por Vento"
+			x: 0.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2410A254D1A535B0"]
+			description: [
+				"Como montar: Crushing Wheels giram em sentidos OPOSTOS, com 1 bloco vazio no meio para esmagar."
+				"Por quê: aumenta rendimento de minérios e gera cascalho/areia para linhas infinitas."
+				"Verificação: jogue um minério entre as rodas e veja os fragmentos caírem abaixo."
+			]
+			icon: { id: "create:millstone" }
+			id: "2D4B82F2B9C9E5B6"
+			optional: true
+			rewards: [
+				{
+					id: "7C3EAEDB0A581890"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Moagem de minérios e farinha"
+			tasks: [
+				{
+					id: "2F0AC9D341DB33B7"
+					item: { count: 1, id: "create:millstone" }
+					type: "item"
+				}
+				{
+					id: "1181C0577CF26703"
+					item: { count: 1, id: "create:crushing_wheel" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Millstone & Crushing Wheels"
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["2D4B82F2B9C9E5B6"]
+			description: [
+				"Como usar: Mechanical Saw corta árvores inteiras; Drill quebra blocos; Harvester colhe e replanta sem destruir."
+				"Integração: monte em um Mechanical Bearing giratório ou Cart Assembler para fazendas gigantes."
+				"Dica: use Portable Storage Interface para descarregar o inventário da máquina sem pará-la."
+			]
+			icon: { id: "create:mechanical_saw" }
+			id: "2DE555F43513C955"
+			optional: true
+			rewards: [
+				{
+					id: "255AF08DE8D73D2B"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Colheita e corte automáticos"
+			tasks: [
+				{
+					id: "4B97C9DE4F4E4007"
+					item: { count: 1, id: "create:mechanical_saw" }
+					type: "item"
+				}
+				{
+					id: "464794C090102601"
+					item: { count: 1, id: "create:mechanical_drill" }
+					type: "item"
+				}
+				{
+					id: "5A441365CD69A4C9"
+					item: { count: 1, id: "create:portable_storage_interface" }
+					type: "item"
+				}
+			]
+			title: "Serras, Furadeiras e Colheitadeiras"
+			x: 2.4d
+			y: 3.8d
+		}
+		{
+			dependencies: ["2DE555F43513C955"]
+			description: [
+				"Como usar: o Deployer aplica itens/clica como jogador; configure o filtro da mão com o item desejado."
+				"Mechanical Arm: selecione entradas (azul) e saídas (laranja) clicando antes de posicionar no mundo."
+				"Próximo passo: combine Deployers sobre uma esteira para Sequenced Assembly (ex.: Precision Mechanism)."
+			]
+			icon: { id: "create:deployer" }
+			id: "217F0244C3BC496E"
+			optional: true
+			rewards: [
+				{
+					id: "24D0E9AE61D44707"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Montagem de peças e braço robótico"
+			tasks: [
+				{
+					id: "4A8504610AAB2913"
+					item: { count: 1, id: "create:deployer" }
+					type: "item"
+				}
+				{
+					id: "10DBFED085CB32DC"
+					item: { count: 1, id: "create:mechanical_arm" }
+					type: "item"
+				}
+			]
+			title: "Deployer & Mechanical Arm"
+			x: 4.8d
+			y: 3.8d
+		}
+		{
+			dependencies: ["217F0244C3BC496E"]
+			description: [
+				"Como funciona: uma chapa passa por 3+ etapas repetidas (Deployer/Press) até completar o item final."
+				"Segurança: use um Brass Tunnel com filtro para devolver peças incompletas ao início do loop!"
+				"Verificação: acompanhe 1 volta completa e confirme a saída de Precision Mechanism sem entupimento."
+			]
+			icon: { id: "create:precision_mechanism" }
+			id: "5FC2D89A835AF799"
+			optional: true
+			rewards: [
+				{
+					id: "1EF52AA5C19D8287"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Monte Precision Mechanism em loop"
+			tasks: [
+				{
+					id: "4A499B2D96B69775"
+					title: "[Checklist manual] Montei uma linha de Sequenced Assembly em loop sem perder peças."
+					type: "checkmark"
+				}
+			]
+			title: "Sequenced Assembly (Checklist)"
+			x: 7.2d
+			y: 3.8d
+		}
+		{
+			dependencies: ["5FC2D89A835AF799"]
+			description: [
+				"Como montar: alinhe crafters conectados pelas setas traseiras convergindo até a saída final."
+				"Dica: feche slots vazios com Crafter Slot Cover e dê um pulso de redstone quando o molde estiver incompleto."
+				"Por quê: obrigatório para Crushing Wheels e receitas avançadas de expansão."
+			]
+			icon: { id: "create:mechanical_crafter" }
+			id: "125B8EACE10348F2"
+			optional: true
+			rewards: [
+				{
+					id: "6D1034457C8F7AC4"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Receitas grandes (3x3 até 5x5+)"
+			tasks: [
+				{
+					id: "2D5673F3D94889CB"
+					item: { count: 1, id: "create:mechanical_crafter" }
+					type: "item"
+				}
+			]
+			title: "Mechanical Crafter"
+			x: 9.6d
+			y: 3.8d
+		}
+		{
+			dependencies: ["125B8EACE10348F2"]
+			description: [
+				"Como funciona: Vaults/Tanks unem-se em multiblocos até 3x3x9; Hose Pulley suga ou despeja oceanos/lava."
+				"Dica: um poço de lava com mais de 10.000 blocos é considerado 'infinito' pela Hose Pulley!"
+				"Próximo passo: alimente Steam Engine com água/lava infinita para milhares de SU."
+			]
+			icon: { id: "create:item_vault" }
+			id: "11D16BF0DDE3CBFA"
+			optional: true
+			rewards: [
+				{
+					id: "12A7CF8C8E864FDC"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Estoque industrial e bombeamento"
+			tasks: [
+				{
+					id: "282910263253724A"
+					item: { count: 1, id: "create:item_vault" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "4E14C6F2F4D6E6D3"
+					item: { count: 1, id: "create:fluid_tank" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "47FF7415827F5758"
+					item: { count: 1, id: "create:hose_pulley" }
+					type: "item"
+				}
+			]
+			title: "Item Vault, Fluid Tank & Hose Pulley"
+			x: 12.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["11D16BF0DDE3CBFA"]
+			description: [
+				"Como montar: coloque Fluid Tanks (caldeira) sobre Blaze Burners/fogueiras e acople o Steam Engine na lateral."
+				"Verificação: use Goggles na caldeira para confirmar barras verdes de Água, Tamanho e Calor."
+				"Erro comum: faltar bomba (Mechanical Pump) fornecendo água rápido o suficiente."
+			]
+			icon: { id: "create:steam_engine" }
+			id: "1A11CA68F1B4A0F0"
+			optional: true
+			rewards: [
+				{
+					id: "5BFB84F8F73AF048"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Milhares de SU com água + calor"
+			tasks: [
+				{
+					id: "5F2ADF36B43FA6AF"
+					item: { count: 1, id: "create:steam_engine" }
+					type: "item"
+				}
+			]
+			title: "Steam Engine · Alta Potência"
+			x: 12.0d
+			y: 5.7d
+		}
+		{
+			dependencies: ["1A11CA68F1B4A0F0"]
+			description: [
+				"O que é: Packager empacota itens de um inventário em caixas com endereço; Repackager agrupa pedidos."
+				"Por quê: permite transportar dezenas de itens variados por uma única corrente ou trem sem filtros gigantes!"
+				"Próximo passo: conecte um Stock Link para integrar à rede do Stock Ticker."
+			]
+			icon: { id: "create:packager" }
+			id: "3C03FA3B418A0725"
+			optional: true
+			rewards: [
+				{
+					id: "62A6CEA78DAF338D"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Embalagem automática do Create 6"
+			tasks: [
+				{
+					id: "5BECD5401DE77A2C"
+					item: { count: 1, id: "create:packager" }
+					type: "item"
+				}
+				{
+					id: "4ABCC016EA187DC0"
+					item: { count: 1, id: "create:repackager" }
+					type: "item"
+				}
+			]
+			title: "Logística de Pacotes: Packager & Repackager"
+			x: 9.6d
+			y: 5.7d
+		}
+		{
+			dependencies: ["3C03FA3B418A0725"]
+			description: [
+				"Como usar: ligue Stock Links em seus depósitos (Item Vault/baús) e conecte ao mesmo canal."
+				"Operação: coloque um Blaze Burner ou mob sentado ao lado do Stock Ticker para virar atendente e fazer pedidos!"
+				"Próximo passo: use Package Frogport e Chain Conveyor para entrega aérea de caixas."
+			]
+			icon: { id: "create:stock_link" }
+			id: "1A2ACAB7BE872BB8"
+			optional: true
+			rewards: [
+				{
+					id: "674AC76792D86045"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rede de estoque e pedidos Create"
+			tasks: [
+				{
+					id: "439A6D6A6340455A"
+					item: { count: 1, id: "create:stock_link" }
+					type: "item"
+				}
+				{
+					id: "15574A6671614B8E"
+					item: { count: 1, id: "create:stock_ticker" }
+					type: "item"
+				}
+			]
+			title: "Stock Link & Stock Ticker"
+			x: 7.2d
+			y: 5.7d
+		}
+		{
+			dependencies: ["1A2ACAB7BE872BB8"]
+			description: [
+				"Como funciona: o Frogport captura/despacha pacotes por endereço em correntes Chain Conveyor suspensas."
+				"Configuração: dê um nome único ao Frogport (ex.: 'fornalha') — pacotes endereçados a ele pulam direto no baú."
+				"Verificação: envie um pacote de teste pelo Stock Ticker e observe-o viajar pela corrente até o destino."
+			]
+			icon: { id: "create:package_frogport" }
+			id: "1311C69DB7EB9328"
+			optional: true
+			rewards: [
+				{
+					id: "5674053960BBA4D1"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Entrega rápida entre setores"
+			tasks: [
+				{
+					id: "1D45CA1F2443BB02"
+					item: { count: 1, id: "create:package_frogport" }
+					type: "item"
+				}
+				{
+					id: "7C4BAA67F0B03661"
+					item: { count: 1, id: "create:chain_conveyor" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Package Frogport & Chain Conveyor"
+			x: 4.8d
+			y: 5.7d
+		}
+		{
+			dependencies: ["1311C69DB7EB9328"]
+			description: [
+				"Objetivo: operar uma fábrica com entrada automática, processamento, saída filtrada e transporte por pacotes."
+				"Dica: mantenha as máquinas dentro de chunks protegidos/carregados com moderação (FTB Chunks)."
+				"Próximo passo: expanda com Trens, Petróleo TFMG ou Aeronaves Aeronautics!"
+			]
+			icon: { id: "create:package_frogport" }
+			id: "57A3DB4E8E833FDD"
+			optional: true
+			rewards: [
+				{
+					id: "209BEFD1D275D15A"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Sua primeira fábrica Create real"
+			tasks: [
+				{
+					id: "76FDDFFACCE12560"
+					title: "[Checklist manual] Testei uma linha automática Create com entrada/saída contínua e pacotes."
+					type: "checkmark"
+				}
+			]
+			title: "Linha Contínua Completa (Checklist)"
+			x: 2.4d
+			y: 5.7d
+		}
+	]
+	subtitle: ["SU/RPM, processamento, latão, filtros, Stock Ticker, Crafter e Sequenced Assembly"]
+	title: "Create · Da Roda d'Água à Logística de Pacotes"
+}

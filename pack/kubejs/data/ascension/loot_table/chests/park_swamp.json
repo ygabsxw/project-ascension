@@ -19,7 +19,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:spinosaurus_tooth_fossil"
+          "name": "jurassicreborn:bones/spinosaurus_tooth"
         }
       ]
     }

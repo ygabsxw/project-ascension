@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:terrestrial_launch_center",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 78,
+    "separation": 34,
+    "salt": 120501,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    }
+  }
+}

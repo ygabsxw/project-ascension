@@ -1,0 +1,8 @@
+{
+    claiming: {
+        max_claimed_chunks: 150
+    }
+    force_loading: {
+        max_force_loaded_chunks: 12
+    }
+}
