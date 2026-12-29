@@ -1,0 +1,40 @@
+forceload add 0 0 2 2
+fill 0 199 0 32 199 4 minecraft:stone
+setblock 0 200 0 create:adjustable_chain_gearshift
+setblock 1 200 0 tfmg:cinder_block
+setblock 2 200 0 createdieselgenerators:andesite_girder
+setblock 3 200 0 createaddition:biomass_pellet_block
+setblock 4 200 0 mekanism:block_raw_lead
+setblock 5 200 0 modern_industrialization:advanced_machine_hull
+setblock 6 200 0 oritech:biosteel_block
+setblock 7 200 0 immersiveengineering:advanced_blast_furnace
+setblock 8 200 0 industrialforegoing:biofuel_generator
+setblock 9 200 0 pneumaticcraft:assembly_controller
+setblock 10 200 0 enderio:advanced_capacitor_bank
+setblock 11 200 0 ae2:cut_quartz_block
+setblock 12 200 0 refinedstorage:black_controller
+setblock 13 200 0 powah:energized_steel_block
+setblock 14 200 0 bigreactors:anglesite_ore
+setblock 15 200 0 draconicevolution:awakened_draconium_block
+setblock 16 200 0 projecte:aeternalis_fuel_block
+setblock 17 200 0 avaritia:blaze_cube_block
+setblock 18 200 0 ars_nouveau:mage_block
+setblock 19 200 0 irons_spellbooks:inscription_table
+setblock 20 200 0 occultism:otherplanks_fence_gate
+setblock 21 200 0 forbidden_arcanus:darkstone_pedestal
+setblock 22 200 0 evilcraft:blood_chest
+setblock 23 200 0 neovitae:liquified_experience_block
+setblock 24 200 0 sophisticatedstorage:chest
+setblock 25 200 0 functionalstorage:compacting_drawer
+setblock 26 200 0 framedblocks:framed_adj_double_copycat_panel
+setblock 27 200 0 mcwfurnitures:acacia_drawer
+setblock 28 200 0 regions_unexplored:blue_painted_planks
+setblock 29 200 0 waystones:black_portstone
+fill 5 210 5 7 210 7 minecraft:oak_planks
+setblock 6 211 6 create:white_seat
+sable assemble area 5 210 5 7 211 7
+sable info @l
+projecte emc
+execute in minecraft:the_end run locate biome nullscape:crystal_peaks
+spark tps
+forceload remove 0 0 2 2

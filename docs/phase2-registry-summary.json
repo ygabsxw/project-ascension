@@ -1,0 +1,3009 @@
+{
+  "phase": "2",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.269",
+  "counts": {
+    "mods": 218,
+    "items": 56569,
+    "blocks": 50294,
+    "fluids": 568,
+    "entities": 837,
+    "biomes": 153,
+    "dimensions": 6,
+    "recipes": 50369,
+    "recipe_types": 291,
+    "material_tags": 763
+  },
+  "dimensions": [
+    "irons_spellbooks:pocket_dimension",
+    "mahoutsukai:reality_marble",
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "neovitae:dungeon"
+  ],
+  "biomes": {
+    "total": 153,
+    "by_namespace_count": {
+      "ae2": 1,
+      "ars_nouveau": 2,
+      "evilcraft": 1,
+      "integrateddynamics": 1,
+      "mahoutsukai": 1,
+      "minecraft": 64,
+      "neovitae": 1,
+      "nullscape": 3,
+      "regions_unexplored": 78,
+      "terrablender": 1
+    },
+    "regions_unexplored": [
+      "regions_unexplored:alpha_grove",
+      "regions_unexplored:ancient_delta",
+      "regions_unexplored:arid_mountains",
+      "regions_unexplored:ashen_woodland",
+      "regions_unexplored:autumnal_maple_forest",
+      "regions_unexplored:bamboo_forest",
+      "regions_unexplored:baobab_savanna",
+      "regions_unexplored:barley_fields",
+      "regions_unexplored:bayou",
+      "regions_unexplored:bioshroom_caves",
+      "regions_unexplored:blackstone_basin",
+      "regions_unexplored:blackwood_taiga",
+      "regions_unexplored:boreal_taiga",
+      "regions_unexplored:chalk_cliffs",
+      "regions_unexplored:clover_plains",
+      "regions_unexplored:cold_boreal_taiga",
+      "regions_unexplored:cold_deciduous_forest",
+      "regions_unexplored:cold_river",
+      "regions_unexplored:deciduous_forest",
+      "regions_unexplored:dry_bushland",
+      "regions_unexplored:eucalyptus_forest",
+      "regions_unexplored:fen",
+      "regions_unexplored:flower_fields",
+      "regions_unexplored:frozen_pine_taiga",
+      "regions_unexplored:frozen_tundra",
+      "regions_unexplored:fungal_fen",
+      "regions_unexplored:glistering_meadow",
+      "regions_unexplored:golden_boreal_taiga",
+      "regions_unexplored:grassland",
+      "regions_unexplored:grassy_beach",
+      "regions_unexplored:gravel_beach",
+      "regions_unexplored:highland_fields",
+      "regions_unexplored:hyacinth_deeps",
+      "regions_unexplored:icy_heights",
+      "regions_unexplored:infernal_holt",
+      "regions_unexplored:inferno",
+      "regions_unexplored:joshua_desert",
+      "regions_unexplored:magnolia_woodland",
+      "regions_unexplored:maple_forest",
+      "regions_unexplored:marsh",
+      "regions_unexplored:mauve_hills",
+      "regions_unexplored:mountains",
+      "regions_unexplored:muddy_river",
+      "regions_unexplored:mycotoxic_undergrowth",
+      "regions_unexplored:old_growth_bayou",
+      "regions_unexplored:old_growth_boreal_taiga",
+      "regions_unexplored:old_growth_forest",
+      "regions_unexplored:old_growth_golden_boreal_taiga",
+      "regions_unexplored:orchard",
+      "regions_unexplored:outback",
+      "regions_unexplored:pine_slopes",
+      "regions_unexplored:pine_taiga",
+      "regions_unexplored:poppy_fields",
+      "regions_unexplored:prairie",
+      "regions_unexplored:prismachasm",
+      "regions_unexplored:pumpkin_fields",
+      "regions_unexplored:rainforest",
+      "regions_unexplored:redstone_abyss",
+      "regions_unexplored:redstone_caves",
+      "regions_unexplored:redwoods",
+      "regions_unexplored:rocky_meadow",
+      "regions_unexplored:rocky_reef",
+      "regions_unexplored:saguaro_desert",
+      "regions_unexplored:scorching_caves",
+      "regions_unexplored:shrubland",
+      "regions_unexplored:silver_birch_forest",
+      "regions_unexplored:sparse_rainforest",
+      "regions_unexplored:sparse_redwoods",
+      "regions_unexplored:spires",
+      "regions_unexplored:steppe",
+      "regions_unexplored:temperate_grove",
+      "regions_unexplored:towering_cliffs",
+      "regions_unexplored:tropical_river",
+      "regions_unexplored:tropics",
+      "regions_unexplored:tundra",
+      "regions_unexplored:willow_forest",
+      "regions_unexplored:windswept_maple_forest",
+      "regions_unexplored:wisteria_grove"
+    ],
+    "nullscape": [
+      "nullscape:crystal_peaks",
+      "nullscape:shadowlands",
+      "nullscape:void_barrens"
+    ]
+  },
+  "fluids_by_namespace_count": {
+    "actuallyadditions": 8,
+    "advanced_ae": 2,
+    "aeronautics": 2,
+    "bigreactors": 20,
+    "create": 8,
+    "create_dragons_plus": 34,
+    "create_enchantment_industry": 8,
+    "create_submarine": 2,
+    "createaddition": 4,
+    "createdieselgenerators": 44,
+    "enderio": 22,
+    "evilcraft": 4,
+    "extended_industrialization": 9,
+    "garnished": 46,
+    "immersiveengineering": 21,
+    "industrialforegoing": 20,
+    "integrateddynamics": 4,
+    "irons_spellbooks": 16,
+    "mahoutsukai": 2,
+    "mekanism": 36,
+    "mekanismgenerators": 8,
+    "minecraft": 7,
+    "modern_industrialization": 72,
+    "mysticalagradditions": 12,
+    "neovitae": 6,
+    "oritech": 24,
+    "pneumaticcraft": 26,
+    "productivebees": 2,
+    "railways": 2,
+    "securitycraft": 4,
+    "sliceanddice": 2,
+    "sophisticatedcore": 2,
+    "supplementaries": 1,
+    "tfmg": 88
+  },
+  "top_blocks_namespaces": {
+    "everycomp": 19746,
+    "chipped": 6981,
+    "rechiseled": 4047,
+    "chisel": 1293,
+    "railways": 1162,
+    "minecraft": 1060,
+    "cluttered": 1020,
+    "regions_unexplored": 830,
+    "enderio": 825,
+    "garnished": 706,
+    "securitycraft": 656,
+    "mcwfurnitures": 652,
+    "create": 643,
+    "mcwroofs": 605,
+    "dndecor": 591,
+    "tfmg": 466,
+    "createdeco": 419,
+    "immersiveengineering": 390,
+    "refinedstorage": 352,
+    "mcwpaths": 315,
+    "mcwwindows": 310,
+    "modern_industrialization": 306,
+    "mekanismadditions": 271,
+    "handcrafted": 267,
+    "supplementaries": 247
+  },
+  "top_items_namespaces": {
+    "everycomp": 19747,
+    "chipped": 6973,
+    "rechiseled": 4048,
+    "minecraft": 1333,
+    "railways": 1306,
+    "chisel": 1294,
+    "garnished": 1026,
+    "cluttered": 994,
+    "enderio": 939,
+    "modern_industrialization": 847,
+    "regions_unexplored": 726,
+    "create": 699,
+    "securitycraft": 671,
+    "mcwfurnitures": 654,
+    "immersiveengineering": 642,
+    "mcwroofs": 607,
+    "tfmg": 598,
+    "dndecor": 590,
+    "mysticalagriculture": 585,
+    "neovitae": 535,
+    "occultism": 510,
+    "ars_nouveau": 426,
+    "refinedstorage": 405,
+    "createdeco": 402,
+    "mekanism": 381
+  },
+  "recipes": {
+    "total": 50369,
+    "types_count": 291,
+    "namespaces_count": 120,
+    "by_type": {
+      "actuallyadditions:coffee_ingredient": 9,
+      "actuallyadditions:color_change": 128,
+      "actuallyadditions:crushing": 43,
+      "actuallyadditions:empower": 13,
+      "actuallyadditions:fermenting": 1,
+      "actuallyadditions:laser": 26,
+      "actuallyadditions:liquid_fuel": 7,
+      "actuallyadditions:mining_lens": 32,
+      "actuallyadditions:pressing": 2,
+      "advanced_ae:reaction": 14,
+      "ae2:charger": 4,
+      "ae2:crafting_unit_transform": 7,
+      "ae2:entropy": 10,
+      "ae2:inscriber": 23,
+      "ae2:matter_cannon": 23,
+      "ae2:storage_cell_disassembly": 20,
+      "ae2:transform": 11,
+      "almostunified:client_recipe_tracker": 82,
+      "apotheosis:gem_cutting": 5,
+      "apotheosis:reforging": 5,
+      "apotheosis:salvaging": 29,
+      "apothic_enchanting:infusion": 23,
+      "apothic_spawners:spawner_modifier": 26,
+      "ars_nouveau:alakarkinos_conversion": 6,
+      "ars_nouveau:armor_upgrade": 2,
+      "ars_nouveau:budding_conversion": 1,
+      "ars_nouveau:caster_tome": 50,
+      "ars_nouveau:crush": 26,
+      "ars_nouveau:dispel_entity": 2,
+      "ars_nouveau:enchanting_apparatus": 87,
+      "ars_nouveau:enchantment": 96,
+      "ars_nouveau:glyph": 85,
+      "ars_nouveau:imbuement": 13,
+      "ars_nouveau:prestidigitation": 1,
+      "ars_nouveau:reactive_enchantment": 1,
+      "ars_nouveau:scry_ritual": 10,
+      "ars_nouveau:spell_write": 1,
+      "ars_nouveau:summon_ritual": 1,
+      "avaritia:compressor_recipe": 29,
+      "avaritia:crafting_table_recipe": 113,
+      "avaritia:extreme_smithing_recipe": 9,
+      "bigreactors:fluidizer": 20,
+      "bigreactors:reprocessor": 10,
+      "chipped:workbench": 14,
+      "create:compacting": 76,
+      "create:crushing": 165,
+      "create:cutting": 839,
+      "create:deploying": 478,
+      "create:emptying": 26,
+      "create:filling": 161,
+      "create:haunting": 141,
+      "create:item_application": 100,
+      "create:mechanical_crafting": 178,
+      "create:milling": 125,
+      "create:mixing": 1303,
+      "create:pressing": 57,
+      "create:sandpaper_polishing": 786,
+      "create:sequenced_assembly": 123,
+      "create:splashing": 53,
+      "create_dragons_plus:ending": 7,
+      "create_dragons_plus:freezing": 4,
+      "create_enchantment_industry:grinding": 7,
+      "create_enchantment_industry:infusing": 1,
+      "create_new_age:energising": 6,
+      "createaddition:charging": 53,
+      "createaddition:liquid_burning": 10,
+      "createaddition:rolling": 16,
+      "createdieselgenerators:basin_fermenting": 6,
+      "createdieselgenerators:bulk_fermenting": 6,
+      "createdieselgenerators:casting": 2,
+      "createdieselgenerators:compression_molding": 7,
+      "createdieselgenerators:distillation": 2,
+      "createdieselgenerators:hammering": 12,
+      "createdieselgenerators:wire_cutting": 12,
+      "draconicevolution:fusion_crafting": 42,
+      "enderio:alloy_smelting": 460,
+      "enderio:enchanting": 36,
+      "enderio:fire_crafting": 2,
+      "enderio:painting": 28,
+      "enderio:sag_milling": 86,
+      "enderio:slicing": 5,
+      "enderio:soul_binding": 25,
+      "enderio:tank": 21,
+      "enderio:vat_fermenting": 10,
+      "enderio:weather_change": 3,
+      "evilcraft:blood_infuser": 36,
+      "evilcraft:environmental_accumulator": 7,
+      "extended_industrialization:alloy_smelter": 18,
+      "extended_industrialization:bending_machine": 22,
+      "extended_industrialization:canning_machine": 4,
+      "extended_industrialization:composter": 1,
+      "extendedae:circuit_cutter": 8,
+      "extendedae:crystal_assembler": 35,
+      "extendedae:crystal_fixer": 6,
+      "farmersdelight:cooking": 75,
+      "farmersdelight:cutting": 264,
+      "forbidden_arcanus:clibano_combustion": 16,
+      "framedblocks:frame": 204,
+      "functionalstorage:custom_compacting": 6,
+      "garnished:black_dye_blowing": 19,
+      "garnished:blue_dye_blowing": 18,
+      "garnished:brown_dye_blowing": 19,
+      "garnished:cyan_dye_blowing": 18,
+      "garnished:freezing": 35,
+      "garnished:gray_dye_blowing": 18,
+      "garnished:green_dye_blowing": 19,
+      "garnished:light_blue_dye_blowing": 18,
+      "garnished:light_gray_dye_blowing": 18,
+      "garnished:lime_dye_blowing": 19,
+      "garnished:magenta_dye_blowing": 18,
+      "garnished:orange_dye_blowing": 18,
+      "garnished:pink_dye_blowing": 18,
+      "garnished:purple_dye_blowing": 18,
+      "garnished:red_dye_blowing": 19,
+      "garnished:white_dye_blowing": 18,
+      "garnished:yellow_dye_blowing": 18,
+      "herbalbrews:cauldron_brewing": 1,
+      "herbalbrews:kettle_brewing": 9,
+      "immersiveengineering:alloy": 16,
+      "immersiveengineering:arc_furnace": 75,
+      "immersiveengineering:blast_furnace": 2,
+      "immersiveengineering:blast_furnace_fuel": 4,
+      "immersiveengineering:blueprint": 61,
+      "immersiveengineering:bottling_machine": 29,
+      "immersiveengineering:cloche": 48,
+      "immersiveengineering:coke_oven": 3,
+      "immersiveengineering:crusher": 98,
+      "immersiveengineering:fermenter": 9,
+      "immersiveengineering:fertilizer": 5,
+      "immersiveengineering:generator_fuel": 3,
+      "immersiveengineering:metal_press": 50,
+      "immersiveengineering:mineral_mix": 25,
+      "immersiveengineering:mixer": 4,
+      "immersiveengineering:refinery": 4,
+      "immersiveengineering:sawmill": 74,
+      "immersiveengineering:squeezer": 9,
+      "immersiveengineering:thermoelectric_source": 6,
+      "immersiveengineering:windmill_biome": 1,
+      "industrialforegoing:crusher": 3,
+      "industrialforegoing:dissolution_chamber": 48,
+      "industrialforegoing:fluid_extractor": 9,
+      "industrialforegoing:laser_drill_fluid": 3,
+      "industrialforegoing:laser_drill_ore": 25,
+      "industrialforegoing:stonework_generate": 6,
+      "integrateddynamics:drying_basin": 29,
+      "integrateddynamics:mechanical_drying_basin": 31,
+      "integrateddynamics:mechanical_squeezer": 78,
+      "integrateddynamics:squeezer": 74,
+      "irons_spellbooks:alchemist_cauldron_brew": 15,
+      "irons_spellbooks:alchemist_cauldron_empty": 16,
+      "irons_spellbooks:alchemist_cauldron_fill": 16,
+      "meadow:cheese": 7,
+      "meadow:cooking": 19,
+      "meadow:felting": 7,
+      "meadow:woodcutting": 116,
+      "mekanism:activating": 2,
+      "mekanism:centrifuging": 2,
+      "mekanism:chemical_conversion": 24,
+      "mekanism:chemical_infusing": 5,
+      "mekanism:combining": 82,
+      "mekanism:compressing": 2,
+      "mekanism:crushing": 233,
+      "mekanism:crystallizing": 10,
+      "mekanism:dissolution": 23,
+      "mekanism:energy_conversion": 2,
+      "mekanism:enriching": 215,
+      "mekanism:evaporating": 2,
+      "mekanism:injecting": 91,
+      "mekanism:metallurgic_infusing": 35,
+      "mekanism:nucleosynthesizing": 21,
+      "mekanism:oxidizing": 29,
+      "mekanism:painting": 464,
+      "mekanism:pigment_extracting": 394,
+      "mekanism:pigment_mixing": 16,
+      "mekanism:purifying": 28,
+      "mekanism:reaction": 14,
+      "mekanism:rotary": 20,
+      "mekanism:sawing": 136,
+      "mekanism:separating": 3,
+      "mekanism:washing": 7,
+      "minecraft:blasting": 195,
+      "minecraft:campfire_cooking": 48,
+      "minecraft:crafting": 27424,
+      "minecraft:smelting": 403,
+      "minecraft:smithing": 228,
+      "minecraft:smoking": 54,
+      "minecraft:stonecutting": 5865,
+      "modern_industrialization:assembler": 396,
+      "modern_industrialization:blast_furnace": 44,
+      "modern_industrialization:centrifuge": 22,
+      "modern_industrialization:chemical_reactor": 153,
+      "modern_industrialization:coke_oven": 2,
+      "modern_industrialization:compressor": 93,
+      "modern_industrialization:cutting_machine": 113,
+      "modern_industrialization:distillation_tower": 5,
+      "modern_industrialization:distillery": 25,
+      "modern_industrialization:electrolyzer": 13,
+      "modern_industrialization:forge_hammer": 181,
+      "modern_industrialization:fusion_reactor": 4,
+      "modern_industrialization:heat_exchanger": 20,
+      "modern_industrialization:implosion_compressor": 10,
+      "modern_industrialization:macerator": 328,
+      "modern_industrialization:mixer": 444,
+      "modern_industrialization:oil_drilling_rig": 3,
+      "modern_industrialization:packer": 309,
+      "modern_industrialization:polarizer": 3,
+      "modern_industrialization:pressurizer": 9,
+      "modern_industrialization:quarry": 8,
+      "modern_industrialization:unpacker": 202,
+      "modern_industrialization:vacuum_freezer": 14,
+      "modern_industrialization:wiremill": 13,
+      "mysticalagriculture:awakening": 20,
+      "mysticalagriculture:enchanter": 42,
+      "mysticalagriculture:infusion": 169,
+      "mysticalagriculture:reprocessor": 114,
+      "mysticalagriculture:soul_extraction": 36,
+      "mysticalagriculture:soulium_spawner": 22,
+      "naturalist:net": 2,
+      "neovitae:alchemytable": 134,
+      "neovitae:ara_vitae_recipe": 31,
+      "neovitae:array": 48,
+      "neovitae:athanor": 118,
+      "neovitae:flask": 113,
+      "neovitae:hellfire_forge": 90,
+      "neovitae:meteor": 6,
+      "neovitae:sentient_downgrade": 11,
+      "occultism:crushing": 158,
+      "occultism:crystallize": 37,
+      "occultism:miner": 122,
+      "occultism:ritual": 158,
+      "occultism:spirit_fire": 28,
+      "occultism:spirit_trade": 14,
+      "oritech:assembler": 28,
+      "oritech:atomic_forge": 20,
+      "oritech:augment_data": 29,
+      "oritech:bio_generator": 7,
+      "oritech:centrifuge": 16,
+      "oritech:centrifuge_fluid": 49,
+      "oritech:cooler": 4,
+      "oritech:deep_drill": 11,
+      "oritech:foundry": 30,
+      "oritech:fuel_generator": 11,
+      "oritech:grinder": 108,
+      "oritech:laser": 3,
+      "oritech:lava_generator": 2,
+      "oritech:particle_collision": 11,
+      "oritech:pulverizer": 115,
+      "oritech:reactor": 4,
+      "oritech:refinery": 21,
+      "oritech:steam_engine": 1,
+      "pneumaticcraft:amadron": 12,
+      "pneumaticcraft:assembly_drill": 4,
+      "pneumaticcraft:assembly_laser": 4,
+      "pneumaticcraft:explosion_crafting": 3,
+      "pneumaticcraft:fluid_mixer": 2,
+      "pneumaticcraft:fuel_quality": 7,
+      "pneumaticcraft:heat_frame_cooling": 3,
+      "pneumaticcraft:heat_properties": 19,
+      "pneumaticcraft:pressure_chamber": 18,
+      "pneumaticcraft:refinery": 3,
+      "pneumaticcraft:thermo_plant": 24,
+      "powah:energizing": 22,
+      "productivebees:advanced_beehive": 160,
+      "productivebees:bee_breeding": 53,
+      "productivebees:bee_conversion": 48,
+      "productivebees:bee_fishing": 4,
+      "productivebees:bee_nbt_changer": 4,
+      "productivebees:bee_spawning": 35,
+      "productivebees:block_conversion": 13,
+      "productivebees:bottler": 7,
+      "productivebees:centrifuge": 148,
+      "productivebees:item_conversion": 1,
+      "replication:matter_value": 223,
+      "sfm:printing_press": 4,
+      "silentgear:alloy_making/gem": 1,
+      "silentgear:alloy_making/metal": 5,
+      "silentgear:pressing": 1,
+      "silentgear:salvaging": 88,
+      "silentgear:tool_action": 9,
+      "sliceanddice:cutting": 264,
+      "tfmg:casting": 5,
+      "tfmg:coking": 2,
+      "tfmg:distillation": 6,
+      "tfmg:hot_blast": 1,
+      "tfmg:industrial_blasting": 4,
+      "tfmg:polarizing": 1,
+      "tfmg:vat": 26,
+      "tfmg:winding": 3,
+      "vinery:apple_fermenting": 2,
+      "vinery:apple_mashing": 2,
+      "vinery:wine_fermentation": 26
+    },
+    "by_namespace": {
+      "actuallyadditions": 521,
+      "advanced_ae": 90,
+      "advancedperipherals": 34,
+      "ae2": 511,
+      "aeroclaims": 1,
+      "aeronautics": 45,
+      "alexsmobs": 84,
+      "almostunified": 82,
+      "amendments": 2,
+      "another_furniture": 234,
+      "apotheosis": 136,
+      "apothic_enchanting": 59,
+      "ars_nouveau": 709,
+      "artifacts": 3,
+      "avaritia": 119,
+      "beautify": 54,
+      "bigreactors": 138,
+      "chipped": 13,
+      "chisel": 1,
+      "cluttered": 943,
+      "computercraft": 75,
+      "constructionstick": 35,
+      "copycats": 68,
+      "create": 2326,
+      "create_connected": 152,
+      "create_dragons_plus": 1090,
+      "create_enchantment_industry": 45,
+      "create_high_seas": 10,
+      "create_jetpack": 4,
+      "create_new_age": 55,
+      "create_power_loader": 2,
+      "create_sa": 92,
+      "create_submarine": 38,
+      "createaddition": 134,
+      "createdeco": 1567,
+      "createdieselgenerators": 130,
+      "dndecor": 821,
+      "draconicevolution": 179,
+      "enderio": 1645,
+      "everycomp": 8243,
+      "evilcraft": 180,
+      "explorerscompass": 2,
+      "extended_industrialization": 249,
+      "extendedae": 98,
+      "factory_blocks": 51,
+      "farmersdelight": 332,
+      "forbidden_arcanus": 188,
+      "framedblocks": 460,
+      "ftbquests": 7,
+      "functionalstorage": 76,
+      "garnished": 1985,
+      "handcrafted": 285,
+      "herbalbrews": 33,
+      "hostilenetworks": 30,
+      "immersiveengineering": 1125,
+      "industrialforegoing": 196,
+      "integratedcrafting": 4,
+      "integrateddynamics": 296,
+      "integratedterminals": 8,
+      "integratedtunnels": 21,
+      "irons_lib": 2,
+      "irons_spellbooks": 261,
+      "mahoutsukai": 33,
+      "mcwbridges": 254,
+      "mcwdoors": 257,
+      "mcwfences": 222,
+      "mcwfurnitures": 654,
+      "mcwlights": 140,
+      "mcwpaths": 315,
+      "mcwroofs": 607,
+      "mcwstairs": 224,
+      "mcwtrpdoors": 191,
+      "mcwwindows": 317,
+      "meadow": 318,
+      "mekanism": 1600,
+      "mekanismadditions": 1114,
+      "mekanismgenerators": 35,
+      "mekanismtools": 87,
+      "minecraft": 1549,
+      "modern_industrialization": 3133,
+      "modularrouters": 58,
+      "mysticalagradditions": 59,
+      "mysticalagriculture": 943,
+      "naturalist": 157,
+      "naturescompass": 2,
+      "neovitae": 850,
+      "occultism": 742,
+      "offroad": 7,
+      "oritech": 806,
+      "patchouli": 1,
+      "pipez": 17,
+      "pneumaticcraft": 415,
+      "powah": 171,
+      "productivebees": 832,
+      "productivelib": 17,
+      "projecte": 148,
+      "railways": 2580,
+      "rechiseled": 241,
+      "rechiseledcreate": 1,
+      "refinedstorage": 420,
+      "refinedstorage_mekanism_integration": 22,
+      "refinedstorage_quartz_arsenal": 1,
+      "regions_unexplored": 620,
+      "relics": 5,
+      "replication": 239,
+      "rftoolsbase": 12,
+      "rftoolsbuilder": 42,
+      "securitycraft": 846,
+      "sfm": 17,
+      "silentgear": 581,
+      "simulated": 88,
+      "sliceanddice": 345,
+      "sophisticatedbackpacks": 86,
+      "sophisticatedcore": 4,
+      "sophisticatedstorage": 343,
+      "supplementaries": 347,
+      "tfmg": 638,
+      "vinery": 147,
+      "waystones": 53,
+      "xnet": 37
+    }
+  },
+  "material_tags_summary": {
+    "c:dusts/aluminum": {
+      "count": 2,
+      "preferred_first": "immersiveengineering:dust_aluminum",
+      "items": [
+        "immersiveengineering:dust_aluminum",
+        "modern_industrialization:aluminum_dust"
+      ]
+    },
+    "c:dusts/amethyst": {
+      "count": 2,
+      "preferred_first": "neovitae:amethyst_dust",
+      "items": [
+        "neovitae:amethyst_dust",
+        "occultism:amethyst_dust"
+      ]
+    },
+    "c:dusts/bauxite": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:bauxite_dust",
+      "items": [
+        "modern_industrialization:bauxite_dust",
+        "tfmg:bauxite_powder"
+      ]
+    },
+    "c:dusts/bronze": {
+      "count": 2,
+      "preferred_first": "mekanism:dust_bronze",
+      "items": [
+        "mekanism:dust_bronze",
+        "modern_industrialization:bronze_dust"
+      ]
+    },
+    "c:dusts/coal": {
+      "count": 5,
+      "preferred_first": "enderio:powdered_coal",
+      "items": [
+        "enderio:powdered_coal",
+        "mekanism:dust_coal",
+        "modern_industrialization:coal_dust",
+        "neovitae:coal_dust",
+        "oritech:coal_dust"
+      ]
+    },
+    "c:dusts/coal_coke": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:dust_coke",
+      "items": [
+        "immersiveengineering:dust_coke",
+        "modern_industrialization:coke_dust",
+        "tfmg:coal_coke_dust"
+      ]
+    },
+    "c:dusts/copper": {
+      "count": 7,
+      "preferred_first": "enderio:powdered_copper",
+      "items": [
+        "enderio:powdered_copper",
+        "immersiveengineering:dust_copper",
+        "mekanism:dust_copper",
+        "modern_industrialization:copper_dust",
+        "neovitae:copper_dust",
+        "occultism:copper_dust",
+        "oritech:copper_dust"
+      ]
+    },
+    "c:dusts/diamond": {
+      "count": 4,
+      "preferred_first": "createaddition:diamond_grit",
+      "items": [
+        "createaddition:diamond_grit",
+        "mekanism:dust_diamond",
+        "modern_industrialization:diamond_dust",
+        "neovitae:diamond_dust"
+      ]
+    },
+    "c:dusts/electrum": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:dust_electrum",
+      "items": [
+        "immersiveengineering:dust_electrum",
+        "modern_industrialization:electrum_dust",
+        "oritech:electrum_dust"
+      ]
+    },
+    "c:dusts/emerald": {
+      "count": 4,
+      "preferred_first": "mekanism:dust_emerald",
+      "items": [
+        "mekanism:dust_emerald",
+        "modern_industrialization:emerald_dust",
+        "neovitae:emerald_dust",
+        "occultism:emerald_dust"
+      ]
+    },
+    "c:dusts/ender_pearl": {
+      "count": 3,
+      "preferred_first": "ae2:ender_dust",
+      "items": [
+        "ae2:ender_dust",
+        "enderio:powdered_ender_pearl",
+        "garnished:crushed_ender_pearl"
+      ]
+    },
+    "c:dusts/gold": {
+      "count": 7,
+      "preferred_first": "enderio:powdered_gold",
+      "items": [
+        "enderio:powdered_gold",
+        "immersiveengineering:dust_gold",
+        "mekanism:dust_gold",
+        "modern_industrialization:gold_dust",
+        "neovitae:gold_dust",
+        "occultism:gold_dust",
+        "oritech:gold_dust"
+      ]
+    },
+    "c:dusts/iron": {
+      "count": 7,
+      "preferred_first": "enderio:powdered_iron",
+      "items": [
+        "enderio:powdered_iron",
+        "immersiveengineering:dust_iron",
+        "mekanism:dust_iron",
+        "modern_industrialization:iron_dust",
+        "neovitae:iron_dust",
+        "occultism:iron_dust",
+        "oritech:iron_dust"
+      ]
+    },
+    "c:dusts/lapis": {
+      "count": 5,
+      "preferred_first": "enderio:powdered_lapis_lazuli",
+      "items": [
+        "enderio:powdered_lapis_lazuli",
+        "mekanism:dust_lapis_lazuli",
+        "modern_industrialization:lapis_dust",
+        "neovitae:lapis_dust",
+        "occultism:lapis_dust"
+      ]
+    },
+    "c:dusts/lead": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:dust_lead",
+      "items": [
+        "immersiveengineering:dust_lead",
+        "mekanism:dust_lead",
+        "modern_industrialization:lead_dust"
+      ]
+    },
+    "c:dusts/netherite": {
+      "count": 3,
+      "preferred_first": "extended_industrialization:netherite_dust",
+      "items": [
+        "extended_industrialization:netherite_dust",
+        "mekanism:dust_netherite",
+        "occultism:netherite_dust"
+      ]
+    },
+    "c:dusts/netherite_scrap": {
+      "count": 2,
+      "preferred_first": "neovitae:netherite_scrap_dust",
+      "items": [
+        "neovitae:netherite_scrap_dust",
+        "occultism:netherite_scrap_dust"
+      ]
+    },
+    "c:dusts/nickel": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:dust_nickel",
+      "items": [
+        "immersiveengineering:dust_nickel",
+        "modern_industrialization:nickel_dust",
+        "oritech:nickel_dust"
+      ]
+    },
+    "c:dusts/obsidian": {
+      "count": 4,
+      "preferred_first": "create:powdered_obsidian",
+      "items": [
+        "create:powdered_obsidian",
+        "enderio:powdered_obsidian",
+        "mekanism:dust_obsidian",
+        "occultism:obsidian_dust"
+      ]
+    },
+    "c:dusts/platinum": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:platinum_dust",
+      "items": [
+        "modern_industrialization:platinum_dust",
+        "oritech:platinum_dust"
+      ]
+    },
+    "c:dusts/plutonium": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:plutonium_dust",
+      "items": [
+        "modern_industrialization:plutonium_dust",
+        "oritech:plutonium_dust"
+      ]
+    },
+    "c:dusts/quartz": {
+      "count": 5,
+      "preferred_first": "enderio:powdered_quartz",
+      "items": [
+        "enderio:powdered_quartz",
+        "mekanism:dust_quartz",
+        "modern_industrialization:quartz_dust",
+        "neovitae:quartz_dust",
+        "oritech:quartz_dust"
+      ]
+    },
+    "c:dusts/salt": {
+      "count": 2,
+      "preferred_first": "mekanism:salt",
+      "items": [
+        "mekanism:salt",
+        "modern_industrialization:salt_dust"
+      ]
+    },
+    "c:dusts/saltpeter": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:dust_saltpeter",
+      "items": [
+        "immersiveengineering:dust_saltpeter",
+        "neovitae:saltpeter",
+        "tfmg:nitrate_dust"
+      ]
+    },
+    "c:dusts/silver": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:dust_silver",
+      "items": [
+        "immersiveengineering:dust_silver",
+        "modern_industrialization:silver_dust",
+        "occultism:silver_dust"
+      ]
+    },
+    "c:dusts/steel": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:dust_steel",
+      "items": [
+        "immersiveengineering:dust_steel",
+        "mekanism:dust_steel",
+        "modern_industrialization:steel_dust",
+        "oritech:steel_dust"
+      ]
+    },
+    "c:dusts/sulfur": {
+      "count": 5,
+      "preferred_first": "immersiveengineering:dust_sulfur",
+      "items": [
+        "immersiveengineering:dust_sulfur",
+        "mekanism:dust_sulfur",
+        "modern_industrialization:sulfur_dust",
+        "neovitae:sulfur",
+        "tfmg:sulfur_dust"
+      ]
+    },
+    "c:dusts/tin": {
+      "count": 3,
+      "preferred_first": "enderio:powdered_tin",
+      "items": [
+        "enderio:powdered_tin",
+        "mekanism:dust_tin",
+        "modern_industrialization:tin_dust"
+      ]
+    },
+    "c:dusts/uranium": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:dust_uranium",
+      "items": [
+        "immersiveengineering:dust_uranium",
+        "mekanism:dust_uranium",
+        "modern_industrialization:uranium_dust",
+        "oritech:uranium_dust"
+      ]
+    },
+    "c:dusts/wood": {
+      "count": 3,
+      "preferred_first": "createdieselgenerators:wood_chip",
+      "items": [
+        "createdieselgenerators:wood_chip",
+        "immersiveengineering:dust_wood",
+        "mekanism:sawdust"
+      ]
+    },
+    "c:gears/gold": {
+      "count": 2,
+      "preferred_first": "industrialforegoing:gold_gear",
+      "items": [
+        "industrialforegoing:gold_gear",
+        "modern_industrialization:gold_gear"
+      ]
+    },
+    "c:gears/iron": {
+      "count": 3,
+      "preferred_first": "enderio:iron_gear",
+      "items": [
+        "enderio:iron_gear",
+        "industrialforegoing:iron_gear",
+        "modern_industrialization:iron_gear"
+      ]
+    },
+    "c:gems/certus_quartz": {
+      "count": 2,
+      "preferred_first": "ae2:certus_quartz_crystal",
+      "items": [
+        "ae2:certus_quartz_crystal",
+        "ae2:charged_certus_quartz_crystal"
+      ]
+    },
+    "c:ingots/aluminum": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:ingot_aluminum",
+      "items": [
+        "immersiveengineering:ingot_aluminum",
+        "modern_industrialization:aluminum_ingot",
+        "tfmg:aluminum_ingot"
+      ]
+    },
+    "c:ingots/bronze": {
+      "count": 3,
+      "preferred_first": "mekanism:ingot_bronze",
+      "items": [
+        "mekanism:ingot_bronze",
+        "modern_industrialization:bronze_ingot",
+        "silentgear:bronze_ingot"
+      ]
+    },
+    "c:ingots/constantan": {
+      "count": 2,
+      "preferred_first": "immersiveengineering:ingot_constantan",
+      "items": [
+        "immersiveengineering:ingot_constantan",
+        "tfmg:constantan_ingot"
+      ]
+    },
+    "c:ingots/electrum": {
+      "count": 4,
+      "preferred_first": "createaddition:electrum_ingot",
+      "items": [
+        "createaddition:electrum_ingot",
+        "immersiveengineering:ingot_electrum",
+        "modern_industrialization:electrum_ingot",
+        "oritech:electrum_ingot"
+      ]
+    },
+    "c:ingots/lead": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:ingot_lead",
+      "items": [
+        "immersiveengineering:ingot_lead",
+        "mekanism:ingot_lead",
+        "modern_industrialization:lead_ingot",
+        "tfmg:lead_ingot"
+      ]
+    },
+    "c:ingots/nickel": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:ingot_nickel",
+      "items": [
+        "immersiveengineering:ingot_nickel",
+        "modern_industrialization:nickel_ingot",
+        "oritech:nickel_ingot",
+        "tfmg:nickel_ingot"
+      ]
+    },
+    "c:ingots/platinum": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:platinum_ingot",
+      "items": [
+        "modern_industrialization:platinum_ingot",
+        "oritech:platinum_ingot"
+      ]
+    },
+    "c:ingots/plutonium": {
+      "count": 2,
+      "preferred_first": "bigreactors:blutonium_ingot",
+      "items": [
+        "bigreactors:blutonium_ingot",
+        "modern_industrialization:plutonium_ingot"
+      ]
+    },
+    "c:ingots/silicon": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:silicon_ingot",
+      "items": [
+        "modern_industrialization:silicon_ingot",
+        "tfmg:silicon_ingot"
+      ]
+    },
+    "c:ingots/silver": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:ingot_silver",
+      "items": [
+        "immersiveengineering:ingot_silver",
+        "modern_industrialization:silver_ingot",
+        "occultism:silver_ingot"
+      ]
+    },
+    "c:ingots/steel": {
+      "count": 6,
+      "preferred_first": "immersiveengineering:ingot_steel",
+      "items": [
+        "immersiveengineering:ingot_steel",
+        "mekanism:ingot_steel",
+        "modern_industrialization:steel_ingot",
+        "oritech:biosteel_ingot",
+        "oritech:steel_ingot",
+        "tfmg:steel_ingot"
+      ]
+    },
+    "c:ingots/tin": {
+      "count": 2,
+      "preferred_first": "mekanism:ingot_tin",
+      "items": [
+        "mekanism:ingot_tin",
+        "modern_industrialization:tin_ingot"
+      ]
+    },
+    "c:ingots/uranium": {
+      "count": 4,
+      "preferred_first": "bigreactors:yellorium_ingot",
+      "items": [
+        "bigreactors:yellorium_ingot",
+        "immersiveengineering:ingot_uranium",
+        "mekanism:ingot_uranium",
+        "modern_industrialization:uranium_ingot"
+      ]
+    },
+    "c:nuggets/aluminum": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:nugget_aluminum",
+      "items": [
+        "immersiveengineering:nugget_aluminum",
+        "modern_industrialization:aluminum_nugget",
+        "tfmg:aluminum_nugget"
+      ]
+    },
+    "c:nuggets/bronze": {
+      "count": 2,
+      "preferred_first": "mekanism:nugget_bronze",
+      "items": [
+        "mekanism:nugget_bronze",
+        "modern_industrialization:bronze_nugget"
+      ]
+    },
+    "c:nuggets/constantan": {
+      "count": 2,
+      "preferred_first": "immersiveengineering:nugget_constantan",
+      "items": [
+        "immersiveengineering:nugget_constantan",
+        "tfmg:constantan_nugget"
+      ]
+    },
+    "c:nuggets/copper": {
+      "count": 5,
+      "preferred_first": "create:copper_nugget",
+      "items": [
+        "create:copper_nugget",
+        "immersiveengineering:nugget_copper",
+        "modern_industrialization:copper_nugget",
+        "oritech:copper_nugget",
+        "pneumaticcraft:copper_nugget"
+      ]
+    },
+    "c:nuggets/electrum": {
+      "count": 3,
+      "preferred_first": "createaddition:electrum_nugget",
+      "items": [
+        "createaddition:electrum_nugget",
+        "immersiveengineering:nugget_electrum",
+        "modern_industrialization:electrum_nugget"
+      ]
+    },
+    "c:nuggets/lead": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:nugget_lead",
+      "items": [
+        "immersiveengineering:nugget_lead",
+        "mekanism:nugget_lead",
+        "modern_industrialization:lead_nugget",
+        "tfmg:lead_nugget"
+      ]
+    },
+    "c:nuggets/netherite": {
+      "count": 2,
+      "preferred_first": "createdeco:netherite_nugget",
+      "items": [
+        "createdeco:netherite_nugget",
+        "immersiveengineering:nugget_netherite"
+      ]
+    },
+    "c:nuggets/nickel": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:nugget_nickel",
+      "items": [
+        "immersiveengineering:nugget_nickel",
+        "modern_industrialization:nickel_nugget",
+        "oritech:nickel_nugget",
+        "tfmg:nickel_nugget"
+      ]
+    },
+    "c:nuggets/platinum": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:platinum_nugget",
+      "items": [
+        "modern_industrialization:platinum_nugget",
+        "oritech:platinum_nugget"
+      ]
+    },
+    "c:nuggets/silver": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:nugget_silver",
+      "items": [
+        "immersiveengineering:nugget_silver",
+        "modern_industrialization:silver_nugget",
+        "occultism:silver_nugget"
+      ]
+    },
+    "c:nuggets/steel": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:nugget_steel",
+      "items": [
+        "immersiveengineering:nugget_steel",
+        "mekanism:nugget_steel",
+        "modern_industrialization:steel_nugget",
+        "tfmg:steel_nugget"
+      ]
+    },
+    "c:nuggets/tin": {
+      "count": 2,
+      "preferred_first": "mekanism:nugget_tin",
+      "items": [
+        "mekanism:nugget_tin",
+        "modern_industrialization:tin_nugget"
+      ]
+    },
+    "c:nuggets/uranium": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:nugget_uranium",
+      "items": [
+        "immersiveengineering:nugget_uranium",
+        "mekanism:nugget_uranium",
+        "modern_industrialization:uranium_nugget"
+      ]
+    },
+    "c:ores/aluminum": {
+      "count": 2,
+      "preferred_first": "immersiveengineering:deepslate_ore_aluminum",
+      "items": [
+        "immersiveengineering:deepslate_ore_aluminum",
+        "immersiveengineering:ore_aluminum"
+      ]
+    },
+    "c:ores/antimony": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:antimony_ore",
+      "items": [
+        "modern_industrialization:antimony_ore",
+        "modern_industrialization:deepslate_antimony_ore"
+      ]
+    },
+    "c:ores/arcane_crystal": {
+      "count": 2,
+      "preferred_first": "forbidden_arcanus:arcane_crystal_ore",
+      "items": [
+        "forbidden_arcanus:arcane_crystal_ore",
+        "forbidden_arcanus:deepslate_arcane_crystal_ore"
+      ]
+    },
+    "c:ores/bauxite": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:bauxite_ore",
+      "items": [
+        "modern_industrialization:bauxite_ore",
+        "modern_industrialization:deepslate_bauxite_ore"
+      ]
+    },
+    "c:ores/bort": {
+      "count": 2,
+      "preferred_first": "silentgear:bort_ore",
+      "items": [
+        "silentgear:bort_ore",
+        "silentgear:deepslate_bort_ore"
+      ]
+    },
+    "c:ores/coal": {
+      "count": 3,
+      "preferred_first": "meadow:alpine_coal_ore",
+      "items": [
+        "meadow:alpine_coal_ore",
+        "minecraft:coal_ore",
+        "minecraft:deepslate_coal_ore"
+      ]
+    },
+    "c:ores/copper": {
+      "count": 3,
+      "preferred_first": "meadow:alpine_copper_ore",
+      "items": [
+        "meadow:alpine_copper_ore",
+        "minecraft:copper_ore",
+        "minecraft:deepslate_copper_ore"
+      ]
+    },
+    "c:ores/crimson_iron": {
+      "count": 2,
+      "preferred_first": "silentgear:blackstone_crimson_iron_ore",
+      "items": [
+        "silentgear:blackstone_crimson_iron_ore",
+        "silentgear:crimson_iron_ore"
+      ]
+    },
+    "c:ores/dark_gem": {
+      "count": 2,
+      "preferred_first": "evilcraft:dark_ore",
+      "items": [
+        "evilcraft:dark_ore",
+        "evilcraft:dark_ore_deepslate"
+      ]
+    },
+    "c:ores/diamond": {
+      "count": 3,
+      "preferred_first": "meadow:alpine_diamond_ore",
+      "items": [
+        "meadow:alpine_diamond_ore",
+        "minecraft:deepslate_diamond_ore",
+        "minecraft:diamond_ore"
+      ]
+    },
+    "c:ores/dimensional_shard": {
+      "count": 3,
+      "preferred_first": "rftoolsbase:dimensionalshard_end",
+      "items": [
+        "rftoolsbase:dimensionalshard_end",
+        "rftoolsbase:dimensionalshard_nether",
+        "rftoolsbase:dimensionalshard_overworld"
+      ]
+    },
+    "c:ores/draconium": {
+      "count": 4,
+      "preferred_first": "draconicevolution:deepslate_draconium_ore",
+      "items": [
+        "draconicevolution:deepslate_draconium_ore",
+        "draconicevolution:end_draconium_ore",
+        "draconicevolution:nether_draconium_ore",
+        "draconicevolution:overworld_draconium_ore"
+      ]
+    },
+    "c:ores/emerald": {
+      "count": 3,
+      "preferred_first": "meadow:alpine_emerald_ore",
+      "items": [
+        "meadow:alpine_emerald_ore",
+        "minecraft:deepslate_emerald_ore",
+        "minecraft:emerald_ore"
+      ]
+    },
+    "c:ores/fluorite": {
+      "count": 2,
+      "preferred_first": "mekanism:deepslate_fluorite_ore",
+      "items": [
+        "mekanism:deepslate_fluorite_ore",
+        "mekanism:fluorite_ore"
+      ]
+    },
+    "c:ores/gold": {
+      "count": 4,
+      "preferred_first": "meadow:alpine_gold_ore",
+      "items": [
+        "meadow:alpine_gold_ore",
+        "minecraft:deepslate_gold_ore",
+        "minecraft:gold_ore",
+        "minecraft:nether_gold_ore"
+      ]
+    },
+    "c:ores/inferium": {
+      "count": 4,
+      "preferred_first": "mysticalagradditions:end_inferium_ore",
+      "items": [
+        "mysticalagradditions:end_inferium_ore",
+        "mysticalagradditions:nether_inferium_ore",
+        "mysticalagriculture:deepslate_inferium_ore",
+        "mysticalagriculture:inferium_ore"
+      ]
+    },
+    "c:ores/iron": {
+      "count": 3,
+      "preferred_first": "meadow:alpine_iron_ore",
+      "items": [
+        "meadow:alpine_iron_ore",
+        "minecraft:deepslate_iron_ore",
+        "minecraft:iron_ore"
+      ]
+    },
+    "c:ores/lapis": {
+      "count": 3,
+      "preferred_first": "meadow:alpine_lapis_ore",
+      "items": [
+        "meadow:alpine_lapis_ore",
+        "minecraft:deepslate_lapis_ore",
+        "minecraft:lapis_ore"
+      ]
+    },
+    "c:ores/lead": {
+      "count": 8,
+      "preferred_first": "immersiveengineering:deepslate_ore_lead",
+      "items": [
+        "immersiveengineering:deepslate_ore_lead",
+        "immersiveengineering:ore_lead",
+        "mekanism:deepslate_lead_ore",
+        "mekanism:lead_ore",
+        "modern_industrialization:deepslate_lead_ore",
+        "modern_industrialization:lead_ore",
+        "tfmg:deepslate_lead_ore",
+        "tfmg:lead_ore"
+      ]
+    },
+    "c:ores/lignite_coal": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:deepslate_lignite_coal_ore",
+      "items": [
+        "modern_industrialization:deepslate_lignite_coal_ore",
+        "modern_industrialization:lignite_coal_ore"
+      ]
+    },
+    "c:ores/lithium": {
+      "count": 2,
+      "preferred_first": "tfmg:deepslate_lithium_ore",
+      "items": [
+        "tfmg:deepslate_lithium_ore",
+        "tfmg:lithium_ore"
+      ]
+    },
+    "c:ores/mithril": {
+      "count": 2,
+      "preferred_first": "irons_spellbooks:deepslate_mithril_ore",
+      "items": [
+        "irons_spellbooks:deepslate_mithril_ore",
+        "irons_spellbooks:mithril_ore"
+      ]
+    },
+    "c:ores/monazite": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:deepslate_monazite_ore",
+      "items": [
+        "modern_industrialization:deepslate_monazite_ore",
+        "modern_industrialization:monazite_ore"
+      ]
+    },
+    "c:ores/nickel": {
+      "count": 8,
+      "preferred_first": "immersiveengineering:deepslate_ore_nickel",
+      "items": [
+        "immersiveengineering:deepslate_ore_nickel",
+        "immersiveengineering:ore_nickel",
+        "modern_industrialization:deepslate_nickel_ore",
+        "modern_industrialization:nickel_ore",
+        "oritech:deepslate_nickel_ore",
+        "oritech:nickel_ore",
+        "tfmg:deepslate_nickel_ore",
+        "tfmg:nickel_ore"
+      ]
+    },
+    "c:ores/osmium": {
+      "count": 2,
+      "preferred_first": "mekanism:deepslate_osmium_ore",
+      "items": [
+        "mekanism:deepslate_osmium_ore",
+        "mekanism:osmium_ore"
+      ]
+    },
+    "c:ores/platinum": {
+      "count": 3,
+      "preferred_first": "modern_industrialization:platinum_ore",
+      "items": [
+        "modern_industrialization:platinum_ore",
+        "oritech:deepslate_platinum_ore",
+        "oritech:endstone_platinum_ore"
+      ]
+    },
+    "c:ores/prosperity": {
+      "count": 4,
+      "preferred_first": "mysticalagradditions:end_prosperity_ore",
+      "items": [
+        "mysticalagradditions:end_prosperity_ore",
+        "mysticalagradditions:nether_prosperity_ore",
+        "mysticalagriculture:deepslate_prosperity_ore",
+        "mysticalagriculture:prosperity_ore"
+      ]
+    },
+    "c:ores/quartz": {
+      "count": 2,
+      "preferred_first": "minecraft:nether_quartz_ore",
+      "items": [
+        "minecraft:nether_quartz_ore",
+        "modern_industrialization:quartz_ore"
+      ]
+    },
+    "c:ores/redstone": {
+      "count": 4,
+      "preferred_first": "meadow:alpine_redstone_ore",
+      "items": [
+        "meadow:alpine_redstone_ore",
+        "minecraft:deepslate_redstone_ore",
+        "minecraft:redstone_ore",
+        "regions_unexplored:raw_redstone_block"
+      ]
+    },
+    "c:ores/runic": {
+      "count": 3,
+      "preferred_first": "forbidden_arcanus:runic_darkstone",
+      "items": [
+        "forbidden_arcanus:runic_darkstone",
+        "forbidden_arcanus:runic_deepslate",
+        "forbidden_arcanus:runic_stone"
+      ]
+    },
+    "c:ores/salt": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:deepslate_salt_ore",
+      "items": [
+        "modern_industrialization:deepslate_salt_ore",
+        "modern_industrialization:salt_ore"
+      ]
+    },
+    "c:ores/silver": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:deepslate_ore_silver",
+      "items": [
+        "immersiveengineering:deepslate_ore_silver",
+        "immersiveengineering:ore_silver",
+        "occultism:silver_ore",
+        "occultism:silver_ore_deepslate"
+      ]
+    },
+    "c:ores/tin": {
+      "count": 4,
+      "preferred_first": "mekanism:deepslate_tin_ore",
+      "items": [
+        "mekanism:deepslate_tin_ore",
+        "mekanism:tin_ore",
+        "modern_industrialization:deepslate_tin_ore",
+        "modern_industrialization:tin_ore"
+      ]
+    },
+    "c:ores/tungsten": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:deepslate_tungsten_ore",
+      "items": [
+        "modern_industrialization:deepslate_tungsten_ore",
+        "modern_industrialization:tungsten_ore"
+      ]
+    },
+    "c:ores/uraninite": {
+      "count": 6,
+      "preferred_first": "powah:deepslate_uraninite_ore",
+      "items": [
+        "powah:deepslate_uraninite_ore",
+        "powah:deepslate_uraninite_ore_dense",
+        "powah:deepslate_uraninite_ore_poor",
+        "powah:uraninite_ore",
+        "powah:uraninite_ore_dense",
+        "powah:uraninite_ore_poor"
+      ]
+    },
+    "c:ores/uraninite_dense": {
+      "count": 2,
+      "preferred_first": "powah:deepslate_uraninite_ore_dense",
+      "items": [
+        "powah:deepslate_uraninite_ore_dense",
+        "powah:uraninite_ore_dense"
+      ]
+    },
+    "c:ores/uraninite_poor": {
+      "count": 2,
+      "preferred_first": "powah:deepslate_uraninite_ore_poor",
+      "items": [
+        "powah:deepslate_uraninite_ore_poor",
+        "powah:uraninite_ore_poor"
+      ]
+    },
+    "c:ores/uraninite_regular": {
+      "count": 2,
+      "preferred_first": "powah:deepslate_uraninite_ore",
+      "items": [
+        "powah:deepslate_uraninite_ore",
+        "powah:uraninite_ore"
+      ]
+    },
+    "c:ores/uranium": {
+      "count": 9,
+      "preferred_first": "bigreactors:deepslate_yellorite_ore",
+      "items": [
+        "bigreactors:deepslate_yellorite_ore",
+        "bigreactors:yellorite_ore",
+        "immersiveengineering:deepslate_ore_uranium",
+        "immersiveengineering:ore_uranium",
+        "mekanism:deepslate_uranium_ore",
+        "mekanism:uranium_ore",
+        "modern_industrialization:deepslate_uranium_ore",
+        "modern_industrialization:uranium_ore",
+        "oritech:deepslate_uranium_ore"
+      ]
+    },
+    "c:ores/yellorite": {
+      "count": 2,
+      "preferred_first": "bigreactors:deepslate_yellorite_ore",
+      "items": [
+        "bigreactors:deepslate_yellorite_ore",
+        "bigreactors:yellorite_ore"
+      ]
+    },
+    "c:ores/zinc": {
+      "count": 2,
+      "preferred_first": "create:deepslate_zinc_ore",
+      "items": [
+        "create:deepslate_zinc_ore",
+        "create:zinc_ore"
+      ]
+    },
+    "c:plates/aluminum": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:plate_aluminum",
+      "items": [
+        "immersiveengineering:plate_aluminum",
+        "modern_industrialization:aluminum_plate",
+        "tfmg:aluminum_sheet"
+      ]
+    },
+    "c:plates/copper": {
+      "count": 3,
+      "preferred_first": "create:copper_sheet",
+      "items": [
+        "create:copper_sheet",
+        "immersiveengineering:plate_copper",
+        "modern_industrialization:copper_plate"
+      ]
+    },
+    "c:plates/electrum": {
+      "count": 3,
+      "preferred_first": "createaddition:electrum_sheet",
+      "items": [
+        "createaddition:electrum_sheet",
+        "immersiveengineering:plate_electrum",
+        "modern_industrialization:electrum_plate"
+      ]
+    },
+    "c:plates/gold": {
+      "count": 3,
+      "preferred_first": "create:golden_sheet",
+      "items": [
+        "create:golden_sheet",
+        "immersiveengineering:plate_gold",
+        "modern_industrialization:gold_plate"
+      ]
+    },
+    "c:plates/iron": {
+      "count": 3,
+      "preferred_first": "create:iron_sheet",
+      "items": [
+        "create:iron_sheet",
+        "immersiveengineering:plate_iron",
+        "modern_industrialization:iron_plate"
+      ]
+    },
+    "c:plates/lead": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:plate_lead",
+      "items": [
+        "immersiveengineering:plate_lead",
+        "modern_industrialization:lead_plate",
+        "tfmg:lead_sheet"
+      ]
+    },
+    "c:plates/nickel": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:plate_nickel",
+      "items": [
+        "immersiveengineering:plate_nickel",
+        "modern_industrialization:nickel_plate",
+        "tfmg:nickel_sheet"
+      ]
+    },
+    "c:plates/plastic": {
+      "count": 2,
+      "preferred_first": "immersiveengineering:plate_duroplast",
+      "items": [
+        "immersiveengineering:plate_duroplast",
+        "oritech:plastic_sheet"
+      ]
+    },
+    "c:plates/silver": {
+      "count": 2,
+      "preferred_first": "immersiveengineering:plate_silver",
+      "items": [
+        "immersiveengineering:plate_silver",
+        "modern_industrialization:silver_plate"
+      ]
+    },
+    "c:plates/steel": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:plate_steel",
+      "items": [
+        "immersiveengineering:plate_steel",
+        "modern_industrialization:steel_plate",
+        "tfmg:heavy_plate"
+      ]
+    },
+    "c:plates/zinc": {
+      "count": 2,
+      "preferred_first": "createaddition:zinc_sheet",
+      "items": [
+        "createaddition:zinc_sheet",
+        "createdeco:zinc_sheet"
+      ]
+    },
+    "c:raw_materials/dyes/black": {
+      "count": 2,
+      "preferred_first": "minecraft:ink_sac",
+      "items": [
+        "minecraft:ink_sac",
+        "minecraft:wither_rose"
+      ]
+    },
+    "c:raw_materials/dyes/blue": {
+      "count": 2,
+      "preferred_first": "minecraft:cornflower",
+      "items": [
+        "minecraft:cornflower",
+        "minecraft:lapis_lazuli"
+      ]
+    },
+    "c:raw_materials/dyes/light_gray": {
+      "count": 3,
+      "preferred_first": "minecraft:azure_bluet",
+      "items": [
+        "minecraft:azure_bluet",
+        "minecraft:oxeye_daisy",
+        "minecraft:white_tulip"
+      ]
+    },
+    "c:raw_materials/dyes/magenta": {
+      "count": 2,
+      "preferred_first": "minecraft:allium",
+      "items": [
+        "minecraft:allium",
+        "minecraft:lilac"
+      ]
+    },
+    "c:raw_materials/dyes/orange": {
+      "count": 2,
+      "preferred_first": "minecraft:orange_tulip",
+      "items": [
+        "minecraft:orange_tulip",
+        "minecraft:torchflower"
+      ]
+    },
+    "c:raw_materials/dyes/pink": {
+      "count": 3,
+      "preferred_first": "minecraft:peony",
+      "items": [
+        "minecraft:peony",
+        "minecraft:pink_petals",
+        "minecraft:pink_tulip"
+      ]
+    },
+    "c:raw_materials/dyes/red": {
+      "count": 3,
+      "preferred_first": "minecraft:poppy",
+      "items": [
+        "minecraft:poppy",
+        "minecraft:red_tulip",
+        "minecraft:rose_bush"
+      ]
+    },
+    "c:raw_materials/dyes/yellow": {
+      "count": 2,
+      "preferred_first": "minecraft:dandelion",
+      "items": [
+        "minecraft:dandelion",
+        "minecraft:sunflower"
+      ]
+    },
+    "c:raw_materials/lead": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:raw_lead",
+      "items": [
+        "immersiveengineering:raw_lead",
+        "mekanism:raw_lead",
+        "modern_industrialization:raw_lead",
+        "tfmg:raw_lead"
+      ]
+    },
+    "c:raw_materials/nickel": {
+      "count": 4,
+      "preferred_first": "immersiveengineering:raw_nickel",
+      "items": [
+        "immersiveengineering:raw_nickel",
+        "modern_industrialization:raw_nickel",
+        "oritech:raw_nickel",
+        "tfmg:raw_nickel"
+      ]
+    },
+    "c:raw_materials/platinum": {
+      "count": 2,
+      "preferred_first": "modern_industrialization:raw_platinum",
+      "items": [
+        "modern_industrialization:raw_platinum",
+        "oritech:raw_platinum"
+      ]
+    },
+    "c:raw_materials/silver": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:raw_silver",
+      "items": [
+        "immersiveengineering:raw_silver",
+        "modern_industrialization:raw_silver",
+        "occultism:raw_silver"
+      ]
+    },
+    "c:raw_materials/tin": {
+      "count": 2,
+      "preferred_first": "mekanism:raw_tin",
+      "items": [
+        "mekanism:raw_tin",
+        "modern_industrialization:raw_tin"
+      ]
+    },
+    "c:raw_materials/uranium": {
+      "count": 5,
+      "preferred_first": "bigreactors:raw_yellorium",
+      "items": [
+        "bigreactors:raw_yellorium",
+        "immersiveengineering:raw_uranium",
+        "mekanism:raw_uranium",
+        "modern_industrialization:raw_uranium",
+        "oritech:raw_uranium"
+      ]
+    },
+    "c:rods/all_metal": {
+      "count": 14,
+      "preferred_first": "createaddition:brass_rod",
+      "items": [
+        "createaddition:brass_rod",
+        "createaddition:copper_rod",
+        "createaddition:electrum_rod",
+        "createaddition:gold_rod",
+        "createaddition:iron_rod",
+        "immersiveengineering:stick_aluminum",
+        "immersiveengineering:stick_iron",
+        "immersiveengineering:stick_netherite",
+        "immersiveengineering:stick_steel",
+        "modern_industrialization:aluminum_rod",
+        "modern_industrialization:iron_rod",
+        "modern_industrialization:steel_rod",
+        "silentgear:iron_rod",
+        "tfmg:rebar"
+      ]
+    },
+    "c:rods/aluminum": {
+      "count": 2,
+      "preferred_first": "immersiveengineering:stick_aluminum",
+      "items": [
+        "immersiveengineering:stick_aluminum",
+        "modern_industrialization:aluminum_rod"
+      ]
+    },
+    "c:rods/copper": {
+      "count": 2,
+      "preferred_first": "createaddition:copper_rod",
+      "items": [
+        "createaddition:copper_rod",
+        "modern_industrialization:copper_rod"
+      ]
+    },
+    "c:rods/gold": {
+      "count": 2,
+      "preferred_first": "createaddition:gold_rod",
+      "items": [
+        "createaddition:gold_rod",
+        "modern_industrialization:gold_rod"
+      ]
+    },
+    "c:rods/iron": {
+      "count": 4,
+      "preferred_first": "createaddition:iron_rod",
+      "items": [
+        "createaddition:iron_rod",
+        "immersiveengineering:stick_iron",
+        "modern_industrialization:iron_rod",
+        "silentgear:iron_rod"
+      ]
+    },
+    "c:rods/steel": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:stick_steel",
+      "items": [
+        "immersiveengineering:stick_steel",
+        "modern_industrialization:steel_rod",
+        "tfmg:rebar"
+      ]
+    },
+    "c:rods/wooden": {
+      "count": 3,
+      "preferred_first": "immersiveengineering:stick_treated",
+      "items": [
+        "immersiveengineering:stick_treated",
+        "minecraft:stick",
+        "silentgear:netherwood_stick"
+      ]
+    },
+    "c:wires/all_metal": {
+      "count": 4,
+      "preferred_first": "createaddition:copper_wire",
+      "items": [
+        "createaddition:copper_wire",
+        "createaddition:electrum_wire",
+        "createaddition:gold_wire",
+        "createaddition:iron_wire"
+      ]
+    },
+    "c:wires/aluminum": {
+      "count": 2,
+      "preferred_first": "immersiveengineering:wire_aluminum",
+      "items": [
+        "immersiveengineering:wire_aluminum",
+        "tfmg:aluminum_wire"
+      ]
+    },
+    "c:wires/copper": {
+      "count": 3,
+      "preferred_first": "createaddition:copper_wire",
+      "items": [
+        "createaddition:copper_wire",
+        "immersiveengineering:wire_copper",
+        "tfmg:copper_wire"
+      ]
+    },
+    "c:wires/electrum": {
+      "count": 2,
+      "preferred_first": "createaddition:electrum_wire",
+      "items": [
+        "createaddition:electrum_wire",
+        "immersiveengineering:wire_electrum"
+      ]
+    }
+  },
+  "verified_smoke_blocks": {
+    "create": "create:adjustable_chain_gearshift",
+    "tfmg": "tfmg:cinder_block",
+    "createdieselgenerators": "createdieselgenerators:andesite_girder",
+    "createaddition": "createaddition:biomass_pellet_block",
+    "mekanism": "mekanism:block_raw_lead",
+    "modern_industrialization": "modern_industrialization:advanced_machine_hull",
+    "oritech": "oritech:biosteel_block",
+    "immersiveengineering": "immersiveengineering:advanced_blast_furnace",
+    "industrialforegoing": "industrialforegoing:biofuel_generator",
+    "pneumaticcraft": "pneumaticcraft:assembly_controller",
+    "enderio": "enderio:advanced_capacitor_bank",
+    "ae2": "ae2:cut_quartz_block",
+    "refinedstorage": "refinedstorage:black_controller",
+    "powah": "powah:energized_steel_block",
+    "bigreactors": "bigreactors:anglesite_ore",
+    "draconicevolution": "draconicevolution:awakened_draconium_block",
+    "projecte": "projecte:aeternalis_fuel_block",
+    "avaritia": "avaritia:blaze_cube_block",
+    "ars_nouveau": "ars_nouveau:mage_block",
+    "irons_spellbooks": "irons_spellbooks:inscription_table",
+    "occultism": "occultism:otherplanks_fence_gate",
+    "forbidden_arcanus": "forbidden_arcanus:darkstone_pedestal",
+    "evilcraft": "evilcraft:blood_chest",
+    "neovitae": "neovitae:liquified_experience_block",
+    "sophisticatedstorage": "sophisticatedstorage:chest",
+    "functionalstorage": "functionalstorage:compacting_drawer",
+    "framedblocks": "framedblocks:framed_adj_double_copycat_panel",
+    "mcwfurnitures": "mcwfurnitures:acacia_drawer",
+    "regions_unexplored": "regions_unexplored:blue_painted_planks",
+    "waystones": "waystones:black_portstone"
+  },
+  "mods_loaded": [
+    {
+      "modId": "actuallyadditions",
+      "name": "Actually Additions",
+      "version": "1.3.26"
+    },
+    {
+      "modId": "advanced_ae",
+      "name": "Advanced AE",
+      "version": "1.6.12-1.21.1"
+    },
+    {
+      "modId": "advancedperipherals",
+      "name": "Advanced Peripherals",
+      "version": "1.21.1-0.8.3a"
+    },
+    {
+      "modId": "ae2",
+      "name": "Applied Energistics 2",
+      "version": "19.2.20"
+    },
+    {
+      "modId": "ae2addonlib",
+      "name": "AE2AddonLib",
+      "version": "1.0.3-1.21.1"
+    },
+    {
+      "modId": "ae2wtlib_api",
+      "name": "AE2WTLib API",
+      "version": "19.2.5"
+    },
+    {
+      "modId": "aeroclaims",
+      "name": "Aeronautics Claims",
+      "version": "0.9.5"
+    },
+    {
+      "modId": "aeronautics",
+      "name": "Create Aeronautics",
+      "version": "1.3.3"
+    },
+    {
+      "modId": "aeronautics_bundled",
+      "name": "Create Aeronautics",
+      "version": "1.3.3"
+    },
+    {
+      "modId": "aeronauticscompat",
+      "name": "AeronauticsCompat",
+      "version": "1.1.3"
+    },
+    {
+      "modId": "alexsmobs",
+      "name": "Alex's Mobs",
+      "version": "1.22.17"
+    },
+    {
+      "modId": "almostunified",
+      "name": "AlmostUnified",
+      "version": "1.21.1-1.5.1"
+    },
+    {
+      "modId": "almostunified_ie",
+      "name": "Almost Unified Immersive Engineering",
+      "version": "1.21.1-1.0.1"
+    },
+    {
+      "modId": "amendments",
+      "name": "Amendments",
+      "version": "1.21-2.3.8"
+    },
+    {
+      "modId": "another_furniture",
+      "name": "Another Furniture",
+      "version": "4.0.3"
+    },
+    {
+      "modId": "apollib",
+      "name": "Apollib",
+      "version": "1.2.0"
+    },
+    {
+      "modId": "apotheosis",
+      "name": "Apotheosis",
+      "version": "8.9.1"
+    },
+    {
+      "modId": "apothic_attributes",
+      "name": "Apothic Attributes",
+      "version": "2.11.0"
+    },
+    {
+      "modId": "apothic_enchanting",
+      "name": "Apothic Enchanting",
+      "version": "1.6.4"
+    },
+    {
+      "modId": "apothic_spawners",
+      "name": "Apothic Spawners",
+      "version": "1.4.0"
+    },
+    {
+      "modId": "appleskin",
+      "name": "AppleSkin",
+      "version": "3.0.9+mc1.21"
+    },
+    {
+      "modId": "architectury",
+      "name": "Architectury",
+      "version": "13.0.12"
+    },
+    {
+      "modId": "ars_nouveau",
+      "name": "Ars Nouveau",
+      "version": "5.14.0"
+    },
+    {
+      "modId": "artifacts",
+      "name": "Artifacts",
+      "version": "13.2.5"
+    },
+    {
+      "modId": "atmosphere",
+      "name": "Atmosphere",
+      "version": "1.0.18"
+    },
+    {
+      "modId": "avaritia",
+      "name": "Re-Avaritia",
+      "version": "1.4.6"
+    },
+    {
+      "modId": "balm",
+      "name": "Balm",
+      "version": "21.0.68"
+    },
+    {
+      "modId": "beautify",
+      "name": "Beautify",
+      "version": "2.0.2"
+    },
+    {
+      "modId": "betteradvancedtooltips",
+      "name": "Better Advanced Tooltips",
+      "version": "2101.1.0-build.1"
+    },
+    {
+      "modId": "bigreactors",
+      "name": "Extreme Reactors",
+      "version": "1.21.1-2.4.28"
+    },
+    {
+      "modId": "brandonscore",
+      "name": "Brandon's Core",
+      "version": "3.2.1.309"
+    },
+    {
+      "modId": "chapters",
+      "name": "Chapters",
+      "version": "1.8"
+    },
+    {
+      "modId": "chipped",
+      "name": "Chipped",
+      "version": "4.0.2"
+    },
+    {
+      "modId": "chisel",
+      "name": "Chisel Reborn",
+      "version": "2.0.2+mc1.21.1"
+    },
+    {
+      "modId": "citadel",
+      "name": "Citadel",
+      "version": "2.7.6"
+    },
+    {
+      "modId": "cloth_config",
+      "name": "Cloth Config v15 API",
+      "version": "15.0.166"
+    },
+    {
+      "modId": "cluttered",
+      "name": "Cluttered",
+      "version": "3.0.3-1.21.1"
+    },
+    {
+      "modId": "codechickenlib",
+      "name": "CodeChicken Lib",
+      "version": "4.6.1.537"
+    },
+    {
+      "modId": "codecui",
+      "name": "CodecUI",
+      "version": "1.21.1-1.4.13"
+    },
+    {
+      "modId": "commoncapabilities",
+      "name": "CommonCapabilities",
+      "version": "2.12.1"
+    },
+    {
+      "modId": "computercraft",
+      "name": "CC: Tweaked",
+      "version": "1.123.0"
+    },
+    {
+      "modId": "conditional_mixin",
+      "name": "conditional mixin",
+      "version": "0.6.4"
+    },
+    {
+      "modId": "constructionstick",
+      "name": "Construction Sticks",
+      "version": "1.5.1"
+    },
+    {
+      "modId": "copycats",
+      "name": "Create: Copycats+",
+      "version": "3.0.11+mc.1.21.1-neoforge"
+    },
+    {
+      "modId": "corpse",
+      "name": "Corpse",
+      "version": "1.21.1-1.1.22"
+    },
+    {
+      "modId": "create",
+      "name": "Create",
+      "version": "6.0.10"
+    },
+    {
+      "modId": "create_abyss",
+      "name": "The Abyss",
+      "version": "1.0.0"
+    },
+    {
+      "modId": "create_connected",
+      "name": "Create: Connected",
+      "version": "1.3.4-mc1.21.1"
+    },
+    {
+      "modId": "create_dragons_plus",
+      "name": "Create: Dragons Plus",
+      "version": "1.11.10"
+    },
+    {
+      "modId": "create_enchantment_industry",
+      "name": "Create: Enchantment Industry",
+      "version": "2.5.5"
+    },
+    {
+      "modId": "create_high_seas",
+      "name": "Create High Seas",
+      "version": "0.1.2"
+    },
+    {
+      "modId": "create_jetpack",
+      "name": "Create Jetpack",
+      "version": "5.2.1"
+    },
+    {
+      "modId": "create_new_age",
+      "name": "Create: New Age",
+      "version": "1.2.0+mc1.21.1"
+    },
+    {
+      "modId": "create_power_loader",
+      "name": "Create: Power Loader",
+      "version": "2.0.5-mc1.21.1"
+    },
+    {
+      "modId": "create_sa",
+      "name": "Create Stuff 'N Additions",
+      "version": "2.1.5.a"
+    },
+    {
+      "modId": "create_submarine",
+      "name": "Create Deep Seas",
+      "version": "3.4.8"
+    },
+    {
+      "modId": "createaddition",
+      "name": "Create Crafts & Additions",
+      "version": "1.7.2"
+    },
+    {
+      "modId": "createdeco",
+      "name": "Create Deco",
+      "version": "2.2.0"
+    },
+    {
+      "modId": "createdieselgenerators",
+      "name": "Create Diesel Generators",
+      "version": "1.21.1-1.3.16"
+    },
+    {
+      "modId": "cryonicconfig",
+      "name": "Cryonic Config",
+      "version": "1.0.1+mc1.21.11"
+    },
+    {
+      "modId": "cucumber",
+      "name": "Cucumber Library",
+      "version": "8.0.16"
+    },
+    {
+      "modId": "curios",
+      "name": "Curios API",
+      "version": "9.6.1+1.21.1"
+    },
+    {
+      "modId": "cyclopscore",
+      "name": "Cyclops Core",
+      "version": "1.31.1"
+    },
+    {
+      "modId": "dndecor",
+      "name": "Design n' Decor",
+      "version": "2.2b"
+    },
+    {
+      "modId": "draconicevolution",
+      "name": "Draconic Evolution",
+      "version": "3.1.4.633"
+    },
+    {
+      "modId": "endercore",
+      "name": "Ender Core",
+      "version": "8.2.15-beta"
+    },
+    {
+      "modId": "enderio",
+      "name": "Ender IO",
+      "version": "8.2.15-beta"
+    },
+    {
+      "modId": "enderio_modded_conduits",
+      "name": "Ender IO - Modded Conduits",
+      "version": "8.2.15-beta"
+    },
+    {
+      "modId": "esl",
+      "name": "ESL",
+      "version": "1.0.3"
+    },
+    {
+      "modId": "everycomp",
+      "name": "Every Compat",
+      "version": "1.21-2.11.66"
+    },
+    {
+      "modId": "evilcraft",
+      "name": "EvilCraft",
+      "version": "1.2.104"
+    },
+    {
+      "modId": "evilcraftcompat",
+      "name": "EvilCraft-Compat",
+      "version": "1.1.0"
+    },
+    {
+      "modId": "expandability",
+      "name": "ExpandAbility",
+      "version": "12.0.0"
+    },
+    {
+      "modId": "explorerscompass",
+      "name": "Explorer's Compass",
+      "version": "1.21.1-3.4.0-neoforge"
+    },
+    {
+      "modId": "extended_industrialization",
+      "name": "Extended Industrialization",
+      "version": "1.16.5-1.21.1"
+    },
+    {
+      "modId": "extendedae",
+      "name": "ExtendedAE",
+      "version": "1.21-2.2.41-neoforge"
+    },
+    {
+      "modId": "factory_blocks",
+      "name": "Factory Blocks",
+      "version": "1.4.3+mc1.21.1"
+    },
+    {
+      "modId": "farmersdelight",
+      "name": "Farmer's Delight",
+      "version": "1.3.4"
+    },
+    {
+      "modId": "ferritecore",
+      "name": "Ferrite Core",
+      "version": "7.0.3"
+    },
+    {
+      "modId": "flightlib",
+      "name": "Flight Lib",
+      "version": "4.0.36"
+    },
+    {
+      "modId": "flywheel",
+      "name": "Flywheel",
+      "version": "1.0.6"
+    },
+    {
+      "modId": "forbidden_arcanus",
+      "name": "Forbidden Arcanus",
+      "version": "2.6.1"
+    },
+    {
+      "modId": "foundation",
+      "name": "[Let's Do] Foundation",
+      "version": "1.1.5"
+    },
+    {
+      "modId": "framedblocks",
+      "name": "FramedBlocks",
+      "version": "10.6.3"
+    },
+    {
+      "modId": "ftbchunks",
+      "name": "FTB Chunks",
+      "version": "2101.1.25"
+    },
+    {
+      "modId": "ftbessentials",
+      "name": "FTB Essentials",
+      "version": "2101.1.10"
+    },
+    {
+      "modId": "ftblibrary",
+      "name": "FTB Library",
+      "version": "2101.1.41"
+    },
+    {
+      "modId": "ftbquests",
+      "name": "FTB Quests",
+      "version": "2101.1.42"
+    },
+    {
+      "modId": "ftbteams",
+      "name": "FTB Teams",
+      "version": "2101.1.12"
+    },
+    {
+      "modId": "ftbultimine",
+      "name": "FTB Ultimine",
+      "version": "2101.1.17"
+    },
+    {
+      "modId": "ftbxmodcompat",
+      "name": "FTB XMod Compat",
+      "version": "21.1.15"
+    },
+    {
+      "modId": "functionalstorage",
+      "name": "Functional Storage",
+      "version": "1.21.1-1.5.7"
+    },
+    {
+      "modId": "fusion",
+      "name": "Fusion",
+      "version": "1.2.12"
+    },
+    {
+      "modId": "garnished",
+      "name": "Create: Garnished",
+      "version": "2.1.9.2"
+    },
+    {
+      "modId": "geckolib",
+      "name": "GeckoLib 4",
+      "version": "4.9.6"
+    },
+    {
+      "modId": "glodium",
+      "name": "Glodium",
+      "version": "1.21-2.2-neoforge"
+    },
+    {
+      "modId": "grandpower",
+      "name": "Grand Power",
+      "version": "3.0.2"
+    },
+    {
+      "modId": "guideme",
+      "name": "GuideME",
+      "version": "21.1.22"
+    },
+    {
+      "modId": "handcrafted",
+      "name": "Handcrafted",
+      "version": "4.0.3"
+    },
+    {
+      "modId": "herbalbrews",
+      "name": "[Let's Do] HerbalBrews",
+      "version": "1.1.4"
+    },
+    {
+      "modId": "hostilenetworks",
+      "name": "Hostile Neural Networks",
+      "version": "6.6.0"
+    },
+    {
+      "modId": "immersiveengineering",
+      "name": "Immersive Engineering",
+      "version": "12.4.2-194"
+    },
+    {
+      "modId": "industrialforegoing",
+      "name": "Industrial Foregoing",
+      "version": "1.21-3.6.40"
+    },
+    {
+      "modId": "infiniverse",
+      "name": "Infiniverse",
+      "version": "2.0.1.0"
+    },
+    {
+      "modId": "integratedcrafting",
+      "name": "IntegratedCrafting",
+      "version": "1.8.6"
+    },
+    {
+      "modId": "integrateddynamics",
+      "name": "IntegratedDynamics",
+      "version": "1.40.5"
+    },
+    {
+      "modId": "integrateddynamicscompat",
+      "name": "IntegratedDynamics-Compat",
+      "version": "1.0.0"
+    },
+    {
+      "modId": "integratedterminals",
+      "name": "IntegratedTerminals",
+      "version": "1.11.5"
+    },
+    {
+      "modId": "integratedterminalscompat",
+      "name": "IntegratedTerminals-Compat",
+      "version": "1.0.0"
+    },
+    {
+      "modId": "integratedtunnels",
+      "name": "IntegratedTunnels",
+      "version": "1.13.4"
+    },
+    {
+      "modId": "integratedtunnelscompat",
+      "name": "IntegratedTunnels-Compat",
+      "version": "1.13.4"
+    },
+    {
+      "modId": "irons_lib",
+      "name": "Iron's Lib",
+      "version": "1.21.1-2.5.0"
+    },
+    {
+      "modId": "irons_spellbooks",
+      "name": "Iron's Spells 'n Spellbooks",
+      "version": "1.21.1-3.16.5"
+    },
+    {
+      "modId": "jade",
+      "name": "Jade",
+      "version": "15.11.0+neoforge"
+    },
+    {
+      "modId": "jadeaddons",
+      "name": "Jade Addons",
+      "version": "6.1.2+neoforge"
+    },
+    {
+      "modId": "jei",
+      "name": "Just Enough Items",
+      "version": "19.76.1.484"
+    },
+    {
+      "modId": "kotlinforforge",
+      "name": "Kotlin For Forge",
+      "version": "5.14.0"
+    },
+    {
+      "modId": "kubejs",
+      "name": "KubeJS",
+      "version": "2101.7.2-build.381"
+    },
+    {
+      "modId": "kubejs_create",
+      "name": "KubeJS Create",
+      "version": "2101.3.1-build.18"
+    },
+    {
+      "modId": "kubejs_mekanism",
+      "name": "KubeJS Mekanism",
+      "version": "2101.1.7-build.18"
+    },
+    {
+      "modId": "kuma_api",
+      "name": "KumaAPI",
+      "version": "21.0.8"
+    },
+    {
+      "modId": "lambdynlights_api",
+      "name": "LambDynamicLights (API)",
+      "version": "4.5.1+1.21.1"
+    },
+    {
+      "modId": "lithostitched",
+      "name": "Lithostitched",
+      "version": "1.8.1"
+    },
+    {
+      "modId": "lootr",
+      "name": "Lootr",
+      "version": "1.21.1-1.11.38.128"
+    },
+    {
+      "modId": "mahoutsukai",
+      "name": "Mahou Tsukai",
+      "version": "1.21.1-v1.36.32"
+    },
+    {
+      "modId": "mcjtylib",
+      "name": "McJtyLib",
+      "version": "1.21-9.0.24"
+    },
+    {
+      "modId": "mcwbridges",
+      "name": "Macaw's Bridges",
+      "version": "3.1.2"
+    },
+    {
+      "modId": "mcwdoors",
+      "name": "Macaw's Doors",
+      "version": "1.1.5"
+    },
+    {
+      "modId": "mcwfences",
+      "name": "Macaw's Fences and Walls",
+      "version": "1.2.1"
+    },
+    {
+      "modId": "mcwfurnitures",
+      "name": "Macaw's Furniture",
+      "version": "3.4.1"
+    },
+    {
+      "modId": "mcwlights",
+      "name": "Macaw's Lights and Lamps",
+      "version": "1.1.5"
+    },
+    {
+      "modId": "mcwpaintings",
+      "name": "Macaw's Paintings",
+      "version": "1.1.0"
+    },
+    {
+      "modId": "mcwpaths",
+      "name": "Macaw's Paths and Pavings",
+      "version": "1.1.1"
+    },
+    {
+      "modId": "mcwroofs",
+      "name": "Macaw's Roofs",
+      "version": "2.3.2"
+    },
+    {
+      "modId": "mcwstairs",
+      "name": "Macaw's Stairs and Balconies",
+      "version": "1.0.2"
+    },
+    {
+      "modId": "mcwtrpdoors",
+      "name": "Macaw's Trapdoors",
+      "version": "1.1.5"
+    },
+    {
+      "modId": "mcwwindows",
+      "name": "Macaw's Windows",
+      "version": "2.4.2"
+    },
+    {
+      "modId": "meadow",
+      "name": "[Let's Do] Meadow",
+      "version": "1.4.13"
+    },
+    {
+      "modId": "mekanism",
+      "name": "Mekanism",
+      "version": "10.7.20"
+    },
+    {
+      "modId": "mekanismadditions",
+      "name": "Mekanism: Additions",
+      "version": "10.7.20"
+    },
+    {
+      "modId": "mekanismgenerators",
+      "name": "Mekanism: Generators",
+      "version": "10.7.20"
+    },
+    {
+      "modId": "mekanismtools",
+      "name": "Mekanism: Tools",
+      "version": "10.7.20"
+    },
+    {
+      "modId": "mezz_config",
+      "name": "MezzConfig",
+      "version": "0.7.6"
+    },
+    {
+      "modId": "minecraft",
+      "name": "Minecraft",
+      "version": "1.21.1"
+    },
+    {
+      "modId": "modern_industrialization",
+      "name": "Modern Industrialization",
+      "version": "2.5.14"
+    },
+    {
+      "modId": "modernfix",
+      "name": "ModernFix",
+      "version": "5.29.2+mc1.21.1"
+    },
+    {
+      "modId": "modonomicon",
+      "name": "Modonomicon",
+      "version": "1.124.1"
+    },
+    {
+      "modId": "modularrouters",
+      "name": "Modular Routers",
+      "version": "13.2.7"
+    },
+    {
+      "modId": "moonlight",
+      "name": "Moonlight Lib",
+      "version": "1.21.1-3.9.12"
+    },
+    {
+      "modId": "mysticalagradditions",
+      "name": "Mystical Agradditions",
+      "version": "8.0.16"
+    },
+    {
+      "modId": "mysticalagriculture",
+      "name": "Mystical Agriculture",
+      "version": "8.0.30"
+    },
+    {
+      "modId": "naturalist",
+      "name": "Naturalist",
+      "version": "2.1.3"
+    },
+    {
+      "modId": "naturescompass",
+      "name": "Nature's Compass",
+      "version": "1.21.1-3.4.0-neoforge"
+    },
+    {
+      "modId": "neoforge",
+      "name": "NeoForge",
+      "version": "21.1.269"
+    },
+    {
+      "modId": "neovitae",
+      "name": "Neo Vitae",
+      "version": "1.1.61"
+    },
+    {
+      "modId": "nuggets",
+      "name": "Nuggets",
+      "version": "1.1.0.48"
+    },
+    {
+      "modId": "nullscape",
+      "name": "Nullscape",
+      "version": "1.2.14"
+    },
+    {
+      "modId": "occultism",
+      "name": "Occultism",
+      "version": "1.228.0"
+    },
+    {
+      "modId": "octolib",
+      "name": "OctoLib",
+      "version": "0.6.3.3"
+    },
+    {
+      "modId": "offroad",
+      "name": "Create Offroad",
+      "version": "1.3.3"
+    },
+    {
+      "modId": "oritech",
+      "name": "Oritech",
+      "version": "1.2.15"
+    },
+    {
+      "modId": "oritechsablecompat",
+      "name": "Oritech-Sable Compat",
+      "version": "0.2.0-RELEASE"
+    },
+    {
+      "modId": "papyrus",
+      "name": "Papyrus Config Library",
+      "version": "1.1.0"
+    },
+    {
+      "modId": "patchouli",
+      "name": "Patchouli",
+      "version": "1.21.1-93-NEOFORGE"
+    },
+    {
+      "modId": "pipez",
+      "name": "Pipez",
+      "version": "1.21.1-1.2.31"
+    },
+    {
+      "modId": "placebo",
+      "name": "Placebo",
+      "version": "9.9.4"
+    },
+    {
+      "modId": "playeranimator",
+      "name": "Player Animator",
+      "version": "2.0.4+1.21.1"
+    },
+    {
+      "modId": "pneumaticcraft",
+      "name": "PneumaticCraft: Repressurized",
+      "version": "8.2.24"
+    },
+    {
+      "modId": "polymorph",
+      "name": "Polymorph",
+      "version": "1.2.0+1.21.1"
+    },
+    {
+      "modId": "ponder",
+      "name": "Ponder",
+      "version": "1.0.82+mc1.21.1"
+    },
+    {
+      "modId": "powah",
+      "name": "Powah",
+      "version": "6.2.10"
+    },
+    {
+      "modId": "productivebees",
+      "name": "Productive Bees",
+      "version": "1.21.1-13.13.0"
+    },
+    {
+      "modId": "productivelib",
+      "name": "Productive Lib",
+      "version": "1.21.1-0.2.0"
+    },
+    {
+      "modId": "projecte",
+      "name": "ProjectE",
+      "version": "1.1.0"
+    },
+    {
+      "modId": "railways",
+      "name": "Create: Steam 'n' Rails",
+      "version": "1.8.2+neoforge-mc1.21.1"
+    },
+    {
+      "modId": "rechiseled",
+      "name": "Rechiseled",
+      "version": "1.3.0"
+    },
+    {
+      "modId": "rechiseledcreate",
+      "name": "Rechiseled: Create",
+      "version": "1.1.1"
+    },
+    {
+      "modId": "refinedstorage",
+      "name": "Refined Storage",
+      "version": "2.0.14"
+    },
+    {
+      "modId": "refinedstorage_mekanism_integration",
+      "name": "Refined Storage - Mekanism Integration",
+      "version": "1.2.0"
+    },
+    {
+      "modId": "refinedstorage_quartz_arsenal",
+      "name": "Refined Storage - Quartz Arsenal",
+      "version": "1.0.9"
+    },
+    {
+      "modId": "regions_unexplored",
+      "name": "Regions Unexplored",
+      "version": "0.6.3"
+    },
+    {
+      "modId": "relics",
+      "name": "Relics",
+      "version": "0.12.15"
+    },
+    {
+      "modId": "replication",
+      "name": "Replication",
+      "version": "1.21.1-1.2.8"
+    },
+    {
+      "modId": "resourcefulconfig",
+      "name": "Resourcefulconfig",
+      "version": "3.0.11"
+    },
+    {
+      "modId": "resourcefullib",
+      "name": "Resourceful Lib",
+      "version": "3.0.12"
+    },
+    {
+      "modId": "rftoolsbase",
+      "name": "RFToolsBase",
+      "version": "1.21-6.0.15"
+    },
+    {
+      "modId": "rftoolsbuilder",
+      "name": "RFToolsBuilder",
+      "version": "1.21-7.0.11"
+    },
+    {
+      "modId": "rhino",
+      "name": "Rhino",
+      "version": "2101.2.8-build.91"
+    },
+    {
+      "modId": "sable",
+      "name": "Sable",
+      "version": "2.0.7"
+    },
+    {
+      "modId": "sablecompanion",
+      "name": "Sable Companion",
+      "version": "1.6.0"
+    },
+    {
+      "modId": "securitycraft",
+      "name": "SecurityCraft",
+      "version": "1.10.2.1"
+    },
+    {
+      "modId": "sfm",
+      "name": "Super Factory Manager (SFM)",
+      "version": "4.34.0"
+    },
+    {
+      "modId": "silentgear",
+      "name": "Silent Gear",
+      "version": "4.2.9"
+    },
+    {
+      "modId": "silentlib",
+      "name": "Silent Lib",
+      "version": "10.6.0"
+    },
+    {
+      "modId": "simulated",
+      "name": "Create Simulated",
+      "version": "1.3.3"
+    },
+    {
+      "modId": "sliceanddice",
+      "name": "Create Slice & Dice",
+      "version": "4.3.4"
+    },
+    {
+      "modId": "smartbrainlib",
+      "name": "SmartBrainLib",
+      "version": "1.16.11"
+    },
+    {
+      "modId": "sophisticatedbackpacks",
+      "name": "Sophisticated Backpacks",
+      "version": "3.26.28"
+    },
+    {
+      "modId": "sophisticatedcore",
+      "name": "Sophisticated Core",
+      "version": "1.5.55"
+    },
+    {
+      "modId": "sophisticatedstorage",
+      "name": "Sophisticated Storage",
+      "version": "1.6.32"
+    },
+    {
+      "modId": "spark",
+      "name": "spark",
+      "version": "1.10.124"
+    },
+    {
+      "modId": "ssrd",
+      "name": "Separate Sable Render Distance",
+      "version": "2.1.3"
+    },
+    {
+      "modId": "supermartijn642configlib",
+      "name": "SuperMartijn642's Config Library",
+      "version": "1.2.0"
+    },
+    {
+      "modId": "supermartijn642corelib",
+      "name": "SuperMartijn642's Core Lib",
+      "version": "1.1.30"
+    },
+    {
+      "modId": "supplementaries",
+      "name": "Supplementaries",
+      "version": "1.21.1-4.1.10"
+    },
+    {
+      "modId": "terrablender",
+      "name": "TerraBlender",
+      "version": "4.1.0.8"
+    },
+    {
+      "modId": "tesseract_api",
+      "name": "Tesseract API",
+      "version": "1.12.24-1.21.1"
+    },
+    {
+      "modId": "tfmg",
+      "name": "Create: The Factory Must Grow",
+      "version": "1.3.3a-community"
+    },
+    {
+      "modId": "titanium",
+      "name": "Titanium",
+      "version": "4.0.58"
+    },
+    {
+      "modId": "valhelsia_core",
+      "name": "Valhelsia Core",
+      "version": "1.1.4"
+    },
+    {
+      "modId": "veil",
+      "name": "Veil",
+      "version": "4.6.0"
+    },
+    {
+      "modId": "vinery",
+      "name": "[Let's Do] Vinery",
+      "version": "1.5.7"
+    },
+    {
+      "modId": "waystones",
+      "name": "Waystones",
+      "version": "21.1.48"
+    },
+    {
+      "modId": "xaerolib",
+      "name": "XaeroLib",
+      "version": "1.7.3"
+    },
+    {
+      "modId": "xaerominimap",
+      "name": "Xaero's Minimap",
+      "version": "26.6.0"
+    },
+    {
+      "modId": "xaeroworldmap",
+      "name": "Xaero's World Map",
+      "version": "1.47.0"
+    },
+    {
+      "modId": "xnet",
+      "name": "XNet",
+      "version": "1.21-7.0.11"
+    },
+    {
+      "modId": "zerocore",
+      "name": "Zero CORE 2",
+      "version": "1.21.1-2.4.21"
+    }
+  ]
+}

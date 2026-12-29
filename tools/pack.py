@@ -37,7 +37,9 @@ def describe(data):
 
 def check_artifact(artifact, algorithms):
     require(
-        re.fullmatch(r"[a-zA-Z0-9_.+\-]+\.jar", artifact["filename"]),
+        re.fullmatch(r"[a-zA-Z0-9_.+\- ()\[\]]+\.jar", artifact["filename"])
+        and ".." not in artifact["filename"]
+        and not artifact["filename"].startswith("."),
         f"Nome de JAR inválido: {artifact['filename']}",
     )
     require(type(artifact["size"]) is int and artifact["size"] > 0, "Tamanho inválido")
@@ -92,6 +94,18 @@ def load_lock():
             require(mod["file_id"] == f"dev.ftb.mods:{project}:{version}", "Coordenada FTB inválida")
             require(mod["filename"] == f"{project}-{version}.jar", "JAR FTB inválido")
             base = f"https://maven.ftb.dev/releases/dev/ftb/mods/{project}/{version}/"
+        elif provider == "curseforge":
+            require(re.fullmatch(r"\d+", project), f"Projeto CurseForge inválido: {project}")
+            require(re.fullmatch(r"\d+", mod["file_id"]), f"Arquivo CurseForge inválido: {project}")
+            fid = mod["file_id"]
+            base = f"https://mediafilez.forgecdn.net/files/{fid[:4]}/{int(fid[4:])}/"
+        elif provider == "github":
+            require(
+                re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", project),
+                f"Repositório GitHub inválido: {project}",
+            )
+            require(bool(version), f"Tag GitHub inválida: {project}")
+            base = f"https://github.com/{project}/releases/download/{quote(version)}/"
         else:
             require(provider == "modrinth", f"Fonte desconhecida: {project}")
             for identifier in (project, version, mod["file_id"]):
@@ -100,14 +114,26 @@ def load_lock():
         require(mod["url"] == base + quote(mod["filename"]), f"URL inválida: {project}")
         sides = set(mod["sides"])
         require(sides and sides <= set(SIDES), f"Lados incorretos: {project}")
+        override_reason = mod.get("side_override_reason")
         for side in SIDES:
             upstream = mod["upstream_environment"][side]
-            require(upstream in ("required", "optional", "unsupported"), f"Lado inválido: {project}")
             require(
-                (upstream != "required" or side in sides)
-                and (upstream != "unsupported" or side not in sides),
-                f"Lado contraria metadados do projeto: {project}/{side}",
+                upstream in ("required", "optional", "unsupported", "unknown"),
+                f"Lado inválido: {project}",
             )
+            if upstream == "unknown":
+                require(
+                    isinstance(override_reason, str) and bool(override_reason.strip()),
+                    f"Justificativa ausente para ambiente unknown: {project}/{side}",
+                )
+            elif upstream == "required":
+                require(side in sides, f"Lado contraria metadados do projeto: {project}/{side}")
+            elif upstream == "unsupported" and side in sides:
+                require(
+                    side == "client" and "server" in sides
+                    and isinstance(override_reason, str) and bool(override_reason.strip()),
+                    f"Lado contraria metadados do projeto: {project}/{side}",
+                )
     return lock
 
 
@@ -148,10 +174,23 @@ def select_profile(lock, profile):
             "mods": list(mods.values())}
 
 
+def iter_tree(base_dir):
+    if not base_dir.is_dir():
+        return
+    for path in sorted(base_dir.rglob("*")):
+        if path.is_file() and path.name != ".DS_Store":
+            yield path, path.relative_to(base_dir)
+
+
 def configs(profile):
-    for name in ("aeroclaims-server.toml", "ftbchunks-world.snbt", "ssrd-common.toml"):
-        if profile != "fallback" or name != "ssrd-common.toml":
-            yield PACK / "config" / name
+    for path, rel in iter_tree(PACK / "config"):
+        if profile == "fallback" and rel.as_posix() == "ssrd-common.toml":
+            continue
+        yield path, rel
+
+
+def kubejs_files():
+    yield from iter_tree(PACK / "kubejs")
 
 
 def local_folder(folder):
@@ -209,13 +248,25 @@ def inspect_instance(lock, side, prepare, profile):
         else:
             verify_file(mod, path)
     config_dir = local_folder(mods_dir.parent / "config")
-    for source in configs(profile):
-        destination = config_dir / source.name
+    for source, rel in configs(profile):
+        destination = config_dir / rel
         require(not destination.is_symlink(), f"Configuração redirecionada: {destination}")
         if prepare and not destination.exists():
+            destination.parent.mkdir(parents=True, exist_ok=True)
             with destination.open("xb") as stream:
                 stream.write(source.read_bytes())
         require(destination.is_file(), f"Configuração ausente: {destination}")
+    kubejs_list = list(kubejs_files())
+    if kubejs_list:
+        kubejs_dir = local_folder(mods_dir.parent / "kubejs")
+        for source, rel in kubejs_list:
+            destination = kubejs_dir / rel
+            require(not destination.is_symlink(), f"Script redirecionado: {destination}")
+            if prepare and not destination.exists():
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                with destination.open("xb") as stream:
+                    stream.write(source.read_bytes())
+            require(destination.is_file(), f"Script ausente: {destination}")
     if side == "server":
         installer = lock["platform"]["installer"]
         path = local_folder(local / "downloads") / installer["filename"]
@@ -241,7 +292,7 @@ def build(lock, profile):
         "game": "minecraft",
         "versionId": lock["version"],
         "name": lock["name"],
-        "summary": "Fase 1 — núcleo e física.",
+        "summary": lock.get("summary", "Fase 2 — tech e mundo básico."),
         "dependencies": {"minecraft": platform["minecraft"], "neoforge": platform["neoforge"]},
         "files": [
             {
@@ -262,8 +313,10 @@ def build(lock, profile):
         require(not path.is_symlink(), f"Saída redirecionada: {path}")
     with ZipFile(archive, "w") as bundle:
         bundle.writestr(ZipInfo("modrinth.index.json"), describe(index))
-        for source in configs(profile):
-            bundle.writestr(ZipInfo(f"overrides/config/{source.name}"), source.read_bytes())
+        for source, rel in configs(profile):
+            bundle.writestr(ZipInfo(f"overrides/config/{rel.as_posix()}"), source.read_bytes())
+        for source, rel in kubejs_files():
+            bundle.writestr(ZipInfo(f"overrides/kubejs/{rel.as_posix()}"), source.read_bytes())
         props = PACK / "server-overrides" / "server.properties"
         bundle.writestr(ZipInfo("server-overrides/server.properties"), props.read_bytes())
     server_lock.write_text(describe({**lock, "mods": files_for(lock, "server")}), encoding="utf-8")

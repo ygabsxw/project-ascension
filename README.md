@@ -1,21 +1,21 @@
 # Project Ascension
 
-A fase 1 reúne Create, Aeronautics, Sable, Deep Seas, FTB, JEI e KubeJS em Minecraft Java **1.21.1**, NeoForge **21.1.269** e **Java 21** de 64 bits. O servidor e o cliente core abriram mundos novos no Apple M5. O teste de propulsão foi executado no servidor dedicado. [Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md)
+A fase 2 integra o núcleo da fase 1 (Create, Aeronautics, Sable, Deep Seas, FTB, JEI e KubeJS) com tecnologia completa (Mekanism, Modern Industrialization, Oritech, Immersive Engineering, Industrial Foregoing, PneumaticCraft, Ender IO, AE2/RS, Powah, Extreme Reactors, Draconic Evolution, ProjectE, Re:Avaritia), magia, fauna, agricultura, decoração e worldgen (`Regions Unexplored` + `Nullscape`) em Minecraft Java **1.21.1**, NeoForge **21.1.269** e **Java 21** de 64 bits. O servidor completo (`218` mods carregados, `50.369` receitas) foi validado com extração de registries, smoke test de 30 blocos, regressão Sable e reopen. [Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md)
 
 ## Escolher o perfil
 
 | Perfil | Cliente | Servidor | Uso |
 |---|---:|---:|---|
-| `core` | 20 | 18 | Primeiro teste no Mac ou Windows, Sodium e SSRD |
-| `visual` | 21 | 18 | Acrescenta Distant Horizons no cliente. Usa o mesmo servidor de core |
-| `fallback` | 19 | 17 | Se houver falha do SSRD, use este perfil nos dois lados. Mantém Sodium para Deep Seas |
+| `core` | 190 | 182 | Primeiro teste no Mac ou Windows, Sodium e SSRD |
+| `visual` | 191 | 182 | Acrescenta Distant Horizons no cliente. Usa o mesmo servidor de core |
+| `fallback` | 189 | 181 | Se houver falha do SSRD, use este perfil nos dois lados. Mantém Sodium para Deep Seas |
 
 As contagens indicam JARs externos. No Mac de 16 GB e no Legion de 16 GB, comece com 8 GB de heap, 8 chunks de renderização e 5 de simulação. Use Java ARM64 no Apple Silicon e x64 no Legion. O SSRD começa em 64 chunks. Ao testar o perfil visual, selecione 64 chunks de LOD, qualidade baixa e geração distante desligada. São parâmetros iniciais para o teste, sem shaders. [Perfis de hardware](Project_Ascension_Documentacao/PERFORMANCE.md)
 
 ## Instalar o cliente
 
 1. Na raiz do projeto, com Python 3.11 ou superior, rode `python3 tools/pack.py build`. Para outro perfil, use por exemplo `python3 tools/pack.py --profile visual build`. No Windows, pode usar `py -3` em lugar de `python3`.
-2. No Prism Launcher, use **Add Instance → Import** com `dist/project-ascension-0.1.0-core.mrpack` ou o arquivo do perfil escolhido. Confira o Java em **Edit → Settings → Java → Test**. O índice referencia Modrinth e o Maven oficial do FTB. A importação ainda precisa de validação no launcher. [Importar no Prism](https://prismlauncher.org/wiki/help-pages/zip-import/)
+2. No Prism Launcher, use **Add Instance → Import** com `dist/project-ascension-0.2.0-core.mrpack` ou o arquivo do perfil escolhido. Confira o Java em **Edit → Settings → Java → Test**. O índice referencia Modrinth, Maven oficial do FTB, CurseForge CDN (`ProjectE`) e GitHub Releases (`ExtendedAE`). A importação ainda precisa de validação no launcher. [Importar no Prism](https://prismlauncher.org/wiki/help-pages/zip-import/)
 3. Para CurseForge ou se o launcher recusar a origem Maven, crie um perfil vazio com as versões acima. Execute `python3 tools/pack.py --profile core prepare client` e copie as pastas `mods` e `config` de `dist/core/client/` para o perfil novo antes de abri-lo. Substitua `core` pelo perfil desejado no comando e no caminho. [Criar perfil no CurseForge](https://support.curseforge.com/support/solutions/articles/9000196904-creating-a-custom-profile-modpack)
 4. Entre com a conta licenciada, crie um mundo descartável no criativo e siga o roteiro abaixo. Mantenha cada perfil em uma instância separada.
 
