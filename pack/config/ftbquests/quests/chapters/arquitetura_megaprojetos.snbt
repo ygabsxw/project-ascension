@@ -1,0 +1,161 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "arquitetura_megaprojetos"
+	group: "4810E88036EA4D54"
+	icon: { id: "framedblocks:framed_cube" }
+	id: "454749CD2DA36454"
+	order_index: 3
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar uma bancada do Chipped (ex.: chipped:carpenters_table ou chipped:mason_table) ou o Chisel do Rechiseled (rechiseled:chisel)."
+				"Por quê: transforma pedra, madeira, vidro, concreto e tijolos comuns em dezenas de variações arquitetônicas instantaneamente, sem custo extra!"
+			]
+			id: "56F04C6F6C3AC0CE"
+			rewards: [
+				{
+					id: "14C84097BB396CEB"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "4280DA26A3F17966"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "heart"
+			subtitle: "Decoração liberada desde a Era I sem travar progressão"
+			tasks: [
+				{
+					id: "2AEE8E572085B0A0"
+					item: { count: 1, id: "chipped:carpenters_table" }
+					type: "item"
+				}
+			]
+			title: "Chipped & Rechiseled · Milhares de Texturas"
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar Framed Cubes (framedblocks:framed_cube) e um Framed Hammer (framedblocks:framed_hammer)."
+				"Como usar: coloque qualquer formato do FramedBlocks (rampa, escada, pilar, painel) e clique com o botão direito segurando QUALQUER bloco sólido para copiar a textura dele! Use o Framed Hammer para remover o revestimento sem quebrar a peça."
+			]
+			id: "19896804ECA726AE"
+			rewards: [
+				{
+					id: "2B0D0AFBC43904A1"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "5EADB953915577C4"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "heart"
+			subtitle: "Aplique qualquer textura a rampas, arcos, painéis e vigas"
+			tasks: [
+				{
+					id: "3D9D22D4DD8D5FC6"
+					item: { count: 1, id: "framedblocks:framed_cube" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "3087238717BA3F40"
+					item: { count: 1, id: "framedblocks:framed_hammer" }
+					type: "item"
+				}
+			]
+			title: "FramedBlocks & Copycats+ · Formas Personalizadas"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"56F04C6F6C3AC0CE"
+				"19896804ECA726AE"
+			]
+			min_required_dependencies: 1
+			description: [
+				"Objetivo: fabricar uma Construction Stick (constructionstick:iron_stick) e uma peça de mobília (ex.: mcwfurnitures:oak_chair ou supplementaries:globe)."
+				"Dica: a Construction Stick estende fileiras, pisos e muros automaticamente puxando blocos do seu inventário! Pesquise '@mcw', '@handcrafted', '@another_furniture', '@cluttered', '@beautify' e '@supplementaries' no JEI para mobiliar fábricas, casas e laboratórios."
+			]
+			id: "7AF9B6B7682CB78C"
+			rewards: [
+				{
+					id: "40907F48FFC913A4"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2238968FB77AC4BB"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Construa paredes inteiras em 1 clique e mobilie interiores"
+			tasks: [
+				{
+					id: "32E4E2B3B6C44744"
+					item: { count: 1, id: "constructionstick:iron_stick" }
+					type: "item"
+				}
+				{
+					id: "2A9643C0DA4C9333"
+					item: { count: 1, id: "mcwfurnitures:oak_chair" }
+					type: "item"
+				}
+			]
+			title: "Construction Sticks, Macaw's & Mobília"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AF9B6B7682CB78C"]
+			description: [
+				"Sem obrigação — escolha os projetos que mais combinam com a sua equipe:"
+				"1. Estação Ferroviária & Porto Industrial: conecte minas, fazendas e docas usando Create Trains, Steam 'n' Rails e High Seas."
+				"2. Aeroporto & Hangar de Dirigíveis: pista de concreto (TFMG/Diesel Generators) + hangares para aeronaves do Aeronautics."
+				"3. Base Submarina de Pesquisa: laboratório abissal pressurizado com doca seca para submarinos Deep Seas."
+				"4. Centro Espacial & Colônia Lunar: complexo de lançamento com múltiplas plataformas, refinaria e domos pressurizados na Lua/Marte."
+				"5. Parque Projeto Genesis: reserva com monotrilho, safári Offroad, aquário e sala de controle CC: Tweaked."
+			]
+			icon: { id: "supplementaries:globe" }
+			id: "7964E5D16D85033F"
+			optional: true
+			rewards: [
+				{
+					id: "24AD7C6C55363B19"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "1AC37BBE472BAE9F"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Inspirações opcionais para expandir seu mundo no mid/endgame"
+			tasks: [
+				{
+					id: "1770F3AE8556EEE7"
+					title: "Escolhi ou comecei um megaprojeto no meu mundo!"
+					type: "checkmark"
+				}
+			]
+			title: "Quadro de Ideias · Megaprojetos da Civilização"
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Chipped, FramedBlocks, Macaw's, Construction Sticks e projetos livres"]
+	title: "Arquitetura, Decoração & Megaprojetos"
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:desert",
+    "minecraft:savanna",
+    "minecraft:plains",
+    "regions_unexplored:bamboo_forest",
+    "regions_unexplored:baobab_savanna",
+    "regions_unexplored:bayou",
+    "regions_unexplored:prairie"
+  ]
+}

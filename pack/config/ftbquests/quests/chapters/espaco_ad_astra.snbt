@@ -1,0 +1,305 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "espaco_ad_astra"
+	group: "5A31534C146836A1"
+	icon: { id: "ad_astra:tier_1_rocket" }
+	id: "785735B68FFB124D"
+	order_index: 0
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: montar o complexo de lançamento na Terra com NASA Workbench (ad_astra:nasa_workbench), Launch Pad (ad_astra:launch_pad), Fuel Refinery (ad_astra:fuel_refinery) e Oxygen Loader (ad_astra:oxygen_loader)."
+				"Como produzir combustível: bombeie Petróleo (encontrado em poços no oceano/terra ou via refinaria) na Fuel Refinery alimentada por FE para gerar Fuel."
+				"Como produzir oxigênio: bombeie Água no Oxygen Loader alimentado por FE — coloque seu Space Suit (ou tanques de oxigênio) no slot direito para encher até 100%!"
+			]
+			id: "2C4E034D51AE44A2"
+			rewards: [
+				{
+					id: "3514D5D4E018C8A7"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "4F992C93FB3C71E0"
+					item: { count: 1, id: "ad_astra:ti_69" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			subtitle: "NASA Workbench, Launch Pad, Fuel Refinery e Oxygen Loader"
+			tasks: [
+				{
+					id: "2C30469636FCF750"
+					item: { count: 1, id: "ad_astra:nasa_workbench" }
+					type: "item"
+				}
+				{
+					id: "592D8384A150A23C"
+					item: { count: 1, id: "ad_astra:launch_pad" }
+					type: "item"
+				}
+				{
+					id: "10D5E3D34D94F2E3"
+					item: { count: 1, id: "ad_astra:fuel_refinery" }
+					type: "item"
+				}
+				{
+					id: "3E4EABDCE95DE3FE"
+					item: { count: 1, id: "ad_astra:oxygen_loader" }
+					type: "item"
+				}
+			]
+			title: "Infraestrutura de Lançamento (100% Terrestre)"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2C4E034D51AE44A2"]
+			description: [
+				"Objetivo: fabricar o Space Suit (ad_astra:space_suit) e Space Helmet (ad_astra:space_helmet) completos e carregá-los no Oxygen Loader."
+				"CHECKLIST OBRIGATÓRIO ANTES DE DECOLAR:"
+				"1. Traje espacial completo equipado e tanque de oxigênio em 100% (leve baldes/tanques extras!)."
+				"2. Leve 3+ baldes de Fuel extras no inventário do foguete (Shift + clique direito no foguete) para abastecer a volta!"
+				"3. Leve 1 Launch Pad extra para recolocar o foguete na Lua — e uma Waystone caso queira linkar sua base lunar!"
+				"4. Na descida da cápsula (Lander), SEGURE ESPAÇO para frear antes de tocar o solo ou a cápsula explode!"
+			]
+			id: "64A55233041B04C2"
+			rewards: [
+				{
+					id: "3197E74465EABB43"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Nunca decole sem oxigênio cheio, combustível de volta e Launch Pad reserva!"
+			tasks: [
+				{
+					id: "230A9E5909F53D35"
+					item: { count: 1, id: "ad_astra:space_helmet" }
+					type: "item"
+				}
+				{
+					id: "747F5CCFDB5C0A66"
+					item: { count: 1, id: "ad_astra:space_suit" }
+					type: "item"
+				}
+			]
+			title: "Traje Espacial & Checklist de Sobrevivência"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2C4E034D51AE44A2"]
+			description: [
+				"Objetivo: fabricar o Tier 1 Rocket (ad_astra:tier_1_rocket) na NASA Workbench."
+				"Passos de lançamento: posicione o Launch Pad a céu aberto, coloque o foguete sobre ele, abra com Shift + clique direito para colocar 3 baldes de Fuel (e seu equipamento de retorno), embarque e segure ESPAÇO para iniciar a contagem regressiva!"
+				"Dica: o computador portátil TI-69 (ad_astra:ti_69) exibe gravidade, oxigênio e temperatura do planeta onde você estiver."
+			]
+			id: "206B4672559D766A"
+			rewards: [
+				{
+					id: "3D80F601C7F3D57C"
+					xp: 200
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			subtitle: "Monte na NASA Workbench e abasteça 3 baldes de Fuel"
+			tasks: [
+				{
+					id: "1CA522380BF98222"
+					item: { count: 1, id: "ad_astra:tier_1_rocket" }
+					type: "item"
+				}
+			]
+			title: "Foguete Tier 1 · Rumo à Lua"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"64A55233041B04C2"
+				"206B4672559D766A"
+			]
+			description: [
+				"Objetivo: aterrissar na Lua (ad_astra:moon), minerar Desh Ingot (ad_astra:desh_ingot) e coletar sua Amostra Lunar (ascension:lunar_sample)."
+				"Exploração recompensada: vilas lunares (ad_astra:lunarian_village) e dungeons lunares contêm loot especial integrado (Amostra Lunar e Ancient Telemetry Chip)!"
+				"Automação pós-descoberta: ao trazer a Amostra Lunar à base, a receita 'automate_desh_from_sample' no JEI sintetiza 4x Desh com aço e ouro sem consumir a amostra."
+			]
+			id: "6F6F1AB400CBC6D3"
+			rewards: [
+				{
+					id: "37092FDBDD5AEA9E"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "4A4FF728F0D01730"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "Primeira expedição extraterrestre (Era VII)"
+			tasks: [
+				{
+					id: "24C77D6BC00B86D0"
+					dimension: "ad_astra:moon"
+					title: "Pisar na Lua (ad_astra:moon)"
+					type: "dimension"
+				}
+				{
+					id: "160727FF8E77DC50"
+					item: { count: 1, id: "ad_astra:desh_ingot" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Pousando na Lua · Desh, Vilas e Amostra Lunar"
+			x: 5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F6F1AB400CBC6D3"]
+			description: [
+				"Objetivo: fabricar o Oxygen Distributor (ad_astra:oxygen_distributor) e, opcionalmente, o Tier 1 Rover (ad_astra:tier_1_rover)."
+				"Como funciona: construa uma sala totalmente fechada (sem buracos ou escadas abertas), use Airlocks nas portas, alimente o Oxygen Distributor com FE + Água e clique em 'Show Oxygen' na GUI para confirmar se a sala está 100% selada!"
+			]
+			id: "6473B120F6DED066"
+			optional: true
+			rewards: [
+				{
+					id: "7295A718961D3262"
+					xp: 175
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Respire sem capacete dentro de domos selados"
+			tasks: [
+				{
+					id: "558E1796666A4F2C"
+					item: { count: 1, id: "ad_astra:oxygen_distributor" }
+					type: "item"
+				}
+			]
+			title: "Base Lunar Pressurizada & Rover"
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6F6F1AB400CBC6D3"]
+			description: [
+				"Objetivo: fabricar o Tier 2 Rocket (ad_astra:tier_2_rocket) com Desh, viajar a Marte (ad_astra:mars) e minerar Ostrum Ingot (ad_astra:ostrum_ingot)."
+				"Dica: baús do Templo de Marte (ad_astra:mars_temple) oferecem alta chance de Amostra Marciana (ascension:martian_sample), que libera a automação de Ostrum na base e serve como Rota B do Farol Orbital!"
+			]
+			id: "7810F71BC56E4D43"
+			rewards: [
+				{
+					id: "1622B12571C07804"
+					xp: 300
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Conquiste o Planeta Vermelho e o Templo de Marte"
+			tasks: [
+				{
+					id: "2873BE69F51B35B3"
+					dimension: "ad_astra:mars"
+					title: "Pisar em Marte (ad_astra:mars)"
+					type: "dimension"
+				}
+				{
+					id: "4E0E99EBA07C074B"
+					item: { count: 1, id: "ad_astra:ostrum_ingot" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Foguete Tier 2 · Marte e Ostrum"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7810F71BC56E4D43"]
+			description: [
+				"Objetivo: fabricar Netherite Space Suit (ad_astra:netherite_space_suit) para resistir ao calor extremo de Vênus/Mercúrio, viajar com o Tier 3 Rocket e coletar Calorite Ingot (ad_astra:calorite_ingot)."
+				"Próximo passo: o Tier 4 Rocket leva a Glacio (planeta gelado com oxigênio natural!) e abre caminho para o Sistema Solar Exterior no capítulo 'Ad Astra: Planets'."
+			]
+			id: "6E44987F002A4461"
+			rewards: [
+				{
+					id: "376CB4A0CA594CC1"
+					xp: 350
+					type: "xp"
+				}
+				{
+					id: "6CC5EC1968D0CDE7"
+					item: { count: 1, id: "ad_astra:cryo_freezer" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Prepare-se para temperaturas extremas e o salto para Tiers 5–10"
+			tasks: [
+				{
+					id: "6248E2F89AF9ED46"
+					item: { count: 1, id: "ad_astra:netherite_space_suit" }
+					type: "item"
+				}
+				{
+					id: "2556F88780852093"
+					item: { count: 1, id: "ad_astra:calorite_ingot" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Vênus, Mercúrio e Glacio · Calorite & Traje de Netherite"
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F6F1AB400CBC6D3"]
+			description: [
+				"Objetivo (opcional): localizar a Sonda Lunar Caída (ascension:lunar_crashed_probe) na Lua ou o Posto Colonial Marciano (ascension:mars_colony_outpost) em Marte usando a Explorer's Compass."
+				"Por quê ir: abrigam baús (compatíveis com Lootr) com suprimentos, Desh/Ostrum, Amostras Espaciais e Chips de Telemetria Antigos!"
+			]
+			icon: { id: "ascension:lunar_sample" }
+			id: "1063322864C8B6FE"
+			optional: true
+			rewards: [
+				{
+					id: "7CA6580125F6B710"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "4418251DB23AEC0A"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Explore as instalações originais do modpack na Lua e em Marte"
+			tasks: [
+				{
+					id: "5F82591299DA4A17"
+					structure: "ascension:lunar_crashed_probe"
+					title: "Encontrar a Sonda Lunar Caída (ascension:lunar_crashed_probe)"
+					type: "structure"
+				}
+			]
+			title: "Estruturas Ascension: Sonda Lunar & Posto Marciano"
+			x: 5.5d
+			y: 2.5d
+		}
+	]
+	subtitle: ["Combustível, oxigênio, traje espacial, pouso seguro e automação pós-descoberta"]
+	title: "Ad Astra · Primeiro Foguete, Lua e Marte"
+}

@@ -1,0 +1,43 @@
+{
+  "restrictions": {
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventCraft": true,
+    "preventStationCraft": true,
+    "preventUse": true,
+    "preventTransfer": false,
+    "preventTravel": false,
+    "hideInJei": false
+  },
+  "items": [
+    "ascension:cosmic_matrix",
+    "draconicevolution:awakened_core",
+    "draconicevolution:chaotic_core",
+    "projecte:collector_mk3",
+    "adastraplanets:tier_8_rocket",
+    "adastraplanets:tier_9_rocket",
+    "adastraplanets:tier_10_rocket",
+    "projecte:relay_mk3",
+    "projecte:watch_of_flowing_time",
+    "projecte:rm_katar",
+    "projecte:rm_morning_star",
+    "projecte:gem_helmet",
+    "projecte:gem_chestplate",
+    "projecte:gem_leggings",
+    "projecte:gem_boots",
+    "mekanism:module_gravitational_modulating_unit",
+    "draconicevolution:draconic_chestpiece",
+    "draconicevolution:draconic_pickaxe",
+    "draconicevolution:draconic_axe",
+    "draconicevolution:draconic_shovel",
+    "draconicevolution:draconic_hoe",
+    "draconicevolution:draconic_capacitor",
+    "draconicevolution:draconic_sword",
+    "draconicevolution:draconic_bow",
+    "draconicevolution:draconic_staff",
+    "avaritia:extreme_crafting_table",
+    "avaritia:neutron_collector",
+    "avaritia:neutron_compressor",
+    "avaritia:neutron_ingot"
+  ]
+}

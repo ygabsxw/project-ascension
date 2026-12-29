@@ -1,0 +1,39 @@
+{
+	icon: { id: "framedblocks:framed_cube" }
+	id: "696AFFE02137FA55"
+	loot_size: 1
+	order_index: 3
+	rewards: [
+		{
+			id: "2C3F7860EF9E3941"
+			item: { count: 24, id: "framedblocks:framed_cube" }
+			weight: 2.0f
+		}
+		{
+			id: "2681974D6909153E"
+			item: { count: 32, id: "minecraft:white_concrete" }
+			weight: 1.8f
+		}
+		{
+			id: "2152F8839124DBBF"
+			item: { count: 32, id: "minecraft:smooth_stone" }
+			weight: 1.8f
+		}
+		{
+			id: "16244EFF68BADE24"
+			item: { count: 12, id: "minecraft:lantern" }
+			weight: 1.6f
+		}
+		{
+			id: "32FC6C8F4AC89511"
+			item: { count: 32, id: "minecraft:glass" }
+			weight: 1.5f
+		}
+		{
+			id: "50ADAE8D308DBAB0"
+			item: { count: 32, id: "minecraft:dark_oak_log" }
+			weight: 1.5f
+		}
+	]
+	title: "Pacote de Arquitetura & Decoração"
+}

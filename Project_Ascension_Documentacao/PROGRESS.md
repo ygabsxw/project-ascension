@@ -1,5 +1,244 @@
 # Estado do desenvolvimento
 
+## 29/12/2026 — Fase 7 · Balanceamento e endgame
+
+**Implementação concluída na versão `0.7.0-core`.** Mantidos os 226 mods do lock, Minecraft 1.21.1, NeoForge 21.1.269 e Java 21. O servidor confirmou as duas rotas finais e a devolução do Núcleo da Ascensão. A experiência de uma campanha completa ainda não foi medida. Fase 8 não iniciada.
+
+### Decisões e alterações
+
+- Em [eras.json](../pack/progression/eras.json), [gerador](../tools/generate_progression.py) e [configurações do ProjectE](../pack/config/ProjectE/), 42 materiais comuns e combustíveis têm valor explícito e 53 itens críticos têm exclusão explícita. Os demais ficam sem valor por padrão. Desativada a inferência recursiva por receitas, tags e conversões. Tábuas continuam disponíveis. Troncos, arenito e sílex ficaram de fora para evitar ganhos na serraria, trituração e processamento de cascalho. Netherite continua dependente de exploração. O bônus de ticks do relógio no pedestal caiu de 18 para 2.
+- Nas [receitas de progressão](../pack/kubejs/server_scripts/01_ascension_progression.js), o condensador MK1 usa dois Processadores Digitais e o coletor MK1 usa um Controlador Industrial. Desh e Ostrum permitem fabricar Dark Matter e Red Matter em lotes. As receitas tradicionais de matéria continuam disponíveis.
+- As duas rotas do Farol Orbital e do Núcleo Quântico rendem duas unidades por fabricação. O segundo farol entra na montagem final. O segundo núcleo pode virar uma mesa extrema sem consumir ovo de dragão ou ardósia reforçada. A [fusão orbital](../pack/kubejs/data/ascension/recipe/orbital_fusion.json) usa oito injetores Wyvern, uma Nether Star e 8 milhões de FE para produzir os dois Awakened Cores da Matriz Cósmica. Escolhe-se um Pellet of Antimatter ou um Heisenberg Compensator.
+- Na Era X, duas Ligas de Pressão, uma Matriz Cósmica e um Farol Orbital recebem **um Chaotic Core e dois lingotes despertos** ou **um Infinity Catalyst e dois Neutron Ingots**. A primeira rota dispensa Re:Avaritia. A segunda dispensa o Chaos Guardian. A mesa extrema produz dois catalisadores sem bedrock ou singularidades. O [Re:Avaritia](../pack/config/avaritia-common.toml) deixa de elevar automaticamente o custo das singularidades a 10 mil por causa do ProjectE.
+- O Núcleo da Ascensão conclui a missão de equipe e retorna à grade na receita de oito Infinity Ingots. MekaSuit, Meka-Tool e Wyvern chegam na VIII, equipamento Draconic, voo gravitacional e armadura Gem na IX, Chaotic e Infinity na X. Mantidos coleta, inventário e visibilidade no JEI. As [missões](../tools/questbook_data/) e dicas explicam as reservas e os lotes. O compressor de nêutrons passou a ser opcional e os IDs das missões foram preservados.
+
+### Validação executada
+
+- `python3 tools/generate_progression.py` e `python3 tools/audit_progression.py` passaram. São 10 eras, 37 receitas de bancada, 28 capítulos, 185 missões sem ciclos, 14 links e quatro tabelas de recompensa. A auditoria também compara a política de EMC, as entradas finais e os requisitos da fusão.
+- Servidor dedicado isolado `core` com 217 mods, nove estágios carregados e encerramento normal. Para reproduzir, copiar [verify.js](../tests/phase7_audit/verify.js) somente na instância de desenvolvimento como `kubejs/server_scripts/99_phase7_audit.js`, iniciar e executar `reload` antes de `ascension_endgame` no console. Antes da sincronização, a consulta com o servidor vazio retornou zero valores. Após a sincronização, a API do ProjectE confirmou exatamente os 42 valores esperados entre 75.833 itens padrão. Nenhum item de era, componente espacial ou equipamento final recebeu EMC.
+- `python3 tests/phase7_audit/check.py dist/p7/endgame.json` passou. O servidor registrou as 37 receitas de bancada, a receita da mesa extrema e a fusão, todas com saída e sem ingredientes incompletos. Seis grades simuladas executaram correspondência e montagem das duas Matrizes, dos dois Núcleos finais, dos catalisadores e dos oito lingotes. Confirmada a devolução do núcleo pelo método de sobras da receita. Script temporário e relatório retirados da instância após o teste. Evidências locais em `dist/p7/`.
+- `python3 tools/pack.py --profile PERFIL build` gerou os três arquivos `.mrpack` e locks de servidor. Verificados os índices de cliente (225 core, 226 visual, 224 fallback), as configurações e receitas críticas, sem JARs ou script de teste nos pacotes. `git diff --check` passou.
+
+### Limites e próximos passos de validação
+
+1. Em perfil isolado novo, conferir no JEI e na interface do ProjectE o aprendizado de ferro, a rejeição de Calorite e a condensação automática. Ao atualizar perfis que preservam configurações antigas, conferir os arquivos de ProjectE e Re:Avaritia. A leitura dos itens padrão não cobre todas as interações de máquinas, componentes e reciclagem.
+2. Testar a fusão com energia e injetores reais, a restrição de equipamentos antes e depois do marco de equipe e a devolução do núcleo no autocrafting escolhido. Usar bancada manual até confirmar o comportamento da automação. Não houve teste gráfico, combate, campanha completa ou sessão cooperativa nesta rodada.
+3. Medir a espera do coletor e o custo das duas rotas em sobrevivência. O servidor ainda registra oito erros de interpretação de receitas de enchimento do Garnished/Create e avisos de compatibilidade de terceiros, incluindo Sable/Copycats. Sem falha observada nas 39 receitas Ascension. Essas integrações externas ficaram fora do escopo desta fase.
+
+## 29/12/2026 — Fase 6 · Estruturas próprias
+
+**10 estruturas próprias de worldgen (terra, mar, Projeto Genesis e espaço) em NBT/JSON 1.21.1, 10 loot tables dedicadas, 5 schematics Create Schematicannon, manifesto de licenças (`CC0-1.0`), integração no livro de quests (`185` missões), validação real de `/locate structure` (10/10) e `/place structure` (5/5 em 3 dimensões) no servidor dedicado sem lag grave e builds `0.6.0` dos três perfis concluídos; vistoria visual 3D in-game e posicionamento interativo pelo Schematicannon no cliente gráfico seguem pendentes de validação manual.** A fase 6 não adicionou nem alterou mods (preservados todos os `226` mods do lock `0.6.0-core`). A fase 7 não foi iniciada.
+
+### Versões, lock e decisões
+
+- **Bases das fases 0–5 preservadas integralmente:** Minecraft `1.21.1`, NeoForge `21.1.269`, Java `21`, os `226` JARs resolvidos (`core`: `225/217`; `visual`: `226/217`; `fallback`: `224/216`) e todos os sistemas de progressão/quests anteriores mantidos intactos. Versão elevada para `0.6.0-core` em `pack/lock.json` e `pack/catalog.json`.
+- **Pipeline programático 100% original em Python puro (`DataVersion 3955`, licença `CC0-1.0`):**
+  - [tools/nbt_lib.py](../tools/nbt_lib.py): codificador/decodificador determinístico de Minecraft Structure Template `.nbt` (gzip com `mtime=0`) e `StructureCanvas` 3D.
+  - [tools/generate_structures.py](../tools/generate_structures.py) e [tools/audit_structures.py](../tools/audit_structures.py): geração e auditoria round-trip de bounds, paletas, blocos proibidos (`spawner`, `tnt`, `command_block`, `chunk_loader`), biomas reais e loot tables.
+  - Manifesto completo de autoria, dimensões, paletas/materiais e licenças em [pack/structures/manifest.json](../pack/structures/manifest.json) e documentação em [docs/phase6-structures.md](../docs/phase6-structures.md).
+- **10 estruturas próprias de worldgen (`pack/kubejs/data/ascension/`):**
+  - *Terra (4):* `ascension:field_lab` (Laboratório de Campo 11×7×9), `ascension:industrial_bunker` (Bunker Industrial semi-enterrado 13×8×13), `ascension:aeronautics_hangar` (Hangar de Aeronaves 15×9×15), `ascension:rail_depot` (Estação Ferroviária Antiga 15×8×11).
+  - *Mar (2):* `ascension:abyssal_research_station` (Estação de Pesquisa Abissal 13×8×13 em `OCEAN_FLOOR_WG`, interior seco pressurizado com vidro ciano e prismarinho escuro) e `ascension:ocean_platform` (Plataforma Oceânica 13×11×13).
+  - *Projeto Genesis (2):* `ascension:genesis_digsite_lab` (Sítio de Escavação com `bone_block` + `jurassicreborn:amber_ore` e tenda científica 15×7×13) e `ascension:genesis_research_paddock` (Recinto de Pesquisa reforçado com torre de observação 15×8×15).
+  - *Espaço (2):* `ascension:lunar_crashed_probe` (Sonda Lunar Caída 11×6×11 em `ad_astra:lunar_wastelands`) e `ascension:mars_colony_outpost` (Posto Colonial Marciano 13×8×13 com câmara de ar dupla e estufa em `ad_astra:martian_*`).
+  - Todos os baús usam `minecraft:chest` com `LootTable` (`ascension:chests/structure_*`, compatíveis com `Lootr` em co-op), zero energia/EMC grátis e zero bypass de marcos.
+- **5 schematics originais para Create Schematicannon (`pack/schematics/`):** `ascension_starter_house.nbt`, `ascension_workshop_hall.nbt`, `ascension_airship_hangar.nbt`, `ascension_coastal_dock.nbt` e `ascension_research_lab.nbt` (100% blocos estáticos seguros, sem block entities de máquinas ou contraptions). `tools/pack.py` foi estendido para empacotar `pack/schematics/` em `overrides/schematics/` nos `.mrpack` e em `dist/{profile}/client/schematics/`.
+- **Integração com o Livro de Quests (`0.5.0` → `0.6.0`):** adicionadas 4 missões opcionais com `StructureTask` reais (`ascension:field_lab`, `ascension:abyssal_research_station`, `ascension:genesis_digsite_lab`, `ascension:lunar_crashed_probe`) e dica dos 5 blueprints prontos na missão `Schematicannon` (total agora: **28 capítulos, 185 missões**).
+
+### Evidências reais (macOS 27.3, Apple M5, Temurin 21.0.13.1+2 ARM64)
+
+- **Auditorias estáticas:**
+  - `python3 tools/audit_structures.py`: `STRUCTURE AUDIT PASSED: 10 worldgen structures (espaco, genesis, mar, terra), 5 Create schematics, 100% NBT/JSON/biome/loot valid, 0 forbidden blocks, 0 errors!`.
+  - `python3 tools/audit_progression.py`: `PROGRESSION & QUESTBOOK AUDIT PASSED: 10 eras, 29 recipes (>=2 routes/era), 6 quest groups, 28 chapters, 185 acyclic quests, 14 quest links, 4 reward tables, 290 unique item refs verified, 53 EMC exclusions, 4 loot modifiers, 0 errors!`.
+- **Geração e posicionamento reais no servidor dedicado (`dist/p6/structures_live.log`):**
+  - `Done (14.371s)`, exit `0`; `FTB Quests: Loaded 7 chapter groups, 28 chapters, 185 quests, 4 reward tables` (`0` erros).
+  - **`10/10` `/locate structure` bem-sucedidos em mundo real (`14–186 ms`):** `field_lab` (`1066` b, `60 ms`), `industrial_bunker` (`1011` b, `186 ms`), `aeronautics_hangar` (`1609` b, `14 ms`), `rail_depot` (`1445` b, `17 ms`), `abyssal_research_station` (`997` b, `32 ms`), `ocean_platform` (`1428` b, `58 ms`), `genesis_digsite_lab` (`1098` b, `20 ms`), `genesis_research_paddock` (`577` b, `22 ms`), `lunar_crashed_probe` na Lua (`295` b, `22 ms`), `mars_colony_outpost` em Marte (`328` b, `16 ms`).
+  - **`5/5` `/place structure` executados sem erro em 3 dimensões:** `field_lab`, `abyssal_research_station` e `genesis_digsite_lab` no Overworld; `lunar_crashed_probe` em `ad_astra:moon`; `mars_colony_outpost` em `ad_astra:mars`.
+  - **`4/4` rolagens `/loot spawn` de estruturas bem-sucedidas:** `structure_abyssal_station` (`3` itens), `structure_lunar_probe` (`5` itens), `structure_mars_outpost` (`5` itens), `structure_genesis_lab` (`4` itens).
+  - **`spark tps` pós-geração/placement:** `20.0 / 20.0 / 20.0 / 19.06 / 19.68 TPS` (mediana `9,1–9,3 ms`, p95 `12,4–12,6 ms`, CPU processo `6%`).
+- **Builds e integridade dos 3 perfis (`0.6.0`):** `core` (`225/217`, `508.7 KB`, `164` overrides, `15` NBTs = `10` estruturas + `5` schematics), `visual` (`226/217`, `509.3 KB`, `164` overrides) e `fallback` (`224/216`, `508.0 KB`, `163` overrides) exportados e verificados por hash, com `0` JARs embutidos.
+
+### Limitações conhecidas e pendências
+
+- **Média · Vistoria visual 3D in-game e teste do Schematicannon no cliente:** todas as 10 estruturas geraram e foram posicionadas no servidor real (com bounds/paletas/portas/iluminação validados), mas a inspeção visual em primeira pessoa (terreno ao redor, imersão submarina da `abyssal_research_station`, estética dos telhados/janelas) e o carregamento dos 5 `.nbt` na `Schematic Table`/`Schematicannon` dependem de sessão interativa no cliente gráfico.
+- **Baixa · Mundo novo recomendado após congelar worldgen:** estruturas adicionadas via worldgen aparecem automaticamente apenas em chunks ainda não gerados; ao iniciar o save definitivo após a fase 8, criar mundo novo.
+- **Baixa · Aviso benigno do `Blueprint` ao colocar `abyssal_research_station`:** `Blueprint` (dependência do Upgrade Aquatic) emitiu 2 linhas benignas `Failed to encode Structure Repaletter Entry: Unknown registry element: END` durante operações de geração; sem impacto na colocação ou no TPS.
+
+### Próximas três ações (retomada pelo Codex — iniciar fase 7)
+
+1. **Fase 7 — Balanceamento e endgame:** revisar receitas avançadas de integração fina (`Draconic Evolution`, `Re:Avaritia`, `Ascension Core` e pontes entre mods tech/espaço/oceanos), fechar eventuais micro-exploits relevantes de EMC acusados por `logFoundExploits = true` (ex.: `flint → gunpowder`, `clay → clay_ball`, `c:mushrooms`), e validar que equipamentos OP e o marco final da Era X sejam divertidos e alcançáveis sem bypass crítico.
+2. **Vistoria visual 3D das estruturas próprias (`0.6.0-core`):** no criativo em mundo novo, teleportar até `/locate structure ascension:field_lab`, `abyssal_research_station`, `genesis_digsite_lab` e `lunar_crashed_probe`, confirmar o acabamento visual e testar a `Schematic Table` com os 5 schematics em `schematics/`.
+3. **Preparação para a Fase 8 (QA e release):** consolidar checklist de aceitação, manual do jogador PT-BR e matriz final de versões/limitações.
+
+---
+
+## Histórico da fase 5
+
+## 29/12/2026 — Fase 5 · Livro de quests
+
+**Livro de quests didático em PT-BR (`0.5.0`), pipeline determinístico, auditoria estática de 100% das referências, validação limpa no servidor dedicado com `verify_on_load: true` (`0` erros de FTB Quests/ItemStack) e builds `0.5.0` dos três perfis concluídos; revisão visual da interface gráfica do livro (caixas de texto/layout na tela do cliente) e playtest interativo por amostragem seguem pendentes de validação manual.** A fase 5 não adicionou nem alterou mods (preservados todos os `226` mods do lock `0.5.0-core`). A fase 6 não foi iniciada.
+
+### Versões, lock e decisões
+
+- **Bases das fases 0–4 preservadas integralmente:** Minecraft `1.21.1`, NeoForge `21.1.269`, Java `21`, os `226` JARs resolvidos (`core`: `225/217`; `visual`: `226/217`; `fallback`: `224/216`), os `14` itens `ascension:*`, as `29` receitas de progressão, os `9` estágios `Chapters`, as `53` exclusões de EMC e os `4` Global Loot Modifiers mantidos intactos. Versão elevada para `0.5.0-core` em `pack/lock.json` e `pack/catalog.json`.
+- **Arquitetura modular e determinística do livro (`tools/questbook_lib.py`, `tools/generate_questbook.py` e `tools/questbook_data/`):**
+  - `tools/generate_progression.py` passou a delegar a geração do FTB Quests para `tools/generate_questbook.py`, mantendo um único ponto de regeneração.
+  - **Correção crítica de IDs 64-bit com sinal (`FTB Quests 2101.1.42`):** a primeira validação ao vivo no servidor revelou 6 erros em `QuestLink` (`For input string: "AE52..." under radix 16`) porque `QuestObjectBase.parseCodeString` e `QuestLink.readData` usam `Long.parseLong(hex, 16)` (com sinal, exigindo nibble inicial `1..7`). `fid()` foi corrigido em `tools/questbook_lib.py` e `tools/generate_progression.py`, e `tools/audit_progression.py` passou a bloquear qualquer ID fora da faixa `1..7`.
+  - **Nota de migração:** mundos descartáveis anteriores da fase 4 que tinham IDs com nibble `8..F` receberam novos IDs estáveis válidos (`1..7`); a partir de `0.5.0`, todos os IDs permanecem determinísticos e imutáveis por chave semântica.
+- **Conteúdo PT-BR entregue ([docs/phase5-questbook.md](../docs/phase5-questbook.md)):**
+  - **6 grupos temáticos** (`7` no log contando o grupo padrão interno do FTB Quests), **28 capítulos**, **181 missões didáticas originais em PT-BR**, **14 `quest_links`** conectando os guias de era aos marcos oficiais, e **4 tabelas de recompensa** (`suprimentos_basicos`, `pecas_engenharia`, `kit_exploracao`, `pacote_decoracao`).
+  - **Cobertura integral de todos os pilares:**
+    - *Guia & Primeiros Passos (2 caps):* boas-vindas, FTB Teams/Chunks/Ultimine, JEI/Jade/Polymorph, mochilas, armazenamento inicial, bússolas, Waystones, Corpse/SecurityCraft e **Glossário Técnico** (`FE`, `SU & RPM`, pressão `bar`, canais `AE2` vs `RS`, unificação, diferença de oxigênio `Deep Seas` vs `Ad Astra`, performance/LOD e política de Eras/EMC).
+    - *Campanha Principal — Dez Eras (6 caps + 14 links):* `Mapa Geral das Dez Eras` (com os 10 marcos de era, recompensas duplas `gamestage` + `/chapters add @p ascension:era_X` por equipe e 10 rotas alternativas OR) + 5 capítulos guiados pareados (`Eras I–II` até `Eras IX–X`).
+    - *Engenharia Create & Veículos (4 caps):* Cinética/Stress/Processamento/Schematicannon, Logística Create 6 (`Packager`/`Frogport`)/Trens/Petróleo/Eletricidade, Aeronautics & Offroad (Sable/AeroClaims) e Deep Seas & High Seas (casco, lastro, oxigênio marinho, sonar).
+    - *Tecnologia, Automação & Endgame (7 caps):* Energia Industrial (`IE`, `Powah`, `Extreme Reactors`), `Mekanism` (2x/3x, Fissão segura com SCRAM, Polônio, SPS/Antimatéria, MekaSuit), Indústria Alternativa (`MI`, `Oritech`, `Ender IO`, `PneumaticCraft`, `Industrial Foregoing`), Redes Digitais (`AE2` "Chega de baús" + canais + autocrafting externo e `Refined Storage`), Logística/Controle (`Pipez`, `Modular Routers`, `XNet`, `SFM`, `CC: Tweaked`, `HNN`/`RFTools`), `ProjectE` balanceado e Endgame (`Draconic Evolution` + segurança do reator + `Re:Avaritia`).
+    - *Espaço & Exploração (5 caps):* `Ad Astra` (Tiers 1–4, checklist de lançamento/retorno, Lua/Marte e automação pós-descoberta), `Ad Astra: Planets` (Tiers 5–10), Oceanos (`Hybrid Aquatic`, `Aquaculture 2`, `Deeper Oceans`, Catalisador Abissal/Liga de Pressão), Mundo/Biomas/`The Lost Cities` (receita real do portal na cama + diamante + crânios)/Dungeons/`Lootr`, Dimensões & Chefes (`Twilight Forest`, `Aether`, `Otherside`, `Alex's Caves`, `Cataclysm`, `Mowzie`, `Apotheosis`).
+    - *Magia, Genesis & Projetos (4 caps):* Artes Arcanas (`Ars Nouveau`, `Iron's Spells`, `Occultism`, `Forbidden & Arcanus`, `Neo Vitae`, `EvilCraft`), **Projeto Genesis** (`Jurassic Reborn`: fóssil → limpeza → extração/sequenciamento/síntese de DNA → incubação → contenção → parque próprio), Fazenda/Abelhas/Cultivos (`Farmer's Delight`, `Let's Do`, `Productive Bees`, `Mystical Agriculture`) e Arquitetura/Decoração/Megaprojetos (`Chipped`, `FramedBlocks`, `Macaw's`, `Construction Sticks`).
+  - **Segurança de recompensas:** verificado estaticamente e em runtime que nenhuma missão ou tabela de recompensa concede itens bloqueados pelo `Chapters` ou excluídos do `ProjectE`.
+
+### Evidências reais (macOS 27.3, Apple M5, Temurin 21.0.13.1+2 ARM64)
+
+- **Auditoria estática expandida (`python3 tools/audit_progression.py`):**
+  - `PROGRESSION & QUESTBOOK AUDIT PASSED: 10 eras, 29 recipes (>=2 routes/era), 6 quest groups, 28 chapters, 181 acyclic quests, 14 quest links, 4 reward tables, 287 unique item refs verified, 53 EMC exclusions, 4 loot modifiers, 0 errors!`.
+- **Validação ao vivo no servidor dedicado (`dist/p5/questbook_server_verified.log`):**
+  - Primeiro ensaio (`dist/p5/questbook_server.log`) identificou os 6 `QuestLink`s com nibble `>= 8` (corrigido) e o segundo (`dist/p5/questbook_server_clean.log`) identificou 1 item inexistente (`railways:conductor_cap` → corrigido para `railways:blue_conductor_cap`).
+  - Ensaio final limpo (`dist/p5/questbook_server_verified.log`, exit `0`): `Done (11.441s)`, `KubeJS Startup 2/2 (0 errors)`, `KubeJS Server 3/3 (0 errors)`, `Chapters: Loaded 9 datapack stage definitions`, **`FTB Quests: Loaded 7 chapter groups, 28 chapters, 181 quests, 4 reward tables`** com `verify_on_load: true`, **`0` erros de `FTB Quests`** e **`0` erros de `ItemStack`**, e `spark tps: 20.0, 20.0, 20.0, 20.0, 20.0`.
+- **Builds e verificação dos 3 perfis (`0.5.0`):** `check`, `build` e `verify` concluídos para `core` (`225/217`, `411.9 KB`, `99` overrides, `34` arquivos `ftbquests`), `visual` (`226/217`, `412.5 KB`, `99` overrides) e `fallback` (`224/216`, `411.2 KB`, `98` overrides), `0` JARs embutidos. Arquivos `config/ftbquests/` sincronizados em `dist/{core,visual,fallback}/client` e `dist/core/server`.
+
+### Limitações conhecidas e pendências
+
+- **Média · Vistoria visual do livro no cliente gráfico e gameplay por amostragem:** nenhum mod/asset/script de cliente foi alterado na fase 5 (cliente `core` já validado em boot gráfico na fase 4), mas abrir a GUI do FTB Quests em jogo para conferir quebra de linha PT-BR, espaçamento dos nós (`x`/`y`), exibição dos `quest_links` e recebimento das 4 tabelas de recompensa em solo/co-op depende de interação manual na janela do jogo.
+- **Baixa · Ampliação gradual opcional:** o primeiro lote coerente entrega `28` capítulos e `181` missões cobrindo todos os pilares sem enchimento artificial; capítulos adicionais ou missões específicas de estruturas próprias podem ser acrescentados diretamente em `tools/questbook_data/` nas fases 6 e 7 mantendo os mesmos IDs determinísticos.
+
+### Próximas três ações (retomada pelo Codex — iniciar fase 6)
+
+1. **Fase 6 — Estruturas próprias (MVP):** criar templates originais (terrestre, marinho, Projeto Genesis e espacial) com NBT/JSON válidos via datapack em `pack/kubejs/data/` (ou `pack/datapacks/`), loot coerente, registro de autoria/licença e validação de geração real via `/locate structure` e `spark tps` sem lag grave.
+2. **Vistoria manual do livro de quests (`0.5.0-core`):** abrir o FTB Quests no cliente, navegar pelos 6 grupos, conferir layout/textos PT-BR e validar uma trilha completa (ex.: Era I → II, Create Cinética, AE2 e Projeto Genesis) com equipe FTB Teams.
+3. **Conectar futuras estruturas próprias da fase 6 ao livro de quests:** adicionar tarefas `StructureTask` correspondentes nos capítulos de Exploração/Oceanos/Genesis/Espaço via `tools/questbook_data/` após confirmar seus IDs reais no servidor.
+
+---
+
+## Histórico da fase 4
+
+## 29/12/2026 — Fase 4 · Progressão MVP
+
+**Implementação completa das 10 eras, marcos exclusivos, rotas alternativas (`>= 2` por era), integração `Chapters` + `FTB Quests` / `FTB Teams`, política de EMC do `ProjectE`, integração aditiva de loot, auditoria estática de DAG, validação no servidor dedicado, builds `0.4.0` dos três perfis e boot gráfico do cliente `core` concluídos; testes interativos de gameplay/co-op (crafting sequencial, clique de quests e entrada/saída de equipe com 2 jogadores) seguem pendentes de validação manual.** A fase 4 não adicionou nem alterou versões de mods (preservados todos os `226` mods resolvidos no lock `0.4.0-core`). A fase 5 não foi iniciada.
+
+### Versões, lock e decisões
+
+- **Bases das fases 0, 1, 2 e 3 preservadas integralmente:** Minecraft `1.21.1`, NeoForge `21.1.269`, Java `21` e os `226` JARs resolvidos na fase 3 mantidos sem alteração (`core`: `225` cliente / `217` servidor; `visual`: `226` / `217`; `fallback`: `224` / `216`). Versão do pacote elevada para `0.4.0-core` em `pack/lock.json` e `pack/catalog.json`.
+- **Fonte canônica e ferramentas determinísticas:**
+  - [pack/progression/eras.json](../pack/progression/eras.json): especificação única das 10 eras (`Era I — Pedra` até `Era X — Ascensão`), estágios `ascension:era_2`..`ascension:era_10`, rotas alternativas e 53 exclusões de EMC.
+  - [tools/generate_progression.py](../tools/generate_progression.py) e [tools/generate_ascension_assets.py](../tools/generate_ascension_assets.py): geração determinística de estágios Chapters, capítulo MVP do FTB Quests, `custom_emc.json`, Global Loot Modifiers e 14 texturas/modelos 16×16 originais.
+  - [tools/audit_progression.py](../tools/audit_progression.py): auditoria estática de IDs contra os registry dumps das fases 2/3, exigência de `>= 2` rotas por era (II–X), ausência de softlock pré-foguete, aciclicidade do grafo FTB Quests e paridade EMC/Chapters.
+  - Detalhamento arquitetural completo em [docs/phase4-progression.md](../docs/phase4-progression.md).
+- **14 itens originais `ascension:*` e 29 receitas de progressão (`pack/kubejs/`):**
+  - `startup_scripts/01_ascension_items.js`: `mechanical_assembly`, `electrical_core`, `digital_processor`, `industrial_controller`, `aerospace_controller`, `lunar_sample`, `martian_sample`, `orbital_beacon`, `quantum_core`, `cosmic_matrix`, `ascension_core`, `abyssal_catalyst`, `pressure_alloy`, `ancient_telemetry_chip` (14 texturas PNG 16×16 + 14 modelos em `pack/kubejs/assets/ascension/` e tooltips PT-BR em `client_scripts/01_ascension_tooltips.js`).
+  - `server_scripts/01_ascension_progression.js`: 4 tags canônicas (`#ascension:era1_metal_pickaxes`, `#ascension:era3_generators`, `#ascension:era5_storage_controllers`, `#ascension:era6_power_cores`) e **29 receitas** garantindo pelo menos 2 rotas alternativas distintas em todas as eras II–X (Create vs Metalurgia IE/MI; Create Crafts & Additions vs IE/Powah; Mekanism vs MI vs Oritech/Ender IO; AE2 vs Refined Storage; Mekanism Fissão vs Extreme Reactors/Powah/PneumaticCraft; Expedição Lunar vs Marciana; Mekanism Ultimate vs MI; Antimatéria vs Oritech; Draconic Chaotic vs Re:Avaritia Infinity).
+  - **Anti-softlock:** `ad_astra:nasa_workbench` e `ascension:aerospace_controller` usam 100% insumos terrestres; pós-descoberta, `ascension:lunar_sample` e `ascension:martian_sample` habilitam automação de `desh_ingot` e `ostrum_ingot` via `keepIngredient`; `ascension:abyssal_catalyst` (base de `pressure_alloy`) possui receita craftável de fallback com `create_submarine:oxygene_diffuser` e `heart_of_the_sea`.
+- **`Chapters 1.8` + `FTB Quests 2101.1.42` + `FTB Teams`:**
+  - `pack/config/chapters-common.toml`: `syncWithFtbTeams = true`, `lockMachinesByOwner = true`.
+  - 9 arquivos de estágio em `pack/kubejs/data/ascension/chapters/stages/era_2.json`..`era_10.json` com restrições suaves anti-frustração (`preventPickup: false`, `dropFromInventory: false`, `hideInJei: false`, `preventCraft: true`, `preventStationCraft: true`, `preventUse: true`).
+  - Capítulo MVP `pack/config/ftbquests/quests/chapters/era_progression_mvp.snbt` (`20` quests cobrindo as 10 eras, rotas paralelas e tarefa de dimensão `ad_astra:moon`, `verify_on_load: true`, `team_reward: true`).
+  - **Ponte `Chapters` ↔ `KubeJS Stages`:** como o `FTB XMod Compat` sobrescreve o provider do `FTB Library` para `KubeJS Stages`, toda quest de transição de era concede `gamestage` + comando elevado silencioso `/chapters add @p ascension:era_X` (`elevate_perms: true`, `silent: true`, `team_reward: true`, `auto: "invisible"`), complementado por `server_scripts/02_ascension_stage_sync.js` que reconcilia `player.stages` com `PlayerStages.of(player).get()` (API verificada no bytecode do Chapters 1.8) no login, respawn e eventos `ChaptersEvents.stageAdded`/`stageRemoved`.
+- **`ProjectE PE1.1.0` balanceado:**
+  - `pack/config/ProjectE/custom_emc.json` zera (`"emc": 0`, schema oficial `"id"`) **53 itens** (14 `ascension:*`, lingotes `ad_astra` e `adastraplanets`, linha `Draconic Evolution`, `pellet_polonium`/`plutonium`/`antimatter`, linha `Re:Avaritia` e `projecte:tome`).
+  - `pack/config/ProjectE/mapping.toml` mantém `logFoundExploits = true` e desativa os 4 auto-mappers do Re:Avaritia (`Avaritia-Extreme`, `Avaritia-Extreme-Smithing`, `Avaritia-Compressor`, `avaritia_emc_mapper = false`).
+  - `projecte:philosophers_stone` (Era IV) e `projecte:transmutation_table` (Era V) integrados aos marcos `electrical_core` e `digital_processor`.
+- **Integração aditiva de loot (`neoforge:add_table`):** 4 Global Loot Modifiers em `pack/kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json` adicionando `abyssal_catalyst` (oceanos), `lunar_sample` (Lua), `martian_sample` (Marte) e `ancient_telemetry_chip` (ruínas/atalho opcional) sem sobrescrever loot tables originais.
+
+### Evidências reais (macOS 27.3, Apple M5, Temurin 21.0.13.1+2 ARM64)
+
+- **Auditoria estática (`python3 tools/audit_progression.py`):** `PROGRESSION AUDIT PASSED: 10 eras, 29 recipes (>=2 routes/era), 20 acyclic FTB quests, 53 EMC exclusions, 4 loot modifiers, 0 errors!`.
+- **Validação de loot e receitas no servidor (`dist/p4/progression_boot.log` e `dist/p4/progression_verify2.log`):**
+  - `Done (13.191s)`, exit `0`; `14` itens `ascension:*` e `29` receitas carregados com `0 errors`; `Chapters` carregou `9 datapack stage definitions`; `FTB Quests` carregou `2 chapter groups, 1 chapters, 20 quests, 0 reward tables`.
+  - Rolagens reais via `/loot spawn` e `/loot insert` em tabelas `ad_astra:*` e bônus produziram `ascension:martian_sample`, `ascension:lunar_sample` e `ascension:ancient_telemetry_chip`.
+- **Validação ao vivo do EMC (`dist/p4/progression_emc_live.log`, `Done (14.295s)`, exit `0`):**
+  - Após `reload`, `PECore` concluiu `Registered 27430 EMC values. (took 3079 ms)` com `0` erros de desserialização em `custom_emc.json`.
+  - Consulta direta ao `IEMCProxy.INSTANCE` (via script temporário `tests/phase4_audit/verify_p4.js`, removido de `dist/core/server/kubejs/` antes do boot limpo): `minecraft:cobblestone=1`, `minecraft:iron_ingot=256`, `minecraft:diamond=8192`; todos os `19` itens excluídos amostrados (`9` marcos `ascension:*`, `desh_ingot`, `ostrum_ingot`, `calorite_ingot`, `abyssium_ingot`, `draconium_ingot`, `wyvern_core`, `chaotic_core`, `pellet_antimatter`, `infinity_ingot`, `projecte:tome`) retornaram exatamente **`0`**.
+- **Boot limpo final no servidor (`dist/p4/progression_clean_boot.log`, sem scripts de auditoria):**
+  - `Done (10.416s)`, exit `0`; `Loaded 2/2 KubeJS startup scripts ... 0 errors and 0 warnings`; `Loaded 3/3 KubeJS server scripts ... 0 errors and 0 warnings` (incluindo `02_ascension_stage_sync.js` atualizado, também validado em `/reload`); `Chapters: Loaded 9 datapack stage definitions`; `FTB Quests: Loaded 2 chapter groups, 1 chapters, 20 quests, 0 reward tables`; `PECore: Registered 27416 EMC values. (took 2012 ms)` sem erros de desserialização; `spark tps`: `20.0, 20.0, 20.0, 20.0, 20.0`.
+- **Builds e verificação dos 3 perfis (`0.4.0`):** `check`, `build`, `prepare` e `verify` concluídos para `core` (`225/217`, `69` entradas no `.mrpack`), `visual` (`226/217`, `69` entradas) e `fallback` (`224/216`, `68` entradas), com `0` JARs embutidos e `57` arquivos de override da fase 4 presentes nos três pacotes.
+- **Cliente gráfico no Apple M5 (`dist/p4/client_core.log`, perfil `0.4.0-core`):**
+  - `OpenGL 4.1 Metal - 91.7`, Sodium `0.8.15`, SSRD `2.1.3` (`MOD IS ACTIVE AND RUNNING`), `Chapters` + `FTB Teams` inicializados, `2/2` scripts startup e `2/2` scripts client (`01_ascension_tooltips.js`) carregados com `0 errors and 0 warnings`, `28` arquivos em `kubejs/assets/` (14 PNGs + 14 modelos) e `18` arquivos em `kubejs/data/` validados com `0` avisos para `ascension:*`, `Sound engine started` no menu principal em `3m 04s` sem crashes.
+
+### Limitações conhecidas e pendências
+
+- **Média · Testes interativos de progressão solo e co-op (validação manual):** abrir o capítulo `Era Progression (MVP)` no cliente/servidor com 1 e 2 jogadores na mesma equipe FTB Teams para confirmar na prática: (a) bloqueio de craft/uso antes do estágio e desbloqueio sincronizado para toda a equipe ao completar um marco; (b) ausência de vazamento de estágios ao sair/trocar de equipe; (c) persistência pós-rejoin/reinício; (d) visualização de JEI/tooltips PT-BR dos 14 itens `ascension:*`.
+- **Baixa/Média · Diagnósticos de micro-arbitragem do ProjectE (`logFoundExploits = true`):** o log do `PECore` acusou `403` avisos de micro-diferenças de EMC em receitas vanilla/cross-mod (ex.: arredondamento de pepitas `9×28=252 → 256`, `clay → 4 clay_ball`, `flint → gunpowder`, `dead_coral → coral`, `c:mushrooms → mushroom`). Nenhum item avançado/marco recebeu EMC, mas vale fechar eventuais loops de recursos básicos no passe de balanceamento da fase 6.
+- **Baixa · Avisos benignos herdados:** `FTB Library` registra `Overriding existing game stages provider: Chapters -> KubeJS Stages` (mitigado pela recompensa dupla + `02_ascension_stage_sync.js`); `kubejs-create` registra avisos de fallback para receitas `create:filling` do `garnished` quando `ServerEvents.recipes` está ativo (comportamento herdado e documentado desde a fase 2).
+
+### Próximas três ações (retomada pelo Codex — iniciar fase 5)
+
+1. **Fase 5 — Livro de quests completo em PT-BR:** expandir `pack/config/ftbquests/quests/` sobre a base da fase 4 (`pack/progression/eras.json` e `era_progression_mvp.snbt`) para o livro completo (40–60 capítulos organizados nas 10 eras + trilhas de tecnologia, exploração espacial/oceânica, dimensões/bosses, magia, agricultura/decoração e Projeto Genesis) com guias curtos, dicas de controle/veículos e recompensas de suporte sem quebrar a economia.
+2. **Validação manual em co-op (`0.4.0-core`):** testar no cliente + servidor local com 2 contas em equipe FTB Teams o fluxo início → Era VI → foguete Tier 1 na Lua → Era VII, saída/reentrada de equipe e visualização das tooltips/texturas `ascension:*` no JEI.
+3. **Ajuste fino de ProjectE (preparação para fase 6):** revisar os `403` avisos de `logFoundExploits` (especialmente `flint → gunpowder`, `clay → clay_ball` e `c:mushrooms`) se algum mod de automação criar geração trivial de EMC.
+
+---
+
+## Histórico da fase 3
+
+## 29/12/2026 — Fase 3 · Espaço e exploração
+
+**Servidor, extração de registries/dimensões/estruturas/receitas, smoke test completo, reopen, sandbox separado do Create Cosmonautics, builds dos três perfis (`0.3.0`) e boot gráfico dos clientes `core` e `visual` concluídos; voo interativo no cliente gráfico segue pendente de interação manual.** A fase 3 adicionou 35 JARs externos ao lock da fase 2 (`226` mods resolvidos no lock `0.3.0-core`, `260` mods carregados contando bibliotecas embutidas). A fase 4 não foi iniciada.
+
+### Versões, lock e decisões
+
+- **Bases das fases 0, 1 e 2 preservadas integralmente:** Minecraft `1.21.1`, NeoForge `21.1.269`, Java `21` e todos os `191` mods do lock `0.2.0-core` mantidos sem downgrade. `tools/pack.py` recebeu apenas ajuste de regex para aceitar apóstrofo no nome oficial do JAR `L_Ender's Cataclysm 1.21.1-3.33.jar`.
+- **Perfis `0.3.0` (`pack/lock.json` e `pack/catalog.json`):**
+  - `core`: **225** cliente / **217** servidor (`dist/project-ascension-0.3.0-core.mrpack`, `dist/server-lock-core.json`).
+  - `visual`: **226** cliente (acrescenta Distant Horizons `3.5.0`) / **217** servidor.
+  - `fallback`: **224** cliente (sem DH e SSRD) / **216** servidor.
+  - Separação cliente/servidor preservada (`9` mods exclusivamente cliente ausentes de todos os `server-lock-*.json`). Mods de estrutura marcados `client=unsupported/server=required` no Modrinth entraram no cliente com `side_override_reason` explícito para paridade do servidor integrado em singleplayer.
+- **Conjuntos integrados na fase 3 (`+35` JARs):**
+  - **Espaço (P0):** `Ad Astra 1.16.26` (`Common Storage Lib 0.0.10`), `Ad Astra: Planets 1.0.0` (CurseForge `1765411:9323739`, release verificado com todos os planetas/luas externos, 107 estruturas e foguetes Tier 5–10; `1.0.1` citado na página CF sem file ID numérico exposto na busca).
+  - **Oceanos (P0/P1, somando-se ao Create Deep Seas da fase 1):** `Hybrid Aquatic 1.7.5` (`Hybrid API 1.2.1`), `YUNG's API 5.1.9`, `YUNG's Better Ocean Monuments 4.1.2`, `When Dungeons Arise: Seven Seas 1.0.4`, `Underwater Village 1.0.2`, `Deeper Oceans 2.0.1`, `Aquaculture 2 2.7.22`, `Upgrade Aquatic 7.0.4` (`Blueprint 8.2.5`).
+  - **The Lost Cities e Dungeons/Estruturas:** `The Lost Cities 1.21-8.4.12`, `When Dungeons Arise 2.1.68`, `Dungeons and Taverns v4.4.4`, `Dungeon Crawl 2.3.17`, `Repurposed Structures 7.5.22`, coleção `YUNG's Better` (Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Nether Fortresses, End Island, Witch Huts).
+  - **Dimensões e Bosses (P1):** `The Twilight Forest 4.8.3260` (CurseForge `227639:7371728`), `The Aether 1.5.10` (`oωo-lib 0.12.15.6-beta.1`), `L_Ender's Cataclysm 3.33` (`Lionfish-API 3.1`), `Mowzie's Mobs 1.8.2`, `Deeper and Darker 1.4.1`, `Alex's Caves (Unofficial Port) 2.0.10`.
+  - **Projeto Genesis (P0):** `Jurassic Reborn 1.4.2` (`3cnkUCbj`, Modrinth). Não duplicado o JAR oficial de `Citadel 2.7.1`: `citadel-1.21.1-port 2.7.6` da fase 2 atendeu `Jurassic Reborn` (`[2.7.0,)`), `Alex's Mobs` e `Alex's Caves` (`[2.6.0,)`) sem conflito.
+- **Configuração de The Lost Cities (`pack/config/lostcities/common.toml` e `pack/config/lostcities-server.toml`):** `selectedProfile = ""` no Overworld (preservando `Regions Unexplored`, `Deeper Oceans` e dungeons sem inundar o mapa com prédios), com dimensão dedicada `lostcities:lostcity=default` (acessada via cama sobre `minecraft:diamond_block` cercada por crânios) e `avoidStructuresAdjacent = true` / `avoidVillagesAdjacent = true`.
+- **Create Cosmonautics (`26.12.310`) em sandbox separado:** validado isoladamente em `dist/p3-cosmonautics/` e mantido fora do lock principal (`status: "sandbox"` no `pack/catalog.json`). Detalhes em [docs/phase3-cosmonautics-sandbox.md](../docs/phase3-cosmonautics-sandbox.md).
+- **Rejeições e reservas:** registradas em [docs/phase3-rejections.md](../docs/phase3-rejections.md) (`Jurassic Revived`, `Unusual Prehistory 2`, `Ice and Fire` port não oficial, `MineJurassic: Hammond's Legacy`, `Citadel 2.7.1` duplicado, sistemas espaciais concorrentes).
+
+### Evidências reais (macOS 27.3, Apple M5, Temurin 21.0.13.1+2 ARM64)
+
+- Mundo da fase 2 salvo em `dist/p2/world-p2-backup`; heap ajustado para `-Xms4G -Xmx7G` em `dist/core/server/user_jvm_args.txt`; EULA preservada exclusivamente em `dist/core/server/eula.txt`.
+- **Pre-flight de JARs:** `35/35` JARs em `dist/p3/cache/` com `0` falhas, `0` dependências obrigatórias ausentes, `0` `modId`s duplicados e `0` incompatibilidades declaradas.
+- **Boot em lotes no servidor:**
+  - Lote 1 (`dist/p3/batch1.log`, `196` JARs — Espaço + Oceanos + Jurassic Reborn): `Done`, exit `0`, Rapier inicializado em todas as dimensões espaciais.
+  - Lote 2 completo (`dist/p3/batch2.log`, `217` JARs): `Done (26.453s)`, exit `0`.
+- **Extração real (`dist/p3/dumps/` e [docs/phase3-registry-summary.json](../docs/phase3-registry-summary.json)):**
+  - `mods=260`, `items=75819`, `blocks=64877`, `fluids=632`, `entities=1557`, `biomes=253`, `dims=65` (incluindo Lua, Marte, Vênus, Mercúrio, Glacio, órbitas, Júpiter/Saturno/Urano/Netuno/Plutão/Éris + luas, `twilightforest:twilight_forest`, `aether:the_aether`, `deeperdarker:otherside`, `lostcities:lostcity`), `structures=540`, `recipes=61265` (`315` tipos).
+- **Smoke test in-world (`dist/p3/smoke_test.log`, `45` comandos — `Done (13.436s)`):**
+  - **Foguete e destinos espaciais:** posicionados `ad_astra:launch_pad`, `nasa_workbench`, `fuel_refinery`, `oxygen_loader`, `oxygen_distributor`, `solar_panel`; invocado `ad_astra:tier_1_rocket` (`Summoned new Tier 1 Rocket`, confirmado vivo); localizadas estruturas em 3 dimensões espaciais: `ad_astra:lunarian_village` (Lua, `490` b), `ad_astra:mars_temple` (Marte, `524` b), `adastraplanets:callisto/alien_ruin` (Calisto, `107` b).
+  - **Submarino / Deep Seas e oceanos:** montado sublevel submarino de `18` blocos via `sable assemble area` com `create_submarine:ballast_tank`, `oxygene_diffuser`, `submarine_propeller`, `command_sub` e `create:white_seat` (`Mass: 9.0`); localizadas estruturas oceânicas `betteroceanmonuments:ocean_monument` (`1501` b), `dungeons_arise_seven_seas:corsair_corvette` (`1600` b), `underwater_village:cold_big_gate` (`1579` b) e `hybrid_aquatic:whale_fall` (`867` b).
+  - **Estruturas, dimensões e Lost Cities:** localizadas `betterdungeons:skeleton_dungeon` (`1336` b), `dungeons_arise:abandoned_temple` (`2256` b), `dungeoncrawl:dungeon` (`386` b), `jurassicreborn:abandoned_paddock` (`817` b), `twilightforest:dark_tower` (`392` b), `aether:bronze_dungeon` (`150` b) e `deeperdarker:ancient_temple` (`837` b); bloco posicionado em `lostcities:lostcity`.
+  - **Projeto Genesis (DNA e entidade):** posicionadas máquinas reais `cleaning_station`, `dna_extractor`, `dna_sequencer`, `dna_synthesizer`, `embryonic_machine`, `incubator`, `amber_ore`; itens `jurassicreborn:dna/dna_*` confirmados no registro; invocado `jurassicreborn:ankylosaurus` em recinto fechado (`Summoned new Ankylosaurus`, confirmado vivo).
+  - **`spark tps`:** `*20.0 / *20.0 / *20.0 / *20.0 / *20.0 TPS` (mediana `6,8 ms`, p95 `11,8 ms`, CPU processo `10%`).
+- **Save & reopen (`dist/p3/reopen.log`):** `Done (14.456s)`, exit `0`; `launch_pad`, `nasa_workbench`, `dna_extractor`, `incubator`, `ad_astra:tier_1_rocket`, `jurassicreborn:ankylosaurus` e o sublevel submarino Deep Seas (`Mass: 9.0`, `Y: 200.97`) persistiram intactos.
+- **Sandbox separado Create Cosmonautics (`dist/p3-cosmonautics/sandbox.log`):** `19` JARs (núcleo fase 1 + `cosmonautics-26.12.310.jar`), `Done (2.809s)`, exit `0`, Rapier inicializado em `rocketnautics:deep_space` e `rocketnautics:moon` (`40` blocos, `56` itens). Servidor principal restaurado intacto após o ensaio.
+- **Builds e verificação dos 3 perfis (`tools/pack.py`):** `core` (`225/217`), `visual` (`226/217`) e `fallback` (`224/216`) exportados e verificados por SHA-1/SHA-512, integridade ZIP e overrides (`lostcities`, `almostunified`, `ProjectE`, `kubejs`, `aeroclaims`, `ftbchunks`, `ssrd`).
+- **Cliente gráfico no Apple M5 (`dist/p3/client_core.log` e `dist/p3/client_visual.log`):**
+  - `core` (`225` mods): `OpenGL 4.1 Metal - 91.7`, Sodium `0.8.15`, SSRD `2.1.3`, `Sound engine started` no menu principal em ~3m 27s sem crashes.
+  - `visual` (`226` mods): mesma pilha + `DistantHorizons 3.5.0` (`Config initialised`), `Sound engine started` no menu principal em ~3m 13s sem crashes.
+
+### Limitações conhecidas e pendências
+
+- **Média · Teste interativo no cliente gráfico:** lançamento/pouso manual do foguete Tier 1 na Lua e retorno ao Overworld, mergulho em submarino Deep Seas, entrada pela cama na dimensão `lostcities:lostcity` e incubação manual de ovo no `Jurassic Reborn` dependem de interação manual na janela do jogo.
+- **Média · Tempo de boot do cliente (~3m15s) e Every Compat:** com `64.877` blocos registrados (maior contribuinte `Every Compat` + `Macaw's Furniture`: `3.880` blocos), o bake inicial de modelos/atlas no cliente passou de ~1m30s (fase 2) para ~3m15s (fase 3). Avaliar poda seletiva em `pack/config/everycomp-entries.toml` antes do release ou se RAM em 16 GB ficar justa.
+- **Baixa · `Ad Astra: Planets` versão `1.0.0`:** atualizável para `1.0.1` caso o file ID oficial no CurseForge seja confirmado posteriormente.
+- **Baixa · `Create Cosmonautics` fora do lock principal:** mantido em sandbox separado por criar `rocketnautics:moon` sem ponte para `ad_astra:*`.
+
+### Próximas três ações (retomada pelo Codex — iniciar fase 4)
+
+1. **Fase 4 — Progressão MVP (10 eras e marcos):** usar [docs/phase2-registry-summary.json](../docs/phase2-registry-summary.json) e [docs/phase3-registry-summary.json](../docs/phase3-registry-summary.json) para definir `pack/kubejs/` (itens exclusivos de marcos, rotas alternativas OR, receitas e tags), configurar `Chapters` + `FTB Quests`/`FTB Teams` por equipe no servidor e validar ausência de ciclos/softlocks do início ao primeiro foguete e ao endgame.
+2. **ProjectE balanceado (Fase 4):** configurar `pack/config/ProjectE/custom_emc.json` e exclusões explícitas para itens avançados, minerais espaciais, Draconic e componentes de marco, testando no servidor contra loops de EMC.
+3. **Validação manual no cliente `0.3.0-core`/`visual`:** voar o primeiro foguete Tier 1 à Lua e retornar, testar mergulho Deep Seas, confirmar Lost Cities via cama + bloco de diamante + crânios e avaliar desempenho/RAM com Every Compat.
+
+---
+
+## Histórico da fase 2
+
 ## 29/12/2026 — Fase 2 · Tech e mundo básico
 
 **Servidor, extração de registries/receitas, smoke test, reopen, builds dos três perfis e boot gráfico dos clientes `core` e `visual` concluídos; entrada em mundo no cliente gráfico e pilotagem seguem pendentes de interação manual.** A fase 2 adicionou 170 JARs externos ao núcleo preservado da fase 1 (`191` mods resolvidos no lock `0.2.0-core`, `218` mods carregados contando bibliotecas embutidas). A fase 3 não foi iniciada.

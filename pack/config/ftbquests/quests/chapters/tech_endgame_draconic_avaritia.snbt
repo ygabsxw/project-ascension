@@ -1,0 +1,271 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_endgame_draconic_avaritia"
+	group: "113CF6BCDD285672"
+	icon: { id: "draconicevolution:awakened_core" }
+	id: "3F5398A3BAF9B9A2"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: minerar Draconium no The End (cometas/ilhas) ou dimensões compatíveis e fabricar Draconium Core (draconicevolution:draconium_core)."
+				"Lembrete: Draconium e todos os núcleos Draconic têm EMC = 0, valorizando sua infraestrutura de mineração e energia!"
+			]
+			id: "11DF8A994C34821B"
+			rewards: [
+				{
+					id: "6A074B3C41A12D8E"
+					xp: 150
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "O metal das estrelas e do Fim"
+			tasks: [
+				{
+					id: "6F0696D7DAE978C9"
+					item: { count: 1, id: "draconicevolution:draconium_ingot" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "7F48F76D081C4180"
+					item: { count: 1, id: "draconicevolution:draconium_core" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Draconium & Núcleo Básico"
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["11DF8A994C34821B"]
+			description: [
+				"Objetivo: fabricar o Fusion Crafting Core (draconicevolution:crafting_core) e pelo menos 4 Wyvern Crafting Injectors (draconicevolution:wyvern_crafting_injector)."
+				"Como montar corretamente: posicione os Injectors a pelo menos 1 bloco de distância do Core (até 16 blocos), com a frente de cada Injector APONTADA para o Core, e conecte cabos de energia FE na traseira de CADA Injector!"
+				"Diagnóstico: coloque o catalisador no Core e os ingredientes secundários nos Injectors. Clique em 'Start' na GUI do Core — se não iniciar, confira se o tier dos Injectors (Basic/Wyvern/Draconic/Chaotic) atende ao tier pedido no JEI."
+			]
+			id: "67B2242A3C5753B9"
+			rewards: [
+				{
+					id: "64AEC04773DC38D5"
+					xp: 225
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Monte o Fusion Crafting Core cercado por Crafting Injectors"
+			tasks: [
+				{
+					id: "388CFAFE799AD759"
+					item: { count: 1, id: "draconicevolution:crafting_core" }
+					type: "item"
+				}
+				{
+					id: "156BA521C0D715F7"
+					item: { count: 1, id: "draconicevolution:wyvern_crafting_injector" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Fusion Crafting · A Bancada de Energia Extrema"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["67B2242A3C5753B9"]
+			description: [
+				"Objetivo: fabricar o Energy Core (draconicevolution:energy_core)."
+				"Como montar: clique com o botão direito no Energy Core e ative o 'Build Guide' (holograma interno) para escolher o Tier (1 a 8) e ver exatamente onde colocar os Energy Core Stabilizers e blocos de Draconium/Redstone. Conecte Energy Pylons acima/abaixo para enviar e puxar FE!"
+			]
+			id: "46A9E891FA14D8CA"
+			optional: true
+			rewards: [
+				{
+					id: "3AD9D8E7FFB065B0"
+					xp: 250
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Armazene bilhões ou trilhões de FE em uma esfera visual"
+			tasks: [
+				{
+					id: "3172E63FC10A93C8"
+					item: { count: 1, id: "draconicevolution:energy_core" }
+					type: "item"
+				}
+			]
+			title: "Draconic Energy Core · Bateria Estelar"
+			x: 5.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["67B2242A3C5753B9"]
+			description: [
+				"Objetivo: produzir Awakened Draconium (draconicevolution:awakened_draconium_ingot) via Fusion Crafting com Dragon Heart e evoluir para Draconic Chestpiece (draconicevolution:draconic_chestpiece)."
+				"Por quê: o Draconic Chestpiece equipado no slot de peitoral (ou Curios) gera um escudo regenerativo alimentado por FE e aceita módulos de voo criativo, velocidade, escudo extra e imunidade — recompensa OP justa para o endgame!"
+			]
+			id: "44906919D7179B90"
+			rewards: [
+				{
+					id: "376D793776923F60"
+					xp: 350
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Armadura com escudo de energia e módulos personalizáveis"
+			tasks: [
+				{
+					id: "47B583C503953E1F"
+					item: { count: 1, id: "draconicevolution:awakened_draconium_ingot" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "164083D6976EA42F"
+					item: { count: 1, id: "draconicevolution:draconic_chestpiece" }
+					type: "item"
+				}
+			]
+			title: "Wyvern → Awakened Draconium & Equipamento Modular"
+			x: 5.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["44906919D7179B90"]
+			description: [
+				"Objetivo: derrotar o Chaos Guardian nas ilhas do Caos no The End (coordenadas múltiplas de 10.000, ex.: 10000, 0) para coletar Chaos Shards (draconicevolution:chaos_shard) e fabricar Chaotic Core (draconicevolution:chaotic_core)."
+				"Preparação recomendada: Draconic Chestpiece totalmente carregado + Capacitor + módulos de escudo + arco/arma de alto dano para destruir os cristais protegidos."
+				"AVISO sobre o Draconic Reactor (draconicevolution:reactor_core): o reator do Draconic produz energia absurda, mas se o campo de contenção cair a 0%, a explosão destrói centenas de blocos! Só construa o Draconic Reactor em uma dimensão descartável ou muito longe da sua base, sempre com automação de Flux Gates/CC!"
+			]
+			id: "6AFC91753A75248E"
+			optional: true
+			rewards: [
+				{
+					id: "10E7B4E4C02CDEF0"
+					xp: 500
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "O maior desafio de combate — e o alerta máximo de engenharia"
+			tasks: [
+				{
+					id: "3BD24B0AAF779326"
+					item: { count: 1, id: "draconicevolution:chaos_shard" }
+					type: "item"
+				}
+				{
+					id: "1635E671E36983AE"
+					item: { count: 1, id: "draconicevolution:chaotic_core" }
+					type: "item"
+				}
+			]
+			title: "Chaos Guardian & Segurança do Draconic Reactor"
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar a Extreme Crafting Table (avaritia:extreme_crafting_table) e Crystal Matrix Ingots (avaritia:crystal_matrix_ingot)."
+				"Na Era VIII, use Calorite e Draconium para fazer 8 Crystal Matrix Ingots por estrela. Na IX, combine 4 lingotes com o Quantum Core reserva, Mechanical Crafter, Precision Mechanism e duas bancadas."
+			]
+			id: "16AB8BF7E9F733EB"
+			rewards: [
+				{
+					id: "4B189D0B76EF4113"
+					xp: 250
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rota alternativa industrial rumo à Era X"
+			tasks: [
+				{
+					id: "65FC40A72AC54FF0"
+					item: { count: 1, id: "avaritia:extreme_crafting_table" }
+					type: "item"
+				}
+				{
+					id: "7A0F6C08AD06F523"
+					item: { count: 1, id: "avaritia:crystal_matrix_ingot" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Re:Avaritia · Mesa Extrema 9×9 e Crystal Matrix"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["16AB8BF7E9F733EB"]
+			description: [
+				"Fabrique um Neutron Collector. O Neutronium Compressor é um projeto opcional para quem quiser automatizar singularidades."
+				"Extraia Neutron Piles para sua rede. Combine duas pilhas com Draconium, Calorite e Atomic Alloy para obter 4 Neutron Ingots. O lote reduz a espera e economiza espaço na fábrica."
+			]
+			id: "29543949289DABFE"
+			rewards: [
+				{
+					id: "2295A29D774C7A2A"
+					xp: 350
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Automatize a produção de Neutron Ingots"
+			tasks: [
+				{
+					id: "534537BFC5804CA4"
+					item: { count: 1, id: "avaritia:neutron_collector" }
+					type: "item"
+				}
+				{
+					id: "37D39F880F4C75D1"
+					item: { count: 1, id: "avaritia:neutron_ingot" }
+					type: "item"
+				}
+			]
+			title: "Re:Avaritia · Coletor de Nêutrons e Lingotes"
+			x: 3.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["29543949289DABFE"]
+			description: [
+				"Objetivo: fabricar Infinity Catalyst (avaritia:infinity_catalyst) — desbloqueado na Era X — e, se desejar os equipamentos cósmicos finais, Infinity Ingot (avaritia:infinity_ingot)."
+				"Na mesa extrema, combine 4 Neutron Ingots, 4 Crystal Matrix Ingots, 4 Precision Mechanisms, 12 obsidianas e 1 Red Matter para obter 2 catalisadores. Depois da Ascensão, o núcleo reutilizável abre a produção em lotes de Infinity Ingots para a armadura e as ferramentas."
+			]
+			id: "22291BEEC34BEEE1"
+			optional: true
+			rewards: [
+				{
+					id: "45FDB495A53CBF21"
+					xp: 600
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "O ápice opcional da metalurgia cósmica (Era X)"
+			tasks: [
+				{
+					id: "490F4EF1965FF5CA"
+					item: { count: 1, id: "avaritia:infinity_catalyst" }
+					type: "item"
+				}
+			]
+			title: "Re:Avaritia · Infinity Catalyst & Infinity Ingot"
+			x: 7.5d
+			y: 2.0d
+		}
+	]
+	subtitle: ["Fusion Crafting, Energy Core, Chaos Guardian, Neutrônio e equipamentos OP atingíveis"]
+	title: "Endgame · Draconic Evolution & Re:Avaritia"
+}

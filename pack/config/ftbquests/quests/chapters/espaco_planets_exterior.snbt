@@ -1,0 +1,166 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "espaco_planets_exterior"
+	group: "5A31534C146836A1"
+	icon: { id: "adastraplanets:tier_5_rocket" }
+	id: "53645DC593C61D6C"
+	order_index: 1
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: conhecer a expansão Ad Astra: Planets instalada no modpack (65 dimensões totais!)."
+				"Filosofia do Project Ascension: você NÃO é obrigado a farmar cada lua para avançar a Era principal. O Sistema Solar Exterior oferece destinos grandiosos, ruínas alienígenas (107 estruturas), metais exóticos e desafios opcionais de engenharia espacial."
+				"Nota: o Jet Suit (ad_astra:jet_suit) e o Cryo Fuel facilitam muito a exploração de luas com baixa gravidade e frio extremo."
+			]
+			icon: { id: "ad_astra:jet_suit" }
+			id: "68FE782F2A12B57B"
+			rewards: [
+				{
+					id: "28A512E12F434709"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Mais de 20 novos mundos e luas — exploração sem obrigação de visitar todos"
+			tasks: [
+				{
+					id: "2C8366EFFF7614D0"
+					title: "Entendi a progressão do Sistema Solar Exterior"
+					type: "checkmark"
+				}
+			]
+			title: "Além do Cinturão de Asteroides (Tiers 5–10)"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68FE782F2A12B57B"]
+			description: [
+				"Objetivo: fabricar o Tier 5 Rocket (adastraplanets:tier_5_rocket) — desbloqueado na Era VIII — e visitar uma lua de Júpiter como Calisto (adastraplanets:callisto) ou Europa (adastraplanets:europa)."
+				"Exploração: Calisto abriga ruínas alienígenas e acampamentos abandonados (adastraplanets:callisto/alien_ruin) integrados ao loot de Ancient Telemetry Chip!"
+			]
+			id: "7020C88555E413F4"
+			rewards: [
+				{
+					id: "377D5F83AC8F86DB"
+					xp: 350
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Primeiros passos além de Marte e Glacio (Era VIII)"
+			tasks: [
+				{
+					id: "66F1323A53D87EA9"
+					item: { count: 1, id: "adastraplanets:tier_5_rocket" }
+					type: "item"
+				}
+				{
+					id: "27A41C863B0478F3"
+					dimension: "adastraplanets:callisto"
+					title: "Visitar Calisto (adastraplanets:callisto)"
+					type: "dimension"
+				}
+			]
+			title: "Tier 5 · Sistema de Júpiter (Europa, Calisto, Io, Ganímedes)"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7020C88555E413F4"]
+			description: [
+				"Objetivo: fabricar o Tier 6 Rocket (adastraplanets:tier_6_rocket) e explorar Titã (adastraplanets:titan) ou Encélado (adastraplanets:enceladus)."
+				"Dica: pesquise '@adastraplanets' no JEI para ver os metais exclusivos de cada tier (como Abyssium, Helionite e Aurorium — todos com EMC = 0 para preservar a descoberta)."
+			]
+			id: "5B406B6ECB46D09F"
+			optional: true
+			rewards: [
+				{
+					id: "37C300C59E136119"
+					xp: 400
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mares de hidrocarbonetos e luas geladas"
+			tasks: [
+				{
+					id: "3B32D1226B993B87"
+					item: { count: 1, id: "adastraplanets:tier_6_rocket" }
+					type: "item"
+				}
+			]
+			title: "Tier 6 · Sistema de Saturno (Titã, Encélado, Reia)"
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7020C88555E413F4"]
+			description: [
+				"Objetivo: fabricar o Tier 7 Rocket (adastraplanets:tier_7_rocket) e explorar as luas de Urano."
+				"Dica de logística: use Ender Chests, Powah Ender Cells ou AE2 Quantum Link Chamber para conectar postos avançados interplanetários diretamente à sua base principal na Terra!"
+			]
+			id: "34628639FB8F85F5"
+			optional: true
+			rewards: [
+				{
+					id: "68411D6A5CD177F9"
+					xp: 450
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gigante de gelo na fronteira média"
+			tasks: [
+				{
+					id: "7D2199E46F77F579"
+					item: { count: 1, id: "adastraplanets:tier_7_rocket" }
+					type: "item"
+				}
+			]
+			title: "Tier 7 · Sistema de Urano (Titânia, Oberon, Miranda)"
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7020C88555E413F4"]
+			description: [
+				"Objetivo: desbloquear na Era IX os foguetes finais — Tier 8 (Netuno/Tritão), Tier 9 (Plutão/Caronte) e Tier 10 (adastraplanets:tier_10_rocket → Éris e Disnomia)."
+				"Conquista de explorador: estabelecer uma estação permanente em Éris (adastraplanets:eris) com energia, oxigênio e ligação logística à Terra."
+			]
+			id: "2845778BAA6B4022"
+			optional: true
+			rewards: [
+				{
+					id: "7748532DEBD0BB67"
+					xp: 750
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			subtitle: "A fronteira mais distante do Sistema Solar"
+			tasks: [
+				{
+					id: "32F75C5F3BE6D5A3"
+					item: { count: 1, id: "adastraplanets:tier_10_rocket" }
+					type: "item"
+				}
+				{
+					id: "7F8CEE32D6C1569F"
+					dimension: "adastraplanets:eris"
+					title: "Alcançar Éris (adastraplanets:eris)"
+					type: "dimension"
+				}
+			]
+			title: "Tiers 8–10 · Netuno, Tritão, Plutão e Éris (Era IX)"
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Foguetes Tiers 5–10, luas de Júpiter, Saturno, Urano, Netuno, Plutão e Éris"]
+	title: "Ad Astra: Planets · Sistema Solar Exterior"
+}

@@ -1,0 +1,248 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "02_glossario_sistemas"
+	group: "45BE7723ABCB00D9"
+	icon: { id: "minecraft:book" }
+	id: "448AD38E2A6EB105"
+	order_index: 1
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"O que é FE: Forge Energy (também exibida como RF ou IF em alguns mods) é a energia elétrica padrão do modpack."
+				"Compatibilidade: um gerador do Powah ou Immersive Engineering alimenta máquinas do Mekanism, Oritech, Ender IO, AE2, Industrial Foregoing e Ad Astra automaticamente através de cabos compatíveis (Pipez Energy Pipe, cabos Mekanism, conectores IE ou XNet)."
+				"Dica: no Mekanism, a interface pode mostrar Joules (J) por padrão, mas converte 100% automaticamente para FE (2,5 J = 1 FE). Você pode trocar a unidade clicando no ícone de energia na GUI do Mekanism."
+			]
+			icon: { id: "powah:furnator_starter" }
+			id: "6EBCA3D02DB2F5B0"
+			rewards: [
+				{
+					id: "766787DDEE10CDEC"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Compatível entre Mekanism, IE, Powah, Ender IO, AE2 e Ad Astra"
+			tasks: [
+				{
+					id: "7358A5A64CDC2636"
+					title: "Entendi energia elétrica (FE)"
+					type: "checkmark"
+				}
+			]
+			title: "FE (Forge Energy) · A Moeda Elétrica"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6EBCA3D02DB2F5B0"]
+			description: [
+				"O que é RPM: rotações por minuto — determina quão RÁPIDO uma máquina do Create opera."
+				"O que é SU (Stress Units): é o 'torque' disponível na rede cinética. Cada gerador (Water Wheel, Windmill, Steam Engine) produz uma capacidade de SU; cada máquina consome (impacto × RPM) de SU."
+				"Diagnóstico de 'Overstressed': se a rede travar com fumaça, significa que o consumo de SU superou a capacidade dos geradores. Solução: adicione mais geradores (ex.: Large Water Wheels ou Steam Engine) ou reduza o RPM temporariamente usando engrenagens (Small → Large Cogwheel divide o RPM por 2)."
+			]
+			icon: { id: "create:stressometer" }
+			id: "1624700D2D00FF8A"
+			rewards: [
+				{
+					id: "1C50F1B32D94D796"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Velocidade (RPM) vs Capacidade de Torque (SU)"
+			tasks: [
+				{
+					id: "51466CCAC5F479EE"
+					title: "Entendi SU, RPM e Overstressed"
+					type: "checkmark"
+				}
+			]
+			title: "SU & RPM · Força Cinética do Create"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1624700D2D00FF8A"]
+			description: [
+				"O que é pressão (bar): o PneumaticCraft usa ar comprimido gerado por compressores (Air Compressor) e transportado por Pressure Tubes."
+				"Regra de ouro: tubos básicos suportam até 5,0 bar; tubos avançados até 20,0 bar. Se a pressão passar do limite sem alívio, o tubo ou compressor explode!"
+				"Segurança obrigatória: sempre instale uma Safety Tube Module ou controle de redstone (Pressure Gauge Tube) para desligar o compressor antes do limite."
+			]
+			icon: { id: "pneumaticcraft:pressure_gauge" }
+			id: "65D1530D95AF4F68"
+			rewards: [
+				{
+					id: "49263DF5160E4A44"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Ar comprimido — eficiência e risco de explosão"
+			tasks: [
+				{
+					id: "5A3D3C65316DF773"
+					title: "Entendi pressão (bar) e segurança no PneumaticCraft"
+					type: "checkmark"
+				}
+			]
+			title: "Pressão (Bar) · PneumaticCraft"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65D1530D95AF4F68"]
+			description: [
+				"AE2 (Applied Energistics 2): cada dispositivo que consome dados (ME Drive, Terminal, Import/Export Bus, Pattern Provider) usa 1 canal. Um cabo normal (Fluix/Smart Cable) leva 8 canais; um Dense Cable leva 32 canais por face do ME Controller."
+				"Diagnóstico AE2: use Smart Cables para enxergar visualmente quantos canais estão ocupados! Sem ME Controller, a rede inteira (ad-hoc) suporta no máximo 8 dispositivos."
+				"RS (Refined Storage): é a alternativa direta sem limite de canais (custa apenas energia FE crescente por bloco). Ambos são aceitos igualmente para avançar na Era V!"
+			]
+			icon: { id: "ae2:controller" }
+			id: "15DB3DFB83B360F8"
+			rewards: [
+				{
+					id: "22CA51EB086D0FF8"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Entenda a principal diferença entre os dois sistemas digitais"
+			tasks: [
+				{
+					id: "194D797FC15F0A71"
+					title: "Entendi canais do AE2 e a alternativa RS"
+					type: "checkmark"
+				}
+			]
+			title: "Canais · Applied Energistics 2 vs Refined Storage"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"O que faz o Almost Unified: quando vários mods adicionam o mesmo metal (ex.: Steel Ingot do Mekanism, IE, MI e Ad Astra), o Almost Unified padroniza as saídas das receitas e oculta duplicatas redundantes no JEI."
+				"Receitas com Tags (#c:ingots/steel, #c:plates/iron): qualquer versão equivalente funciona nos crafts das Eras. Se algum item raro vier de baú com outro mod, ele ainda funciona via tag."
+			]
+			icon: { id: "mekanism:ingot_steel" }
+			id: "193E4BC4FD684F19"
+			rewards: [
+				{
+					id: "3270831841614F5E"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Por que existe apenas uma versão principal de Aço, Bronze e Cobre"
+			tasks: [
+				{
+					id: "2E2A57041A61B1FA"
+					title: "Entendi unificação de minérios e tags"
+					type: "checkmark"
+				}
+			]
+			title: "Unificação de Materiais (Almost Unified)"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["193E4BC4FD684F19"]
+			description: [
+				"Atenção técnica importante: Create Deep Seas (submarinos/oceano) e Ad Astra (foguetes/planetas) têm sistemas de oxigênio e proteção INDEPENDENTES."
+				"No mar (Deep Seas): use Oxygene Diffuser, Ballast Tank, Diving Suit e Pressure Goggles do create_submarine."
+				"No espaço (Ad Astra): use Space Suit, Oxygen Loader, Oxygen Distributor e combustível do ad_astra. Além disso, submarinos físicos (Sable) não cruzam dimensões — construa veículos ou bases localmente em cada planeta!"
+			]
+			icon: { id: "ad_astra:space_helmet" }
+			id: "7330C2F73B1D3FE4"
+			rewards: [
+				{
+					id: "1CCB036511D3ECE7"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "NÃO confunda Create Deep Seas com Ad Astra!"
+			tasks: [
+				{
+					id: "6EFA760CC88D0DD4"
+					title: "Entendi a diferença entre Deep Seas e Ad Astra"
+					type: "checkmark"
+				}
+			]
+			title: "Oxigênio no Mar vs Oxigênio no Espaço"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7330C2F73B1D3FE4"]
+			description: [
+				"Perfis do modpack: 'core' traz Sodium + SSRD (renderização otimizada sem LOD); 'visual' adiciona Distant Horizons (horizontes distantes em LOD); 'fallback' remove SSRD/DH caso surja incompatibilidade gráfica."
+				"O que é LOD (Level of Detail): o Distant Horizons renderiza terreno muito distante em blocos simplificados com baixo custo de GPU, permitindo enxergar montanhas e oceanos a 64+ chunks de distância."
+				"Recomendação para 16 GB RAM: aloque 8 GB de heap no launcher, 8 chunks de renderização normal, 5 de simulação e, no perfil visual, comece com 64 chunks de LOD em qualidade baixa (sem shaders)."
+			]
+			icon: { id: "minecraft:ender_eye" }
+			id: "40F2EFD628C13FF6"
+			rewards: [
+				{
+					id: "60C0F9478C275813"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Ajustes ideais para 16 GB de RAM (Mac Apple Silicon e Windows)"
+			tasks: [
+				{
+					id: "13F663F770503A97"
+					title: "Li as recomendações de performance e LOD"
+					type: "checkmark"
+				}
+			]
+			title: "Performance, Sodium, SSRD e Distant Horizons (LOD)"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["40F2EFD628C13FF6"]
+			description: [
+				"Gates suaves (Chapters): você sempre vê todas as receitas no JEI e pode guardar loot encontrado cedo sem que o jogo delete ou jogue itens no chão. O servidor apenas impede fabricar ou usar itens de uma Era futura antes de desbloqueá-la."
+				"Política de EMC (ProjectE): o ProjectE desbloqueia na Era IV (Philosopher's Stone) e Era V (Transmutation Table) para eliminar grind repetitivo de recursos comuns (pedra, madeira, ferro, blocos de construção)."
+				"A mesa aceita materiais básicos e combustíveis com valor explícito. Confira a dica do item antes de montar uma linha. Metais espaciais, componentes de era e equipamentos finais dependem da sua fábrica."
+			]
+			icon: { id: "projecte:philosophers_stone" }
+			id: "33DC8FE97AEEA695"
+			rewards: [
+				{
+					id: "2412C0C903DDA965"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "173C4783EA60847B"
+					table_id: 2501419527979719763L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Regras transparentes de gates e política de EMC"
+			tasks: [
+				{
+					id: "444F9A04FAAC412A"
+					title: "Entendi o sistema de Eras e a política de EMC"
+					type: "checkmark"
+				}
+			]
+			title: "Como Funcionam as Eras, Chapters e ProjectE"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["FE, SU, RPM, Pressão, Canais, Unificação, LOD e Regras de Era"]
+	title: "Glossário Técnico & Performance"
+}

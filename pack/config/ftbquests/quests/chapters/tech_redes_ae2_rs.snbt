@@ -1,0 +1,315 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_redes_ae2_rs"
+	group: "113CF6BCDD285672"
+	icon: { id: "ae2:controller" }
+	id: "26DD1C7B05E1A655"
+	order_index: 3
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar Charger (ae2:charger) e Inscriber (ae2:inscriber)."
+				"Como começar: encontre um meteorito do AE2 (use a Meteorite Compass!) para coletar as 4 Inscriber Presses (Calculation, Engineering, Logic e Silicon) e Budding Certus Quartz."
+				"Dica: carregue Certus Quartz no Charger e jogue Charged Certus + Redstone + Nether Quartz numa poça d'água para formar Fluix Crystals!"
+			]
+			id: "1F7B41A8B129F9E1"
+			rewards: [
+				{
+					id: "15893011E167CF59"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "4083D1FC7CDA0840"
+					item: { count: 8, id: "ae2:fluix_crystal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "A base cristalina do Applied Energistics 2"
+			tasks: [
+				{
+					id: "75BA7F569A56A5AF"
+					item: { count: 1, id: "ae2:charger" }
+					type: "item"
+				}
+				{
+					id: "7239E38CAE5668AF"
+					item: { count: 1, id: "ae2:inscriber" }
+					type: "item"
+				}
+			]
+			title: "AE2 · Certus Quartz, Charger e Inscriber"
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1F7B41A8B129F9E1"]
+			description: [
+				"Objetivo: montar sua primeira rede digital funcional do AE2."
+				"Entenda cada peça (sem confusão):"
+				"- Energy Acceptor (ae2:energy_acceptor): converte FE dos seus geradores em energia AE para a rede."
+				"- ME Drive (ae2:drive): é o 'gabinete/leitor' — sozinho ele não guarda nada!"
+				"- Storage Cell (ae2:item_storage_cell_4k): é o 'disco rígido' que vai DENTRO do ME Drive. Cada célula guarda até 63 tipos diferentes de itens (então evite jogar ferramentas quebradas/armaduras com NBT único!)."
+				"- Crafting Terminal (ae2:crafting_terminal): tela ligada por Fluix Glass Cable para acessar e craftar direto do estoque."
+				"Dica JEI: conecte um Storage Bus no seu Storage Controller do Functional Storage para somar todas as gavetas à rede ME!"
+			]
+			id: "56F271A21906E31C"
+			rewards: [
+				{
+					id: "6CAED294629DB535"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "617D2B3A1498C34F"
+					item: { count: 8, id: "ae2:fluix_smart_cable" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Energy Acceptor + ME Drive + Storage Cell + Crafting Terminal"
+			tasks: [
+				{
+					id: "3752C4DF539D157C"
+					item: { count: 1, id: "ae2:energy_acceptor" }
+					type: "item"
+				}
+				{
+					id: "73B3470E9F6F7816"
+					item: { count: 1, id: "ae2:drive" }
+					type: "item"
+				}
+				{
+					id: "4F28EBA6A4AA261F"
+					item: { count: 1, id: "ae2:item_storage_cell_4k" }
+					type: "item"
+				}
+				{
+					id: "1E120E4705C73DDA"
+					item: { count: 1, id: "ae2:crafting_terminal" }
+					type: "item"
+				}
+			]
+			title: "AE2 · Chega de Baús! (Primeira Rede ME)"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["56F271A21906E31C"]
+			description: [
+				"Objetivo: fabricar o ME Controller (ae2:controller) e Smart Cables (ae2:fluix_smart_cable)."
+				"Como funcionam canais: sem Controller, sua rede suporta no máximo 8 dispositivos (canais). Com 1 ME Controller, cada uma das 6 faces libera 32 canais (use Dense Cable saindo do Controller e ramifique com Smart Cables de 8 canais)."
+				"Diagnóstico: olhe para um Smart Cable com o Jade para ver 'Channels: 4 / 8'. Se um terminal ficar offline ('Missing Channel'), puxe uma nova linha de outra face do Controller! Também é a Rota A do Controlador Industrial (Era V)."
+			]
+			id: "35E96C2814EE009A"
+			rewards: [
+				{
+					id: "3179EC1991539FA9"
+					xp: 175
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Saia do limite de 8 canais para redes massivas"
+			tasks: [
+				{
+					id: "2C9276777C695F43"
+					item: { count: 1, id: "ae2:controller" }
+					type: "item"
+				}
+				{
+					id: "53F0777F5580C0D2"
+					item: { count: 1, id: "ae2:fluix_smart_cable" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "AE2 · Canais e ME Controller"
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["35E96C2814EE009A"]
+			description: [
+				"Objetivo: fabricar Import Bus (ae2:import_bus) e Export Bus (ae2:export_bus)."
+				"- Import Bus: PUXA itens de um baú ou máquina para dentro da rede ME."
+				"- Export Bus: EMPURRA continuamente itens filtrados da rede ME para uma máquina (ex.: manter carvão sempre abastecido num gerador)."
+				"Dica: instale Acceleration Cards nos buses para multiplicar a velocidade de transferência."
+			]
+			id: "4C76B44352755654"
+			rewards: [
+				{
+					id: "2A76FC778DCBD3D3"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Conecte fazendas, mineradores e fornalhas à rede"
+			tasks: [
+				{
+					id: "1E2BCD24F45B021F"
+					item: { count: 1, id: "ae2:import_bus" }
+					type: "item"
+				}
+				{
+					id: "7A29B0C8F9FBF6B1"
+					item: { count: 1, id: "ae2:export_bus" }
+					type: "item"
+				}
+			]
+			title: "AE2 · Import Bus e Export Bus"
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["35E96C2814EE009A"]
+			description: [
+				"Objetivo: montar sua primeira estrutura de autocrafting real!"
+				"Os 3 blocos essenciais:"
+				"1. Crafting CPU: um cubo sólido de Crafting Storage (ae2:crafting_unit + Co-Processing Unit) que guarda os passos do pedido."
+				"2. Pattern Encoding Terminal (ae2:pattern_encoding_terminal): grava receitas em Blank Patterns (modo Crafting para bancada; modo Processing para máquinas como Metallurgic Infuser ou Alloy Smelter)."
+				"3. Pattern Provider (ae2:pattern_provider): encostado num Molecular Assembler (para crafts de bancada) OU encostado numa máquina externa do Mekanism/IE/Oritech (configure a máquina para devolver o produto de volta ao Pattern Provider!)."
+				"Desafio prático: automatize Infused Alloy ou Steel no Mekanism via Pattern Provider e peça 64 unidades com 1 clique! E confira ExtendedAE/AdvancedAE no JEI para versões ainda mais rápidas."
+			]
+			id: "7D62E67DABFCC75C"
+			rewards: [
+				{
+					id: "26780939CD0962E9"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "4DBD24AFE95AF16B"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			subtitle: "CPU de Crafting + Pattern Provider + Molecular Assembler"
+			tasks: [
+				{
+					id: "4C9107267FCBBA7C"
+					item: { count: 1, id: "ae2:pattern_provider" }
+					type: "item"
+				}
+				{
+					id: "2B9DDB4456AAC09F"
+					item: { count: 1, id: "ae2:molecular_assembler" }
+					type: "item"
+				}
+				{
+					id: "715669F855F973AB"
+					item: { count: 1, id: "ae2:crafting_unit" }
+					type: "item"
+				}
+				{
+					id: "7C55D9C1ED9A6809"
+					item: { count: 1, id: "ae2:pattern_encoding_terminal" }
+					type: "item"
+				}
+			]
+			title: "AE2 · Autocrafting & Processamento Externo"
+			x: 7.5d
+			y: -0.5d
+		}
+		{
+			description: [
+				"Objetivo: montar uma rede funcional do Refined Storage 2.0!"
+				"Por quê escolher RS: não tem sistema de canais nem limite de 63 tipos por disco — cada Storage Disk armazena a quantidade exata de itens indicada (1k, 4k, 16k, 64k), custando apenas energia FE crescente."
+				"Como montar: alimente o Controller (refinedstorage:controller) com FE, encoste o Disk Drive com Storage Disks dentro e conecte a Crafting Grid (refinedstorage:crafting_grid) com Cables. É a Rota B do Controlador Industrial (Era V)!"
+			]
+			id: "72A54CDE2A1301D8"
+			rewards: [
+				{
+					id: "68A1DAFBB83D7601"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "57A696E695C2BCE2"
+					item: { count: 12, id: "refinedstorage:cable" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Controller + Disk Drive + Storage Disk + Crafting Grid"
+			tasks: [
+				{
+					id: "612273E02C03764E"
+					item: { count: 1, id: "refinedstorage:controller" }
+					type: "item"
+				}
+				{
+					id: "3D9CCC05D27C3977"
+					item: { count: 1, id: "refinedstorage:disk_drive" }
+					type: "item"
+				}
+				{
+					id: "44912C6897F6B4DE"
+					item: { count: 1, id: "refinedstorage:1k_storage_disk" }
+					type: "item"
+				}
+				{
+					id: "28783473DB7EBCFA"
+					item: { count: 1, id: "refinedstorage:crafting_grid" }
+					type: "item"
+				}
+			]
+			title: "Refined Storage · Alternativa Sem Canais"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["72A54CDE2A1301D8"]
+			description: [
+				"Objetivo: fabricar Importer (refinedstorage:importer), Exporter (refinedstorage:exporter) e Autocrafter (refinedstorage:autocrafter)."
+				"Como funciona: grave Patterns na Pattern Grid e insira no Autocrafter. Para crafts de bancada, basta o Autocrafter conectado à rede; para máquinas externas (Mekanism/Ender IO), aponte o Autocrafter para a máquina e use um Importer devolvendo o resultado à rede."
+				"Bônus: o pacote inclui Refined Storage Mekanism Integration (armazenamento de químicos/gases!) e Quartz Arsenal."
+			]
+			id: "22B94A315006B28E"
+			rewards: [
+				{
+					id: "7823A04F6924274D"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "17FE144D7A961286"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Automatize bancadas e máquinas externas com facilidade"
+			tasks: [
+				{
+					id: "25B306DB4C6326FB"
+					item: { count: 1, id: "refinedstorage:importer" }
+					type: "item"
+				}
+				{
+					id: "16240752F2D446CD"
+					item: { count: 1, id: "refinedstorage:exporter" }
+					type: "item"
+				}
+				{
+					id: "3699FE361D37999A"
+					item: { count: 1, id: "refinedstorage:autocrafter" }
+					type: "item"
+				}
+			]
+			title: "Refined Storage · Importer, Exporter & Autocrafter"
+			x: 3.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["Chega de baús: células, canais, import/export e autocrafting real"]
+	title: "Redes Digitais · AE2 & Refined Storage"
+}

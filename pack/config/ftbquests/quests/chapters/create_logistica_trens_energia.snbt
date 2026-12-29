@@ -1,0 +1,235 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "create_logistica_trens_energia"
+	group: "591025DFA36F34D9"
+	icon: { id: "create:track" }
+	id: "6B204CBEC090BF75"
+	order_index: 1
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar Belt Connector (create:belt_connector), Andesite Funnel (create:andesite_funnel) e Chute (create:chute)."
+				"Como montar: clique com o Belt Connector em dois Shafts paralelos e alinhados (na horizontal ou a 45°). Encaixe Funnels em baús/máquinas para puxar ou empurrar itens na direção da seta (inverta com Wrench)."
+			]
+			id: "1F5987BECE0F5E19"
+			rewards: [
+				{
+					id: "39248C2267D4868C"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2B2E6149AB098DB5"
+					item: { count: 4, id: "create:chute" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Movimente itens entre máquinas sem usar tubos externos"
+			tasks: [
+				{
+					id: "417366C5BBB980B6"
+					item: { count: 1, id: "create:belt_connector" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "538703AD91CECF36"
+					item: { count: 1, id: "create:andesite_funnel" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Esteiras, Funis e Calhas"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1F5987BECE0F5E19"]
+			description: [
+				"Objetivo: experimentar o sistema nativo de logística do Create 6 — Packager (create:packager), Chain Conveyor (create:chain_conveyor) e Package Frogport (create:package_frogport)."
+				"Por quê: em vez de cruzar dezenas de esteiras, o Packager embala itens com endereço e o Frogport despacha e recebe pacotes por correntes suspensas entre salas inteiras da fábrica!"
+				"Dica: segure 'W' sobre o Packager e o Frogport para ver o Ponder animado."
+			]
+			id: "4B96A00DE90B882B"
+			rewards: [
+				{
+					id: "2A16BDB8836236C1"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "38E724ACDAC3A0FB"
+					item: { count: 2, id: "create:chain_conveyor" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Envie caixas endereçadas por correntes aéreas"
+			tasks: [
+				{
+					id: "1417F4B999FA92E3"
+					item: { count: 1, id: "create:packager" }
+					type: "item"
+				}
+				{
+					id: "4FE53EF41A6B561F"
+					item: { count: 1, id: "create:package_frogport" }
+					type: "item"
+				}
+			]
+			title: "Logística Create 6: Packagers & Frogports"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4B96A00DE90B882B"]
+			description: [
+				"Objetivo: montar uma ferrovia básica com Train Track (create:track), Train Station (create:track_station) e Train Controls (create:controls)."
+				"Como funciona: coloque a Train Station ao lado do trilho, clique em 'Create New Train', monte bogeys, vagões com baús/tanques e um Train Controls virado para frente, e clique em 'Assemble Train'."
+				"Bônus Steam 'n' Rails: pesquise '@railways' no JEI para trilhos largos/estreitos, acopladores (Track Coupler), chaminés e chapéus de maquinista (Conductor Cap) que automatizam horários!"
+			]
+			id: "49DE58ADD9364E36"
+			rewards: [
+				{
+					id: "19A3186FCA5C0124"
+					xp: 125
+					type: "xp"
+				}
+				{
+					id: "3313D0B4811EAE8D"
+					item: { count: 1, id: "railways:blue_conductor_cap" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transporte grandes volumes entre biomas e dimensões"
+			tasks: [
+				{
+					id: "114BEC8B61C3F68C"
+					item: { count: 1, id: "create:track" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "18FCA4B11D5331F1"
+					item: { count: 1, id: "create:track_station" }
+					type: "item"
+				}
+				{
+					id: "10551C0CB60A971F"
+					item: { count: 1, id: "create:controls" }
+					type: "item"
+				}
+			]
+			title: "Ferrovia Create & Steam 'n' Rails"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1F5987BECE0F5E19"]
+			description: [
+				"Objetivo: fabricar o Alternator (createaddition:alternator) e o Electric Motor (createaddition:electric_motor)."
+				"Uso duplo: o Alternator transforma força cinética (SU) em energia elétrica (FE); o Electric Motor faz o oposto — consome FE da sua rede elétrica para girar linhas do Create exatamente no RPM que você ajustar!"
+				"Dica: use Modular Accumulator e Connectors para distribuir energia por cabos aéreos."
+			]
+			id: "6698487C0209989A"
+			rewards: [
+				{
+					id: "155111C381C2C6ED"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1FDBE75EE46562DD"
+					item: { count: 4, id: "createaddition:copper_spool" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Converta SU ↔ FE com Alternator e Electric Motor"
+			tasks: [
+				{
+					id: "186E71D923430D9B"
+					item: { count: 1, id: "createaddition:alternator" }
+					type: "item"
+				}
+				{
+					id: "655C1A61C1DDCC1E"
+					item: { count: 1, id: "createaddition:electric_motor" }
+					type: "item"
+				}
+			]
+			title: "Eletricidade Create (Crafts & Additions)"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6698487C0209989A"]
+			description: [
+				"Objetivo: iniciar extração/refino de petróleo com Create: Diesel Generators (createdieselgenerators:pumpjack_head / diesel_engine) ou TFMG (tfmg:pumpjack_base / steel_distillation_controller)."
+				"Por quê: oferece motores compactos de alto torque (SU), combustíveis refinados (diesel/gasolina/biodiesel) e concreto industrial para fábricas e pistas de pouso."
+				"Dica JEI: pesquise '@createdieselgenerators' para biodiesel vegetal rápido ou '@tfmg' para refinaria petroquímica completa."
+			]
+			id: "418514CA80445209"
+			optional: true
+			rewards: [
+				{
+					id: "76C28C1406FF5B29"
+					xp: 125
+					type: "xp"
+				}
+				{
+					id: "247C3C5C9BA6B9CE"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Perfure petróleo, destile combustível e rode motores a combustão"
+			tasks: [
+				{
+					id: "733B16A8944A4A11"
+					item: { count: 1, id: "createdieselgenerators:diesel_engine" }
+					type: "item"
+				}
+			]
+			title: "Petróleo, Diesel & Indústria Pesada (Diesel Gen / TFMG)"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["49DE58ADD9364E36"]
+			description: [
+				"Objetivo: conhecer o Create Jetpack (create_jetpack:jetpack) e o Create Power Loader (create_power_loader:andesite_chunk_loader)."
+				"Jetpack: usa ar pressurizado (carregado em Backtank no Create) — ótimo para construir fábricas altas e hangares!"
+				"Power Loader: um carregador de chunk que exige rotação constante (SU) para manter uma área ativa (lembre-se de moderar o número de chunk loaders em servidores)."
+			]
+			id: "23C53137CE54A0FF"
+			optional: true
+			rewards: [
+				{
+					id: "393A51C8F686091B"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mobilidade na fábrica e carregamento cinético de chunks"
+			tasks: [
+				{
+					id: "1F3692B9742D02F4"
+					item: { count: 1, id: "create_jetpack:jetpack" }
+					type: "item"
+				}
+			]
+			title: "Jetpack a Ar e Power Loader"
+			x: 6.0d
+			y: -1.5d
+		}
+	]
+	subtitle: ["Esteiras, Packagers, trens Steam 'n' Rails, Diesel/TFMG e Eletricidade"]
+	title: "Create · Logística, Trens, Petróleo & FE"
+}

@@ -1,0 +1,165 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "fazenda_abelhas_cultivos"
+	group: "4810E88036EA4D54"
+	icon: { id: "farmersdelight:cooking_pot" }
+	id: "1EFE0F4404D774C1"
+	order_index: 2
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar Stove (farmersdelight:stove), Cooking Pot (farmersdelight:cooking_pot), Cutting Board e Iron Knife."
+				"Como usar: coloque o Cooking Pot sobre o Stove (ou fogueira), combine ingredientes e tigelas para preparar ensopados, massas e banquetes com efeitos Nourishment e Comfort (veja a saturação real na barra de fome via AppleSkin!)."
+				"Extra: explore também vinhos, queijos e chás nos mods [Let's Do] Vinery, Meadow e HerbalBrews!"
+			]
+			id: "7C6604C834D1580E"
+			rewards: [
+				{
+					id: "2C1F0D0B1281E511"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "601C0CE7077B2ACB"
+					item: { count: 1, id: "farmersdelight:iron_knife" }
+					type: "item"
+				}
+			]
+			shape: "heart"
+			subtitle: "Pratos completos dão buffs de regeneração e muito mais saturação"
+			tasks: [
+				{
+					id: "15B3B8592A075477"
+					item: { count: 1, id: "farmersdelight:stove" }
+					type: "item"
+				}
+				{
+					id: "2D3AFF8CEFFA1B42"
+					item: { count: 1, id: "farmersdelight:cooking_pot" }
+					type: "item"
+				}
+				{
+					id: "4D2D04A9CE247674"
+					item: { count: 1, id: "farmersdelight:cutting_board" }
+					type: "item"
+				}
+			]
+			title: "Farmer's Delight & Let's Do · Cozinha Nutritiva"
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar uma Bee Cage (productivebees:bee_cage), uma Advanced Beehive (productivebees:advanced_oak_beehive) e uma Centrifuge (productivebees:centrifuge)."
+				"Como funciona: capture abelhas com a Bee Cage, coloque-as na Advanced Beehive com um Expansion Box em cima e posicione o bloco de alimentação (Feeding Slab / bloco do minério) na frente da colmeia. Processe os favos (Combs) na Centrifuge para extrair mel, cera e recursos!"
+				"Dica: use Simulation Upgrade dentro da colmeia para as abelhas produzirem sem precisar sair voando (reduz muito o lag em bases grandes!)."
+			]
+			id: "40B31C0F50BA47C7"
+			rewards: [
+				{
+					id: "76573F0F0574BDE2"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Produza minérios e materiais renováveis com abelhas"
+			tasks: [
+				{
+					id: "17B345AD42032F8E"
+					item: { count: 1, id: "productivebees:bee_cage" }
+					type: "item"
+				}
+				{
+					id: "33E13F4CF00278BB"
+					item: { count: 1, id: "productivebees:advanced_oak_beehive" }
+					type: "item"
+				}
+				{
+					id: "222760591C717CA9"
+					item: { count: 1, id: "productivebees:centrifuge" }
+					type: "item"
+				}
+			]
+			title: "Productive Bees · Apicultura Industrial"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Objetivo: montar o Infusion Altar (mysticalagriculture:infusion_altar) cercado por 8 Infusion Pedestals (mysticalagriculture:infusion_pedestal) e coletar Inferium Essence."
+				"Como funciona: coloque a semente base no Altar central e as essências/materiais nos 8 Pedestais ao redor, depois dê um pulso de redstone (botão/alavanca) no Altar para infundir novas sementes!"
+				"Dica de automação: combine com Hydroponic Beds (Industrial Foregoing), Harvester Pylons ou enxadas/regadores para colher fazendas inteiras direto para sua rede AE2/RS."
+			]
+			id: "128DF4A5916644F8"
+			rewards: [
+				{
+					id: "6E83927B92B1CF89"
+					xp: 125
+					type: "xp"
+				}
+				{
+					id: "3CB08410BFF4EE08"
+					item: { count: 16, id: "mysticalagriculture:inferium_essence" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cultive essências para automatizar metais, gemas e insumos"
+			tasks: [
+				{
+					id: "2E264BACB123CF70"
+					item: { count: 1, id: "mysticalagriculture:infusion_altar" }
+					type: "item"
+				}
+				{
+					id: "5DFF5B2A9FD66C09"
+					item: { count: 1, id: "mysticalagriculture:infusion_pedestal" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Mystical Agriculture · Sementes de Recursos"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["128DF4A5916644F8"]
+			description: [
+				"Objetivo: fabricar o Master Infusion Crystal (mysticalagriculture:master_infusion_crystal — durabilidade infinita!) e refinar essências até Supremium Essence (mysticalagriculture:supremium_essence)."
+				"Uso: libera sementes avançadas e armaduras/ferramentas modulares do Mystical Agriculture."
+			]
+			id: "712EFFE3735FBADF"
+			optional: true
+			rewards: [
+				{
+					id: "1E6D7912B27471C9"
+					xp: 200
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escale sua produção agrícola até o endgame"
+			tasks: [
+				{
+					id: "61BE76A46AC8E4D2"
+					item: { count: 1, id: "mysticalagriculture:master_infusion_crystal" }
+					type: "item"
+				}
+				{
+					id: "79593CB32D8A8FD6"
+					item: { count: 1, id: "mysticalagriculture:supremium_essence" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Cristal Mestre & Essência Supremium"
+			x: 6.5d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Farmer's Delight, Let's Do, Productive Bees e Mystical Agriculture"]
+	title: "Fazenda, Culinária, Abelhas & Cultivos"
+}

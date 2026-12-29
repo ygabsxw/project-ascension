@@ -1,0 +1,162 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "era_03_04_mecanica_eletrica"
+	group: "29384ABE8DDDA347"
+	icon: { id: "ascension:electrical_core" }
+	id: "6F7EDDB0919F7011"
+	order_index: 2
+	quest_links: [
+		{
+			id: "687BAE29670F249E"
+			linked_quest: "4390E860B37CD493"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "6EA5C091A6FCBFC8"
+			linked_quest: "6BB38D085014FFE7"
+			shape: "hexagon"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "2F467CC5C9055867"
+			linked_quest: "300DE198A3E299CD"
+			shape: "hexagon"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["4390E860B37CD493"]
+			description: [
+				"Objetivo: preparar sua primeira geração estável de FE para o Núcleo Elétrico."
+				"Rota A (Create): construa Rolling Mill + Copper Spool + Alternator (Create Crafts & Additions)."
+				"Rota B (IE/Powah): monte Kinetic Dynamo com Water Wheels do IE, ou um Furnator/Thermo Generator do Powah."
+				"Próximo passo: conclua o Núcleo Elétrico (Era III) para abrir a Era IV."
+			]
+			id: "3F5DC8694B6DB4AA"
+			rewards: [
+				{
+					id: "7E958122B9B3BDB9"
+					xp: 75
+					type: "xp"
+				}
+				{
+					id: "1C6F3E7B840577E2"
+					item: { count: 16, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Converta torque do Create em FE ou monte geradores FE"
+			tasks: [
+				{
+					id: "6322217C8346A0B7"
+					item: { count: 1, id: "powah:dielectric_casing" }
+					type: "item"
+				}
+			]
+			title: "Ponte Cinética → Elétrica"
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["4390E860B37CD493"]
+			description: [
+				"Objetivo: lembrar que a Era III é o momento ideal para montar seu primeiro barco (High Seas), carro (Offroad) ou aeronave leve (Create Aeronautics)."
+				"Por quê: veículos transformam a busca por biomas, vilas, ilhas e ruínas em uma aventura real. Consulte os capítulos do Grupo 3 (Engenharia Create & Veículos)."
+			]
+			icon: { id: "aeronautics:andesite_propeller" }
+			id: "1B8B3F033942AD22"
+			optional: true
+			rewards: [
+				{
+					id: "2B67BBE0A19879A0"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Aviões, carros Offroad e barcos antes mesmo do espaço"
+			tasks: [
+				{
+					id: "23438A1B71E1BDB7"
+					title: "Conheci os capítulos de veículos da Era III"
+					type: "checkmark"
+				}
+			]
+			title: "Primeiros Veículos e Expedições (Era III)"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6BB38D085014FFE7"]
+			description: [
+				"Objetivo: escolher seu mod industrial principal da Era IV."
+				"- Rota A (Mekanism): Metallurgic Infuser + Enrichment Chamber + Advanced Control Circuit."
+				"- Rota B (Modern Industrialization): máquinas a vapor evoluindo para Electronic Circuit e Advanced Machine Hull."
+				"- Rota C (Oritech + Ender IO): Foundry/Assembler + Processing Unit + Double-Layer Capacitor."
+				"Dica: todas levam ao mesmo Processador Digital (ascension:digital_processor)!"
+			]
+			icon: { id: "mekanism:steel_casing" }
+			id: "4E94D0DE3C260D82"
+			rewards: [
+				{
+					id: "4628681FF29D5D6E"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			subtitle: "Mekanism, Modern Industrialization ou Oritech + Ender IO"
+			tasks: [
+				{
+					id: "50B7BE5744DB3156"
+					title: "Escolhi minha rota elétrica para a Era IV"
+					type: "checkmark"
+				}
+			]
+			title: "Três Rotas Elétricas na Era IV"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6BB38D085014FFE7"]
+			description: [
+				"Objetivo: fabricar a Pedra Filosofal (projecte:philosophers_stone), desbloqueada na Era IV."
+				"Receita integrada: combina Redstone, Glowstone, Diamante e 1 Núcleo Elétrico (ascension:electrical_core)."
+				"Uso prático: transmutação rápida no mundo (tecla 'V'/'C' do ProjectE), bancada portátil e pré-requisito para a Mesa de Transmutação na Era V."
+			]
+			id: "4096788F02BC82F6"
+			optional: true
+			rewards: [
+				{
+					id: "3F3BCB79A3580F85"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Primeiro contato com o ProjectE balanceado"
+			tasks: [
+				{
+					id: "256A249DAE3F1F51"
+					item: { count: 1, id: "projecte:philosophers_stone" }
+					type: "item"
+				}
+			]
+			title: "Alquimia Desbloqueada: Pedra Filosofal"
+			x: 6.0d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Da força cinética (SU) à eletricidade (FE), máquinas e Pedra Filosofal"]
+	title: "Eras III–IV · Mecânica e Elétrica"
+}

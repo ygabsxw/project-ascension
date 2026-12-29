@@ -1,0 +1,42 @@
+{
+  "restrictions": {
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventCraft": true,
+    "preventStationCraft": true,
+    "preventUse": true,
+    "preventTransfer": false,
+    "preventTravel": false,
+    "hideInJei": false
+  },
+  "items": [
+    "ascension:ascension_core",
+    "avaritia:infinity_catalyst",
+    "avaritia:infinity_ingot",
+    "avaritia:infinity",
+    "avaritia:infinity_nugget",
+    "avaritia:infinity_helmet",
+    "avaritia:infinity_chestplate",
+    "avaritia:infinity_pants",
+    "avaritia:infinity_boots",
+    "avaritia:infinity_sword",
+    "avaritia:infinity_pickaxe",
+    "avaritia:infinity_bow",
+    "avaritia:infinity_axe",
+    "avaritia:infinity_shovel",
+    "avaritia:infinity_hoe",
+    "avaritia:infinity_ring",
+    "avaritia:infinity_totem",
+    "avaritia:infinity_mace",
+    "avaritia:infinity_elytra",
+    "draconicevolution:chaotic_chestpiece",
+    "draconicevolution:chaotic_pickaxe",
+    "draconicevolution:chaotic_axe",
+    "draconicevolution:chaotic_shovel",
+    "draconicevolution:chaotic_hoe",
+    "draconicevolution:chaotic_capacitor",
+    "draconicevolution:chaotic_sword",
+    "draconicevolution:chaotic_staff",
+    "draconicevolution:chaotic_bow"
+  ]
+}

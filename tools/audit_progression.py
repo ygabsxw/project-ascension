@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Audit Phase 7 progression DAG, multi-chapter FTB Quests, reward tables, item/dimension/structure/loot IDs, routes, and EMC exclusions."""
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK = ROOT / "pack"
+KUBEJS = PACK / "kubejs"
+FTBQ = PACK / "config" / "ftbquests" / "quests"
+
+
+def main():
+    errors = []
+    spec = json.loads((PACK / "progression" / "eras.json").read_text(encoding="utf-8"))
+
+    # 1. Check Chapters stages exist and form a strict acyclic chain
+    era_stage_order = {None: 1}
+    item_unlock_era = {}
+    for era in spec["eras"]:
+        n = era["number"]
+        if era["required_stage"]:
+            era_stage_order[era["required_stage"]] = n
+        for item in era["gated_items"]:
+            if item in item_unlock_era:
+                errors.append(f"Item gated in multiple eras: {item}")
+            item_unlock_era[item] = n
+
+        if era["gated_items"]:
+            sf = KUBEJS / "data" / "ascension" / "chapters" / "stages" / f"{era['id']}.json"
+            if not sf.is_file():
+                errors.append(f"Missing Chapters stage file: {sf}")
+            else:
+                sd = json.loads(sf.read_text(encoding="utf-8"))
+                if sd["items"] != era["gated_items"]:
+                    errors.append(f"Stage file items mismatch for {era['id']}")
+                if sd["restrictions"]["dropFromInventory"] or sd["restrictions"]["preventPickup"] or sd["restrictions"]["hideInJei"]:
+                    errors.append(f"Anti-frustration flag violated in {era['id']}")
+
+    # 2. Check DAG of milestone crafting recipes in 01_ascension_progression.js
+    recipe_js = (KUBEJS / "server_scripts" / "01_ascension_progression.js").read_text(encoding="utf-8")
+    recipe_blocks = re.findall(
+        r'event\.shaped\(\s*"([^"]+)"\s*,\s*\[[^\]]+\]\s*,\s*\{([^}]+)\}\s*\)(?:\.keepIngredient\([^)]+\))?\.id\(\s*"([^"]+)"\s*\)',
+        recipe_js,
+        re.S,
+    )
+    print(f"Parsed {len(recipe_blocks)} progression recipes in 01_ascension_progression.js")
+    if len(recipe_blocks) < 20:
+        errors.append(f"Expected >=20 progression recipes, found {len(recipe_blocks)}")
+
+    routes_by_output = {}
+    recipe_inputs = {}
+    for out_raw, map_body, rid in recipe_blocks:
+        out_id = out_raw.split()[-1]
+        inputs = re.findall(r'"([^"]+)"', map_body)
+        routes_by_output.setdefault(out_id, []).append(rid)
+        recipe_inputs[rid] = (out_id, inputs)
+
+        out_era = item_unlock_era.get(out_id)
+        if out_era is not None:
+            for inp in inputs:
+                if inp.startswith("#"):
+                    continue
+                inp_era = item_unlock_era.get(inp, 1)
+                if inp_era > out_era:
+                    errors.append(f"CYCLE/SOFTLOCK: recipe {rid} (output {out_id} at Era {out_era}) requires {inp} gated at Era {inp_era}!")
+
+    for era in spec["eras"]:
+        if era["number"] >= 2:
+            m_item = era["milestone_item"]
+            rlist = routes_by_output.get(m_item, [])
+            if len(rlist) < 2:
+                errors.append(f"Era {era['number']} milestone {m_item} has fewer than 2 alternative routes: {rlist}")
+
+    earth_only_outputs = {"ascension:aerospace_controller", "ad_astra:nasa_workbench"}
+    forbidden_before_space = ("ad_astra:desh", "ad_astra:ostrum", "ad_astra:calorite", "ad_astra:moon", "ad_astra:mars", "adastraplanets:")
+    for rid, (out_id, inputs) in recipe_inputs.items():
+        if out_id in earth_only_outputs:
+            for inp in inputs:
+                if inp.startswith(forbidden_before_space):
+                    errors.append(f"SPACE SOFTLOCK: {rid} ({out_id}) requires extraterrestrial item {inp} before 1st rocket!")
+
+    # 3. Verify custom ascension items, textures, models, and EMC exclusions
+    ascension_items = set(re.findall(r'id:\s*"(ascension:[a-z0-9_]+)"', (KUBEJS / "startup_scripts" / "01_ascension_items.js").read_text()))
+    print(f"Registered custom ascension items: {len(ascension_items)}")
+
+    for aid in sorted(ascension_items):
+        short = aid.split(":")[1]
+        if not (KUBEJS / "assets" / "ascension" / "textures" / "item" / f"{short}.png").is_file():
+            errors.append(f"Missing texture for {aid}")
+        if not (KUBEJS / "assets" / "ascension" / "models" / "item" / f"{short}.json").is_file():
+            errors.append(f"Missing model for {aid}")
+
+    emc_policy = json.loads((PACK / "config" / "ProjectE" / "custom_emc.json").read_text())
+    emc_excluded = {e["id"] for e in emc_policy["entries"] if e.get("emc") == 0}
+    expected = dict.fromkeys(spec["emc_exclusions"], 0)
+    expected.update(spec["emc_values"])
+    if len(emc_policy["entries"]) != len(expected) or {e["id"]: e["emc"] for e in emc_policy["entries"]} != expected:
+        errors.append("ProjectE custom EMC differs from eras.json")
+    if set(spec["emc_values"]) & (set(item_unlock_era) | emc_excluded):
+        errors.append("Positive EMC on a gated or excluded item")
+
+    fusion = json.loads((KUBEJS / "data/ascension/recipe/orbital_fusion.json").read_text())
+    if fusion["result"] != {"id": "draconicevolution:awakened_core", "count": 2} or len(fusion["ingredients"]) != 8:
+        errors.append("Orbital fusion must supply both cores with eight injectors")
+    for part in fusion["ingredients"]:
+        if item_unlock_era.get(part["ingredient"]["item"], 1) > 9:
+            errors.append(f"Fusion blocked in era IX by {part}")
+    for route, key in [("chaotic", "draconicevolution:chaotic_core"), ("infinity", "avaritia:infinity_catalyst")]:
+        required = {key, "ascension:cosmic_matrix", "ascension:pressure_alloy", "ascension:orbital_beacon"}
+        _, inputs = recipe_inputs.get("ascension:ascension_core_" + route, (None, []))
+        if not required.issubset(inputs):
+            errors.append(f"Missing final ingredients for {route}: {required.difference(inputs)}")
+
+    for aid in sorted(ascension_items):
+        if aid not in emc_excluded:
+            errors.append(f"Ascension item missing from ProjectE EMC exclusion policy: {aid}")
+
+    forbidden_rewards = set(emc_excluded) | set(item_unlock_era.keys())
+
+    # 4. Audit ALL FTB Quests chapter groups, reward tables, chapters, links, global DAG, and real registry IDs
+    groups_text = (FTBQ / "chapter_groups.snbt").read_text(encoding="utf-8")
+    valid_group_ids = set(re.findall(r'id:\s*"([A-F0-9]{16})"', groups_text))
+
+    table_files = sorted((FTBQ / "reward_tables").glob("*.snbt")) if (FTBQ / "reward_tables").is_dir() else []
+    valid_table_longs = set()
+    all_global_ids = {}  # id -> source file
+    referenced_items = set()
+    referenced_dims = set()
+    referenced_structs = set()
+
+    def register_id(hex_id: str, src: str):
+        if hex_id[0] not in "1234567":
+            errors.append(f"FTB Quests ID {hex_id} in {src} overflows signed Java Long.parseLong(hex, 16) (must start with 1..7)")
+        if hex_id in all_global_ids:
+            errors.append(f"Duplicate FTB Quests ID {hex_id} in {src} (already in {all_global_ids[hex_id]})")
+        else:
+            all_global_ids[hex_id] = src
+
+    for gid in valid_group_ids:
+        register_id(gid, "chapter_groups.snbt")
+
+    for tf in table_files:
+        txt = tf.read_text(encoding="utf-8")
+        ids = re.findall(r'\bid:\s*"([A-F0-9]{16})"', txt)
+        if not ids:
+            errors.append(f"Reward table missing id: {tf.name}")
+            continue
+        table_hex = ids[0]
+        valid_table_longs.add(int(table_hex, 16))
+        for i in ids:
+            register_id(i, f"reward_tables/{tf.name}")
+        for it in re.findall(r'item:\s*\{\s*count:\s*\d+,\s*id:\s*"([^"]+)"\s*\}', txt):
+            referenced_items.add(it)
+            if it in forbidden_rewards:
+                errors.append(f"Reward table {tf.name} grants gated/EMC-excluded item: {it}")
+
+    chapter_files = sorted((FTBQ / "chapters").glob("*.snbt"))
+    if not chapter_files:
+        errors.append("No FTB Quests chapter files found!")
+
+    q_deps = {}
+    q_links = []
+    stage_unlocks_found = set()
+    chapter_cmd_unlocks_found = set()
+
+    for cf in chapter_files:
+        txt = cf.read_text(encoding="utf-8")
+        # Check group ref
+        mg = re.search(r'\tgroup:\s*"([A-F0-9]{16})"', txt)
+        if not mg or mg.group(1) not in valid_group_ids:
+            errors.append(f"Chapter {cf.name} references unknown group ID")
+
+        # Register chapter ID + quest/task/reward/link IDs (excluding dependencies/linked_quest/group)
+        for line in txt.splitlines():
+            m = re.match(r'^\t+id:\s*"([A-F0-9]{16})"$', line)
+            if m:
+                register_id(m.group(1), f"chapters/{cf.name}")
+
+        # Parse quest links
+        for lq in re.findall(r'linked_quest:\s*"([A-F0-9]{16})"', txt):
+            q_links.append((cf.name, lq))
+
+        # Parse referenced items (icons, tasks, rewards), dimensions, structures, table_ids
+        for it in re.findall(r'(?:icon|item):\s*\{[^}]*\bid:\s*"([a-z0-9_]+:[a-z0-9_/.-]+)"', txt):
+            referenced_items.add(it)
+        for dim in re.findall(r'\tdimension:\s*"([^"]+)"', txt):
+            referenced_dims.add(dim)
+        for st in re.findall(r'\tstructure:\s*"([^"]+)"', txt):
+            referenced_structs.add(st)
+        for tid in re.findall(r'\ttable_id:\s*(\d+)L', txt):
+            if int(tid) not in valid_table_longs:
+                errors.append(f"Chapter {cf.name} references unknown reward table_id: {tid}L")
+
+        # Check stage rewards
+        for stg in re.findall(r'\tstage:\s*"(ascension:era_\d+)"', txt):
+            stage_unlocks_found.add(stg)
+        for cmd in re.findall(r'\tcommand:\s*"/chapters add @p (ascension:era_\d+)"', txt):
+            chapter_cmd_unlocks_found.add(cmd)
+
+        # Parse quests and rewards inside quests section
+        q_section = txt.split("\tquests: [\n", 1)[1] if "\tquests: [\n" in txt else ""
+        quest_chunks = q_section.split("\t\t{\n")[1:]
+        for qc in quest_chunks:
+            m_id = re.search(r'\n\t\t\tid:\s*"([A-F0-9]{16})"', qc)
+            if not m_id:
+                continue
+            qid = m_id.group(1)
+            m_deps = re.search(r'dependencies:\s*\[([^\]]+)\]', qc)
+            deps = re.findall(r'"([A-F0-9]{16})"', m_deps.group(1)) if m_deps else []
+            q_deps[qid] = deps
+
+            # Verify no reward item in this quest grants a gated/excluded item
+            m_rew = re.search(r'\trewards:\s*\[(.*?)\n\t\t\t\]', qc, re.S)
+            if m_rew:
+                for rit in re.findall(r'item:\s*\{\s*count:\s*\d+,\s*id:\s*"([^"]+)"\s*\}', m_rew.group(1)):
+                    if rit in forbidden_rewards:
+                        errors.append(f"Quest {qid} in {cf.name} rewards gated/excluded item: {rit}")
+
+    # Verify all 9 Era stages (era_2..era_10) have BOTH gamestage and /chapters add rewards
+    expected_stages = {f"ascension:era_{i}" for i in range(2, 11)}
+    if stage_unlocks_found != expected_stages:
+        errors.append(f"Missing gamestage rewards for eras: {sorted(expected_stages - stage_unlocks_found)}")
+    if chapter_cmd_unlocks_found != expected_stages:
+        errors.append(f"Missing /chapters add command rewards for eras: {sorted(expected_stages - chapter_cmd_unlocks_found)}")
+
+    # Verify all quest links point to real quest IDs
+    for cname, lq in q_links:
+        if lq not in q_deps:
+            errors.append(f"Chapter {cname} quest_link references unknown quest ID {lq}")
+
+    # Global cross-chapter DFS cycle detection
+    state = {}
+    def dfs(node):
+        if state.get(node) == 1:
+            return True
+        if state.get(node) == 2:
+            return False
+        state[node] = 1
+        for dep in q_deps.get(node, []):
+            if dep not in q_deps:
+                errors.append(f"FTB Quest {node} depends on unknown quest ID {dep}")
+            elif dfs(dep):
+                return True
+        state[node] = 2
+        return False
+
+    for q in q_deps:
+        if dfs(q):
+            errors.append(f"Cycle detected in FTB Quests dependency graph at {q}")
+            break
+
+    # 5. Optional strict check against local live server dumps when available in dist/
+    item_index_path = ROOT / "dist" / "p5" / "item_index.json"
+    if item_index_path.is_file():
+        idx = json.loads(item_index_path.read_text(encoding="utf-8"))
+        known_items = {it for arr in idx.values() for it in arr}
+        # Note: vanilla minecraft items aren't in mod JARs; check non-minecraft items strictly!
+        for it in sorted(referenced_items):
+            if it.startswith("minecraft:"):
+                continue
+            if it not in known_items:
+                errors.append(f"Unverified non-vanilla item ID in FTB Quests: {it}")
+
+    dims_path = ROOT / "dist" / "p3" / "dumps" / "dimensions.json"
+    if dims_path.is_file():
+        known_dims = set(json.loads(dims_path.read_text(encoding="utf-8"))["ids"])
+        for d in sorted(referenced_dims):
+            if d not in known_dims:
+                errors.append(f"Unknown dimension ID in FTB Quests: {d}")
+
+    structs_path = ROOT / "dist" / "p3" / "dumps" / "structures.json"
+    if structs_path.is_file():
+        sdata = json.loads(structs_path.read_text(encoding="utf-8"))["byMod"]
+        known_structs = {s for d in sdata.values() for s in d["ids"]}
+        manifest_p6 = PACK / "structures" / "manifest.json"
+        if manifest_p6.is_file():
+            m6 = json.loads(manifest_p6.read_text(encoding="utf-8"))
+            known_structs.update(w["id"] for w in m6.get("worldgen_structures", []))
+        for s in sorted(referenced_structs):
+            if s not in known_structs:
+                errors.append(f"Unknown structure ID in FTB Quests: {s}")
+
+    # 6. Check Loot Modifiers JSON validity
+    glm_index = json.loads((KUBEJS / "data" / "neoforge" / "loot_modifiers" / "global_loot_modifiers.json").read_text())
+    for entry in glm_index["entries"]:
+        name = entry.split(":")[1]
+        mf = KUBEJS / "data" / "ascension" / "loot_modifiers" / f"{name}.json"
+        if not mf.is_file():
+            errors.append(f"Missing loot modifier file: {mf}")
+        else:
+            md = json.loads(mf.read_text())
+            trel = md["table"].split(":")[1]
+            lt = KUBEJS / "data" / "ascension" / "loot_table" / f"{trel}.json"
+            if not lt.is_file():
+                errors.append(f"Missing bonus loot table: {lt}")
+
+    if errors:
+        print("AUDIT FAILED:")
+        for e in errors:
+            print("  -", e)
+        sys.exit(1)
+
+    print(
+        f"PROGRESSION & QUESTBOOK AUDIT PASSED: {len(spec['eras'])} eras, {len(recipe_blocks)} recipes (>=2 routes/era), "
+        f"{len(valid_group_ids)} quest groups, {len(chapter_files)} chapters, {len(q_deps)} acyclic quests, "
+        f"{len(q_links)} quest links, {len(table_files)} reward tables, {len(referenced_items)} unique item refs verified, "
+        f"{len(emc_excluded)} EMC exclusions, {len(glm_index['entries'])} loot modifiers, 0 errors!"
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,45 @@
+forceload add 0 0 3 2
+fill 0 199 0 40 199 25 minecraft:stone
+setblock 10 200 10 ad_astra:launch_pad
+setblock 12 200 10 ad_astra:nasa_workbench
+setblock 13 200 10 ad_astra:fuel_refinery
+setblock 14 200 10 ad_astra:oxygen_loader
+setblock 15 200 10 ad_astra:oxygen_distributor
+setblock 16 200 10 ad_astra:solar_panel
+summon ad_astra:tier_1_rocket 10 201 10
+fill 20 210 20 22 210 22 minecraft:oak_planks
+setblock 20 211 20 create_submarine:ballast_tank
+setblock 21 211 20 create_submarine:oxygene_diffuser
+setblock 22 211 20 create_submarine:submarine_propeller
+setblock 21 211 21 create_submarine:command_sub
+setblock 21 211 22 create:white_seat
+sable assemble area 20 210 20 22 211 22
+sable info @l
+setblock 25 200 10 jurassicreborn:cleaning_station
+setblock 26 200 10 jurassicreborn:dna_extractor
+setblock 27 200 10 jurassicreborn:dna_sequencer
+setblock 28 200 10 jurassicreborn:dna_synthesizer
+setblock 29 200 10 jurassicreborn:embryonic_machine
+setblock 30 200 10 jurassicreborn:incubator
+setblock 31 200 10 jurassicreborn:amber_ore
+fill 34 200 8 38 202 12 minecraft:glass hollow
+summon jurassicreborn:ankylosaurus 36 201 10 {PersistenceRequired:1b}
+execute in ad_astra:moon run locate structure ad_astra:lunarian_village
+execute in ad_astra:mars run locate structure ad_astra:mars_temple
+execute in adastraplanets:callisto run locate structure adastraplanets:callisto/alien_ruin
+locate structure betteroceanmonuments:ocean_monument
+locate structure dungeons_arise_seven_seas:corsair_corvette
+locate structure underwater_village:cold_big_gate
+locate structure hybrid_aquatic:whale_fall
+locate structure betterdungeons:skeleton_dungeon
+locate structure dungeons_arise:abandoned_temple
+locate structure dungeoncrawl:dungeon
+locate structure jurassicreborn:abandoned_paddock
+execute in twilightforest:twilight_forest run locate structure twilightforest:dark_tower
+execute in aether:the_aether run locate structure aether:bronze_dungeon
+execute in deeperdarker:otherside run locate structure deeperdarker:ancient_temple
+execute in lostcities:lostcity run setblock 0 120 0 minecraft:beacon
+execute in minecraft:overworld if entity @e[type=ad_astra:tier_1_rocket]
+execute in minecraft:overworld if entity @e[type=jurassicreborn:ankylosaurus]
+spark tps
+forceload remove 0 0 3 2

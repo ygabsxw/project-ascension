@@ -1,0 +1,277 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_mi_oritech_enderio"
+	group: "113CF6BCDD285672"
+	icon: { id: "oritech:assembler_block" }
+	id: "2506D4729468E92A"
+	order_index: 2
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar Forge Hammer (modern_industrialization:forge_hammer), Bronze Boiler e Bronze Macerator."
+				"Filosofia do MI: diferente de mods que exigem dezenas de upgrades por bloco, o MI recompensa linhas dedicadas onde cada máquina vai acelerando (overclock) conforme trabalha sem parar!"
+				"Dica: use a chave inglesa do MI para girar a face de saída automática (quadrado amarelo) direto para a próxima máquina."
+			]
+			id: "5F6CFAE508670589"
+			rewards: [
+				{
+					id: "29A707C544082F9D"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Automação contínua por cadeias químicas e mecânicas"
+			tasks: [
+				{
+					id: "7772BF593184013C"
+					item: { count: 1, id: "modern_industrialization:forge_hammer" }
+					type: "item"
+				}
+				{
+					id: "20786CFD68B4D7FB"
+					item: { count: 1, id: "modern_industrialization:bronze_boiler" }
+					type: "item"
+				}
+			]
+			title: "Modern Industrialization · Era do Vapor"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5F6CFAE508670589"]
+			description: [
+				"Objetivo: avançar da era a vapor para máquinas elétricas e fabricar Electronic Circuit (modern_industrialization:electronic_circuit)."
+				"Progressão: o Electronic Circuit + Advanced Machine Hull libera a Rota B do Processador Digital (Era IV), e o Digital Circuit (modern_industrialization:digital_circuit) libera a Rota B do Núcleo Quântico (Era VIII)!"
+			]
+			id: "1522413D19C1EF25"
+			rewards: [
+				{
+					id: "735311524F276012"
+					xp: 150
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rota B completa das Eras IV e VIII"
+			tasks: [
+				{
+					id: "474C8597F8154F53"
+					item: { count: 1, id: "modern_industrialization:electronic_circuit" }
+					type: "item"
+				}
+			]
+			title: "Modern Industrialization · Circuitos Eletrônicos e Digitais"
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			description: [
+				"Objetivo: fabricar Foundry (oritech:foundry_block) e Assembler (oritech:assembler_block)."
+				"Como funciona o Oritech: máquinas se expandem acoplando Machine Extenders e Addons (velocidade, eficiência, câmara de processamento) ao redor do núcleo. Use o Drone Port (oritech:drone_port_block) para logística aérea automática dentro da fábrica!"
+				"Dica: o Oritech também tem compatibilidade direta com Sable (Oritech Sable Compat já instalado)."
+			]
+			id: "14459E3C3D0B7B06"
+			rewards: [
+				{
+					id: "2E1D0F2E7F00DDF0"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "7831876968A24BFF"
+					item: { count: 4, id: "oritech:biosteel_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Pulverizer, Foundry, Assembler e entregas por Drones"
+			tasks: [
+				{
+					id: "2021F96BF5661333"
+					item: { count: 1, id: "oritech:foundry_block" }
+					type: "item"
+				}
+				{
+					id: "25443E084C051AD0"
+					item: { count: 1, id: "oritech:assembler_block" }
+					type: "item"
+				}
+			]
+			title: "Oritech · Máquinas Modulares e Addons"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["14459E3C3D0B7B06"]
+			description: [
+				"Objetivo: fabricar Processing Unit (oritech:processing_unit) e conhecer a linha avançada (Atomic Forge + Particle Accelerator)."
+				"Progressão: o Processing Unit entra na Rota C do Processador Digital (Era IV); no endgame, o Heisenberg Compensator (oritech:heisenberg_compensator) substitui a Antimatéria do Mekanism na Rota B da Matriz Cósmica (Era IX)!"
+			]
+			id: "28CA17E987DAFC9B"
+			rewards: [
+				{
+					id: "49DBB6C2FD249AFA"
+					xp: 150
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rota C da Era IV e Rota B da Era IX (Heisenberg Compensator)"
+			tasks: [
+				{
+					id: "312425FE4B640424"
+					item: { count: 1, id: "oritech:processing_unit" }
+					type: "item"
+				}
+			]
+			title: "Oritech · Atomic Forge e Acelerador de Partículas"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			description: [
+				"Objetivo: fabricar Alloy Smelter (enderio:alloy_smelter), SAG Mill (enderio:sag_mill) e Conduit Binder (enderio:conduit_binder)."
+				"Por quê: o Ender IO permite passar energia, itens, fluidos e redstone pelo MESMO espaço de 1 bloco usando conduítes (enderio:conduit), mantendo a fábrica limpa. Double-Layer Capacitors melhoram velocidade e entram na Rota C da Era IV!"
+			]
+			id: "60884E6E70F844D1"
+			rewards: [
+				{
+					id: "68966C920C690BA2"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "3EF66A17E52C129C"
+					item: { count: 1, id: "enderio:double_layer_capacitor" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ligas clássicas e múltiplos conduítes no mesmo bloco"
+			tasks: [
+				{
+					id: "2C88257D426CC648"
+					item: { count: 1, id: "enderio:alloy_smelter" }
+					type: "item"
+				}
+				{
+					id: "620CA889EB66A8E4"
+					item: { count: 1, id: "enderio:conduit_binder" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Ender IO · Alloy Smelter, SAG Mill & Conduits"
+			x: 5.5d
+			y: -1.0d
+		}
+		{
+			description: [
+				"Objetivo: fabricar Air Compressor (pneumaticcraft:air_compressor), Pressure Tubes (pneumaticcraft:pressure_tube) e Pressure Gauge (pneumaticcraft:pressure_gauge)."
+				"Regra de segurança: conecte um Pressure Gauge Tube com fio de redstone ao compressor (ou instale Safety Tube Module) para limitar em ~4,5 bar nos tubos básicos. Construa uma Pressure Chamber (cubo 3x3x3 oco) para fabricar Compressed Iron, transistores e capacitores."
+			]
+			id: "139C788374D92C1C"
+			rewards: [
+				{
+					id: "13D6A31700C9718F"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1423F4C382B41246"
+					item: { count: 1, id: "pneumaticcraft:pressure_gauge" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Engenharia pneumática com segurança contra explosões"
+			tasks: [
+				{
+					id: "23FDD9717DB6D773"
+					item: { count: 1, id: "pneumaticcraft:air_compressor" }
+					type: "item"
+				}
+				{
+					id: "29BAFCEE24A9B2FA"
+					item: { count: 1, id: "pneumaticcraft:pressure_tube" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "PneumaticCraft · Ar Comprimido e Câmara de Pressão"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["139C788374D92C1C"]
+			description: [
+				"Objetivo: fabricar um Printed Circuit Board (pneumaticcraft:printed_circuit_board)."
+				"Fluxo real: destile plástico na Refinery + Thermopneumatic Processing Plant → Empty PCB → exponha na UV Light Box (pneumaticcraft:uv_light_box) → corroa em Etching Acid → monte com transistores/capacitores."
+				"Progressão: entra na Rota B do Controlador Aeroespacial (Era VI) e libera Drones programáveis!"
+			]
+			id: "21997EBEE59689D4"
+			rewards: [
+				{
+					id: "1C0869BBC5BF6C43"
+					xp: 175
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Litografia UV e automação aérea programável"
+			tasks: [
+				{
+					id: "4AA99460080EF549"
+					item: { count: 1, id: "pneumaticcraft:printed_circuit_board" }
+					type: "item"
+				}
+			]
+			title: "PneumaticCraft · Placas de Circuito (PCB) & Drones"
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			description: [
+				"Objetivo: fabricar Fluid Extractor (industrialforegoing:fluid_extractor), Latex Processing Unit e produzir Plastic (industrialforegoing:plastic)."
+				"Como funciona: coloque o Fluid Extractor encostado em um tronco de Acácia (dá mais látex!) sem precisar de energia; bombeie o Látex + Água na Latex Processing Unit para gerar Tiny Dry Rubber → cozinhe em Plastic."
+				"Próximo nível: Dissolution Chamber, Mob Crusher e Ore Laser Base (mineração infinita limpa alimentada por FE!)."
+			]
+			id: "429F3A3244723395"
+			rewards: [
+				{
+					id: "5A0ED06645B461DA"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "68B5BF4EACA22136"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Extração de látex em árvores, mob farms e mineração a laser"
+			tasks: [
+				{
+					id: "14FB3F70FFAABEBE"
+					item: { count: 1, id: "industrialforegoing:fluid_extractor" }
+					type: "item"
+				}
+				{
+					id: "49BC079976778961"
+					item: { count: 1, id: "industrialforegoing:plastic" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Industrial Foregoing · Látex, Plástico & Ore Laser"
+			x: 5.5d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Cinco caminhos industriais distintos para fugir da mesmice"]
+	title: "Indústria · MI, Oritech, Ender IO, PNC & IF"
+}

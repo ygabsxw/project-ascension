@@ -1,0 +1,28 @@
+{
+	chapter_groups: [
+		{
+			id: "45BE7723ABCB00D9"
+			title: "Guia & Primeiros Passos"
+		}
+		{
+			id: "29384ABE8DDDA347"
+			title: "Campanha Principal — Dez Eras"
+		}
+		{
+			id: "591025DFA36F34D9"
+			title: "Engenharia Create & Veículos"
+		}
+		{
+			id: "113CF6BCDD285672"
+			title: "Tecnologia, Automação & Endgame"
+		}
+		{
+			id: "5A31534C146836A1"
+			title: "Espaço & Exploração"
+		}
+		{
+			id: "4810E88036EA4D54"
+			title: "Magia, Genesis & Projetos"
+		}
+	]
+}

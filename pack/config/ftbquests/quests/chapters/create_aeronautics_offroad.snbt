@@ -1,0 +1,252 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "create_aeronautics_offroad"
+	group: "591025DFA36F34D9"
+	icon: { id: "aeronautics:andesite_propeller" }
+	id: "1B62A7415BD33919"
+	order_index: 2
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: entender as regras de construção e proteção de veículos físicos."
+				"Como funciona: Create Aeronautics, Offroad e Deep Seas montam estruturas reais de blocos em sublevels físicos (motor Rapier/Sable) — ou seja, seu avião, carro ou barco tem massa, centro de gravidade e empuxo de verdade!"
+				"Proteção em equipe: o mod AeroClaims está configurado para respeitar os claims do FTB Chunks e equipes do FTB Teams."
+				"Atenção importante: veículos físicos (Sable) operam na dimensão onde foram construídos — NÃO tente atravessar portais dimensionais com um veículo montado; construa ou use foguetes Ad Astra para trocar de planeta."
+			]
+			icon: { id: "aeronautics:aviators_goggles" }
+			id: "2DEDFD498B14DA8D"
+			rewards: [
+				{
+					id: "5F1C73DC288BD475"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Como funcionam veículos montados no Project Ascension"
+			tasks: [
+				{
+					id: "54603F11A5BFA7F2"
+					title: "Entendi a física Sable e o AeroClaims"
+					type: "checkmark"
+				}
+			]
+			title: "Física Real com Sable & AeroClaims"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2DEDFD498B14DA8D"]
+			description: [
+				"Objetivo: fabricar Aviator's Goggles (aeronautics:aviators_goggles) e uma Andesite Propeller (aeronautics:andesite_propeller)."
+				"Como funciona: a hélice conectada a uma fonte de rotação (ex.: motor a vapor, Electric Motor ou motor a diesel embarcado) gera empuxo proporcional à velocidade e ao tamanho das pás."
+				"Dica Ponder: segure 'W' sobre os blocos do Aeronautics para visualizar a orientação do empuxo e o posicionamento correto dos controles!"
+			]
+			id: "3604DBC3ED4B3302"
+			rewards: [
+				{
+					id: "4E27CFD3661C5E27"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "572CCB3836646B90"
+					item: { count: 1, id: "create:white_seat" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Empuxo aéreo acionado pela sua rotação Create"
+			tasks: [
+				{
+					id: "4580F62CB303B2B8"
+					item: { count: 1, id: "aeronautics:aviators_goggles" }
+					type: "item"
+				}
+				{
+					id: "25B2701DFFC93B90"
+					item: { count: 1, id: "aeronautics:andesite_propeller" }
+					type: "item"
+				}
+			]
+			title: "Óculos de Aviador e Hélices (Propellers)"
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["3604DBC3ED4B3302"]
+			description: [
+				"Objetivo: fabricar envelopes de dirigível (aeronautics:white_envelope) e um Adjustable Burner (aeronautics:adjustable_burner)."
+				"Por quê: um dirigível (airship) é a aeronave mais fácil e segura para começar! O envelope fornece sustentação para cima conforme o queimador aquece o ar, permitindo pairar, pousar em qualquer clareira e carregar baús de expedição."
+				"Dica de equilíbrio: mantenha o centro de massa simétrico (mesmo peso à esquerda e à direita) e teste o primeiro voo em um terreno aberto ou sobre água."
+			]
+			id: "3213DEA3CE248565"
+			rewards: [
+				{
+					id: "24228FDDE33DFBB7"
+					xp: 125
+					type: "xp"
+				}
+				{
+					id: "23DA3226FA8A72B5"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sustentação segura com balão de ar quente (Envelope + Burner)"
+			tasks: [
+				{
+					id: "452952F5F0DC1957"
+					item: { count: 1, id: "aeronautics:white_envelope" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "57F4F8F6AA1695FF"
+					item: { count: 1, id: "aeronautics:adjustable_burner" }
+					type: "item"
+				}
+			]
+			title: "Primeiro Dirigível: Envelope e Queimador"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["3213DEA3CE248565"]
+			description: [
+				"Objetivo: fabricar o Gyroscopic Propeller Bearing (aeronautics:gyroscopic_propeller_bearing)."
+				"Por quê: permite inclinação controlada e manobras responsivas para helicópteros (excelentes para cavernas grandes, ilhas e o Projeto Genesis) e aeronaves de alta velocidade."
+				"Dica de save/reopen: sempre estacione ou pouse em local plano e desligue o empuxo antes de desconectar do servidor."
+			]
+			id: "3BEB9E7EB83779CD"
+			optional: true
+			rewards: [
+				{
+					id: "19EAB9AAF4AE32FC"
+					xp: 150
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Avance para helicópteros, aviões rápidos e naves avançadas"
+			tasks: [
+				{
+					id: "1BCDE4F7F847BF9C"
+					item: { count: 1, id: "aeronautics:gyroscopic_propeller_bearing" }
+					type: "item"
+				}
+			]
+			title: "Voo Ágil: Gyroscopic Propeller Bearing & Levitite"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2DEDFD498B14DA8D"]
+			description: [
+				"Objetivo: fabricar pneus (offroad:tire) e suportes de roda (offroad:wheel_mount)."
+				"Como montar: conecte os Wheel Mounts ao chassi com transmissão de rotação (Shafts/Gearboxes ligados a um motor embarcado) e instale um assento/controle de direção. Pneus maiores (Large Tire / Monstrous Tire) sobem terrenos acidentados com facilidade!"
+				"Uso recomendado: expedições por estradas entre bases, transporte de carga pesada e safári no seu parque do Projeto Genesis."
+			]
+			id: "23D7EDAAF229877E"
+			rewards: [
+				{
+					id: "1946CCEA9B8CEE85"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "5AEAE5C3F3C5276F"
+					item: { count: 8, id: "create:shaft" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Caminhões de carga, jipes de safári e escavadeiras móveis"
+			tasks: [
+				{
+					id: "3C6254E58F83C1DB"
+					item: { count: 1, id: "offroad:tire" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "14B9E6C6FE08D03F"
+					item: { count: 1, id: "offroad:wheel_mount" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Offroad · Rodas, Suspensão e Veículos 4x4"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["23D7EDAAF229877E"]
+			description: [
+				"Objetivo: conhecer o Borehead Bearing (offroad:borehead_bearing) e a Rockcutting Wheel (offroad:rockcutting_wheel)."
+				"Por quê: permite montar uma tuneladora sobre rodas para abrir túneis ferroviários ou rodovias inteiras através de montanhas!"
+				"Dica: instale baús ou vaults no chassi com funis para coletar automaticamente toda a pedra escavada."
+			]
+			id: "2954902F3E818107"
+			optional: true
+			rewards: [
+				{
+					id: "3DBBF6EE4BA9CDD4"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Combine pneus pesados com Borehead Bearing e Rockcutting Wheel"
+			tasks: [
+				{
+					id: "749ED95F94D0923C"
+					item: { count: 1, id: "offroad:borehead_bearing" }
+					type: "item"
+				}
+			]
+			title: "Máquina Tuneladora Offroad"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2DEDFD498B14DA8D"]
+			description: [
+				"Objetivo (confirmação manual honesta): após montar seu primeiro carro, barco ou aeronave, realize uma volta completa saindo da base, pousando/estacionando e retornando inteiro."
+				"Dica de segurança: leve sempre uma Waystone ou coordenadas anotadas no Xaero's Map e combustível/carvão reserva para a viagem de volta!"
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "5B8300C5E4939D17"
+			optional: true
+			rewards: [
+				{
+					id: "2FEA78C938EBBABB"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "7D84C547C1B3BD75"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Valide decolagem, curva, pouso e retorno à base"
+			tasks: [
+				{
+					id: "7F44EE498C60093D"
+					title: "Realizei meu primeiro teste de pilotagem com sucesso"
+					type: "checkmark"
+				}
+			]
+			title: "Checklist de Pilotagem e Primeira Expedição"
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Construa dirigíveis, aviões, helicópteros e veículos 4x4 com física real (Sable)"]
+	title: "Aeronautics & Offroad · Aviação e Veículos"
+}

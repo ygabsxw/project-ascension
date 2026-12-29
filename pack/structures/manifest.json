@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "version": "0.6.0",
+  "author": "Project Ascension Team (geração programática original)",
+  "license": "CC0-1.0 (assets originais do Project Ascension, sem cópia de terceiros)",
+  "data_version": 3955,
+  "worldgen_structures": [
+    {
+      "id": "ascension:field_lab",
+      "category": "terra",
+      "title": "Laboratório de Campo",
+      "size": [
+        11,
+        7,
+        9
+      ],
+      "blocks_non_air": 381,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:taiga",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:barley_fields",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:autumnal_maple_forest",
+        "regions_unexplored:boreal_taiga",
+        "regions_unexplored:bamboo_forest"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_field_lab",
+      "nbt_file": "pack/kubejs/data/ascension/structure/field_lab.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:industrial_bunker",
+      "category": "terra",
+      "title": "Bunker Industrial",
+      "size": [
+        13,
+        8,
+        13
+      ],
+      "blocks_non_air": 696,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:taiga",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:barley_fields",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:autumnal_maple_forest",
+        "regions_unexplored:boreal_taiga",
+        "regions_unexplored:bamboo_forest"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_industrial_bunker",
+      "nbt_file": "pack/kubejs/data/ascension/structure/industrial_bunker.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:aeronautics_hangar",
+      "category": "terra",
+      "title": "Hangar de Aeronaves",
+      "size": [
+        15,
+        9,
+        15
+      ],
+      "blocks_non_air": 639,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:taiga",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:barley_fields",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:autumnal_maple_forest",
+        "regions_unexplored:boreal_taiga",
+        "regions_unexplored:bamboo_forest"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_aeronautics_hangar",
+      "nbt_file": "pack/kubejs/data/ascension/structure/aeronautics_hangar.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:rail_depot",
+      "category": "terra",
+      "title": "Estação Ferroviária Antiga",
+      "size": [
+        15,
+        8,
+        11
+      ],
+      "blocks_non_air": 599,
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:taiga",
+        "minecraft:savanna",
+        "minecraft:desert",
+        "regions_unexplored:clover_plains",
+        "regions_unexplored:prairie",
+        "regions_unexplored:barley_fields",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:autumnal_maple_forest",
+        "regions_unexplored:boreal_taiga",
+        "regions_unexplored:bamboo_forest"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_rail_depot",
+      "nbt_file": "pack/kubejs/data/ascension/structure/rail_depot.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:abyssal_research_station",
+      "category": "mar",
+      "title": "Estação de Pesquisa Abissal",
+      "size": [
+        13,
+        8,
+        13
+      ],
+      "blocks_non_air": 510,
+      "biomes": [
+        "minecraft:deep_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:deep_lukewarm_ocean",
+        "minecraft:ocean",
+        "minecraft:cold_ocean",
+        "minecraft:lukewarm_ocean"
+      ],
+      "heightmap": "OCEAN_FLOOR_WG",
+      "loot_table": "ascension:chests/structure_abyssal_station",
+      "nbt_file": "pack/kubejs/data/ascension/structure/abyssal_research_station.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:ocean_platform",
+      "category": "mar",
+      "title": "Plataforma Oceânica de Sondagem",
+      "size": [
+        13,
+        11,
+        13
+      ],
+      "blocks_non_air": 353,
+      "biomes": [
+        "minecraft:deep_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:deep_lukewarm_ocean",
+        "minecraft:ocean",
+        "minecraft:cold_ocean",
+        "minecraft:lukewarm_ocean"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_ocean_platform",
+      "nbt_file": "pack/kubejs/data/ascension/structure/ocean_platform.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:genesis_digsite_lab",
+      "category": "genesis",
+      "title": "Sítio de Escavação & Laboratório Genesis",
+      "size": [
+        15,
+        7,
+        13
+      ],
+      "blocks_non_air": 569,
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:bamboo_jungle",
+        "minecraft:desert",
+        "minecraft:savanna",
+        "minecraft:plains",
+        "regions_unexplored:bamboo_forest",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:bayou",
+        "regions_unexplored:prairie"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_genesis_lab",
+      "nbt_file": "pack/kubejs/data/ascension/structure/genesis_digsite_lab.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:genesis_research_paddock",
+      "category": "genesis",
+      "title": "Recinto de Pesquisa Genesis",
+      "size": [
+        15,
+        8,
+        15
+      ],
+      "blocks_non_air": 497,
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:bamboo_jungle",
+        "minecraft:desert",
+        "minecraft:savanna",
+        "minecraft:plains",
+        "regions_unexplored:bamboo_forest",
+        "regions_unexplored:baobab_savanna",
+        "regions_unexplored:bayou",
+        "regions_unexplored:prairie"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_genesis_paddock",
+      "nbt_file": "pack/kubejs/data/ascension/structure/genesis_research_paddock.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:lunar_crashed_probe",
+      "category": "espaco",
+      "title": "Sonda Lunar Caída",
+      "size": [
+        11,
+        6,
+        11
+      ],
+      "blocks_non_air": 118,
+      "biomes": [
+        "ad_astra:lunar_wastelands"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_lunar_probe",
+      "nbt_file": "pack/kubejs/data/ascension/structure/lunar_crashed_probe.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:mars_colony_outpost",
+      "category": "espaco",
+      "title": "Posto Colonial Marciano",
+      "size": [
+        13,
+        8,
+        13
+      ],
+      "blocks_non_air": 603,
+      "biomes": [
+        "ad_astra:martian_wastelands",
+        "ad_astra:martian_canyon_creek",
+        "ad_astra:martian_polar_caps"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "loot_table": "ascension:chests/structure_mars_outpost",
+      "nbt_file": "pack/kubejs/data/ascension/structure/mars_colony_outpost.nbt",
+      "license": "CC0-1.0"
+    }
+  ],
+  "player_schematics": [
+    {
+      "id": "ascension_starter_house",
+      "title": "Casa Starter (Era I)",
+      "description": "Abrigo inicial 100% vanilla com bancada, fornalha, cama e telhado.",
+      "size": [
+        9,
+        7,
+        9
+      ],
+      "total_blocks": 318,
+      "materials": {
+        "minecraft:oak_planks": 171,
+        "minecraft:spruce_slab": 45,
+        "minecraft:spruce_stairs": 36,
+        "minecraft:cobblestone": 32,
+        "minecraft:stripped_spruce_log": 16,
+        "minecraft:glass": 10,
+        "minecraft:oak_door": 2,
+        "minecraft:red_bed": 2,
+        "minecraft:chest": 1,
+        "minecraft:crafting_table": 1,
+        "minecraft:furnace": 1,
+        "minecraft:lantern": 1
+      },
+      "nbt_file": "pack/schematics/ascension_starter_house.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_workshop_hall",
+      "title": "Galpão Industrial",
+      "description": "Vão livre amplo com claraboia e portão largo para linhas Create/Mekanism/AE2.",
+      "size": [
+        15,
+        8,
+        13
+      ],
+      "total_blocks": 599,
+      "materials": {
+        "minecraft:polished_andesite": 195,
+        "minecraft:stone_bricks": 169,
+        "minecraft:deepslate_brick_slab": 132,
+        "minecraft:glass": 99,
+        "minecraft:lantern": 4
+      },
+      "nbt_file": "pack/schematics/ascension_workshop_hall.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_airship_hangar",
+      "title": "Hangar de Aeronaves",
+      "description": "Hangar com piso de pista e teto em arco para montar veículos Aeronautics/Offroad.",
+      "size": [
+        17,
+        10,
+        15
+      ],
+      "total_blocks": 736,
+      "materials": {
+        "minecraft:gray_concrete": 241,
+        "minecraft:deepslate_bricks": 234,
+        "minecraft:deepslate_tiles": 150,
+        "minecraft:smooth_stone": 64,
+        "minecraft:glass": 27,
+        "minecraft:yellow_concrete": 14,
+        "minecraft:lantern": 6
+      },
+      "nbt_file": "pack/schematics/ascension_airship_hangar.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_coastal_dock",
+      "title": "Doca Costeira",
+      "description": "Píer com armazém coberto e amarração para barcos High Seas e submarinos Deep Seas.",
+      "size": [
+        15,
+        6,
+        11
+      ],
+      "total_blocks": 309,
+      "materials": {
+        "minecraft:spruce_planks": 165,
+        "minecraft:dark_oak_slab": 64,
+        "minecraft:oak_planks": 51,
+        "minecraft:stripped_dark_oak_log": 16,
+        "minecraft:lantern": 4,
+        "minecraft:oak_fence": 4,
+        "minecraft:barrel": 2,
+        "minecraft:oak_door": 2,
+        "minecraft:chest": 1
+      },
+      "nbt_file": "pack/schematics/ascension_coastal_dock.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_research_lab",
+      "title": "Laboratório Científico",
+      "description": "Laboratório limpo e iluminado para máquinas do Projeto Genesis ou química.",
+      "size": [
+        13,
+        7,
+        11
+      ],
+      "total_blocks": 596,
+      "materials": {
+        "minecraft:white_concrete": 248,
+        "minecraft:polished_andesite": 143,
+        "minecraft:smooth_stone_slab": 118,
+        "minecraft:cyan_stained_glass": 34,
+        "minecraft:glass": 25,
+        "minecraft:gray_concrete": 20,
+        "minecraft:iron_door": 2,
+        "minecraft:lantern": 2,
+        "minecraft:stone_button": 2,
+        "minecraft:bookshelf": 1,
+        "minecraft:crafting_table": 1
+      },
+      "nbt_file": "pack/schematics/ascension_research_lab.nbt",
+      "license": "CC0-1.0"
+    }
+  ]
+}

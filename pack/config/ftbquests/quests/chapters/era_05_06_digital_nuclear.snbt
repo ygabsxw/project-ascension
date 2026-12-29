@@ -1,0 +1,161 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "era_05_06_digital_nuclear"
+	group: "29384ABE8DDDA347"
+	icon: { id: "ascension:aerospace_controller" }
+	id: "21805879AE2BD884"
+	order_index: 3
+	quest_links: [
+		{
+			id: "6F6418E2A66F716D"
+			linked_quest: "300DE198A3E299CD"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "1194CE12FA848D35"
+			linked_quest: "7AEEA41D43962C74"
+			shape: "hexagon"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "5CE33D3FBF9C77C7"
+			linked_quest: "16D58037F5FAF927"
+			shape: "hexagon"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["300DE198A3E299CD"]
+			description: [
+				"Objetivo: centralizar seus itens e preparar o autocrafting antes de entrar na Era Nuclear."
+				"Por quê: a partir da Era V, receitas combinam ligas, circuitos e fluidos de vários mods. Ter uma rede AE2 ou RS economiza horas de busca em baús."
+				"Dica: siga o tutorial completo passo a passo no capítulo 'Redes Digitais · AE2 & RS'."
+			]
+			icon: { id: "ae2:crafting_terminal" }
+			id: "5DFA24DA4DCF0A9A"
+			rewards: [
+				{
+					id: "3A3D6E50A625D898"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			subtitle: "Escolha Applied Energistics 2 ou Refined Storage"
+			tasks: [
+				{
+					id: "2267CD9DD26F4670"
+					title: "Planejei minha rede digital AE2 ou RS"
+					type: "checkmark"
+				}
+			]
+			title: "Chega de Baús: Rede Digital"
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["300DE198A3E299CD"]
+			description: [
+				"Objetivo: fabricar a Transmutation Table (projecte:transmutation_table)."
+				"Receita integrada: usa Obsidian, Stone, Philosopher's Stone e 1 Processador Digital."
+				"Lembrete: recursos comuns (pedra, tábuas, vidro, metais básicos) têm EMC; marcos de era, metais espaciais, Draconic e Avaritia têm EMC = 0."
+			]
+			id: "1699C032F746CB46"
+			optional: true
+			rewards: [
+				{
+					id: "517144FC9E717045"
+					xp: 150
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Zero grind de blocos básicos mantendo o valor da engenharia"
+			tasks: [
+				{
+					id: "4CC59DB05BB9577E"
+					item: { count: 1, id: "projecte:transmutation_table" }
+					type: "item"
+				}
+			]
+			title: "Mesa de Transmutação (Era V)"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7AEEA41D43962C74"]
+			description: [
+				"Objetivo: escolher sua rota energética para fabricar o Controlador Aeroespacial."
+				"Rota A (Mekanism): Fission Reactor Casing + Elite Control Circuit + Industrial Controller + chapas de aço."
+				"Rota B (Alternativa limpa): Extreme Reactors Basic Controller + Powah Niotic Crystal + PneumaticCraft PCB + Industrial Controller + chapas de aço."
+				"Importante: você NÃO precisa montar um megareator nuclear perigoso antes do primeiro foguete!"
+			]
+			icon: { id: "bigreactors:basic_reactorcontroller" }
+			id: "47B001022D17031F"
+			rewards: [
+				{
+					id: "479C3829FFBA3134"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			subtitle: "Fissão Mekanism OU Extreme Reactors + Powah + PneumaticCraft"
+			tasks: [
+				{
+					id: "2142F090AD81C999"
+					title: "Escolhi minha rota energética da Era VI"
+					type: "checkmark"
+				}
+			]
+			title: "Energia de Alta Densidade (Era VI)"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["16D58037F5FAF927"]
+			description: [
+				"Objetivo: fabricar a NASA Workbench (ad_astra:nasa_workbench) usando seu Controlador Aeroespacial."
+				"Por quê: todos os foguetes do Ad Astra (e Ad Astra: Planets) são montados nesta bancada especial."
+				"Próximo passo: abra o capítulo 'Ad Astra · Primeiro Foguete, Lua e Marte' para montar combustível, oxigênio, traje espacial e decolar!"
+			]
+			id: "7730929E2AB6743E"
+			rewards: [
+				{
+					id: "1D4CB1C43BAF3E47"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "494EA3E5E9CE4BB6"
+					item: { count: 1, id: "ad_astra:launch_pad" }
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			subtitle: "A porta de entrada do programa espacial — 100% terrestre!"
+			tasks: [
+				{
+					id: "3EF574EE8B91ED6E"
+					item: { count: 1, id: "ad_astra:nasa_workbench" }
+					type: "item"
+				}
+			]
+			title: "Mesa da NASA (NASA Workbench)"
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Autocrafting, energia de alta densidade e preparação 100% terrestre para o espaço"]
+	title: "Eras V–VI · Digital e Nuclear"
+}

@@ -1,0 +1,157 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_projecte"
+	group: "113CF6BCDD285672"
+	icon: { id: "projecte:transmutation_table" }
+	id: "1147D89B4BA4F8C8"
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: entender o papel do ProjectE no Project Ascension."
+				"Por quê existe: ninguém merece passar horas cavando argila, areia, tábuas ou ferro comum na Era V. O ProjectE converte excedentes em EMC para replicar materiais comuns e blocos decorativos instantaneamente."
+				"Teste com ferro e diamante. A mesa só aprende itens com valor definido. A pólvora e os cogumelos ficam fora da lista. Os produtos das máquinas precisam de uma receita própria."
+			]
+			icon: { id: "projecte:philosophers_stone" }
+			id: "2FF08DC4EEAC5C53"
+			rewards: [
+				{
+					id: "20CDE281BF27C08C"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "octagon"
+			subtitle: "Útil desde a Era IV–V, mas sem destruir a graça da engenharia"
+			tasks: [
+				{
+					id: "10733FDBD1978EA1"
+					title: "Entendi a política balanceada de EMC"
+					type: "checkmark"
+				}
+			]
+			title: "Como o ProjectE Funciona Neste Modpack"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2FF08DC4EEAC5C53"]
+			description: [
+				"Objetivo: fabricar a Philosopher's Stone (projecte:philosophers_stone) — desbloqueada na Era IV (ascension:era_4) integrando 1 Núcleo Elétrico."
+				"Controles úteis: aperte 'C' (ou tecla configurada) segurando a pedra para abrir uma bancada portátil em qualquer lugar; clique com o botão direito em blocos (ex.: areia ↔ terra, carvão ↔ carvão vegetal) para transmutar no local."
+			]
+			id: "352BA54839F3D309"
+			rewards: [
+				{
+					id: "28AF0855CB3CBC9B"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transmutação de blocos no mundo e crafting portátil"
+			tasks: [
+				{
+					id: "59DABA0BBCB5427B"
+					item: { count: 1, id: "projecte:philosophers_stone" }
+					type: "item"
+				}
+			]
+			title: "Pedra Filosofal (Era IV)"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["352BA54839F3D309"]
+			description: [
+				"Objetivo: fabricar a Transmutation Table (projecte:transmutation_table) — desbloqueada na Era V (ascension:era_5) integrando 1 Processador Digital."
+				"Como usar: arraste qualquer item com valor de EMC para o ícone de chama (queimar/aprender) para registrá-lo e acumular saldo de EMC. Depois, pesquise o nome na barra superior para retirar quantas unidades quiser usando seu saldo!"
+				"Dica: evolua depois para o Transmutation Tablet (projecte:transmutation_tablet) para levar sua biblioteca de EMC no bolso durante construções."
+			]
+			id: "7665BBCA4AB4BB3F"
+			rewards: [
+				{
+					id: "441583ADFCD3257C"
+					xp: 175
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			subtitle: "Sua biblioteca pessoal de materiais comuns"
+			tasks: [
+				{
+					id: "7818DC44B5EB54E7"
+					item: { count: 1, id: "projecte:transmutation_table" }
+					type: "item"
+				}
+			]
+			title: "Mesa & Tablet de Transmutação (Era V)"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7665BBCA4AB4BB3F"]
+			description: [
+				"Objetivo: fabricar Energy Condenser MK1 (projecte:condenser_mk1) — desbloqueado na Era VI."
+				"Marque vidro, ferro ou redstone como alvo e abasteça com excedentes que tenham EMC. O condensador usa 2 Processadores Digitais. Para gerar EMC com luz, reserve 1 Controlador Industrial para o Collector MK1."
+			]
+			id: "73638C722AC11376"
+			optional: true
+			rewards: [
+				{
+					id: "479258F798AF71D3"
+					xp: 200
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Automatize conversão de excedentes para sua rede AE2/RS"
+			tasks: [
+				{
+					id: "6BBA744C2A264F67"
+					item: { count: 1, id: "projecte:condenser_mk1" }
+					type: "item"
+				}
+			]
+			title: "Condensador de Energia & Coletor (Era VI)"
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7665BBCA4AB4BB3F"]
+			description: [
+				"Objetivo: sintetizar Dark Matter (projecte:dark_matter, Era VII) e posteriormente Red Matter (projecte:red_matter, Era VIII)."
+				"A Pedra Filosofal refina carvão em Alchemical Coal, Mobius Fuel e Aeternalis Fuel. Com Desh e Atomic Alloy você produz 3 Dark Matter por lote. Com Ostrum, transforme as três em 2 Red Matter. Guarde uma para a Matriz e outra para a rota industrial."
+			]
+			id: "675CF6C24380A3F3"
+			rewards: [
+				{
+					id: "2CAFA18A34C9CE0F"
+					xp: 250
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Combustível alquímico para equipamentos e para a Matriz Cósmica"
+			tasks: [
+				{
+					id: "208AAD6D575E9B05"
+					item: { count: 1, id: "projecte:dark_matter" }
+					type: "item"
+				}
+				{
+					id: "798F6F188E0C1ED5"
+					item: { count: 1, id: "projecte:red_matter" }
+					type: "item"
+				}
+			]
+			title: "Dark Matter (Era VII) & Red Matter (Era VIII)"
+			x: 7.5d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Transmute recursos comuns e preserve o valor da exploração"]
+	title: "ProjectE · Alquimia Balanceada"
+}

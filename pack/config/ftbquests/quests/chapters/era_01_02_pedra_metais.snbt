@@ -1,0 +1,234 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "era_01_02_pedra_metais"
+	group: "29384ABE8DDDA347"
+	icon: { id: "ascension:mechanical_assembly" }
+	id: "4789F970E241460C"
+	order_index: 1
+	quest_links: [
+		{
+			id: "1721C8DD2F58BDBE"
+			linked_quest: "4227D9E3711D1A0B"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "49160B4AE389447B"
+			linked_quest: "4390E860B37CD493"
+			shape: "hexagon"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"Objetivo: montar sua primeira bancada, fornalha e cama."
+				"Dica: o Overworld usa Regions Unexplored (78 biomas). Assim que escolher um vale ou litoral agradável, faça claim dos chunks iniciais no FTB Chunks."
+				"Próximo passo: mine ferro com FTB Ultimine e conclua o marco da Era I ao lado."
+			]
+			id: "61DE6A29B2626EB2"
+			rewards: [
+				{
+					id: "675E5B9AC3922357"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "2B6C6CBE616F5134"
+					item: { count: 12, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Base segura, cama e iluminação básica"
+			tasks: [
+				{
+					id: "38CFC24B2D1CC479"
+					item: { count: 1, id: "minecraft:furnace" }
+					type: "item"
+				}
+			]
+			title: "Primeiro Acampamento e Carvão"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4227D9E3711D1A0B"]
+			description: [
+				"Objetivo: reunir Andesite Alloy (create:andesite_alloy) — a base de quase toda engrenagem e máquina inicial do Create."
+				"Como fazer: combine pepitas de ferro ou zinco com andesito na bancada (ou depois com 2x mais rendimento no Mechanical Mixer!)."
+				"Dica JEI: pesquise 'create:andesite_alloy' e aperte U para ver os blocos mecânicos iniciais."
+			]
+			id: "3C473B5BDDE6A85C"
+			rewards: [
+				{
+					id: "5AD344446843B8CF"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "5CEC56CE39D1BA1C"
+					item: { count: 16, id: "minecraft:andesite" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Matéria-prima da engenharia Create"
+			tasks: [
+				{
+					id: "4A0CBE539697DED2"
+					item: { count: 1, id: "create:andesite_alloy" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Cobre, Zinco e Liga de Andesito"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["3C473B5BDDE6A85C"]
+			description: [
+				"Objetivo: obter chapas de ferro (#c:plates/iron ou create:iron_sheet) e Brass Ingot."
+				"Por quê: a Mechanical Press dobra o rendimento de chapas e o Mechanical Mixer + Blaze Burner produz Brass Ingot (Cobre + Zinco) para o Brass Casing da Rota A."
+				"Dica: se preferir não usar Create agora, siga pela Rota B abaixo (Immersive Engineering / Bronze & Aço)."
+			]
+			id: "701A139E887672E6"
+			rewards: [
+				{
+					id: "230AD2CE8D45A423"
+					xp: 75
+					type: "xp"
+				}
+				{
+					id: "27B1CC0DDD6E9EBF"
+					item: { count: 8, id: "create:shaft" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Prensagem e fundição em bacia"
+			tasks: [
+				{
+					id: "2FD3FF2B0D4C2616"
+					item: { count: 1, id: "create:brass_ingot" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Chapas de Ferro e Latão (Create)"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["4227D9E3711D1A0B"]
+			description: [
+				"Objetivo: fabricar o Engineer's Hammer (immersiveengineering:hammer)."
+				"Por quê: além de montar estruturas multibloco do IE (Coke Oven, Blast Furnace) clicando com o botão direito, o martelo permite bater chapas metálicas manualmente na bancada desde cedo."
+				"Dica JEI: pesquise 'immersiveengineering:cokebrick' e 'immersiveengineering:blastbrick' para produzir aço."
+			]
+			id: "4E77F3BFF1D30A07"
+			rewards: [
+				{
+					id: "2BFC5F0EF2B1B373"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "1863967E30345EEC"
+					item: { count: 4, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Início da Rota B (Immersive Engineering)"
+			tasks: [
+				{
+					id: "1F38F0F19623A6FA"
+					item: { count: 1, id: "immersiveengineering:hammer" }
+					type: "item"
+				}
+			]
+			title: "Martelo do Engenheiro e Forno de Coque"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4E77F3BFF1D30A07"]
+			description: [
+				"Objetivo: produzir seus primeiros lingotes de Aço (mekanism:ingot_steel ou equivalente unificado)."
+				"Como conseguir: pelo Crude Blast Furnace do IE, pelo Metallurgic Infuser (Mekanism), pelo Steam Blast Furnace (MI) ou pelo Blast Furnace do TFMG — o Almost Unified unifica tudo na mesma tag #c:ingots/steel!"
+				"Próximo passo: fabrique o Conjunto Mecânico (ascension:mechanical_assembly) no marco da Era II à direita."
+			]
+			id: "4FEB0BE44A3AD32B"
+			rewards: [
+				{
+					id: "2DB3D38629F96455"
+					xp: 75
+					type: "xp"
+				}
+				{
+					id: "6BB6ECAC876E60E5"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ligas metálicas aceitas em toda a indústria"
+			tasks: [
+				{
+					id: "152E07AE5100BDAF"
+					item: { count: 1, id: "mekanism:ingot_steel" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Aço e Bronze Unificados"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4227D9E3711D1A0B"]
+			description: [
+				"Lembrete: você não precisa ficar preso só à mineração. Desde as Eras I e II você já pode:"
+				"- Cozinhar refeições do Farmer's Delight para melhorar vida e saturação."
+				"- Escavar fósseis/âmbar para o Projeto Genesis (Jurassic Reborn)."
+				"- Iniciar feitiços no Ars Nouveau ou Iron's Spells e decorar sua base com Chipped, FramedBlocks e Macaw's."
+			]
+			icon: { id: "chipped:carpenters_table" }
+			id: "5EDDBB579C18796D"
+			optional: true
+			rewards: [
+				{
+					id: "6BF1382CCA6A62DE"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "1F4436C9DBC8FFA5"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "heart"
+			subtitle: "Magia, Fazenda, Fósseis e Decoração já estão abertos!"
+			tasks: [
+				{
+					id: "3FBD03290F51DD24"
+					title: "Conheci as atividades paralelas liberadas cedo"
+					type: "checkmark"
+				}
+			]
+			title: "Projetos Livres Desde a Era I–II"
+			x: 5.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["Sobrevivência ágil, primeiras ligas e escolha da sua rota mecânica"]
+	title: "Eras I–II · Pedra e Metais"
+}

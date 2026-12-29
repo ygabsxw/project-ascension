@@ -1,0 +1,17 @@
+{
+  "restrictions": {
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventCraft": true,
+    "preventStationCraft": true,
+    "preventUse": true,
+    "preventTransfer": false,
+    "preventTravel": false,
+    "hideInJei": false
+  },
+  "items": [
+    "ascension:industrial_controller",
+    "projecte:transmutation_table",
+    "projecte:transmutation_tablet"
+  ]
+}

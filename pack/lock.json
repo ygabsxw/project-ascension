@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Project Ascension",
-  "version": "0.2.0-core",
-  "summary": "Fase 2 — tech e mundo básico.",
+  "version": "0.7.0-core",
+  "summary": "Fase 7 — EMC seletivo, fusão orbital e duas rotas para o Núcleo da Ascensão.",
   "platform": {
     "minecraft": "1.21.1",
     "loader": "neoforge",
@@ -6016,6 +6016,1016 @@
         }
       ],
       "channel": "release"
+    },
+    {
+      "project_id": "3cnkUCbj",
+      "version_id": "nDHOaIRe",
+      "version": "1.4.2",
+      "file_id": "tU6Vr1FX",
+      "filename": "jurassicreborn-1.4.2.jar",
+      "url": "https://cdn.modrinth.com/data/3cnkUCbj/versions/nDHOaIRe/jurassicreborn-1.4.2.jar",
+      "size": 172274056,
+      "hashes": {
+        "sha1": "1fe034848317da66dfc0b96b3d7d957aba8df2b1",
+        "sha512": "e88be952ee2c075e4d383282ed65a80b4306a14f77f7bec3e3c7e3a08f1aacc2198e7e8670e53d0445a358304418be8f5e97cbc6ed272637965544919fc46e96"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "XjY0RcQj",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "VsM5EDoI",
+      "version_id": "mXKFxfXV",
+      "version": "8.2.5",
+      "file_id": "MnIHyLm8",
+      "filename": "blueprint-1.21.1-8.2.5.jar",
+      "url": "https://cdn.modrinth.com/data/VsM5EDoI/versions/mXKFxfXV/blueprint-1.21.1-8.2.5.jar",
+      "size": 1253479,
+      "hashes": {
+        "sha1": "9f001f624e0413f660ef9e1a2faa884c0e58f93d",
+        "sha512": "9e9882e3b87ae8217436e1fe29704975ceab704f50609293a219e458c138530566079fe32ae06a3b3f1f54496a71f60fab018eb35435cf94b87938ef056daee0"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release"
+    },
+    {
+      "project_id": "RgLrNK7l",
+      "version_id": "SCkdlli6",
+      "version": "0.0.10",
+      "file_id": "faF1i9QA",
+      "filename": "common-storage-lib-neoforge-1.21.1-0.0.10.jar",
+      "url": "https://cdn.modrinth.com/data/RgLrNK7l/versions/SCkdlli6/common-storage-lib-neoforge-1.21.1-0.0.10.jar",
+      "size": 309860,
+      "hashes": {
+        "sha1": "e0ba85038480d50a3816d5920014bfcccdbe7329",
+        "sha512": "e4e2a7bc066c9032c0172428b1012fdd3b0dfcb75ee11bf044db61318906b61d3dbd0ff84a4f4b50403da5fdad4b349d65e02d4be48c55551f0da7ed993e27ff"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "alpha"
+    },
+    {
+      "project_id": "yv9f5EAG",
+      "version_id": "OtU8hJkr",
+      "version": "mc1.21.1-1.2.1-neoforge",
+      "file_id": "N43Pfo9v",
+      "filename": "hapi-neoforge-1.21.1-1.2.1.jar",
+      "url": "https://cdn.modrinth.com/data/yv9f5EAG/versions/OtU8hJkr/hapi-neoforge-1.21.1-1.2.1.jar",
+      "size": 725135,
+      "hashes": {
+        "sha1": "5a0feb24c27ad239091b471ac9039464cbefbbb8",
+        "sha512": "0ad22b66609299ccad59b46ee983af5d1e613fe142646cfcaa3b88952f179422c6a39e068007e65d692f92c5c6c392a51626f62b79ad1d92a2f8f1f160d9f167"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "ordsPcFz",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "Ua7DFN59",
+      "version_id": "2prKITKh",
+      "version": "1.21.1-NeoForge-5.1.9",
+      "file_id": "IrPeVlV3",
+      "filename": "YungsApi-1.21.1-NeoForge-5.1.9.jar",
+      "url": "https://cdn.modrinth.com/data/Ua7DFN59/versions/2prKITKh/YungsApi-1.21.1-NeoForge-5.1.9.jar",
+      "size": 413763,
+      "hashes": {
+        "sha1": "2c4b740c8ad27bbcb2a21b85b64f011b809aed91",
+        "sha512": "7e3cf0b429e8a1c51dca094c2d8eabf12245bb42cbcd8b6e3e54959f931bef93201b81a08d200b417059aaa438e8eb445c3978a09568597bfb588199b7775967"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release"
+    },
+    {
+      "project_id": "Vl1uNAuy",
+      "version_id": "EVDXfAI9",
+      "version": "2.7.22",
+      "file_id": "9CxYw1yb",
+      "filename": "Aquaculture-1.21.1-2.7.22.jar",
+      "url": "https://cdn.modrinth.com/data/Vl1uNAuy/versions/EVDXfAI9/Aquaculture-1.21.1-2.7.22.jar",
+      "size": 608905,
+      "hashes": {
+        "sha1": "972b0ab7f0f07f4dbcb00af80c1addf5325d0683",
+        "sha512": "f595a94cb5caf683ceebc01dc5265df934ecb0e6e0e01aec8934bc79193150eb198de56f9e5638561252cbc9a8f39ae3fcffdfe26cef72858c30c6e94dd24d2c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release"
+    },
+    {
+      "project_id": "yqHsPROA",
+      "version_id": "rHJ7RgjW",
+      "version": "2.0.1-neoforge-21.1",
+      "file_id": "B5KDN6d4",
+      "filename": "deeper-oceans-2.0.1-neoforge-21.1.jar",
+      "url": "https://cdn.modrinth.com/data/yqHsPROA/versions/rHJ7RgjW/deeper-oceans-2.0.1-neoforge-21.1.jar",
+      "size": 123273,
+      "hashes": {
+        "sha1": "85d90c1e9155d3de8c6b0e6e84c003d4f2ff1ba1",
+        "sha512": "636ce6db6364b2566e6f4072b5d8fee21d0f30e8a6a119ce257715235f30d2579d999c4bc35ac003bdaba7ec409ccbab10f8ef45ef235a2e5e979dae9af47e19"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "XaDC71GB",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "HH4FjUqN",
+      "version_id": "pcVzvhyp",
+      "version": "mc1.21.1-1.7.5-neoforge",
+      "file_id": "8M77sDeS",
+      "filename": "hybrid_aquatic-neoforge-1.21.1-1.7.5.jar",
+      "url": "https://cdn.modrinth.com/data/HH4FjUqN/versions/pcVzvhyp/hybrid_aquatic-neoforge-1.21.1-1.7.5.jar",
+      "size": 7388926,
+      "hashes": {
+        "sha1": "30dadd743f4c7625a4bd3a96a2eddc97ee4e4d42",
+        "sha512": "f4a1df076705d13fe94ef584633ec904d3ddf4df636a6fbb758bc70c47f9fa4ec70ede94f3eebe5639552c3126befb834c51fd700c757d5a74c63f5317e6cd76"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "ordsPcFz",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "yv9f5EAG",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "vvuO3ImH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "XaDC71GB",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "b4628Bd1",
+      "version_id": "ZCmcmtOR",
+      "version": "1.0.2",
+      "file_id": "bg69szPv",
+      "filename": "underwater_village-1.0.2-neoforge-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/b4628Bd1/versions/ZCmcmtOR/underwater_village-1.0.2-neoforge-1.21.1.jar",
+      "size": 386146,
+      "hashes": {
+        "sha1": "0adcea413b73bad85a5dbb7f18e80576378817e2",
+        "sha512": "87362fb9df4851e5445d6536bbe4a149f9effb38def78ffaed6f33fe656d1333add9566983a13b2038796b6c7ac7a26961e2306c66bf5c7ca43704babc1738df"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release"
+    },
+    {
+      "project_id": "gTuTFFyz",
+      "version_id": "WSny7eTA",
+      "version": "7.0.4",
+      "file_id": "RVm9o3fE",
+      "filename": "upgrade_aquatic-1.21.1-7.0.4.jar",
+      "url": "https://cdn.modrinth.com/data/gTuTFFyz/versions/WSny7eTA/upgrade_aquatic-1.21.1-7.0.4.jar",
+      "size": 4975244,
+      "hashes": {
+        "sha1": "c69db34c087805f68c38980a609b29c088cef7c7",
+        "sha512": "1c34a7e4eb82b413152b3828b3df731f2f093d8a40be6a7f594d722766a17d554777d8e49ac94c87ca98ea549be479ca0af20470130ab3a2dbe03fa26672375d"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "VsM5EDoI",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "ZsrrjDbP",
+      "version_id": "erk04BGa",
+      "version": "1.0.4",
+      "file_id": "mBrW2EKP",
+      "filename": "DungeonsAriseSevenSeas-1.21.x-1.0.4-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/ZsrrjDbP/versions/erk04BGa/DungeonsAriseSevenSeas-1.21.x-1.0.4-neoforge.jar",
+      "size": 244981,
+      "hashes": {
+        "sha1": "ac9edb266a1360e9e4c80ed0b2f931f1505307eb",
+        "sha512": "14c9a833f85e343561547a5efb44a7f275b4e3fa97294ca36628c54b990a3634fb0df1223a127a02b5bdc5b113dfbfca46d76906b0efa3e797f0622cc14d3b50"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "3dT9sgt4",
+      "version_id": "yFjEcj2g",
+      "version": "1.21.1-NeoForge-4.1.2",
+      "file_id": "BBI7n4bn",
+      "filename": "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/3dT9sgt4/versions/yFjEcj2g/YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
+      "size": 1025571,
+      "hashes": {
+        "sha1": "fba629defdb92ad99ec4f411895afb6e19555a18",
+        "sha512": "77c864da36f1d2173e6460dc335996893a804954b8a5c274173fc95dfdbf437e80d9dce32f6060306a662fc35322566eecf5dfe24e2d3fab79bf7e0ff9fa4db6"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "3ufwT9JF",
+      "version_id": "9pnKHdCG",
+      "version": "1.16.26",
+      "file_id": "btQBFfRH",
+      "filename": "adastra-1.21.1-1.16.26-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/3ufwT9JF/versions/9pnKHdCG/adastra-1.21.1-1.16.26-neoforge.jar",
+      "size": 7301791,
+      "hashes": {
+        "sha1": "b6c4560cc625a6847e016af576954ff1f0431d99",
+        "sha512": "be346a4fa3dc9e26528b6eef597cff90d52e86c9fa46ab2069c41967e2a57338e6d5f780ff8e80a8823e3199049f1e4e8ca13ddfa5292b65df75e4ee16f71ddf"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "b1ZV3DIJ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "G1hIVOrD",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "M1953qlQ",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "RgLrNK7l",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "1765411",
+      "version_id": "1.0.0",
+      "version": "1.0.0",
+      "file_id": "9323739",
+      "filename": "adastraplanets-1.21.1-1.0.0.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9323/739/adastraplanets-1.21.1-1.0.0.jar",
+      "size": 4543128,
+      "hashes": {
+        "sha1": "27ff3dd8b8bbc175996942f8f22b58c1fe93b8ac",
+        "sha512": "496e0c92630a2302667fc693c9defa16839d0cd9296184c80d257f5f6fc1cf7ee2c8a3e12c140c1b8c733d62e5798f9da0059eb69c851e4e79b07e4da86276b0"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "46KJle7n",
+      "version_id": "PsPYpoCC",
+      "version": "3.33",
+      "file_id": "yeZBERjD",
+      "filename": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "url": "https://cdn.modrinth.com/data/46KJle7n/versions/PsPYpoCC/L_Ender%27s%20Cataclysm%201.21.1-3.33.jar",
+      "size": 73375667,
+      "hashes": {
+        "sha1": "f0310277167c82fd16a5c2bab220b5c5c262f133",
+        "sha512": "289f6e8364a6e432f34803a47cff8381899a1df0fdc675170323b43fd1c09579b1320d8b4e0de5df65c609b738d450c13c89e240d6d79f607888da26b7724947"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "FoVacERa",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "vvuO3ImH",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "BFbX9xcm",
+      "version_id": "xgAXTl17",
+      "version": "1.8.2",
+      "file_id": "jGFiJS9S",
+      "filename": "mowziesmobs-1.21.1-1.8.2.jar",
+      "url": "https://cdn.modrinth.com/data/BFbX9xcm/versions/xgAXTl17/mowziesmobs-1.21.1-1.8.2.jar",
+      "size": 36042925,
+      "hashes": {
+        "sha1": "d64475cd77444b056ece6472c79d40293dc63c6c",
+        "sha512": "ab10d2f759df613d5094bac26c5a8bbe144786699018f7e4ae027fc4a86632aa7f96206f2c8be9970338eadef42539614a19b41d0d70b6216c3ed1c4c4421f0a"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "YhmgMVyu",
+      "version_id": "K5X5qMwG",
+      "version": "1.21.1-1.5.10-neoforge",
+      "file_id": "QrZra454",
+      "filename": "aether-1.21.1-1.5.10-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/YhmgMVyu/versions/K5X5qMwG/aether-1.21.1-1.5.10-neoforge.jar",
+      "size": 40223909,
+      "hashes": {
+        "sha1": "7554b1dd391b8dd06a810918ec705d0493f693eb",
+        "sha512": "4b004daed6d09362646e204f068dee28e80523e705e862778036c492775672071ca9cc95f9574a842f34d2e058b46138c6154c6a2f251dcdad7a8803907dad46"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "ccKDOlHs",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "kSsLSjEt",
+      "version_id": "pC1MYhqR",
+      "version": "2.0.10",
+      "file_id": "Q4G2gEnz",
+      "filename": "alexscaves-2.0.10.jar",
+      "url": "https://cdn.modrinth.com/data/kSsLSjEt/versions/pC1MYhqR/alexscaves-2.0.10.jar",
+      "size": 74900204,
+      "hashes": {
+        "sha1": "366ddaac40f14cd0102f026b4d999753fc1db2a4",
+        "sha512": "5d933f9276ecc721ea67585e56149cbc9450c0036fc6f8a6fbed041d48ebfb8c286cd762477ef63efc2c0a186d0c5598a853002c9524c229d7f55ddee5d21651"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "XjY0RcQj",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release"
+    },
+    {
+      "project_id": "fnAffV0n",
+      "version_id": "TuD0Zvi3",
+      "version": "1.4.1-neoforge-1.21.1",
+      "file_id": "kUgxBFoD",
+      "filename": "deeperdarker-neoforge-1.21.1-1.4.1.jar",
+      "url": "https://cdn.modrinth.com/data/fnAffV0n/versions/TuD0Zvi3/deeperdarker-neoforge-1.21.1-1.4.1.jar",
+      "size": 3906057,
+      "hashes": {
+        "sha1": "b6094adde68bd4b909bc75c64901e1f3fb99ad8f",
+        "sha512": "38d8d87878f39a063feb029db17702bedadf7554233ae56db6018c21225b6dff4d4cc31f4b0995254fd488e2a687f3b15bf9647c59dd42b9032791d34316ed0c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release"
+    },
+    {
+      "project_id": "227639",
+      "version_id": "4.8.3260",
+      "version": "4.8.3260",
+      "file_id": "7371728",
+      "filename": "twilightforest-1.21.1-4.8.3260-universal.jar",
+      "url": "https://mediafilez.forgecdn.net/files/7371/728/twilightforest-1.21.1-4.8.3260-universal.jar",
+      "size": 27079835,
+      "hashes": {
+        "sha1": "972a93cbd1e4e2bfc32e759434b6643992cff620",
+        "sha512": "21052348dd3f8f1b10c33c7041d8a5f3e949b997efbd65b5b72fa45cc047330e3df4ab8de6737f38d7065d8eb03e77e6ad07e7a951a7223182d87537475edd0a"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": []
+    },
+    {
+      "project_id": "FoVacERa",
+      "version_id": "fTRMVgyZ",
+      "version": "3.1",
+      "file_id": "hTTOdxO2",
+      "filename": "lionfishapi-3.1.jar",
+      "url": "https://cdn.modrinth.com/data/FoVacERa/versions/fTRMVgyZ/lionfishapi-3.1.jar",
+      "size": 91596,
+      "hashes": {
+        "sha1": "353ca00ed118eb67cf11085abbbd699884722326",
+        "sha512": "fdd90f19d0424c3a837111291d6ac1547d62cbcedd43b74d3a8946912f9c5212a5ea239a6969eccf678289bcb77cbb9a937db01fdaf60e57826f9a99893d19cb"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release"
+    },
+    {
+      "project_id": "ccKDOlHs",
+      "version_id": "wbdHEItB",
+      "version": "0.12.15.6-beta.1+1.21",
+      "file_id": "3stSzn1C",
+      "filename": "owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar",
+      "url": "https://cdn.modrinth.com/data/ccKDOlHs/versions/wbdHEItB/owo-lib-neoforge-0.12.15.6-beta.1%2B1.21.jar",
+      "size": 1223197,
+      "hashes": {
+        "sha1": "3a7f843ce3a4d24f8765a74bc5dde914b316b992",
+        "sha512": "fc843ef350c4af6748d9fd6ecd3c28f96262cf46d46a8329029f49ea4f9eb87238113a8a415e8bba2c4f346c718bf450194f6f5823dfbf1ae7312529a81c3e5c"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "beta"
+    },
+    {
+      "project_id": "q0rRg4lH",
+      "version_id": "D7lKpb69",
+      "version": "2.3.17",
+      "file_id": "lG5mVsTy",
+      "filename": "DungeonCrawl-NeoForge-1.21-2.3.17.jar",
+      "url": "https://cdn.modrinth.com/data/q0rRg4lH/versions/D7lKpb69/DungeonCrawl-NeoForge-1.21-2.3.17.jar",
+      "size": 738480,
+      "hashes": {
+        "sha1": "3abb84c4fcf1229fced0cc5e88fa6e9baa0aa4a7",
+        "sha512": "5b8b42ef891fc1e79795fc7e707ccdd35423bdfc21917744fabb858af6320588b73e8fbde3db4621571fc417ad01bb350eee03442ae43e0169520983c6a565e9"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "tpehi7ww",
+      "version_id": "BYUUUeZA",
+      "version": "v4.4.4+mod",
+      "file_id": "cU4jkSqo",
+      "filename": "dungeons-and-taverns-v4.4.4.jar",
+      "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/BYUUUeZA/dungeons-and-taverns-v4.4.4.jar",
+      "size": 24859622,
+      "hashes": {
+        "sha1": "249a5bdd0e8622b8a11f88758e6f5fd5fda036a3",
+        "sha512": "83069dc336bcc212059f753923373d9522aa5953bf4b4fe2a8cfa666b4e28d2d017daa66c4b35e315c3be8d1ad60c2872879dd47cc1f47665ebbfd102da76976"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "optional",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release"
+    },
+    {
+      "project_id": "QDNS5oAT",
+      "version_id": "8duZuWci",
+      "version": "7.5.22+1.21.1-neoforge",
+      "file_id": "ShaCr5rA",
+      "filename": "repurposed_structures-7.5.22+1.21.1-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/QDNS5oAT/versions/8duZuWci/repurposed_structures-7.5.22%2B1.21.1-neoforge.jar",
+      "size": 8246760,
+      "hashes": {
+        "sha1": "a64f6b2d331d5c3a5feefcd18d23f4585a42b097",
+        "sha512": "cb6d22bc8d426aefda37ba63dcd0346db342157500e86782ebf142d09cc81970d4745b81b760a639e5734f91d9f3275d6430d4a8c54dfd8256e732ea682e8bd2"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "8VDCUS3b",
+      "version_id": "rUEZYuNv",
+      "version": "1.21-8.4.12",
+      "file_id": "jO7qngoe",
+      "filename": "lostcities-1.21-8.4.12.jar",
+      "url": "https://cdn.modrinth.com/data/8VDCUS3b/versions/rUEZYuNv/lostcities-1.21-8.4.12.jar",
+      "size": 1541157,
+      "hashes": {
+        "sha1": "f264a505bcdc112a77eb95ec4629c1e963b05df2",
+        "sha512": "b1c1f91ad6e5e30dfc2565ae4b57347c6e4c2b6527f4bc8faff9e34e8f9e5185ecc110e90961533d3f3d8b518a741796255bbebcfef4377f82714d08ec74890b"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "8DfbfASn",
+      "version_id": "XIRJSFQ0",
+      "version": "2.1.68",
+      "file_id": "uigxeuhW",
+      "filename": "DungeonsArise-1.21.1-2.1.68-release.jar",
+      "url": "https://cdn.modrinth.com/data/8DfbfASn/versions/XIRJSFQ0/DungeonsArise-1.21.1-2.1.68-release.jar",
+      "size": 11842679,
+      "hashes": {
+        "sha1": "c651339154da7b9e9cf47a80fdef22c4d59cad5c",
+        "sha512": "cf87e06c8a49c9147fac2cf4d218d0e0eb56bb75819ab85f84ed7ae775bb3e259e2ebd5c423696d4d9026f6a69698babf5e7c82c74e480fbbf107359ef30a97e"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "XNlO7sBv",
+      "version_id": "GQ9iNWkI",
+      "version": "1.21.1-NeoForge-4.1.5",
+      "file_id": "bUQfkJxX",
+      "filename": "YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+      "url": "https://cdn.modrinth.com/data/XNlO7sBv/versions/GQ9iNWkI/YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+      "size": 905839,
+      "hashes": {
+        "sha1": "90529257dbd92558998c65178294bc7b2fd16a64",
+        "sha512": "6454c955f75f66104810e967a59ae032ddf1ccc5a854346af6bfba6e44cd456e755cd8feb1e0968be4e9132ea6c5d1cb2126fe5e85d3eb18c8d3ea3c81ffdf9a"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "o1C1Dkj5",
+      "version_id": "D6aZn0Em",
+      "version": "1.21.1-NeoForge-5.1.4",
+      "file_id": "7vpminvE",
+      "filename": "YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+      "url": "https://cdn.modrinth.com/data/o1C1Dkj5/versions/D6aZn0Em/YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+      "size": 782160,
+      "hashes": {
+        "sha1": "73a660c13063450e555e5e2c015ae24d606b32b4",
+        "sha512": "40513bacd13fa9860abcab507b1fc09dc51649af4b615ce466e0ec361557f02d35e6e44bea1cc17cb4120805f862aad01394eb185f46611e7be63dfd97f272df"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "2BwBOmBQ",
+      "version_id": "I52NZ1qK",
+      "version": "1.21.1-NeoForge-3.1.2",
+      "file_id": "Gqhcae4r",
+      "filename": "YungsBetterEndIsland-1.21.1-NeoForge-3.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/2BwBOmBQ/versions/I52NZ1qK/YungsBetterEndIsland-1.21.1-NeoForge-3.1.2.jar",
+      "size": 398130,
+      "hashes": {
+        "sha1": "832f2c17425debe74a9f267f4136f1a0f0221d19",
+        "sha512": "02923a1a97eb81ec13d69bdc6b7e8b36dfb9e6f1a98adfcf103707ec3afde35831ccd4b210e9b3a9c7662541c38ea593a3d94c12171b4072ea7feafa75c95f96"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "z9Ve58Ih",
+      "version_id": "P00i2hJn",
+      "version": "1.21.1-NeoForge-3.1.2",
+      "file_id": "cm1re7rB",
+      "filename": "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/z9Ve58Ih/versions/P00i2hJn/YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
+      "size": 795839,
+      "hashes": {
+        "sha1": "d6b7ce6cf351b09cbd23147ff166c35cfdc572e8",
+        "sha512": "eca4233e874a55886c63d2111b8685d479771d3627bad2922582e65b78c51ba74733dc4624aabf91f2a2178a940a72d9209ae33eef74e34f84f07d62256709d9"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "HjmxVlSr",
+      "version_id": "Go3nbneL",
+      "version": "1.21.1-NeoForge-5.1.1",
+      "file_id": "jelLo6im",
+      "filename": "YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/HjmxVlSr/versions/Go3nbneL/YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+      "size": 493967,
+      "hashes": {
+        "sha1": "6a14e1d8201f068ca87ef8333e471c5378955906",
+        "sha512": "8b01b386f53feeaa55f0c62697578b82e00501e45e428b2a68df6bda34efb6a4b3b4e3582abf13fe767ebcb61aef9368186f53c03999958bef38f31c41a7f8b2"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "Z2mXHnxP",
+      "version_id": "iopJiJQp",
+      "version": "1.21.1-NeoForge-3.1.5",
+      "file_id": "qizyGqVx",
+      "filename": "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar",
+      "url": "https://cdn.modrinth.com/data/Z2mXHnxP/versions/iopJiJQp/YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar",
+      "size": 609639,
+      "hashes": {
+        "sha1": "4061ece2141475227646649046fc14c2da505922",
+        "sha512": "18b461298d3df1215fa3b4d2c0cb2ef1c7ed76701d8a0bb140277b21923e31abd939f0fd9b400c5bd676d739f1cda31c43b4dc753f9187251542223f3424d336"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "kidLKymU",
+      "version_id": "8U0dIfSM",
+      "version": "1.21.1-NeoForge-5.1.3",
+      "file_id": "3vFsj0Ny",
+      "filename": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+      "url": "https://cdn.modrinth.com/data/kidLKymU/versions/8U0dIfSM/YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+      "size": 461244,
+      "hashes": {
+        "sha1": "5d06a5850af7c577612d4592706a8e156bbe1cbf",
+        "sha512": "385d67e07f2c67af5ea387d92d92949d8f671e8f99204457b6396dbe987ac3b14c2bff765df5fcbaa68016604f82a1fc6ec5a69c012ca22ad088d1a7c9bc135d"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
+    },
+    {
+      "project_id": "t5FRdP87",
+      "version_id": "AvedwcIe",
+      "version": "1.21.1-NeoForge-4.1.1",
+      "file_id": "j7St2l9D",
+      "filename": "YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/t5FRdP87/versions/AvedwcIe/YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+      "size": 174789,
+      "hashes": {
+        "sha1": "bbf6c91f4a2829c58bc024eaaab821986bc93de6",
+        "sha512": "9baa8a1f36a2a36efc3df58ab9347fd9f326b551ad78e3f600ed9d68862c619752ac0770804807efb15a46fcb4d9f6e2baf6a11f622d3ebb6c865662f6c7bcfd"
+      },
+      "sides": [
+        "client",
+        "server"
+      ],
+      "upstream_environment": {
+        "client": "unsupported",
+        "server": "required"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ua7DFN59",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "channel": "release",
+      "side_override_reason": "Mod de estruturas/worldgen exigido no servidor integrado do singleplayer e no servidor dedicado."
     }
   ]
 }

@@ -1,0 +1,150 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "era_07_08_espacial_interplanetaria"
+	group: "29384ABE8DDDA347"
+	icon: { id: "ascension:orbital_beacon" }
+	id: "476D8A375527DA40"
+	order_index: 4
+	quest_links: [
+		{
+			id: "575CDB861C5CAE3E"
+			linked_quest: "16D58037F5FAF927"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "2BDE84A0DBE4AC66"
+			linked_quest: "4E52762D6C3A5A5B"
+			shape: "hexagon"
+			size: 1.25d
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			id: "1BAEDA70DCD454F1"
+			linked_quest: "364FDEF075F1EFAD"
+			shape: "hexagon"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["16D58037F5FAF927"]
+			description: [
+				"Objetivo: coletar Desh na Lua e obter uma Amostra Lunar (ascension:lunar_sample) — seja fabricando com Moon Stone + Desh + Aço ou encontrando em baús de vilas/dungeons lunares."
+				"Automação pós-descoberta: com a Amostra Lunar em mãos, pesquise 'ad_astra:desh_ingot' no JEI — a receita 'automate_desh_from_sample' produz 4x Desh usando aço e ouro SEM consumir a amostra!"
+			]
+			id: "72AFDC3969945501"
+			rewards: [
+				{
+					id: "2791EE9A0F5AC28A"
+					xp: 200
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Conquiste a Lua e desbloqueie automação na base"
+			tasks: [
+				{
+					id: "23026A813F545447"
+					item: { count: 1, id: "ascension:lunar_sample" }
+					type: "item"
+				}
+			]
+			title: "Amostra Lunar e Desh"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["16D58037F5FAF927"]
+			description: [
+				"Objetivo: explorar Marte (Foguete Tier 2), minerar Ostrum e obter uma Amostra Marciana (ascension:martian_sample) via craft ou baús do Templo de Marte."
+				"Automação pós-descoberta: assim como a Amostra Lunar, a Amostra Marciana libera a síntese automatizada de 4x Ostrum na sua base mantendo a amostra intacta."
+			]
+			id: "342CFAA212945BB5"
+			optional: true
+			rewards: [
+				{
+					id: "643A21EFC986118D"
+					xp: 225
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rota alternativa via Marte para o Farol Orbital"
+			tasks: [
+				{
+					id: "157CB22497993A58"
+					item: { count: 1, id: "ascension:martian_sample" }
+					type: "item"
+				}
+			]
+			title: "Amostra Marciana e Ostrum"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4E52762D6C3A5A5B"]
+			description: [
+				"Objetivo: obter Calorite Ingot (ad_astra:calorite_ingot) em Vênus ou Mercúrio (Foguete Tier 3 + Netherite Space Suit contra calor extremo)."
+				"Dica: o Calorite é essencial para o Núcleo Quântico (Era VIII) e para os foguetes Tier 4+ rumo a Glacio e ao Sistema Solar Exterior."
+			]
+			id: "3D7BCFF233FE2F59"
+			rewards: [
+				{
+					id: "2F6816D42B65B18F"
+					xp: 250
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "O metal térmico da Era Interplanetária"
+			tasks: [
+				{
+					id: "2633CAE8B21E2BE1"
+					item: { count: 1, id: "ad_astra:calorite_ingot" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Calorite · Vênus e Mercúrio"
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["4E52762D6C3A5A5B"]
+			description: [
+				"Objetivo: fabricar um Wyvern Core (draconicevolution:wyvern_core)."
+				"Como fazer: minere Draconium no End (ou em planetas/dimensões compatíveis), monte o Fusion Crafting Core cercado por Crafting Injectors alimentados por FE e siga a receita no JEI."
+				"Tutorial detalhado no capítulo 'Endgame · Draconic Evolution & Re:Avaritia'."
+			]
+			id: "2EE2923428B79D94"
+			rewards: [
+				{
+					id: "48E4F9B9327520BC"
+					xp: 300
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Primeiros passos em Fusion Crafting"
+			tasks: [
+				{
+					id: "32CDF41FBE9D9074"
+					item: { count: 1, id: "draconicevolution:wyvern_core" }
+					type: "item"
+				}
+			]
+			title: "Despertar do Draconic: Wyvern Core"
+			x: 7.5d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Lua, Marte, automação pós-descoberta, Calorite e Draconic Wyvern"]
+	title: "Eras VII–VIII · Espaço e Interplanetária"
+}

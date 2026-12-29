@@ -1,0 +1,23 @@
+{
+  "restrictions": {
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventCraft": true,
+    "preventStationCraft": true,
+    "preventUse": true,
+    "preventTransfer": false,
+    "preventTravel": false,
+    "hideInJei": false
+  },
+  "items": [
+    "ascension:lunar_sample",
+    "ascension:martian_sample",
+    "ascension:orbital_beacon",
+    "projecte:dark_matter",
+    "ad_astra:tier_2_rocket",
+    "ad_astra:tier_3_rocket",
+    "ad_astra:tier_4_rocket",
+    "projecte:dark_matter_block",
+    "projecte:swiftwolf_rending_gale"
+  ]
+}

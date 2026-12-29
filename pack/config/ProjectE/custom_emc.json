@@ -1,0 +1,385 @@
+{
+  "comment": "Project Ascension — Fase 7. Apenas materiais comuns e combustíveis têm EMC positivo.",
+  "entries": [
+    {
+      "id": "ascension:mechanical_assembly",
+      "emc": 0
+    },
+    {
+      "id": "ascension:electrical_core",
+      "emc": 0
+    },
+    {
+      "id": "ascension:digital_processor",
+      "emc": 0
+    },
+    {
+      "id": "ascension:industrial_controller",
+      "emc": 0
+    },
+    {
+      "id": "ascension:aerospace_controller",
+      "emc": 0
+    },
+    {
+      "id": "ascension:lunar_sample",
+      "emc": 0
+    },
+    {
+      "id": "ascension:martian_sample",
+      "emc": 0
+    },
+    {
+      "id": "ascension:orbital_beacon",
+      "emc": 0
+    },
+    {
+      "id": "ascension:quantum_core",
+      "emc": 0
+    },
+    {
+      "id": "ascension:cosmic_matrix",
+      "emc": 0
+    },
+    {
+      "id": "ascension:ascension_core",
+      "emc": 0
+    },
+    {
+      "id": "ascension:abyssal_catalyst",
+      "emc": 0
+    },
+    {
+      "id": "ascension:pressure_alloy",
+      "emc": 0
+    },
+    {
+      "id": "ascension:ancient_telemetry_chip",
+      "emc": 0
+    },
+    {
+      "id": "ad_astra:desh_ingot",
+      "emc": 0
+    },
+    {
+      "id": "ad_astra:ostrum_ingot",
+      "emc": 0
+    },
+    {
+      "id": "ad_astra:calorite_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:abyssium_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:albedon_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:aurorium_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:azurane_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:cassinium_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:chasmal_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:cordium_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:eonyx_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:ferrolith_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:helionite_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:igneum_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:mordrine_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:mosaicon_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:nitralis_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:nivalum_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:obscurex_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:pallorite_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:shardex_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:stormium_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:tempestine_ingot",
+      "emc": 0
+    },
+    {
+      "id": "adastraplanets:tholinar_ingot",
+      "emc": 0
+    },
+    {
+      "id": "draconicevolution:draconium_ingot",
+      "emc": 0
+    },
+    {
+      "id": "draconicevolution:awakened_draconium_ingot",
+      "emc": 0
+    },
+    {
+      "id": "draconicevolution:draconium_core",
+      "emc": 0
+    },
+    {
+      "id": "draconicevolution:wyvern_core",
+      "emc": 0
+    },
+    {
+      "id": "draconicevolution:awakened_core",
+      "emc": 0
+    },
+    {
+      "id": "draconicevolution:chaotic_core",
+      "emc": 0
+    },
+    {
+      "id": "draconicevolution:chaos_shard",
+      "emc": 0
+    },
+    {
+      "id": "mekanism:pellet_polonium",
+      "emc": 0
+    },
+    {
+      "id": "mekanism:pellet_plutonium",
+      "emc": 0
+    },
+    {
+      "id": "mekanism:pellet_antimatter",
+      "emc": 0
+    },
+    {
+      "id": "avaritia:crystal_matrix_ingot",
+      "emc": 0
+    },
+    {
+      "id": "avaritia:neutron_ingot",
+      "emc": 0
+    },
+    {
+      "id": "avaritia:infinity_catalyst",
+      "emc": 0
+    },
+    {
+      "id": "avaritia:infinity_ingot",
+      "emc": 0
+    },
+    {
+      "id": "projecte:tome",
+      "emc": 0
+    },
+    {
+      "id": "minecraft:stone",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:dirt",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:sand",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:glass",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:netherrack",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:deepslate",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:andesite",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:granite",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:diorite",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:basalt",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:blackstone",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:end_stone",
+      "emc": 1
+    },
+    {
+      "id": "minecraft:clay_ball",
+      "emc": 4
+    },
+    {
+      "id": "minecraft:brick",
+      "emc": 4
+    },
+    {
+      "id": "minecraft:clay",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:bricks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:oak_planks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:spruce_planks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:birch_planks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:jungle_planks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:acacia_planks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:dark_oak_planks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:mangrove_planks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:cherry_planks",
+      "emc": 16
+    },
+    {
+      "id": "minecraft:copper_ingot",
+      "emc": 64
+    },
+    {
+      "id": "minecraft:redstone",
+      "emc": 64
+    },
+    {
+      "id": "minecraft:lapis_lazuli",
+      "emc": 64
+    },
+    {
+      "id": "minecraft:glowstone_dust",
+      "emc": 64
+    },
+    {
+      "id": "minecraft:coal",
+      "emc": 128
+    },
+    {
+      "id": "minecraft:iron_ingot",
+      "emc": 256
+    },
+    {
+      "id": "minecraft:quartz",
+      "emc": 256
+    },
+    {
+      "id": "minecraft:glowstone",
+      "emc": 256
+    },
+    {
+      "id": "minecraft:ender_pearl",
+      "emc": 1024
+    },
+    {
+      "id": "minecraft:gold_ingot",
+      "emc": 2048
+    },
+    {
+      "id": "minecraft:diamond",
+      "emc": 8192
+    },
+    {
+      "id": "minecraft:emerald",
+      "emc": 16384
+    },
+    {
+      "id": "projecte:alchemical_coal",
+      "emc": 512
+    },
+    {
+      "id": "projecte:mobius_fuel",
+      "emc": 2048
+    },
+    {
+      "id": "projecte:aeternalis_fuel",
+      "emc": 8192
+    }
+  ]
+}

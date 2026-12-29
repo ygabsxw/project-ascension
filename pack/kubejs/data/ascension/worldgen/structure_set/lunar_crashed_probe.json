@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:lunar_crashed_probe",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 26,
+    "separation": 10,
+    "salt": 160401
+  }
+}

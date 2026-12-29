@@ -1,0 +1,39 @@
+{
+	icon: { id: "minecraft:chest" }
+	id: "22B6D3CEBF74DC53"
+	loot_size: 1
+	order_index: 0
+	rewards: [
+		{
+			id: "50925596F0EF83FF"
+			item: { count: 32, id: "minecraft:torch" }
+			weight: 2.0f
+		}
+		{
+			id: "38ABFFA40F689F3D"
+			item: { count: 12, id: "minecraft:cooked_beef" }
+			weight: 2.0f
+		}
+		{
+			id: "1A71042E3F622642"
+			item: { count: 24, id: "minecraft:coal" }
+			weight: 1.8f
+		}
+		{
+			id: "799155130AC899A1"
+			item: { count: 8, id: "minecraft:iron_ingot" }
+			weight: 1.2f
+		}
+		{
+			id: "490B570B64145172"
+			item: { count: 16, id: "minecraft:copper_ingot" }
+			weight: 1.5f
+		}
+		{
+			id: "12AD32ECE9F8A52C"
+			item: { count: 32, id: "minecraft:oak_log" }
+			weight: 1.5f
+		}
+	]
+	title: "Suprimentos de Sobrevivência"
+}

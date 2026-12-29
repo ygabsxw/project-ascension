@@ -1,0 +1,44 @@
+{
+	icon: { id: "create:cogwheel" }
+	id: "1D87E311543B8E61"
+	loot_size: 1
+	order_index: 1
+	rewards: [
+		{
+			id: "7D97218BD2869307"
+			item: { count: 12, id: "create:andesite_alloy" }
+			weight: 2.0f
+		}
+		{
+			id: "28D575806DED8164"
+			item: { count: 16, id: "create:shaft" }
+			weight: 1.8f
+		}
+		{
+			id: "5DF99C97D654549C"
+			item: { count: 8, id: "create:cogwheel" }
+			weight: 1.6f
+		}
+		{
+			id: "15B173BE8F00A204"
+			item: { count: 24, id: "minecraft:redstone" }
+			weight: 1.8f
+		}
+		{
+			id: "225C7368DCC91BC4"
+			item: { count: 16, id: "minecraft:quartz" }
+			weight: 1.5f
+		}
+		{
+			id: "6563FB361B4BE3A5"
+			item: { count: 8, id: "pipez:universal_pipe" }
+			weight: 1.2f
+		}
+		{
+			id: "23BAF9CD352CBDCC"
+			item: { count: 8, id: "mekanism:ingot_osmium" }
+			weight: 1.2f
+		}
+	]
+	title: "Peças de Engenharia"
+}

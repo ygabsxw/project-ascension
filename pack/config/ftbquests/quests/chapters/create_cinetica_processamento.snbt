@@ -1,0 +1,348 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "create_cinetica_processamento"
+	group: "591025DFA36F34D9"
+	icon: { id: "create:cogwheel" }
+	id: "7DEC7791E5CA270F"
+	order_index: 0
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar uma Wrench (create:wrench) e os Engineer's Goggles (create:goggles)."
+				"Por quê: a Wrench gira, desmonta instantaneamente (Shift + clique direito) e ajusta máquinas do Create sem quebrá-las. Os Óculos de Engenheiro revelam SU, RPM e nível de fluidos ao olhar para qualquer máquina!"
+				"Dica Ponder: segure 'W' sobre quase qualquer bloco do Create no inventário ou JEI para assistir à animação interativa (Ponder) direto dentro do jogo!"
+			]
+			id: "3DB1872ADB4D2791"
+			rewards: [
+				{
+					id: "3C2FC6BBA5373372"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2F5875787AD8A750"
+					item: { count: 8, id: "create:andesite_alloy" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			subtitle: "Sua chave-inglesa (Wrench) e Óculos de Engenheiro"
+			tasks: [
+				{
+					id: "1DEB0AE464C43F71"
+					item: { count: 1, id: "create:wrench" }
+					type: "item"
+				}
+				{
+					id: "4E0710FFB49CA344"
+					item: { count: 1, id: "create:goggles" }
+					type: "item"
+				}
+			]
+			title: "Liga de Andesito e Ferramentas"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3DB1872ADB4D2791"]
+			description: [
+				"Objetivo: fabricar uma Water Wheel ou Large Water Wheel (create:large_water_wheel)."
+				"Como instalar: posicione a roda e faça água corrente fluir ao redor das pás na mesma direção para gerar rotação contínua. A Large Water Wheel gera o dobro de capacidade de SU (512 SU) a metade do RPM (4 RPM)."
+				"Diagnóstico: use Shafts e Gearboxes para transmitir a rotação. Se a roda parar, confira se a água realmente está fluindo (não apenas blocos parados sem correnteza)."
+			]
+			id: "1801DADFEF639B00"
+			rewards: [
+				{
+					id: "62AC8FA11E170C78"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2FC7039C45A47310"
+					item: { count: 12, id: "create:shaft" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sua primeira fonte constante de SU e RPM"
+			tasks: [
+				{
+					id: "22586579EDC15081"
+					item: { count: 1, id: "create:large_water_wheel" }
+					type: "item"
+				}
+			]
+			title: "Energia Cinética: Roda d'Água (Water Wheel)"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1801DADFEF639B00"]
+			description: [
+				"Objetivo: fabricar Cogwheel, Large Cogwheel, Gearbox e um Stressometer (create:stressometer)."
+				"Regra de transmissão: ligar uma Large Cogwheel (engrenagem grande) a uma Small Cogwheel (engrenagem pequena) DOBRA o RPM — mas também DOBRA o consumo de SU das máquinas ligadas depois dela!"
+				"Diagnóstico: olhe para o Stressometer com Engineer's Goggles para ver a barra de uso (ex.: 192 / 512 SU). Se passar de 100%, a linha entra em 'Overstressed' — adicione mais fontes de energia ou reduza a marcha."
+			]
+			id: "27EDE4581829B5C4"
+			rewards: [
+				{
+					id: "59501D1DE0B2895F"
+					xp: 75
+					type: "xp"
+				}
+				{
+					id: "1100E4EF1BF46711"
+					item: { count: 2, id: "create:gearbox" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Acelere ou reduza a velocidade sem travar a rede"
+			tasks: [
+				{
+					id: "1C7AC90037091F3C"
+					item: { count: 1, id: "create:cogwheel" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "3EE0DD6ED4A3D471"
+					item: { count: 1, id: "create:large_cogwheel" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "735F8FC49E224E5A"
+					item: { count: 1, id: "create:stressometer" }
+					type: "item"
+				}
+			]
+			title: "Engrenagens, RPM e Medição de Stress"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27EDE4581829B5C4"]
+			description: [
+				"Objetivo: fabricar a Mechanical Press (create:mechanical_press)."
+				"Como montar: coloque a prensa 2 blocos acima de um Depot (ou esteira) ou 2 blocos acima de um Basin (para compactação). Conecte um Shaft lateralmente e jogue lingotes de ferro, cobre ou ouro embaixo para obter chapas (Sheets/Plates)."
+				"Próximo passo: combine a prensa com um Mechanical Mixer para criar ligas como Latão."
+			]
+			id: "2DFDD276208E9CC9"
+			rewards: [
+				{
+					id: "69F4501FC7817A9C"
+					xp: 75
+					type: "xp"
+				}
+				{
+					id: "255889560DAFC513"
+					item: { count: 1, id: "create:depot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Produza chapas metálicas com rendimento 1:1"
+			tasks: [
+				{
+					id: "465C624BB2F55454"
+					item: { count: 1, id: "create:mechanical_press" }
+					type: "item"
+				}
+			]
+			title: "Prensa Mecânica (Mechanical Press)"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["27EDE4581829B5C4"]
+			description: [
+				"Objetivo: montar Mechanical Mixer (create:mechanical_mixer), Basin (create:basin) e Blaze Burner (create:blaze_burner)."
+				"Como capturar um Blaze: leve um Empty Blaze Burner ao Nether e clique com o botão direito em um Blaze (ou em um spawner de Blaze). Coloque o Blaze Burner logo abaixo do Basin e alimente-o com carvão/madeira."
+				"Atenção ao RPM: o Mechanical Mixer exige no mínimo 30 RPM para girar! Use uma redução inversa (Large → Small Cogwheel) para acelerar sua Water Wheel."
+			]
+			id: "782726BEE159D9F7"
+			rewards: [
+				{
+					id: "74AD8C999A0D6AD3"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "68C1FECDCBE0F361"
+					item: { count: 4, id: "create:brass_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fundição de Latão (Brass) e receitas aquecidas"
+			tasks: [
+				{
+					id: "131B72B1678DD370"
+					item: { count: 1, id: "create:mechanical_mixer" }
+					type: "item"
+				}
+				{
+					id: "613BE94E1080F706"
+					item: { count: 1, id: "create:basin" }
+					type: "item"
+				}
+				{
+					id: "727777CE0397B84F"
+					item: { count: 1, id: "create:blaze_burner" }
+					type: "item"
+				}
+			]
+			title: "Misturador Mecânico, Bacia e Blaze Burner"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"2DFDD276208E9CC9"
+				"782726BEE159D9F7"
+			]
+			description: [
+				"Objetivo: fabricar Brass Casing (create:brass_casing) e um Deployer (create:deployer)."
+				"Por quê: o Latão libera máquinas inteligentes do Create — filtros exatos no Brass Funnel, o braço mecânico (Mechanical Arm) e o Deployer, que simula cliques de jogador para montar Precision Mechanisms e circuitos complexos."
+				"Dica: o Brass Casing também é ingrediente da Rota A do Conjunto Mecânico (Era II)."
+			]
+			id: "1D3D8CB94C6BB841"
+			rewards: [
+				{
+					id: "1363152393E0E483"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "766A91673F59FC26"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Desbloqueie automação precisa e montagem sequencial"
+			tasks: [
+				{
+					id: "21FCC453190C27CC"
+					item: { count: 1, id: "create:brass_casing" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "1AA00ABE47B9DAC6"
+					item: { count: 1, id: "create:deployer" }
+					type: "item"
+				}
+			]
+			title: "Era do Latão: Brass Casing & Deployer"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D3D8CB94C6BB841"]
+			description: [
+				"Objetivo: fabricar um par de Crushing Wheels (create:crushing_wheel) usando Mechanical Crafters (21 blocos em formato circular)."
+				"Como instalar: posicione as duas rodas com 1 bloco de espaço entre elas, girando EM DIREÇÕES OPOSTAS para dentro (a seta do meio puxa os itens para baixo). Jogue minérios brutos por cima para gerar Crushed Ore + XP nuggets!"
+				"Dica: lave Crushed Ore atrás de um Encased Fan com água (Bulk Washing) para extrair pepitas extras e subprodutos raros."
+			]
+			id: "394350D2BE8A60BE"
+			rewards: [
+				{
+					id: "3CEBDDA9EB352009"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Processamento avançado de minérios e subprodutos"
+			tasks: [
+				{
+					id: "7F02F1ECD336DB2B"
+					item: { count: 1, id: "create:crushing_wheel" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Rodas de Britagem (Crushing Wheels)"
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1D3D8CB94C6BB841"]
+			description: [
+				"Objetivo: fabricar um Steam Engine (create:steam_engine)."
+				"Como montar: construa um tanque de Fluid Tanks (ex.: 2x2x3 ou 3x3x4) sobre Blaze Burners, bombeie água continuamente com Mechanical Pumps e encaixe Steam Engines + Shafts nas laterais da caldeira."
+				"Diagnóstico: use os Óculos de Engenheiro para verificar o nível de água, calor e tamanho da caldeira. Um boiler nível 9 gera mais de 147.000 SU!"
+			]
+			id: "190839DE9984490A"
+			rewards: [
+				{
+					id: "1C3A5D4AE90E2C23"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "4D1D956D8BB570B5"
+					item: { count: 4, id: "create:fluid_tank" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Milhares de SU compactos para megafábricas"
+			tasks: [
+				{
+					id: "7BDF336A29FBCD41"
+					item: { count: 1, id: "create:steam_engine" }
+					type: "item"
+				}
+			]
+			title: "Turbina a Vapor (Steam Engine)"
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1D3D8CB94C6BB841"]
+			description: [
+				"Objetivo: fabricar uma Schematicannon (create:schematicannon) e uma Schematic Table (create:schematic_table)."
+				"Como usar: capture uma construção com Schematic And Quill ou selecione um dos 5 blueprints originais já incluídos na pasta schematics/ (Casa Starter, Galpão Industrial, Hangar de Aeronaves, Doca Costeira e Laboratório Científico) na Schematic Table!"
+				"Posicione o holograma no mundo, coloque a Schematicannon ao lado com pólvora e um baú com os blocos necessários — o canhão constrói tudo bloco por bloco."
+			]
+			id: "7E3F8AA7D16E9D77"
+			optional: true
+			rewards: [
+				{
+					id: "26FFE58E851315D2"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "6BCD52C8FB1BBA1D"
+					item: { count: 16, id: "minecraft:gunpowder" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Salve ou use os 5 schematics prontos do Project Ascension!"
+			tasks: [
+				{
+					id: "242F9B93BFD5114D"
+					item: { count: 1, id: "create:schematicannon" }
+					type: "item"
+				}
+				{
+					id: "4B2283E9529C35C8"
+					item: { count: 1, id: "create:schematic_table" }
+					type: "item"
+				}
+			]
+			title: "Schematicannon · Construção Automatizada & Blueprints"
+			x: 8.0d
+			y: 2.5d
+		}
+	]
+	subtitle: ["Domine SU, RPM, engrenagens, prensas, mistura de latão e Schematicannon"]
+	title: "Create · Cinética, Stress & Processamento"
+}

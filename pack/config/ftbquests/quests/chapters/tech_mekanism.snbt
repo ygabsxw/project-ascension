@@ -1,0 +1,281 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "tech_mekanism"
+	group: "113CF6BCDD285672"
+	icon: { id: "mekanism:metallurgic_infuser" }
+	id: "1C4915A32446538D"
+	order_index: 1
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar um Metallurgic Infuser (mekanism:metallurgic_infuser) e um gerador inicial (Heat Generator ou Wind Generator)."
+				"Como funciona: o slot amarelo (esquerda) recebe o agente infusor (Redstone, Carvão, Diamante ou Obsidiana); o slot vermelho recebe o metal (Ferro, Ósmio ou Alloy). Use a aba 'Side Config' (canto superior esquerdo da GUI) para definir entradas (vermelho), saídas (azul) e Auto-Eject!"
+				"Dica de rendimento: passe Redstone, Carvão e Diamante na Enrichment Chamber para criar Enriched versions — cada unidade rende 8x mais infusão!"
+			]
+			id: "426BB95D0EAECC6B"
+			rewards: [
+				{
+					id: "3635BB15D042BACC"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "69B990F2AA09926D"
+					item: { count: 8, id: "mekanism:ingot_osmium" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			subtitle: "Crie Infused Alloy, Steel e Basic Control Circuits"
+			tasks: [
+				{
+					id: "4D6A7D45939ED775"
+					item: { count: 1, id: "mekanism:metallurgic_infuser" }
+					type: "item"
+				}
+			]
+			title: "Metallurgic Infuser · A Porta do Mekanism"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["426BB95D0EAECC6B"]
+			description: [
+				"Objetivo: fabricar Enrichment Chamber (mekanism:enrichment_chamber) e Crusher (mekanism:crusher)."
+				"Cadeia 2x (simples): 3 Raw Ore → Enrichment Chamber → 4 Dust → Energized Smelter (fornalha elétrica) = 4 lingotes."
+				"Cadeia 3x (Purification): Electrolytic Separator (separa Água em Oxigênio + Hidrogênio) → alimente Oxigênio na Purification Chamber → Crusher → Enrichment Chamber → Smelter. O Hidrogênio excedente alimenta o Gas-Burning Generator!"
+				"Dica: instale Speed Upgrades e Energy Upgrades (8 de cada) para acelerar sem drenar sua bateria."
+			]
+			id: "3C59DA37CAC4A8A1"
+			rewards: [
+				{
+					id: "60BF24B5D0E1EA4B"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2CA9F8BB92073DCC"
+					item: { count: 4, id: "mekanism:alloy_infused" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Enrichment Chamber, Crusher e Purification Chamber"
+			tasks: [
+				{
+					id: "646309BBF155FBD4"
+					item: { count: 1, id: "mekanism:enrichment_chamber" }
+					type: "item"
+				}
+				{
+					id: "7458DF4549B38704"
+					item: { count: 1, id: "mekanism:crusher" }
+					type: "item"
+				}
+			]
+			title: "Duplicação e Triplicação de Minérios"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C59DA37CAC4A8A1"]
+			description: [
+				"Objetivo: produzir Advanced Control Circuit (mekanism:advanced_control_circuit) e Steel Casing (mekanism:steel_casing)."
+				"Truque prático: em vez de craftar 7 Enrichment Chambers, clique com um Basic/Advanced/Elite/Ultimate Tier Installer diretamente na máquina instalada para transformá-la em uma Factory com 3, 5, 7 ou 9 slots paralelos (ative 'Auto-Sort' na GUI!)."
+				"Progressão: Advanced Control Circuit + Alloy Reinforced + Steel Casing formam a Rota A do Processador Digital (Era IV)."
+			]
+			id: "2CAB8FEED96FC696"
+			rewards: [
+				{
+					id: "5B738FA24EA1035D"
+					xp: 125
+					type: "xp"
+				}
+				{
+					id: "460BEE3F1795199A"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escale máquinas para processar até 9 itens simultaneamente"
+			tasks: [
+				{
+					id: "1BE366AED6223C7C"
+					item: { count: 1, id: "mekanism:advanced_control_circuit" }
+					type: "item"
+				}
+				{
+					id: "1DF2BBA0208F6780"
+					item: { count: 1, id: "mekanism:steel_casing" }
+					type: "item"
+				}
+			]
+			title: "Circuitos, Ligas e Fábricas (Tier Installers)"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2CAB8FEED96FC696"]
+			description: [
+				"Objetivo: fabricar o Digital Miner (mekanism:digital_miner)."
+				"Como configurar: clique em Config → New Filter → Tag (ex.: 'c:ores/osmium' ou 'c:ores/uranium') ou Mod ID, ajuste o raio (até 32 blocos) e a faixa de altura Y, conecte energia FE e um baú/Ender Chest na saída traseira."
+				"Dica: o modo Silk Touch gasta mais energia, mas preserva minérios raros para processamento máximo!"
+			]
+			id: "5BA205114DB70D7F"
+			optional: true
+			rewards: [
+				{
+					id: "3881BAC7E9B99DAF"
+					xp: 175
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Extraia minérios específicos sem destruir a paisagem"
+			tasks: [
+				{
+					id: "3B2C945E41DD73E3"
+					item: { count: 1, id: "mekanism:digital_miner" }
+					type: "item"
+				}
+			]
+			title: "Digital Miner · Mineração Seletiva"
+			x: 5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2CAB8FEED96FC696"]
+			description: [
+				"Objetivo: montar as peças principais de um Fission Reactor (mekanismgenerators:fission_reactor_casing e fission_fuel_assembly)."
+				"Regras OBRIGATÓRIAS de segurança (nunca ignore!):"
+				"1. Use o mod Just Enough Mekanism Multiblocks (já incluso no cliente!) no JEI para ver o tamanho exato e consumo de água do reator."
+				"2. Sempre abasteça água em excesso (Sink ou múltiplas Electric Pumps) — se a água acabar, a temperatura sobe e o reator explode espalhando radiação!"
+				"3. Instale um circuito de emergência com 2 Fission Reactor Logic Adapters (Damage/High Temp → SCRAM) para desligar automaticamente antes de qualquer dano."
+				"4. Armazene Nuclear Waste em Radioactive Waste Barrels e NUNCA quebre tubos ou barris contendo resíduo radioativo!"
+			]
+			id: "1EA207873F347B01"
+			rewards: [
+				{
+					id: "2FE3DED1B5CF9E34"
+					xp: 250
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Produza vapor, Plutônio e Polônio SEM derreter a base"
+			tasks: [
+				{
+					id: "5F90D8EEBF625FFA"
+					item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "73C953D0F63E8461"
+					item: { count: 1, id: "mekanismgenerators:fission_fuel_assembly" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Reator de Fissão & Segurança Nuclear"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1EA207873F347B01"]
+			description: [
+				"Objetivo: processar Nuclear Waste no Solar Neutron Activator (a céu aberto, sob luz solar) → Pressurized Reaction Chamber → Polonium Pellet (mekanism:pellet_polonium)."
+				"Dica: o Polonium é a chave tanto para a armadura modular MekaSuit quanto para a produção de Antimatéria no SPS!"
+			]
+			id: "35714F333F7FF5B1"
+			rewards: [
+				{
+					id: "274396E4D96E815E"
+					xp: 300
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Converta Nuclear Waste em Polonium Pellets sob a luz do sol"
+			tasks: [
+				{
+					id: "7A3EEFF799717EEC"
+					item: { count: 1, id: "mekanism:pellet_polonium" }
+					type: "item"
+				}
+			]
+			title: "Polônio, Turbina Industrial & MekaSuit"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35714F333F7FF5B1"]
+			description: [
+				"Objetivo: montar o Supercritical Phase Shifter (mekanism:sps_casing) e sintetizar 1 Pellet of Antimatter (mekanism:pellet_antimatter)."
+				"Como alimentar: o SPS consome muita energia (centenas de milhares a milhões de FE/t) — combine sua Fission/Industrial Turbine, um Fusion Reactor do Mekanism (mekanismgenerators:fusion_reactor_controller) ou reatores Powah/Draconic."
+				"Progressão: entra na Rota A da Matriz Cósmica (Era IX)!"
+			]
+			id: "5A435E047B2CA964"
+			rewards: [
+				{
+					id: "2BF45F6DB840FED8"
+					xp: 500
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "Energia extrema + Polônio = Pellet of Antimatter"
+			tasks: [
+				{
+					id: "22E7512C38256D8D"
+					item: { count: 1, id: "mekanism:sps_casing" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "5BED7D7B925FED73"
+					item: { count: 1, id: "mekanism:pellet_antimatter" }
+					type: "item"
+				}
+			]
+			title: "SPS · Síntese de Antimatéria (Era IX)"
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35714F333F7FF5B1"]
+			description: [
+				"Objetivo: fabricar o MekaSuit Bodyarmor (mekanism:mekasuit_bodyarmor)."
+				"Por quê: absorve dano usando energia FE interna e aceita dezenas de módulos na Modification Station (visão noturna, voo gravitacional, escudo contra radiação, alimentação automática)."
+			]
+			id: "51948A3398F1EB1D"
+			optional: true
+			rewards: [
+				{
+					id: "28A2611C4747D95E"
+					xp: 250
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Proteção elétrica com módulos configuráveis (tecla MekaSuit)"
+			tasks: [
+				{
+					id: "684438688C5B42E1"
+					item: { count: 1, id: "mekanism:mekasuit_bodyarmor" }
+					type: "item"
+				}
+			]
+			title: "Armadura Modular MekaSuit"
+			x: 10.0d
+			y: -2.0d
+		}
+	]
+	subtitle: ["Infusão metalúrgica, multiplicação de minérios, fissão segura e SPS"]
+	title: "Mekanism · Do Básico à Antimatéria"
+}

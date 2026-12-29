@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "entries": [
+    "ascension:ocean_exploration_loot",
+    "ascension:moon_exploration_loot",
+    "ascension:mars_exploration_loot",
+    "ascension:ancient_ruins_loot"
+  ]
+}

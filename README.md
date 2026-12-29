@@ -1,22 +1,24 @@
 # Project Ascension
 
-A fase 2 integra o núcleo da fase 1 (Create, Aeronautics, Sable, Deep Seas, FTB, JEI e KubeJS) com tecnologia completa (Mekanism, Modern Industrialization, Oritech, Immersive Engineering, Industrial Foregoing, PneumaticCraft, Ender IO, AE2/RS, Powah, Extreme Reactors, Draconic Evolution, ProjectE, Re:Avaritia), magia, fauna, agricultura, decoração e worldgen (`Regions Unexplored` + `Nullscape`) em Minecraft Java **1.21.1**, NeoForge **21.1.269** e **Java 21** de 64 bits. O servidor completo (`218` mods carregados, `50.369` receitas) foi validado com extração de registries, smoke test de 30 blocos, regressão Sable e reopen. [Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md)
+A **fase 7 · Balanceamento e endgame** (`0.7.0`) mantém os 226 mods para Minecraft Java **1.21.1**, NeoForge **21.1.269** e **Java 21**. As 185 missões em português orientam a progressão por dez eras. Use o ProjectE para materiais comuns, escolha Mekanism ou Oritech para a Matriz Cósmica e conclua o Núcleo da Ascensão pelo Chaos Guardian ou pela mesa extrema do Re:Avaritia. O núcleo é reutilizável na produção de Infinity Ingots.
+
+[Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md) · [Arquitetura da Fase 4](docs/phase4-progression.md) · [Livro de Quests da Fase 5](docs/phase5-questbook.md) · [Estruturas & Schematics da Fase 6](docs/phase6-structures.md)
 
 ## Escolher o perfil
 
 | Perfil | Cliente | Servidor | Uso |
 |---|---:|---:|---|
-| `core` | 190 | 182 | Primeiro teste no Mac ou Windows, Sodium e SSRD |
-| `visual` | 191 | 182 | Acrescenta Distant Horizons no cliente. Usa o mesmo servidor de core |
-| `fallback` | 189 | 181 | Se houver falha do SSRD, use este perfil nos dois lados. Mantém Sodium para Deep Seas |
+| `core` | 225 | 217 | Primeiro teste no Mac ou Windows, Sodium e SSRD |
+| `visual` | 226 | 217 | Acrescenta Distant Horizons no cliente. Usa o mesmo servidor de core |
+| `fallback` | 224 | 216 | Se houver falha do SSRD, use este perfil nos dois lados. Mantém Sodium para Deep Seas |
 
 As contagens indicam JARs externos. No Mac de 16 GB e no Legion de 16 GB, comece com 8 GB de heap, 8 chunks de renderização e 5 de simulação. Use Java ARM64 no Apple Silicon e x64 no Legion. O SSRD começa em 64 chunks. Ao testar o perfil visual, selecione 64 chunks de LOD, qualidade baixa e geração distante desligada. São parâmetros iniciais para o teste, sem shaders. [Perfis de hardware](Project_Ascension_Documentacao/PERFORMANCE.md)
 
 ## Instalar o cliente
 
 1. Na raiz do projeto, com Python 3.11 ou superior, rode `python3 tools/pack.py build`. Para outro perfil, use por exemplo `python3 tools/pack.py --profile visual build`. No Windows, pode usar `py -3` em lugar de `python3`.
-2. No Prism Launcher, use **Add Instance → Import** com `dist/project-ascension-0.2.0-core.mrpack` ou o arquivo do perfil escolhido. Confira o Java em **Edit → Settings → Java → Test**. O índice referencia Modrinth, Maven oficial do FTB, CurseForge CDN (`ProjectE`) e GitHub Releases (`ExtendedAE`). A importação ainda precisa de validação no launcher. [Importar no Prism](https://prismlauncher.org/wiki/help-pages/zip-import/)
-3. Para CurseForge ou se o launcher recusar a origem Maven, crie um perfil vazio com as versões acima. Execute `python3 tools/pack.py --profile core prepare client` e copie as pastas `mods` e `config` de `dist/core/client/` para o perfil novo antes de abri-lo. Substitua `core` pelo perfil desejado no comando e no caminho. [Criar perfil no CurseForge](https://support.curseforge.com/support/solutions/articles/9000196904-creating-a-custom-profile-modpack)
+2. No Prism Launcher, use **Add Instance → Import** com `dist/project-ascension-0.7.0-core.mrpack` ou o arquivo do perfil escolhido. Confira o Java em **Edit → Settings → Java → Test**. O índice referencia Modrinth, Maven oficial do FTB, CurseForge CDN (`ProjectE`, `Ad Astra: Planets`, `The Twilight Forest`) e GitHub Releases (`ExtendedAE`). A importação ainda precisa de validação no launcher. [Importar no Prism](https://prismlauncher.org/wiki/help-pages/zip-import/)
+3. Para CurseForge ou se o launcher recusar a origem Maven, crie um perfil vazio com as versões acima. Execute `python3 tools/pack.py --profile core prepare client` e copie as pastas `mods`, `config`, `kubejs` e `schematics` de `dist/core/client/` para o perfil novo antes de abri-lo. Substitua `core` pelo perfil desejado no comando e no caminho. [Criar perfil no CurseForge](https://support.curseforge.com/support/solutions/articles/9000196904-creating-a-custom-profile-modpack)
 4. Entre com a conta licenciada, crie um mundo descartável no criativo e siga o roteiro abaixo. Mantenha cada perfil em uma instância separada.
 
 ## Servidor dedicado local
@@ -43,7 +45,7 @@ cd dist/core/server
 
 ## Roteiro de validação no cliente
 
-- Em `core`, consulte uma receita no JEI e use a rotação de uma roda d'água para acionar uma prensa do Create. Confira as teclas de FTB Ultimine, mapa e equipes nos controles. Teste mineração em grupo, equipe, claim e reconexão.
+- Em `core`, consulte uma receita no JEI (incluindo os itens `ascension:*` e suas rotas alternativas) e use a rotação de uma roda d'água para acionar uma prensa do Create. Abra o livro **FTB Quests** (6 grupos, 28 capítulos, 185 missões em PT-BR — comece por *Bem-vindo, FTB & Sobrevivência* e *Mapa Geral das Dez Eras*), teste os 5 schematics prontos na **Schematic Table** do Create, confira `/locate structure ascension:field_lab` (ou `abyssal_research_station` / `genesis_digsite_lab` / `lunar_crashed_probe`) e teste o desbloqueio de estágios em equipe (`Chapters` + `FTB Teams`), claim e reconexão.
 - Use o Ponder da versão instalada para montar um veículo do Aeronautics. Pilote, faça uma curva, pouse e salve. Reabra e confira posição, assento, montagem e controle. No servidor de teste, a plataforma sem motor está perto de X 8, Y 202, Z 7. Confira acesso aos controles dentro e fora do claim com outro jogador quando disponível.
 - Em Deep Seas, teste casco, vedação, oxigênio, imersão, retorno à superfície e reabertura. Registre qualquer falha com o perfil e o `logs/latest.log` da instância.
 - Em `visual`, observe o veículo cruzar a distância normal de renderização e voltar. Verifique desaparecimento, duplicação e oclusão pelo terreno. Se falhar, repita em `core`. Se persistir, compare com `fallback` nos dois lados.

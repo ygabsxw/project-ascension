@@ -1,0 +1,159 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "era_09_10_cosmica_ascensao"
+	group: "29384ABE8DDDA347"
+	icon: { id: "ascension:cosmic_matrix" }
+	id: "51BA5694AC93F9BF"
+	order_index: 5
+	quest_links: [
+		{
+			id: "13FD1A6540462007"
+			linked_quest: "364FDEF075F1EFAD"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "258A17B250AB4145"
+			linked_quest: "7DA3CA95CF0B3699"
+			shape: "hexagon"
+			size: 1.25d
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			id: "77F3148EE4248A4C"
+			linked_quest: "30839A1FA895E721"
+			shape: "hexagon"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["364FDEF075F1EFAD"]
+			description: [
+				"Objetivo: preparar o componente exótico da Era IX escolhendo a linha que você mais gostou."
+				"- Rota A (Mekanism): Polonium → SPS (Supercritical Phase Shifter) → Pellet of Antimatter."
+				"- Rota B (Oritech): Acelerador de Partículas / Atomic Forge → Heisenberg Compensator."
+				"Escolha só um componente exótico. Combine-o com 1 Quantum Core, 2 Awakened Cores, 2 lingotes de Calorite e 1 Red Matter. Reserve o segundo Quantum Core para a Extreme Crafting Table."
+			]
+			icon: { id: "mekanism:pellet_antimatter" }
+			id: "5BB3BA2E343F1806"
+			rewards: [
+				{
+					id: "33BED3CCF2F2182F"
+					xp: 150
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			subtitle: "Antimatéria (Mekanism) OU Heisenberg Compensator (Oritech)"
+			tasks: [
+				{
+					id: "286A42DAC32C33CE"
+					title: "Escolhi minha rota da Era IX (Antimatéria ou Oritech)"
+					type: "checkmark"
+				}
+			]
+			title: "Duas Rotas para a Matriz Cósmica"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["364FDEF075F1EFAD"]
+			description: [
+				"Objetivo: fabricar Awakened Core (draconicevolution:awakened_core) e Red Matter (projecte:red_matter)."
+				"Na Fusion Crafting, use uma Nether Star como catalisador, 2 Wyvern Cores, 4 Awakened Draconium Ingots e 2 Calorite Ingots. Oito injetores Wyvern ou superiores e 8 milhões de FE produzem os dois núcleos da matriz."
+			]
+			id: "71068992926D801D"
+			rewards: [
+				{
+					id: "3AB4BC0E335B378B"
+					xp: 350
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Convergência de energia dracônica e alquimia avançada"
+			tasks: [
+				{
+					id: "6A31E8282E68AC4F"
+					item: { count: 1, id: "draconicevolution:awakened_core" }
+					type: "item"
+				}
+				{
+					id: "4D2FBD2A52175FBD"
+					item: { count: 1, id: "projecte:red_matter" }
+					type: "item"
+				}
+			]
+			title: "Awakened Core & Red Matter"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7DA3CA95CF0B3699"]
+			description: [
+				"Objetivo: fabricar Liga de Pressão (ascension:pressure_alloy)."
+				"Como fazer: obtenha um Catalisador Abissal (ascension:abyssal_catalyst) em tesouros oceânicos (Ocean Monuments, Seven Seas, Underwater Village) OU pela receita craftável com Oxygene Diffuser + Heart of the Sea + Nautilus Shell, e combine com chapas de aço, latão e chumbo."
+			]
+			id: "5FCA7B663CB92370"
+			rewards: [
+				{
+					id: "70B177E6694FCCBC"
+					xp: 350
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "A contribuição dos oceanos para o Núcleo da Ascensão"
+			tasks: [
+				{
+					id: "6393A5529922EDB3"
+					item: { count: 1, id: "ascension:pressure_alloy" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Liga de Pressão Abissal"
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7DA3CA95CF0B3699"]
+			description: [
+				"Objetivo: decidir o catalisador final da Era X."
+				"Combate — prepare escudo e capacitor para o Chaos Guardian. Use os fragmentos do caos na fusão de nível Draconic indicada pelo JEI. Reserve 2 lingotes despertos para a montagem final."
+				"Indústria — use o segundo Quantum Core para construir a mesa extrema. Com 4 Neutron Piles faça dois lotes de 4 lingotes. Use 4 na mesa extrema e reserve 2 para o núcleo. Singularidades são opcionais."
+				"Combine com Pressure Alloy, Cosmic Matrix e Orbital Beacon para concluir a Era X!"
+			]
+			icon: { id: "avaritia:crystal_matrix_ingot" }
+			id: "52FCDD2F12424274"
+			rewards: [
+				{
+					id: "543301142545736E"
+					xp: 200
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Dois caminhos atingíveis para o Núcleo da Ascensão"
+			tasks: [
+				{
+					id: "3C4BD3D38AF0DBA1"
+					title: "Escolhi minha rota final da Era X"
+					type: "checkmark"
+				}
+			]
+			title: "Rota Final: Chaotic Core OU Infinity Catalyst"
+			x: 7.5d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Antimatéria, Draconic Awakened/Chaotic, Liga de Pressão e Núcleo da Ascensão"]
+	title: "Eras IX–X · Cósmica e Ascensão"
+}

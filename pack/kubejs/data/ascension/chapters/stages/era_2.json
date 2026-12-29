@@ -1,0 +1,15 @@
+{
+  "restrictions": {
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventCraft": true,
+    "preventStationCraft": true,
+    "preventUse": true,
+    "preventTransfer": false,
+    "preventTravel": false,
+    "hideInJei": false
+  },
+  "items": [
+    "ascension:mechanical_assembly"
+  ]
+}

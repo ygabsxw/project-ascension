@@ -11,17 +11,17 @@ logFoundExploits = true
 	#Loads json files within datapacks (data/<domain>/pe_custom_conversions/*.json) to add values and conversions.
 	[mappers.Custom-Conversion-Mapper]
 		#Determines whether this EMC Mapper is enabled.
-		enabled = true
+		enabled = false
 
 	#Add Conversions for Brewing Recipes.
 	[mappers.Brewing-Mapper]
 		#Determines whether this EMC Mapper is enabled.
-		enabled = true
+		enabled = false
 
 	#Add Conversions for all oxidizable blocks.
 	[mappers.Oxidization-Mapper]
 		#Determines whether this EMC Mapper is enabled.
-		enabled = true
+		enabled = false
 
 	#Uses the `custom_emc.json` File to add EMC values.
 	[mappers.Custom-EMC-Mapper]
@@ -31,12 +31,12 @@ logFoundExploits = true
 	#Add Conversions for all waxable blocks
 	[mappers.Waxable-Mapper]
 		#Determines whether this EMC Mapper is enabled.
-		enabled = true
+		enabled = false
 
 	#Add Conversions for Crafting Recipes gathered from net.minecraft.world.item.crafting.RecipeManager
 	[mappers.Crafting-Mapper]
 		#Determines whether this EMC Mapper is enabled.
-		enabled = true
+		enabled = false
 
 		#Adds conversions for all the different types of suspicious stews.
 		[mappers.Crafting-Mapper.Suspicious-Stew-Mapper]
@@ -141,17 +141,17 @@ logFoundExploits = true
 		#Maps Avaritia Extreme Smithing recipes to EMC values.
 		[mappers.Crafting-Mapper.Avaritia-Extreme-Smithing]
 			#Determines whether this Recipe Type Mapper is enabled.
-			enabled = true
+			enabled = false
 
 		#Maps avaritia recipes.
 		[mappers.Crafting-Mapper.Avaritia-Extreme]
 			#Determines whether this Recipe Type Mapper is enabled.
-			enabled = true
+			enabled = false
 
 		#Maps avaritia recipes.
 		[mappers.Crafting-Mapper.Avaritia-Compressor]
 			#Determines whether this Recipe Type Mapper is enabled.
-			enabled = true
+			enabled = false
 
 		#Fallback for default handling of recipes that extend ICraftingRecipe, AbstractCookingRecipe, SingleItemRecipe, or SmithingRecipe. This will catch modded extensions of the vanilla recipe classes, and if the VanillaRecipeTypes mapper is disabled, this mapper will still catch the vanilla recipes.
 		[mappers.Crafting-Mapper.Fallback]
@@ -171,12 +171,12 @@ logFoundExploits = true
 	#Registers EMC values for Avaritia mod items (neutron pile, totem, bedrock etc.)
 	[mappers.avaritia_emc_mapper]
 		#Determines whether this EMC Mapper is enabled.
-		enabled = true
+		enabled = false
 
 	#Adds back and forth conversions of objects and their Tag variant. (EMC values assigned to tags will not behave properly if this mapper is disabled)
 	[mappers.Tag-Mapper]
 		#Determines whether this EMC Mapper is enabled.
-		enabled = true
+		enabled = false
 
 #Used to configure settings for the various Data Component Processors.
 [processors]

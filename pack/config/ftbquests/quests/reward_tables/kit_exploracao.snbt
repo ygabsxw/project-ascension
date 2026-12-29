@@ -1,0 +1,39 @@
+{
+	icon: { id: "minecraft:spyglass" }
+	id: "11EE004B46133CBB"
+	loot_size: 1
+	order_index: 2
+	rewards: [
+		{
+			id: "4D8825354FF3CD10"
+			item: { count: 2, id: "minecraft:golden_apple" }
+			weight: 1.5f
+		}
+		{
+			id: "2F46076B2770CF44"
+			item: { count: 4, id: "minecraft:ender_pearl" }
+			weight: 1.5f
+		}
+		{
+			id: "1C51AB514E843722"
+			item: { count: 48, id: "minecraft:torch" }
+			weight: 2.0f
+		}
+		{
+			id: "799E178F5BA8467A"
+			item: { count: 16, id: "minecraft:cooked_porkchop" }
+			weight: 1.8f
+		}
+		{
+			id: "26A813830D42FF65"
+			item: { count: 32, id: "minecraft:glass" }
+			weight: 1.5f
+		}
+		{
+			id: "1B1E9DA5AB0783EF"
+			item: { count: 32, id: "minecraft:scaffolding" }
+			weight: 1.6f
+		}
+	]
+	title: "Kit de Exploração"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "ad_astra:chests/dungeon/moon/dungeon_chest"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "ad_astra:chests/dungeon/moon/large_dungeon_chest"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "ad_astra:chests/village/moon/blacksmith"
+        }
+      ]
+    }
+  ],
+  "table": "ascension:chests/moon_bonus"
+}

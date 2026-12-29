@@ -1,0 +1,208 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "create_deep_seas"
+	group: "591025DFA36F34D9"
+	icon: { id: "create_submarine:command_sub" }
+	id: "71D2D098C2C74467"
+	order_index: 3
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Objetivo: fabricar uma vela (create_high_seas:white_sail) ou motor naval (create_high_seas:boat_engine) e um leme (create_high_seas:rudder)."
+				"Por quê: antes dos submarinos da Era IV–V, barcos de superfície são ideais para explorar arquipélagos, naufrágios, vilas costeiras e navios do When Dungeons Arise: Seven Seas."
+				"Dica: leve uma Âncora (create_high_seas:anchor) para fundear o navio sem que ele derive enquanto você mergulha."
+			]
+			id: "1DE6BC6ADFAA0EC7"
+			rewards: [
+				{
+					id: "5DEE488B3724D5C0"
+					xp: 75
+					type: "xp"
+				}
+				{
+					id: "5F1C4AA99C3AA4E0"
+					item: { count: 4, id: "create_high_seas:white_sail" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cruze oceanos, ilhas e navios piratas do Seven Seas"
+			tasks: [
+				{
+					id: "32F366367EDDD4CE"
+					item: { count: 1, id: "create_high_seas:rudder" }
+					type: "item"
+				}
+				{
+					id: "2E2031052A2CDF4A"
+					item: { count: 1, id: "create_high_seas:anchor" }
+					type: "item"
+				}
+			]
+			title: "High Seas · Seu Primeiro Barco a Vela ou Motor"
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Objetivo: fabricar o Diving Chestplate (create_submarine:diving_chestplate) e Pressure Goggles (create_submarine:pressure_goggles)."
+				"Atenção fundamental: o oxigênio e a proteção contra pressão do Create Deep Seas são EXCLUSIVOS deste mod — não confunda com o Space Suit do Ad Astra, que serve apenas para o espaço!"
+				"Próximo passo: prepare o casco, tanques de lastro e o posto de comando do seu submarino."
+			]
+			id: "7E25AE42F71B0203"
+			rewards: [
+				{
+					id: "74E8EB75C82014C4"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Proteção individual para reparos externos e exploração"
+			tasks: [
+				{
+					id: "493E719D40BA4310"
+					item: { count: 1, id: "create_submarine:diving_chestplate" }
+					type: "item"
+				}
+				{
+					id: "5AC55504B797C0A7"
+					item: { count: 1, id: "create_submarine:pressure_goggles" }
+					type: "item"
+				}
+			]
+			title: "Equipamento de Mergulho (Deep Seas vs Ad Astra)"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"1DE6BC6ADFAA0EC7"
+				"7E25AE42F71B0203"
+			]
+			min_required_dependencies: 1
+			description: [
+				"Objetivo: fabricar Command Sub (create_submarine:command_sub), Ballast Tank (create_submarine:ballast_tank) e Submarine Propeller (create_submarine:submarine_propeller)."
+				"Como funciona cada peça:"
+				"- Command Sub: painel de controle central do submarino."
+				"- Ballast Tank + Ballast Vent: enchem de água para afundar e expulsam água para subir."
+				"- Submarine Propeller: conectada à sua fonte de rotação (SU) embarcada, impulsiona o submarino sob a água."
+				"Dica de casco: mantenha o interior totalmente vedado com blocos sólidos/janelas resistentes e uma câmara de acesso."
+			]
+			id: "7315AF030CED489A"
+			rewards: [
+				{
+					id: "5C4B8222183F13F9"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "7D4127FF394F756B"
+					item: { count: 2, id: "create_submarine:ballast_vent" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Os três subsistemas para submergir, navegar e voltar à superfície"
+			tasks: [
+				{
+					id: "1DAE2C9A9DA07094"
+					item: { count: 1, id: "create_submarine:command_sub" }
+					type: "item"
+				}
+				{
+					id: "64DDF21240A05430"
+					item: { count: 1, id: "create_submarine:ballast_tank" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "6C9FC039135FA4CB"
+					item: { count: 1, id: "create_submarine:submarine_propeller" }
+					type: "item"
+				}
+			]
+			title: "Coração do Submarino: Comando, Hélice e Lastro"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7315AF030CED489A"]
+			description: [
+				"Objetivo: fabricar o Oxygene Diffuser (create_submarine:oxygene_diffuser), Sonar (create_submarine:sonar) e Barometer (create_submarine:barometer)."
+				"Por quê: o Oxygene Diffuser mantém a cabine respirável durante mergulhos longos (e também serve na receita craftável de fallback do ascension:abyssal_catalyst!). O Sonar e o Barometer ajudam a evitar colisões no fundo escuro e monitorar a profundidade."
+				"Diagnóstico: teste imersão, flutuação neutra e retorno à superfície em águas rasas antes de descer para fossas profundas do Deeper Oceans."
+			]
+			id: "54B98E9E4146CC6D"
+			rewards: [
+				{
+					id: "2B9A4B9FAD648B5C"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "50D27882569D38ED"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Respire no abismo e enxergue o relevo submarino"
+			tasks: [
+				{
+					id: "2D74BDD73D68471D"
+					item: { count: 1, id: "create_submarine:oxygene_diffuser" }
+					type: "item"
+				}
+				{
+					id: "20BB89DCBCB71E30"
+					item: { count: 1, id: "create_submarine:sonar" }
+					type: "item"
+				}
+				{
+					id: "3D84AA395D3F92FD"
+					item: { count: 1, id: "create_submarine:barometer" }
+					type: "item"
+				}
+			]
+			title: "Suporte de Vida: Oxigênio, Sonar e Barômetro"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["54B98E9E4146CC6D"]
+			description: [
+				"Objetivo (confirmação manual): realize um mergulho real com seu submarino (ou equipamento de mergulho), verifique vedação/oxigênio, visite uma estrutura oceânica e retorne com segurança."
+				"Dica de retorno: marque sua doca ou base costeira no Xaero's Map antes de submergir e leve uma Decompression Chamber (create_submarine:decompression_chamber) para expedições extremas."
+				"Próximo passo: confira o capítulo 'Oceanos · Profundezas, Recifes & Ruínas Submersas' para obter o Catalisador Abissal e a Liga de Pressão."
+			]
+			icon: { id: "ascension:abyssal_catalyst" }
+			id: "735487DE3A4D1945"
+			optional: true
+			rewards: [
+				{
+					id: "402D9EB8097A3525"
+					xp: 125
+					type: "xp"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Mergulhe, localize uma ruína submersa e retorne à superfície"
+			tasks: [
+				{
+					id: "5C174BFFC962B1C8"
+					title: "Completei um mergulho de teste e retorno com sucesso"
+					type: "checkmark"
+				}
+			]
+			title: "Teste de Profundidade e Expedição Abissal"
+			x: 7.5d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Embarcações de superfície, casco pressurizado, lastro, sonar e oxigênio marinho"]
+	title: "Deep Seas & High Seas · Navios e Submarinos"
+}

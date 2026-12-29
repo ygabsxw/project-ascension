@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:genesis_research_paddock",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 46,
+    "separation": 20,
+    "salt": 160302
+  }
+}

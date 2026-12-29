@@ -37,7 +37,7 @@ def describe(data):
 
 def check_artifact(artifact, algorithms):
     require(
-        re.fullmatch(r"[a-zA-Z0-9_.+\- ()\[\]]+\.jar", artifact["filename"])
+        re.fullmatch(r"[a-zA-Z0-9_.+\- ()\[\]']+\.jar", artifact["filename"])
         and ".." not in artifact["filename"]
         and not artifact["filename"].startswith("."),
         f"Nome de JAR inválido: {artifact['filename']}",
@@ -193,6 +193,10 @@ def kubejs_files():
     yield from iter_tree(PACK / "kubejs")
 
 
+def schematic_files():
+    yield from iter_tree(PACK / "schematics")
+
+
 def local_folder(folder):
     require(folder.resolve() == folder, f"Pasta local redirecionada: {folder}")
     folder.mkdir(parents=True, exist_ok=True)
@@ -267,6 +271,18 @@ def inspect_instance(lock, side, prepare, profile):
                 with destination.open("xb") as stream:
                     stream.write(source.read_bytes())
             require(destination.is_file(), f"Script ausente: {destination}")
+    if side == "client":
+        schematics_list = list(schematic_files())
+        if schematics_list:
+            schematics_dir = local_folder(mods_dir.parent / "schematics")
+            for source, rel in schematics_list:
+                destination = schematics_dir / rel
+                require(not destination.is_symlink(), f"Schematic redirecionado: {destination}")
+                if prepare and not destination.exists():
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    with destination.open("xb") as stream:
+                        stream.write(source.read_bytes())
+                require(destination.is_file(), f"Schematic ausente: {destination}")
     if side == "server":
         installer = lock["platform"]["installer"]
         path = local_folder(local / "downloads") / installer["filename"]
@@ -317,6 +333,8 @@ def build(lock, profile):
             bundle.writestr(ZipInfo(f"overrides/config/{rel.as_posix()}"), source.read_bytes())
         for source, rel in kubejs_files():
             bundle.writestr(ZipInfo(f"overrides/kubejs/{rel.as_posix()}"), source.read_bytes())
+        for source, rel in schematic_files():
+            bundle.writestr(ZipInfo(f"overrides/schematics/{rel.as_posix()}"), source.read_bytes())
         props = PACK / "server-overrides" / "server.properties"
         bundle.writestr(ZipInfo("server-overrides/server.properties"), props.read_bytes())
     server_lock.write_text(describe({**lock, "mods": files_for(lock, "server")}), encoding="utf-8")

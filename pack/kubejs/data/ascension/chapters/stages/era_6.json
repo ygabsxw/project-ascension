@@ -1,0 +1,20 @@
+{
+  "restrictions": {
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventCraft": true,
+    "preventStationCraft": true,
+    "preventUse": true,
+    "preventTransfer": false,
+    "preventTravel": false,
+    "hideInJei": false
+  },
+  "items": [
+    "ascension:aerospace_controller",
+    "ad_astra:nasa_workbench",
+    "ad_astra:tier_1_rocket",
+    "projecte:condenser_mk1",
+    "projecte:collector_mk1",
+    "projecte:relay_mk1"
+  ]
+}
