@@ -199,6 +199,7 @@ def overrides(profile, side):
     if side == "client":
         for source, rel in iter_tree(PACK / "schematics"):
             yield source, Path("schematics") / rel
+        yield from iter_tree(PACK / "client-overrides" / "common")
         yield from iter_tree(PACK / "client-overrides" / profile)
     else:
         yield from iter_tree(PACK / "server-overrides")

@@ -4,6 +4,7 @@
 
 - Pacotes importáveis de cliente e instaláveis de servidor para core, visual e fallback. Lista de versões por perfil, hashes SHA-256, conferência offline e backup com restauração em diretório novo.
 - Servidor local para até quatro jogadores com whitelist obrigatória e PvP desligado. Perfil visual inicia com 64 chunks de LOD e geração distante desativada.
+- Modelos sob demanda pelo ModernFix e cache do Every Compat no cliente. Consulte o README para os parâmetros de memória do teste solo.
 - Mesmos mods, receitas, missões e geração de mundo da 0.7.0. Faça backup antes de migrar. As limitações de teste estão na matriz de QA do projeto.
 
 ## 0.7.0 · Balanceamento
