@@ -1,0 +1,60 @@
+{
+  "id": "p19_vehicle_bus",
+  "title": "Ônibus rodoviário",
+  "kind": "schematic",
+  "category": "veículo",
+  "function": "Transporte de vinte passageiros entre cidade, porto e estação",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "simulated:green_portable_engine",
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:black_painted_planks",
+    "regions_unexplored:green_painted_planks",
+    "regions_unexplored:white_painted_stairs",
+    "regions_unexplored:black_painted_slab",
+    "create:green_seat",
+    "regions_unexplored:green_painted_slab",
+    "regions_unexplored:white_painted_slab",
+    "create:andesite_bars",
+    "createdeco:zinc_door",
+    "create:andesite_ladder",
+    "bellsandwhistles:headlight",
+    "create:cardboard_block",
+    "create:rose_quartz_lamp"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×10×29. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em piso plano e firme. 2) Retirar os gabaritos pretos e encaixar os pneus nos wheel_mount. 3) Completar eixo, engrenagens e sinal. 4) Colar o corpo inteiro com Super Glue numa só seleção, sem pegar o chão. 5) Ligar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. O motor fica sob o piso da última fileira.",
+    "Massa/equilíbrio · Estimativa vazia de 388 unidades de massa pelas classes do Sable, com centro perto de x 3.5, y 4.4, z 14.4, sem os marcadores e as peças manuais. Usa quatro pneus grandes. Regular a força da suspensão na caixa de valor de cada wheel_mount até o corpo ficar nivelado. Encher as fileiras do meio primeiro. O motor traseiro já pesa no eixo.",
+    "Propulsão · O portable_engine gira o eixo traseiro já impresso. A ligação entre motor e eixo (corrente ou engrenagem) fica com o jogador, pois o sentido e a rotação dependem da relação escolhida.",
+    "Controle · steering_wheel e throttle_lever no posto do piloto. Levar o sinal às laterais dos wheel_mount dianteiros para esterçar e ao topo de cada um para frear, com redstone ou Redstone Link, como no Ponder do Offroad. A porta dianteira e a do meio abrem para leste.",
+    "Combustível/energia · portable_engine sai vazio e apagado. Abastecer com combustível de fornalha e conferir o consumo no Goggles. ",
+    "Segurança · Testar a direção em baixa rotação num pátio fechado. Não entrar em ladeira nem carregar antes de testar o freio.",
+    "Desmontagem · Parar no plano, cortar a rotação, esvaziar carga e motor e acionar o physics_assembler outra vez. Retirar os pneus por último.",
+    "Pendências · Montagem, tração, direção e frenagem não foram testadas no jogo. Confirmar a orientação do volante e a face de saída do motor. ",
+    "Peça manual · 6,1,5 · offroad:large_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 0,1,5 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 6,1,21 · offroad:large_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 0,1,21 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Salão",
+      2,
+      6,
+      4
+    ]
+  ]
+}

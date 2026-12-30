@@ -1,0 +1,64 @@
+{
+  "id": "p19_vehicle_micro_submersible",
+  "title": "Submersível de observação",
+  "kind": "schematic",
+  "category": "submarino",
+  "function": "Mergulho de pesquisa para dois, com bolha frontal e lastro lateral",
+  "organization": "Abyssal Research",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:sticker",
+    "create_submarine:ballast_tank",
+    "create_submarine:ballast_vent",
+    "create_submarine:barometer",
+    "create_submarine:electrolyzer",
+    "create_submarine:iron_pressurizer",
+    "create_submarine:oxygene_diffuser",
+    "create_submarine:pump_controller",
+    "create_submarine:sonar",
+    "create_submarine:submarine_propeller",
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "mekanismadditions:yellow_plastic",
+    "immersiveengineering:sheetmetal_colored_black",
+    "create:industrial_iron_block",
+    "regions_unexplored:black_painted_planks",
+    "regions_unexplored:yellow_painted_stairs",
+    "regions_unexplored:black_painted_stairs",
+    "create:piston_extension_pole",
+    "regions_unexplored:yellow_painted_planks",
+    "create:andesite_casing",
+    "create:yellow_seat",
+    "regions_unexplored:black_painted_slab"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 9×9×14. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em doca seca. 2) Ligar ballast_vent, pump_controller e ballast_tank com fluid_pipe. 3) Trocar os marcadores. 4) Colar casco e equipamento com Super Glue numa seleção só. 5) Acionar o physics_assembler e só então alagar a doca. Ferramentas: Super Glue, Wrench, Pressure Goggles. Abrir a escotilha só na superfície. Se a bolha de vidro limitar a profundidade, usar o iron_pressurizer.",
+    "Massa/equilíbrio · Estimativa vazia de 260 unidades de massa pelas classes do Sable, com centro perto de x 4.5, y 4.0, z 6.9, sem os marcadores e as peças manuais. Dezesseis tanques de lastro nas laterais. O número de tanques precisa crescer com a massa. Comparar a força de lastro no Goggles. Pilotos à frente e eletrólise atrás equilibram o casco.",
+    "Propulsão · Três submarine_propeller, uma central com duto e duas laterais. Precisam de rotação por eixo ou motor do jogador.",
+    "Controle · steering_wheel e throttle_lever na bolha. O computador de bordo ajusta profundidade quando ballast_vent e pump_controller estão ligados.",
+    "Combustível/energia · Tudo vazio. O electrolyzer pede água e FE, ou eixo com o módulo instalado. O oxygene_diffuser pede oxigênio e sinal de redstone.",
+    "Segurança · Primeira descida a 10 blocos, com a escotilha voltada para a superfície e traje de mergulho. Ler o barometer e subir quando a margem cair.",
+    "Desmontagem · Emergir, esvaziar o lastro, entrar na doca, secar e acionar o physics_assembler.",
+    "Pendências · Estanqueidade, profundidade máxima de cada bloco, lastro e oxigênio não foram testados no jogo. A bolha não tem comporta: sair debaixo d'água exige alagar a cabine.",
+    "Peça manual · 3,3,6 · create_submarine:command_sub · 1 · tela para o oeste, voltada ao piloto · computador de bordo, com receita própria · custo a conferir no JEI",
+    "Peça manual · 7,2,6 · create:fluid_pipe · 8 · do ballast_vent aos dois lados, sob o piso · rede de lastro · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabine",
+      2,
+      5,
+      4
+    ]
+  ]
+}

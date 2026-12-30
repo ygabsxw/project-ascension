@@ -104,7 +104,7 @@ def tanker_truck():
     return v
 
 
-@vehicle("p19_vehicle_box_truck", title="Caminhão baú", function="Entrega de peças e mercadorias entre cidades", era=4)
+@vehicle("p19_vehicle_box_truck", validation="visual", title="Caminhão baú", function="Entrega de peças e mercadorias entre cidades", era=4)
 def box_truck():
     v, blu, wht, dark = V(7, 14, 32), painted("light_blue"), painted("white"), painted("gray")
     chassis(v, 2, 22, (4,), (18,), drive=(18,))
@@ -140,7 +140,7 @@ def box_truck():
     return v
 
 
-@vehicle("p19_vehicle_mobile_lab", title="Laboratório móvel", function="Análise de campo com bancada, energia própria e abrigo para dois", era=5,
+@vehicle("p19_vehicle_mobile_lab", validation="visual", title="Laboratório móvel", function="Análise de campo com bancada, energia própria e abrigo para dois", era=5,
          organization="Aether Institute")
 def mobile_lab():
     v, wht, cya, dark = V(8, 16, 34), painted("white"), painted("cyan"), painted("gray")
@@ -191,7 +191,7 @@ def mobile_lab():
     return v
 
 
-@vehicle("p19_vehicle_crane_truck", title="Caminhão guindaste", function="Içamento de módulos em obra, com sapatas e lança treliçada", era=6,
+@vehicle("p19_vehicle_crane_truck", validation="visual", title="Caminhão guindaste", function="Içamento de módulos em obra, com sapatas e lança treliçada", era=6,
          organization="Ascension Industries")
 def crane_truck():
     v, yel, dark, red = V(8, 18, 36), painted("yellow"), painted("gray"), painted("red")
@@ -244,7 +244,7 @@ def crane_truck():
     return v
 
 
-@vehicle("p19_vehicle_bus", title="Ônibus rodoviário", function="Transporte de vinte passageiros entre cidade, porto e estação", era=4)
+@vehicle("p19_vehicle_bus", validation="visual", title="Ônibus rodoviário", function="Transporte de vinte passageiros entre cidade, porto e estação", era=4)
 def bus():
     v, grn, wht, dark = V(7, 14, 34), painted("green"), painted("white"), painted("black")
     chassis(v, 2, 26, (5,), (21,), drive=(21,))
