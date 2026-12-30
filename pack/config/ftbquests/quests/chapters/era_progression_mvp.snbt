@@ -10,10 +10,9 @@
 	quests: [
 		{
 			description: [
-				"Objetivo: obter sua primeira Picareta de Ferro (Iron Pickaxe)."
-				"Por quê: marca a saída da sobrevivência primitiva e libera a metalurgia avançada da Era II. Decoração, mochilas (Sophisticated Backpacks), FTB Ultimine e exploração básica ficam liberados desde o início."
-				"Dica: use FTB Ultimine em veios de ferro e organize sua equipe no FTB Teams antes de concluir o marco."
-				"Recompensa de equipe: desbloqueia a Era II (estágio ascension:era_2) para todos os membros da equipe. Próximo passo: abra o capítulo 'Eras I–II · Da Pedra à Metalurgia'."
+				"O ferro encerra a sobrevivência básica e abre a metalurgia. É o único marco que não pede máquina nenhuma."
+				"Segure a tecla do FTB Ultimine para minerar o veio inteiro. Crie sua equipe no FTB Teams antes de concluir: o avanço de era vale para todos."
+				"Mochila, exploração e decoração já estão liberadas. As eras só seguram algumas máquinas e equipamentos fortes."
 			]
 			id: "4227D9E3711D1A0B"
 			rewards: [
@@ -27,8 +26,8 @@
 				{
 					auto: "invisible"
 					id: "66FCFD9B131DE462"
-					command: "/chapters add @p ascension:era_2"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_2"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -46,7 +45,7 @@
 			]
 			shape: "hexagon"
 			size: 1.3d
-			subtitle: "Começo rápido sem grind primitivo"
+			subtitle: "A primeira picareta de ferro"
 			tasks: [
 				{
 					id: "75B7D50472865924"
@@ -54,16 +53,16 @@
 					type: "item"
 				}
 			]
-			title: "Era I — Pedra: Primeiras Ferramentas"
+			title: "Era I · Pedra"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4227D9E3711D1A0B"]
 			description: [
-				"Objetivo: fabricar um Revestimento de Latão (Create Brass Casing)."
-				"Como fazer: monte força cinética com Water Wheel, use Mechanical Mixer + Blaze Burner (alimentado no Nether ou com Blaze Cake) para fundir Cobre + Zinco em Brass Ingot e aplique sobre troncos descascados."
-				"Dica JEI: pesquise 'ascension:mechanical_assembly' para conferir a receita da Rota A (Create). Tutorial completo no capítulo 'Create · Energia Cinética'."
+				"O latão é cobre com zinco, misturado no Mechanical Mixer sobre um Blaze Burner aceso. Aplique o lingote em um tronco descascado para criar o Brass Casing."
+				"O Blaze Burner vem de um blaze capturado no Nether com o queimador vazio. Uma roda d'água grande já move prensa e misturador."
+				"Se o misturador não gira, confira o RPM: ele precisa de rotação rápida. Um par de engrenagens grande e pequena dobra a velocidade."
 			]
 			id: "4286BD82B67E85A0"
 			optional: true
@@ -75,7 +74,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Caminho cinético (Andesite Alloy e Brass Casing)"
+			subtitle: "Rotação, calor e uma liga"
 			tasks: [
 				{
 					id: "3DB88FB365C29C01"
@@ -83,16 +82,16 @@
 					type: "item"
 				}
 			]
-			title: "Rota A (Era II): Metalurgia Create"
+			title: "Rota Create · Latão"
 			x: 2.0d
 			y: -1.75d
 		}
 		{
 			dependencies: ["4227D9E3711D1A0B"]
 			description: [
-				"Objetivo: fabricar um Componente Mecânico de Ferro (Immersive Engineering Iron Mechanical Component)."
-				"Por quê: permite avançar à Era III por engenharia pesada (Immersive Engineering / Modern Industrialization) sem exigir o Create."
-				"Dica JEI: pesquise 'immersiveengineering:component_iron' e 'ascension:mechanical_assembly' para ver a receita da Rota B."
+				"Esta rota chega à mesma era pelo Immersive Engineering, com apoio do Modern Industrialization. Não precisa do Create."
+				"O Coke Oven transforma carvão em coque, e o Crude Blast Furnace usa coque para fazer aço. O martelo do engenheiro bate as chapas do componente."
+				"Monte dois fornos de coque desde o começo. Cada aço demora, e eles também dão creosoto para tratar madeira."
 			]
 			id: "1CAB5002C87A5F89"
 			optional: true
@@ -104,7 +103,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Caminho IE/MI (Aço, Bronze e Iron Mechanical Component)"
+			subtitle: "Fornos e chapas, sem rotação"
 			tasks: [
 				{
 					id: "74C5CC1387D8868B"
@@ -112,16 +111,16 @@
 					type: "item"
 				}
 			]
-			title: "Rota B (Era II): Metalurgia Industrial"
+			title: "Rota Industrial · Aço"
 			x: 2.0d
 			y: 1.75d
 		}
 		{
 			dependencies: ["4227D9E3711D1A0B"]
 			description: [
-				"Objetivo: fabricar 1 Conjunto Mecânico (ascension:mechanical_assembly)."
-				"Rotas alternativas: escolha a Rota A (Create: Brass Casing + Andesite Alloy + Brass Ingot) OU a Rota B (Industrial: Steel + Bronze + Iron Gear + IE Component Iron)."
-				"Recompensa de equipe: desbloqueia a Era III (ascension:era_3) — abrindo geração elétrica, veículos e máquinas mecânicas avançadas."
+				"O Conjunto Mecânico prova que você já transforma metal em peça. Basta uma rota."
+				"Pelo Create: Brass Casing, liga de andesito e latão. Pela indústria: aço, bronze, engrenagem de ferro e o componente mecânico do Immersive Engineering."
+				"A equipe inteira passa para a Era III, com geração elétrica e veículos."
 			]
 			id: "4390E860B37CD493"
 			rewards: [
@@ -135,8 +134,8 @@
 				{
 					auto: "invisible"
 					id: "515A80770129FA79"
-					command: "/chapters add @p ascension:era_3"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_3"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -154,7 +153,7 @@
 			]
 			shape: "hexagon"
 			size: 1.3d
-			subtitle: "Marco mecânico (aceita Rota A ou Rota B)"
+			subtitle: "Conjunto Mecânico, por uma das duas rotas"
 			tasks: [
 				{
 					id: "47827C69AC376057"
@@ -162,16 +161,16 @@
 					type: "item"
 				}
 			]
-			title: "Era II — Metais: Conjunto Mecânico"
+			title: "Era II · Metais"
 			x: 3.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4390E860B37CD493"]
 			description: [
-				"Objetivo: fabricar um Alternador (createaddition:alternator)."
-				"Como funciona: acople o Alternador a um eixo giratório (Water Wheel, Windmill ou Steam Engine) para produzir FE continuamente e alimentar máquinas elétricas da Era IV."
-				"Dica JEI: pesquise 'createaddition:alternator' e use Copper Spool + Rolling Mill para os fios."
+				"O Alternator transforma rotação em energia elétrica. Ligue o eixo nele e um cabo na saída."
+				"Ele gasta muito stress. Meça a rede com um Stressometer antes de ligar: se passar do limite, tudo para junto."
+				"Os carretéis de cobre saem do Rolling Mill, que também faz fio para outras máquinas."
 			]
 			id: "1A60FD78FC0E9E9A"
 			optional: true
@@ -183,7 +182,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Converta rotação cinética (SU) em energia elétrica (FE)"
+			subtitle: "Da rotação à eletricidade"
 			tasks: [
 				{
 					id: "5AE093D741C5F69C"
@@ -191,16 +190,16 @@
 					type: "item"
 				}
 			]
-			title: "Rota A (Era III): Alternador Create"
+			title: "Rota Create · Alternador"
 			x: 5.5d
 			y: -1.75d
 		}
 		{
 			dependencies: ["4390E860B37CD493"]
 			description: [
-				"Objetivo: fabricar um Dínamo Cinético (immersiveengineering:dynamo)."
-				"Como funciona: conecte uma roda d'água ou moinho de vento do Immersive Engineering ao Dynamo para gerar FE de forma limpa e constante."
-				"Dica JEI: pesquise 'immersiveengineering:dynamo' e 'powah:dielectric_casing'."
+				"O dínamo do Immersive Engineering fica atrás de uma roda d'água ou de um moinho do mesmo mod."
+				"Três rodas podem compartilhar o eixo. Para o moinho, altura e espaço aberto contam mais que quantidade."
+				"Leve a energia por fio e conector. Fio de baixa tensão queima se receber demais, então separe as linhas."
 			]
 			id: "7B697DE9E727991C"
 			optional: true
@@ -212,7 +211,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Geração elétrica via Immersive Engineering / Powah"
+			subtitle: "Água ou vento em energia"
 			tasks: [
 				{
 					id: "6E1F2DC0F6307242"
@@ -220,16 +219,16 @@
 					type: "item"
 				}
 			]
-			title: "Rota B (Era III): Dínamo Industrial"
+			title: "Rota Industrial · Dínamo"
 			x: 5.5d
 			y: 1.75d
 		}
 		{
 			dependencies: ["4390E860B37CD493"]
 			description: [
-				"Objetivo: fabricar 1 Núcleo Elétrico (ascension:electrical_core)."
-				"Rotas alternativas: Rota A (Create Crafts & Additions: Alternator + Copper Spool + Electron Tube) OU Rota B (Immersive Engineering/Powah: Dynamo + LV Coil + Dielectric Casing)."
-				"Recompensa de equipe: desbloqueia a Era IV (ascension:era_4), incluindo a Pedra Filosofal (Philosopher's Stone) do ProjectE e as linhas elétricas do Mekanism, MI, Oritech e Ender IO."
+				"O Núcleo Elétrico junta uma fonte de energia, bobina e isolamento."
+				"Pelo Create: alternador, carretel de cobre e Electron Tube. Pela indústria: dínamo, bobina de baixa tensão e a carcaça dielétrica do Powah."
+				"A Era IV abre as linhas elétricas de Mekanism, Modern Industrialization, Oritech e Ender IO, além da Pedra Filosofal do ProjectE."
 			]
 			id: "6BB38D085014FFE7"
 			rewards: [
@@ -243,8 +242,8 @@
 				{
 					auto: "invisible"
 					id: "2CFF101D200EC356"
-					command: "/chapters add @p ascension:era_4"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_4"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -262,7 +261,7 @@
 			]
 			shape: "hexagon"
 			size: 1.3d
-			subtitle: "Marco elétrico — abre FE industrial e Alquimia inicial"
+			subtitle: "Núcleo Elétrico"
 			tasks: [
 				{
 					id: "3CE9031611FD85DB"
@@ -270,16 +269,16 @@
 					type: "item"
 				}
 			]
-			title: "Era III — Mecânica: Núcleo Elétrico"
+			title: "Era III · Mecânica"
 			x: 7.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["6BB38D085014FFE7"]
 			description: [
-				"Objetivo: fabricar um Circuito de Controle Avançado (mekanism:advanced_control_circuit)."
-				"Como fazer: infunda ferro com redstone no Metallurgic Infuser para criar Infused Alloy, faça o Basic Control Circuit com ósmio e combine-os para o Advanced Control Circuit."
-				"Tutorial completo no capítulo 'Mekanism · Do Básico à Fissão'."
+				"O Metallurgic Infuser mistura um metal com uma substância. Ferro com redstone vira Infused Alloy; ósmio com redstone vira o circuito básico."
+				"Junte dois Infused Alloys ao circuito básico para obter o avançado."
+				"Ponha um Energy Cube entre o gerador e a máquina. Ele segura o pico e mostra se falta energia."
 			]
 			id: "5772811411C96177"
 			optional: true
@@ -291,7 +290,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Processamento de minérios e ligas no Metallurgic Infuser"
+			subtitle: "Ligas no Metallurgic Infuser"
 			tasks: [
 				{
 					id: "73770B7CA49BFF94"
@@ -299,16 +298,17 @@
 					type: "item"
 				}
 			]
-			title: "Rota A (Era IV): Circuito Avançado Mekanism"
+			title: "Rota Mekanism · Circuito Avançado"
 			x: 9.0d
 			y: -1.75d
 		}
 		{
 			dependencies: ["6BB38D085014FFE7"]
 			description: [
-				"Objetivo: fabricar uma Unidade de Processamento (oritech:processing_unit) — ou siga pelo Electronic Circuit do Modern Industrialization."
-				"Por quê: a Era IV oferece TRÊS rotas completas no JEI para o Processador Digital (Mekanism, Modern Industrialization ou Oritech + Ender IO)."
-				"Dica extra: chips de telemetria (ascension:ancient_telemetry_chip) encontrados em ruínas oferecem uma receita bônus de atalho para 2x Processador Digital!"
+				"O Processador Digital tem duas rotas além do Mekanism. Você só precisa de uma delas."
+				"Modern Industrialization: reúna Electronic Circuits, Advanced Machine Hull e chapas de aço. Oritech com Ender IO: reúna Processing Units, Biosteel e Double-Layer Capacitors."
+				"Quando tiver a peça da sua rota, marque a confirmação. As três linhas de item abaixo são opcionais e servem para acompanhar; nenhuma delas é exigida."
+				"Exploradores têm um atalho: Ancient Telemetry Chips de ruínas entram em uma receita que rende dois processadores."
 			]
 			id: "608D4C8E39E1EECC"
 			optional: true
@@ -320,24 +320,42 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Rotas industriais alternativas ao Mekanism"
+			subtitle: "Escolha uma; a missão aceita qualquer uma das duas"
 			tasks: [
 				{
 					id: "46C83991E2054E12"
+					title: "[Confirmação manual] Tenho a peça principal da rota que escolhi"
+					type: "checkmark"
+				}
+				{
+					id: "3BAF88EF40904CC6"
 					item: { count: 1, id: "oritech:processing_unit" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "7975D833D581D021"
+					item: { count: 1, id: "enderio:double_layer_capacitor" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "6350F6F56F89B3C9"
+					item: { count: 1, id: "modern_industrialization:electronic_circuit" }
+					optional_task: true
 					type: "item"
 				}
 			]
-			title: "Rota B/C (Era IV): Oritech / Ender IO / MI"
+			title: "Rotas B e C (Era IV): MI ou Oritech com Ender IO"
 			x: 9.0d
 			y: 1.75d
 		}
 		{
 			dependencies: ["6BB38D085014FFE7"]
 			description: [
-				"Objetivo: fabricar 1 Processador Digital (ascension:digital_processor)."
-				"Rotas alternativas: Rota A (Mekanism), Rota B (Modern Industrialization) OU Rota C (Oritech + Ender IO) — além do atalho opcional de exploração com Ancient Telemetry Chip."
-				"Recompensa de equipe: desbloqueia a Era V (ascension:era_5), incluindo a Mesa de Transmutação (Transmutation Table) do ProjectE e automação digital completa."
+				"Este é o marco com mais caminhos: Mekanism, Modern Industrialization, ou Oritech com Ender IO."
+				"Quem explora tem atalho. Um chip de telemetria achado em ruína, com um Núcleo Elétrico e aço, rende dois processadores."
+				"A Era V abre os controladores de rede e a Mesa de Transmutação. Faça alguns processadores a mais, porque eles voltam nas próximas receitas."
 			]
 			id: "300DE198A3E299CD"
 			rewards: [
@@ -351,8 +369,8 @@
 				{
 					auto: "invisible"
 					id: "6B5E14EAABBFF878"
-					command: "/chapters add @p ascension:era_5"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_5"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -370,7 +388,7 @@
 			]
 			shape: "hexagon"
 			size: 1.3d
-			subtitle: "Marco digital — abre AE2, Refined Storage e Transmutação"
+			subtitle: "Processador Digital"
 			tasks: [
 				{
 					id: "3541D211A5775EF7"
@@ -378,16 +396,16 @@
 					type: "item"
 				}
 			]
-			title: "Era IV — Elétrica: Processador Digital"
+			title: "Era IV · Elétrica"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["300DE198A3E299CD"]
 			description: [
-				"Objetivo: fabricar um ME Controller (ae2:controller)."
-				"Por quê: expande sua rede AE2 de 8 canais (ad-hoc) para 32 canais por face, permitindo escalar drives, buses e Pattern Providers sem limite."
-				"Tutorial passo a passo no capítulo 'Redes Digitais · AE2 & RS'."
+				"Sem controlador, a rede do AE2 aguenta 8 aparelhos. Com ele, cada face entrega 32 canais por cabo denso."
+				"Cada barramento, terminal e provedor usa um canal. Se um aparelho apaga, conte os canais do cabo antes de mexer na energia."
+				"Use um controlador só por rede. Dois conjuntos separados na mesma rede desligam tudo."
 			]
 			id: "4D19017A9015A734"
 			optional: true
@@ -399,7 +417,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Armazenamento digital com canais e autocrafting avançado"
+			subtitle: "De 8 para 32 canais"
 			tasks: [
 				{
 					id: "12CD89AE96D25F93"
@@ -407,15 +425,16 @@
 					type: "item"
 				}
 			]
-			title: "Rota A (Era V): Controlador ME (AE2)"
+			title: "Rota AE2 · Controlador ME"
 			x: 12.5d
 			y: -1.75d
 		}
 		{
 			dependencies: ["300DE198A3E299CD"]
 			description: [
-				"Objetivo: fabricar um Controller do Refined Storage (refinedstorage:controller)."
-				"Por quê: oferece armazenamento centralizado, Crafting Grid e autocrafting simples sem precisar planejar canais. Totalmente aceito para avançar à Era VI!"
+				"O Refined Storage liga tudo por cabo simples: controlador, discos e grade. O limite é a energia, não os canais."
+				"Cada aparelho aumenta o consumo. Veja o total no controlador e deixe uma bateria antes dele."
+				"As duas redes servem para a Era VI. Escolha pela forma de jogar e não pela potência."
 			]
 			id: "3B8EC3F3BC0C468C"
 			optional: true
@@ -427,7 +446,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Rede digital direta sem gerenciamento de canais"
+			subtitle: "Uma rede sem contar canais"
 			tasks: [
 				{
 					id: "402917B409023F74"
@@ -435,16 +454,17 @@
 					type: "item"
 				}
 			]
-			title: "Rota B (Era V): Controlador Refined Storage"
+			title: "Rota Refined Storage · Controlador"
 			x: 12.5d
 			y: 1.75d
 		}
 		{
 			dependencies: ["300DE198A3E299CD"]
 			description: [
-				"Objetivo: fabricar 1 Controlador Industrial (ascension:industrial_controller)."
-				"Rotas alternativas: Rota A (AE2 Controller + Engineering Processor + Fluix) OU Rota B (Refined Storage Controller + Advanced Processor + Quartz Enriched Iron)."
-				"Recompensa de equipe: desbloqueia a Era VI (ascension:era_6), incluindo a NASA Workbench e o primeiro Foguete Tier 1!"
+				"O marco da Era V é o Controlador Industrial. Ele prova que sua base já sabe guardar e fabricar por rede."
+				"Rota A: ME Controller, Engineering Processors, cristais de Fluix e dois Processadores Digitais. Rota B: Controller do Refined Storage, Advanced Processors, Quartz Enriched Iron e dois Processadores Digitais."
+				"Concluir o marco abre a Era VI para a equipe. A NASA Workbench e o foguete Tier 1 pertencem a ela, mas a bancada ainda pede o Controlador Aeroespacial, que é o próximo marco."
+				"Também entram na Era VI os motores físicos Steel Engine, Rocket Thruster, Booster e RCS."
 			]
 			id: "7AEEA41D43962C74"
 			rewards: [
@@ -458,8 +478,8 @@
 				{
 					auto: "invisible"
 					id: "332F2DBD23520064"
-					command: "/chapters add @p ascension:era_6"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_6"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -477,7 +497,7 @@
 			]
 			shape: "hexagon"
 			size: 1.3d
-			subtitle: "Marco de automação — abre energia nuclear e engenharia aeroespacial"
+			subtitle: "O Controlador Industrial abre energia nuclear e engenharia aeroespacial"
 			tasks: [
 				{
 					id: "722C12226CEFDAD9"
@@ -485,15 +505,16 @@
 					type: "item"
 				}
 			]
-			title: "Era V — Digital: Controlador Industrial"
+			title: "Era V · Digital"
 			x: 14.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7AEEA41D43962C74"]
 			description: [
-				"Objetivo: fabricar Revestimento de Reator de Fissão (mekanismgenerators:fission_reactor_casing)."
-				"Importante: você pode construir o primeiro foguete ANTES de ligar um megareator de fissão completo. O revestimento + Elite Control Circuit já habilitam o Controlador Aeroespacial pela Rota A."
+				"Esta rota pede apenas o Revestimento do Reator de Fissão. Não é preciso ligar um reator para avançar."
+				"Na receita do Controlador Aeroespacial, os revestimentos entram com um Elite Control Circuit, Controladores Industriais e chapas de aço."
+				"Operar o reator é outro assunto, com resfriamento, resíduo e desligamento de emergência (SCRAM). As missões do capítulo Mekanism · Fissão Segura tratam disso passo a passo."
 			]
 			id: "3C17F1CF0189ACE9"
 			optional: true
@@ -505,7 +526,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Energia nuclear de alta densidade (100% terrestre)"
+			subtitle: "Fabrique a peça agora; operar o reator fica para depois"
 			tasks: [
 				{
 					id: "334C9C4898114CE0"
@@ -513,15 +534,16 @@
 					type: "item"
 				}
 			]
-			title: "Rota A (Era VI): Reator de Fissão Mekanism"
+			title: "Rota A (Era VI): Revestimento do Reator de Fissão"
 			x: 16.0d
 			y: -1.75d
 		}
 		{
 			dependencies: ["7AEEA41D43962C74"]
 			description: [
-				"Objetivo: fabricar o Controlador Básico do Extreme Reactors (bigreactors:basic_reactorcontroller)."
-				"Por quê: combinado com Powah Niotic Crystal e PneumaticCraft PCB, oferece uma rota 100% segura e livre de vazamento radioativo para o Controlador Aeroespacial."
+				"O reator do Extreme Reactors esquenta e gasta combustível, mas não espalha radiação. É a rota mais calma para a Era VI."
+				"O controlador fica na parede de uma caixa fechada, com barras de combustível e hastes de controle no topo. Um 3×3×3 já funciona."
+				"O marco também pede cristal niótico do Powah e placa de circuito do PneumaticCraft. Comece por eles enquanto o reator é construído."
 			]
 			id: "247E69F24B83DE9C"
 			optional: true
@@ -533,7 +555,7 @@
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Alternativa sem risco de radiação do Mekanism"
+			subtitle: "Nuclear sem vazamento"
 			tasks: [
 				{
 					id: "2FB295AF32A1F7C7"
@@ -541,16 +563,17 @@
 					type: "item"
 				}
 			]
-			title: "Rota B (Era VI): Extreme Reactors / Powah / PneumaticCraft"
+			title: "Rota Reatores · Extreme Reactors"
 			x: 16.0d
 			y: 1.75d
 		}
 		{
 			dependencies: ["7AEEA41D43962C74"]
 			description: [
-				"Objetivo: fabricar 1 Controlador Aeroespacial (ascension:aerospace_controller)."
-				"Garantia anti-softlock: 100% dos ingredientes desta receita são obtidos na Terra. Este componente é usado para fabricar a NASA Workbench (ad_astra:nasa_workbench) e iniciar seu programa espacial."
-				"Recompensa de equipe: desbloqueia a Era VII (ascension:era_7) — Lua, Marte, Dark Matter e foguetes Tiers 2–4."
+				"O marco da Era VI é o Controlador Aeroespacial. Todos os ingredientes existem na Terra, então não há como ficar preso esperando uma peça de outro planeta."
+				"Use a rota do Mekanism ou a de Extreme Reactors, Powah e PneumaticCraft. As duas também pedem Controladores Industriais e chapas de aço."
+				"Um controlador vai para a NASA Workbench, onde os foguetes são montados. Outro será usado no Farol Orbital, então planeje fabricar dois."
+				"O marco abre a Era VII para a equipe: foguetes Tier 2 a 4, Dark Matter e o Vector Thruster para naves físicas."
 			]
 			id: "16D58037F5FAF927"
 			rewards: [
@@ -564,8 +587,8 @@
 				{
 					auto: "invisible"
 					id: "131F5774F6942962"
-					command: "/chapters add @p ascension:era_7"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_7"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -583,7 +606,7 @@
 			]
 			shape: "hexagon"
 			size: 1.3d
-			subtitle: "Marco pré-espacial (100% terrestre — abre a NASA Workbench)"
+			subtitle: "O Controlador Aeroespacial abre a NASA Workbench, ainda na Terra"
 			tasks: [
 				{
 					id: "7A6B8677D91667E7"
@@ -591,17 +614,17 @@
 					type: "item"
 				}
 			]
-			title: "Era VI — Nuclear: Controlador Aeroespacial"
+			title: "Era VI · Nuclear"
 			x: 17.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["16D58037F5FAF927"]
 			description: [
-				"Objetivo: viajar à Lua (ad_astra:moon) com um Foguete Tier 1 e fabricar o Farol Orbital (ascension:orbital_beacon)."
-				"Rotas alternativas: Rota Lunar (Desh + ascension:lunar_sample + Powah Spirited Crystal) OU Rota Marciana (Ostrum + ascension:martian_sample + Mekanism Atomic Alloy)."
-				"Automação pós-descoberta: depois de conquistar uma Amostra Lunar ou Marciana (craftável no planeta ou encontrada em baús de estruturas), você pode automatizar Desh e Ostrum na sua base sem consumir a amostra!"
-				"Recompensa de equipe: desbloqueia a Era VIII (ascension:era_8) — Sistema Solar exterior (foguetes T5–T7), Red Matter e Draconic Wyvern."
+				"Viaje à Lua com um foguete Tier 1 e fabrique o Farol Orbital. A receita rende dois faróis."
+				"Rota lunar: Desh, Amostras Lunares e Powah Spirited Crystals. Rota marciana: Ostrum, Amostras Marcianas e Atomic Alloy. As duas usam um Controlador Aeroespacial."
+				"Com uma amostra em casa, Desh e Ostrum passam a ter receita na base, e a amostra volta para a grade. Leve combustível de sobra para o retorno."
+				"O marco abre a Era VIII: foguetes Tier 5 a 7, Red Matter, equipamentos Wyvern e o Warp Drive do CosmoWarp. Guarde o segundo farol para o fim da campanha."
 			]
 			id: "4E52762D6C3A5A5B"
 			rewards: [
@@ -615,8 +638,8 @@
 				{
 					auto: "invisible"
 					id: "36F278CBD29F999E"
-					command: "/chapters add @p ascension:era_8"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_8"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -639,7 +662,7 @@
 				{
 					id: "4FD4CEC974BBD4E9"
 					dimension: "ad_astra:moon"
-					title: "Visitar a Lua (ad_astra:moon)"
+					title: "Visitar a Lua"
 					type: "dimension"
 				}
 				{
@@ -648,16 +671,17 @@
 					type: "item"
 				}
 			]
-			title: "Era VII — Espacial: Farol Orbital"
+			title: "Era VII · Espacial"
 			x: 20.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4E52762D6C3A5A5B"]
 			description: [
-				"Objetivo: fabricar 1 Núcleo Quântico (ascension:quantum_core)."
-				"Rotas alternativas: Rota A (Mekanism Ultimate Control Circuit) OU Rota B (Modern Industrialization Digital Circuit), combinados com Calorite Ingot, Wyvern Core e Orbital Beacon."
-				"Recompensa de equipe: desbloqueia a Era IX (ascension:era_9) — Antimatéria, Draconic Awakened/Chaotic e foguetes Tiers 8–10 (Urano, Netuno, Plutão e Éris)."
+				"Fabrique o Núcleo Quântico. A receita rende dois e junta Calorite, Wyvern Cores, um Farol Orbital e circuitos avançados."
+				"Os circuitos podem ser Ultimate Control Circuits, do Mekanism, ou Digital Circuits, do Modern Industrialization. Calorite vem de Vênus ou Mercúrio."
+				"O Farol Orbital é consumido. Se você só tem um, faça outro lote antes, porque a Era X também pede um."
+				"O marco abre a Era IX: Awakened Cores, foguetes Tier 8 a 10 e o Hyper Drive do CosmoWarp."
 			]
 			id: "364FDEF075F1EFAD"
 			rewards: [
@@ -671,8 +695,8 @@
 				{
 					auto: "invisible"
 					id: "59DD3D04C01160DF"
-					command: "/chapters add @p ascension:era_9"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_9"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -693,16 +717,16 @@
 					type: "item"
 				}
 			]
-			title: "Era VIII — Interplanetária: Núcleo Quântico"
+			title: "Era VIII · Interplanetária"
 			x: 23.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["364FDEF075F1EFAD"]
 			description: [
-				"Objetivo: fabricar 1 Matriz Cósmica (ascension:cosmic_matrix)."
-				"Rotas alternativas: Rota A (Mekanism Pellet of Antimatter) OU Rota B (Oritech Heisenberg Compensator), combinados com Draconic Awakened Core, ProjectE Red Matter e Quantum Core."
-				"Recompensa de equipe: desbloqueia a Era X (ascension:era_10) — o estágio final da civilização cósmica e os artefatos de Re:Avaritia."
+				"A Matriz Cósmica junta quatro frentes: antimatéria ou compensador quântico, Draconic, ProjectE e o Núcleo Quântico da era anterior."
+				"Escolha entre o Antimatter Pellet do Mekanism e o Heisenberg Compensator do Oritech. O resto da receita é igual: Awakened Core, Red Matter e Núcleo Quântico."
+				"O Awakened Core sai de uma fusão que rende dois. Guarde o segundo."
 			]
 			id: "7DA3CA95CF0B3699"
 			rewards: [
@@ -716,8 +740,8 @@
 				{
 					auto: "invisible"
 					id: "795038A954426820"
-					command: "/chapters add @p ascension:era_10"
-					elevate_perms: true
+					command: "/chapters add @s ascension:era_10"
+					permission_level: 2
 					silent: true
 					team_reward: true
 					type: "command"
@@ -730,7 +754,7 @@
 			]
 			shape: "hexagon"
 			size: 1.3d
-			subtitle: "Antimatéria ou Oritech + Draconic Awakened + Red Matter"
+			subtitle: "Matriz Cósmica"
 			tasks: [
 				{
 					id: "2E983A346A0D6EFD"
@@ -738,17 +762,17 @@
 					type: "item"
 				}
 			]
-			title: "Era IX — Cósmica: Matriz Cósmica"
+			title: "Era IX · Cósmica"
 			x: 26.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7DA3CA95CF0B3699"]
 			description: [
-				"Objetivo: fabricar o Núcleo da Ascensão (ascension:ascension_core)."
-				"Reserve 2 Ligas de Pressão, a Matriz Cósmica e o segundo Farol Orbital. Complete com 1 Chaotic Core e 2 Awakened Draconium Ingots ou com 1 Infinity Catalyst e 2 Neutron Ingots."
-				"Guarde o Núcleo. Ele retorna à grade quando você fabrica o lote de 8 Infinity Ingots. Use-o na bancada manual para conferir a devolução antes de automatizar."
-				"Parabéns! Sua equipe completou a jornada da Era da Pedra à Civilização Cósmica."
+				"Indústria, oceano e espaço terminam aqui. Separe duas Ligas de Pressão, a Matriz Cósmica e um Farol Orbital."
+				"Complete por um de dois caminhos: Chaotic Core com dois Awakened Draconium, ou Infinity Catalyst com dois lingotes de nêutron."
+				"O Núcleo não se perde: ele volta para a grade quando você faz um lote de oito Infinity Ingots. Teste na bancada antes de automatizar."
+				"Chegar aqui não encerra o mundo. Restam megaprojetos, planetas e uma história para terminar."
 			]
 			id: "30839A1FA895E721"
 			rewards: [
@@ -766,7 +790,7 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "Objetivo final atingível — união de indústria, oceanos, espaço e cosmos"
+			subtitle: "O Núcleo da Ascensão"
 			tasks: [
 				{
 					id: "2BCC4581A9ECF9D5"
@@ -774,11 +798,11 @@
 					type: "item"
 				}
 			]
-			title: "Era X — Ascensão: Núcleo da Ascensão"
+			title: "Era X · Ascensão"
 			x: 29.5d
 			y: 0.0d
 		}
 	]
-	subtitle: ["Linha principal — todos os marcos, rotas OR e desbloqueios da equipe"]
+	subtitle: ["Linha principal: todos os marcos, rotas OR e desbloqueios da equipe"]
 	title: "Mapa Geral das Dez Eras"
 }

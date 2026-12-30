@@ -142,6 +142,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Marte: carta sem envelope"
+                  },
+                  "author": "Colônia Marciana",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-055 · Ano 63\\n\\nA horta pegou. Nasceu a primeira criança daqui. Ela não ouve o som que os velhos dizem ouvir.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Quando a estufa ficar pronta, vamos parar de contar os dias da Terra e começar os nossos.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para quem vier: a biosfera, mars_biosphere, ainda deve ter sementes. Plante antes de colher.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-055"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

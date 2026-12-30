@@ -38,6 +38,7 @@ RECOVERABLE_NS = {
     "ars_nouveau", "botania", "occultism", "forbidden_arcanus", "naturesaura",
     "productivebees", "farmersdelight", "farm_and_charm", "bakery", "vinery", "brewery",
     "meadow", "lightmanscurrency", "bellsandwhistles", "hybrid_aquatic", "simplylight",
+    "tfmg", "createdieselgenerators",
 }
 
 # Curated, verified 1x1 recoverable equipment kits per structure role.
@@ -111,6 +112,22 @@ KITS: dict[str, list[str]] = {
         "bigreactors:reinforced_turbinerotorbearing",
         "immersiveengineering:capacitor_mv",
         "immersiveengineering:coil_mv",
+    ],
+    # Fase 18: campo de petróleo com TFMG e Diesel Generators (só máquinas de um bloco, vazias).
+    "petroleum_field": [
+        "tfmg:surface_scanner",
+        "tfmg:steel_distillation_controller",
+        "tfmg:steel_distillation_output",
+        "tfmg:pumpjack_base",
+        "tfmg:pumpjack_crank",
+        "tfmg:machine_input",
+        "tfmg:casting_basin",
+        "tfmg:heavy_machinery_casing",
+        "createdieselgenerators:diesel_engine",
+        "createdieselgenerators:pumpjack_crank",
+        "createdieselgenerators:pumpjack_bearing",
+        "createdieselgenerators:oil_barrel",
+        "createdieselgenerators:bulk_fermenter",
     ],
     "oil_refinery": [
         "pneumaticcraft:refinery",
@@ -376,7 +393,7 @@ STRUCTURE_KITS: dict[str, list[str]] = {
     "rail_depot": ["rail_tech", "factory_auto"],
     "abyssal_research_station": ["ocean_tech", "research_mixed"],
     "abandoned_port": ["ocean_tech", "urban_commercial"],
-    "ocean_platform": ["oil_refinery", "ocean_tech"],
+    "ocean_platform": ["petroleum_field", "oil_refinery", "ocean_tech"],
     "genesis_digsite_lab": ["genesis_lab", "mining_tech"],
     "genesis_research_paddock": ["genesis_paddock", "genesis_lab"],
     "lunar_crashed_probe": ["space_tech", "datacenter_tech"],
@@ -391,7 +408,7 @@ STRUCTURE_KITS: dict[str, list[str]] = {
     "industrial_village": ["factory_auto", "farm_culinary"],
     # Industrial (6)
     "abandoned_nuclear_plant": ["nuclear_incomplete", "industrial_heavy"],
-    "oil_refinery_complex": ["oil_refinery", "industrial_heavy"],
+    "oil_refinery_complex": ["petroleum_field", "oil_refinery", "industrial_heavy"],
     "automotive_factory": ["factory_auto", "aero_tech"],
     "deep_mining_shaft": ["mining_tech", "industrial_heavy"],
     "hydroelectric_dam": ["hydro_power", "industrial_heavy"],
@@ -435,6 +452,8 @@ SAFE_PROP_OVERRIDES: dict[str, dict[str, str]] = {
     "create_submarine:submarine_propeller": {"reversed": "false"},
     "computercraft:computer_normal": {"state": "off"},
     "computercraft:computer_advanced": {"state": "off"},
+    "createdieselgenerators:oil_barrel": {"color": "none"},
+    "createdieselgenerators:diesel_engine": {"powered": "false"},
 }
 
 

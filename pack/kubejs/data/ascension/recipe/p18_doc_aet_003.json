@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:writable_book"
+  },
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": {
+          "raw": "Cartilha de ritos simples"
+        },
+        "author": "Aether Institute",
+        "generation": 0,
+        "pages": [
+          {
+            "raw": "{\"text\": \"Aether Institute\\nAET-003 · Ano 50\\n\\nTodo círculo traçado se apaga. Todo canto termina no tom em que começou. Quem abre, fecha. O resto é enfeite.\"}"
+          },
+          {
+            "raw": "{\"text\": \"A magia pequena devolve o que toma. Por isso cansa quem a faz, e não o mundo.\"}"
+          },
+          {
+            "raw": "{\"text\": \"Os mais velhos vivem sem fios em medieval_hamlet, em florestas e taigas. Vá a pé e bata antes de entrar.\"}"
+          }
+        ],
+        "resolved": true
+      },
+      "minecraft:custom_data": {
+        "ascension_doc": "AET-003"
+      }
+    }
+  }
+}

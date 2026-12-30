@@ -1,0 +1,523 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "legado_convergencia"
+	group: "222A9A0B6A2AAF6B"
+	icon: { id: "minecraft:amethyst_shard" }
+	id: "7010A8C5B7FA508A"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"A Directorate coordenava as sete organizações e quase não aparece nos papéis delas."
+				"Pode começar aqui ou deixar para o fim. As cartas fazem mais sentido depois de duas ou três investigações."
+				"Complexo subterrâneo, centro de dados e prédios públicos são os melhores lugares."
+			]
+			icon: { id: "minecraft:amethyst_shard" }
+			id: "2CE099ECCC29BA3E"
+			optional: true
+			rewards: [
+				{
+					id: "22551A100702C600"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Investigação Directorate"
+			tasks: [
+				{
+					id: "452D558139D9702D"
+					title: "[Confirmação manual] Escolhi por onde começar a investigação Directorate."
+					type: "checkmark"
+				}
+			]
+			title: "Uma mesa, sete casas"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2CE099ECCC29BA3E"]
+			description: [
+				"As cartas também abrem pelo código: ASC-001, ASC-013, ASC-020, ASC-027, ASC-034 e ASC-040."
+				"Falta uma carta nessa lista. Ela não tem código, e o terminal só a mostra a quem trouxer a frase."
+			]
+			icon: { id: "minecraft:amethyst_shard" }
+			id: "5F6E0C1D7A82B4A1"
+			optional: true
+			rewards: [
+				{
+					id: "5D1CA71DECC57BB5"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Outra entrada · Directorate"
+			tasks: [
+				{
+					id: "18AF26705C3E3C36"
+					title: "[Confirmação manual] Li no terminal os documentos desta investigação."
+					type: "checkmark"
+				}
+			]
+			title: "Papéis da coordenação"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2CE099ECCC29BA3E"]
+			description: [
+				"A diretora abre o projeto com um objetivo fácil de repetir e um pedido difícil de cumprir."
+				"Está no complexo subterrâneo, no centro de dados, na administração da cidade e em arquivos de pesquisa. Pode ser copiada."
+				"Compare o objetivo desta carta com o do comunicado, nove anos depois."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "191B0116C96ED987"
+			optional: true
+			rewards: [
+				{
+					id: "39ED7B735CC28E58"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ASC-001"
+			tasks: [
+				{
+					id: "69A6E4944EA7DAC4"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ASC-001" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Carta de abertura"
+					type: "item"
+				}
+			]
+			title: "Carta de abertura"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"191B0116C96ED987"
+				"2216E9492026BEB6"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Um resumo de nove linhas sobre um teste no End que deixou marca."
+				"Está nas salas de segurança e arquivo do complexo subterrâneo, no centro de dados e no cofre da cidade."
+				"Se pretende enfrentar o Chaos Guardian do Draconic Evolution, leia antes o que dizem dos cristais."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "1965A2C022B3B5B9"
+			optional: true
+			rewards: [
+				{
+					id: "233A130092308272"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ASC-013"
+			tasks: [
+				{
+					id: "64B6E0DCB1E25705"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ASC-013" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Incidente 3: resumo"
+					type: "item"
+				}
+			]
+			title: "Incidente 3"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1965A2C022B3B5B9"
+				"116D30B91B3C47E3"
+				"79BEAC3C6E6D018C"
+				"5F6E0C1D7A82B4A1"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A ata de uma reunião que não teve ata. Quatro pessoas de outras investigações aparecem na mesma sala."
+				"Procure no complexo subterrâneo, no centro de dados e na administração da cidade."
+				"Quem você já leu até aqui? Volte aos códigos delas."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "3B9B9D9C13237C83"
+			optional: true
+			rewards: [
+				{
+					id: "286DED7BB2387A42"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ASC-020"
+			tasks: [
+				{
+					id: "699351C16D68A081"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ASC-020" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Ata da reunião sem ata"
+					type: "item"
+				}
+			]
+			title: "Reunião sem ata"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2CE099ECCC29BA3E"
+				"1B766D65263EE146"
+				"5EE93976A95B5041"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O papel mais comum das cidades: estava em toda parede. Mesmo assim, poucos o guardaram."
+				"Está em praças, casas, hospitais, estações de metrô e bilheterias. É a pista mais fácil da Directorate."
+				"Depois de ler, olhe de novo para uma casa abandonada. Repare no que ficou arrumado."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "74ACF3DCA47C3D5C"
+			optional: true
+			rewards: [
+				{
+					id: "2427B2EEE23E1FA1"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ASC-027"
+			tasks: [
+				{
+					id: "1CEBCD312747C834"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ASC-027" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Comunicado geral"
+					type: "item"
+				}
+			]
+			title: "Comunicado geral"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"3B9B9D9C13237C83"
+				"74ACF3DCA47C3D5C"
+				"5F6E0C1D7A82B4A1"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Sete assinaturas conhecidas e um traço que ninguém explica."
+				"Está no arquivo e na segurança do complexo subterrâneo e no centro de dados. O abrigo lunar guarda outra cópia."
+				"Os nomes são de pessoas que você já leu, se passou pelas outras investigações."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "21DDE2A8D991EFF4"
+			optional: true
+			rewards: [
+				{
+					id: "1BB874C2B6C85692"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ASC-034"
+			tasks: [
+				{
+					id: "2C57555D5CC7D55B"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ASC-034" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Lista das oito assinaturas"
+					type: "item"
+				}
+			]
+			title: "O oitavo traço"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"74ACF3DCA47C3D5C"
+				"21DDE2A8D991EFF4"
+				"5F6E0C1D7A82B4A1"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Uma carta sem destinatário conhecido. Talvez seja você."
+				"Está no arquivo subterrâneo, no centro de dados, no cofre e no terraço da cidade."
+				"Ela explica onde está o texto que falta e o que você precisa para abri-lo."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "223CF70946DC0624"
+			optional: true
+			rewards: [
+				{
+					id: "3B49F57F4550453F"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ASC-040"
+			tasks: [
+				{
+					id: "43A27F1090D3DCA1"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ASC-040" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Para quem abrir a porta"
+					type: "item"
+				}
+			]
+			title: "Para quem abrir a porta"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"46BCCE82A545D784"
+				"385EA2385143BAD4"
+				"1ADA6C8D66CE72D5"
+				"77B9E7F448D5106E"
+				"25DDD00304F520DE"
+				"39AB604C6E9D16D5"
+				"3C6878EF5BF52FE7"
+				"223CF70946DC0624"
+				"7836B733ADBA0555"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Reúna a palavra de cada organização. Os documentos 061 estão nas investigações, e todos abrem no terminal pelo código."
+				"Faltou uma? O programa diz quantas palavras estão no lugar certo. Dá para seguir com o que você tem."
+				"A ordem é a das fundações, no documento NEX-045. Não precisa de acento."
+			]
+			icon: { id: "minecraft:amethyst_shard" }
+			id: "165BCF604A2CACDD"
+			optional: true
+			rewards: [
+				{
+					id: "46DCF42E76193895"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Junte os fragmentos"
+			tasks: [
+				{
+					id: "184FA79536EB33C5"
+					title: "[Confirmação manual] Anotei as palavras que encontrei e a ordem das casas."
+					type: "checkmark"
+				}
+			]
+			title: "Sete palavras"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["165BCF604A2CACDD"]
+			description: [
+				"Digite legado convergencia e escreva a frase. Se estiver certa, o terminal abre um texto que não existe em papel."
+				"Leia com calma. É a única parte da história que só o terminal guarda."
+				"Em equipe, leiam juntos: cada um pode trazer as palavras das investigações que fez."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:amethyst_shard" }
+			id: "10B390E705E67D6D"
+			optional: true
+			rewards: [
+				{
+					id: "6FBAE02A57BC5F01"
+					xp: 150
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			subtitle: "Terminal: legado convergencia"
+			tasks: [
+				{
+					id: "49D64C0542AC49E6"
+					title: "[Confirmação manual] Abri a carta sem número com a frase das sete casas."
+					type: "checkmark"
+				}
+			]
+			title: "A frase"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["10B390E705E67D6D"]
+			description: [
+				"A carta resolve o principal e deixa perguntas. De quem é o oitavo traço? Quem desenhou os primeiros selos?"
+				"Escreva a sua versão em um livro e assine. A sala de arquivo tem espaço para mais um."
+				"Nenhum documento confirma ou nega as teorias. O silêncio é de propósito."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:writable_book" }
+			id: "122378C127E48BD9"
+			optional: true
+			rewards: [
+				{
+					id: "202D11C45ED57915"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sem resposta certa"
+			tasks: [
+				{
+					id: "5FB13B0FDA43F6E9"
+					item: { count: 1, id: "minecraft:writable_book" }
+					type: "item"
+				}
+				{
+					id: "2132E8F6EA6365DB"
+					title: "[Confirmação manual] Escrevi a minha versão e guardei no arquivo."
+					type: "checkmark"
+				}
+			]
+			title: "O que ficou em aberto"
+			x: 16.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["10B390E705E67D6D"]
+			description: [
+				"O plano ascension_convergence_chamber está na pasta schematics. Abra na Schematic Table e confira a área livre."
+				"Ponha um fragmento em cada púlpito, na ordem das casas. No centro, escolha o que representa a sua civilização."
+				"É uma construção, não uma máquina: nada acontece no mundo ao terminar."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:lectern" }
+			id: "6C4A8C5A9DB7CE01"
+			optional: true
+			rewards: [
+				{
+					id: "1EBFFEAEACEBF353"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "6C67CAD20F912D62"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+				{
+					id: "65DF26889DE6432E"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sete púlpitos e um núcleo"
+			tasks: [
+				{
+					id: "298A3DC88001459A"
+					item: { count: 1, id: "minecraft:lectern" }
+					count: 7L
+					type: "item"
+				}
+				{
+					id: "6D5D0F58675F9425"
+					title: "[Confirmação manual] Construí a câmara e pus um livro em cada púlpito."
+					type: "checkmark"
+				}
+			]
+			title: "Câmara da Convergência"
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6C4A8C5A9DB7CE01"
+				"30839A1FA895E721"
+			]
+			description: [
+				"Termine a câmara com o Núcleo da Ascensão no centro, em moldura ou vitrine. Ele não é gasto."
+				"Se ainda não chegou à Era X, volte depois. A história já está completa sem ele."
+				"Convide quem jogou com você. Foi para isso que arrumaram a casa."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:amethyst_shard" }
+			id: "59EB42690BA46DC2"
+			optional: true
+			rewards: [
+				{
+					id: "6A1F5732A40EDF93"
+					xp: 250
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			subtitle: "Final complementar"
+			tasks: [
+				{
+					id: "68D4B755252AFB76"
+					title: "[Confirmação manual] Expus o Núcleo da Ascensão no centro da câmara."
+					type: "checkmark"
+				}
+			]
+			title: "Uma luz deste lado"
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"223CF70946DC0624"
+				"10B390E705E67D6D"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Deixe um livro para o próximo morador: como ligar a energia, onde fica a comida e o que nunca se deve abrir."
+				"Use o mesmo formato das organizações: código, data, autor e uma informação que ajude de verdade."
+				"Em servidor, ponha o livro em um atril na entrada da base."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "376D0A9E0851F922"
+			optional: true
+			rewards: [
+				{
+					id: "61DE3E1C79B46008"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "O seu próprio documento"
+			tasks: [
+				{
+					id: "3293A71298776F4C"
+					item: { count: 1, id: "minecraft:written_book" }
+					type: "item"
+				}
+				{
+					id: "21AC5C1C4D42E51E"
+					title: "[Confirmação manual] Deixei um documento meu em um lugar público."
+					type: "checkmark"
+				}
+			]
+			title: "Quem vier depois"
+			x: 16.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["Onde as pistas se encontram"]
+	title: "O Legado · Directorate e Convergência"
+}

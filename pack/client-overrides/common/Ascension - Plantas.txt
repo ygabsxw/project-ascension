@@ -841,3 +841,291 @@ Desmontagem — Pouse, isole propulsão e alimentação e desmonte depois de imo
      10 × minecraft:light_blue_stained_glass
       8 × minecraft:yellow_concrete
       2 × minecraft:birch_door
+
+FOGUETE INICIAL (COSMONAUTICS)
+ascension_space_starter_rocket.nbt   •   9 × 17 × 9
+Foguete compacto de primeiro lançamento com tanque, bocal e Sputnik.
+Montagem — As quatro pernas e o casco já saem ligados por travessas. Aplique Super Glue antes de montar o veículo.
+Massa — Confira a massa após encher o tanque.
+Propulsão — Rocket Thruster sob a bomba. O RPM da bomba regula o empuxo.
+Controle — Sputnik no casco. Ligue uma fonte de rotação à engrenagem ao lado da bomba.
+Combustível — Combustível aceito pela tag rocketnautics:rocket_fuel, no tanque central.
+Segurança — O voo deste projeto ainda não foi testado no jogo. Faça o primeiro teste sem carga e sem tripulante.
+Desmontagem — Pouse, pare a rotação da bomba, esvazie o tanque e desmonte.
+     80 × rocketnautics:titanium_casing
+     24 × ad_astra:steel_pillar
+     18 × ae2:quartz_glass
+      3 × create:fluid_tank
+      1 × ad_astra:desh_plating
+      1 × create:cogwheel
+      1 × create:mechanical_pump
+      1 × minecraft:end_rod
+      1 × minecraft:orange_concrete
+      1 × rocketnautics:engine_nozzle
+      1 × rocketnautics:rocket_thruster
+      1 × rocketnautics:sputnik
+
+FOGUETE EXPLORADOR
+ascension_space_explorer_rocket.nbt   •   11 × 21 × 11
+Foguete com boosters laterais, Steel Engine e estabilizador magnético.
+Montagem — Pernas e boosters saem presos ao casco por duas travessas cada. Aplique Super Glue antes de montar.
+Massa — Os quatro boosters pesam na base. Confira o equilíbrio com o tanque cheio.
+Propulsão — Steel Engine central e quatro Booster Thrusters, que queimam blocos de carvão e não desligam depois de acesos.
+Controle — RCS nas laterais, estabilizador magnético e Sputnik. Ligue rotação à engrenagem da bomba.
+Combustível — Combustível líquido no tanque central; blocos de carvão nos boosters.
+Segurança — O voo deste projeto ainda não foi testado no jogo. Teste a uma distância segura e sem tripulante.
+Desmontagem — Espere os boosters apagarem, pare a bomba, esvazie o tanque e desmonte.
+    112 × rocketnautics:titanium_casing
+     40 × ad_astra:steel_pillar
+     18 × ae2:quartz_glass
+      4 × create:fluid_tank
+      4 × rocketnautics:booster_thruster
+      2 × rocketnautics:rcs_thruster
+      1 × ad_astranautics:steel_engine
+      1 × create:cogwheel
+      1 × create:mechanical_pump
+      1 × minecraft:end_rod
+      1 × minecraft:orange_concrete
+      1 × rocketnautics:magnetic_stabilizer
+      1 × rocketnautics:sputnik
+      1 × rocketnautics:titanium_block
+
+NAVE CARGUEIRA ORBITAL
+ascension_space_cargo_ship.nbt   •   15 × 9 × 25
+Cargueiro leve com baús/barris, propulsores duplos e computador avançado.
+    323 × ad_astra:steel_plating
+    105 × ad_astra:steel_factory_block
+     40 × rocketnautics:titanium_block
+     20 × ae2:quartz_glass
+      8 × minecraft:barrel
+      6 × ad_astra:steel_pillar
+      2 × rocketnautics:rocket_thruster
+      1 × computercraft:computer_advanced
+      1 × rocketnautics:magnetic_stabilizer
+      1 × simplylight:illuminant_block_on
+
+NAVE MINERADORA DE ASTEROIDES
+ascension_space_mining_vessel.nbt   •   13 × 9 × 17
+Veículo de mineração com trio de brocas Create e RCS lateral.
+    180 × rocketnautics:titanium_casing
+     40 × ad_astra:steel_factory_block
+     10 × ae2:quartz_glass
+      9 × ad_astra:steel_pillar
+      3 × create:mechanical_drill
+      2 × minecraft:barrel
+      2 × rocketnautics:rcs_thruster
+      1 × ad_astranautics:steel_engine
+      1 × simplylight:illuminant_block_on
+
+ÔNIBUS ESPACIAL DE PASSAGEIROS
+ascension_space_passenger_shuttle.nbt   •   11 × 7 × 17
+Shuttle pressurizado com 6 assentos e propulsores traseiros.
+    211 × ad_astra:iron_plating
+     55 × ad_astra:steel_factory_block
+     24 × ae2:quartz_glass
+      6 × refurbished_furniture:oak_chair
+      2 × rocketnautics:rocket_thruster
+      1 × computercraft:computer_normal
+      1 × simplylight:illuminant_block_on
+
+SONDA SPUTNIK COMPACTA
+ascension_space_probe_sputnik.nbt   •   7 × 7 × 7
+Sonda leve não tripulada programável em Lua via CC:Tweaked.
+      4 × minecraft:blue_stained_glass
+      4 × rocketnautics:titanium_casing
+      1 × ad_astra:solar_panel
+      1 × minecraft:end_rod
+      1 × rocketnautics:rcs_thruster
+      1 × rocketnautics:sputnik
+
+SATÉLITE DE COMUNICAÇÃO
+ascension_space_comm_satellite.nbt   •   15 × 7 × 7
+Relé orbital com modem avançado sem fio e asas solares.
+     73 × rocketnautics:titanium_casing
+     24 × minecraft:blue_stained_glass
+      9 × ad_astra:steel_factory_block
+      1 × computercraft:computer_advanced
+      1 × computercraft:wireless_modem_advanced
+      1 × minecraft:end_rod
+      1 × rocketnautics:sputnik
+
+MÓDULO ORBITAL: HABITAT
+ascension_space_module_habitat.nbt   •   13 × 7 × 13
+Módulo habitacional modular com distribuidor de O2 e sala de descanso.
+    255 × ad_astra:iron_plating
+     81 × ad_astra:steel_factory_block
+      8 × ae2:quartz_glass
+      2 × minecraft:barrel
+      1 × ad_astra:oxygen_distributor
+      1 × refurbished_furniture:light_gray_sofa
+      1 × simplylight:illuminant_block_on
+
+MÓDULO ORBITAL: PESQUISA
+ascension_space_module_research.nbt   •   13 × 7 × 13
+Módulo científico com mesa holográfica, AE2 drive e Sputnik.
+    267 × ad_astra:desh_plating
+     81 × ad_astra:steel_factory_block
+     14 × ae2:quartz_glass
+      1 × ae2:crafting_unit
+      1 × ae2:drive
+      1 × computercraft:computer_advanced
+      1 × rocketnautics:hologram_block
+      1 × rocketnautics:sputnik
+      1 × simplylight:illuminant_block_on
+
+MÓDULO ORBITAL: ENERGIA SOLAR
+ascension_space_module_power.nbt   •   21 × 5 × 9
+Viga com asas fotovoltaicas, painel solar Ad Astra e energizador.
+     80 × minecraft:blue_stained_glass
+     73 × ad_astra:steel_plating
+      9 × ad_astra:steel_factory_block
+      1 × ad_astra:energizer
+      1 × ad_astra:solar_panel
+      1 × simplylight:illuminant_block_on
+
+MÓDULO ORBITAL: ACOPLAMENTO
+ascension_space_module_docking.nbt   •   9 × 7 × 9
+Nó de acoplamento de 4 vias com âncora de mangueira.
+     53 × ad_astra:steel_plating
+      9 × minecraft:orange_concrete
+      1 × rocketnautics:hose_anchor
+      1 × simplylight:illuminant_block_on
+
+ESTAÇÃO ORBITAL INICIAL
+ascension_space_orbital_station.nbt   •   27 × 9 × 19
+Estação completa com hub central, alas de suporte à vida e pesquisa.
+    117 × ad_astra:steel_plating
+    100 × ad_astra:desh_plating
+    100 × ad_astra:iron_plating
+     61 × ad_astra:steel_factory_block
+     50 × minecraft:blue_stained_glass
+     12 × ae2:quartz_glass
+      1 × ad_astra:oxygen_distributor
+      1 × ad_astra:oxygen_loader
+      1 × ae2:drive
+      1 × computercraft:computer_advanced
+      1 × rocketnautics:hologram_block
+      1 × rocketnautics:magnetic_stabilizer
+      1 × rocketnautics:sputnik
+      1 × simplylight:illuminant_block_on
+
+POÇO DE PETRÓLEO
+ascension_oil_well.nbt   •   17 × 9 × 17
+Base com furo, tubo coletor, bomba, tanque e sala de controle. Monte a cabeça e a viga conforme o Ponder.
+    218 × minecraft:light_gray_concrete
+     99 × minecraft:white_concrete
+     64 × minecraft:yellow_concrete
+     36 × create:fluid_tank
+     22 × create:metal_girder
+      8 × minecraft:glass
+      5 × create:industrial_iron_block
+      4 × create:fluid_pipe
+      4 × minecraft:sea_lantern
+      1 × create:cogwheel
+      1 × create:mechanical_pump
+      1 × createdieselgenerators:pumpjack_hole
+      1 × minecraft:barrel
+      1 × minecraft:lectern
+
+REFINARIA MODULAR
+ascension_oil_refinery.nbt   •   23 × 14 × 17
+Duas torres de tanque com queimadores embaixo e saídas em três alturas. Aplique o Distillation Controller à mão.
+    315 × minecraft:light_gray_concrete
+    144 × create:fluid_tank
+     99 × minecraft:white_concrete
+     76 × minecraft:yellow_concrete
+     56 × create:metal_girder
+     56 × minecraft:gray_concrete
+     36 × create:fluid_pipe
+     18 × create:blaze_burner
+      8 × minecraft:glass
+      6 × minecraft:cauldron
+      5 × minecraft:sea_lantern
+      1 × minecraft:barrel
+      1 × minecraft:lectern
+
+PARQUE DE TANQUES
+ascension_tank_farm.nbt   •   25 × 10 × 25
+Quatro tanques em bacias de contenção, com um tubo central e uma válvula por tanque.
+    529 × minecraft:light_gray_concrete
+    216 × create:fluid_tank
+    140 × minecraft:stone_bricks
+     96 × minecraft:yellow_concrete
+     21 × create:fluid_pipe
+     12 × create:metal_girder
+      4 × create:fluid_valve
+      2 × minecraft:sea_lantern
+
+TERMINAL DE VAGÕES-TANQUE
+ascension_fuel_rail_terminal.nbt   •   27 × 10 × 17
+Plataforma coberta com três braços de carga. Assente os trilhos sobre o lastro.
+    250 × minecraft:light_gray_concrete
+    150 × minecraft:gray_concrete
+    125 × minecraft:gravel
+    109 × minecraft:yellow_concrete
+     75 × minecraft:smooth_stone
+     60 × create:fluid_tank
+     42 × create:metal_girder
+     18 × create:fluid_pipe
+      5 × minecraft:sea_lantern
+      3 × create:portable_fluid_interface
+
+NAVIO-TANQUE
+ascension_oil_tanker.nbt   •   13 × 15 × 39
+Casco estático com três tanques, tubo de convés e ponte. Falta instalar leme, motor e lastro.
+Montagem — Cole casco, convés e ponte com Super Glue. Instale leme na popa, âncora no convés e motor no vão da casa de máquinas, conforme o Ponder do High Seas.
+Massa — Navegue primeiro com os três tanques vazios. O peso cresce com os blocos e a carga desloca o equilíbrio.
+Propulsão — Vela ou Boat Engine do High Seas.
+Controle — Leme com acesso pela ponte e âncora ao alcance.
+Combustível — Use a fonte indicada para o motor no JEI. Não ligue o motor ao tanque de carga.
+Segurança — Encha um tanque com pouca água, navegue, desmonte e confira o volume antes de levar combustível. O pack não garante a carga na montagem.
+Desmontagem — Atraque em local raso, baixe a âncora, descarregue os tanques e só então desmonte.
+   1014 × minecraft:gray_concrete
+    471 × minecraft:smooth_stone
+    229 × minecraft:white_concrete
+    180 × minecraft:red_concrete
+    135 × create:fluid_tank
+     19 × create:fluid_pipe
+     10 × minecraft:glass
+      2 × minecraft:sea_lantern
+
+LABORATÓRIO DE QUÍMICA
+ascension_chemistry_lab.nbt   •   15 × 7 × 13
+Bancadas com bacias, tanque e tubo de serviço para uma linha pequena.
+    501 × minecraft:white_concrete
+     52 × minecraft:yellow_concrete
+     36 × minecraft:glass
+     12 × create:fluid_tank
+      4 × create:fluid_pipe
+      3 × create:basin
+      3 × minecraft:cauldron
+      3 × minecraft:sea_lantern
+      3 × minecraft:smooth_stone
+      1 × minecraft:brewing_stand
+      1 × minecraft:lectern
+
+SUBESTAÇÃO ELÉTRICA
+ascension_power_substation.nbt   •   21 × 9 × 15
+Pátio com barramento, baias livres e sala de proteção. Escolha os cabos e transformadores.
+    202 × minecraft:gravel
+     79 × minecraft:bricks
+     68 × minecraft:yellow_concrete
+     45 × minecraft:smooth_stone
+     36 × create:metal_girder
+     25 × minecraft:waxed_copper_block
+     14 × minecraft:iron_bars
+      6 × minecraft:lightning_rod
+      1 × minecraft:sea_lantern
+
+CÂMARA DA CONVERGÊNCIA
+ascension_convergence_chamber.nbt   •   25 × 13 × 25
+Salão circular com sete púlpitos e um núcleo vazio.
+    581 × minecraft:deepslate_tiles
+    562 × minecraft:tinted_glass
+    324 × minecraft:polished_deepslate
+    142 × minecraft:smooth_quartz
+     56 × minecraft:polished_blackstone
+     16 × minecraft:end_rod
+      9 × minecraft:crying_obsidian
+      7 × minecraft:amethyst_block
+      7 × minecraft:lectern

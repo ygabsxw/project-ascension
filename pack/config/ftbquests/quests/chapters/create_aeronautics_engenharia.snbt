@@ -5,14 +5,14 @@
 	group: "591025DFA36F34D9"
 	icon: { id: "aeronautics:gyroscopic_propeller_bearing" }
 	id: "608291E77CBF45E1"
-	order_index: 7
+	order_index: 11
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: projetar, pilotar e manter aeronaves e veículos terrestres usando física real do Sable."
-				"Regra de ouro: mantenha o centro de massa equilibrado e SEMPRE teste decolagem/pouso em área aberta antes de carregar loot raro!"
-				"Nota de compat: perfil visual usa SSRD + Distant Horizons para enxergar o veículo à distância."
+				"Aqui os veículos têm peso de verdade. Cada bloco soma massa, e o conjunto gira em torno do centro de massa. Projete primeiro o equilíbrio e só depois a decoração."
+				"Os ramos são livres: hélices e estabilidade para voar, rodas para terra firme, montagem e permissões para qualquer projeto. O Contraption Diagram mostra as forças atuando no veículo."
+				"Teste sempre em campo aberto, sem carga valiosa. Um veículo que tomba parado vai tombar pior em movimento."
 			]
 			icon: { id: "aeronautics:propeller_bearing" }
 			id: "7D7CEBC81900559A"
@@ -26,11 +26,11 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Aeronautics + Offroad + Sable"
+			subtitle: "Aeronautics, Offroad e Sable"
 			tasks: [
 				{
 					id: "6F44409AE72BA2C7"
-					title: "[Checklist manual] Entendi os princípios de física Sable antes de montar meu veículo."
+					title: "Entendi os princípios de física Sable antes de montar meu veículo."
 					type: "checkmark"
 				}
 			]
@@ -41,9 +41,9 @@
 		{
 			dependencies: ["7D7CEBC81900559A"]
 			description: [
-				"O que são: wooden_propeller, andesite_propeller e smart_propeller acopladas a um Propeller Bearing."
-				"Como funciona: mais RPM = mais empuxo. Inverta a rotação para frear ou dar ré."
-				"Erro comum: colocar hélices sem simetria — o veículo gira descontrolado ao ligar o motor!"
+				"O Propeller Bearing gira a hélice que você constrói na frente dele. Bastam 2 blocos do tipo vela para funcionar, e hélices com mais velas empurram com mais eficiência."
+				"Distribua o empuxo dos dois lados do centro de massa. Inverter a rotação ou usar a Wrench inverte a força. Olhe a hélice com os óculos para ler o empuxo."
+				"O empuxo cai com a altitude e quando a hélice já corre junto com o ar. Motores de foguete entram bem depois: Steel Engine e Rocket Thruster são da Era VI, o Vector Thruster é da Era VII."
 			]
 			icon: { id: "aeronautics:propeller_bearing" }
 			id: "5D3F247C8E986FEB"
@@ -56,7 +56,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Empuxo horizontal e sustentação"
+			subtitle: "Empuxo na medida da estrutura"
 			tasks: [
 				{
 					id: "73D6E495F619E165"
@@ -69,18 +69,18 @@
 					type: "item"
 				}
 			]
-			title: "Propulsão: Hélices & Propeller Bearing"
-			x: 2.4d
+			title: "Propulsão: Propeller Bearing"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5D3F247C8E986FEB"]
 			description: [
-				"O que é: o Gyroscopic Propeller Bearing estabiliza arfagem e rolagem para facilitar a pilotagem."
-				"Como montar: alinhe o eixo no centro do veículo próximo ao centro de massa."
-				"Dica: segure W para abrir o Ponder e conferir a orientação exata da montagem."
+				"O Gimbal Sensor emite redstone conforme a inclinação. Ele é o passo seguinte ao Gyroscopic Bearing: em vez de só corrigir a hélice, você comanda qualquer peça."
+				"Coloque-o perto do centro de massa e ligue cada lado a um propulsor, queimador ou superfície. Os painéis definem o ângulo do sinal máximo e invertem a direção."
+				"Se a correção piora a queda, o sinal está invertido: ele sai para o lado de baixo por padrão. Balanço que cresce pede resposta mais fraca."
 			]
-			icon: { id: "aeronautics:gyroscopic_propeller_bearing" }
+			icon: { id: "simulated:gimbal_sensor" }
 			id: "5C8674483ED0EEF5"
 			optional: true
 			rewards: [
@@ -91,26 +91,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Equilíbrio automático em voo"
+			subtitle: "O veículo percebe que está tombando"
 			tasks: [
 				{
 					id: "21F0A341D607F6A0"
-					item: { count: 1, id: "aeronautics:gyroscopic_propeller_bearing" }
+					item: { count: 1, id: "simulated:gimbal_sensor" }
 					type: "item"
 				}
 			]
-			title: "Estabilidade: Gyroscopic Bearing"
-			x: 4.8d
+			title: "Sensor de Inclinação (Gimbal Sensor)"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["5C8674483ED0EEF5"]
+			dependencies: ["7D7CEBC81900559A"]
 			description: [
-				"O que é: wheel_mount e pneus (small_tire, tire, large_tire, monstrous_tire) com tração e suspensão reais."
-				"Como montar: use chassis leves, coloque o motor com torque moderado e evite altura excessiva para não capotar."
-				"Dica: ótimo para o Parque Projeto Genesis e transporte entre minas!"
+				"Com quatro rodas no lugar, falta dirigir. O Wheel Mount vira para o lado que recebe redstone e freia com sinal por cima. O Steering Wheel dá um giro preciso, comandado pelo mouse."
+				"Ligue a direção às rodas da frente e o freio às de trás. Large Tires vencem degraus, mas levantam o carro: mantenha motor e carga baixos."
+				"Capotou na curva? Alargue a distância entre as rodas antes de reduzir a potência. Comparador no Steering Wheel lê o ângulo atual e ajuda a ligar a redstone."
 			]
-			icon: { id: "offroad:wheel_mount" }
+			icon: { id: "offroad:large_tire" }
 			id: "41CF5DAB24A7CD1A"
 			optional: true
 			rewards: [
@@ -121,31 +121,30 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Carros, caminhões e safári"
+			subtitle: "Do carrinho reto ao carro que faz curva"
 			tasks: [
 				{
 					id: "2416919DEB2861F7"
-					item: { count: 1, id: "offroad:wheel_mount" }
+					item: { count: 1, id: "offroad:large_tire" }
 					count: 2L
 					type: "item"
 				}
 				{
 					id: "167EFFC696DA3CE9"
-					item: { count: 1, id: "offroad:tire" }
-					count: 2L
+					item: { count: 1, id: "simulated:steering_wheel" }
 					type: "item"
 				}
 			]
-			title: "Offroad · Chassis, Eixos & Pneus"
-			x: 7.2d
-			y: 0.0d
+			title: "Offroad · Direção e Pneus Grandes"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["41CF5DAB24A7CD1A"]
+			dependencies: ["7D7CEBC81900559A"]
 			description: [
-				"Como usar: selecione a área do veículo com Super Glue antes de montar o sublevel físico."
-				"Erro comum: colar acidentalmente um bloco do chão/hangar junto ao veículo — sempre deixe 1 bloco livre de folga!"
-				"Verificação: após montar, dê um toque leve no acelerador e observe se nenhuma peça ficou flutuando."
+				"A cola define o que vira veículo. Ao puxar a alavanca do Physics Assembler, o grupo colado deixa de ser cenário e passa a ter física."
+				"Marque dois cantos com a Super Glue e confira a caixa desenhada. Deixe pelo menos um bloco de folga para o chão e as paredes, ou eles vão junto."
+				"Peça que ficou para trás estava fora da cola. Para desfazer uma área, bata nela com a cola na mão. O Honey Glue serve só para veículos físicos e evita uniões indesejadas."
 			]
 			icon: { id: "create:super_glue" }
 			id: "67C7C2C8ECB00E48"
@@ -158,7 +157,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cole cada bloco corretamente"
+			subtitle: "Cole o veículo, não o hangar"
 			tasks: [
 				{
 					id: "34B87A877296F2AF"
@@ -167,15 +166,15 @@
 				}
 			]
 			title: "Montagem com Super Glue"
-			x: 7.2d
-			y: 1.9d
+			x: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["67C7C2C8ECB00E48"]
 			description: [
-				"Como funciona: Aeronautics: Claims protege seus veículos estacionados ou voando dentro de áreas marcadas."
-				"Em cooperativo: teste com um amigo se ele consegue embarcar e dirigir dentro/fora do seu claim."
-				"Resgate: em mundo com comandos/teste, '/sable info @l' mostra a posição do último veículo montado."
+				"O AeroClaims estende a proteção de terreno aos veículos físicos e respeita as equipes do FTB. Sem isso, um carro parado no hangar ficaria exposto."
+				"Peça a um colega para tentar embarcar, abrir baús e quebrar um bloco, dentro e fora do seu claim. Faça o teste antes de carregar algo de valor."
+				"Perdeu o veículo de vista? Anote as coordenadas ao pousar. Em mundo com comandos liberados, /sable info @l mostra a posição do último veículo."
 			]
 			icon: { id: "create:contraption_controls" }
 			id: "531F5231C5B5F1A0"
@@ -188,24 +187,29 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Permissões em multiplayer"
+			subtitle: "Quem pode subir a bordo"
 			tasks: [
 				{
 					id: "46B8C03E23FCAAA3"
-					title: "[Checklist manual] Verifiquei folga de montagem e permissões de acesso ao veículo."
+					title: "Verifiquei folga de montagem e permissões de acesso ao veículo."
 					type: "checkmark"
 				}
 			]
 			title: "Controle, Claims & Segurança"
-			x: 4.8d
-			y: 1.9d
+			x: 4.0d
+			y: 2.25d
 		}
 		{
-			dependencies: ["531F5231C5B5F1A0"]
+			dependencies: [
+				"5C8674483ED0EEF5"
+				"41CF5DAB24A7CD1A"
+				"531F5231C5B5F1A0"
+			]
+			dependency_requirement: "one_completed"
 			description: [
-				"Roteiro: acelere devagar, faça uma curva ampla, pouse em terreno plano e salve/reabra o jogo."
-				"Verificação: confirme que posição, assento, controle e inventário a bordo permaneceram intactos."
-				"Dica: em fallback sem SSRD, a física continua idêntica caso haja bug visual em distância longa."
+				"Serve carro ou aeronave. Acelere devagar, faça uma curva larga, pare em terreno plano e só então salve e saia do mundo."
+				"Ao voltar, confira posição, assento, controles e baús. Repita com metade da carga que pretende levar e veja se a frenagem mudou."
+				"Se o veículo some de longe, pode ser só o desenho à distância: aproxime-se antes de concluir que ele se perdeu. O perfil fallback ajuda a separar defeito visual de defeito real."
 			]
 			icon: { id: "aeronautics:smart_propeller" }
 			id: "252C07767AC415AD"
@@ -218,17 +222,17 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Decole, curve, pouse e reabra o mundo"
+			subtitle: "Ande, curve, pare e reabra o mundo"
 			tasks: [
 				{
 					id: "572D9DA0CE4B8EDF"
-					title: "[Checklist manual] Completei voo ou viagem Offroad, pousei e conferi persistência após reabrir."
+					title: "Completei voo ou viagem Offroad, pousei e conferi persistência após reabrir."
 					type: "checkmark"
 				}
 			]
-			title: "Voo de Teste & Pouso (Checklist)"
-			x: 2.4d
-			y: 1.9d
+			title: "Teste de Rota (Checklist)"
+			x: 6.0d
+			y: 0.0d
 		}
 	]
 	subtitle: ["Centro de massa, propulsão, controle de voo, pneus Offroad, claims e resgate"]

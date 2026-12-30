@@ -16,6 +16,12 @@ Objetivo: Codex executa em etapas com autonomia para decisões reversíveis, sem
 
 Fases 3–7 podem usar iteração vertical: fazer trecho jogável da primeira era à primeira viagem antes de expandir volume. Não gerar grandes quantidades de quests até catálogo estável; não deixar mundo definitivo depender de mods P2. Se uma tarefa não puder ser realizada localmente, criar script/instrução, registrar lacuna, continuar outras. Priorizar release 0.1 jogável com núcleo e menos conteúdo; crescer até 1.0. Quantidade de mods/quests/estruturas é meta flexível, não obrigação de inflação.
 
+## Fase 18 — Petroquímica, ciência, narrativa e revisão das quests
+Implementada em 29/12/2026, na branch `fase-18`. Especificação: `FASE_18.md`. Estado de cada parte: `docs/phase18-petroleum-science-legacy.md`.
+
+Antes de abrir outra fase, falta a sessão de testes no jogo: boot de cliente e servidor, voo físico, montagem dos schematics, documentos nas arcas, terminal `legado` e uma partida com duas contas.
+
+
 ## Formato de PROGRESS.md
 - Data e fase.
 - Status (planejado/em execução/concluído/bloqueado).

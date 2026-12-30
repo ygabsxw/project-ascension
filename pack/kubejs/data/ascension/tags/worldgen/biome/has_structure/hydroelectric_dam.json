@@ -5,9 +5,21 @@
     "regions_unexplored:cold_river",
     "regions_unexplored:ancient_delta",
     "minecraft:stony_shore",
-    "bloomingnature:cold_river",
-    "bloomingnature:desert_river",
-    "regions_unexplored:muddy_river",
-    "regions_unexplored:tropical_river"
+    {
+      "id": "bloomingnature:cold_river",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:desert_river",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:muddy_river",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:tropical_river",
+      "required": false
+    }
   ]
 }

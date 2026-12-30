@@ -259,6 +259,86 @@
           "weight": 35
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Relatório 047"
+                  },
+                  "author": "Elias Monforte",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Genesis Corporation\\nGEN-047 · Dia 18, Ano 60\\n\\nTransferimos as amostras aquáticas para ABYSS-03. No mesmo dia perdemos o contato com a estação de Atlas que fazia o relé. O contato voltou em seis horas. Os relógios de lá estavam onze minutos atrasados.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Meus animais não mudam perto do conversor. As pessoas mudam: o sangue de quem trabalha com ele tem uma marca que não sei ler.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Levei o achado à Directorate. Pediram a lista de quem não tem a marca. Só os animais.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "GEN-047"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Etiqueta de incubadora"
+                  },
+                  "author": "E. M.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Genesis Corporation\\nGEN-061 · Dia 199, Ano 61\\n\\nA incubadora está limpa e vazia. Pus um bilhete no lugar do ovo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Nossa palavra é a quarta. Escolhi pensando nas mãos da Rosa no portão.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"SEGURAM\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A quinta está com quem voa.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "GEN-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

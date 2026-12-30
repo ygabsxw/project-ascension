@@ -1,0 +1,417 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "legado_nexus"
+	group: "222A9A0B6A2AAF6B"
+	icon: { id: "computercraft:computer_normal" }
+	id: "38BD9CC688C2DA11"
+	order_index: 4
+	quest_links: [
+		{
+			id: "65B7F97A515E7945"
+			linked_quest: "3941589425B9CE22"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 6.6d
+		}
+		{
+			id: "2FB4546B7CB0148A"
+			linked_quest: "5DD8518430652D74"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 6.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"A Nexus ligou todas as instalações em uma rede. A rede caiu, mas cada terminal ficou com a sua cópia."
+				"Esta investigação pode ser feita quase toda na base, com um computador do CC: Tweaked."
+				"Para o original, vá ao centro de dados, em planícies, savanas e desertos."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "70C053A46A8DC1E2"
+			optional: true
+			rewards: [
+				{
+					id: "2CAA4244E1496ECC"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Investigação Nexus"
+			tasks: [
+				{
+					id: "374A79BA04E6DC06"
+					title: "[Confirmação manual] Escolhi por onde começar a investigação Nexus."
+					type: "checkmark"
+				}
+			]
+			title: "Quem guardou tudo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["70C053A46A8DC1E2"]
+			description: [
+				"Os documentos da Nexus abrem pelo código: NEX-007, NEX-016, NEX-024, NEX-032, NEX-045 e NEX-061."
+				"O programa lembra quais códigos aquele computador já abriu e mostra a contagem por organização."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "361F30555BDB5512"
+			optional: true
+			rewards: [
+				{
+					id: "13CEF9D39C617F22"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Outra entrada · Nexus"
+			tasks: [
+				{
+					id: "45562DDF0C4B98F8"
+					title: "[Confirmação manual] Li no terminal os documentos desta investigação."
+					type: "checkmark"
+				}
+			]
+			title: "Tudo sem sair da base"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["70C053A46A8DC1E2"]
+			description: [
+				"Um resumo de rede sem fio que continua correto: quanto mais alto o modem, maior o alcance."
+				"Está em escritórios, escolas, salas de rádio e no centro de dados. Pode ser copiado."
+				"O guia cita o comando legado. Digite em qualquer computador."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "69BEE774BE61B920"
+			optional: true
+			rewards: [
+				{
+					id: "40BB469F8610E32C"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "NEX-007"
+			tasks: [
+				{
+					id: "27686B2BEF19B841"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "NEX-007" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Rede: guia do técnico"
+					type: "item"
+				}
+			]
+			title: "Guia do técnico"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["69BEE774BE61B920"]
+			description: [
+				"No terminal, digite label set arquivo. O nome aparece no item e o computador guarda os arquivos quando é retirado."
+				"Sem nome e sem energia não há problema: o CC não gasta FE. Sem nome, porém, você confunde um computador com outro."
+				"Dois computadores com modem já conversam por rednet. Abra o modem com rednet.open e o lado dele."
+			]
+			icon: { id: "computercraft:wireless_modem_normal" }
+			id: "36A92D9A42358DB2"
+			optional: true
+			rewards: [
+				{
+					id: "3812FE45F7BE6BDF"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Primeiro passo da rede"
+			tasks: [
+				{
+					id: "2BF98C20FC7BEA39"
+					item: { count: 1, id: "computercraft:wireless_modem_normal" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "17CA0C0A99338AC0"
+					title: "[Confirmação manual] Dei nome a um computador com label set."
+					type: "checkmark"
+				}
+			]
+			title: "Dar nome às máquinas"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"69BEE774BE61B920"
+				"7BA92A3FD3A14F9B"
+				"698483D856C3EBA4"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A criadora de ARCA explica o que o sistema faz. Decepciona quem esperava uma máquina pensante."
+				"Procure no centro de dados, em escritórios e na administração da cidade."
+				"O requisito extra no meio do texto é a parte que importa."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "38645E28F2CA3ABC"
+			optional: true
+			rewards: [
+				{
+					id: "2FAACB4052A5CBE1"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "NEX-016"
+			tasks: [
+				{
+					id: "1B333C79EDBF4075"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "NEX-016" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "ARCA: pedido de compra"
+					type: "item"
+				}
+			]
+			title: "Pedido de compra"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"38645E28F2CA3ABC"
+				"12F372A3872A7082"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Uma saída automática de estoque com um item que ninguém vende."
+				"Está no centro de dados, no cofre da cidade, no arquivo do complexo subterrâneo e no relé orbital."
+				"A fonte do dado é uma base submarina. A Abyssal tem o outro lado desta linha."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "116D30B91B3C47E3"
+			optional: true
+			rewards: [
+				{
+					id: "261022ABFFB0B1E4"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "NEX-024"
+			tasks: [
+				{
+					id: "15E66AC6E887EF8E"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "NEX-024" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Previsão 24"
+					type: "item"
+				}
+			]
+			title: "Previsão 24"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"38645E28F2CA3ABC"
+				"7836B733ADBA0555"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A primeira tela é simulação narrativa: catorze dias de usinas, estoques e um som. Não mede nada do seu mundo."
+				"A segunda é real: número do computador, hora do mundo, espaço livre e periféricos ligados."
+				"Compare a queda das usinas com a ordem de desligamento da Helios."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "3C00BE2E7D131CD0"
+			optional: true
+			rewards: [
+				{
+					id: "53E756FE53F9CA8D"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Terminal: legado telemetria"
+			tasks: [
+				{
+					id: "2AEB527B311945BE"
+					title: "[Confirmação manual] Li a telemetria histórica e os dados reais do computador."
+					type: "checkmark"
+				}
+			]
+			title: "Últimos dias em números"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"116D30B91B3C47E3"
+				"3C00BE2E7D131CD0"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Uma instrução de campo pede que nenhuma unidade dependa da central. É por isso que o comando ainda funciona."
+				"Está na colônia lunar, em Marte, no centro de dados e no complexo de pesquisa."
+				"A última linha fala de uma frase. Ainda não é a hora dela."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "30B3595613953CE1"
+			optional: true
+			rewards: [
+				{
+					id: "5EF2B78C388278C6"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "NEX-032"
+			tasks: [
+				{
+					id: "20D5F762622490E3"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "NEX-032" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Terminais da colônia"
+					type: "item"
+				}
+			]
+			title: "Terminais da colônia"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"116D30B91B3C47E3"
+				"30B3595613953CE1"
+				"361F30555BDB5512"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O papel que dá a ordem das sete casas. Sem ele, a frase vira um quebra-cabeça de tentativa e erro."
+				"Procure no centro de dados, no despacho e no arquivo do complexo subterrâneo."
+				"Anote a ordem na sala de arquivo, ao lado das palavras."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "7E04A2A4DE15470C"
+			optional: true
+			rewards: [
+				{
+					id: "578289ED64429C7F"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "NEX-045"
+			tasks: [
+				{
+					id: "4426DA6A9E0DBCFB"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "NEX-045" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Teste de sincronia"
+					type: "item"
+				}
+			]
+			title: "Teste de sincronia"
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"7E04A2A4DE15470C"
+				"361F30555BDB5512"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Três linhas de comentário e a palavra da Nexus. Quem programa reconhece o tom."
+				"Está no centro de dados, em escritórios, no despacho subterrâneo e na administração da cidade."
+				"A palavra seguinte está longe de qualquer fio."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "39AB604C6E9D16D5"
+			optional: true
+			rewards: [
+				{
+					id: "6AC1BCA5C7B9B035"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "NEX-061"
+			tasks: [
+				{
+					id: "146B64C7556582FF"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "NEX-061" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Comentário no código"
+					type: "item"
+				}
+			]
+			title: "Comentário no código"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["36A92D9A42358DB2"]
+			description: [
+				"Ligue um monitor a um computador e mostre recados da equipe. Os comandos são peripheral.find(\"monitor\") e monitor.write."
+				"Salve o programa como startup.lua para ele abrir sozinho depois de reiniciar."
+				"Quem jogar depois de você agradece uma lista do que está ligado e de como desligar."
+			]
+			icon: { id: "computercraft:monitor_normal" }
+			id: "28CCB983344A72CB"
+			optional: true
+			rewards: [
+				{
+					id: "4C46CB2AF6ED9F2E"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "1F3302881F5F8122"
+					item: { count: 2, id: "computercraft:disk" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aplicação da investigação"
+			tasks: [
+				{
+					id: "2A7824F41D5FC77B"
+					item: { count: 1, id: "computercraft:monitor_normal" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "5F01355037487264"
+					title: "[Confirmação manual] Meu painel mostra um recado depois de reiniciar."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: painel de recados"
+			x: 6.0d
+			y: 4.5d
+		}
+	]
+	subtitle: ["Terminais, previsões e a ordem das casas"]
+	title: "O Legado · Nexus"
+}

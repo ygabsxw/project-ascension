@@ -1,0 +1,832 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_genesis_laboratorio"
+	group: "7D959BB4AA9FF2D9"
+	icon: { id: "jurassicreborn:egg_processor" }
+	id: "2334931ED8BFD8BC"
+	order_index: 3
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["7EA8CDD2F79A765E"]
+			description: [
+				"Plaster and Bandage leva papel, pó de gesso e lã branca e rende nove. Este pack também tem uma receita com farinha de osso e argila, que rende oito."
+				"Use no bloco de fóssil antes de quebrar. O bloco sai embrulhado e pronto para o laboratório."
+				"Pincel, tocha e uma mochila vazia completam o kit. Espaço falta mais rápido do que parece."
+			]
+			icon: { id: "jurassicreborn:plaster_and_bandage" }
+			id: "1353453F90C3CED7"
+			optional: true
+			rewards: [
+				{
+					id: "3C1B7C34CA742ECC"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "43E76F43B426A372"
+					item: { count: 16, id: "minecraft:paper" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Gesso, papel e lã"
+			tasks: [
+				{
+					id: "2734AA5620255657"
+					advancement: "jurassicreborn:jurassicreborn/plaster"
+					criterion: ""
+					title: "Fabrique gesso e bandagem"
+					type: "advancement"
+				}
+			]
+			title: "Kit de campo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7EA8CDD2F79A765E"]
+			description: [
+				"As minas de âmbar abandonadas juntam vários veios em um lugar só. Leve Fortune para o minério e Silk Touch para guardar blocos."
+				"Âmbar com mosquito serve para animais. Âmbar com pulgão serve para plantas."
+				"Marque a mina no mapa. Ela rende várias visitas."
+			]
+			icon: { id: "jurassicreborn:amber_mosquito" }
+			id: "2DFA12D5A3EAA89E"
+			optional: true
+			rewards: [
+				{
+					id: "61720ED22496D02D"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "25999784EAF4BB7C"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Trilhos, tochas e mosquitos"
+			tasks: [
+				{
+					id: "444A269EA23A4EAF"
+					structure: "jurassicreborn:amber_mine"
+					title: "Encontre uma mina de âmbar"
+					type: "structure"
+				}
+				{
+					id: "774AC214A6758E83"
+					item: { count: 1, id: "jurassicreborn:amber_aphid" }
+					type: "item"
+				}
+			]
+			title: "Mina de âmbar"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1353453F90C3CED7"]
+			description: [
+				"Sítios no deserto têm fósseis terrestres expostos. Os do gelo guardam animais congelados, e tecido congelado também vai direto para o digitalizador."
+				"Procure rochas e estacas fora do lugar, em vez de cavar às cegas."
+				"Leve comida e abrigo: os dois biomas castigam quem fica até de noite."
+			]
+			icon: { id: "minecraft:brush" }
+			id: "207A9E5A80684DD6"
+			optional: true
+			rewards: [
+				{
+					id: "2905ECE55F1A2A3A"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1C8DA204EB4EBEF6"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Dois sítios, duas coleções"
+			tasks: [
+				{
+					id: "203A0F200A4CE4CD"
+					structure: "jurassicreborn:desert_digsite"
+					title: "Encontre o sítio do deserto"
+					type: "structure"
+				}
+				{
+					id: "49224FC7DD84F851"
+					structure: "jurassicreborn:ice_fossil_digsite"
+					title: "Encontre o sítio do gelo"
+					type: "structure"
+				}
+			]
+			title: "Areia e gelo"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1742FB60DEE4567D"
+				"1D44F722729900D8"
+			]
+			description: [
+				"Quando a biblioteca chegar a 100%, escolha a espécie na parte de baixo do DNA Processor e coloque enzima e frascos."
+				"A falha gasta os materiais, mas não apaga a biblioteca. Você pode tentar de novo quantas vezes quiser."
+				"Leve o frasco direto para o DNA Storage. Deixe os dois aparelhos lado a lado."
+			]
+			icon: { id: "jurassicreborn:empty_vial" }
+			id: "2704C8A689283C29"
+			optional: true
+			rewards: [
+				{
+					id: "125BE694E1261181"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "549802D2811A9B0E"
+					item: { count: 8, id: "minecraft:slime_ball" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Cem por cento em vidro"
+			tasks: [
+				{
+					id: "589EA9FDC4DA2715"
+					advancement: "jurassicreborn:jurassicreborn/dna"
+					criterion: ""
+					title: "Obtenha um frasco de DNA"
+					type: "advancement"
+				}
+			]
+			title: "Primeiro frasco viável"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2704C8A689283C29"]
+			description: [
+				"A versão avançada falha em 25% das vezes e entrega dois frascos por ciclo. A comum falha em 50% e entrega um."
+				"Uma enzima comum, pó de blaze e glowstone rendem duas avançadas."
+				"Use a comum em espécies fáceis de repetir e guarde a avançada para material raro."
+			]
+			icon: { id: "jurassicreborn:advanced_enzyme" }
+			id: "60CD401354E04FF9"
+			optional: true
+			rewards: [
+				{
+					id: "359BF68D009BFB34"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "16058219AD52356B"
+					item: { count: 4, id: "minecraft:blaze_powder" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Menos falha, mais rápido"
+			tasks: [
+				{
+					id: "4F8388B1CCED5ED4"
+					item: { count: 1, id: "jurassicreborn:advanced_enzyme" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Enzima avançada"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"745A0388CC5577CD"
+				"2704C8A689283C29"
+			]
+			description: [
+				"Coloque frasco, seringa e ovo de galinha no Egg Processor. O ovo sai com a espécie na descrição."
+				"Confira os três espaços antes: com o ovo de galinha faltando, a máquina espera uma planta."
+				"Leve o ovo para a incubadora só quando o recinto estiver pronto."
+			]
+			icon: { id: "minecraft:egg" }
+			id: "7DD60B7E849DD608"
+			optional: true
+			rewards: [
+				{
+					id: "448E7E4F61E3E2B5"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2D38CD671DD0DF09"
+					item: { count: 16, id: "minecraft:egg" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ainda sem nome"
+			tasks: [
+				{
+					id: "18FB81D28C3BF83A"
+					advancement: "jurassicreborn:jurassicreborn/dino_egg"
+					criterion: ""
+					title: "Obtenha um ovo de dinossauro"
+					type: "advancement"
+				}
+			]
+			title: "Um ovo de verdade"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"7DD60B7E849DD608"
+				"230D160C6371C76C"
+			]
+			description: [
+				"O Compsognathus tem o tamanho de um peru. É um bom teste de incubadora, porque o recinto pode ser pequeno."
+				"Ele é carnívoro e anda em grupo. Sozinho é engraçado; em bando, nem tanto."
+				"Dê carne em porções pequenas e feche as frestas do cercado."
+			]
+			icon: { id: "minecraft:chicken" }
+			id: "2E0AD79DB920856B"
+			optional: true
+			rewards: [
+				{
+					id: "418037738B893392"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "117CAD749E6AF348"
+					item: { count: 16, id: "minecraft:chicken" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Compsognathus"
+			tasks: [
+				{
+					id: "28387BC02BEF6FE9"
+					advancement: "jurassicreborn:jurassicreborn/compsognathus_hatched_egg"
+					criterion: ""
+					title: "Choque um Compsognathus"
+					type: "advancement"
+				}
+			]
+			title: "Pequeno e curioso"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"7DD60B7E849DD608"
+				"230D160C6371C76C"
+			]
+			description: [
+				"O Parasaurolophus come plantas e convive bem com outros herbívoros. É o primeiro animal grande que vale a pena manter."
+				"Reserve um pasto com água e sombra. Dois ou três já parecem uma manada."
+				"Fique atento ao portão na hora da comida: eles chegam todos juntos."
+			]
+			icon: { id: "minecraft:hay_block" }
+			id: "75BB94B8CD258B62"
+			optional: true
+			rewards: [
+				{
+					id: "309740D6B9CE0B42"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "1DE8C4D693F25DEA"
+					item: { count: 16, id: "minecraft:hay_block" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Parasaurolophus"
+			tasks: [
+				{
+					id: "6731C32AE01938C8"
+					advancement: "jurassicreborn:jurassicreborn/parasaurolophus_hatched_egg"
+					criterion: ""
+					title: "Choque um Parasaurolophus"
+					type: "advancement"
+				}
+			]
+			title: "Vizinho pacífico"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["75BB94B8CD258B62"]
+			description: [
+				"Um saurópode adulto precisa de espaço para virar o corpo. Faça o recinto três vezes maior do que parece necessário."
+				"A Food Crate de saurópodes usa fardos de feno e concentra a comida que ele exige."
+				"Portas altas são parte do projeto. Reformar com o animal dentro é muito pior."
+			]
+			icon: { id: "jurassicreborn:food_crate_sauropod" }
+			id: "2C2F4E571467F2CC"
+			optional: true
+			rewards: [
+				{
+					id: "34602D55E3EB5FFD"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "344A790F2E09696B"
+					item: { count: 32, id: "minecraft:hay_block" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Brachiosaurus"
+			tasks: [
+				{
+					id: "7FE434CEA84C4B86"
+					advancement: "jurassicreborn:jurassicreborn/brachiosaurus_hatched_egg"
+					criterion: ""
+					title: "Choque um Brachiosaurus"
+					type: "advancement"
+				}
+				{
+					id: "1577B30985E819C2"
+					item: { count: 1, id: "jurassicreborn:food_crate_sauropod" }
+					type: "item"
+				}
+			]
+			title: "Pescoço acima das árvores"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"2E0AD79DB920856B"
+				"1F83DE0D339A8A6F"
+			]
+			description: [
+				"Rápido, atento e difícil de manter. O Velociraptor testa cada canto da cerca, então use pelo menos o nível médio de segurança."
+				"Nunca entre sozinho. Tenha dardos carregados e alguém no portão de fora."
+				"Visite um Raptor Paddock abandonado e procure por onde os antigos saíram."
+			]
+			icon: { id: "jurassicreborn:dart_gun" }
+			id: "67831E79353972F3"
+			optional: true
+			rewards: [
+				{
+					id: "4742674D53BD4A02"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "68D0ADE37A691D57"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Velociraptor"
+			tasks: [
+				{
+					id: "263B07D1CDDC57A4"
+					advancement: "jurassicreborn:jurassicreborn/velociraptor_hatched_egg"
+					criterion: ""
+					title: "Choque um Velociraptor"
+					type: "advancement"
+				}
+				{
+					id: "248F95DCD65BEF2C"
+					structure: "jurassicreborn:raptor_paddock"
+					title: "Visite um recinto de raptores"
+					type: "structure"
+				}
+			]
+			title: "Caçador esperto"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"67831E79353972F3"
+				"7DC905E9673EA11D"
+			]
+			description: [
+				"Não incube este ovo por impulso. Prepare cerca de alta segurança, comedouro cheio de carne e duas portas em sequência."
+				"Deixe-o longe do público e dos herbívoros. O barulho sozinho já muda o comportamento do parque."
+				"Tenha um plano escrito para fuga: quem fecha o quê e onde todos se encontram."
+			]
+			icon: { id: "jurassicreborn:food_crate_carnivore" }
+			id: "5D872B5C13B84444"
+			optional: true
+			rewards: [
+				{
+					id: "1BA7550BF9D8F487"
+					xp: 500
+					type: "xp"
+				}
+				{
+					id: "62A758F9D24A0153"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+				{
+					id: "2218065AA5BC9436"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Tyrannosaurus"
+			tasks: [
+				{
+					id: "1E39B2305AFA2ACE"
+					advancement: "jurassicreborn:jurassicreborn/tyrannosaurus_hatched_egg"
+					criterion: ""
+					title: "Choque um Tyrannosaurus"
+					type: "advancement"
+				}
+			]
+			title: "Rei em cativeiro"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["745A0388CC5577CD"]
+			description: [
+				"Mamíferos, anfíbios e peixes crescem no Cultivator. Ele pede água, o embrião e quatro nutrientes: lipídios, minerais, vitaminas e proximatos."
+				"Coloque comida variada para encher as quatro barras. Só carne enche uma e deixa as outras vazias."
+				"Cada cor de Cultivator é apenas decoração. Escolha a que combina com o laboratório."
+			]
+			icon: { id: "jurassicreborn:cultivator_white" }
+			id: "114EEA32F6B1DF89"
+			optional: true
+			rewards: [
+				{
+					id: "17959F908FE9C55C"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "5DD6BCF8E0F773C5"
+					item: { count: 16, id: "minecraft:glass" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Cultivator para quem não bota ovo"
+			tasks: [
+				{
+					id: "22D8F36E258318A3"
+					item: { count: 1, id: "jurassicreborn:cultivator_white" }
+					type: "item"
+				}
+			]
+			title: "Tanque de gestação"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"114EEA32F6B1DF89"
+				"3845409A177DF7F2"
+			]
+			description: [
+				"O Celacanto é um peixe que todos davam por extinto. É um primeiro morador tranquilo para a lagoa."
+				"Transfira com a Aquatic Cage para não perder o animal fora d'água."
+				"Confira a dieta no Field Guide e não misture com peixes que você queira manter."
+			]
+			icon: { id: "minecraft:cod_bucket" }
+			id: "2C6DA29A88381CE6"
+			optional: true
+			rewards: [
+				{
+					id: "5B38B38EEC644158"
+					xp: 180
+					type: "xp"
+				}
+				{
+					id: "5BDE37F6D8607682"
+					item: { count: 16, id: "minecraft:cod" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Celacanto"
+			tasks: [
+				{
+					id: "3BD7FE65FB4061B1"
+					advancement: "jurassicreborn:jurassicreborn/coelacanth_hatched_egg"
+					criterion: ""
+					title: "Gere um Celacanto"
+					type: "advancement"
+				}
+			]
+			title: "Fóssil vivo"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["2C6DA29A88381CE6"]
+			description: [
+				"O Mosasaurus ocupa o tanque inteiro. Pense em profundidade, não em largura, e mantenha a borda alta."
+				"Esvazie a lagoa de outros moradores antes. Ele não divide."
+				"Uma arquibancada de vidro grosso, a certa distância, rende a melhor visita do parque."
+			]
+			icon: { id: "jurassicreborn:food_crate_aquatic" }
+			id: "765B53CD9F14C24F"
+			optional: true
+			rewards: [
+				{
+					id: "2282853E86104E20"
+					xp: 400
+					type: "xp"
+				}
+				{
+					id: "65B67619A47510C2"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Mosasaurus"
+			tasks: [
+				{
+					id: "68154AEA79AAF101"
+					advancement: "jurassicreborn:jurassicreborn/mosasaurus_hatched_egg"
+					criterion: ""
+					title: "Gere um Mosasaurus"
+					type: "advancement"
+				}
+			]
+			title: "Dono da lagoa"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["1742FB60DEE4567D"]
+			description: [
+				"O DNA Assembler tem dois modos. O combinador junta discos parciais da mesma espécie; o hibridizador cria espécies que nunca existiram."
+				"Um híbrido exige os discos dos parentes certos. Comece pela espécie que você já tem completa."
+				"Não é um passo obrigatório. É o que alguém faria por curiosidade, e a história do Genesis mostra onde isso termina."
+			]
+			icon: { id: "jurassicreborn:dna_assembler" }
+			id: "701A63FBE93BE81C"
+			optional: true
+			rewards: [
+				{
+					id: "477983D978CA5F89"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "6965188CE054B87D"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "DNA Assembler"
+			tasks: [
+				{
+					id: "24C1086E5164764C"
+					item: { count: 1, id: "jurassicreborn:dna_assembler" }
+					type: "item"
+				}
+			]
+			title: "Mistura de genomas"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"701A63FBE93BE81C"
+				"5D872B5C13B84444"
+			]
+			description: [
+				"Escolha um híbrido, junte os discos e siga o mesmo caminho de frasco, ovo e incubadora."
+				"Trate o animal como predador grande até ter certeza do contrário. Ele não tem comportamento conhecido."
+				"Registre o que você viu. Quem vier depois vai agradecer."
+			]
+			icon: { id: "jurassicreborn:storage_disc" }
+			id: "2DF6590EB8F71D54"
+			optional: true
+			rewards: [
+				{
+					id: "4CCA71528E69D532"
+					xp: 600
+					type: "xp"
+				}
+				{
+					id: "210C3C1BC37F9D22"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+				{
+					id: "198A28471C139FB8"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "O primeiro híbrido"
+			tasks: [
+				{
+					id: "733F7683394D7E56"
+					advancement: "jurassicreborn:jurassicreborn/hybrids_dino_egg"
+					criterion: ""
+					title: "Choque um híbrido"
+					type: "advancement"
+				}
+			]
+			title: "Algo novo"
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6D942454B5BBA201"]
+			description: [
+				"O Unusual Prehistory esconde fósseis em leitos na planície e em encostas. Use o pincel nos blocos de Fossil Bed, sem quebrar."
+				"Na planície aparece o Runner Fossil. Nas encostas aparecem o Spiral e, nos leitos mais raros, o Gargantuan."
+				"Leitos raros demoram mais para achar. Limpe o sítio inteiro antes de ir embora."
+			]
+			icon: { id: "unusual_prehistory:runner_fossil" }
+			id: "5F15FF979684386A"
+			optional: true
+			rewards: [
+				{
+					id: "44D0C167D6652CF4"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2CEA39749FF0CFC2"
+					item: { count: 1, id: "minecraft:brush" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Outro mod, outro pincel"
+			tasks: [
+				{
+					id: "1AD5E86B36F3A2D9"
+					structure: "unusual_prehistory:plains_fossil"
+					title: "Encontre um leito na planície"
+					type: "structure"
+				}
+				{
+					id: "587B00A169F87438"
+					item: { count: 1, id: "unusual_prehistory:runner_fossil" }
+					type: "item"
+				}
+			]
+			title: "Leito fossilizado"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["5F15FF979684386A"]
+			description: [
+				"O Transmogrifier não tem receita. Ele está dentro dos laboratórios abandonados: quebre com cuidado e leve para casa."
+				"Os baús do lugar trazem leite, slime, açúcar e carne podre: tudo que o Organic Ooze pede."
+				"A pressa de quem saiu é visível. Olhe as mesas antes de recolher tudo."
+			]
+			icon: { id: "unusual_prehistory:transmogrifier" }
+			id: "3CE2E6F4E7F0C6AF"
+			optional: true
+			rewards: [
+				{
+					id: "3C27AAA727A7F9AB"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "35302438CAC95DD7"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "A máquina que ninguém sabe montar"
+			tasks: [
+				{
+					id: "4087CDE9F75C18E5"
+					structure: "unusual_prehistory:abandoned_lab"
+					title: "Encontre o laboratório"
+					type: "structure"
+				}
+				{
+					id: "479DEB338469C8D8"
+					item: { count: 1, id: "unusual_prehistory:transmogrifier" }
+					type: "item"
+				}
+			]
+			title: "Laboratório abandonado"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["3CE2E6F4E7F0C6AF"]
+			description: [
+				"O Organic Ooze é cozido na Cooking Pot do Farmer's Delight com slime, carne podre, açúcar e leite. Cada panela rende dois e alimenta o Transmogrifier."
+				"O Runner Fossil vira um ovo de Dromaeosaurus em um minuto. Não há discos nem frascos nesta rota."
+				"Coloque o ovo em lugar protegido. Ele fica no mundo como bloco até chocar."
+			]
+			icon: { id: "unusual_prehistory:organic_ooze" }
+			id: "11777CF552DF905D"
+			optional: true
+			rewards: [
+				{
+					id: "4BA4F468ABAFBF44"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "40859F9DCCF327F1"
+					item: { count: 1, id: "minecraft:milk_bucket" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Do fóssil ao ovo em um minuto"
+			tasks: [
+				{
+					id: "4A66B4F6C4C6B647"
+					item: { count: 1, id: "unusual_prehistory:organic_ooze" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "2D98D7F87D60C6BC"
+					item: { count: 1, id: "unusual_prehistory:dromaeosaurus_egg" }
+					type: "item"
+				}
+			]
+			title: "Gosma orgânica"
+			x: 4.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["3CE2E6F4E7F0C6AF"]
+			description: [
+				"O Spiral Fossil rende dois ovos de amonite. O Gargantuan Fossil vira ovas de Leedsichthys e leva três minutos."
+				"Amonites cabem em um balde e ficam bem em aquário pequeno. O Leedsichthys é um peixe enorme: só na lagoa."
+				"Procure nas encostas, porque os dois fósseis vêm de lá."
+			]
+			icon: { id: "unusual_prehistory:ammonite_eggs" }
+			id: "4D049D229A69C85B"
+			optional: true
+			rewards: [
+				{
+					id: "7D9923301BDA63E0"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "41CC70DC063EC3D1"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Amonites e Leedsichthys"
+			tasks: [
+				{
+					id: "1C50C1B3268813A0"
+					structure: "unusual_prehistory:cliff_fossil"
+					title: "Encontre um fóssil de encosta"
+					type: "structure"
+				}
+				{
+					id: "2CFB02978ACC1E02"
+					item: { count: 1, id: "unusual_prehistory:ammonite_eggs" }
+					type: "item"
+				}
+				{
+					id: "5CDDC98204750424"
+					item: { count: 1, id: "unusual_prehistory:leedsichthys_roe" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Espiral e gigante"
+			x: 4.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["Frascos, ovos, tanques e uma segunda rota de fósseis"]
+	title: "Projeto Genesis · Espécies e laboratório"
+}

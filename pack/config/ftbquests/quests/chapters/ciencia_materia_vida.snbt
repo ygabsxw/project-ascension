@@ -1,0 +1,899 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ciencia_materia_vida"
+	group: "13542239B7A252E7"
+	icon: { id: "minecraft:brewing_stand" }
+	id: "3BAEA9D832B938CF"
+	order_index: 1
+	quest_links: [
+		{
+			id: "21AF88519DD292CF"
+			linked_quest: "1ECD7D20B9828482"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 23.1d
+		}
+		{
+			id: "563D0FC93AB27E79"
+			linked_quest: "4200D5B841EDC6AD"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 23.1d
+		}
+		{
+			id: "79DFE4734941D50B"
+			linked_quest: "7EA8CDD2F79A765E"
+			shape: "hexagon"
+			size: 1.25d
+			x: 4.0d
+			y: 23.1d
+		}
+		{
+			id: "4265C326390C9418"
+			linked_quest: "40B31C0F50BA47C7"
+			shape: "hexagon"
+			size: 1.25d
+			x: 6.0d
+			y: 23.1d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"Uma reação junta ingredientes na ordem certa e com a condição certa. O suporte de poções ensina isso cedo: base, fungo e só depois o ingrediente que dá o efeito."
+				"Anote o que entra e o que sai. A mesma ideia vale para tanques, bacias e reatores químicos, que só trocam o frasco por fluido."
+				"Benefício: ascension_chemistry_lab traz bancadas com bacias, tanque e tubo de serviço para uma linha pequena."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "4ABA7BA7EA1D9178"
+			optional: true
+			rewards: [
+				{
+					id: "2CB85603648FFCD0"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "21A635BA18BDDE7A"
+					item: { count: 8, id: "minecraft:glass_bottle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Misturar com método"
+			tasks: [
+				{
+					id: "53B4373ADC2896B6"
+					advancement: "minecraft:nether/brew_potion"
+					criterion: ""
+					title: "Prepare uma poção"
+					type: "advancement"
+				}
+			]
+			title: "A Primeira Reação"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1ECD7D20B9828482"
+				"55CCD1B05FA82C3D"
+				"537B74B9CBE8BC93"
+				"1D193D909C991066"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Destilar é separar líquidos pelo ponto de fervura. O petróleo entra como uma mistura e sai em frações: as leves por cima, as pesadas embaixo."
+				"Diesel Generators, TFMG, PneumaticCraft, Modern Industrialization e Oritech fazem isso com máquinas e rendimentos diferentes. Basta conhecer uma delas."
+				"Dê destino a todas as saídas. Uma fração sem tanque livre pode parar a torre inteira."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "313C35CB74526117"
+			optional: true
+			rewards: [
+				{
+					id: "6C8839F2908638F0"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2FED8E2BD9C9B084"
+					item: { count: 2, id: "minecraft:bucket" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Destilação"
+			tasks: [
+				{
+					id: "3373C4DE7E64DC4B"
+					title: "[Confirmação manual] Operei uma destilação com destino para todas as saídas"
+					type: "checkmark"
+				}
+			]
+			title: "Separar uma Mistura"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["51C3F3DE2A9C2DE7"]
+			description: [
+				"A eletricidade separa a água em hidrogênio e oxigênio. No Mekanism, o Electrolytic Separator faz isso e entrega cada gás por um lado."
+				"O hidrogênio move geradores e reações; o oxigênio entra no processamento de minério. Guarde cada um no próprio tanque químico."
+				"Se um dos tanques encher, a máquina para. Marque o gás que sobra para descarte no próprio separador."
+			]
+			icon: { id: "mekanism:basic_chemical_tank" }
+			id: "659C6B2235D59700"
+			optional: true
+			rewards: [
+				{
+					id: "5A74E780F59171E4"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "7A73D86061BB73CA"
+					item: { count: 8, id: "mekanism:basic_pressurized_tube" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Eletrólise"
+			tasks: [
+				{
+					id: "61601BDF4BE0E212"
+					item: { count: 1, id: "mekanism:basic_chemical_tank" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "43553B099AB8C0E9"
+					title: "[Confirmação manual] Produzi hidrogênio e oxigênio ao mesmo tempo"
+					type: "checkmark"
+				}
+			]
+			title: "Quebrar a Água"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4ABA7BA7EA1D9178"]
+			description: [
+				"Micro-organismos transformam açúcar em álcool. No Diesel Generators, uma bacia com tampa e farinha de osso converte açúcar, maçã ou batata em etanol."
+				"O etanol move motores e entra no biodiesel do Immersive Engineering. É uma rota sem petróleo, com horta no lugar de poço."
+				"Se a bacia não começar, confira a tampa e o espaço para o líquido. Para volume maior, use o Bulk Fermenter."
+			]
+			icon: { id: "createdieselgenerators:ethanol_bucket" }
+			id: "146C4140F2E999F8"
+			optional: true
+			rewards: [
+				{
+					id: "37F3FAB336FF596D"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "14283FB0C4D33FCE"
+					item: { count: 16, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Energia que veio da planta"
+			tasks: [
+				{
+					id: "1635B9C3521D6F55"
+					item: { count: 1, id: "createdieselgenerators:ethanol_bucket" }
+					type: "item"
+				}
+			]
+			title: "Fermentação"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146C4140F2E999F8"]
+			description: [
+				"Plástico é uma cadeia repetida de moléculas pequenas. A resina é o meio do caminho: derretida no forno, vira chapa."
+				"Benefício: o pack aceita etanol de planta com areia numa bacia aquecida para fazer Polymer Resin. As rotas de biodiesel e nafta do Oritech rendem mais por balde e continuam iguais."
+				"Para tirar mais chapas de cada resina, processe na centrífuga com água em vez do forno."
+			]
+			icon: { id: "oritech:polymer_resin" }
+			id: "14833868BD6BBB5F"
+			optional: true
+			rewards: [
+				{
+					id: "1E66C0A5C99A479C"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1F650F1F8593EFCA"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Polímeros"
+			tasks: [
+				{
+					id: "72688E961409B298"
+					item: { count: 1, id: "oritech:polymer_resin" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Cadeias Longas"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4ABA7BA7EA1D9178"]
+			description: [
+				"O silício conduz só quando mandado. Por isso ele aparece em processadores, sensores e painéis de quase todos os mods de tecnologia."
+				"Benefício: com silício, vidro, redstone e placa de ferro você monta dois Electron Tubes. A rota do quartzo rosa continua válida e gasta mais redstone."
+				"O silício vem do pó de quartzo certus no forno; outros mods têm rotas próprias, e as receitas aceitam qualquer um deles."
+			]
+			icon: { id: "ae2:silicon" }
+			id: "5FF6052D57CB4385"
+			optional: true
+			rewards: [
+				{
+					id: "7F274F32B9D56E9B"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "25C57BA5A3E21896"
+					item: { count: 12, id: "minecraft:quartz" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Controlar elétrons"
+			tasks: [
+				{
+					id: "207AFAFCEAFEC6B1"
+					item: { count: 1, id: "ae2:silicon" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "7D57226848477880"
+					item: { count: 1, id: "create:electron_tube" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Semicondutores"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Aço é ferro com um pouco de carbono. Ele aguenta mais que o ferro e abre a porta para quase toda a indústria pesada."
+				"Alto-forno, forno elétrico e fundição fazem o mesmo lingote por caminhos diferentes. Escolha pelo combustível que sobra na sua base."
+				"O pack unifica os lingotes de aço: o de um mod serve na receita do outro."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "55387F11D3974F8A"
+			optional: true
+			rewards: [
+				{
+					id: "4F39ADAEB91FF466"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "10B076AD6A17E1E0"
+					item: { count: 16, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Aço"
+			tasks: [
+				{
+					id: "1DDA4341C5C30911"
+					advancement: "immersiveengineering:main/make_steel"
+					criterion: ""
+					title: "Produza um lingote de aço"
+					type: "advancement"
+				}
+			]
+			title: "Ferro com Medida de Carbono"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"55387F11D3974F8A"
+				"2286FC5A57E3B927"
+			]
+			description: [
+				"A Sturdy Sheet junta a dureza da obsidiana com um processo que não a deixa rachar. Ela vira Train Casing, tanque portátil e peça de propulsor."
+				"Benefício: uma placa de aço e pó de obsidiana numa bacia aquecida, sob a prensa, fazem uma chapa. A montagem com lava continua e não gasta aço."
+				"Use a nova rota quando o aço já sobra e a lava é o gargalo. A atividade pede um Small Fueling Tank, que leva essa chapa."
+			]
+			icon: { id: "create_sa:small_fueling_tank" }
+			id: "2A391123AA14B288"
+			optional: true
+			rewards: [
+				{
+					id: "7C54CD45497D74B9"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "300C4251EE194E22"
+					item: { count: 8, id: "minecraft:obsidian" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Resistência"
+			tasks: [
+				{
+					id: "2FDF16CCEA1D5505"
+					item: { count: 1, id: "create_sa:small_fueling_tank" }
+					type: "item"
+				}
+			]
+			title: "Chapa para Esforço Pesado"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["55387F11D3974F8A"]
+			description: [
+				"O forno a arco usa eletricidade e eletrodos de grafite para derreter metal com aditivos. Faz aço rápido e ligas que o alto-forno não alcança."
+				"Monte o multibloco, instale os três eletrodos e leve energia suficiente às entradas. Os eletrodos gastam: tenha reserva."
+				"A escória que sobra também tem uso. Separe a saída em vez de jogar fora."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "40A474367C6B42F8"
+			optional: true
+			rewards: [
+				{
+					id: "59EDCAB41823ACC4"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "728DEADC3DDF1668"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Forno a arco"
+			tasks: [
+				{
+					id: "6DC41FB3BACB3CC1"
+					advancement: "immersiveengineering:multiblocks/mb_arcfurnace"
+					criterion: ""
+					title: "Monte o forno a arco"
+					type: "advancement"
+				}
+			]
+			title: "Fundir em Escala"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"55387F11D3974F8A"
+				"4200D5B841EDC6AD"
+			]
+			description: [
+				"Cromo, níquel e manganês protegem o ferro da corrosão. A mistura entra como pó e sai do forno elétrico como aço inoxidável."
+				"Trave os espaços da máquina com os pós corretos; um pó errado ocupa o lugar e para a linha."
+				"O material abre a química avançada do Modern Industrialization: tubos, tambores e peças que lidam com ácido."
+			]
+			icon: { id: "modern_industrialization:stainless_steel_ingot" }
+			id: "5B581D855798BE5C"
+			optional: true
+			rewards: [
+				{
+					id: "55A6BE8AAD42EDF3"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "214DC8EB31DF8FED"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aço inoxidável"
+			tasks: [
+				{
+					id: "627CA96F87BB9299"
+					item: { count: 1, id: "modern_industrialization:stainless_steel_ingot" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Metal que não Enferruja"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			description: [
+				"Um fóssil arrancado às pressas perde informação. O gesso segura a rocha inteira até o laboratório."
+				"Aplique Plaster and Bandage no bloco de fóssil e só depois minere. O bloco encapado vai para a Cleaning Station."
+				"Trabalhe com luz e marque onde achou cada peça: camadas próximas costumam repetir o mesmo período."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "1F90F2FAD59EE633"
+			optional: true
+			rewards: [
+				{
+					id: "4B37A3BD62AAD385"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "1FCCB6677053DF19"
+					item: { count: 1, id: "minecraft:brush" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Paleontologia de campo"
+			tasks: [
+				{
+					id: "644C1E9713CE7431"
+					advancement: "jurassicreborn:jurassicreborn/encased_fossil"
+					criterion: ""
+					title: "Retire um fóssil protegido por gesso"
+					type: "advancement"
+				}
+			]
+			title: "Escavar sem Quebrar"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["1F90F2FAD59EE633"]
+			description: [
+				"Plantas também viram fóssil. Elas contam o clima da época e o que os herbívoros comiam."
+				"Os fósseis de planta seguem o mesmo laboratório dos animais: limpeza, moagem e extração, com resultado botânico no fim."
+				"São um bom começo: uma planta não precisa de cerca nem foge do recinto."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "531B1F9D05E30FEB"
+			optional: true
+			rewards: [
+				{
+					id: "38680AB4373F4CBE"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2DA9AB1ADBA9470E"
+					item: { count: 4, id: "minecraft:fern" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Paleobotânica"
+			tasks: [
+				{
+					id: "263598F1F08AF337"
+					advancement: "jurassicreborn:jurassicreborn/plant_fossils"
+					criterion: ""
+					title: "Minere um fóssil de planta"
+					type: "advancement"
+				}
+			]
+			title: "Floresta de Pedra"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["531B1F9D05E30FEB"]
+			description: [
+				"O DNA guarda instruções em pedaços. Tecido mole de planta passa pelo extrator e sai como um frasco com parte do código."
+				"Amostras repetidas completam o que falta. Guarde os frascos por espécie para não misturar leituras."
+				"Quem já montou a linha para animais usa as mesmas máquinas aqui."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "5E02E2D2853804A2"
+			optional: true
+			rewards: [
+				{
+					id: "3819B1155EBBA76C"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2FEAA2065EFCBD90"
+					item: { count: 8, id: "minecraft:glass_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "DNA de plantas"
+			tasks: [
+				{
+					id: "647638367796C4C9"
+					advancement: "jurassicreborn:jurassicreborn/plant_dna"
+					criterion: ""
+					title: "Extraia DNA de planta"
+					type: "advancement"
+				}
+			]
+			title: "Código Verde"
+			x: 4.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["5E02E2D2853804A2"]
+			description: [
+				"Um calo é um grupo de células que ainda pode virar qualquer parte da planta. A partir dele, a espécie volta ao solo."
+				"Plante em área protegida e use como paisagem e alimento do recinto de herbívoros."
+				"Benefício: ascension_greenhouse e ascension_herbivore_paddock combinam bem com esse jardim."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "41A2BE90C17BF970"
+			optional: true
+			rewards: [
+				{
+					id: "5B094E5B6BFD12D4"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "47B8EDE17C2A81D5"
+					item: { count: 16, id: "minecraft:moss_block" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cultura de tecido"
+			tasks: [
+				{
+					id: "56A3AA3780D0B172"
+					advancement: "jurassicreborn:jurassicreborn/plant_callus"
+					criterion: ""
+					title: "Obtenha um calo de planta"
+					type: "advancement"
+				}
+			]
+			title: "Jardim Pré-histórico"
+			x: 6.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["1F90F2FAD59EE633"]
+			description: [
+				"Montar o esqueleto mostra tamanho e postura sem precisar do animal vivo. É ciência que dá para visitar."
+				"A mesa de montagem junta os ossos da mesma espécie. Separe os fósseis por espécie antes de começar."
+				"Benefício: ascension_park_visitor_center já traz um salão alto para a exposição."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "28B1CB5FA643272D"
+			optional: true
+			rewards: [
+				{
+					id: "2C819410229E653D"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2C5ABCC3427B0E77"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Do osso ao museu"
+			tasks: [
+				{
+					id: "5EA99C5068142434"
+					advancement: "jurassicreborn:jurassicreborn/skeleton_assembly"
+					criterion: ""
+					title: "Obtenha a mesa de montagem de esqueletos"
+					type: "advancement"
+				}
+			]
+			title: "Esqueleto em Pé"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"1742FB60DEE4567D"
+				"1D44F722729900D8"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"DNA degrada; o arquivo não. Discos guardam o sequenciamento e deixam repetir a síntese sem procurar outro fóssil."
+				"Benefício: com chapas de plástico, um Basic Circuit rende quatro Storage Discs. A receita original de um disco por circuito continua."
+				"Dê nome a cada disco na bigorna. Um arquivo sem etiqueta atrasa mais do que ajuda."
+			]
+			icon: { id: "jurassicreborn:storage_disc" }
+			id: "4A1440877F511CD6"
+			optional: true
+			rewards: [
+				{
+					id: "5C28A094B07E211A"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "10E404568CE79366"
+					item: { count: 1, id: "minecraft:name_tag" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Guardar o código"
+			tasks: [
+				{
+					id: "3D80AD39ACE794D1"
+					item: { count: 1, id: "jurassicreborn:storage_disc" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Biblioteca Genética"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: [
+				"40B31C0F50BA47C7"
+				"26993B5035A47C0D"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"No Productive Bees, cada abelha tem produtividade, temperamento e resistência à chuva. Essas características podem ser colhidas como amostras."
+				"O Gene Indexer guarda e organiza as amostras de um jeito fácil de consultar. Junte várias da mesma característica para chegar à pureza desejada."
+				"Comece pela resistência à chuva: a colmeia deixa de parar quando o tempo fecha."
+			]
+			icon: { id: "productivebees:gene_indexer" }
+			id: "46E6C84DF0DD63CC"
+			optional: true
+			rewards: [
+				{
+					id: "7F410D5205A586F7"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "121B2AC6DE309F77"
+					item: { count: 4, id: "minecraft:honey_bottle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Características herdadas"
+			tasks: [
+				{
+					id: "4DC6624EE22F55A1"
+					item: { count: 1, id: "productivebees:gene_indexer" }
+					type: "item"
+				}
+			]
+			title: "O Gene da Abelha"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["7729AB7048C5CDC2"]
+			description: [
+				"O Sniffer fareja sementes que sumiram do mundo. Um ovo sai de areia suspeita nas ruínas de oceano quente."
+				"Choque o ovo, de preferência sobre musgo, e deixe o animal andar em terra ou grama. Ele cava e solta a semente."
+				"Plante e replique. Duas espécies antigas já dão cor diferente a qualquer jardim."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "25A7A611F3F3DD25"
+			optional: true
+			rewards: [
+				{
+					id: "145C35CEB37F64C4"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "138D88567E9DE781"
+					item: { count: 16, id: "minecraft:pink_petals" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Plantas antigas"
+			tasks: [
+				{
+					id: "4E25306955EDBB95"
+					advancement: "minecraft:husbandry/plant_any_sniffer_seed"
+					criterion: ""
+					title: "Plante uma semente do Sniffer"
+					type: "advancement"
+				}
+			]
+			title: "Sementes que Dormiram"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["65CB80AF754FDE3F"]
+			description: [
+				"A Garden Cloche isola a planta do clima e da estação. Ela recebe água, solo e energia e repete a colheita sozinha."
+				"Troque o solo conforme a cultura: chorus pede End Stone. Fertilizante acelera, mas não é obrigatório."
+				"Com as estações ligadas no pack, é a forma mais estável de colher no inverno."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "3987B5C7071628EC"
+			optional: true
+			rewards: [
+				{
+					id: "19096CF128CE8346"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "77B80749184E13C0"
+					table_id: 3811747923391527120L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Estufa controlada"
+			tasks: [
+				{
+					id: "66A588ED1EBF653C"
+					advancement: "immersiveengineering:main/chorus_cloche"
+					criterion: ""
+					title: "Colha chorus numa Garden Cloche"
+					type: "advancement"
+				}
+			]
+			title: "Clima numa Caixa"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["7729AB7048C5CDC2"]
+			description: [
+				"Desenho engana, foto registra. Uma imagem com data e lugar vale mais que a lembrança de onde o animal estava."
+				"Coloque filme na câmera, ajuste a luz e exponha um quadro. Revele no Lightroom e monte um álbum por bioma."
+				"A foto também serve para combinar obra ou mostrar o recinto ao resto da equipe."
+			]
+			icon: { id: "exposure:lightroom" }
+			id: "43F4BCB270389A7A"
+			optional: true
+			rewards: [
+				{
+					id: "10A147B742204F01"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3BCF75192C8832D9"
+					item: { count: 4, id: "minecraft:item_frame" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Fotografia científica"
+			tasks: [
+				{
+					id: "137EED442702EA4D"
+					advancement: "exposure:adventure/exposure"
+					criterion: ""
+					title: "Exponha um quadro de filme"
+					type: "advancement"
+				}
+				{
+					id: "1E6958B3B45D3EA9"
+					item: { count: 1, id: "exposure:lightroom" }
+					type: "item"
+				}
+			]
+			title: "Registro de Campo"
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			description: [
+				"O recife mostra a saúde do mar. Uma amostra pequena, tirada com cuidado, ensina mais do que uma rede cheia."
+				"Capture um axolote com balde de água e ofereça alface-do-mar a um dugongo para ganhar um molusco. Os dois métodos deixam o ambiente inteiro."
+				"Monte um tanque com o que coletou. O schematic ascension_aquarium já prevê água, vidro e passarela."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "402C36327DE1951A"
+			optional: true
+			rewards: [
+				{
+					id: "2ECD881265FBD838"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "6609926717618539"
+					item: { count: 4, id: "minecraft:sea_lantern" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Biologia marinha"
+			tasks: [
+				{
+					id: "38589EE31D32F388"
+					advancement: "hybrid_aquatic:get_clam"
+					criterion: ""
+					title: "Receba um molusco de um dugongo"
+					type: "advancement"
+				}
+				{
+					id: "13EB3A567DA08C46"
+					advancement: "minecraft:husbandry/axolotl_in_a_bucket"
+					criterion: ""
+					optional_task: true
+					title: "Leve um axolote no balde"
+					type: "advancement"
+				}
+			]
+			title: "Coleta no Recife"
+			x: 0.0d
+			y: 21.0d
+		}
+		{
+			dependencies: ["402C36327DE1951A"]
+			description: [
+				"Ar comprimido ocupa pouco espaço e dura mais. O Copper Backtank do Create se enche com rotação e alimenta o capacete de mergulho."
+				"Vista os dois e entre na água: o mostrador indica o ar que resta. Volte antes de chegar ao fim."
+				"Isso cobre mergulho raso. Em grande profundidade a pressão exige o traje do Deep Seas."
+			]
+			icon: { id: "minecraft:brewing_stand" }
+			id: "689AB028D87D91F7"
+			optional: true
+			rewards: [
+				{
+					id: "4F56A222EC02CE44"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2E0A55A8FCB67CF2"
+					item: { count: 16, id: "minecraft:dried_kelp" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ar comprimido"
+			tasks: [
+				{
+					id: "3F5FAE56A7C8700E"
+					advancement: "create:diving_suit"
+					criterion: ""
+					title: "Mergulhe com capacete e tanque de ar"
+					type: "advancement"
+				}
+			]
+			title: "Respirar Lá Embaixo"
+			x: 2.0d
+			y: 21.0d
+		}
+	]
+	subtitle: ["Química, materiais, genética, agricultura e mar"]
+	title: "Descobertas · Matéria e Vida"
+}

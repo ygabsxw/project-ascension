@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from nbt_lib import DATA_VERSION_1_21_1, read_gzip_nbt
 import block_states
+import registry_index
 
 PACK = ROOT / "pack"
 DATA = PACK / "kubejs" / "data" / "ascension"
@@ -66,7 +67,7 @@ RECOVERABLE_NAMESPACES = {
     "create_flight_control", "createpropulsion", "railways", "bigreactors",
     "ars_nouveau", "botania", "occultism", "forbidden_arcanus", "naturesaura",
     "productivebees", "farmersdelight", "farm_and_charm", "bakery", "vinery", "brewery",
-    "rocketnautics", "ad_astranautics", "cosmowarp",
+    "rocketnautics", "ad_astranautics", "cosmowarp", "tfmg", "createdieselgenerators",
 }
 
 
@@ -89,39 +90,19 @@ def load_policy_guards():
 
 
 LATE_GATED_ITEMS, POSITIVE_EMC_ITEMS = load_policy_guards()
+# Era VI/VII engines may be salvaged off-world: whoever gets there already owns the Era VI rocket.
+SPACE_ENGINES = {"ad_astranautics:steel_engine", "rocketnautics:rocket_thruster",
+                 "rocketnautics:booster_thruster", "rocketnautics:rcs_thruster"}
 # Blocks that may legitimately sit on top of a chest without blocking the lid.
 LID_SAFE = ("minecraft:air", "minecraft:cave_air", "minecraft:water", "minecraft:structure_void")
 
 
 def load_known_items():
-    known = None
-    sources = [
-        ROOT / "dist" / "p5" / "item_index.json",
-        ROOT / "dist" / "p9" / "dumps" / "p9_items.json",
-        ROOT / "dist" / "p10" / "dumps" / "p10_items.json",
-        ROOT / "dist" / "p16" / "item_registry.json",
-    ]
-    for path in sources:
-        if path.is_file():
-            data = json.loads(path.read_text(encoding="utf-8"))
-            known = known or set()
-            known.update(it for arr in data.values() for it in arr)
-    # Keep jurassicreborn strictly aligned with the live NeoForge registry dump.
-    p3_items = ROOT / "dist" / "p3" / "dumps" / "p3_items_full.json"
-    if known is not None and p3_items.is_file():
-        p3_data = json.loads(p3_items.read_text(encoding="utf-8"))
-        jr_live = set(p3_data.get("jurassicreborn", []))
-        if jr_live:
-            known = {x for x in known if not x.startswith("jurassicreborn:")} | jr_live
-    live = ROOT / "dist" / "p12" / "live_registries.json"
-    if known is not None and live.is_file():
-        data = json.loads(live.read_text(encoding="utf-8"))
-        known.update(data.get("items", []))
-        known.update(data.get("blocks", []))
-    return known
+    registry = registry_index.load()
+    return registry and registry["items"] | registry["models"] | registry_index.pack_items()
 
 
-def audit_nbt(path, expected_size, is_schematic, known_items, errors, jigsaw_pools):
+def audit_nbt(path, expected_size, is_schematic, known_items, errors, jigsaw_pools, off_world=False):
     found_loot_tables = []
     if not path.is_file():
         errors.append(f"Missing NBT file: {path}")
@@ -157,7 +138,7 @@ def audit_nbt(path, expected_size, is_schematic, known_items, errors, jigsaw_poo
                 errors.append(f"Endgame/exploit namespace block {bname} forbidden in natural structure {path.name}")
             if bname in UNSAFE_MULTIBLOCK_ACTIVE:
                 errors.append(f"Active multiblock controller/port {bname} forbidden in natural structure {path.name}")
-            if bname in LATE_GATED_ITEMS:
+            if bname in LATE_GATED_ITEMS and not (off_world and bname in SPACE_ENGINES):
                 errors.append(f"Era VI+ gated item {bname} forbidden in natural structure {path.name}")
             if ns in RECOVERABLE_NAMESPACES and bname in POSITIVE_EMC_ITEMS:
                 errors.append(f"Recoverable equipment {bname} has positive EMC (>0) in {path.name}")
@@ -202,11 +183,25 @@ def audit_nbt(path, expected_size, is_schematic, known_items, errors, jigsaw_poo
             if pool and pool != "minecraft:empty":
                 jigsaw_pools.add(pool)
 
+    # A vehicle in one file must be one body: loose legs or boosters stay on the ground at assembly.
+    if is_schematic and path.stem.startswith(("ascension_space_", "ascension_oil_tanker")) and "station" not in path.stem:
+        solid = {tuple(b["pos"]) for b in blocks if palette[b["state"]]["Name"] != "minecraft:air"}
+        start = next(iter(solid))
+        body, todo = {start}, [start]
+        while todo:
+            x, y, z = todo.pop()
+            for near in ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1)):
+                if near in solid and near not in body:
+                    body.add(near)
+                    todo.append(near)
+        if len(body) != len(solid):
+            errors.append(f"Player schematic {path.name} has loose parts: {len(solid) - len(body)} of {len(solid)} blocks")
+
     # Chest lid clearance (only chests with loot tables are checked; player chests too in schematics).
     for (x, y, z), name in grid.items():
         if name == "minecraft:chest" and y + 1 < sy:
             above = grid.get((x, y + 1, z))
-            if above is not None and above not in LID_SAFE and not above.endswith(("_carpet", "_slab", "_stairs")):
+            if above is not None and above not in LID_SAFE and not above.endswith(("_carpet", "_slab", "_stairs", "_wall_sign")):
                 errors.append(f"Blocked chest lid at {(x, y, z)} in {path.name} (above: {above})")
     return found_loot_tables
 
@@ -231,6 +226,10 @@ def check_loot_table(table, known_items, errors):
 
 
 def main():
+    # "--shard 1/4" audits one quarter of the NBT files, so four processes can share the work.
+    shard, shards = 1, 1
+    if len(sys.argv) == 3 and sys.argv[1] == "--shard":
+        shard, shards = map(int, sys.argv[2].split("/"))
     errors = []
     manifest_path = PACK / "structures" / "manifest.json"
     if not manifest_path.is_file():
@@ -242,30 +241,20 @@ def main():
         errors.append("Manifest missing license")
 
     known_items = load_known_items()
-    known_biomes = None
-    b_path = ROOT / "dist" / "p3" / "dumps" / "biomes.json"
-    if b_path.is_file():
-        bd = json.loads(b_path.read_text(encoding="utf-8"))["byMod"]
-        known_biomes = {bm for d in bd.values() for bm in d["ids"]}
-        extra_dir = ROOT / "dist" / "p17" / "space-test" / "mods-cache"
-        if extra_dir.is_dir():
-            import zipfile
-            b_re = re.compile(r"^data/([a-z0-9_.-]+)/worldgen/biome/([a-z0-9_./-]+)\.json$")
-            for jp in extra_dir.glob("*.jar"):
-                with zipfile.ZipFile(jp) as z:
-                    for name in z.namelist():
-                        bm = b_re.match(name)
-                        if bm:
-                            known_biomes.add(f"{bm.group(1)}:{bm.group(2)}")
+    registry = registry_index.load()
+    known_biomes = registry and registry["biomes"]
 
     current = ROOT / "dist/p19/registry.json"
     if current.exists():
-        known_biomes = set(json.loads(current.read_text())["minecraft:worldgen/biome"])
+        known_biomes = set(json.loads(current.read_text(encoding="utf-8"))["minecraft:worldgen/biome"])
     w_structs = manifest.get("worldgen_structures", [])
     categories = set()
     salts = {}
     template_count = 0
-    for ws in w_structs:
+    for index, ws in enumerate(w_structs):
+        if index % shards != shard - 1:
+            categories.add(ws["category"])
+            continue
         sid = ws["id"].split(":", 1)[1]
         categories.add(ws["category"])
         jigsaw_pools = set()
@@ -273,7 +262,8 @@ def main():
         template_count += len(templates)
         lts = []
         for t in templates:
-            lts += audit_nbt(ROOT / t["nbt_file"], t["size"], False, known_items, errors, jigsaw_pools)
+            lts += audit_nbt(ROOT / t["nbt_file"], t["size"], False, known_items, errors, jigsaw_pools,
+                             off_world=ws["category"] == "espaco" and not any(b.startswith("minecraft:") for b in ws["biomes"]))
         if ws["loot_table"] not in lts:
             errors.append(f"Structure {ws['id']} templates missing expected LootTable {ws['loot_table']}")
 
@@ -325,9 +315,9 @@ def main():
             check_loot_table(table, known_items, errors)
 
         if known_biomes is not None:
-            biome_file = DATA / f"tags/worldgen/biome/has_structure/{sid}.json"
-            targets = json.loads(biome_file.read_text())["values"] if current.exists() and biome_file.exists() else []
-            for bm in set(ws["biomes"]) | set(targets):
+            tag = PACK / "kubejs/data/ascension/tags/worldgen/biome/has_structure" / f"{sid.split(':')[-1]}.json"
+            values = json.loads(tag.read_text(encoding="utf-8"))["values"]
+            for bm in {*ws["biomes"], *(v["id"] if isinstance(v, dict) else v for v in values)}:
                 if bm not in known_biomes:
                     errors.append(f"Unknown biome {bm} in {ws['id']}")
 
@@ -340,7 +330,7 @@ def main():
     schematics = manifest.get("player_schematics", [])
     if not 25 <= len(schematics):
         errors.append(f"Expected at least 25 player schematics, found {len(schematics)}")
-    for sc in schematics:
+    for sc in schematics[shard - 1::shards]:
         audit_nbt(ROOT / sc["nbt_file"], sc["size"], True, known_items, errors, set())
         if sc.get("kind") == "vehicle_shell":
             for key in ("montagem","massa","propulsao","controle","combustivel","seguranca","desmontagem"):
@@ -353,12 +343,19 @@ def main():
             print("  -", e)
         sys.exit(1)
 
+    if shards > 1:
+        print(f"STRUCTURE AUDIT SHARD {shard}/{shards} PASSED, 0 errors")
+        return
     with_eq = sum(1 for w in w_structs if w.get("recoverable_equipment"))
     print(
         f"STRUCTURE AUDIT PASSED: {len(w_structs)} worldgen structure types ({', '.join(sorted(categories))}), "
         f"{template_count} templates, {len(schematics)} Create schematics, {with_eq}/{len(w_structs)} with recoverable equipment, "
         f"NBT/JSON/pools/biome/loot/selective-policy valid, 0 forbidden blocks, 0 blocked chest lids, 0 errors!"
     )
+    if registry is None:
+        print("SKIPPED (not verified): item, loot and biome IDs; the mod JARs are missing in dist/")
+    if not STATES:
+        print("SKIPPED (not verified): block IDs and block-state values; the mod JARs are missing in dist/")
 
 
 if __name__ == "__main__":

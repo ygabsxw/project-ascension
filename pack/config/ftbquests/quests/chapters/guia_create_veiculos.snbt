@@ -1,0 +1,736 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_create_veiculos"
+	group: "591025DFA36F34D9"
+	icon: { id: "create_flight_control:flight_control_computer" }
+	id: "22CC4C979760442D"
+	order_index: 8
+	quest_links: [
+		{
+			id: "12D1DD8F720CC02C"
+			linked_quest: "5D3F247C8E986FEB"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 12.6d
+		}
+		{
+			id: "55F74C1020FF264A"
+			linked_quest: "4D26BDB06C23168D"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 12.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"O Contraption Diagram abre um desenho do veículo montado, com as forças que atuam nele. É a forma mais rápida de achar um lado pesado."
+				"Clique com ele no veículo parado, depois com os motores ligados. Compare a sustentação com o peso e procure forças fora do centro."
+				"Mova baús e motores antes de aumentar a potência. Peso bem colocado dispensa correção."
+			]
+			icon: { id: "simulated:contraption_diagram" }
+			id: "6A5BDE4A945706AA"
+			optional: true
+			rewards: [
+				{
+					id: "230F93C2D0207CE9"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "5693D44D39A78D40"
+					item: { count: 16, id: "minecraft:paper" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Veja peso e forças antes de voar"
+			tasks: [
+				{
+					id: "53D07CBEFBE6A92D"
+					item: { count: 1, id: "simulated:contraption_diagram" }
+					type: "item"
+				}
+			]
+			title: "Raio X do Veículo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A5BDE4A945706AA"]
+			description: [
+				"Honey Glue une blocos apenas em veículos físicos. Ela não prende as partes móveis comuns do Create, e por isso evita uniões por engano."
+				"Marque dois cantos e ajuste a área com Ctrl e a roda do mouse. Segurar Alt permite marcar um canto no ar."
+				"As duas colas podem conviver. O mel alcança a Super Glue sobreposta, mas o contrário não acontece."
+			]
+			icon: { id: "simulated:honey_glue" }
+			id: "1CB4981EAF80EED9"
+			optional: true
+			rewards: [
+				{
+					id: "1E76D21F2B7B5B93"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "174BF73D888F7066"
+					item: { count: 4, id: "minecraft:honey_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Honey Glue para veículos"
+			tasks: [
+				{
+					id: "6C7707961CED2669"
+					item: { count: 1, id: "simulated:honey_glue" }
+					type: "item"
+				}
+			]
+			title: "Cola que Não Pega no Hangar"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["6A5BDE4A945706AA"]
+			description: [
+				"O Portable Engine queima combustível e gera rotação dentro do veículo. É o motor mais direto para carros, barcos e hélices pequenas."
+				"Abasteça à mão ou por funil e escolha o sentido do giro. Com Blaze Cake, ele entrega mais potência."
+				"A Engine Assembly da receita passa por 8 voltas de corte e prensa e falha em cerca de metade das tentativas. Separe chapas de ferro extras."
+			]
+			icon: { id: "simulated:red_portable_engine" }
+			id: "6BE57AE76F757D14"
+			optional: true
+			rewards: [
+				{
+					id: "246F9CE42CF455BD"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "53C9722B2BDF092D"
+					item: { count: 32, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rotação que viaja com você"
+			tasks: [
+				{
+					id: "7F762D0152AD7287"
+					item: { count: 1, id: "simulated:red_portable_engine" }
+					type: "item"
+				}
+			]
+			title: "Motor Portátil"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6BE57AE76F757D14"]
+			description: [
+				"A Throttle Lever dá um sinal de 0 a 15 arrastando o mouse. A Analog Transmission usa esse sinal para reduzir a velocidade de um eixo."
+				"Ligue a alavanca à transmissão e a transmissão à hélice ou às rodas. Você ganha aceleração gradual em vez de liga e desliga."
+				"Com o sinal no máximo, a transmissão se solta por completo. Use isso como ponto morto."
+			]
+			icon: { id: "simulated:throttle_lever" }
+			id: "71A849997BCAD35E"
+			optional: true
+			rewards: [
+				{
+					id: "7F5A57169B5A89EE"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "30A38E4D7959328E"
+					item: { count: 8, id: "create:cogwheel" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Comandos que respondem na medida"
+			tasks: [
+				{
+					id: "4B5BD51C9071E040"
+					item: { count: 1, id: "simulated:throttle_lever" }
+					type: "item"
+				}
+				{
+					id: "637F3108DAFDD6FE"
+					item: { count: 1, id: "simulated:analog_transmission" }
+					type: "item"
+				}
+			]
+			title: "Acelerador e Volante na Mesma Mesa"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["71A849997BCAD35E"]
+			description: [
+				"O Swivel Bearing gira uma parte do veículo que continua com física própria. Serve a lemes, torres, braços e rodas de direção."
+				"Cole a peça na frente dele e dê rotação pela engrenagem. O eixo do meio atravessa sem ser afetado, então um motor pode continuar além da junta."
+				"Redstone solta a junta e ela gira livre. Se o leme fica mole no meio da curva, procure um sinal perdido."
+			]
+			icon: { id: "simulated:swivel_bearing" }
+			id: "662107E14197D166"
+			optional: true
+			rewards: [
+				{
+					id: "5DB9952443178771"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "187AF55516132C45"
+					item: { count: 8, id: "create:shaft" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Swivel Bearing nas superfícies"
+			tasks: [
+				{
+					id: "666F3800D0232B96"
+					item: { count: 1, id: "simulated:swivel_bearing" }
+					type: "item"
+				}
+			]
+			title: "Leme que Gira"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6BE57AE76F757D14"]
+			description: [
+				"O Rope Winch enrola e solta corda com rotação. Do outro lado, um Rope Connector prende a carga."
+				"Clique nos dois com um Rope Coupling para ligar. Um guincho sempre precisa de um conector na outra ponta; dois guinchos não se ligam. A tesoura solta a corda."
+				"Levante devagar e mantenha a carga embaixo do centro de massa. Peso balançando derruba o veículo."
+			]
+			icon: { id: "simulated:rope_winch" }
+			id: "36D666D88BD0130B"
+			optional: true
+			rewards: [
+				{
+					id: "1637680D074DB4F6"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "663A724CF7876582"
+					item: { count: 16, id: "minecraft:string" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Guincho, corda e reboque"
+			tasks: [
+				{
+					id: "3A576B8C9ECF2DCA"
+					item: { count: 1, id: "simulated:rope_winch" }
+					type: "item"
+				}
+				{
+					id: "5038749FDC5608ED"
+					item: { count: 1, id: "simulated:rope_connector" }
+					type: "item"
+				}
+				{
+					id: "1CFCA63093682616"
+					item: { count: 1, id: "simulated:rope_coupling" }
+					type: "item"
+				}
+			]
+			title: "Carga pelo Cabo"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["71A849997BCAD35E"]
+			description: [
+				"Uma tuneladora precisa levar embora o que quebra. As Rockcutting Wheels cortam em volta de si, e o Auger Shaft recolhe os itens das peças de colheita ligadas na horizontal."
+				"Leve o eixo rosqueado até um baú no fim do veículo. O fluxo aparece no Auger Cog e também pelos óculos."
+				"O veículo trava na pedra quando avança mais rápido do que corta. Reduza a tração e mantenha a rotação da cabeça."
+			]
+			icon: { id: "offroad:rockcutting_wheel" }
+			id: "7C3E33F83C7AB945"
+			optional: true
+			rewards: [
+				{
+					id: "617EA9BA811931DB"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "2BF870A66F8765D5"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rockcutting Wheels e Auger Shaft"
+			tasks: [
+				{
+					id: "178A6E2534AE0817"
+					item: { count: 1, id: "offroad:rockcutting_wheel" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "361282B645633B7F"
+					item: { count: 1, id: "simulated:auger_shaft" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Broca de Túnel com Coleta"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["71A849997BCAD35E"]
+			description: [
+				"O Monstrous Tire vence pedras e degraus que param um pneu comum. Em troca, exige mais espaço, mais torque e um chassi largo."
+				"Meça a roda antes de fechar a carroceria. Ponha motor e baús no nível dos eixos e deixe vão livre para a suspensão trabalhar."
+				"Faça a primeira subida de frente. De lado, a altura do pneu vira alavanca contra você."
+			]
+			icon: { id: "offroad:monstrous_tire" }
+			id: "21063A056EB855DC"
+			optional: true
+			rewards: [
+				{
+					id: "1BBFB1D07ECD44B3"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "3E4F7C67246A749D"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Terreno ruim pede carro largo"
+			tasks: [
+				{
+					id: "25FFA16AD4A1F6A0"
+					item: { count: 1, id: "offroad:monstrous_tire" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Pneus Monstruosos"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["6A5BDE4A945706AA"]
+			description: [
+				"O Steam Vent enche o balão com vapor. Assim como um Steam Engine, ele precisa de calor, água e tanque suficientes."
+				"Monte a caldeira abaixo do balão, regule a saída no painel e controle por redstone. Vários vents podem alimentar o mesmo balão."
+				"Leve água para a viagem. Se a altitude cai aos poucos, olhe a caldeira antes de jogar carga fora."
+			]
+			icon: { id: "aeronautics:steam_vent" }
+			id: "2B321C81C5CE88A9"
+			optional: true
+			rewards: [
+				{
+					id: "6F2135B8B09BEB18"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "318B7D1F1950798D"
+					item: { count: 2, id: "create:fluid_tank" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Steam Vent no lugar do queimador"
+			tasks: [
+				{
+					id: "11EE7E65A9C6E68C"
+					item: { count: 1, id: "aeronautics:steam_vent" }
+					type: "item"
+				}
+				{
+					id: "72405CFF8DF61835"
+					item: { count: 1, id: "aeronautics:white_envelope" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Balão a Vapor"
+			x: 2.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["2B321C81C5CE88A9"]
+			description: [
+				"Levitite Blend é um líquido que cristaliza com calor. Pronto, o cristal sustenta o veículo na altura em que ele está."
+				"Dê forma com um molde, aproxime uma fonte de calor e espere a reação se espalhar. Alguns blocos usados como molde são destruídos, e o cristal não volta a ser líquido."
+				"Você ainda precisa de hélice ou balão para subir. Em baixa velocidade, o material segura bastante o movimento."
+			]
+			icon: { id: "aeronautics:levitite_blend_bucket" }
+			id: "32FE0EB9AC9A101E"
+			optional: true
+			rewards: [
+				{
+					id: "7DD5F5D92357CB72"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "5C7CD27F2C035867"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Flutuar não é subir"
+			tasks: [
+				{
+					id: "579CF70786E4716F"
+					item: { count: 1, id: "aeronautics:levitite_blend_bucket" }
+					type: "item"
+				}
+				{
+					id: "315F83893E6474F2"
+					item: { count: 1, id: "aeronautics:levitite" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Levitite · Peso que Some"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["6A5BDE4A945706AA"]
+			description: [
+				"O Propulsion: Simulated acrescenta asas leves. A Copycat Wing gera sustentação quando o avião anda; a versão simétrica só cria arrasto e serve para cauda e leme."
+				"Corte quatro asas de um lingote de zinco e aplique a textura que quiser. Distribua a área em torno do centro de massa."
+				"Avião que mergulha tem asa demais atrás. Avião que empina tem asa demais na frente."
+			]
+			icon: { id: "createpropulsion:copycat_wing" }
+			id: "7AFECA39BB0D51F8"
+			optional: true
+			rewards: [
+				{
+					id: "64DD84020F0219B4"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "30543FD49739433A"
+					item: { count: 8, id: "create:zinc_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sustentação pela velocidade"
+			tasks: [
+				{
+					id: "7BBFB2B5EABF1429"
+					item: { count: 1, id: "createpropulsion:copycat_wing" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Asas de Verdade"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AFECA39BB0D51F8"]
+			description: [
+				"O Thruster do Propulsion: Simulated queima líquido e responde a redstone. A Turpentine serve e não depende de petróleo: triture troncos de abeto para obter Pine Resin e misture com água no Basin."
+				"Leve o combustível por cano e ligue o sinal só depois de encher. Oito propulsores em cubo 2x2x2 viram um só, abastecido apenas por trás."
+				"Propulsor apagado com combustível está sem redstone. Com redstone e sem chama, o líquido não serve ou entrou pelo lado errado."
+			]
+			icon: { id: "createpropulsion:thruster" }
+			id: "3B971CB2FE328F4E"
+			optional: true
+			rewards: [
+				{
+					id: "49DC9834CB040BFE"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "535B221B62F9BDA9"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Resina de pinheiro nos tanques"
+			tasks: [
+				{
+					id: "3418A6D7753B6DA7"
+					item: { count: 1, id: "createpropulsion:thruster" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "12861410DA8A6285"
+					item: { count: 1, id: "createpropulsion:turpentine_bucket" }
+					type: "item"
+				}
+			]
+			title: "Propulsor a Turpentine"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B971CB2FE328F4E"]
+			description: [
+				"O Flight Control Computer recebe pedidos dos controladores e reparte a força entre Smart Vector Thrusters. Você pede altitude; ele decide quem empurra."
+				"Com o Flight Control Tool Gun, clique nos propulsores e controladores e depois no computador. Tudo precisa estar no mesmo veículo."
+				"Comece pela prévia de empuxo na tela. Ela mostra a divisão sem mover nada."
+			]
+			icon: { id: "create_flight_control:flight_control_computer" }
+			id: "36EA4A809E881C10"
+			optional: true
+			rewards: [
+				{
+					id: "2693431A02836429"
+					xp: 170
+					type: "xp"
+				}
+				{
+					id: "2EC7A030369FF525"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Quem divide a força é ele"
+			tasks: [
+				{
+					id: "103E659513790976"
+					item: { count: 1, id: "create_flight_control:flight_control_computer" }
+					type: "item"
+				}
+				{
+					id: "49F8311C838D87E5"
+					item: { count: 1, id: "create_flight_control:flight_control_tool_gun" }
+					type: "item"
+				}
+			]
+			title: "Computador de Voo"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["36EA4A809E881C10"]
+			description: [
+				"Um Smart Vector Thruster só empurra com três coisas: bocal instalado, combustível e estado ligado. Falta uma, e o computador o ignora."
+				"Clique com o Nozzle para instalar. Abasteça com lava, diesel, biodiesel, gasolina ou querosene pelas quatro faces ao redor do eixo do bocal."
+				"Espalhe os propulsores pelo casco. Todos no mesmo ponto empurram, mas não conseguem corrigir inclinação."
+			]
+			icon: { id: "create_flight_control:smart_vector_thruster" }
+			id: "68398123A72E9BEC"
+			optional: true
+			rewards: [
+				{
+					id: "79451BFC5941B85E"
+					xp: 180
+					type: "xp"
+				}
+				{
+					id: "287509E2EF81C994"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Smart Vector Thrusters prontos"
+			tasks: [
+				{
+					id: "599219674B53679C"
+					item: { count: 1, id: "create_flight_control:smart_vector_thruster" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "4CB41D0EF9A1AC11"
+					item: { count: 1, id: "create_flight_control:smart_vector_thruster_nozzle" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Bocal, Combustível, Autorização"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68398123A72E9BEC"]
+			description: [
+				"O Altitude Hold mantém a altura; o Attitude Hold mantém o nariz e as asas no lugar. Os dois gastam stress pelo eixo de baixo enquanto trabalham."
+				"Vincule-os ao computador e comece pelos ajustes prontos. Aumente P para corrigir com mais força e deixe D moderado."
+				"Se o veículo oscila cada vez mais, baixe P. Se ele desiste no meio, falta stress no eixo."
+			]
+			icon: { id: "create_flight_control:altitude_hold" }
+			id: "167185CAABD6E957"
+			optional: true
+			rewards: [
+				{
+					id: "2AB4A27A5A950BC2"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "126F4C8FD049B61B"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Solte o comando por um minuto"
+			tasks: [
+				{
+					id: "12EDF19869458A52"
+					item: { count: 1, id: "create_flight_control:altitude_hold" }
+					type: "item"
+				}
+				{
+					id: "1DC695BFBB60A5D6"
+					item: { count: 1, id: "create_flight_control:attitude_hold" }
+					type: "item"
+				}
+			]
+			title: "Altitude e Atitude no Automático"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"A Buoy fica na superfície e marca o ponto de volta; também serve de assento e pode ser rebocada. O Seaglide puxa o nadador e gasta fome em vez de combustível."
+				"Deixe a boia sobre a entrada do mergulho e anote as coordenadas. Leve comida: o Seaglide desliga quando a barra acaba."
+				"Reboque por corda em velocidade baixa. Em alta, a boia quica na água."
+			]
+			icon: { id: "create_high_seas:buoy" }
+			id: "40C2F4A4E8699430"
+			optional: true
+			rewards: [
+				{
+					id: "30C9057B509F9934"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "341F3B25B1851D23"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Boia, cabo e Seaglide"
+			tasks: [
+				{
+					id: "1FD40D7EE1A60604"
+					item: { count: 1, id: "create_high_seas:buoy" }
+					type: "item"
+				}
+				{
+					id: "35DCD62A8EFD23F1"
+					item: { count: 1, id: "create_high_seas:seaglide" }
+					type: "item"
+				}
+			]
+			title: "Mar Aberto"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["40C2F4A4E8699430"]
+			description: [
+				"A câmara é uma sala pequena com porta para o mar e porta para o navio. Duas Decompression Chambers, ligadas por cano e bomba, enchem e esvaziam essa sala."
+				"Para sair, encha a sala por completo e só então abra a porta de fora. Para entrar, feche a de fora, inverta a bomba e espere secar."
+				"Nunca abra a porta externa com ar na sala em grande profundidade: o mar esmaga a câmara."
+			]
+			icon: { id: "create_submarine:decompression_chamber" }
+			id: "18BB6ED5F8AA4539"
+			optional: true
+			rewards: [
+				{
+					id: "53484679551F5593"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "594BB755033C4EB2"
+					item: { count: 8, id: "create:fluid_pipe" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Saia do submarino sem inundar tudo"
+			tasks: [
+				{
+					id: "205C7FC6348B7942"
+					item: { count: 1, id: "create_submarine:decompression_chamber" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Câmara de Mergulho"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"6BE57AE76F757D14"
+				"36D666D88BD0130B"
+				"40C2F4A4E8699430"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Leve um Physics Assembler e uma Plunger Launcher no baú de emergência. Dois desentupidores presos em pontos diferentes puxam um bloco na direção do outro."
+				"Primeiro corte motores e sinais. Depois endireite com o Plunger ou com um guincho e, em solo firme, use qualquer Assembler para desmontar."
+				"Desmonte apenas em lugar plano e livre. Conte baús e motores antes de remontar."
+			]
+			icon: { id: "simulated:plunger_launcher" }
+			id: "2AB36FCD263AA816"
+			optional: true
+			rewards: [
+				{
+					id: "744C32FFA8D70E3E"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "11DADF0C4F9ED84B"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Virou, afundou ou ficou longe"
+			tasks: [
+				{
+					id: "4BB65C2E21D7F929"
+					item: { count: 1, id: "simulated:plunger_launcher" }
+					type: "item"
+				}
+				{
+					id: "1E97191E7572762A"
+					title: "[Confirmação manual] Endireitei ou recuperei um veículo e conferi a carga"
+					type: "checkmark"
+				}
+			]
+			title: "Resgate de Veículo"
+			x: 6.0d
+			y: 8.25d
+		}
+	]
+	subtitle: ["Peso, comandos, asas, computador de voo, mar e resgate."]
+	title: "Create · Veículos Avançados"
+}

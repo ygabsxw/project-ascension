@@ -85,6 +85,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Submarino 7: último registro"
+                  },
+                  "author": "Tripulação S-7",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-034 · Dia 197, Ano 61\\n\\nA ordem era voltar no dia 190. Pedimos mais uma semana para manter o aparelho no fundo. Se ele parar, ninguém vai saber a hora certa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O casco está bem. Encalhamos de propósito, ao lado da estação, para o cabo não arrebentar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Quem entrar: o ar da câmara dura mais com a escotilha interna fechada.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-034"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

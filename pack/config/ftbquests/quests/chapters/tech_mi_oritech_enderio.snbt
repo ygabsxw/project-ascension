@@ -5,14 +5,14 @@
 	group: "113CF6BCDD285672"
 	icon: { id: "oritech:assembler_block" }
 	id: "2506D4729468E92A"
-	order_index: 2
+	order_index: 7
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar Forge Hammer (modern_industrialization:forge_hammer), Bronze Boiler e Bronze Macerator."
-				"Filosofia do MI: diferente de mods que exigem dezenas de upgrades por bloco, o MI recompensa linhas dedicadas onde cada máquina vai acelerando (overclock) conforme trabalha sem parar!"
-				"Dica: use a chave inglesa do MI para girar a face de saída automática (quadrado amarelo) direto para a próxima máquina."
+				"O Forge Hammer trabalha sem energia: ele transforma lingote em chapa e tira dois minérios brutos de cada bloco de minério. É por ele que o mod começa."
+				"A Bronze Boiler queima combustível com água e entrega vapor às máquinas encostadas. O Bronze Macerator é a primeira que compensa: três brutos rendem quatro pós e meio."
+				"Ordem que economiza bronze: martelo, compressor, caldeira e só então o triturador. Uma caldeira quente sustenta quatro máquinas de bronze."
 			]
 			id: "5F6CFAE508670589"
 			rewards: [
@@ -23,7 +23,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Automação contínua por cadeias químicas e mecânicas"
+			subtitle: "Modern Industrialization: primeiro dia"
 			tasks: [
 				{
 					id: "7772BF593184013C"
@@ -35,16 +35,22 @@
 					item: { count: 1, id: "modern_industrialization:bronze_boiler" }
 					type: "item"
 				}
+				{
+					id: "25B95A4A3785D8D9"
+					item: { count: 1, id: "modern_industrialization:bronze_macerator" }
+					type: "item"
+				}
 			]
-			title: "Modern Industrialization · Era do Vapor"
+			title: "Martelo, Caldeira e Triturador"
 			x: 0.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["5F6CFAE508670589"]
 			description: [
-				"Objetivo: avançar da era a vapor para máquinas elétricas e fabricar Electronic Circuit (modern_industrialization:electronic_circuit)."
-				"Progressão: o Electronic Circuit + Advanced Machine Hull libera a Rota B do Processador Digital (Era IV), e o Digital Circuit (modern_industrialization:digital_circuit) libera a Rota B do Núcleo Quântico (Era VIII)!"
+				"O mod avança pelos circuitos. O analógico faz máquinas de baixa tensão; o eletrônico abre química e média tensão; o digital abre aço inox e petróleo pesado. Depois vêm a unidade de processamento e o circuito quântico."
+				"Não pule etapas. Para o eletrônico você já precisa de turbina a vapor, montadora e forno elétrico de explosão. Feitas à mão, as peças tomam uma tarde; na montadora, saem sozinhas."
+				"Circuito eletrônico e Advanced Machine Hull servem ao Processador Digital da Era IV. O circuito digital volta na Era VIII, no Núcleo Quântico."
 			]
 			id: "1522413D19C1EF25"
 			rewards: [
@@ -55,23 +61,30 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Rota B completa das Eras IV e VIII"
+			subtitle: "Modern Industrialization: cada circuito abre um nível"
 			tasks: [
 				{
 					id: "474C8597F8154F53"
-					item: { count: 1, id: "modern_industrialization:electronic_circuit" }
+					item: { count: 1, id: "modern_industrialization:electronic_circuit_board" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "1D7ABA15B558A031"
+					item: { count: 1, id: "modern_industrialization:analog_circuit" }
+					count: 4L
 					type: "item"
 				}
 			]
-			title: "Modern Industrialization · Circuitos Eletrônicos e Digitais"
+			title: "Do Vapor à Eletrônica"
 			x: 2.5d
 			y: -2.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar Foundry (oritech:foundry_block) e Assembler (oritech:assembler_block)."
-				"Como funciona o Oritech: máquinas se expandem acoplando Machine Extenders e Addons (velocidade, eficiência, câmara de processamento) ao redor do núcleo. Use o Drone Port (oritech:drone_port_block) para logística aérea automática dentro da fábrica!"
-				"Dica: o Oritech também tem compatibilidade direta com Sable (Oritech Sable Compat já instalado)."
+				"O Oritech segue uma ordem: Basic Generator, Pulverizer, Powered Furnace, Foundry e Assembler. A montadora pede um lingote de Adamant, e ele só sai da fundição, com diamante e níquel."
+				"As máquinas maiores têm posições de núcleo em volta. Clique na máquina para ver onde falta Machine Core; ela não liga incompleta."
+				"A Foundry junta dois materiais: ouro e redstone viram Electrum, ferro e pó de carvão viram aço. A Assembler junta quatro e faz motores e bobinas, base de tudo que vem depois."
 			]
 			id: "14459E3C3D0B7B06"
 			rewards: [
@@ -87,7 +100,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Pulverizer, Foundry, Assembler e entregas por Drones"
+			subtitle: "Oritech: a ordem que funciona"
 			tasks: [
 				{
 					id: "2021F96BF5661333"
@@ -100,15 +113,16 @@
 					type: "item"
 				}
 			]
-			title: "Oritech · Máquinas Modulares e Addons"
+			title: "Fundição e Montadora"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["14459E3C3D0B7B06"]
 			description: [
-				"Objetivo: fabricar Processing Unit (oritech:processing_unit) e conhecer a linha avançada (Atomic Forge + Particle Accelerator)."
-				"Progressão: o Processing Unit entra na Rota C do Processador Digital (Era IV); no endgame, o Heisenberg Compensator (oritech:heisenberg_compensator) substitui a Antimatéria do Mekanism na Rota B da Matriz Cósmica (Era IX)!"
+				"A Processing Unit leva uma chapa de plástico, uma fibra de carbono, um Electrum e um pó de redstone na montadora. O difícil é ter plástico e fibra sem parar."
+				"A fibra sai do pó de carvão na centrífuga. O plástico vem de biomassa ou de nafta com areia. Escolha pelo que já sobra: fazenda grande ou refinaria."
+				"Ela serve a uma rota do Processador Digital. No fim do jogo o Oritech ainda oferece o Heisenberg Compensator no lugar da antimatéria. Faça um lote de dezesseis; tudo pede mais."
 			]
 			id: "28CA17E987DAFC9B"
 			rewards: [
@@ -119,22 +133,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Rota C da Era IV e Rota B da Era IX (Heisenberg Compensator)"
+			subtitle: "Oritech: plástico, fibra e Electrum"
 			tasks: [
 				{
 					id: "312425FE4B640424"
-					item: { count: 1, id: "oritech:processing_unit" }
+					item: { count: 1, id: "oritech:carbon_fibre_strands" }
+					count: 8L
 					type: "item"
 				}
 			]
-			title: "Oritech · Atomic Forge e Acelerador de Partículas"
+			title: "Carbono para a Processing Unit"
 			x: 2.5d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar Alloy Smelter (enderio:alloy_smelter), SAG Mill (enderio:sag_mill) e Conduit Binder (enderio:conduit_binder)."
-				"Por quê: o Ender IO permite passar energia, itens, fluidos e redstone pelo MESMO espaço de 1 bloco usando conduítes (enderio:conduit), mantendo a fábrica limpa. Double-Layer Capacitors melhoram velocidade e entram na Rota C da Era IV!"
+				"Máquinas do Ender IO não funcionam vazias: elas precisam de um capacitor no espaço próprio. É o motivo de quase todo “está com energia e não liga”."
+				"O Alloy Smelter junta até três materiais em uma liga. Com Conduit Binder você faz conduítes, que passam energia, item, fluido e redstone pelo mesmo bloco."
+				"Capacitor de camada dupla deixa as máquinas mais rápidas e serve a uma rota da Era IV. Clique na ponta do conduíte com a chave para escolher entrada, saída e filtro."
 			]
 			id: "60884E6E70F844D1"
 			rewards: [
@@ -150,7 +166,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ligas clássicas e múltiplos conduítes no mesmo bloco"
+			subtitle: "Ender IO: várias redes em um bloco"
 			tasks: [
 				{
 					id: "2C88257D426CC648"
@@ -164,14 +180,15 @@
 					type: "item"
 				}
 			]
-			title: "Ender IO · Alloy Smelter, SAG Mill & Conduits"
+			title: "Alloy Smelter e Conduítes"
 			x: 5.5d
 			y: -1.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar Air Compressor (pneumaticcraft:air_compressor), Pressure Tubes (pneumaticcraft:pressure_tube) e Pressure Gauge (pneumaticcraft:pressure_gauge)."
-				"Regra de segurança: conecte um Pressure Gauge Tube com fio de redstone ao compressor (ou instale Safety Tube Module) para limitar em ~4,5 bar nos tubos básicos. Construa uma Pressure Chamber (cubo 3x3x3 oco) para fabricar Compressed Iron, transistores e capacitores."
+				"O Air Compressor queima carvão e enche os tubos com ar. As máquinas gastam essa pressão como outros mods gastam energia."
+				"Tubo comum aguenta 5 bar. Passou disso, ele pode explodir. Ponha um Pressure Gauge e desligue o compressor por redstone antes do limite, ou use um módulo de segurança para soltar o excesso."
+				"Ponta de tubo aberta vaza sem parar. Feche o circuito e observe o ponteiro por um minuto: se cai com tudo desligado, há vazamento."
 			]
 			id: "139C788374D92C1C"
 			rewards: [
@@ -187,7 +204,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Engenharia pneumática com segurança contra explosões"
+			subtitle: "PneumaticCraft: pressão tem limite"
 			tasks: [
 				{
 					id: "23FDD9717DB6D773"
@@ -201,16 +218,16 @@
 					type: "item"
 				}
 			]
-			title: "PneumaticCraft · Ar Comprimido e Câmara de Pressão"
+			title: "Ar Comprimido"
 			x: 0.0d
 			y: 2.0d
 		}
 		{
 			dependencies: ["139C788374D92C1C"]
 			description: [
-				"Objetivo: fabricar um Printed Circuit Board (pneumaticcraft:printed_circuit_board)."
-				"Fluxo real: destile plástico na Refinery + Thermopneumatic Processing Plant → Empty PCB → exponha na UV Light Box (pneumaticcraft:uv_light_box) → corroa em Etching Acid → monte com transistores/capacitores."
-				"Progressão: entra na Rota B do Controlador Aeroespacial (Era VI) e libera Drones programáveis!"
+				"A placa verde começa com plástico. Exponha a Empty PCB na UV Light Box, e só depois mergulhe no Etching Tank. A exposição define a chance de dar certo; em cem por cento você não perde nenhuma."
+				"A placa gravada recebe transistores e capacitores, que vêm da câmara de pressão. O tanque aceita 25 placas de uma vez, então prepare um lote."
+				"Ela entra em uma rota do Controlador Aeroespacial e abre os drones. Erro comum: tirar a placa da luz cedo para ganhar tempo e perder metade no ácido."
 			]
 			id: "21997EBEE59689D4"
 			rewards: [
@@ -221,7 +238,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Litografia UV e automação aérea programável"
+			subtitle: "PneumaticCraft: luz, ácido e paciência"
 			tasks: [
 				{
 					id: "4AA99460080EF549"
@@ -229,15 +246,15 @@
 					type: "item"
 				}
 			]
-			title: "PneumaticCraft · Placas de Circuito (PCB) & Drones"
+			title: "Placa de Circuito"
 			x: 2.5d
 			y: 2.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar Fluid Extractor (industrialforegoing:fluid_extractor), Latex Processing Unit e produzir Plastic (industrialforegoing:plastic)."
-				"Como funciona: coloque o Fluid Extractor encostado em um tronco de Acácia (dá mais látex!) sem precisar de energia; bombeie o Látex + Água na Latex Processing Unit para gerar Tiny Dry Rubber → cozinhe em Plastic."
-				"Próximo nível: Dissolution Chamber, Mob Crusher e Ore Laser Base (mineração infinita limpa alimentada por FE!)."
+				"O Fluid Extractor tira látex de um tronco encostado. Acácia rende mais, carvalho-escuro vem depois e carvalho comum rende pouco. O tronco se gasta devagar e precisa ser trocado."
+				"A Latex Processing Unit usa 75 mB de látex e 1.000 mB de água para cada bolinha de borracha seca. Junte as bolinhas em borracha e leve ao forno para fazer plástico."
+				"O plástico abre as outras máquinas do mod. Automatize a troca do tronco com um colocador de blocos antes de aumentar, porque é ela que costuma parar tudo."
 			]
 			id: "429F3A3244723395"
 			rewards: [
@@ -253,7 +270,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Extração de látex em árvores, mob farms e mineração a laser"
+			subtitle: "Industrial Foregoing: a borracha vem da árvore"
 			tasks: [
 				{
 					id: "14FB3F70FFAABEBE"
@@ -267,11 +284,11 @@
 					type: "item"
 				}
 			]
-			title: "Industrial Foregoing · Látex, Plástico & Ore Laser"
+			title: "Látex e Plástico"
 			x: 5.5d
 			y: 1.5d
 		}
 	]
-	subtitle: ["Cinco caminhos industriais distintos para fugir da mesmice"]
+	subtitle: ["Cinco indústrias diferentes; escolha uma e avance"]
 	title: "Indústria · MI, Oritech, Ender IO, PNC & IF"
 }

@@ -5,16 +5,16 @@
 	group: "5A31534C146836A1"
 	icon: { id: "ad_astra:launch_pad" }
 	id: "601D573F14D8090F"
-	order_index: 12
+	order_index: 2
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Antes de decolar, confirme: combustível de ida e volta, reserva de oxigênio, traje selado, bateria carregada e ponto de retorno registrado."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Antes de decolar, confirme cinco coisas: combustível de ida e volta, oxigênio reserva, traje completo, bateria carregada e ponto de retorno marcado."
+				"Segure o TI-69: ele mostra oxigênio, temperatura e gravidade do lugar onde você está. Confira os três antes de tirar o capacete."
+				"Marque a base com uma Waystone. O foguete do Ad Astra pousa perto de onde você escolher, não dentro da base."
 			]
-			icon: { id: "ad_astra:launch_pad" }
+			icon: { id: "ad_astra:ti_69" }
 			id: "5882CBAEEAA774D4"
 			optional: true
 			rewards: [
@@ -30,7 +30,7 @@
 			tasks: [
 				{
 					id: "29C5DA064B2A84AA"
-					item: { count: 1, id: "ad_astra:launch_pad" }
+					item: { count: 1, id: "ad_astra:ti_69" }
 					type: "item"
 				}
 			]
@@ -41,11 +41,11 @@
 		{
 			dependencies: ["5882CBAEEAA774D4"]
 			description: [
-				"Processe óleo com a Fuel Refinery do Ad Astra (ou integre diesel/gasolina na taxa 1:1 da Fase 14)."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Um foguete parado sem combustível é o erro mais comum da primeira viagem. A Fuel Refinery do Ad Astra resolve com petróleo."
+				"A refinaria recebe petróleo bruto por balde ou tubo, consome energia e devolve combustível no segundo tanque. A linha de petróleo do pack também serve, e o Ad Astra aceita diesel."
+				"Leve combustível para ida e volta. Encha o foguete na plataforma: clique agachado abre o tanque e o inventário."
 			]
-			icon: { id: "ad_astra:fuel_refinery" }
+			icon: { id: "ad_astra:fuel_bucket" }
 			id: "5326AC640E32A1FF"
 			optional: true
 			rewards: [
@@ -60,22 +60,23 @@
 			tasks: [
 				{
 					id: "62B5BF6E30943A75"
-					item: { count: 1, id: "ad_astra:fuel_refinery" }
+					item: { count: 1, id: "ad_astra:fuel_bucket" }
+					count: 3L
 					type: "item"
 				}
 			]
 			title: "Refinaria de Combustível"
-			x: 2.4d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5882CBAEEAA774D4"]
 			description: [
-				"O oxygen_loader abastece seus tanques portáteis e trajes com oxigênio extraído da água."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O traje leva pouco ar. O Gas Tank é a sua margem para uma caminhada longa."
+				"O Oxygen Loader transforma água em oxigênio e enche trajes e Gas Tanks. Com o Gas Tank na mão, clique com o botão direito para repassar o ar ao que está no inventário."
+				"Leve ao menos um tanque reserva cheio. Traje vazio não protege."
 			]
-			icon: { id: "ad_astra:oxygen_loader" }
+			icon: { id: "ad_astra:gas_tank" }
 			id: "5AD7F23658FF3DCF"
 			optional: true
 			rewards: [
@@ -90,20 +91,20 @@
 			tasks: [
 				{
 					id: "383BCF67CE45F54A"
-					item: { count: 1, id: "ad_astra:oxygen_loader" }
+					item: { count: 1, id: "ad_astra:gas_tank" }
 					type: "item"
 				}
 			]
 			title: "Carregador de Oxigênio"
-			x: 4.8d
-			y: 0.0d
+			x: 2.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["5326AC640E32A1FF"]
 			description: [
 				"O Fuel Loader do Giselle Addon abastece foguetes estacionados diretamente pela rede de fluidos."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Encoste o Fuel Loader na plataforma e ligue a rede de fluido e a energia. Ele abastece foguetes e rovers próximos."
+				"O Rocket Sensor, do mesmo addon, dá sinal pelo comparador: use para fechar a válvula quando o tanque encher."
 			]
 			icon: { id: "ad_astra_giselle_addon:fuel_loader" }
 			id: "363DA05EC2B59726"
@@ -125,15 +126,15 @@
 				}
 			]
 			title: "Abastecimento Automático (Giselle)"
-			x: 7.2d
-			y: 0.0d
+			x: 4.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["5AD7F23658FF3DCF"]
 			description: [
-				"Leve sempre uma oxygen_can reserva caso fique longe da estação ou do foguete."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Leve sempre uma Oxygen Can reserva caso fique longe da estação ou do foguete."
+				"A lata fica no inventário e guarda mais oxigênio que o traje. Encha no Oxygen Loader."
+				"Deixe uma lata cheia no baú do foguete e outra na base lunar."
 			]
 			icon: { id: "ad_astra_giselle_addon:oxygen_can" }
 			id: "17737CDF48E82325"
@@ -155,15 +156,15 @@
 				}
 			]
 			title: "Lata de Oxigênio Reserva"
-			x: 9.6d
-			y: 0.0d
+			x: 4.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["363DA05EC2B59726"]
 			description: [
-				"Use o hose_anchor do Cosmonautics junto com Fluid Pipes e Fluid Tanks do Create para equalizar combustível entre a estação e o foguete."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Hose Anchor liga duas redes de fluido por mangueira, útil para abastecer uma nave estacionada."
+				"Ponha uma âncora em cada rede de fluido. O encaixe iguala os níveis e passa pressão entre as duas, então separe combustível de oxigênio."
+				"Se nada passa, confira se as duas âncoras estão ligadas entre si e se há bomba girando em um dos lados."
 			]
 			icon: { id: "rocketnautics:hose_anchor" }
 			id: "6289618108C96432"
@@ -185,15 +186,15 @@
 				}
 			]
 			title: "Conexões de Fluidos e Âncoras"
-			x: 12.0d
-			y: 0.0d
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["5882CBAEEAA774D4"]
 			description: [
-				"Use o schematic ascension_space_starter_rocket na Schematic Table para montar seu primeiro foguete físico em poucos minutos."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"A planta ascension_space_starter_rocket, na Schematic Table, mostra um foguete físico pequeno com tanque, bomba e motor já no lugar."
+				"As pernas já saem presas ao casco e o tanque fica sobre a bomba e o motor. Falta ligar uma fonte de rotação à engrenagem ao lado da bomba e colar tudo."
+				"O voo deste projeto ainda não foi testado pela equipe do pack. Faça o primeiro teste baixo e sem tripulante."
 			]
 			icon: { id: "create:schematic" }
 			id: "596F7FA999E6C639"
@@ -215,20 +216,20 @@
 			tasks: [
 				{
 					id: "4DE3F843FD264C85"
-					title: "[Checklist manual] Abri ou montei o schematic ascension_space_starter_rocket."
+					title: "Montei o foguete inicial a partir da planta."
 					type: "checkmark"
 				}
 			]
 			title: "Schematic: Foguete Inicial"
-			x: 12.0d
-			y: 1.9d
+			x: 2.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["596F7FA999E6C639"]
 			description: [
-				"Ao subir além do limite atmosférico com uma nave física, Ad Astranautics transiciona para ad_astranautics:space mantendo geometria, inventários e passageiros."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Suba até passar do limite do céu. A nave física entra no espaço com casco, baús e passageiros juntos."
+				"Suba devagar no começo e guarde combustível para frear. Quem viaja solto pode ficar para trás na troca de dimensão: use assento."
+				"Só tem o foguete do Ad Astra? Ele também leva à órbita: no mapa de voo, escolha a estação espacial em vez do planeta."
 			]
 			icon: { id: "ad_astranautics:steel_engine" }
 			id: "17B4D0B27F8AC647"
@@ -250,20 +251,23 @@
 			tasks: [
 				{
 					id: "198CD6BEB230C4D6"
-					title: "[Checklist manual] Cheguei em ad_astranautics:space ou ad_astra:earth_orbit."
+					title: "Cheguei à órbita com nave ou foguete."
 					type: "checkmark"
 				}
 			]
 			title: "Primeira Órbita (Ad Astranautics)"
-			x: 9.6d
-			y: 1.9d
+			x: 4.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["17B4D0B27F8AC647"]
+			dependencies: [
+				"5326AC640E32A1FF"
+				"5AD7F23658FF3DCF"
+			]
 			description: [
-				"A campanha principal usa ad_astra:moon (Desh, minérios e dungeons). O Cosmonautics também mantém rocketnautics:moon para exploração física."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"A Lua do Ad Astra guarda desh e minérios. É o primeiro destino da campanha espacial."
+				"O foguete Tier 1 do Ad Astra basta. A nave física é outro jeito de ir, não um requisito."
+				"Traga pedra lunar suficiente para um piso: ela marca bem a plataforma de pouso e prova que você foi."
 			]
 			icon: { id: "ad_astra:raw_desh" }
 			id: "4E76D2D4CB007763"
@@ -285,20 +289,21 @@
 			tasks: [
 				{
 					id: "3F8D691324CCCBED"
-					title: "[Checklist manual] Pousei na Lua e coletei amostras lunares."
-					type: "checkmark"
+					item: { count: 1, id: "ad_astra:moon_stone" }
+					count: 32L
+					type: "item"
 				}
 			]
 			title: "Primeira Alunissagem (Lua)"
-			x: 7.2d
-			y: 1.9d
+			x: 4.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["4E76D2D4CB007763"]
 			description: [
-				"A nova estrutura lunar_emergency_bunker gera na Lua com O2, carregador, combustível, peças de foguete e loot temático."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O bunker lunar tem oxigênio, carregador, combustível e peças de foguete. É o primeiro ponto de apoio longe de casa."
+				"Procure com o Explorer's Compass já na Lua. O bunker fica perto da superfície e pode aparecer nas duas Luas do pack."
+				"As peças de lá continuam sujeitas às eras: um motor recuperado só funciona a partir da Era VI."
 			]
 			icon: { id: "rocketnautics:lunar_regolith_brick" }
 			id: "25BE1CB12AA1D533"
@@ -320,20 +325,21 @@
 			tasks: [
 				{
 					id: "379C4632CF7C6E8C"
-					title: "[Checklist manual] Localizei ou explorei um lunar_emergency_bunker."
-					type: "checkmark"
+					structure: "ascension:lunar_emergency_bunker"
+					title: "Encontre o bunker lunar"
+					type: "structure"
 				}
 			]
 			title: "Abrigo de Emergência Lunar"
-			x: 4.8d
-			y: 1.9d
+			x: 6.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["4E76D2D4CB007763"]
 			description: [
-				"Use freios RCS/retrógrados ao retornar para o planeta — PlanetApproach aplica desaceleração automática em aproximações de Ad Astranautics."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Voltar também é parte do voo. Escolha o destino com calma e chegue com reserva para frear."
+				"Na volta com o módulo de pouso do Ad Astra, segure Espaço para frear nos últimos blocos. Numa nave física, comece a frear bem antes."
+				"Pousou longe? Use a Waystone de retorno e volte depois para buscar o módulo e o foguete."
 			]
 			icon: { id: "ad_astra:desh_plate" }
 			id: "40ECE6CC608E7A0D"
@@ -355,20 +361,20 @@
 			tasks: [
 				{
 					id: "497DCECC92DE24C8"
-					title: "[Checklist manual] Retornei da órbita/Lua ao Overworld em segurança."
+					title: "Voltei da Lua para a Terra em segurança."
 					type: "checkmark"
 				}
 			]
 			title: "Procedimento de Reentrada"
-			x: 2.4d
-			y: 1.9d
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["40ECE6CC608E7A0D"]
 			description: [
-				"Plante bandeiras do Ad Astra em suas bases: o Ad Astranautics transforma bandeiras em waypoints orbitais visíveis na reentrada."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Uma bandeira do Ad Astra vira um farol visível do espaço quando o Ad Astranautics está instalado."
+				"Clique na bandeira para dar nome ao farol e escolher a distância de visão. A mesma tela permite desligar ou compartilhar o ponto no chat."
+				"A bandeira não protege o terreno. Para isso use FTB Chunks e deixe um raio livre de torres em volta."
 			]
 			icon: { id: "ad_astra:iron_plating" }
 			id: "138C9531FCF4AD40"
@@ -390,13 +396,13 @@
 			tasks: [
 				{
 					id: "2D89422414510FA8"
-					title: "[Checklist manual] Marquei minha plataforma principal com uma bandeira/waypoint."
+					title: "Marquei minha plataforma com um farol."
 					type: "checkmark"
 				}
 			]
 			title: "Sinalização de Pouso & Bandeiras"
-			x: 0.0d
-			y: 1.9d
+			x: 8.0d
+			y: 0.0d
 		}
 	]
 	subtitle: ["Da plataforma terrestre à órbita e retorno seguro ao Overworld"]

@@ -1,0 +1,252 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_construcao_estoque"
+	group: "65ED7D6F58850F04"
+	icon: { id: "sophisticatedstorage:controller" }
+	id: "397B9F11FB1495AA"
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"O Basic Tier Upgrade leva gravetos e uma alavanca e transforma um baú ou barril comum em versão do mod, com tudo dentro. As melhorias seguintes aumentam o espaço do mesmo jeito."
+				"Barril economiza espaço e abre mesmo com bloco em cima. Baú duplo é melhor para o que você abre toda hora."
+				"A Packing Tape lacra o móvel cheio para mudança. Ela gasta, então confira os usos restantes."
+			]
+			icon: { id: "sophisticatedstorage:basic_tier_upgrade" }
+			id: "2698AAF119319A2D"
+			optional: true
+			rewards: [
+				{
+					id: "3A5BDABE497EA201"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "6C1352E0FD5BCB9D"
+					item: { count: 4, id: "minecraft:lever" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Sophisticated Storage: melhore sem esvaziar"
+			tasks: [
+				{
+					id: "3E550160CB3C3744"
+					item: { count: 1, id: "sophisticatedstorage:basic_tier_upgrade" }
+					type: "item"
+				}
+				{
+					id: "64731545B3CF4236"
+					item: { count: 1, id: "sophisticatedstorage:packing_tape" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "O Baú que Cresce"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2698AAF119319A2D"]
+			description: [
+				"O Limited Barrel tem de um a quatro espaços, mas cada um guarda muito mais que uma pilha. Menos espaços, mais capacidade por item. O desenho na frente mostra o conteúdo."
+				"Use para pedregulho, ferro, redstone e o que mais lotar os baús. Clique para guardar e bata para retirar."
+				"Stack Upgrade dobra a pilha já no primeiro nível e custa troncos e a base de melhoria."
+			]
+			icon: { id: "sophisticatedstorage:limited_barrel_1" }
+			id: "1263712F52FDBE0E"
+			optional: true
+			rewards: [
+				{
+					id: "731668EED96930CA"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "57EAD46D3EF23171"
+					item: { count: 16, id: "minecraft:oak_log" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Limited Barrel para material a granel"
+			tasks: [
+				{
+					id: "321F6E6768B2D8B7"
+					item: { count: 1, id: "sophisticatedstorage:limited_barrel_1" }
+					type: "item"
+				}
+				{
+					id: "38D3DC874678A3CA"
+					item: { count: 1, id: "sophisticatedstorage:limited_barrel_4" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "1D8A2273B9D1777A"
+					item: { count: 1, id: "sophisticatedstorage:stack_upgrade_tier_1" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Um Item por Barril"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1263712F52FDBE0E"]
+			description: [
+				"O Storage Controller junta os móveis encostados num estoque só. Jogue os itens nele e cada um vai para o lugar onde já existe igual."
+				"Para um grupo separado, use o Storage Link e ligue os dois com a Storage Tool. A mesma ferramenta trava espaços e esconde contadores."
+				"Os blocos de entrada e saída recebem funil ou cano. É um bom sistema antes de AE2 ou Refined Storage, e continua útil depois."
+			]
+			icon: { id: "sophisticatedstorage:controller" }
+			id: "17F6F18718926049"
+			optional: true
+			rewards: [
+				{
+					id: "3AE1E247FE12C381"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "6E9ED6718EC57F02"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Controlador, ligação e entrada única"
+			tasks: [
+				{
+					id: "21D46759629EBA80"
+					item: { count: 1, id: "sophisticatedstorage:controller" }
+					type: "item"
+				}
+				{
+					id: "3283DC154D7E2687"
+					item: { count: 1, id: "sophisticatedstorage:storage_tool" }
+					type: "item"
+				}
+				{
+					id: "2B043B98C2E255D2"
+					item: { count: 1, id: "sophisticatedstorage:storage_link" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "7744BFEF5C1F8810"
+					item: { count: 1, id: "sophisticatedstorage:storage_io" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Parede que se Fala"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2698AAF119319A2D"]
+			description: [
+				"A Upgrade Base leva tábuas e ferro e serve para todas as melhorias. A de compactação junta itens em 2x2; a avançada faz 3x3, então pepita vira barra e barra vira bloco."
+				"O ímã recolhe o que cai por perto. O Void apaga o excesso: marque só o que você tem certeza que sobra."
+				"Ponha compactação na saída da mina e ímã na fazenda. Uma melhoria bem escolhida substitui várias máquinas pequenas."
+			]
+			icon: { id: "sophisticatedstorage:upgrade_base" }
+			id: "1FA49FC2E0812380"
+			optional: true
+			rewards: [
+				{
+					id: "70688BFA754E9FB7"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "411164D1B883C676"
+					item: { count: 16, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Compactar, recolher e descartar"
+			tasks: [
+				{
+					id: "1CDA7B93E6BCA62D"
+					item: { count: 1, id: "sophisticatedstorage:upgrade_base" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "4EF910C2DE5CF76A"
+					item: { count: 1, id: "sophisticatedstorage:compacting_upgrade" }
+					type: "item"
+				}
+				{
+					id: "586D7EB6E6E8D22F"
+					item: { count: 1, id: "sophisticatedstorage:magnet_upgrade" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "4D0C1C2ABD7F2C59"
+					item: { count: 1, id: "sophisticatedstorage:void_upgrade" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Baú que Trabalha"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["17F6F18718926049"]
+			description: [
+				"A Decoration Table pinta os móveis com a textura dos seus blocos, e o pincel aplica o mesmo desenho em vários de uma vez."
+				"Agrupe por uso, não por mod: construção, comida, metais, magia e peças. Deixe um quinto dos espaços livre para o que ainda não existe."
+				"Está pronta quando outra pessoa guarda uma mochila cheia sem perguntar onde vai cada coisa."
+			]
+			icon: { id: "sophisticatedstorage:decoration_table" }
+			id: "3A34A515589857EF"
+			optional: true
+			rewards: [
+				{
+					id: "77AEE60AB03F60B4"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "501231596469BC6C"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Bonita, com nome e com espaço livre"
+			tasks: [
+				{
+					id: "122C91BD76063AF9"
+					item: { count: 1, id: "sophisticatedstorage:decoration_table" }
+					type: "item"
+				}
+				{
+					id: "3E284FBE5F0BCA01"
+					item: { count: 1, id: "sophisticatedstorage:paintbrush" }
+					type: "item"
+				}
+				{
+					id: "2C80C3DF6B269F20"
+					title: "[Confirmação manual] Alguém guardou itens na minha sala sem pedir ajuda, ou eu testei uma mochila cheia."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: Sala de Estoque"
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Baús que crescem e trabalham."]
+	title: "Construção · Estoque organizado"
+}

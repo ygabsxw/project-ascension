@@ -99,6 +99,197 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Memorando 17"
+                  },
+                  "author": "Tomás Arruda",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-017 · Dia 77, Ano 59\\n\\nRefiz a conta oito vezes. O reator entrega 3% além do que o combustível contém. O conversor novo entrega 40%.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não existe energia sobrando. Se ela aparece aqui, falta em outro lugar. Peço que alguém procure esse lugar antes de ligarmos o próximo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Resposta da chefia, à mão: \\\"Bom trabalho. Não circule.\\\"\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-017"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Rede: guia do técnico"
+                  },
+                  "author": "Nexus Technologies",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-007 · Ano 54\\n\\nModem sem fio alcança mais quanto mais alto estiver. Quatro computadores com posição conhecida bastam para o GPS local. Dê nome às máquinas antes de precisar delas.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os terminais públicos respondem ao comando legado. Funcionam em qualquer computador novo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O arquivo central fica no centro de dados: abandoned_data_center.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-007"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Teste de sincronia"
+                  },
+                  "author": "Lin Moura",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-045 · Dia 189, Ano 61\\n\\nSete pontos, um só instante. Erro permitido: um pulso. Na primeira tentativa erramos por nove. Na décima, por um.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A ordem de chamada é a de fundação: Industries, Helios, Abyssal, Genesis, Atlas, Nexus, Aether. Decorem.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A Directorate não entra na lista. Ela fala por último.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-045"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Comentário no código"
+                  },
+                  "author": "L. M.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-061 · Dia 199, Ano 61\\n\\n-- se alguém ler isto: o programa funciona. -- testei com a frase certa e com mil erradas. -- só não testei com quem vai usar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sexta palavra, da sexta casa:\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"MESMA\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última está num templo ou numa vila sem fios.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Ata da reunião sem ata"
+                  },
+                  "author": "Secretaria",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-020 · Dia 305, Ano 60\\n\\nPresentes: sete casas e a Diretora. Pauta: uma.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Arruda mostrou a conta. Quental tocou a gravação. Salgueiro desenhou o fio na lousa. Moura leu o prazo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Ninguém discutiu os números. Discutimos quem contaria às pessoas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-020"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

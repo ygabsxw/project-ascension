@@ -184,6 +184,151 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Mina profunda, frente 7"
+                  },
+                  "author": "Chefe de Frente",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-038 · Dia 12, Ano 49\\n\\nO veio roxo aparece sem rocha em volta, como se tivesse sido posto ali. As brocas param a um palmo dele. Não é dureza. Elas perdem força.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Helios comprou tudo. Pagam dez vezes o preço do ouro e pedem segredo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para outra frente como esta, procure deep_mining_shaft em serras e picos rochosos.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-038"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Conversor D: ficha técnica"
+                  },
+                  "author": "Laboratório de Fusão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-033 · Dia 210, Ano 59\\n\\nNúcleo dracônico em gaiola de contenção. A contenção gasta energia para existir. Se o campo cai abaixo do mínimo, não há desligamento: desligue antes.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Arruda insiste que o cristal não gera nada, só deixa passar. A frase entrou na ficha como nota de rodapé.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Nunca opere sozinho e nunca perto de moradia.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-033"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Carta de abertura"
+                  },
+                  "author": "Irene Valadão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-001 · Dia 1, Ano 52\\n\\nSete casas, uma mesa. O projeto tem um objetivo simples de dizer: que a nossa história não caiba num planeta só.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Cada casa mantém seus segredos. Peço apenas que não os guardem de mim.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os registros da Directorate ficam no complexo subterrâneo e no centro de dados. Cópias saem com quem viaja.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-001"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Para quem abrir a porta"
+                  },
+                  "author": "I. V.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-040 · Dia 200, Ano 61\\n\\nVocê já deve ter reparado: as máquinas estavam vazias, as portas abertas, os papéis em ordem. Foi de propósito.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não deixamos ruínas. Deixamos um começo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última carta está no terminal, atrás da frase das sete casas. Não tenha pressa. Nós temos tempo.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-040"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
     }
   ]
 }

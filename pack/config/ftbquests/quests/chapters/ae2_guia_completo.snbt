@@ -5,14 +5,14 @@
 	group: "59C8B28EB9BEA3D6"
 	icon: { id: "ae2:controller" }
 	id: "7D75198F0C9AFBE6"
-	order_index: 2
+	order_index: 1
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional/Rota Digital A] Objetivo: montar uma rede AE2 limpa, diagnosticada e capaz de fabricar qualquer item em segundos."
-				"Glossário rápido: cabo normal = 8 canais; Dense Cable = 32 canais; P2P = túnel comprimido com até 32 canais por face!"
-				"Dica: segure G sobre um bloco AE2 para abrir o guia integrado GuideME!"
+				"O AE2 guarda tudo em células dentro de um Drive e mostra o estoque inteiro numa tela com busca. Depois, a mesma rede aprende receitas e fabrica o que você pedir."
+				"Três palavras aparecem o tempo todo. Célula é o disco. Drive é a gaveta das células. Canal é a vaga que cada aparelho ocupa: um cabo comum tem 8, um cabo denso tem 32."
+				"Segure G sobre um item do AE2 para abrir o guia do mod na página certa. Refined Storage faz o mesmo trabalho sem canais. As duas rotas valem."
 			]
 			icon: { id: "ae2:controller" }
 			id: "1519F3ECF14FACE7"
@@ -26,11 +26,11 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Chega de abrir 20 baús!"
+			subtitle: "Um estoque só, em qualquer terminal"
 			tasks: [
 				{
 					id: "5BA3DBDEEA4EC998"
-					title: "[Checklist manual] Entendi a diferença entre Drive, Célula e Canal no AE2."
+					title: "Entendi o que são célula, Drive e canal."
 					type: "checkmark"
 				}
 			]
@@ -41,9 +41,9 @@
 		{
 			dependencies: ["1519F3ECF14FACE7"]
 			description: [
-				"Como encontrar: use o Meteorite Compass (crafting barato!) para localizar um meteorito caído no Overworld."
-				"Colete: Sky Stone + 4 Presses (Logic, Calculation, Engineering, Silicon) + Flawless/Budding Certus Quartz!"
-				"Dica: não quebre Flawless Budding Certus sem Cardboard Box ou espacial — ele nunca se degrada!"
+				"A bússola de meteoritos aponta para o mais próximo. No centro da cratera há um cubo misterioso: quebre para pegar os moldes de processador. A pedra escura em volta é Sky Stone."
+				"Leve também cristais de certus. Eles crescem em blocos brotantes, dentro do meteorito. O cristal maduro solta quatro, e a Fortuna aumenta. Quebrado antes da hora, dá só um pó."
+				"O bloco brotante impecável nunca se gasta e se perde se você quebrar, até com Toque Suave. Deixe no lugar e volte para colher."
 			]
 			icon: { id: "ae2:sky_stone_block" }
 			id: "3D53CCFCEFED3CA7"
@@ -56,7 +56,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Primeiro passo obrigatório do AE2"
+			subtitle: "Tudo começa numa cratera"
 			tasks: [
 				{
 					id: "51211CFE37B97451"
@@ -71,16 +71,16 @@
 					type: "item"
 				}
 			]
-			title: "Meteorito, Sky Stone & Certus Quartz"
-			x: 2.4d
+			title: "Meteorito, Sky Stone & Certus"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3D53CCFCEFED3CA7"]
 			description: [
-				"Fluxo: carregue Certus no Charger → Charged Certus Quartz. Jogue Charged Certus + Nether Quartz + Redstone na água → 2× Fluix!"
-				"Dica: o Charger também aceita FE direta ou rotação manual de manivela (Crank)."
-				"Próximo passo: use os cristais para montar o Inscriber e os primeiros cabos."
+				"O Charger carrega cristais de certus. Ele aceita um cabo de energia ou uma manivela em cima, girada na mão. Sem gerador, a manivela resolve o começo."
+				"Jogue na água um certus carregado, um quartzo do Nether e uma redstone. Em instantes eles viram fluix, a base dos cabos e de quase todo aparelho."
+				"Se nada acontecer, confira se o cristal é o carregado e se os três itens caíram juntos na mesma poça."
 			]
 			icon: { id: "ae2:charger" }
 			id: "392C0DE5698DC305"
@@ -93,7 +93,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Matéria-prima elétrica do AE2"
+			subtitle: "Carregue, jogue na água, recolha"
 			tasks: [
 				{
 					id: "53A1FF06875656D1"
@@ -107,16 +107,16 @@
 					type: "item"
 				}
 			]
-			title: "Charger & Fluix Crystals"
-			x: 4.8d
+			title: "Charger & cristal fluix"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["392C0DE5698DC305"]
 			description: [
-				"Como usar: coloque uma Press no slot central + material + redstone/silicon para criar Logic, Calculation e Engineering Processors."
-				"Upgrade rápido: assim que possível, suba para ex_inscriber (ExtendedAE) ou Circuit Cutter — aceita 4× mais rápido!"
-				"Dica: automatize 4 Inscribers em linha com AE2/LaserIO para nunca mais fazer processador na mão."
+				"Cada processador sai em três passos no Inscriber. Primeiro o molde grava o material: ouro no lógico, certus no de cálculo, diamante no de engenharia. Depois outro molde grava o silício. Por fim, os dois se juntam com redstone."
+				"O molde não se gasta. Com quatro Inscribers em fila, um para cada gravação e um para a montagem, você só repõe a matéria-prima."
+				"O Inscriber pode empurrar o resultado para o baú vizinho: ligue a saída automática na tela dele. A opção de lados decide por onde cada item entra."
 			]
 			icon: { id: "ae2:inscriber" }
 			id: "1FEA1A92111F4810"
@@ -129,26 +129,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Imprima processadores AE2"
+			subtitle: "Três circuitos, um método"
 			tasks: [
 				{
 					id: "2BC6D7FCD8E4B37C"
-					item: { count: 1, id: "ae2:inscriber" }
+					item: { count: 1, id: "ae2:engineering_processor" }
 					type: "item"
 				}
 			]
-			title: "Inscriber (ou Extended Inscriber)"
-			x: 7.2d
+			title: "Processadores na prensa"
+			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1FEA1A92111F4810"]
 			description: [
-				"Como montar: conecte Energy Acceptor (recebe FE) → Fluix Smart Cable → ME Drive (com Storage Cell dentro) → Crafting Terminal."
-				"Erro comum: colocar a ME Drive sem célula dentro — ela não guarda nada sozinha!"
-				"Verificação: o Smart Cable exibe quantos canais (de 8) estão em uso ao passar o mouse."
+				"Com o Energy Acceptor, o Drive e o Crafting Terminal ligados, cada 2 FE viram 1 AE. A Energy Cell guarda AE e segura a rede quando o gerador falha."
+				"Uma célula de 1k aceita até 63 tipos de item. Cada tipo novo ocupa espaço fixo. Por isso, muitos itens diferentes em pouca quantidade enchem a célula rápido."
+				"O ME Chest abre uma célula sozinho, com tela própria. Ele serve de baú em uma base pequena e para conferir uma célula fora da rede. Sem controlador, a rede funciona com até 8 aparelhos."
 			]
-			icon: { id: "ae2:energy_acceptor" }
+			icon: { id: "ae2:energy_cell" }
 			id: "1DE02C7DC09B7D63"
 			optional: true
 			rewards: [
@@ -159,16 +159,16 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Seu primeiro computador de itens"
+			subtitle: "Bateria, célula extra e baú ME"
 			tasks: [
 				{
 					id: "7F4EF9C26F1F9C7C"
-					item: { count: 1, id: "ae2:energy_acceptor" }
+					item: { count: 1, id: "ae2:energy_cell" }
 					type: "item"
 				}
 				{
 					id: "656E41305652892E"
-					item: { count: 1, id: "ae2:drive" }
+					item: { count: 1, id: "ae2:chest" }
 					type: "item"
 				}
 				{
@@ -178,22 +178,22 @@
 				}
 				{
 					id: "179A622AF5B47F22"
-					item: { count: 1, id: "ae2:crafting_terminal" }
+					item: { count: 1, id: "ae2:terminal" }
 					type: "item"
 				}
 			]
-			title: "Primeira Rede: Energy Acceptor + Drive + Terminal"
-			x: 9.6d
-			y: 0.0d
+			title: "Reserva para a primeira rede"
+			x: 8.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["1DE02C7DC09B7D63"]
 			description: [
-				"Como funciona: cada face do Controller fornece 32 canais (até um cubo oco 7×7×7!)."
-				"Regra de ouro: NUNCA faça um loop fechado com ME Controller ligado a outro Controller por cabo!"
-				"Diagnóstico: use o AE2 Network Analyser (Fase 9) para enxergar canais em uso visualmente."
+				"O controlador é o tronco e cada face dele solta 32 canais. O cabo denso leva os 32, os galhos de cabo comum levam 8. Só pode haver um controlador por rede, mas ele pode ter vários blocos juntos, até 7×7×7."
+				"O canal segue o caminho mais curto e não se divide entre dois caminhos. Evite voltas: um galho que toca outro galho bagunça a contagem. Cabos de cores diferentes não se conectam."
+				"A ferramenta de rede mostra o consumo, e o analisador desenha os canais no mundo. Se o controlador ficar vermelho, o formato dele não é válido."
 			]
-			icon: { id: "ae2:controller" }
+			icon: { id: "ae2:network_tool" }
 			id: "63538D2C3622782B"
 			optional: true
 			rewards: [
@@ -204,16 +204,16 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Escale para centenas de dispositivos"
+			subtitle: "Desenhe a rede como uma árvore"
 			tasks: [
 				{
 					id: "606658CDFED00FF1"
-					item: { count: 1, id: "ae2:controller" }
+					item: { count: 1, id: "ae2:network_tool" }
 					type: "item"
 				}
 				{
 					id: "20453CA8A96CB54F"
-					item: { count: 1, id: "ae2:fluix_smart_cable" }
+					item: { count: 1, id: "ae2:fluix_smart_dense_cable" }
 					count: 8L
 					type: "item"
 				}
@@ -223,16 +223,16 @@
 					type: "item"
 				}
 			]
-			title: "ME Controller & Canais"
-			x: 9.6d
-			y: 1.9d
+			title: "Canais sem mistério"
+			x: 10.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["63538D2C3622782B"]
+			dependencies: ["1DE02C7DC09B7D63"]
 			description: [
-				"Como usar: conecte um Storage Bus ao Functional Storage Controller — toda sua parede de gavetas aparece no terminal!"
-				"Import Bus puxa itens de máquinas para a rede; Export Bus empurra para manter reatores/fornalhas abastecidos."
-				"Dica: use Capacity/Fuzzy/Inverter Cards para filtros precisos."
+				"O Storage Bus faz a rede usar um baú, uma parede de gavetas ou um tanque como se fosse célula. Encostado num controlador de gavetas, ele mostra todas no terminal."
+				"A Interface faz o contrário: mantém na frente dela até nove itens na quantidade que você marcar. Máquinas e tubos de outros mods pegam dali."
+				"Dê prioridade alta ao barramento que guarda um item só e deixe as células com a prioridade baixa. A placa de capacidade aumenta o número de filtros."
 			]
 			icon: { id: "ae2:storage_bus" }
 			id: "39A34122783F926E"
@@ -245,7 +245,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Conecte gavetas e fazendas"
+			subtitle: "Baús de fora, rede por dentro"
 			tasks: [
 				{
 					id: "1E6077E44A80F383"
@@ -254,25 +254,25 @@
 				}
 				{
 					id: "4EE8E77A67EAC4F2"
-					item: { count: 1, id: "ae2:import_bus" }
+					item: { count: 1, id: "ae2:interface" }
 					type: "item"
 				}
 				{
 					id: "66C891DD57935013"
-					item: { count: 1, id: "ae2:export_bus" }
+					item: { count: 1, id: "ae2:capacity_card" }
 					type: "item"
 				}
 			]
-			title: "Storage Bus & Import/Export Buses"
-			x: 7.2d
-			y: 1.9d
+			title: "Storage Bus e Interface"
+			x: 10.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["39A34122783F926E"]
+			dependencies: ["63538D2C3622782B"]
 			description: [
-				"Como usar: conecte um ME P2P Tunnel na face do Controller (entrada) e linke com Memory Card para saídas distantes."
-				"Tipos extras: também existem P2P de FE, Fluidos, Itens e Luz!"
-				"Dica: use cores diferentes de cabos Smart para nunca cruzar a rede espinha-dorsal (backbone)."
+				"O túnel P2P leva algo de uma ponta à outra gastando um canal em cada ponta. O tipo ME leva até 32 canais: perfeito para abastecer uma sala distante com um só cabo comum."
+				"Com o cartão de memória, agache e clique na entrada. Depois clique em cada saída. Para mudar o tipo, clique no túnel com um cabo, um balde, um baú ou uma redstone."
+				"Um túnel ME não passa dentro de outro. Deixe os túneis numa rede só deles, sem outros aparelhos. O de energia perde 2,5% no caminho."
 			]
 			icon: { id: "ae2:me_p2p_tunnel" }
 			id: "1512CB9ADE81FF5D"
@@ -285,7 +285,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "32 canais dentro de 1 canal"
+			subtitle: "32 canais passando por uma vaga"
 			tasks: [
 				{
 					id: "637BDA7B0920EE14"
@@ -293,16 +293,16 @@
 					type: "item"
 				}
 			]
-			title: "P2P Tunnels · Canais sem Dor de Cabeça"
-			x: 4.8d
-			y: 1.9d
+			title: "Túneis P2P"
+			x: 12.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["1512CB9ADE81FF5D"]
+			dependencies: ["1DE02C7DC09B7D63"]
 			description: [
-				"Como montar: um multibloco retangular com 64k Crafting Storage + Co-Processing Units forma sua CPU."
-				"Receitas: grave Blank Patterns no Pattern Encoding Terminal e coloque no Pattern Provider encostado em um Molecular Assembler!"
-				"Processamento externo: encoste o Pattern Provider em uma máquina (ex.: Mekanism/Create) para autocrafting industrial!"
+				"A CPU é um bloco retangular cheio. O armazenamento de fabricação é a memória: pedido grande com muitos passos precisa de mais. Cada CPU cuida de um pedido por vez."
+				"O monitor de fabricação mostra na parede o que está sendo feito. A Crafting Unit só completa o retângulo. A CPU não encosta no resto da rede: basta um cabo."
+				"Grave padrões simples primeiro, como tábuas e gravetos. Depois peça um item que use os dois e veja a rede fazer os passos em ordem."
 			]
 			icon: { id: "ae2:64k_crafting_storage" }
 			id: "7C04CE2BBEBCEBD8"
@@ -315,7 +315,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "O coração do autocrafting"
+			subtitle: "Memória, monitor e padrões"
 			tasks: [
 				{
 					id: "2B78A26A88C6E405"
@@ -324,30 +324,32 @@
 				}
 				{
 					id: "24CF817918CFC77F"
-					item: { count: 1, id: "ae2:pattern_encoding_terminal" }
+					item: { count: 1, id: "ae2:crafting_monitor" }
 					type: "item"
 				}
 				{
 					id: "1F32861510837B29"
-					item: { count: 1, id: "ae2:pattern_provider" }
+					item: { count: 1, id: "ae2:crafting_unit" }
+					count: 2L
 					type: "item"
 				}
 				{
 					id: "24B728E251C0FC19"
-					item: { count: 1, id: "ae2:molecular_assembler" }
+					item: { count: 1, id: "ae2:blank_pattern" }
+					count: 8L
 					type: "item"
 				}
 			]
-			title: "Crafting CPU & Pattern Providers"
-			x: 2.4d
-			y: 1.9d
+			title: "Uma CPU que aguenta o pedido"
+			x: 10.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["7C04CE2BBEBCEBD8"]
+			dependencies: ["1DE02C7DC09B7D63"]
 			description: [
-				"O que adicionam: AE2 Things traz DISK Drives (ignoram limite de 63 tipos!); MEGA Cells chega até 256M (Era VIII) e MEGA Pattern Provider."
-				"Por quê: ideal para bases gigantes que estocam milhões de itens e dezenas de mods."
-				"Dica: lembre-se que células 256M ficam excluídas do ProjectE e gateadas na Era VIII."
+				"Dois mods aumentam o estoque de jeitos diferentes. Os discos do AE2 Things não têm o limite de 63 tipos: servem para a bagunça variada. As células MEGA guardam milhões de poucos itens."
+				"A carcaça do disco usa netherita, ametista e vidro de quartzo. O componente MEGA continua a escada das células comuns: 1M vem depois de 256k."
+				"Prefira vários discos médios. Se um se perde, você não perde tudo. A maior célula de itens, de 256M, é da Era VIII."
 			]
 			icon: { id: "ae2things:disk_drive_1k" }
 			id: "4FF5E5417B7B3600"
@@ -360,7 +362,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Armazenamento colossal"
+			subtitle: "DISK drives e células MEGA"
 			tasks: [
 				{
 					id: "5C0FA2220B68909D"
@@ -373,16 +375,16 @@
 					type: "item"
 				}
 			]
-			title: "MEGA Cells & AE2 Things"
-			x: 0.0d
-			y: 1.9d
+			title: "Quando 63 tipos não bastam"
+			x: 10.0d
+			y: 7.5d
 		}
 		{
-			dependencies: ["4FF5E5417B7B3600"]
+			dependencies: ["7C04CE2BBEBCEBD8"]
 			description: [
-				"ExtendedAE: Extended Pattern Provider/Assembler, Wireless Connector e Assembler Matrix (multibloco gigante de velocidade!)."
-				"AdvancedAE: Reaction Chamber (receitas rápidas), Quantum Core/Armor e Quantum Crafter automático!"
-				"Dica: use Pattern Modifier para multiplicar receitas em lote rapidamente."
+				"O Extended Pattern Provider é o provedor comum com muito mais espaço para padrões. Há um kit que transforma o antigo no lugar: agache e clique, e os padrões ficam."
+				"O Crystal Assembler faz em lote processadores, fluix e peças do mod. A Reaction Chamber usa água como apoio: 16 certus carregados, 16 quartzos e 16 redstones viram 64 fluix."
+				"A Reaction Chamber puxa muita energia de uma vez. Ponha uma célula de energia densa na mesma rede."
 			]
 			icon: { id: "extendedae:ex_pattern_provider" }
 			id: "199B3558BBF75809"
@@ -395,7 +397,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Assembler Matrix & Quantum Crafter"
+			subtitle: "Mais padrões por bloco, menos espera"
 			tasks: [
 				{
 					id: "135BEEFAD0D3E38F"
@@ -414,15 +416,15 @@
 				}
 			]
 			title: "ExtendedAE & AdvancedAE"
-			x: 0.0d
-			y: 3.8d
+			x: 12.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["199B3558BBF75809"]
+			dependencies: ["7C04CE2BBEBCEBD8"]
 			description: [
-				"ME Requester: mantenha automaticamente X unidades de Vidro, Circuitos ou Ligas sempre em estoque!"
-				"Terminais sem fio: AE2WTlib unifica Crafting, Pattern e Interface num único Wireless Universal Terminal!"
-				"Integração: adicione Import/Export Card no terminal para filtrar lixo da mochila direto para a rede."
+				"O ME Requester mantém uma quantidade mínima. Diga o item, o total desejado e o tamanho do lote. Quando o estoque cai, ele pede a fabricação. Precisa haver um padrão e uma CPU livre na mesma rede."
+				"O terminal universal junta num aparelho os terminais sem fio de fabricação, de padrões e de acesso. Ele depende de um ponto de acesso no alcance e de carga, feita no Charger."
+				"A luz do Requester ajuda: cinza é parado, verde é pronto, vermelho é falta de material."
 			]
 			icon: { id: "merequester:requester" }
 			id: "126CEB831CEB39DC"
@@ -435,7 +437,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Estoque mínimo sempre pronto"
+			subtitle: "A rede repõe antes de você notar"
 			tasks: [
 				{
 					id: "789254C2CD8B2EF8"
@@ -448,16 +450,16 @@
 					type: "item"
 				}
 			]
-			title: "ME Requester & Terminais Sem Fio"
-			x: 2.4d
-			y: 3.8d
+			title: "Estoque mínimo e terminal universal"
+			x: 12.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["126CEB831CEB39DC"]
+			dependencies: ["1DE02C7DC09B7D63"]
 			description: [
-				"Applied Mekanistics: armazena e faz autocrafting de gases/slurries Mekanism sem tanques extras!"
-				"Ars Énergistique: ME Source Jar conecta mana mágica do Ars Nouveau diretamente na sua rede AE2."
-				"Verificação: confira receitas de armazenamento químico/mágico filtrando '@appmek' e '@arseng' no JEI."
+				"O Applied Mekanistics cria células para os gases e pastas do Mekanism. A rede passa a guardar hidrogênio ao lado do ferro e a usar esses químicos em padrões de máquina."
+				"O Ars Énergistique faz o mesmo com a Source do Ars Nouveau. O ME Source Jar é feito no aparato de encantamento e serve de ponte: os rituais bebem dele, e a rede o enche."
+				"Cada tipo de conteúdo precisa de célula própria. Uma célula de item não guarda gás nem Source."
 			]
 			icon: { id: "arseng:me_source_jar" }
 			id: "1C8C8C306BD9F488"
@@ -470,7 +472,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Químicos e Source direto no AE2"
+			subtitle: "Applied Mekanistics e Ars Énergistique"
 			tasks: [
 				{
 					id: "4A86C81BEA16D0ED"
@@ -478,16 +480,16 @@
 					type: "item"
 				}
 			]
-			title: "Applied Mekanistics & Ars Énergistique"
-			x: 4.8d
-			y: 3.8d
+			title: "Químicos e magia na rede"
+			x: 10.0d
+			y: 9.0d
 		}
 		{
-			dependencies: ["1C8C8C306BD9F488"]
+			dependencies: ["7C04CE2BBEBCEBD8"]
 			description: [
-				"Objetivo: gravar um Processing Pattern de uma máquina externa (ex.: Metallurgic Infuser ou Foundry), pedir 16 unidades e ver a rede completar sozinha!"
-				"Erro comum: esquecer de configurar o lado de retorno (Output) de volta para o Pattern Provider."
-				"Parabéns: sua base agora opera como uma megafábrica digital real!"
+				"Grave um padrão de processamento: à esquerda o que entra na máquina, à direita o que sai. Encoste o Pattern Provider na entrada e, com um cano, traga o resultado de volta para o próprio provedor."
+				"Peça 16 unidades. Se o pedido ficar parado, veja em que passo ele está. Item preso na máquina é falta de energia ou receita errada. Item pronto que não volta é a saída sem ligação."
+				"Se a máquina aceita várias receitas, ligue o modo de bloqueio. O provedor espera ela esvaziar antes de mandar o próximo lote."
 			]
 			icon: { id: "ae2:pattern_access_terminal" }
 			id: "668271A8583C283E"
@@ -500,19 +502,19 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Exemplo: peça 16x aço/liga no terminal"
+			subtitle: "O primeiro pedido fora do AE2"
 			tasks: [
 				{
 					id: "370D68EDB38D5CA1"
-					title: "[Checklist manual] Solicitei e concluí um autocrafting de máquina externa pelo AE2."
+					title: "Pedi e recebi um item feito em máquina externa pelo AE2."
 					type: "checkmark"
 				}
 			]
-			title: "Check: Autocrafting Externo Funcionando"
-			x: 7.2d
-			y: 3.8d
+			title: "Uma máquina que obedece ao terminal"
+			x: 12.0d
+			y: 4.5d
 		}
 	]
-	subtitle: ["Meteorito, Inscriber, canais, P2P, células, MEGA, ExtendedAE, AdvancedAE & ME Requester"]
+	subtitle: ["Do meteorito ao autocrafting com máquinas externas"]
 	title: "Applied Energistics 2 · Guia Completo (Rota A)"
 }

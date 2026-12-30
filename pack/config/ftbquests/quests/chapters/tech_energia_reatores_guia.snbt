@@ -5,14 +5,14 @@
 	group: "113CF6BCDD285672"
 	icon: { id: "powah:energizing_orb" }
 	id: "2B37A6897C376F75"
-	order_index: 16
+	order_index: 1
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional/Rota Principal] Objetivo: escolher geradores limpos e escaláveis para alimentar AE2, Mekanism, espaço e fusão."
-				"Regra de ouro: use Energy Meter para diagnosticar gargalos de transferência em qualquer cabo!"
-				"Distribuição: combine Flux Networks (sem fio) ou Ender Cells (Powah) para cruzar dimensões."
+				"Antes de construir um gerador maior, descubra o que falta. Se a bateria esvazia, falta geração. Se ela está cheia e as máquinas param, o cabo não dá conta. O Energy Meter, no meio do cabo, mostra o fluxo real."
+				"Este capítulo tem três caminhos. Powah é compacto e cresce por níveis. Extreme Reactors usa multiblocos grandes. Advanced Generators queima os combustíveis que sobram da sua indústria."
+				"A pasta dielétrica é a primeira peça do Powah e aparece em quase todas as receitas dele."
 			]
 			icon: { id: "powah:dielectric_paste" }
 			id: "3B72FFF4CB4D908B"
@@ -26,7 +26,7 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Do início modesto ao milhão de FE/t"
+			subtitle: "Quanto você gera e quanto você gasta"
 			tasks: [
 				{
 					id: "1122BF8930C1C367"
@@ -41,11 +41,11 @@
 		{
 			dependencies: ["3B72FFF4CB4D908B"]
 			description: [
-				"Como montar: coloque a Energizing Orb no centro e aponte 1–4 Energizing Rods alimentados por FE contra ela."
-				"Por quê: produz Energized Steel, Blazing Crystal, Niotic, Spirited e Nitro — base do mod inteiro!"
-				"Automação: use Pattern Provider (AE2) em modo 'Blocking' para nunca misturar receitas dentro da Orb."
+				"A Energizing Orb não tem tela. Clique nela com os itens da receita, e as hastes por perto descarregam energia até o conjunto virar outra coisa. Um lingote de ferro e um de ouro dão dois de aço energizado por 10.000 FE."
+				"Ligue cada haste a um cabo e clique com a chave do Powah para apontá-la ao orbe. Mais hastes, ou hastes de nível maior, terminam a receita antes."
+				"Coloque só os itens de uma receita por vez. Para automatizar com AE2, ligue o modo de bloqueio no Pattern Provider: ele espera o orbe esvaziar."
 			]
-			icon: { id: "powah:energizing_orb" }
+			icon: { id: "powah:steel_energized" }
 			id: "5CF2083C22A740B6"
 			optional: true
 			rewards: [
@@ -56,30 +56,30 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Transforme recursos em cristais energizados"
+			subtitle: "Aço energizado e hastes melhores"
 			tasks: [
 				{
 					id: "6A392A1659C828D2"
-					item: { count: 1, id: "powah:energizing_orb" }
+					item: { count: 1, id: "powah:steel_energized" }
+					count: 4L
 					type: "item"
 				}
 				{
 					id: "5BA9CFC907F5731C"
-					item: { count: 1, id: "powah:energizing_rod_basic" }
-					count: 2L
+					item: { count: 1, id: "powah:energizing_rod_hardened" }
 					type: "item"
 				}
 			]
-			title: "Powah · Energizing Orb & Rods"
-			x: 2.4d
+			title: "Powah · A receita que gasta energia"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["5CF2083C22A740B6"]
+			dependencies: ["3B72FFF4CB4D908B"]
 			description: [
-				"Como usar: coloque Thermo Generator sobre Lava/Blazing Crystal Block com água (ou Sink) bombeada continuamente!"
-				"Dica: um único Thermo Generator Nitro já alimenta uma base inteira de Era IV–V sem combustível sólido."
-				"Verificação: confira na GUI se a barra de líquido refrigerante está sempre cheia."
+				"O Magmator queima lava e é o gerador mais fácil de abastecer: uma bomba no Nether e um tanque resolvem. O Thermo Generator usa um bloco quente embaixo e água como refrigerante, sem gastar o bloco quente."
+				"A Ender Cell guarda energia num canal ligado ao dono. Duas células no mesmo canal dividem a mesma carga, mesmo longe uma da outra."
+				"Se o Thermo Generator render pouco, olhe a água. Sem refrigerante ele para, e blocos mais quentes rendem mais."
 			]
 			icon: { id: "powah:magmator_basic" }
 			id: "14E7111CF7D8B5F6"
@@ -92,7 +92,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Energia passiva compacta"
+			subtitle: "Lava vira energia, em qualquer lugar"
 			tasks: [
 				{
 					id: "20AD09ED149295F8"
@@ -105,16 +105,16 @@
 					type: "item"
 				}
 			]
-			title: "Powah · Thermo Generator & Magmator"
-			x: 4.8d
-			y: 0.0d
+			title: "Powah · Magmator e Ender Cell"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["14E7111CF7D8B5F6"]
+			dependencies: ["5CF2083C22A740B6"]
 			description: [
-				"Como montar: segure 36 Reactor blocks e clique no chão — ele se monta sozinho em 3×4×3!"
-				"Combustível: Uraninite + água + carvão + redstone + gelo seco (Dry Ice) para máxima eficiência."
-				"Dica: Ender Gate encosta direto na máquina e puxa energia da Ender Cell sem cabos!"
+				"Segure 36 blocos de reator do mesmo nível e clique no chão. Ele se monta sozinho. Dentro entram uraninite, carvão, redstone e um refrigerante sólido, além de água."
+				"A uraninite é o combustível. Carvão e redstone melhoram o rendimento, e o gelo seco ajuda a água a segurar o calor. Só a uraninite é indispensável, mas o reator quente demais rende mal."
+				"O nível Nitro é caro. Construa primeiro um básico, veja o consumo real da base e só então decida se precisa subir."
 			]
 			icon: { id: "powah:reactor_basic" }
 			id: "46A44C4B36CD94A3"
@@ -127,7 +127,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Energia compacta em bloco único"
+			subtitle: "36 blocos e nenhuma planta"
 			tasks: [
 				{
 					id: "4496CD6CCD6514FC"
@@ -145,18 +145,18 @@
 					type: "item"
 				}
 			]
-			title: "Powah · Reactor & Ender Gate"
-			x: 7.2d
+			title: "Powah · Reator compacto"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["46A44C4B36CD94A3"]
+			dependencies: ["3B72FFF4CB4D908B"]
 			description: [
-				"Como montar: caixa oca de basic_reactorcasing (mín. 3×3×3) com Controller, Fuel Rods, Control Rods e Power Port."
-				"Combustível: Yellorium (unificado com Uranium!) → gera Cyanite como subproduto para turbinas!"
-				"Dica: insira ou retraia Control Rods para equilibrar temperatura e economia de combustível."
+				"Um reator formado ainda precisa de três coisas para rodar sem você: uma porta de sólidos para entrar combustível e sair resíduo, uma tomada de energia e uma barra de controle sobre cada coluna de combustível."
+				"A barra de controle freia a reação. Mais barra inserida significa menos calor e menos gasto. Suba ou desça até a energia gerada bater com o que a base usa."
+				"Use um só sistema de energia por reator. O resíduo é a cianita: guarde, porque a turbina e o próximo combustível precisam dela."
 			]
-			icon: { id: "bigreactors:basic_reactorcasing" }
+			icon: { id: "bigreactors:basic_reactorcontrolrod" }
 			id: "59F2A695D4DBC00F"
 			optional: true
 			rewards: [
@@ -167,22 +167,21 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Energia limpa e sem explosão"
+			subtitle: "Faça o reator trabalhar sozinho"
 			tasks: [
 				{
 					id: "498C5170E675CA40"
-					item: { count: 1, id: "bigreactors:basic_reactorcasing" }
-					count: 8L
+					item: { count: 1, id: "bigreactors:basic_reactorcontrolrod" }
 					type: "item"
 				}
 				{
 					id: "78D83E25560A9B82"
-					item: { count: 1, id: "bigreactors:basic_reactorcontroller" }
+					item: { count: 1, id: "bigreactors:basic_reactorpowertapfe_active" }
 					type: "item"
 				}
 				{
 					id: "10710B25CA8A9ACF"
-					item: { count: 1, id: "bigreactors:basic_reactorfuelrod" }
+					item: { count: 1, id: "bigreactors:basic_reactorsolidaccessport" }
 					count: 2L
 					type: "item"
 				}
@@ -193,16 +192,16 @@
 					type: "item"
 				}
 			]
-			title: "Extreme Reactors · Reator Básico"
-			x: 7.2d
-			y: 1.9d
+			title: "Extreme Reactors · Portas e barras"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["59F2A695D4DBC00F"]
 			description: [
-				"Como montar: reator em modo vapor alimenta a Reinforced Turbine com dezenas de blades e bobinas de metal nobre."
-				"Progressão: Cyanite → Blutonium → Insanite para turbinas de altíssima eficiência."
-				"Verificação: mantenha a velocidade do rotor próxima da faixa ideal verde (~900 ou ~1800 RPM)."
+				"Aqui o reator deixa de fazer energia e passa a ferver água. O vapor gira um rotor com pás, e as bobinas de metal em volta do eixo transformam o giro em energia. A água volta para o reator."
+				"As pás ficam do lado do rolamento e as bobinas depois delas. O rotor rende melhor perto de 900 ou de 1.800 RPM. Passando muito de 2.000, ele pode quebrar."
+				"Rotor lento pede menos bobina ou mais vapor. Rotor rápido demais pede mais bobina. Mexa em uma coisa por vez."
 			]
 			icon: { id: "bigreactors:reinforced_turbinecontroller" }
 			id: "608C8E875BB7AF76"
@@ -215,7 +214,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Multiplique a saída do reator"
+			subtitle: "O mesmo combustível rende mais"
 			tasks: [
 				{
 					id: "44F00DEE669DF3AD"
@@ -229,18 +228,18 @@
 					type: "item"
 				}
 			]
-			title: "Extreme Reactors · Turbina & Insanite"
-			x: 4.8d
-			y: 1.9d
+			title: "Extreme Reactors · Turbina"
+			x: 4.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["608C8E875BB7AF76"]
+			dependencies: ["3B72FFF4CB4D908B"]
 			description: [
-				"Como montar: conecte Fuel Turbine Controller + Fuel Tanks + até 50 Turbine Generators (tiers 1–5) em formato livre!"
-				"Vantagem: aceita biodiesel, gasolina, syngas e diversos combustíveis industriais do pack."
-				"Dica: use Syngas Producer (wood/coal → syngas) para energia renovável limpa."
+				"O gerador é modular: um controlador, tanques, turbinas e saídas encostados uns nos outros. Não existe planta fixa. Turbinas de nível maior substituem várias pequenas."
+				"O Syngas Producer junta vapor e carbono em câmaras aquecidas e entrega gás de síntese. Carvão mineral e carvão vegetal servem de carbono. A mesma turbina também aceita combustíveis líquidos do pack, como diesel e gasolina."
+				"Com uma fazenda de árvores e fornos de carvão vegetal, a usina fica renovável e não depende de petróleo."
 			]
-			icon: { id: "advgenerators:fuel_turbine_controller" }
+			icon: { id: "advgenerators:syngas_controller" }
 			id: "16A98326C9C4BA43"
 			optional: true
 			rewards: [
@@ -251,11 +250,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Turbinas modulares a gás/combustível"
+			subtitle: "Energia com o que sobra da fábrica"
 			tasks: [
 				{
 					id: "6A82463167E2C9E1"
-					item: { count: 1, id: "advgenerators:fuel_turbine_controller" }
+					item: { count: 1, id: "advgenerators:syngas_controller" }
 					type: "item"
 				}
 				{
@@ -266,23 +265,22 @@
 				}
 				{
 					id: "6A55B80A9F9370FD"
-					item: { count: 1, id: "advgenerators:turbine_tier1" }
-					count: 2L
+					item: { count: 1, id: "advgenerators:turbine_tier2" }
 					type: "item"
 				}
 			]
 			title: "Advanced Generators Reforged"
-			x: 2.4d
-			y: 1.9d
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["16A98326C9C4BA43"]
+			dependencies: ["3B72FFF4CB4D908B"]
 			description: [
-				"Como usar: Flux Plug (envia), Flux Point (recebe), Flux Controller (habilita recarga do inventário/armadura)."
-				"Configuração segura (Fase 9): máximo de 5 redes por jogador e chunk loading desligado por padrão para proteger o TPS."
-				"Alternativa: Wireless Chargers (recarga local por alcance) para estações específicas."
+				"Você já conhece o par básico: o Plug recebe a energia e o Point entrega. O próximo passo é o armazenamento, que segura a rede quando o gerador para, e o Configurator, que copia ajustes de um aparelho para outro."
+				"Dê prioridade alta ao que não pode parar, como o sistema de itens, e baixa ao que pode esperar. O limite de transferência de cada aparelho evita que um só consuma tudo."
+				"Flux Dust nasce quando redstone é esmagada entre obsidiana e a rocha-mãe. Neste pack os aparelhos não mantêm chunks carregados."
 			]
-			icon: { id: "fluxnetworks:flux_plug" }
+			icon: { id: "fluxnetworks:flux_configurator" }
 			id: "183D25D78B2863DF"
 			optional: true
 			rewards: [
@@ -293,29 +291,30 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Flux Networks + Wireless Chargers"
+			subtitle: "Memória, prioridade e recarga no bolso"
 			tasks: [
 				{
 					id: "59ED57AB16662812"
-					item: { count: 1, id: "fluxnetworks:flux_plug" }
+					item: { count: 1, id: "fluxnetworks:flux_configurator" }
 					type: "item"
 				}
 				{
 					id: "2BD7C12F1172486F"
-					item: { count: 1, id: "fluxnetworks:flux_point" }
+					item: { count: 1, id: "fluxnetworks:flux_core" }
+					count: 4L
 					type: "item"
 				}
 				{
 					id: "597BA2F3365C2178"
-					item: { count: 1, id: "fluxnetworks:flux_controller" }
+					item: { count: 1, id: "fluxnetworks:basic_flux_storage" }
 					type: "item"
 				}
 			]
-			title: "Redes Sem Fio & Recarga Portátil"
-			x: 0.0d
-			y: 1.9d
+			title: "Flux Networks · Rede organizada"
+			x: 2.0d
+			y: 6.0d
 		}
 	]
-	subtitle: ["Tiers Starter→Nitro, Energizing Orb, reatores, turbinas e diagnóstico"]
+	subtitle: ["Orbe de energização, reatores, turbinas e distribuição sem fio"]
 	title: "Energia FE · Powah, Extreme Reactors & Adv. Generators"
 }

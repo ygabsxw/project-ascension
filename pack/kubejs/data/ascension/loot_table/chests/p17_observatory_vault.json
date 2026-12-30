@@ -102,6 +102,151 @@
           "weight": 45
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Teste de sincronia"
+                  },
+                  "author": "Lin Moura",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-045 · Dia 189, Ano 61\\n\\nSete pontos, um só instante. Erro permitido: um pulso. Na primeira tentativa erramos por nove. Na décima, por um.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A ordem de chamada é a de fundação: Industries, Helios, Abyssal, Genesis, Atlas, Nexus, Aether. Decorem.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A Directorate não entra na lista. Ela fala por último.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-045"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Incidente 3: resumo"
+                  },
+                  "author": "Directorate",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-013 · Dia 41, Ano 58\\n\\nLocal: ilha externa do End. Resultado: positivo por nove segundos. Depois, a rocha se abriu e algo passou a voar em volta do lugar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não é um animal. É uma cicatriz com asas.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Sítio abandonado. Cristais mantidos onde estão. Não removam nenhum sem plano para os outros.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-013"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Lista das oito assinaturas"
+                  },
+                  "author": "Directorate",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-034 · Dia 198, Ano 61\\n\\nBrandt. Arruda. Quental. Monforte. Reis. Moura. Salgueiro.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Sete nomes, sete casas. Abaixo deles há um oitavo traço: um círculo feito à mão, sem nome.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perguntei à Diretora se era dela. Ela disse que a dela ainda não estava ali.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-034"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Para quem abrir a porta"
+                  },
+                  "author": "I. V.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-040 · Dia 200, Ano 61\\n\\nVocê já deve ter reparado: as máquinas estavam vazias, as portas abertas, os papéis em ordem. Foi de propósito.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não deixamos ruínas. Deixamos um começo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última carta está no terminal, atrás da frase das sete casas. Não tenha pressa. Nós temos tempo.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-040"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
     }
   ]
 }

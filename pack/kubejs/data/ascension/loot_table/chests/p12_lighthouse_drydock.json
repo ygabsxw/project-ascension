@@ -142,6 +142,120 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Manual do mergulhador"
+                  },
+                  "author": "Escola de Mergulho",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-008 · Dia 60, Ano 55\\n\\nA válvula de lastro tem de tocar o mar. Bomba puxando dela enche os tanques e o submarino desce. Bomba invertida esvazia e ele sobe. Volte com metade do ar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Oxigênio de mergulho não serve no espaço e o de foguete não serve aqui. São equipamentos diferentes.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"As bases ficam em oceano profundo. Na bússola: abyssal_research_station. Comece pelo porto, abandoned_port, que é mais fácil.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-008"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Diário de bordo, navio 2"
+                  },
+                  "author": "Capitão Teles",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-015 · Dia 88, Ano 59\\n\\nParamos o motor para ouvir. Ela tinha razão. É um som só, contínuo, e vem de baixo em qualquer lugar onde se pare.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A Dra. Quental anotou a altura do som e pediu que voltássemos em um mês, ao mesmo ponto. Voltamos. Estava mais grave.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Destino seguinte: ABYSS-03.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-015"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Placa do medidor"
+                  },
+                  "author": "N. Q.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-061 · Dia 199, Ano 61\\n\\nA Nota parou de descer hoje. Pela primeira vez em dois anos, ficou parada. Chorei em cima do gráfico.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Nossa palavra é a terceira.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"TODOS\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A quarta está com quem cuidou dos animais.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 16
+        }
+      ]
     }
   ]
 }

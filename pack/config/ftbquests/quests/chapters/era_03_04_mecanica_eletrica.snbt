@@ -5,7 +5,7 @@
 	group: "29384ABE8DDDA347"
 	icon: { id: "ascension:electrical_core" }
 	id: "6F7EDDB0919F7011"
-	order_index: 2
+	order_index: 3
 	quest_links: [
 		{
 			id: "687BAE29670F249E"
@@ -36,10 +36,10 @@
 		{
 			dependencies: ["4390E860B37CD493"]
 			description: [
-				"Objetivo: preparar sua primeira geração estável de FE para o Núcleo Elétrico."
-				"Rota A (Create): construa Rolling Mill + Copper Spool + Alternator (Create Crafts & Additions)."
-				"Rota B (IE/Powah): monte Kinetic Dynamo com Water Wheels do IE, ou um Furnator/Thermo Generator do Powah."
-				"Próximo passo: conclua o Núcleo Elétrico (Era III) para abrir a Era IV."
+				"O Núcleo Elétrico pede um gerador de verdade na receita. Escolha a rota pelo que sua base já tem."
+				"Com Create, faça a Rolling Mill, os fios de cobre e o Alternator. Com Immersive Engineering, ligue um Dynamo a uma roda d'água ou moinho; o Powah entra com a Dielectric Casing."
+				"Esta missão confere a Dielectric Casing, peça da rota industrial que também abre os geradores do Powah. Quem segue só com Create pode deixá-la para depois."
+				"Antes de seguir, ligue uma máquina e veja se a energia se mantém. Gerador que não acompanha uma máquina não vai sustentar a Era IV."
 			]
 			id: "3F5DC8694B6DB4AA"
 			rewards: [
@@ -70,8 +70,9 @@
 		{
 			dependencies: ["4390E860B37CD493"]
 			description: [
-				"Objetivo: lembrar que a Era III é o momento ideal para montar seu primeiro barco (High Seas), carro (Offroad) ou aeronave leve (Create Aeronautics)."
-				"Por quê: veículos transformam a busca por biomas, vilas, ilhas e ruínas em uma aventura real. Consulte os capítulos do Grupo 3 (Engenharia Create & Veículos)."
+				"Com latão e rotação prontos, já dá para sair da base por terra, água ou ar. Cada veículo resolve uma viagem diferente."
+				"Barco para arquipélagos, carro para rotas repetidas entre mina e base, dirigível para carregar baús e pousar em qualquer clareira. Comece pelo que combina com o terreno ao redor."
+				"Use só motores do Create nesta fase. Propulsores de foguete e motores de aço ficam para a Era VI. Veja os capítulos de Engenharia Create & Veículos."
 			]
 			icon: { id: "aeronautics:andesite_propeller" }
 			id: "1B8B3F033942AD22"
@@ -84,7 +85,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Aviões, carros Offroad e barcos antes mesmo do espaço"
+			subtitle: "Terra, água e ar antes do espaço"
 			tasks: [
 				{
 					id: "23438A1B71E1BDB7"
@@ -92,18 +93,18 @@
 					type: "checkmark"
 				}
 			]
-			title: "Primeiros Veículos e Expedições (Era III)"
+			title: "Primeiros Veículos e Expedições"
 			x: 2.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["6BB38D085014FFE7"]
 			description: [
-				"Objetivo: escolher seu mod industrial principal da Era IV."
+				"Escolher seu mod industrial principal da Era IV."
 				"- Rota A (Mekanism): Metallurgic Infuser + Enrichment Chamber + Advanced Control Circuit."
 				"- Rota B (Modern Industrialization): máquinas a vapor evoluindo para Electronic Circuit e Advanced Machine Hull."
 				"- Rota C (Oritech + Ender IO): Foundry/Assembler + Processing Unit + Double-Layer Capacitor."
-				"Dica: todas levam ao mesmo Processador Digital (ascension:digital_processor)!"
+				"Dica: todas levam ao mesmo Processador Digital!"
 			]
 			icon: { id: "mekanism:steel_casing" }
 			id: "4E94D0DE3C260D82"
@@ -130,9 +131,9 @@
 		{
 			dependencies: ["6BB38D085014FFE7"]
 			description: [
-				"Objetivo: fabricar a Pedra Filosofal (projecte:philosophers_stone), desbloqueada na Era IV."
-				"Receita integrada: combina Redstone, Glowstone, Diamante e 1 Núcleo Elétrico (ascension:electrical_core)."
-				"Uso prático: transmutação rápida no mundo (tecla 'V'/'C' do ProjectE), bancada portátil e pré-requisito para a Mesa de Transmutação na Era V."
+				"A receita do pack pede redstone, glowstone, diamante e um Núcleo Elétrico. Ela abre a parte de transmutação do ProjectE."
+				"Com a pedra na mão você troca blocos no mundo, como pedra por grama, e usa uma bancada portátil. As teclas estão em Controles, na seção ProjectE."
+				"Ela não se gasta. Guarde, porque também entra na Mesa de Transmutação."
 			]
 			id: "4096788F02BC82F6"
 			optional: true
@@ -144,7 +145,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Primeiro contato com o ProjectE balanceado"
+			subtitle: "A alquimia começa na Era IV"
 			tasks: [
 				{
 					id: "256A249DAE3F1F51"
@@ -152,7 +153,7 @@
 					type: "item"
 				}
 			]
-			title: "Alquimia Desbloqueada: Pedra Filosofal"
+			title: "Pedra Filosofal"
 			x: 6.0d
 			y: 1.5d
 		}

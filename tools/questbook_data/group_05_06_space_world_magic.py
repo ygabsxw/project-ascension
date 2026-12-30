@@ -21,12 +21,12 @@ def build_group_05_space_exploration() -> list[dict]:
         "quests": [
             quest(
                 "sp_infra", 0, 0,
-                "Infraestrutura de Lançamento (100% Terrestre)",
-                "NASA Workbench, Launch Pad, Fuel Refinery e Oxygen Loader",
+                "Base de Lançamento",
+                "Tudo que a primeira viagem precisa, feito na Terra",
                 [
-                    "Objetivo: montar o complexo de lançamento na Terra com NASA Workbench (ad_astra:nasa_workbench), Launch Pad (ad_astra:launch_pad), Fuel Refinery (ad_astra:fuel_refinery) e Oxygen Loader (ad_astra:oxygen_loader).",
-                    "Como produzir combustível: bombeie Petróleo (encontrado em poços no oceano/terra ou via refinaria) na Fuel Refinery alimentada por FE para gerar Fuel.",
-                    "Como produzir oxigênio: bombeie Água no Oxygen Loader alimentado por FE — coloque seu Space Suit (ou tanques de oxigênio) no slot direito para encher até 100%!"
+                    "Quatro máquinas formam a base: a NASA Workbench monta o foguete, a Launch Pad o segura, a Fuel Refinery faz combustível e o Oxygen Loader enche o traje.",
+                    "A refinaria recebe petróleo e energia. O carregador recebe água e energia. Qualquer fonte de energia do pack serve, então comece com a que você já tem.",
+                    "Monte a céu aberto. O petróleo pode vir de um poço no oceano, de outro mod ou da linha de petróleo do livro.",
                 ],
                 [
                     make_item_task("sp_nasa", "ad_astra:nasa_workbench"),
@@ -39,15 +39,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "sp_suit", 2.5, -1.5,
-                "Traje Espacial & Checklist de Sobrevivência",
-                "Nunca decole sem oxigênio cheio, combustível de volta e Launch Pad reserva!",
+                "Traje Espacial",
+                "Quatro peças e ar no tanque",
                 [
-                    "Objetivo: fabricar o Space Suit (ad_astra:space_suit) e Space Helmet (ad_astra:space_helmet) completos e carregá-los no Oxygen Loader.",
-                    "CHECKLIST OBRIGATÓRIO ANTES DE DECOLAR:",
-                    "1. Traje espacial completo equipado e tanque de oxigênio em 100% (leve baldes/tanques extras!).",
-                    "2. Leve 3+ baldes de Fuel extras no inventário do foguete (Shift + clique direito no foguete) para abastecer a volta!",
-                    "3. Leve 1 Launch Pad extra para recolocar o foguete na Lua — e uma Waystone caso queira linkar sua base lunar!",
-                    "4. Na descida da cápsula (Lander), SEGURE ESPAÇO para frear antes de tocar o solo ou a cápsula explode!"
+                    "O traje segura o frio e fornece oxigênio, mas só com as quatro peças vestidas e ar dentro. Coloque o peitoral no Oxygen Loader até encher.",
+                    "O ar acaba enquanto você minera. Leve um Gas Tank cheio e volte para a base quando chegar à metade.",
+                    "Uma Launch Pad reserva e uma Waystone cabem na bagagem e resolvem quase todo imprevisto da volta.",
                 ],
                 [
                     make_item_task("sp_helm", "ad_astra:space_helmet"),
@@ -58,12 +55,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "sp_rocket1", 2.5, 1.5,
-                "Foguete Tier 1 · Rumo à Lua",
-                "Monte na NASA Workbench e abasteça 3 baldes de Fuel",
+                "Foguete Tier 1",
+                "O primeiro bilhete para a Lua",
                 [
-                    "Objetivo: fabricar o Tier 1 Rocket (ad_astra:tier_1_rocket) na NASA Workbench.",
-                    "Passos de lançamento: posicione o Launch Pad a céu aberto, coloque o foguete sobre ele, abra com Shift + clique direito para colocar 3 baldes de Fuel (e seu equipamento de retorno), embarque e segure ESPAÇO para iniciar a contagem regressiva!",
-                    "Dica: o computador portátil TI-69 (ad_astra:ti_69) exibe gravidade, oxigênio e temperatura do planeta onde você estiver."
+                    "Monte o foguete na NASA Workbench: aço no corpo, dois tanques, quatro aletas, um motor e a ponta.",
+                    "Ponha o foguete sobre a Launch Pad. Clique agachado para abrir o inventário e abastecer com três baldes. Embarque e segure Espaço para a contagem.",
+                    "Era VI. Antes de partir, guarde outros três baldes na carga: o foguete não volta vazio.",
                 ],
                 [make_item_task("sp_r1", "ad_astra:tier_1_rocket")],
                 deps=["sp_infra"],
@@ -72,15 +69,15 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "sp_moon", 5.5, 0.0,
-                "Pousando na Lua · Desh, Vilas e Amostra Lunar",
-                "Primeira expedição extraterrestre (Era VII)",
+                "Pouso na Lua",
+                "Desh, vilas e a Amostra Lunar",
                 [
-                    "Objetivo: aterrissar na Lua (ad_astra:moon), minerar Desh Ingot (ad_astra:desh_ingot) e coletar sua Amostra Lunar (ascension:lunar_sample).",
-                    "Exploração recompensada: vilas lunares (ad_astra:lunarian_village) e dungeons lunares contêm loot especial integrado (Amostra Lunar e Ancient Telemetry Chip)!",
-                    "Automação pós-descoberta: ao trazer a Amostra Lunar à base, a receita 'automate_desh_from_sample' no JEI sintetiza 4x Desh com aço e ouro sem consumir a amostra."
+                    "Segure Espaço na descida até o módulo parar. Depois procure desh no subsolo: ele forma o corpo do foguete Tier 2.",
+                    "Baús de vilas e ruínas lunares podem trazer a Amostra Lunar. Com ela na base, uma receita do pack produz desh sem gastar a amostra.",
+                    "O ar do traje dita o ritmo. Cave perto do pouso na primeira visita e explore longe na segunda.",
                 ],
                 [
-                    make_dimension_task("sp_moon_dim", "ad_astra:moon", "Pisar na Lua (ad_astra:moon)"),
+                    make_dimension_task("sp_moon_dim", "ad_astra:moon", "Pisar na Lua"),
                     make_item_task("sp_desh", "ad_astra:desh_ingot", 4),
                 ],
                 deps=["sp_suit", "sp_rocket1"],
@@ -89,11 +86,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "sp_base_oxy", 8.0, -1.5,
-                "Base Lunar Pressurizada & Rover",
-                "Respire sem capacete dentro de domos selados",
+                "Sala com Ar",
+                "Tire o capacete sem medo",
                 [
-                    "Objetivo: fabricar o Oxygen Distributor (ad_astra:oxygen_distributor) e, opcionalmente, o Tier 1 Rover (ad_astra:tier_1_rover).",
-                    "Como funciona: construa uma sala totalmente fechada (sem buracos ou escadas abertas), use Airlocks nas portas, alimente o Oxygen Distributor com FE + Água e clique em 'Show Oxygen' na GUI para confirmar se a sala está 100% selada!"
+                    "O Oxygen Distributor enche uma sala fechada quando recebe água e energia. Ele também deixa a temperatura segura.",
+                    "Use blocos inteiros nas paredes e Airlock na entrada. O botão Show Oxygen pinta onde há ar; se a mancha sai da sala, existe uma fresta.",
+                    "Comece com uma sala pequena. Quanto maior o volume, maior o consumo.",
                 ],
                 [make_item_task("sp_dist", "ad_astra:oxygen_distributor")],
                 deps=["sp_moon"],
@@ -102,14 +100,15 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "sp_mars", 8.0, 1.5,
-                "Foguete Tier 2 · Marte e Ostrum",
-                "Conquiste o Planeta Vermelho e o Templo de Marte",
+                "Foguete Tier 2 e Marte",
+                "Desh no casco, ostrum no destino",
                 [
-                    "Objetivo: fabricar o Tier 2 Rocket (ad_astra:tier_2_rocket) com Desh, viajar a Marte (ad_astra:mars) e minerar Ostrum Ingot (ad_astra:ostrum_ingot).",
-                    "Dica: baús do Templo de Marte (ad_astra:mars_temple) oferecem alta chance de Amostra Marciana (ascension:martian_sample), que libera a automação de Ostrum na base e serve como Rota B do Farol Orbital!"
+                    "O Tier 2 troca o aço por desh e chega a Marte. Lá está o ostrum, usado no Tier 3.",
+                    "O planeta é frio e sem ar. Os templos guardam bom saque, inclusive a Amostra Marciana, que libera produção de ostrum em casa.",
+                    "O mesmo foguete alcança Fobos e Deimos. Se pretende ir aos planetas distantes, passe lá na volta.",
                 ],
                 [
-                    make_dimension_task("sp_mars_dim", "ad_astra:mars", "Pisar em Marte (ad_astra:mars)"),
+                    make_dimension_task("sp_mars_dim", "ad_astra:mars", "Pisar em Marte"),
                     make_item_task("sp_ostrum", "ad_astra:ostrum_ingot", 4),
                 ],
                 deps=["sp_moon"],
@@ -118,11 +117,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "sp_venus_glacio", 11.0, 0.0,
-                "Vênus, Mercúrio e Glacio · Calorite & Traje de Netherite",
-                "Prepare-se para temperaturas extremas e o salto para Tiers 5–10",
+                "Vênus e Mercúrio",
+                "Prepare o traje para o calor",
                 [
-                    "Objetivo: fabricar Netherite Space Suit (ad_astra:netherite_space_suit) para resistir ao calor extremo de Vênus/Mercúrio, viajar com o Tier 3 Rocket e coletar Calorite Ingot (ad_astra:calorite_ingot).",
-                    "Próximo passo: o Tier 4 Rocket leva a Glacio (planeta gelado com oxigênio natural!) e abre caminho para o Sistema Solar Exterior no capítulo 'Ad Astra: Planets'."
+                    "O Tier 3 abre os dois planetas quentes. O traje comum não protege: monte o de netherite antes de embarcar.",
+                    "Vênus tem calorite, metal do Tier 4, e chuva ácida. Mercúrio tem o sol mais forte do sistema.",
+                    "Com o Tier 4 você chega a Glacio, que tem ar para respirar.",
                 ],
                 [
                     make_item_task("sp_nsuit", "ad_astra:netherite_space_suit"),
@@ -133,13 +133,14 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "sp_asc_structures", 5.5, 2.5,
-                "Estruturas Ascension: Sonda Lunar & Posto Marciano",
-                "Explore as instalações originais do modpack na Lua e em Marte",
+                "Masmorra Lunar",
+                "A primeira ruína fora da Terra",
                 [
-                    "Objetivo (opcional): localizar a Sonda Lunar Caída (ascension:lunar_crashed_probe) na Lua ou o Posto Colonial Marciano (ascension:mars_colony_outpost) em Marte usando a Explorer's Compass.",
-                    "Por quê ir: abrigam baús (compatíveis com Lootr) com suprimentos, Desh/Ostrum, Amostras Espaciais e Chips de Telemetria Antigos!"
+                    "A Lua tem masmorras próprias, enterradas sob a poeira. Elas trazem saque melhor que o das vilas.",
+                    "Use o Explorer's Compass na Lua e leve blocos para fechar o caminho atrás de você. Combate com pouca gravidade joga os dois lados longe.",
+                    "Na mesma viagem, procure também a nave acidentada do pack.",
                 ],
-                [make_structure_task("sp_lprobe", "ascension:lunar_crashed_probe", "Encontrar a Sonda Lunar Caída (ascension:lunar_crashed_probe)")],
+                [make_structure_task("sp_lprobe", "ad_astra:moon_dungeon", "Encontre uma masmorra lunar")],
                 deps=["sp_moon"],
                 rewards=[make_xp_reward("sp_asc_structures", 200), make_table_reward("sp_asc_structures", "kit_exploracao", "random")],
                 icon="ascension:lunar_sample", shape="diamond", optional=True,
@@ -156,28 +157,29 @@ def build_group_05_space_exploration() -> list[dict]:
         "quests": [
             quest(
                 "pl_intro", 0, 0,
-                "Além do Cinturão de Asteroides (Tiers 5–10)",
-                "Mais de 20 novos mundos e luas — exploração sem obrigação de visitar todos",
+                "Além de Glacio",
+                "Vinte e dois mundos opcionais",
                 [
-                    "Objetivo: conhecer a expansão Ad Astra: Planets instalada no modpack (65 dimensões totais!).",
-                    "Filosofia do Project Ascension: você NÃO é obrigado a farmar cada lua para avançar a Era principal. O Sistema Solar Exterior oferece destinos grandiosos, ruínas alienígenas (107 estruturas), metais exóticos e desafios opcionais de engenharia espacial.",
-                    "Nota: o Jet Suit (ad_astra:jet_suit) e o Cryo Fuel facilitam muito a exploração de luas com baixa gravidade e frio extremo."
+                    "O Ad Astra: Planets leva você de Fobos a Disnomia. Cada mundo tem um metal próprio, e cada foguete usa metais do grupo anterior.",
+                    "O capítulo Sistema Solar Exterior mostra a ordem e o que buscar em cada lua. Aqui ficam os marcos principais.",
+                    "Nenhuma era exige essas viagens. Visite os mundos que chamarem a sua atenção.",
                 ],
-                [make_checkmark_task("pl_intro", "Entendi a progressão do Sistema Solar Exterior")],
+                [make_checkmark_task("pl_intro", "Quero ir além de Glacio.")],
                 rewards=[make_xp_reward("pl_intro", 100)],
                 icon="ad_astra:jet_suit", shape="octagon",
             ),
             quest(
                 "pl_t5_jupiter", 2.5, 0,
-                "Tier 5 · Sistema de Júpiter (Europa, Calisto, Io, Ganímedes)",
-                "Primeiros passos além de Marte e Glacio (Era VIII)",
+                "Tier 5 e Júpiter",
+                "Era VIII: as grandes luas",
                 [
-                    "Objetivo: fabricar o Tier 5 Rocket (adastraplanets:tier_5_rocket) — desbloqueado na Era VIII — e visitar uma lua de Júpiter como Calisto (adastraplanets:callisto) ou Europa (adastraplanets:europa).",
-                    "Exploração: Calisto abriga ruínas alienígenas e acampamentos abandonados (adastraplanets:callisto/alien_ruin) integrados ao loot de Ancient Telemetry Chip!"
+                    "O Tier 5 junta helionite de Mercúrio, umbrite de Fobos e pallorite de Deimos na Advanced NASA Workbench.",
+                    "Com ele você alcança Io, Europa, Ganimedes e Calisto. Calisto é a mais calma para o primeiro pouso.",
+                    "Júpiter tem gravidade duas vezes e meia a da Terra. Uma queda pequena já machuca.",
                 ],
                 [
                     make_item_task("pl_r5", "adastraplanets:tier_5_rocket"),
-                    make_dimension_task("pl_cal", "adastraplanets:callisto", "Visitar Calisto (adastraplanets:callisto)"),
+                    make_dimension_task("pl_cal", "adastraplanets:callisto", "Pise em Calisto"),
                 ],
                 deps=["pl_intro"],
                 rewards=[make_xp_reward("pl_t5_jupiter", 350)],
@@ -185,11 +187,11 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "pl_t6_saturn", 5.0, -1.5,
-                "Tier 6 · Sistema de Saturno (Titã, Encélado, Reia)",
-                "Mares de hidrocarbonetos e luas geladas",
+                "Tier 6 e Saturno",
+                "Titã, Encélado, Reia e Jápeto",
                 [
-                    "Objetivo: fabricar o Tier 6 Rocket (adastraplanets:tier_6_rocket) e explorar Titã (adastraplanets:titan) ou Encélado (adastraplanets:enceladus).",
-                    "Dica: pesquise '@adastraplanets' no JEI para ver os metais exclusivos de cada tier (como Abyssium, Helionite e Aurorium — todos com EMC = 0 para preservar a descoberta)."
+                    "O Tier 6 usa metais das quatro luas de Júpiter e o stormium do próprio planeta.",
+                    "Titã tem lagos de hidrocarboneto. Encélado tem gêiseres. As duas ficam bem longe do sol, então leve bateria.",
                 ],
                 [make_item_task("pl_r6", "adastraplanets:tier_6_rocket")],
                 deps=["pl_t5_jupiter"],
@@ -198,11 +200,11 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "pl_t7_uranus", 5.0, 1.5,
-                "Tier 7 · Sistema de Urano (Titânia, Oberon, Miranda)",
-                "Gigante de gelo na fronteira média",
+                "Tier 7 e Urano",
+                "Titânia, Oberon e Miranda",
                 [
-                    "Objetivo: fabricar o Tier 7 Rocket (adastraplanets:tier_7_rocket) e explorar as luas de Urano.",
-                    "Dica de logística: use Ender Chests, Powah Ender Cells ou AE2 Quantum Link Chamber para conectar postos avançados interplanetários diretamente à sua base principal na Terra!"
+                    "O Tier 7 leva cassinium de Saturno no corpo e metais das luas nas outras peças.",
+                    "A partir daqui vale ligar cada posto à base da Terra. Baús e tanques do Ender Storage usam cores iguais nas duas pontas e dispensam cabo.",
                 ],
                 [make_item_task("pl_r7", "adastraplanets:tier_7_rocket")],
                 deps=["pl_t5_jupiter"],
@@ -211,15 +213,15 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "pl_t8_t10", 8.0, 0.0,
-                "Tiers 8–10 · Netuno, Tritão, Plutão e Éris (Era IX)",
-                "A fronteira mais distante do Sistema Solar",
+                "Fim do Mapa",
+                "Era IX: Netuno, Plutão e Éris",
                 [
-                    "Objetivo: desbloquear na Era IX os foguetes finais — Tier 8 (Netuno/Tritão), Tier 9 (Plutão/Caronte) e Tier 10 (adastraplanets:tier_10_rocket → Éris e Disnomia).",
-                    "Conquista de explorador: estabelecer uma estação permanente em Éris (adastraplanets:eris) com energia, oxigênio e ligação logística à Terra."
+                    "Os três últimos foguetes saem da Stellar NASA Workbench. O Tier 8 chega a Netuno e Tritão, o 9 a Plutão e Caronte, o 10 a Éris e Disnomia.",
+                    "Faz mais de 230 graus negativos em Éris e quase não há luz. Um posto com ar, energia e um baú ligado à Terra já é uma grande obra.",
                 ],
                 [
                     make_item_task("pl_r10", "adastraplanets:tier_10_rocket"),
-                    make_dimension_task("pl_eris", "adastraplanets:eris", "Alcançar Éris (adastraplanets:eris)"),
+                    make_dimension_task("pl_eris", "adastraplanets:eris", "Pise em Éris"),
                 ],
                 deps=["pl_t5_jupiter"],
                 rewards=[make_xp_reward("pl_t8_t10", 750)],
@@ -237,11 +239,12 @@ def build_group_05_space_exploration() -> list[dict]:
         "quests": [
             quest(
                 "oc_fishing", 0, 0,
-                "Pesca Avançada (Aquaculture 2 & Hybrid Aquatic)",
-                "Varas personalizadas, caixa de iscas e fauna marinha viva",
+                "Pesca Montável",
+                "Anzol, linha e boia trocáveis",
                 [
-                    "Objetivo: fabricar uma Iron Fishing Rod (aquaculture:iron_fishing_rod) e uma Tackle Box (aquaculture:tackle_box).",
-                    "Por quê: o Aquaculture 2 permite equipar anzóis, iscas e linhas especiais na Tackle Box, além de pescar tesouros contendo Neptunium (aquaculture:neptunium_ingot). Já o Hybrid Aquatic e o Upgrade Aquatic povoam recifes e fossas com tubarões, raias, pérolas e criaturas abissais!"
+                    "O Aquaculture deixa você trocar as partes da vara na Tackle Box. Cada anzol muda uma coisa: peixe mais pesado, fisgada dupla ou mais durabilidade.",
+                    "Pesque em biomas diferentes. Muitos peixes só aparecem em um tipo de água, e alguns só em certa hora.",
+                    "Baús pescados podem trazer neptunium, material de ferramentas próprias para a água.",
                 ],
                 [
                     make_item_task("oc_rod", "aquaculture:iron_fishing_rod"),
@@ -251,11 +254,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "oc_diving", 2.5, -1.5,
-                "Equipamento de Mergulho e Redes Marinhas",
-                "Explore naufrágios e vilas submersas com visibilidade",
+                "Capacete de Mergulho",
+                "Ver e respirar mais tempo",
                 [
-                    "Objetivo: fabricar o Diving Helmet (hybrid_aquatic:diving_helmet) ou equipamento de mergulho do Create Deep Seas.",
-                    "Dica: oceanos agora são muito mais profundos por causa do Deeper Oceans — traga poções de visão noturna, portas/condutores ou um submarino do capítulo 'Deep Seas & High Seas'!"
+                    "O oceano deste pack é bem mais fundo que o original. O Diving Helmet é o jeito mais barato de começar a explorar.",
+                    "Porta ou bloco oco cria um bolsão de ar para descansar. Poção de visão noturna muda tudo abaixo dos 40 blocos.",
+                    "Para ficar horas no fundo, parta para um submarino do Create Deep Seas.",
                 ],
                 [make_item_task("oc_dhelm", "hybrid_aquatic:diving_helmet")],
                 deps=["oc_fishing"],
@@ -263,25 +267,26 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "oc_structures", 2.5, 1.5,
-                "Frotas, Monumentos e Vilas Submersas",
-                "Seven Seas, YUNG's Better Ocean Monuments e Underwater Village",
+                "Monumento Oceânico",
+                "Mais salas, mais guardiões",
                 [
-                    "Objetivo: localizar e explorar um Monumento Oceânico aprimorado (betteroceanmonuments:ocean_monument) ou um navio da frota Seven Seas (dungeons_arise_seven_seas:corsair_corvette).",
-                    "Dica: use a Explorer's Compass para encontrar essas estruturas sem navegar horas ao acaso! Seus baús possuem o loot modifier aditivo 'ascension:ocean_exploration_loot' com chance de dropar Catalisador Abissal e Ancient Telemetry Chip."
+                    "O monumento foi refeito: há alas novas e um caminho menos óbvio até os Elder Guardians.",
+                    "Os guardiões causam fadiga e impedem mineração rápida. Leve leite e derrote os anciãos primeiro.",
+                    "Os baús de estruturas do mar podem trazer o Catalisador Abissal, ingrediente da Liga de Pressão.",
                 ],
-                [make_structure_task("oc_mon", "betteroceanmonuments:ocean_monument", "Encontrar um Monumento Oceânico (YUNG's)")],
+                [make_structure_task("oc_mon", "betteroceanmonuments:ocean_monument", "Encontre um Monumento Oceânico")],
                 deps=["oc_fishing"],
                 rewards=[make_xp_reward("oc_structures", 175), make_table_reward("oc_structures", "kit_exploracao", "random")],
                 shape="diamond", optional=True,
             ),
             quest(
                 "oc_abyssal", 5.5, 0.0,
-                "Catalisador Abissal & Liga de Pressão",
-                "Conquiste via loot oceânico OU pela rota craftável garantida",
+                "Liga de Pressão",
+                "O oceano entra na última era",
                 [
-                    "Objetivo: obter um Catalisador Abissal (ascension:abyssal_catalyst) e transformá-lo em Liga de Pressão (ascension:pressure_alloy).",
-                    "Zero dependência de sorte pura: você pode encontrar o Catalisador Abissal em tesouros oceânicos (Monumentos, Seven Seas, Underwater Village ou Estação de Pesquisa Abissal ascension:abyssal_research_station) OU fabricá-lo diretamente com Oxygene Diffuser (Deep Seas) + Heart of the Sea + Nautilus Shell + Prismarine Crystals!",
-                    "Importância: a Liga de Pressão conecta a engenharia oceânica ao marco final da Era X (ascension:ascension_core)."
+                    "A Liga de Pressão nasce de um Catalisador Abissal e entra no Núcleo da Ascensão. É a ligação do mar com o fim da campanha.",
+                    "O catalisador aparece em baús do oceano. Sem sorte? Fabrique com um Oxygene Diffuser do Deep Seas, coração do mar, concha de náutilo e cristais de prismarinho.",
+                    "Faça duas ligas de uma vez. Uma fica para a Era X e a outra para os projetos navais.",
                 ],
                 [
                     make_item_task("oc_cat", "ascension:abyssal_catalyst"),
@@ -293,16 +298,17 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "oc_asc_station", 5.5, 2.0,
-                "Estação de Pesquisa Abissal (Ascension)",
-                "Câmara submarina seca no fundo do oceano",
+                "Queda de Baleia",
+                "Um banquete no fundo do mar",
                 [
-                    "Objetivo (opcional): localizar uma Estação de Pesquisa Abissal (ascension:abyssal_research_station) ou Plataforma Oceânica (ascension:ocean_platform) com a Explorer's Compass.",
-                    "Por quê ir: oferece um abrigo pressurizado seco no fundo do mar e baú com alta chance de Catalisador Abissal!"
+                    "Quando uma baleia morre, o corpo vira um pequeno mundo de vida no leito do oceano. O Hybrid Aquatic recria isso.",
+                    "Desça com luz fraca e observe antes de chegar perto: há animais raros em volta dos ossos.",
+                    "Marque o local. Ele fica bonito em foto e serve de referência para achar a base abissal da região.",
                 ],
-                [make_structure_task("oc_ab_st", "ascension:abyssal_research_station", "Encontrar a Estação de Pesquisa Abissal")],
+                [make_structure_task("oc_ab_st", "hybrid_aquatic:whale_fall", "Encontre uma queda de baleia")],
                 deps=["oc_diving"],
                 rewards=[make_xp_reward("oc_asc_station", 175), make_table_reward("oc_asc_station", "kit_exploracao", "random")],
-                icon="minecraft:sea_lantern", shape="diamond", optional=True,
+                icon="minecraft:bone_block", shape="diamond", optional=True,
             ),
         ],
     }
@@ -316,44 +322,42 @@ def build_group_05_space_exploration() -> list[dict]:
         "quests": [
             quest(
                 "wd_biomes", 0, 0,
-                "Regions Unexplored & Nullscape",
-                "78 novos biomas no Overworld e um The End épico",
+                "Bússola da Natureza",
+                "Encontre o bioma antes de andar",
                 [
-                    "Objetivo: usar a Nature's Compass (naturescompass:naturescompass) para explorar biomas do Regions Unexplored e, quando estiver pronto, visitar o The End transformado pelo Nullscape.",
-                    "Dica: o Overworld mantém geração natural limpa (sem ser coberto por prédios do Lost Cities), preservando montanhas, florestas de bordo, pântanos e oceanos profundos."
+                    "Regions Unexplored acrescenta dezenas de biomas. A Nature's Compass mostra a direção e a distância de qualquer um deles.",
+                    "Abra a bússola, filtre pelo nome e siga a seta. Ela também mostra clima e se o bioma existe no mundo atual.",
+                    "Procure por recurso, não só por beleza: madeira, flor e animal mudam de um bioma para outro.",
                 ],
                 [make_item_task("wd_nc", "naturescompass:naturescompass")],
                 rewards=[make_xp_reward("wd_biomes", 60)],
             ),
             quest(
                 "wd_lostcities", 2.5, -1.5,
-                "The Lost Cities · Como Entrar na Dimensão Urbana",
-                "Metrópoles abandonadas em dimensão dedicada sem poluir o Overworld",
+                "Lost Cities",
+                "Durma aqui e acorde na cidade",
                 [
-                    "Objetivo: viajar até a dimensão The Lost Cities (lostcities:lostcity).",
-                    "COMO ABRIR O PORTAL (regra oficial do mod):",
-                    "1. Coloque 2 blocos de Diamante (minecraft:diamond_block) lado a lado no chão.",
-                    "2. Coloque uma Cama em cima dos 2 blocos de Diamante.",
-                    "3. Posicione 6 crânios de esqueleto (Skeleton Skull) ao redor da cama (nos 6 blocos adjacentes em volta).",
-                    "4. Durma nessa cama — você acordará no meio das cidades abandonadas! (Leve uma cama, blocos de diamante/crânios ou uma Waystone para voltar facilmente!)",
-                    "Por quê ir: prédios inteiros, metrôs, arranha-céus, loot abundante e um cenário incrível para montar bases urbanas ou extrair recursos."
+                    "Ponha dois blocos de diamante lado a lado e uma cama sobre eles. Cerque a cama com seis crânios de esqueleto e durma.",
+                    "Você acorda em uma cidade vazia que ocupa o mundo inteiro. Há metrô, prédios e estradas, todos com saque.",
+                    "Leve o material de outro portal ou uma Waystone. A cama da cidade é a sua saída.",
                 ],
-                [make_dimension_task("wd_lc_dim", "lostcities:lostcity", "Entrar em The Lost Cities (lostcities:lostcity)")],
+                [make_dimension_task("wd_lc_dim", "lostcities:lostcity", "Entre nas Lost Cities")],
                 deps=["wd_biomes"],
                 rewards=[make_xp_reward("wd_lostcities", 200), make_table_reward("wd_lostcities", "kit_exploracao", "choice")],
                 icon="minecraft:diamond_block", shape="diamond", size=1.15,
             ),
             quest(
                 "wd_dungeons", 2.5, 1.5,
-                "Dungeons, Lootr & Bússola de Estruturas",
-                "When Dungeons Arise, Dungeon Crawl, Dungeons and Taverns e YUNG's",
+                "Bússola do Explorador",
+                "Da lista de ruínas ao portão",
                 [
-                    "Objetivo: fabricar a Explorer's Compass (explorerscompass:explorerscompass) e visitar uma grande dungeon como o Templo Abandonado (dungeons_arise:abandoned_temple).",
-                    "Co-op justo (Lootr): quase todos os baús de estruturas são gerenciados pelo Lootr — cada jogador da equipe vê e coleta seu próprio loot individual sem esvaziar o baú dos amigos!"
+                    "A Explorer's Compass lista as estruturas do mundo onde você está. Escolha uma e siga a seta.",
+                    "O Templo Abandonado é um bom primeiro alvo: cabe em uma tarde e o saque aparece logo.",
+                    "Baús de ruína são individuais. O que você tira não some para os amigos.",
                 ],
                 [
                     make_item_task("wd_ec", "explorerscompass:explorerscompass"),
-                    make_structure_task("wd_da", "dungeons_arise:abandoned_temple", "Localizar Abandoned Temple (Dungeons Arise)"),
+                    make_structure_task("wd_da", "dungeons_arise:abandoned_temple", "Encontre o Templo Abandonado"),
                 ],
                 deps=["wd_biomes"],
                 rewards=[make_xp_reward("wd_dungeons", 150), make_table_reward("wd_dungeons", "kit_exploracao", "random")],
@@ -361,11 +365,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "wd_telemetry", 5.5, 0.0,
-                "Pistas da Civilização Antiga (Telemetry Chip)",
-                "Recompensa de exploração que acelera sua Era IV",
+                "Chip de Telemetria",
+                "Um pedaço de memória de outra civilização",
                 [
-                    "Objetivo: encontrar um Chip de Telemetria Antigo (ascension:ancient_telemetry_chip) explorando ruínas terrestres (Dungeons Arise, Laboratórios de Campo e Bunkers Industriais do Project Ascension), estruturas oceânicas, laboratórios Genesis ou ruínas espaciais.",
-                    "Utilidade real: além de registrar os vestígios da civilização antiga do Project Ascension, o chip libera uma receita de atalho no JEI que transforma 1 Núcleo Elétrico + aço em 2x Processador Digital!"
+                    "O chip aparece em ruínas do pack, na terra, no mar e no espaço. Ninguém sabe ao certo quem o fabricou.",
+                    "Ele tem uso prático: uma receita do JEI transforma um chip, um Núcleo Elétrico e aço em dois Processadores Digitais, metade do trabalho da Era IV.",
+                    "Quer saber de onde veio? O capítulo O Legado Perdido começa por aqui.",
                 ],
                 [make_item_task("wd_chip", "ascension:ancient_telemetry_chip")],
                 deps=["wd_biomes"],
@@ -374,16 +379,17 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "wd_asc_outposts", 5.5, 2.0,
-                "Instalações do Project Ascension no Overworld",
-                "Laboratório de Campo, Bunker, Hangar e Estação Ferroviária",
+                "Acampamento de Illagers",
+                "Treino antes das grandes ruínas",
                 [
-                    "Objetivo (opcional): localizar um Laboratório de Campo (ascension:field_lab) — ou procure também o Bunker Industrial (ascension:industrial_bunker), Hangar de Aeronaves (ascension:aeronautics_hangar) e Estação Ferroviária (ascension:rail_depot) na Explorer's Compass!",
-                    "Por quê ir: estruturas próprias originais com interiores seguros, suprimentos industriais e pistas tecnológicas."
+                    "O Dungeons and Taverns espalha acampamentos pequenos, com poucos inimigos e um ou dois baús.",
+                    "Chegue de noite pela mata ou suba em uma árvore e use o arco. Derrote o capitão por último se não quiser uma invasão na sua vila.",
+                    "Se deu certo sem gastar toda a comida, você está pronto para um bunker ou um campo de pesquisa.",
                 ],
-                [make_structure_task("wd_flab", "ascension:field_lab", "Encontrar um Laboratório de Campo (ascension:field_lab)")],
+                [make_structure_task("wd_flab", "nova_structures:illager_camp", "Encontre um acampamento de illagers")],
                 deps=["wd_biomes"],
                 rewards=[make_xp_reward("wd_asc_outposts", 150), make_table_reward("wd_asc_outposts", "pecas_engenharia", "random")],
-                icon="create:andesite_casing", shape="diamond", optional=True,
+                icon="minecraft:crossbow", shape="diamond", optional=True,
             ),
         ],
     }
@@ -391,18 +397,18 @@ def build_group_05_space_exploration() -> list[dict]:
     # 5. Dimensões & Bosses
     ch_boss = {
         "filename": "exploracao_dimensoes_bosses",
-        "title": "Dimensões & Chefes · Aventura e Combate",
-        "subtitle": "Twilight Forest, Aether, Otherside, Alex's Caves, Cataclysm, Mowzie e Apotheosis",
+        "title": "Dimensões e chefes",
+        "subtitle": "Portas para outros mundos e o que enfrentar neles",
         "icon": "cataclysm:flame_eye",
         "quests": [
             quest(
                 "bs_twilight", 0, -2.0,
-                "The Twilight Forest · A Floresta do Crepúsculo",
-                "Crie o portal 2x2 com água, flores e 1 diamante",
+                "The Twilight Forest",
+                "Água, flores e um diamante",
                 [
-                    "Objetivo: abrir o portal e entrar em The Twilight Forest (twilightforest:twilight_forest).",
-                    "Como montar o portal: cave um quadrado 2x2 de 1 bloco de profundidade, encha de água, cerque toda a borda com flores/grama/mudas e jogue 1 Diamante na água!",
-                    "Progressão interna: faça um Magic Map (twilightforest:magic_map) para localizar a ordem dos chefes: Naga → Twilight Lich → Minoshroom → Hydra → Ur-Ghast → Snow Queen."
+                    "Cave um quadrado de 2 por 2 com um bloco de profundidade, encha de água e cerque com flores, mudas ou grama. Jogue um diamante na água e saia de perto do raio.",
+                    "Naga e Lich vêm primeiro. Depois abrem três caminhos: Labirinto e Hidra, Cavaleiros e Ur-Ghast, Yeti e Rainha da Neve. Áreas fora da ordem ficam protegidas.",
+                    "O Magic Map mostra as estruturas como ícones. Você ganha um ao entrar.",
                 ],
                 [make_dimension_task("bs_tf_dim", "twilightforest:twilight_forest", "Entrar em The Twilight Forest")],
                 rewards=[make_xp_reward("bs_twilight", 150), make_item_reward("bs_twilight", "twilightforest:magic_map", 1)],
@@ -410,12 +416,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "bs_aether", 0, 0.0,
-                "The Aether · Ilhas Celestiais",
-                "Moldura de Glowstone ativada com Balde de Água",
+                "The Aether",
+                "Um portal claro para ilhas no céu",
                 [
-                    "Objetivo: entrar na dimensão The Aether (aether:the_aether) e conhecer o Altar (aether:altar) e Freezer (aether:freezer).",
-                    "Como montar o portal: faça uma moldura igual à do Nether usando Glowstone e clique na base interna com um Balde de Água!",
-                    "Dica: equipamentos vanilla são mais fracos no Aether — use ferramentas de Zanite e Gravitite e enfrente as dungeons Bronze, Silver e Gold."
+                    "Monte uma moldura como a do Nether, mas de Glowstone, e use um balde de água por dentro.",
+                    "Ferramentas do mundo normal rendem pouco lá. Troque logo por Skyroot, Holystone e Zanite, e use o Altar para consertar e melhorar itens.",
+                    "Leve blocos para pontes. Cair da borda devolve você ao Overworld, bem alto no céu, então tenha um jeito de frear a queda.",
                 ],
                 [make_dimension_task("bs_ae_dim", "aether:the_aether", "Entrar em The Aether")],
                 rewards=[make_xp_reward("bs_aether", 150), make_item_reward("bs_aether", "aether:ambrosium_shard", 8)],
@@ -423,12 +429,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "bs_otherside", 0, 2.0,
-                "Deeper and Darker · A Dimensão Otherside",
-                "Derrote o Warden para coletar o Heart of the Deep",
+                "Coração das profundezas",
+                "O Warden guarda a chave",
                 [
-                    "Objetivo: obter um Heart of the Deep (deeperdarker:heart_of_the_deep) derrotando o Warden nas Ancient Cities e entrar na dimensão Otherside (deeperdarker:otherside).",
-                    "Como abrir o portal: limpe os blocos de Sculk do grande portal central da Ancient City e clique na moldura com o Heart of the Deep!",
-                    "Recompensa do mod: armadura Warden (melhor que Netherite) e Soul Elytra."
+                    "O Heart of the Deep cai do Warden. Ele abre o portal que fica no centro da Ancient City.",
+                    "Lute em espaço aberto e mantenha distância, mas lembre do ataque sônico, que atravessa paredes. Outra opção é preparar o terreno com armadilhas antes de chamar o bicho.",
+                    "Guarde também a Warden Carapace: ela entra no Reinforced Echo Shard e na armadura do mod.",
                 ],
                 [make_item_task("bs_hotd", "deeperdarker:heart_of_the_deep")],
                 rewards=[make_xp_reward("bs_otherside", 250)],
@@ -436,23 +442,24 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "bs_alexscaves", 3.0, -1.5,
-                "Alex's Caves · Biomas Subterrâneos Únicos",
-                "Decifre Cave Tablets na Spelunkery Table para gerar mapas",
+                "Mapas para cavernas raras",
+                "Spelunkery Table",
                 [
-                    "Objetivo: fabricar a Spelunkery Table (alexscaves:spelunkery_table) e decifrar um Cave Tablet (encontrado em Underground Cabins).",
-                    "Como funciona: coloque o Cave Tablet + papel na Spelunkery Table e complete o minigame de palavras para gerar um Cave Codex → transforme em Biome Map e siga até cavernas magnéticas, abissais, primordiais, tóxicas ou doces!"
+                    "Cave Tablets aparecem em cabanas subterrâneas abandonadas. Leve um Cave Tablet e papel para a Spelunkery Table e resolva o jogo de palavras.",
+                    "Acertar gera um Cave Codex. Com ele você faz um mapa que aponta para uma caverna magnética, primitiva, tóxica, abissal, sombria ou de doces.",
+                    "Cada uma pede preparo próprio. Leia o livro das cavernas antes de escavar o caminho até lá.",
                 ],
                 [make_item_task("bs_spelunk", "alexscaves:spelunkery_table")],
                 rewards=[make_xp_reward("bs_alexscaves", 150)],
             ),
             quest(
                 "bs_cataclysm", 3.0, 1.5,
-                "L_Ender's Cataclysm · Chefes Épicos & Olhos Localizadores",
-                "Ignis, Leviathan, Harbinger, Maledictus e Ancient Remnant",
+                "Olhos que acham chefes",
+                "Eye of Flame e os outros",
                 [
-                    "Objetivo: fabricar um olho localizador como o Eye of Flame (cataclysm:flame_eye) ou Eye of Abyss (cataclysm:abyss_eye).",
-                    "Como usar: clique com o botão direito para lançar o olho no ar — ele flutua na direção exata da arena daquele chefe (como a Burning Arena no Nether) e NÃO quebra!",
-                    "Loot: armas e armaduras lendárias como Ignitium e Bulwark of the Flame."
+                    "Cada chefe do L_Ender's Cataclysm tem um olho. Lance no ar e siga a direção. O de fogo procura a Burning Arena, no Nether.",
+                    "A receita do Eye of Flame leva dois Netherite Scrap, um Ender Eye, pó de blaze e areia das almas.",
+                    "Esses chefes foram feitos para quem já passou do Wither ou joga em grupo. Observe os golpes na primeira tentativa em vez de insistir no dano.",
                 ],
                 [make_item_task("bs_feye", "cataclysm:flame_eye")],
                 rewards=[make_xp_reward("bs_cataclysm", 250), make_table_reward("bs_cataclysm", "kit_exploracao", "choice")],
@@ -460,11 +467,12 @@ def build_group_05_space_exploration() -> list[dict]:
             ),
             quest(
                 "bs_mowzie_apoth", 6.0, 0.0,
-                "Mowzie's Mobs, Apotheosis, Artifacts & Relics",
-                "Aprimore equipamentos com gemas, afixos e acessórios Curios",
+                "Gemas do Apotheosis",
+                "Um encaixe, um bônus",
                 [
-                    "Objetivo: fabricar a Gem Cutting Table (apotheosis:gem_cutting_table) para lapidar Gemas do Apotheosis e encaixá-las em armas e armaduras.",
-                    "Exploração e combate: procure chefes únicos do Mowzie's Mobs (Ferrous Wroughtnaut em cavernas, Umvuthi em savanas, Frostmaw em biomas nevados) e equipe acessórios descobertos de Artifacts e Relics nos seus slots de Curios!"
+                    "Gemas caem de monstros e aparecem em baús. A Gem Cutting Table junta duas iguais em uma de pureza maior, com Gem Dust e material de raridade.",
+                    "Encaixe a gema no equipamento pela Smithing Table. O bônus muda conforme o tipo de item, então leia a descrição antes.",
+                    "Gemas repetidas ou fracas viram Gem Dust na Salvaging Table.",
                 ],
                 [make_item_task("bs_gemt", "apotheosis:gem_cutting_table")],
                 rewards=[make_xp_reward("bs_mowzie_apoth", 175), make_item_reward("bs_mowzie_apoth", "apotheosis:gem_dust", 8)],
@@ -479,18 +487,18 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
     # 1. Artes Arcanas
     ch_magic = {
         "filename": "magia_arcana",
-        "title": "Artes Arcanas · Magia em Paralelo",
-        "subtitle": "Ars Nouveau, Iron's Spells, Occultism, Forbidden & Arcanus, Neo Vitae e EvilCraft",
+        "title": "Artes arcanas",
+        "subtitle": "O primeiro item de cada escola de magia",
         "icon": "ars_nouveau:novice_spell_book",
         "quests": [
             quest(
                 "mg_ars_start", 0, -2.0,
-                "Ars Nouveau · Crie Seus Próprios Feitiços",
-                "Livro de feitiços modular, Source Jars e automação com Starbuncles",
+                "Ars Nouveau: seu primeiro feitiço",
+                "Livro, forma e efeito",
                 [
-                    "Objetivo: fabricar o Novice Spell Book (ars_nouveau:novice_spell_book) e a Imbuement Chamber (ars_nouveau:imbuement_chamber).",
-                    "Como funciona: aperte 'C' com o livro na mão para montar magias combinando Forma (Projectile, Self, Touch) + Efeito (Break, Harm, Heal, Leap, Light). Desbloqueie novos glifos na Scribe's Table e gere Source usando um Agronomic Sourcelink perto de plantações + Source Jar!",
-                    "Dica: totalmente liberado desde cedo para complementar exploração, combate e até logística mágica."
+                    "O Novice Spell Book leva um livro e quatro ferramentas de ferro. Aperte a tecla do livro e monte: Projectile + Break já é um feitiço de mineração.",
+                    "A Imbuement Chamber usa Source para transformar lápis-lazúli ou ametista em Source Gems.",
+                    "Mana é sua e volta sozinha. Source é da base e precisa ser gerada.",
                 ],
                 [
                     make_item_task("mg_ars_bk", "ars_nouveau:novice_spell_book"),
@@ -500,11 +508,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "mg_ars_app", 2.5, -2.0,
-                "Ars Nouveau · Enchanting Apparatus & Tier 2",
-                "Encantamentos determinísticos e armaduras de mana",
+                "Ars Nouveau: Enchanting Apparatus",
+                "A bancada das receitas avançadas",
                 [
-                    "Objetivo: montar o Enchanting Apparatus (ars_nouveau:enchanting_apparatus) sobre um Arcane Core cercado por Arcane Pedestals e evoluir para o Apprentice Spell Book.",
-                    "Por quê: permite encantar ferramentas e armaduras exatamente com o encantamento que você precisa, sem depender da sorte da mesa vanilla!"
+                    "O aparato fica sobre um Arcane Core, com pedestais ao redor. É nele que nascem criaturas ajudantes, joias e boa parte das ferramentas do mod.",
+                    "Ele também aplica encantamentos escolhidos por você, sem sorteio. O custo aparece no JEI.",
+                    "Deixe um Source Jar cheio por perto: várias receitas param no meio se faltar Source.",
                 ],
                 [make_item_task("mg_ars_ea", "ars_nouveau:enchanting_apparatus")],
                 deps=["mg_ars_start"],
@@ -512,11 +521,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "mg_irons", 0, 0.0,
-                "Iron's Spells 'n Spellbooks · Grimórios de Combate",
-                "Forje pergaminhos, melhore magias e equipe grimórios",
+                "Iron's Spells: o primeiro pergaminho",
+                "Scroll Forge e Inscription Table",
                 [
-                    "Objetivo: fabricar o Scroll Forge (irons_spellbooks:scroll_forge), Inscription Table (irons_spellbooks:inscription_table) e um Copper/Iron Spell Book.",
-                    "Como jogar: crie pergaminhos de escolas elementais (Fogo, Gelo, Raio, Ender, Sagrado) usando Ink encontrado em torres/estruturas ou feito no Alchemist Cauldron; depois transfira os pergaminhos para o seu Spell Book na Inscription Table e equipe o livro no slot de Curios!"
+                    "Na Scroll Forge, junte papel, tinta e um foco. O foco decide a escola: Fogo, Gelo, Raio, Sagrado, Ender, Sangue, Evocação ou Natureza.",
+                    "Leve o pergaminho para a Inscription Table e grave no grimório. O pergaminho também pode ser usado direto, uma vez.",
+                    "A forja pede Crying Obsidian e ardósia polida. Portais em ruínas costumam ter a obsidiana.",
                 ],
                 [
                     make_item_task("mg_ir_sf", "irons_spellbooks:scroll_forge"),
@@ -526,12 +536,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "mg_occultism", 0, 2.0,
-                "Occultism · Rituais de Giz & Espíritos",
-                "Armazenamento dimensional mágico e multiplicação de minérios",
+                "Occultism: o dicionário",
+                "Um livro que ensina a desenhar",
                 [
-                    "Objetivo: fabricar o Dictionary of Spirits (occultism:dictionary_of_spirits) e White Chalk (occultism:chalk_white).",
-                    "Como começar: queime Demon's Dream Fruit (semente obtida quebrando grama) e jogue um livro no Spiritfire roxo para criar o guia do mod. O guia projeta no chão o desenho exato de cada círculo ritual!",
-                    "Destaque: espíritos trituradores multiplicam minérios em até 6x e o Dimensional Storage Actuator oferece um cofre mágico sem fios."
+                    "Quebre grama até achar a semente de Demon's Dream. A semente com um livro vira o Dictionary of Spirits, que ensina o mod inteiro.",
+                    "O giz branco sai impuro da bancada. Jogue-o no fogo espiritual para purificar.",
+                    "Um ritual é um desenho de giz com velas e tigelas. O dicionário projeta a prévia no chão, em tamanho real.",
                 ],
                 [
                     make_item_task("mg_occ_d", "occultism:dictionary_of_spirits"),
@@ -541,11 +551,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "mg_forbidden", 3.0, 0.0,
-                "Forbidden and Arcanus · Forja de Hefesto",
-                "Crie itens indestrutíveis com Eternal Stella",
+                "Forbidden & Arcanus: cristais e pó",
+                "Os dois primeiros materiais",
                 [
-                    "Objetivo: coletar Arcane Crystal (forbidden_arcanus:arcane_crystal) e Mundabitur Dust (forbidden_arcanus:mundabitur_dust) para montar a Hephaestus Forge.",
-                    "Por quê: a Forja de Hefesto combina Aureal, Souls, Blood e XP para forjar relíquias lendárias — incluindo a famosa Eternal Stella, que torna ferramentas e armaduras indestrutíveis!"
+                    "Arcane Crystal vem de minério no subsolo. Moído, ele vira a base do Mundabitur Dust, que ativa as construções do mod.",
+                    "Uma receita rende quatro pós. Guarde alguns: a Forja de Hefesto e o Clibano dependem deles.",
+                    "Membrana de Phantom é o ingrediente que costuma faltar. Fique três noites sem dormir ou compre de quem tem.",
                 ],
                 [
                     make_item_task("mg_fa_ac", "forbidden_arcanus:arcane_crystal", 4),
@@ -555,11 +566,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "mg_blood_evil", 3.0, 2.0,
-                "Neo Vitae & EvilCraft · Alquimia Sanguínea",
-                "Rituais de sangue, Blood Orbs e Blood Infuser",
+                "EvilCraft: gemas escuras",
+                "Dark Gem e Blood Infuser",
                 [
-                    "Objetivo: explorar a magia sombria com EvilCraft (evilcraft:dark_gem / blood_infuser) ou Neo Vitae (neovitae:blood_orb_weak / incense_altar).",
-                    "Nota: completamente opcionais — excelentes para quem gosta de automação alternativa de encantamentos, purificação e ferramentas especiais."
+                    "Dark Gem é um minério profundo. Com uma maçã ela vira Darkened Apple; o que sobra de um animal alimentado com ela transforma um livro no manual do mod.",
+                    "O Blood Infuser enche tanques com sangue e transforma itens. O núcleo dele é a Blood Infusion Core.",
+                    "O sangue vem do Blood Extractor, que recolhe das criaturas derrotadas.",
                 ],
                 [
                     make_item_task("mg_ec_dg", "evilcraft:dark_gem", 2),
@@ -575,16 +587,17 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
     ch_genesis = {
         "filename": "projeto_genesis",
         "title": "Projeto Genesis · Fósseis, DNA e Parque",
-        "subtitle": "Campanha genética opcional (Jurassic Reborn): fóssil → DNA → incubação → parque próprio",
-        "icon": "jurassicreborn:dna_extractor",
+        "subtitle": "Do fóssil ao parque, com o Jurassic Reborn",
+        "icon": "jurassicreborn:dna_digitizer",
         "quests": [
             quest(
                 "gen_fossils", 0, 0,
-                "1. Descoberta: Fósseis, Âmbar e Escavações",
-                "Inicie sua pesquisa paleontológica pelo mundo",
+                "Primeiros achados",
+                "Âmbar no fundo, fóssil na pedra",
                 [
-                    "Objetivo: coletar Fósseis encapsulados ou Minério de Âmbar (jurassicreborn:amber_ore) minerando em cavernas ou explorando sítios arqueológicos do Jurassic Reborn (como jurassicreborn:desert_digsite ou jurassicreborn:abandoned_paddock).",
-                    "Identidade própria: o Projeto Genesis é 100% opcional (nunca trava eras tech) e convida você a projetar um parque científico, reserva natural ou aquário original — sem exigir completar todas as espécies!"
+                    "O minério de âmbar aparece nas camadas profundas. Para guardar o bloco inteiro, use uma picareta com Silk Touch. Sítios de escavação no deserto e no gelo mostram fósseis já expostos.",
+                    "Não quebre um fóssil direto: use Plaster and Bandage no bloco antes. A recompensa traz quatro.",
+                    "O Projeto Genesis é um ramo opcional. Você decide quantas espécies quer e quando parar.",
                 ],
                 [make_item_task("gen_amber", "jurassicreborn:amber_ore")],
                 rewards=[make_xp_reward("gen_fossils", 75), make_item_reward("gen_fossils", "jurassicreborn:plaster_and_bandage", 4)],
@@ -592,46 +605,47 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "gen_cleaning", 2.5, 0,
-                "2. Laboratório: Cleaning Station & DNA Extractor",
-                "Limpe fósseis encapsulados e extraia sequências genéticas",
+                "Limpar e digitalizar",
+                "Fossil Cleaner e DNA Digitizer",
                 [
-                    "Objetivo: fabricar a Cleaning Station (jurassicreborn:cleaning_station) e o DNA Extractor (jurassicreborn:dna_extractor).",
-                    "Fluxo científico real:",
-                    "1. Coloque fósseis encapsulados + balde de água na Cleaning Station para revelar ossos limpos.",
-                    "2. Insira ossos limpos ou âmbar + Storage Discs no DNA Extractor (alimentado por energia) para extrair discos de DNA com qualidade percentual!"
+                    "O Fossil Cleaner lava o bloco com gesso e entrega o osso. Basta água no tanque da esquerda.",
+                    "O DNA Digitizer lê o material e grava em Storage Discs. Âmbar e carne entram na primeira coluna, tecido mole na segunda e discos vazios no centro.",
+                    "Tecido mole vem do Fossil Crusher. As versões antigas dessas máquinas, achadas em ruínas, não funcionam mais.",
                 ],
                 [
-                    make_item_task("gen_clean", "jurassicreborn:cleaning_station"),
-                    make_item_task("gen_ext", "jurassicreborn:dna_extractor"),
+                    make_item_task("gen_clean", "jurassicreborn:fossil_cleaner"),
+                    make_item_task("gen_ext", "jurassicreborn:dna_digitizer"),
                 ],
                 deps=["gen_fossils"],
                 rewards=[make_xp_reward("gen_cleaning", 125)],
             ),
             quest(
                 "gen_sequencer", 5.0, 0,
-                "3. Sequenciamento e Síntese Genética",
-                "DNA Sequencer + DNA Synthesizer → genoma completo (100%)",
+                "Biblioteca de DNA",
+                "DNA Processor e DNA Storage",
                 [
-                    "Objetivo: fabricar o DNA Sequencer (jurassicreborn:dna_sequencer) e o DNA Synthesizer (jurassicreborn:dna_synthesizer).",
-                    "Como funciona: combine discos parciais da mesma espécie no DNA Sequencer até atingir 100% de qualidade (ou crie híbridos/variações quando o registro permitir). Depois, sintetize o DNA purificado em tubo de ensaio no DNA Synthesizer!"
+                    "A parte de cima do DNA Processor é uma biblioteca. Coloque discos gravados, e ela soma os pedaços da mesma espécie até 100%.",
+                    "A parte de baixo enche frascos com a espécie escolhida. Ela pede enzima e frascos vazios, e pode falhar.",
+                    "Guarde os frascos no DNA Storage em até cinco minutos. Fora do frio eles se perdem.",
                 ],
                 [
-                    make_item_task("gen_seq", "jurassicreborn:dna_sequencer"),
-                    make_item_task("gen_syn", "jurassicreborn:dna_synthesizer"),
+                    make_item_task("gen_seq", "jurassicreborn:dna_processor"),
+                    make_item_task("gen_syn", "jurassicreborn:dna_storage"),
                 ],
                 deps=["gen_cleaning"],
                 rewards=[make_xp_reward("gen_sequencer", 150)],
             ),
             quest(
                 "gen_incubator", 7.5, 0,
-                "4. Embrião e Incubação",
-                "Embryonic Machine + Incubator (ou Cultivator para espécies marinhas)",
+                "Ovo e incubadora",
+                "Egg Processor e Incubator",
                 [
-                    "Objetivo: fabricar a Embryonic Machine (jurassicreborn:embryonic_machine) e o Incubator (jurassicreborn:incubator).",
-                    "Passos: transforme o DNA sintetizado + ovos/nutrientes em um embrião/ovo fecundado na Embryonic Machine e coloque-o no Incubator (com Peat Moss) para ajustar temperatura até a eclosão! Para criaturas marinhas/plantas pré-históricas, use o Cultivator (jurassicreborn:cultivator_bottom)."
+                    "O Egg Processor junta um frasco viável, uma seringa vazia e um ovo de galinha. O resultado é um ovo da espécie.",
+                    "O Incubator choca vários ovos ao mesmo tempo e usa Peat Moss. A temperatura influencia o sexo do filhote.",
+                    "Mamíferos e animais aquáticos vão para o Cultivator em vez da incubadora.",
                 ],
                 [
-                    make_item_task("gen_emb", "jurassicreborn:embryonic_machine"),
+                    make_item_task("gen_emb", "jurassicreborn:egg_processor"),
                     make_item_task("gen_inc", "jurassicreborn:incubator"),
                 ],
                 deps=["gen_sequencer"],
@@ -640,39 +654,39 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "gen_enclosure", 10.0, -1.5,
-                "5. Contenção, Alimentação e Bem-Estar",
-                "Construa recintos seguros ANTES de soltar carnívoros!",
+                "Comida antes do animal",
+                "Feeder dentro da cerca",
                 [
-                    "Objetivo: fabricar um Feeder (jurassicreborn:feeder) e montar seu primeiro recinto cercado.",
-                    "Boas práticas de segurança e performance:",
-                    "- Comece por herbívoros tranquilos (ex.: Ankylosaurus, Triceratops, Brachiosaurus) antes de incubar predadores.",
-                    "- Use cercas reforçadas / SecurityCraft / vidros resistentes e mantenha o Feeder sempre abastecido com carne ou plantas.",
-                    "- Controle a quantidade de animais por chunk para manter o servidor leve em 20 TPS!"
+                    "O Feeder abre sozinho quando um animal com fome chega perto. Abasteça com a comida da dieta certa ou com uma Food Crate.",
+                    "Comece com herbívoros. Eles são mais fáceis de recuperar se a cerca falhar.",
+                    "Poucos animais bem cuidados pesam menos no servidor que um recinto lotado.",
                 ],
                 [make_item_task("gen_feed", "jurassicreborn:feeder")],
-                deps=["gen_incubator"],
+                deps=["gen_fossils"],
                 rewards=[make_xp_reward("gen_enclosure", 150)],
             ),
             quest(
                 "gen_park", 10.0, 1.5,
-                "6. Seu Parque Científico Original",
-                "Integre monotrilho Create, safári Offroad, aquário e painel CC",
+                "Um recinto aberto a visitas",
+                "Do cercado ao parque",
                 [
-                    "Objetivo (projeto criativo opcional): construir seu próprio complexo — centro de visitantes, recintos temáticos (terrestre, aquário marinho e aviário), linha de trem/monotrilho Create, passeio 4x4 com Offroad ou helicóptero do Aeronautics!",
-                    "Dica: estruturas abandonadas do Jurassic Reborn e os sítios originais do Project Ascension (ascension:genesis_digsite_lab e ascension:genesis_research_paddock) também podem ser localizados com a Explorer's Compass para inspiração e loot."
+                    "Um parque começa com um recinto pronto, um caminho para o público e uma placa. O resto cresce em volta disso.",
+                    "Escolha um estilo só seu: reserva natural, centro de pesquisa, aquário ou safári de carro.",
+                    "Peça a um amigo para visitar e observar onde ele se perde. É o melhor teste.",
                 ],
-                [make_checkmark_task("gen_park", "Construí meu primeiro recinto/parque do Projeto Genesis")],
-                deps=["gen_incubator"],
+                [make_checkmark_task("gen_park", "Meu primeiro recinto está aberto para visitas.")],
+                deps=["gen_enclosure"],
                 rewards=[make_xp_reward("gen_park", 250), make_table_reward("gen_park", "pacote_decoracao", "choice")],
-                icon="jurassicreborn:cultivator_bottom", shape="heart", optional=True,
+                icon="jurassicreborn:paddock_sign", shape="heart", optional=True,
             ),
             quest(
                 "gen_asc_digsite", 2.5, 2.0,
-                "Sítio de Escavação Genesis (Ascension)",
-                "Fósseis expostos, minério de âmbar e tenda científica",
+                "Sítio de Escavação Genesis",
+                "Uma tenda que ninguém recolheu",
                 [
-                    "Objetivo (opcional): localizar um Sítio de Escavação Genesis (ascension:genesis_digsite_lab) usando a Explorer's Compass.",
-                    "Por quê ir: contém ossos expostos, blocos de Amber Ore na trincheira e um laboratório de campo com ataduras, materiais de pesquisa e chance de Ancient Telemetry Chip!"
+                    "O sítio tem uma trincheira com ossos à mostra, minério de âmbar e uma tenda de laboratório. Procure por ele com a Explorer's Compass.",
+                    "Verifique os caixotes da tenda e as bordas da trincheira. Quem trabalhava ali saiu com pressa.",
+                    "Leve gesso e bandagem para não perder os fósseis expostos.",
                 ],
                 [make_structure_task("gen_dig", "ascension:genesis_digsite_lab", "Encontrar o Sítio de Escavação Genesis")],
                 deps=["gen_fossils"],
@@ -691,12 +705,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
         "quests": [
             quest(
                 "fm_delight", 0, -1.5,
-                "Farmer's Delight & Let's Do · Cozinha Nutritiva",
-                "Pratos completos dão buffs de regeneração e muito mais saturação",
+                "Cozinha com Calor Embaixo",
+                "Farmer's Delight: fogão, panela e tábua",
                 [
-                    "Objetivo: fabricar Stove (farmersdelight:stove), Cooking Pot (farmersdelight:cooking_pot), Cutting Board e Iron Knife.",
-                    "Como usar: coloque o Cooking Pot sobre o Stove (ou fogueira), combine ingredientes e tigelas para preparar ensopados, massas e banquetes com efeitos Nourishment e Comfort (veja a saturação real na barra de fome via AppleSkin!).",
-                    "Extra: explore também vinhos, queijos e chás nos mods [Let's Do] Vinery, Meadow e HerbalBrews!"
+                    "A Cooking Pot só cozinha com calor embaixo. Ponha a panela sobre o Stove, uma fogueira ou outra fonte de fogo, coloque os ingredientes e deixe a tigela no espaço do recipiente quando o prato pedir.",
+                    "Na Cutting Board, deixe o alimento na tábua e clique com uma faca. Ela rende fatias e partes que várias receitas da panela usam. O Stove também assa comida direto na chapa, sem panela.",
+                    "Comece por um ensopado simples e compare no AppleSkin. Um prato completo enche mais que a carne pura e ainda pode dar efeito de Nourishment ou Comfort.",
                 ],
                 [
                     make_item_task("fm_stove", "farmersdelight:stove"),
@@ -708,12 +722,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "fm_bees_start", 0, 1.5,
-                "Productive Bees · Apicultura Industrial",
-                "Produza minérios e materiais renováveis com abelhas",
+                "Primeira Colmeia Avançada",
+                "Productive Bees: captura, favo e centrífuga",
                 [
-                    "Objetivo: fabricar uma Bee Cage (productivebees:bee_cage), uma Advanced Beehive (productivebees:advanced_oak_beehive) e uma Centrifuge (productivebees:centrifuge).",
-                    "Como funciona: capture abelhas com a Bee Cage, coloque-as na Advanced Beehive com um Expansion Box em cima e posicione o bloco de alimentação (Feeding Slab / bloco do minério) na frente da colmeia. Processe os favos (Combs) na Centrifuge para extrair mel, cera e recursos!",
-                    "Dica: use Simulation Upgrade dentro da colmeia para as abelhas produzirem sem precisar sair voando (reduz muito o lag em bases grandes!)."
+                    "Faça Bee Cages com mel e tábuas: cada receita rende 4. Clique na abelha para capturar e ponha a gaiola cheia na Advanced Beehive. Uma gaiola vazia faz o caminho contrário e retira a abelha.",
+                    "Cada espécie procura uma flor ou um bloco próprio, que o JEI mostra. Deixe esse bloco perto da colmeia ou dentro de uma Feeding Slab. O favo vai para a Centrifuge, que separa mel, cera e o recurso.",
+                    "Se a base estiver com muitas abelhas voando, use o upgrade de simulação. Elas ficam dentro da colmeia, mas o bloco de flor continua necessário na frente.",
                 ],
                 [
                     make_item_task("fm_cage", "productivebees:bee_cage"),
@@ -724,12 +738,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "fm_mystical_start", 3.5, 0.0,
-                "Mystical Agriculture · Sementes de Recursos",
-                "Cultive essências para automatizar metais, gemas e insumos",
+                "Altar das Sementes",
+                "Mystical Agriculture: um altar e oito pedestais",
                 [
-                    "Objetivo: montar o Infusion Altar (mysticalagriculture:infusion_altar) cercado por 8 Infusion Pedestals (mysticalagriculture:infusion_pedestal) e coletar Inferium Essence.",
-                    "Como funciona: coloque a semente base no Altar central e as essências/materiais nos 8 Pedestais ao redor, depois dê um pulso de redstone (botão/alavanca) no Altar para infundir novas sementes!",
-                    "Dica de automação: combine com Hydroponic Beds (Industrial Foregoing), Harvester Pylons ou enxadas/regadores para colher fazendas inteiras direto para sua rede AE2/RS."
+                    "Coloque o Infusion Altar no chão. Ele mostra onde vão os 8 pedestais. A semente base fica no centro e os outros ingredientes ficam ao redor, um em cada pedestal.",
+                    "Com a receita montada, ative o altar com um pulso de redstone ou com a varinha do mod. Confira no JEI a posição e a essência exigida antes de gastar material caro.",
+                    "Plante a primeira semente em terra irrigada e guarde parte da colheita para subir de nível. Um colhedor automático só vale a pena depois que o campo já dá sobra.",
                 ],
                 [
                     make_item_task("fm_altar", "mysticalagriculture:infusion_altar"),
@@ -739,11 +753,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "fm_mystical_master", 6.5, 0.0,
-                "Cristal Mestre & Essência Supremium",
-                "Escale sua produção agrícola até o endgame",
+                "Essência Suprema",
+                "Quando fabricar o cristal que não quebra",
                 [
-                    "Objetivo: fabricar o Master Infusion Crystal (mysticalagriculture:master_infusion_crystal — durabilidade infinita!) e refinar essências até Supremium Essence (mysticalagriculture:supremium_essence).",
-                    "Uso: libera sementes avançadas e armaduras/ferramentas modulares do Mystical Agriculture."
+                    "O Infusion Crystal transforma essência em essência do nível seguinte, mas gasta. O Master Infusion Crystal faz o mesmo e tem durabilidade infinita, por isso serve para automatizar a conversão.",
+                    "Supremium é a última essência da linha principal. Ela entra em sementes de materiais raros e em equipamentos melhores. Calcule a conta toda antes: cada nível consome várias unidades do anterior.",
+                    "Se a produção travar, aumente o campo de Inferium primeiro. É ele que alimenta todos os outros níveis.",
                 ],
                 [
                     make_item_task("fm_mcrys", "mysticalagriculture:master_infusion_crystal"),
@@ -765,11 +780,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
         "quests": [
             quest(
                 "ar_chipped", 0, -1.5,
-                "Chipped & Rechiseled · Milhares de Texturas",
-                "Decoração liberada desde a Era I sem travar progressão",
+                "Mesma Pedra, Outra Cara",
+                "Chipped e Rechiseled",
                 [
-                    "Objetivo: fabricar uma bancada do Chipped (ex.: chipped:carpenters_table ou chipped:mason_table) ou o Chisel do Rechiseled (rechiseled:chisel).",
-                    "Por quê: transforma pedra, madeira, vidro, concreto e tijolos comuns em dezenas de variações arquitetônicas instantaneamente, sem custo extra!"
+                    "As bancadas do Chipped trocam um bloco comum por variações do mesmo material. A Carpenter's Table cuida das madeiras; há outras para pedra, vidro, lã e luz. Coloque o bloco, escolha a textura e retire.",
+                    "O Chisel do Rechiseled faz algo parecido na mão, com uma barra de ferro e um graveto. Compare os dois antes de decidir a paleta da base.",
+                    "Misture duas ou três variações por parede. Uma fachada inteira com a textura mais detalhada costuma cansar mais que ajudar.",
                 ],
                 [make_item_task("ar_carp", "chipped:carpenters_table")],
                 rewards=[make_xp_reward("ar_chipped", 60), make_table_reward("ar_chipped", "pacote_decoracao", "choice")],
@@ -777,11 +793,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "ar_framed", 0, 1.5,
-                "FramedBlocks & Copycats+ · Formas Personalizadas",
-                "Aplique qualquer textura a rampas, arcos, painéis e vigas",
+                "Forma Primeiro, Textura Depois",
+                "FramedBlocks: rampas, painéis e pilares",
                 [
-                    "Objetivo: fabricar Framed Cubes (framedblocks:framed_cube) e um Framed Hammer (framedblocks:framed_hammer).",
-                    "Como usar: coloque qualquer formato do FramedBlocks (rampa, escada, pilar, painel) e clique com o botão direito segurando QUALQUER bloco sólido para copiar a textura dele! Use o Framed Hammer para remover o revestimento sem quebrar a peça."
+                    "Coloque a peça do FramedBlocks e clique nela com um bloco na mão. Ela passa a mostrar a textura desse bloco. Assim você faz telhado, viga ou rampa com quase qualquer material.",
+                    "O Framed Hammer tira o revestimento sem quebrar a peça e devolve o bloco. Vale ter um na barra enquanto testa.",
+                    "Faça uma amostra pequena antes de cobrir uma parede inteira: a mesma textura muda bastante em curva e em quina.",
                 ],
                 [
                     make_item_task("ar_fcube", "framedblocks:framed_cube", 8),
@@ -792,31 +809,27 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "ar_tools", 3.0, 0.0,
-                "Construction Sticks, Macaw's & Mobília",
-                "Construa paredes inteiras em 1 clique e mobilie interiores",
+                "Erguer Paredes sem Contar Bloco",
+                "Construction Stick e a primeira mobília",
                 [
-                    "Objetivo: fabricar uma Construction Stick (constructionstick:iron_stick) e uma peça de mobília (ex.: mcwfurnitures:oak_chair ou supplementaries:globe).",
-                    "Dica: a Construction Stick estende fileiras, pisos e muros automaticamente puxando blocos do seu inventário! Pesquise '@mcw', '@handcrafted', '@another_furniture', '@cluttered', '@beautify' e '@supplementaries' no JEI para mobiliar fábricas, casas e laboratórios."
+                    "A Construction Stick repete o bloco para o qual você aponta e estende a fileira, o piso ou o muro. Os blocos saem do seu inventário, então leve o suficiente antes de começar.",
+                    "A versão de ferro usa uma barra e dois gravetos. As de material melhor alcançam mais blocos por clique.",
+                    "Depois das paredes, teste a escala do cômodo com uma cadeira e uma mesa. Uma sala boa por fora pode ficar vazia ou apertada por dentro.",
                 ],
                 [
                     make_item_task("ar_cstick", "constructionstick:iron_stick"),
                     make_item_task("ar_chair", "mcwfurnitures:oak_chair"),
                 ],
-                deps=["ar_chipped", "ar_framed"],
-                min_required_dependencies=1,
                 rewards=[make_xp_reward("ar_tools", 80), make_table_reward("ar_tools", "pacote_decoracao", "choice")],
             ),
             quest(
                 "ar_megaprojects", 6.0, 0.0,
-                "Quadro de Ideias · Megaprojetos da Civilização",
-                "Inspirações opcionais para expandir seu mundo no mid/endgame",
+                "Quadro de Megaprojetos",
+                "Escolha uma obra que o grupo vá usar",
                 [
-                    "Sem obrigação — escolha os projetos que mais combinam com a sua equipe:",
-                    "1. Estação Ferroviária & Porto Industrial: conecte minas, fazendas e docas usando Create Trains, Steam 'n' Rails e High Seas.",
-                    "2. Aeroporto & Hangar de Dirigíveis: pista de concreto (TFMG/Diesel Generators) + hangares para aeronaves do Aeronautics.",
-                    "3. Base Submarina de Pesquisa: laboratório abissal pressurizado com doca seca para submarinos Deep Seas.",
-                    "4. Centro Espacial & Colônia Lunar: complexo de lançamento com múltiplas plataformas, refinaria e domos pressurizados na Lua/Marte.",
-                    "5. Parque Projeto Genesis: reserva com monotrilho, safári Offroad, aquário e sala de controle CC: Tweaked."
+                    "Porto e estação: ligue mina, fazenda e doca por trem e navio. Aeroporto: pista, hangar e oficina para dirigíveis. Base no fundo do mar: laboratório, alojamento e doca de submarino.",
+                    "Centro espacial: plataforma, refinaria e abrigo pressurizado na Lua. Parque pré-histórico: recintos, laboratório, trilho de visitação e sala de controle.",
+                    "Divida a obra em partes que funcionem sozinhas. Termine a primeira, use-a por alguns dias e só então comece a próxima.",
                 ],
                 [make_checkmark_task("ar_megaprojects", "Escolhi ou comecei um megaprojeto no meu mundo!")],
                 deps=["ar_tools"],
@@ -837,12 +850,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
         "quests": [
             quest(
                 "p10c_intro", 0, 0,
-                "MineColonies · Sua Própria Vila Viva",
-                "Comece com Supply Camp e Town Hall (100% opcional)",
+                "Fundar a Colônia",
+                "Acampamento, terreno e prefeitura",
                 [
-                    "Objetivo: posicionar um Supply Camp (minecolonies:supplycampdeployer) e depois construir o Town Hall (minecolonies:blockhuttownhall) para fundar sua colônia.",
-                    "Por quê: aldeões construtores, fazendeiros, lenhadores e guardas coletam recursos e constroem edifícios reais automaticamente com blueprints do Structurize.",
-                    "Dica: escolha terreno plano fora do spawn principal e longe de áreas onde sua base Create/Sable precisa de espaço."
+                    "O acampamento de suprimentos leva cinco baús e entrega o material do começo. Use-o antes da prefeitura: ele só pode ser colocado uma vez por pessoa. Há também uma versão de navio, para quem começa na água.",
+                    "Procure uma área plana, com espaço para crescer e longe das suas máquinas. A colônia ocupa muitos chunks e o construtor não desvia de trilho nem de cano.",
+                    "A prefeitura marca o centro. Quase todos os blocos da colônia usam uma Build Tool na receita, então faça várias: é só uma pedra e dois gravetos.",
                 ],
                 [
                     make_item_task("p10c_camp", "minecolonies:supplycampdeployer"),
@@ -853,28 +866,29 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10c_domum", 2.2, -1.5,
-                "Domum Ornamentum & Multi-Piston",
-                "Materiais customizáveis exigidos pela colônia e ótimos para decoração",
+                "Dois Materiais, uma Peça",
+                "Architect's Cutter e Multi-Piston",
                 [
-                    "Objetivo: fabricar o Architect's Cutter (domum_ornamentum:architectscutter) e um Multi-Piston (multipiston:multipistonblock).",
-                    "Como usar: combine dois blocos no Architect's Cutter para gerar paredes, telhados, portas e molduras em centenas de combinações — usado por obras do MineColonies e livre para qualquer base."
+                    "O Architect's Cutter junta dois blocos em uma peça só: moldura de um, preenchimento de outro. Serve para parede, telhado, porta e painel, em qualquer base.",
+                    "As plantas do MineColonies pedem essas peças. Se o construtor parar por falta de um painel, olhe no pedido quais são os dois materiais e faça a combinação exata.",
+                    "O Multi-Piston empurra uma coluna de blocos por uma distância escolhida. É uma forma simples de fazer porta de garagem ou ponte levadiça.",
                 ],
                 [
                     make_item_task("p10c_cut", "domum_ornamentum:architectscutter"),
                     make_item_task("p10c_mp", "multipiston:multipistonblock"),
                 ],
-                deps=["p10c_intro"],
+                deps=[],
                 rewards=[make_xp_reward("p10c_domum", 80)],
                 optional=True,
             ),
             quest(
                 "p10c_seasons", 2.2, 1.5,
-                "Serene Seasons · Estações sem Frustração",
-                "Cultivos fora de estação crescem mais devagar, mas nunca quebram!",
+                "Plantar na Estação Certa",
+                "Fora da estação cresce mais devagar",
                 [
-                    "Objetivo: fabricar um Calendar (sereneseasons:calendar) e, opcionalmente, um Season Sensor (sereneseasons:season_sensor).",
-                    "Configuração do pack: out_of_season_crop_behavior = 0 (crescem mais devagar, sem morrer!) e underground_fertility_level = 64 para estufas e bases subterrâneas.",
-                    "Dica: passe o mouse sobre sementes para ver em quais estações elas são férteis."
+                    "Cultivo fora da estação cresce mais devagar neste pack. Ele não morre e não quebra, então a fazenda antiga continua viva no inverno.",
+                    "Passe o mouse sobre a semente para ver em que estações ela cresce normalmente. Abaixo da altura 64 o cultivo é sempre fértil, o que resolve com uma horta subterrânea bem iluminada.",
+                    "O Calendar mostra a estação e o Season Sensor transforma isso em sinal de redstone. Use o sinal para trocar a plantação ou acender um aviso.",
                 ],
                 [
                     make_item_task("p10c_cal", "sereneseasons:calendar"),
@@ -885,14 +899,15 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10c_farm_charm", 4.6, -1.5,
-                "Let's Do: Farm & Charm · Cozinha Completa",
-                "Base compartilhada de Bakery, Candlelight e Brewery",
+                "Secar, Moer e Assar",
+                "Farm & Charm: a base das outras cozinhas",
                 [
-                    "Objetivo: fabricar o Cooking Pot (farm_and_charm:cooking_pot) e o Stove (farm_and_charm:stove) do Farm & Charm.",
-                    "Por quê: este mod alimenta as receitas da padaria, do jantar elegante e da cervejaria da coleção Let's Do."
+                    "O Silo seca colheitas: cevada, milho e aveia viram ingredientes de cerveja, e carne podre ou farinha de osso viram fertilizante. Nove tábuas rendem dois blocos de silo.",
+                    "O Stove assa pães, tortas e bolos. A massa sai da Crafting Bowl com farinha, e o fermento sai da panela com açúcar, água e trigo.",
+                    "Bakery, Candlelight e Brewery usam essas peças. Monte este canto antes e as outras três cozinhas ficam simples.",
                 ],
                 [
-                    make_item_task("p10c_pot", "farm_and_charm:cooking_pot"),
+                    make_item_task("p10c_pot", "farm_and_charm:silo_wood"),
                     make_item_task("p10c_st", "farm_and_charm:stove"),
                 ],
                 rewards=[make_xp_reward("p10c_farm_charm", 90)],
@@ -900,11 +915,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10c_letsdo_trio", 7.0, -1.5,
-                "Padaria, Restaurante & Cervejaria",
-                "Bakery, Candlelight e Brewery integrados ao Farm & Charm",
+                "As Três Estações de Trabalho",
+                "Padaria, restaurante e cervejaria",
                 [
-                    "Objetivo: montar uma Baker Station (bakery:baker_station), uma Cooking Pan (candlelight:cooking_pan) ou uma Wooden Brewing Station (brewery:wooden_brewingstation).",
-                    "Dica: use o JEI filtrando '@bakery', '@candlelight' e '@brewery' para explorar pratos com ótimos bônus de saturação e decoração acolhedora."
+                    "A Baker Station é a bancada de massa e bolo. Leva tijolos, lajes de madeira e farinha. O pão e o bolo terminam no Stove do Farm & Charm.",
+                    "A Cooking Pan do restaurante leva quatro barras de cobre e um graveto e faz os pratos rápidos. A cervejaria pede dois caldeirões, um forno, ferro e tábuas.",
+                    "Fermento serve para o pão e para a cerveja. A panela do Farm & Charm faz 12 por vez com açúcar, água e trigo: deixe um baú só para ele.",
                 ],
                 [
                     make_item_task("p10c_bak", "bakery:baker_station"),
@@ -917,11 +933,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10c_camp_beach", 4.6, 1.5,
-                "Acampamento & Praia (Camping / Beachparty)",
-                "Barracas, mochilas e mobília costeira para expedições",
+                "Uma Noite Fora de Casa",
+                "Grelha na trilha, cadeira na areia",
                 [
-                    "Objetivo: fabricar uma Grill (camping:grill) ou uma Beach Chair (beachparty:beach_chair).",
-                    "Uso: acampamentos com sacos de dormir coloridos facilitam longas explorações; itens de Beachparty decoram ilhas, portos e praias."
+                    "A grelha usa ferro e uma fogueira e prepara carne no meio da viagem. Junte uma barraca de lã e gravetos e você tem uma parada completa.",
+                    "Ilumine em volta antes de escurecer. A barraca não impede monstros de nascerem.",
+                    "Na praia, duas cadeiras saem de lã, gravetos e tábuas de palmeira. Um bom lugar de descanso também serve de ponto de encontro do grupo.",
                 ],
                 [
                     make_item_task("p10c_grill", "camping:grill"),
@@ -932,11 +949,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10c_fd_addons", 7.0, 1.5,
-                "Culinária de Dimensões (Farmer's Delight Addons)",
-                "My Nether's Delight, End's Delight e Ocean's Delight",
+                "Cozinhar Longe de Casa",
+                "Nether, End e oceano na panela",
                 [
-                    "Objetivo: experimentar pratos do Nether (mynethersdelight:blazier), do End (ends_delight:chorus_cookie) ou dos oceanos (oceansdelight:bowl_of_guardian_soup).",
-                    "Por quê: transforma drops de exploração em refeições nutritivas que recompensam viagens além do Overworld."
+                    "O Blazier é um fogão do Nether feito com oito varas de blaze e um tijolo do Nether. Algumas receitas ligam para a força do fogo: ele avisa quando está fraco ou forte demais.",
+                    "No End, triture fruta do coro e junte com dois trigos. Cada receita rende oito biscoitos, uma comida leve para levar entre as ilhas.",
+                    "No mar, a sopa de guardião sai em uma panela grande e é servida em tigelas. Leve algumas prontas para o monumento.",
                 ],
                 [
                     make_item_task("p10c_mnd", "mynethersdelight:blazier"),
@@ -948,11 +966,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10c_fauna", 9.4, -1.5,
-                "Ecossistemas Vivos: Ecologics, Friends&Foes & Critters",
-                "Mais vida em praias, desertos, pântanos e cavernas",
+                "Coisas Achadas na Praia",
+                "Coco, pérola e quem mora por perto",
                 [
-                    "Objetivo: coletar um Coconut Slice (ecologics:coconut_slice) ou uma Pearl (crittersandcompanions:pearl) durante sua exploração.",
-                    "Nota: Friends&Foes adiciona golems e mobs votados com habitats e cabanas compatíveis com Repurposed Structures. Use o JEBr no JEI para ver comidas de domesticação!"
+                    "O Coconut Slice vem do coco das praias quentes do Ecologics. A pérola do Critters & Companions vem do marisco no fundo do mar.",
+                    "Nenhum dos dois é caro, mas ambos mostram que vale parar no litoral em vez de só passar de barco. Olhe também nas pedras, na areia e na água rasa.",
+                    "Antes de levar um bicho para casa, procure no JEI o que ele come. Vários só aceitam uma comida específica.",
                 ],
                 [
                     make_item_task("p10c_coco", "ecologics:coconut_slice"),
@@ -963,11 +982,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10c_trough", 9.4, 1.5,
-                "Cocho Automático & Manejo de Pets",
-                "Animal Feeding Trough e Redomesticate (substituto de Domestication Innovation)",
+                "Cocho, Coleira e Escritura",
+                "Rebanho alimentado e pet com nome",
                 [
-                    "Objetivo: fabricar um Feeding Trough (animal_feeding_trough:feeding_trough), uma Collar Tag (redomesticate:collar_tag) ou um Deed of Ownership (redomesticate:deed_of_ownership).",
-                    "Como funciona: abasteça o cocho com trigo, cenoura ou sementes — os animais próximos se reproduzem sozinhos até o limite natural sem lag!"
+                    "O cocho leva cinco lajes de madeira. Abasteça com a comida da espécie e os animais por perto comem e se reproduzem sozinhos. Limite o espaço para o rebanho não crescer sem controle.",
+                    "A Collar Tag usa corrente e cobre e recebe encantamentos para pets: imunidade a fogo, mais vida ou acompanhar você até em outra dimensão.",
+                    "A Deed of Ownership passa um animal para outro jogador. Um aldeão que adota uma cama de pet vira Animal Tamer e, no segundo nível, vende a escritura por 3 esmeraldas.",
                 ],
                 [
                     make_item_task("p10c_tr", "animal_feeding_trough:feeding_trough"),
@@ -979,13 +999,14 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10c_yungs_extra", 11.6, 0.0,
-                "Pontes e Detalhes (YUNG's Bridges & Extras)",
-                "Exploração terrestre mais variada e fotogênica",
+                "Marcos do Caminho",
+                "Pontes e construções que já existem",
                 [
-                    "Sem obrigação: YUNG's Bridges gera pontes naturais sobre rios e cânions, enquanto YUNG's Extras adiciona poços, obeliscos e detalhes de pântano/deserto.",
-                    "Dica: marque esta quest ao encontrar sua primeira ponte natural ou detalhe YUNG's pelo Overworld!"
+                    "O mundo já nasce com pontes sobre rios e com poços, obeliscos e pequenas ruínas em deserto e pântano. São bons pontos de referência no mapa.",
+                    "Quando achar uma ponte bem colocada, ligue sua estrada nela em vez de construir outra. Reforce a iluminação e deixe uma placa.",
+                    "Marque aqui quando um desses lugares passar a fazer parte da sua rota.",
                 ],
-                [make_checkmark_task("p10c_yungs_extra", "Explorei pontes e estruturas extras no Overworld!")],
+                [make_checkmark_task("p10c_yungs_extra", "Usei uma ponte ou ruína do mundo como marco da minha rota.")],
                 rewards=[make_xp_reward("p10c_yungs_extra", 60)],
                 icon="minecraft:oak_planks", optional=True,
             ),
@@ -994,110 +1015,116 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
 
     ch_p10_magic_dims = {
         "filename": "magic_p10_magia_dimensoes",
-        "title": "Magia Expandida & Novas Dimensões",
-        "subtitle": "Botania Revived, Ice and Fire CE, Ars Addons, Nature's Aura, Reliquary e dimensões",
+        "title": "Magia avançada e novas dimensões",
+        "subtitle": "O segundo passo de cada escola e três dimensões opcionais",
         "icon": "botania:terra_plate",
         "quests": [
             quest(
                 "p10m_ars_addons", 0, -1.5,
-                "Ars Nouveau × Create × AE2",
-                "Ars Creo, Ars Énergistique, Ars Elemental e Ars Additions",
+                "Ars com AE2 e varinha avançada",
+                "Complementos que poupam caminhada",
                 [
-                    "Objetivo: fabricar a Starbuncle Wheel (ars_creo:starbuncle_wheel), o ME Source Jar (arseng:me_source_jar) e o Advanced Dominion Wand (ars_additions:advanced_dominion_wand).",
-                    "Integração: converta energia mágica Source em rotação Create (Ars Creo), armazene Source diretamente na rede AE2 (Ars Énergistique) e desbloqueie focos elementais com Ars Elemental."
+                    "O Source Acceptor, do Ars Énergistique, liga a Source à rede do AE2. Células próprias guardam o que sobra.",
+                    "A receita do ME Source Jar aceita um jarro comum e uma ME Interface. Ele se comporta como jarro, mas usa o estoque da rede.",
+                    "A Advanced Dominion Wand, do Ars Additions, facilita ligar muitos pontos em sequência.",
                 ],
                 [
-                    make_item_task("p10m_wheel", "ars_creo:starbuncle_wheel"),
-                    make_item_task("p10m_mejar", "arseng:me_source_jar"),
+                    make_item_task("p10m_wheel", "arseng:source_storage_cell_1k"),
+                    make_item_task("p10m_mejar", "arseng:source_acceptor"),
                     make_item_task("p10m_wand", "ars_additions:advanced_dominion_wand"),
                 ],
                 rewards=[make_xp_reward("p10m_ars_addons", 140)],
-                shape="gear", optional=True,
+                shape="gear", optional=True, deps=["mg_ars_app"],
             ),
             quest(
                 "p10m_ars_elem", 2.5, -1.5,
-                "Ars Elemental & Cataclysm: Spellbooks",
-                "Focos elementais e grimórios temáticos de bosses",
+                "Ars Elemental",
+                "Quatro elementos, quatro especialidades",
                 [
-                    "Objetivo: fabricar o Spell Horn (ars_elemental:spell_horn) ou conquistar o Abyss Spell Book (cataclysm_spellbooks:abyss_spell_book) em desafios do Cataclysm.",
-                    "Atenção de Era: Mark of Mastery (Era IV) e os Spell Books de Cataclysm (Era VI) são opcionais e excluídos do ProjectE."
+                    "O complemento cria focos, roupas e torretas de Fogo, Água, Ar e Terra. Cada foco fortalece a escola dele.",
+                    "O Spell Horn lança o feitiço gravado em todos ao redor quando você sopra. O Advanced Spell Prism redireciona feitiços e aceita lentes.",
+                    "A Mark of Mastery, que abre os focos maiores, pertence à Era IV.",
                 ],
                 [
                     make_item_task("p10m_horn", "ars_elemental:spell_horn"),
-                    make_item_task("p10m_abyss", "cataclysm_spellbooks:abyss_spell_book"),
+                    make_item_task("p10m_abyss", "ars_elemental:advanced_prism"),
                 ],
-                deps=["p10m_ars_addons"],
+                deps=["mg_ars_app"],
                 rewards=[make_xp_reward("p10m_ars_elem", 150)],
                 optional=True,
             ),
             quest(
                 "p10m_botania", 0, 1.5,
-                "Botania Revived · Mana & Natureza",
-                "Automação elegante com flores geradoras (100% opcional)",
+                "Botania: gerar e levar mana",
+                "Endoflame, spreader e varinha",
                 [
-                    "Objetivo: fabricar o Lexica Botania (botania:lexicon), uma Pure Daisy (botania:pure_daisy) e uma Mana Pool (botania:mana_pool).",
-                    "Como começar: coloque pedra ou madeira ao redor da Pure Daisy para obter Livingrock/Livingwood. Depois gere mana com Endoflames para encher sua Mana Pool."
+                    "A Endoflame queima combustível que cai no chão perto dela e produz mana. Carvão jogado aos poucos rende melhor que uma pilha de uma vez.",
+                    "O Mana Spreader recebe a mana da flor e dispara para a piscina. Ligue os dois com a Wand of the Forest.",
+                    "Se a piscina não enche, confira a mira do spreader e se há algum bloco no caminho do disparo.",
                 ],
                 [
-                    make_item_task("p10m_lex", "botania:lexicon"),
-                    make_item_task("p10m_daisy", "botania:pure_daisy"),
-                    make_item_task("p10m_pool", "botania:mana_pool"),
+                    make_item_task("p10m_lex", "botania:mana_spreader"),
+                    make_item_task("p10m_daisy", "botania:endoflame"),
+                    make_item_task("p10m_pool", "botania:twig_wand"),
                 ],
                 rewards=[make_xp_reward("p10m_botania", 130)],
-                shape="diamond", optional=True,
+                shape="diamond", optional=True, deps=["p11mb_01"],
             ),
             quest(
                 "p10m_botania_terra", 2.5, 1.5,
-                "Botania: Terra Plate & Terrasteel",
-                "Ponte opcional com aço e Electrical Core na Fase 10",
+                "Botania: Manasteel",
+                "Ferro que passou pela piscina",
                 [
-                    "Objetivo: fabricar a Terrestrial Agglomeration Plate (botania:terra_plate) — receita integrada com aço e Electrical Core — e avançar rumo a Terrasteel (Era V) e Gaia Ingot (Era VIII).",
-                    "Dica: o portal de Alfheim (botania:alfheim_portal) exige mana contínua e abre trocas avançadas. Itens de endgame do Botania não possuem EMC."
+                    "Jogue ferro em uma piscina com mana e ele vira Manasteel. É a base de ferramentas que se consertam com mana, anéis e máquinas.",
+                    "Oito lingotes cobrem um conjunto básico de ferramentas. Um Mana Tablet na mochila mantém todas inteiras.",
+                    "Guarde parte do estoque: a Terra Plate e o Terrasteel pedem mais.",
                 ],
-                [make_item_task("p10m_tp", "botania:terra_plate")],
+                [make_item_task("p10m_tp", "botania:manasteel_ingot", 8)],
                 deps=["p10m_botania"],
                 rewards=[make_xp_reward("p10m_botania_terra", 160)],
                 optional=True,
             ),
             quest(
                 "p10m_naturesaura", 5.0, -1.5,
-                "Nature's Aura · Alquimia Ambiental",
-                "Use a aura viva ao redor da sua base sem destruí-la",
+                "Nature's Aura: Ritual da Floresta",
+                "Suportes, folhas e pedra infundida",
                 [
-                    "Objetivo: fabricar Gold Fiber (naturesaura:gold_fiber), um Nature Altar (naturesaura:nature_altar) e Infused Iron (naturesaura:infused_iron).",
-                    "Dica: não esgote a aura do mesmo chunk sem replantar ou usar geradores de aura — fique atento aos efeitos ambientais!"
+                    "O ritual acontece em volta de uma muda. Desenhe com Gold Powder, ponha os ingredientes nos Wooden Stands e faça a árvore crescer: ela consome tudo e entrega o item.",
+                    "Infused Stone sai do Natural Altar e gasta metade da aura do ferro infundido.",
+                    "Faça o ritual longe da casa. A árvore cresce de verdade antes de sumir.",
                 ],
                 [
-                    make_item_task("p10m_gf", "naturesaura:gold_fiber", 4),
-                    make_item_task("p10m_altar", "naturesaura:nature_altar"),
-                    make_item_task("p10m_ii", "naturesaura:infused_iron"),
+                    make_item_task("p10m_gf", "naturesaura:gold_leaf", 4),
+                    make_item_task("p10m_altar", "naturesaura:wood_stand", 4),
+                    make_item_task("p10m_ii", "naturesaura:infused_stone", 4),
                 ],
                 rewards=[make_xp_reward("p10m_naturesaura", 120)],
-                optional=True,
+                optional=True, deps=["p11mb_04"],
             ),
             quest(
                 "p10m_reliquary", 5.0, 1.5,
-                "Reliquary Reincarnations · Relíquias Úteis",
-                "Tochas infinitas, XP portátil e Alkahestry Tome (Era V)",
+                "Reliquary: Void Tear e pilão",
+                "Uma lágrima que guarda baús",
                 [
-                    "Objetivo: fabricar o Hero's Medallion (reliquary:hero_medallion) para armazenar XP ou o Sojourner's Staff (reliquary:sojourner_staff) para iluminação em expedições.",
-                    "Rota alternativa Fase 10: o Alkahestry Tome possui receita adicional com Digital Processor. Phoenix Down e Angelic Feather ficam em Era VI."
+                    "A Void Tear guarda grande quantidade de um único item, e várias relíquias usam uma vazia na receita.",
+                    "O Apothecary Mortar mói ingredientes em essência. A essência vira poção no caldeirão do boticário, com efeitos combinados.",
+                    "Os materiais vêm de monstros: Nebulous Heart de Enderman e Catalyzing Gland de creeper ou ghast.",
                 ],
                 [
-                    make_item_task("p10m_hero", "reliquary:hero_medallion"),
-                    make_item_task("p10m_staff", "reliquary:sojourner_staff"),
+                    make_item_task("p10m_hero", "reliquary:void_tear"),
+                    make_item_task("p10m_staff", "reliquary:apothecary_mortar"),
                 ],
                 rewards=[make_xp_reward("p10m_reliquary", 130)],
-                optional=True,
+                optional=True, deps=["p11mb_00"],
             ),
             quest(
                 "p10m_iaf", 7.5, -1.5,
-                "Ice and Fire CE · Dragões (Sem Griefing!)",
-                "Dragões, bestiário e Tide Trident em segurança",
+                "Ice and Fire: o bestiário",
+                "Estude antes de cutucar",
                 [
-                    "Objetivo: fabricar o Bestiary (iceandfire:bestiary) e preparar equipamentos contra dragões e serpentes marinhas.",
-                    "Proteção da base: no Project Ascension, griefing de dragões, ciclopes e serpentes marinhas está DESLIGADO (griefing=false) e a distância segura do spawn é 1.500 blocos!",
-                    "Endgame opcional: lingotes Dragonsteel (Fogo, Gelo e Raio) ficam em Era VIII e fora do ProjectE."
+                    "Três manuscritos formam o Bestiary. Eles aparecem em baús de masmorra.",
+                    "O Tide Trident usa presas e escamas de serpente marinha, um diamante e osso de dragão. Vá ao mar com barco reserva e poção de respiração.",
+                    "Neste pack as criaturas não quebram blocos, e as grandes só surgem longe do ponto inicial do mundo.",
                 ],
                 [
                     make_item_task("p10m_best", "iceandfire:bestiary"),
@@ -1108,11 +1135,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10m_bumble", 7.5, 1.5,
-                "The Bumblezone · Dimensão das Abelhas",
-                "Jogue uma Ender Pearl em uma colmeia para entrar!",
+                "The Bumblezone",
+                "Entre pela colmeia",
                 [
-                    "Objetivo: obter uma Honey Compass (the_bumblezone:honey_compass) e explorar a dimensão opcional the_bumblezone:the_bumblezone.",
-                    "Como sair: desça abaixo de Y=0 ou suba acima de Y=256 dentro da colmeia para retornar ao Overworld. Excelente sinergia com Productive Bees!"
+                    "Arremesse uma Ender Pearl em uma colmeia ou ninho de abelhas para entrar.",
+                    "A Honey Compass leva uma bússola, mel, cristais de mel e pólen, tudo colhido lá dentro. Ela aponta estruturas da dimensão.",
+                    "Não pegue mel perto das abelhas sem preparo: a colmeia inteira reage. Para sair, suba ou desça até o limite do mundo.",
                 ],
                 [make_item_task("p10m_hc", "the_bumblezone:honey_compass")],
                 rewards=[make_xp_reward("p10m_bumble", 140)],
@@ -1120,11 +1148,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10m_undergarden", 10.0, -1.5,
-                "The Undergarden · Mundo Subterrâneo",
-                "Portal de Stone Bricks aceso com Catalyst",
+                "The Undergarden",
+                "Um jardim que não vê sol",
                 [
-                    "Objetivo: fabricar o Catalyst (undergarden:catalyst) e minerar Cloggrum Ingot (undergarden:cloggrum_ingot) na dimensão undergarden:undergarden.",
-                    "Como entrar: construa uma moldura igual ao portal do Nether usando Stone Bricks e clique com o Catalyst. Forgotten Ingot fica em Era V."
+                    "O Catalyst leva cobre, pedra e uma Ender Pearl. Use-o em uma moldura de Stone Bricks no formato do portal do Nether.",
+                    "Cloggrum é o primeiro metal útil dali. A armadura protege bem e é barata.",
+                    "Os Rotspawn passam a infecção uthérica. Trate cedo, porque ela piora com o tempo. O Forgotten Ingot pertence à Era V.",
                 ],
                 [
                     make_item_task("p10m_cat", "undergarden:catalyst"),
@@ -1135,18 +1164,19 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10m_deep_aether", 10.0, 1.5,
-                "Deep Aether · Expansão Celeste",
-                "Novos biomas, Skyjade e Stratus no Aether",
+                "Deep Aether",
+                "Mais andares no céu",
                 [
-                    "Objetivo: coletar Skyjade (deep_aether:skyjade) e experimentar o Aercloud Necklace (deep_aether:aercloud_necklace) explorando os novos biomas de The Aether.",
-                    "Dica: o portal do Aether usa Glowstone + Balde d'Água. Stratus Ingot fica em Era V como metal avançado opcional."
+                    "O complemento traz florestas de Skyroot diferentes, nuvens e novos minérios para o Aether. Skyjade se funde na fornalha.",
+                    "Ferramentas de Skyjade usam gravetos de Skyroot, como as outras do Aether.",
+                    "O Aercloud Necklace é achado, não fabricado. O Stratus Ingot pertence à Era V.",
                 ],
                 [
                     make_item_task("p10m_sky", "deep_aether:skyjade", 4),
                     make_item_task("p10m_neck", "deep_aether:aercloud_necklace"),
                 ],
                 rewards=[make_xp_reward("p10m_deep_aether", 140)],
-                optional=True,
+                optional=True, deps=["bs_aether"],
             ),
         ],
     }
@@ -1159,11 +1189,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
         "quests": [
             quest(
                 "p10d_hammond", 0, -1.5,
-                "Sinalização & Cercas de Parques Originais",
-                "Placas, grades e arquitetura própria para seus recintos",
+                "Placa na Porta, Cerca no Fundo",
+                "Sinalização para recinto, loja ou oficina",
                 [
-                    "Objetivo: fabricar uma Gold Plaque (suppsquared:gold_plaque) e um Bar Panel (decorative_blocks:bar_panel) para sinalizar e cercar recintos do seu parque pré-histórico junto ao Jurassic Reborn.",
-                    "Nota: o mod decorativo externo MineJurassic: Hammond's Legacy foi removido na Fase 10 por bloat (355 MB, texturas fora do padrão degradando mipmaps e atlas). Use Domum Ornamentum, FramedBlocks, Simply Light e Supplementaries² para identidade visual original!"
+                    "Três barras de ouro rendem três Gold Plaques. Escreva o nome do lugar, o que há dentro e o risco. Um visitante precisa entender isso antes de abrir o portão.",
+                    "O Bar Panel é uma grade que deita ou fica em pé: duas Iron Bars rendem dois. Serve de janela de observação, ralo e fechamento de corredor.",
+                    "Em recinto de dinossauro ele é só a parte visível. Atrás dele, use a contenção indicada para a espécie.",
                 ],
                 [
                     make_item_task("p10d_sign", "suppsquared:gold_plaque"),
@@ -1174,14 +1205,15 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10d_refurbished", 0, 1.5,
-                "MrCrayfish's Furniture: Refurbished",
-                "Móveis modernos funcionais para casas e escritórios",
+                "Casa com Tomada",
+                "Gerador, geladeira e chave de ligação",
                 [
-                    "Objetivo: fabricar um Computer (refurbished_furniture:computer) ou uma Dark Fridge (refurbished_furniture:dark_fridge).",
-                    "Dica: utilize o Workbench de móveis e geradores elétricos do mod para ligar fogões, geladeiras, computadores e iluminação."
+                    "Geladeira, computador e luz deste mod usam uma rede elétrica própria. Ela não troca energia com Mekanism ou Create: precisa do Electricity Generator, feito com ferro, redstone e um alto-forno.",
+                    "Ligue o gerador aos móveis com a Wrench do mod. Se aparecer aviso de falta de energia, confira a distância e se o gerador tem combustível.",
+                    "Os móveis são montados no Workbench do mod. A Dark Fridge também pode sair de uma geladeira clara com corante preto.",
                 ],
                 [
-                    make_item_task("p10d_pc", "refurbished_furniture:computer"),
+                    make_item_task("p10d_pc", "refurbished_furniture:light_electricity_generator"),
                     make_item_task("p10d_fr", "refurbished_furniture:dark_fridge"),
                 ],
                 rewards=[make_xp_reward("p10d_refurbished", 80), make_table_reward("p10d_refurbished", "pacote_decoracao", "random")],
@@ -1189,28 +1221,30 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10d_lights", 2.5, -1.5,
-                "Iluminação & Detalhes Arquitetônicos",
-                "Simply Light, Additional Lights, Decorative Blocks Reborn & Supplementaries²",
+                "Luz para Cada Lugar",
+                "Quatro fontes, quatro usos",
                 [
-                    "Objetivo: testar Illuminant Block (simplylight:illuminant_block), Stone Lamp (additional_lights:al_lamp_stone), Chandelier (decorative_blocks:chandelier) ou Gold Plaque (suppsquared:gold_plaque).",
-                    "Por quê: combina estética industrial limpa, lamparinas rústicas e sinalização de museus/lojas sem custo de era."
+                    "O Illuminant Panel é fino e combina com teto de fábrica. A Fire Pit ilumina praça e entrada, e precisa só de tijolos de pedra e carvão.",
+                    "O lustre junta quatro tochas numa peça só e vai bem em salão. A Copper Lantern usa cobre e pó de blaze e serve para poste e varanda.",
+                    "Primeiro garanta luz suficiente para não nascer monstro. Depois troque as tochas pelas peças que combinam com o prédio.",
                 ],
                 [
-                    make_item_task("p10d_sl", "simplylight:illuminant_block"),
-                    make_item_task("p10d_al", "additional_lights:al_lamp_stone"),
+                    make_item_task("p10d_sl", "simplylight:illuminant_panel"),
+                    make_item_task("p10d_al", "additional_lights:fire_pit_l_stone_bricks"),
                     make_item_task("p10d_ch", "decorative_blocks:chandelier"),
-                    make_item_task("p10d_pl", "suppsquared:gold_plaque"),
+                    make_item_task("p10d_pl", "suppsquared:copper_lantern"),
                 ],
                 rewards=[make_xp_reward("p10d_lights", 80)],
                 optional=True,
             ),
             quest(
                 "p10d_economy", 2.5, 1.5,
-                "Lightman's Currency · Economia Opcional",
-                "Lojas e trocas entre jogadores em multiplayer",
+                "Abrir uma Loja",
+                "Lightman's Currency: caixa e vitrine",
                 [
-                    "Objetivo: fabricar um ATM (lightmanscurrency:atm) ou uma Vending Machine (lightmanscurrency:vending_machine).",
-                    "Balanceamento: moedas de ouro, esmeralda, diamante e netherita do mod são explicitamente EXCLUÍDAS do ProjectE para evitar inflação/loops!"
+                    "O ATM troca moedas por outras de valor maior ou menor, guarda saldo em conta e transfere para outro jogador ou equipe.",
+                    "A Vending Machine expõe o produto e recebe o pagamento mesmo com o dono fora. Abasteça, defina o preço e teste com outra pessoa antes de anunciar.",
+                    "As moedas não têm valor no ProjectE. Combine preços pelo trabalho que o item dá, não pelo que ele seria em EMC.",
                 ],
                 [
                     make_item_task("p10d_atm", "lightmanscurrency:atm"),
@@ -1221,11 +1255,12 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10d_exposure", 5.0, -1.5,
-                "Exposure · Fotografia & Álbuns",
-                "Registre suas expedições espaciais, bases e parques!",
+                "Revelar uma Fotografia",
+                "Exposure: câmera, filme e laboratório",
                 [
-                    "Objetivo: fabricar uma Camera (exposure:camera) e um Album (exposure:album).",
-                    "Como usar: carregue um rolo de filme na câmera, tire fotos em campo, revele na crafting table e pendure em molduras ou guarde no álbum!"
+                    "Coloque filme na câmera e ajuste zoom e tempo de exposição. Lugar escuro pede mais tempo; se a foto sair branca, diminua.",
+                    "O filme preto e branco é revelado com uma garrafa de água. O colorido pede poções. Depois, a Lightroom imprime cada quadro em papel com corante.",
+                    "O álbum leva livro com pena e membrana de phantom. Guarde nele o antes e o depois de uma obra: ninguém lembra de como era o terreno.",
                 ],
                 [
                     make_item_task("p10d_cam", "exposure:camera"),
@@ -1236,37 +1271,38 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
             ),
             quest(
                 "p10d_voice", 5.0, 1.5,
-                "Simple Voice Chat · Voz por Proximidade",
-                "Opcional em solo e cooperativo (porta UDP 24454)",
+                "Falar com Quem Está Perto",
+                "Simple Voice Chat: use só se quiser",
                 [
-                    "Pressione V no jogo para abrir o menu de voz, testar microfone, ativar push-to-talk e criar grupos de equipe.",
-                    "Privacidade e servidor: gravação desligada por padrão (allow_recording=false), mod opcional para conectar (force_voice_chat=false) e porta UDP dedicada 24454."
+                    "Aperte V para abrir o menu de voz. Teste o microfone, escolha entre falar sempre ou apertar uma tecla e ajuste o volume de cada pessoa. A voz fica mais baixa com a distância.",
+                    "Para conversar de longe, crie um grupo. Ele pode ter senha e funciona em qualquer distância.",
+                    "O pack deixa a gravação desligada e não obriga ninguém a usar voz. Quem hospeda servidor precisa liberar a porta UDP 24454; sem ela o jogo conecta, mas a voz não.",
                 ],
-                [make_checkmark_task("p10d_voice", "Configurei ou optei por não usar o Simple Voice Chat")],
+                [make_checkmark_task("p10d_voice", "Testei meu microfone ou decidi jogar sem voz.")],
                 rewards=[make_xp_reward("p10d_voice", 50)],
                 icon="minecraft:note_block", optional=True,
             ),
             quest(
                 "p10d_qol_inv", 7.5, -1.5,
-                "QoL: Inventário, JEI Turbinado & Shulkers",
-                "IPN, Crafting Tweaks, Shulker Box Tooltip, JER, JEP e JEBr",
+                "Menos Tempo no Baú",
+                "Atalhos de inventário e consultas no JEI",
                 [
-                    "Recursos adicionados no cliente/servidor:",
-                    "• Inventory Profiles Next (IPN) + Crafting Tweaks: organizar baús, girar/limpar/balancear a grade de crafting.",
-                    "• JER, JEP e JEBr no JEI: consulte geração de minérios, drops de mobs, profissões de aldeões e comidas de reprodução.",
-                    "• Shulker Box Tooltip, Better Advancements, Advancement Plaques e BetterF3 para leitura limpa."
+                    "O Inventory Profiles Next organiza baú e mochila com um botão. O Crafting Tweaks gira, divide e limpa a grade de fabricação. Veja as teclas em Controles e troque as que baterem com outro mod.",
+                    "No JEI, abas extras mostram em que altura nasce cada minério, o que cada criatura solta, o que um aldeão troca e com que comida um animal se reproduz.",
+                    "Passe o mouse sobre uma Shulker Box para ver o conteúdo sem colocá-la no chão.",
                 ],
-                [make_checkmark_task("p10d_qol_inv", "Conheci os novos atalhos de inventário e abas do JEI!")],
+                [make_checkmark_task("p10d_qol_inv", "Usei um atalho de organização e consultei uma dessas abas do JEI.")],
                 rewards=[make_xp_reward("p10d_qol_inv", 60)],
                 icon="minecraft:chest", optional=True,
             ),
             quest(
                 "p10d_ftb_admin", 7.5, 1.5,
-                "FTB Admin: Filter System, Ranks & Backups 2",
-                "Filtros inteligentes, permissões e cópias de segurança",
+                "Um Filtro no Lugar de Dez",
+                "Filtro inteligente e cópias do mundo",
                 [
-                    "Objetivo: fabricar um Smart Filter (ftbfiltersystem:smart_filter) para reutilizar regras avançadas de filtragem.",
-                    "Administração: FTB Ranks gerencia cargos/permissões em servidores e FTB Backups 2 mantém até 3 backups automáticos ZIP a cada 2h (complementando tools/backup.py)."
+                    "O Smart Filter guarda uma regra, não um item só. Ele aceita grupo de itens, mod de origem e combinações como ‘isto, mas não aquilo’. Leva gravetos, linha e papel.",
+                    "Coloque-o no filtro do cano ou da máquina que aceitar o FTB Filter System. Teste com poucos itens antes de ligar na linha principal.",
+                    "O mundo tem cópia automática a cada 2 horas, com até 3 arquivos guardados. Ainda assim, faça uma cópia sua antes de uma obra grande ou de atualizar mods.",
                 ],
                 [make_item_task("p10d_flt", "ftbfiltersystem:smart_filter")],
                 rewards=[make_xp_reward("p10d_ftb_admin", 60)],

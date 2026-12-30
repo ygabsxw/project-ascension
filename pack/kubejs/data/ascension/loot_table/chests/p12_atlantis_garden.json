@@ -170,6 +170,83 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Cartilha de ritos simples"
+                  },
+                  "author": "Aether Institute",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-003 · Ano 50\\n\\nTodo círculo traçado se apaga. Todo canto termina no tom em que começou. Quem abre, fecha. O resto é enfeite.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A magia pequena devolve o que toma. Por isso cansa quem a faz, e não o mundo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os mais velhos vivem sem fios em medieval_hamlet, em florestas e taigas. Vá a pé e bata antes de entrar.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-003"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "O jardim das camadas"
+                  },
+                  "author": "Ofélia Dantas",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-026 · Dia 14, Ano 58\\n\\nPense no mundo como pano dobrado. A floresta escura, as ilhas do céu, o escuro sob o escuro: tudo é o mesmo pano, em outra dobra.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O que separa as dobras não é distância. É tensão.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Visite uma delas com calma e volte pelo mesmo portal. Repare se o ar tem o mesmo som.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-026"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,136 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Integração da fase 18 com a base da fase 19
+
+Branch `fase19-integracao`: `fase-18` (`5dfe64c`) mais a `main` (`18a4fb5`), por merge. A `main` não foi alterada. O jogo não foi aberto.
+
+### Conflitos
+
+- **Dez tags de bioma:** união dos dois lados, sem repetição. Conferidas as 54 tags: nenhum bioma se perdeu. Bioma de mod externo entra como opcional (`"required": false`), como na fase 18.
+- **`audit_structures.py`:** mantém a divisão por partes, a leitura dos JARs e o registro do servidor em `dist/p19`, quando existir. O limite máximo de estruturas e plantas saiu.
+- **`block_states.py`:** aceita os caminhos de JAR das duas máquinas.
+- **`generate_structures.py`:** gera a lista de plantas e depois aplica os habitats da fase 19. As estruturas foram geradas de novo na base unida.
+- **Windows:** as ferramentas da fase 19 agora leem e gravam UTF-8 e usam `/` nos caminhos do catálogo.
+
+### Achados do PROJECT_AUDIT.md
+
+| Achado | Situação |
+|---|---|
+| Ícone `jurassicreborn:cultivator_bottom` | Resolvido na revisão das quests; o livro usa `cultivator_white` |
+| Nove seletores `@p` | Todos são `@s`. Falta testar com duas equipes |
+| 26 receitas de `cataclysm_spellbooks` | Integração obsoleta: citam itens que a versão 1.1.11 não registra. A lista foi reproduzida pelas classes do JAR |
+| `avaritia:botania_creative_pool` e `avaritia:botania_mana_tablet` | Integração obsoleta: usam nomes que o Botania Revived não tem. A primeira é item criativo e deve continuar desligada |
+| `farmersdelight:integration/silentgear/cutting/netherwood` | Integração opcional: só tira a casca de um tronco do Silent Gear. A causa exata não foi confirmada |
+| `jurassicreborn:bug_crate` | O item não é registrado. Uma quest nova da fase 18 pedia essa caixa; agora pede a Insectivore Food Crate, com o mesmo ID |
+| Avisos de `mastic_resin` do Garnished | Não revisados: precisam do log do servidor |
+
+Nenhuma das 30 receitas é necessária. O único resultado pedido no pack é o Mana Tablet, em uma quest de magia, e o próprio Botania tem duas receitas para ele. Os auditores agora recusam os itens não registrados (`UNREGISTERED` em `tools/registry_index.py`).
+
+### Validação
+
+| Verificação | Resultado |
+|---|---|
+| `audit_progression.py` | Aprovada: 121 capítulos, 1.336 quests, 0 erros |
+| `audit_structures.py` (4 partes) | Aprovada: 0 erros |
+| `pack.py check` | 4 perfis válidos |
+| `tests/release.py` | Aprovado |
+| `tests/phase19/check.py` | Aprovado com registro montado a partir dos JARs: 5 regiões, 14 peças, 3 plantas, vias e kits |
+| `tests/phase19/audit.py` | Aprovado em itens, biomas e distribuição. Fluidos e receitas em execução: não verificados |
+| `tests/phase19/save.py` | Não executado: precisa de um mundo salvo |
+| Visualizador | Gerado com 251 construções |
+
+O registro real do servidor (`dist/p19/*.json`) está só no Mac do Viana. Os dois testes acima devem ser repetidos com um registro novo do pacote unido.
+
+**Próximo passo:** abrir servidor e cliente com esta branch, exportar o registro com `tests/phase19/registry.js` e repetir os testes. Depois, receber as construções de `fase19-structures`.
+
+## 29/12/2026 — Fase 18 · Petroquímica, ciência, narrativa e revisão das quests · 0.9.0
+
+**Concluída na parte estática e publicada na branch `fase-18`.** O jogo não foi aberto nesta fase. Base: `0b51650`. Especificação: [FASE_18.md](FASE_18.md). Estado de cada parte e roteiro de testes: [docs/phase18-petroleum-science-legacy.md](../docs/phase18-petroleum-science-legacy.md).
+
+**Números finais:** 121 capítulos, 1.336 quests, 2.201 tarefas, 1.192 opcionais e 202 só com confirmação manual, em 15 grupos. Nenhum ID da Fase 17 foi perdido.
+
+### 18.0 — Auditoria
+
+- **Ponto de partida:** 78 capítulos, 702 quests, 1.101 tarefas, 558 opcionais, 152 manuais, 14 links, 9 grupos, 49 estruturas, 174 templates, 48 schematics e 204 tabelas de loot. IDs guardados em `tools/baseline/quests_p17.json`.
+- **Problemas e correções:** [QUEST_AUDIT.md](QUEST_AUDIT.md). Cobertura por mod, capítulo e era: [docs/phase18-quest-coverage.md](../docs/phase18-quest-coverage.md), gerada por `tools/quest_report.py`.
+- **Conferência contra os JARs:** `tools/registry_index.py` lê itens, estruturas, dimensões, biomas, criaturas e avanços dos 374 mods do lock. Sem os JARs em `dist/`, os auditores escrevem `SKIPPED (not verified)`.
+- **Auditores:** `audit_progression.py` cobre os scripts `03_*` a `09_*`, compara os IDs com a Fase 17 e avisa quando uma linha passa por cima de outra quest. `audit_structures.py` aceita `--shard n/4`.
+- **Geradores:** saída sempre com LF. `generate_structures.py --only id1,id2` refaz só o que foi citado.
+
+### Decisões do Cauê (29/12)
+
+| Item | Era |
+|---|---|
+| `ad_astranautics:steel_engine` | VI |
+| `rocketnautics:rocket_thruster`, `booster_thruster` e `rcs_thruster` | VI |
+| `rocketnautics:vector_thruster` | VII |
+| `cosmowarp:warp_drive` | VIII |
+| `cosmowarp:hyper_drive` | IX |
+
+- **Como funciona:** o bloqueio está em `eras.json`. As receitas nativas continuam.
+- **Mundos existentes:** bloco colocado fica no lugar. Fabricar, usar e colocar espera a era. Mechanical Crafters podem montar o item antes, mas ele não pode ser colocado.
+- **Resultado da auditoria:** aprovada, sem trava circular. Nenhum desses itens é exigido pela missão que libera a própria era.
+- **Servidor:** `allow-flight=true` em `server.properties`, com whitelist mantida. Explicação em `SERVIDOR.md`.
+
+### 18.1 — Petróleo (concluída)
+
+- **Quests:** 58 em 3 capítulos (`tools/questbook_data/p18_petroleum.py`). O capítulo antigo de petróleo e energia foi separado em ramos.
+- **Receitas:** `05_ascension_phase18_petroleum.js`, com 7 tags que ligam combustíveis e 2 rotas novas (HDPE e borracha). Tabelas e contas em `PETROCHEMISTRY.md`.
+- **Construções:** 8 schematics em `tools/structures_p12/schematics_p18.py` e kit de TFMG e Diesel Generators na refinaria e na plataforma (`loot_p18.py`, `tech_integration.py`).
+- **Decisão:** nenhuma geração nova de óleo no mar, porque três mods já criam reservas lá. Nenhuma era depende de petróleo.
+- **Pendente no jogo:** produção da torre, fluido em veículo montado e montagem dos schematics.
+
+### 18.2 — Ciência (concluída)
+
+- **Quests:** 65 em 4 capítulos (`p18_science.py`). Guia em `RESEARCH.md`.
+- **Receitas:** 5 alternativas em `06_ascension_phase18_research.js`.
+- **Lua:** 8 programas em `pack/kubejs/data/computercraft/lua/rom/programs/ascension`, mais `autorun`, `help` e módulo comum. O benefício é igual para todos, sem moeda de pesquisa nem temporizador.
+- **Pendente no jogo:** conferir se o CC: Tweaked carrega os programas pelo datapack do KubeJS.
+
+### 18.3 — Fundação narrativa (concluída)
+
+- `LORE.md` guarda cronologia, organizações, verdade central e regras de escrita, com spoilers. `NARRATIVE.md` tem o mapa de pistas, sem spoilers.
+- **Decisão:** toda pista aparece em duas estruturas ou mais e no terminal. Nada depende só de estrutura em órbita.
+
+### 18.4 — Narrativa no mundo (concluída)
+
+- **Documentos:** 49 em `p18_documents.py`, distribuídos em 119 tabelas de loot por `tools/structures_p12/loot_p18_docs.py`.
+- **Quests:** 89 em 7 capítulos (`p18_narrative.py`).
+- **Terminal:** programa `legado` em `rom/programs`. 8 receitas `p18_doc_*` copiam a primeira pista de cada organização no cortador de pedra.
+- **Identidade:** 215 placas e 141 estandartes junto às arcas (`identity_p18.py`). O auditor aceita placa em cima de arca, porque ela não trava a tampa.
+- **Biomas:** estruturas terrestres e lunares alinhadas aos biomas dos JARs, com Biomes O' Plenty como opcional.
+- **Pendente no jogo:** ler um documento da arca, concluir a tarefa e rodar `legado`.
+
+### 18.5 — Revisão das quests (concluída)
+
+- **Textos antigos:** reescritos nos geradores `group_*`, `p11_*`, `p12_*`, `p13_*`, `p14_*`, `p16_*` e `p17_*`. Saíram ID técnico, parágrafo repetido e número de fase.
+- **Guias novos:** 422 quests em `p18_exp_create.py`, `p18_exp_tech.py`, `p18_exp_ae.py`, `p18_exp_world.py` e `p18_exp_magic.py`.
+- **Dependências:** a fila única virou necessidade real. Posições recalculadas pela lista `RELAYOUT` em `generate_questbook.py`.
+- **Repetições:** dos 168 pares com a mesma tarefa no início, quase todos pedem agora coisas diferentes. A lista par a par está em `QUEST_AUDIT.md`.
+- **Decisão:** quem trocou de alvo manteve o ID. Um jogador que já concluiu a quest continua com ela concluída.
+- **Itens impossíveis:** três tarefas pediam itens sem receita (controlador do Modular Machinery Reborn, âmbar comum e forja de Hefesto). Foram trocadas.
+
+### 18.6 — Validação
+
+| Verificação | Resultado |
+|---|---|
+| `audit_progression.py` | Aprovada: 0 erros, 0 ciclos, 0 linhas por cima de outra quest, 107 exclusões de EMC, 46 receitas com 2 rotas ou mais por era e 1.769 itens conferidos nos JARs |
+| `audit_structures.py` (4 partes) | Aprovada: 0 erros em 49 estruturas, 174 templates e 56 schematics |
+| IDs da Fase 17 | 2.821 de 2.821 presentes: capítulos, quests, tarefas e recompensas |
+| Campanha sem os pilares novos | Nenhuma quest antiga depende de uma nova. A Era X depende só das eras I a IX |
+| `pack.py check` | `core` 371 mods, `visual` 374, `fallback` 370 e `cosmonautics` 21, todos válidos |
+| `tests/release.py` | Aprovado |
+| Scripts KubeJS | Sintaxe conferida com `node --check` |
+| Programas Lua | Todos carregam e rodam em um CC: Tweaked simulado (Lua 5.1 e 5.2) |
+| Visualizador | Regerado com 229 construções |
+
+### Falta fazer no jogo
+
+- **Boot de cliente e servidor não foi feito:** o PC é dividido com outros projetos e o Java 21 só existe dentro da instalação do CurseForge, que não podia ser tocada.
+- O roteiro de 10 testes está no relatório da fase, seção 6.
+
+**Próximo passo:** fazer os testes no jogo pelo roteiro. Não iniciar outra fase antes.
+
 ## 29/12/2026 — Fase 17 · Integração espacial, expansão orbital e Lote 3 · 0.9.0
 
 **Fase 17 concluída localmente (sem commit/push automático; nenhuma fase seguinte iniciada).** Todo o conteúdo das Fases 0–16 e o hotfix `Botania Revived 3.0.10 × Productive Bees 1.21.1-13.14.0` foram preservados (`dist/p17/baseline_quest_ids.json`: `71` capítulos, `610` quests, `14` links). Relatório completo em [docs/phase17-expansion-space.md](../docs/phase17-expansion-space.md).

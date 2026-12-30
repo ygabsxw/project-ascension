@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "recuperacao_tecnologica"
-	group: "5A31534C146836A1"
+	group: "711A4C0807097491"
 	icon: { id: "create:wrench" }
 	id: "4EB6F0D7D9B701D8"
-	order_index: 10
+	order_index: 5
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"As 43 estruturas do mundo agora contêm equipamentos reais, desenergizados e seguros para recuperar — sem inventários pré-carregados nem energia infinita."
-				"Ferramentas recomendadas: Create Wrench, Mekanism Configurator, Engineer's Hammer (IE), Pneumatic Wrench, Yeta Wrench (Ender IO), MI/Oritech Wrench e Ad Astra Wrench."
-				"Atenção: equipamentos avançados das Eras VI–X não geram em estruturas e o ProjectE mantém EMC=0 para todas as máquinas recuperadas."
+				"As ruínas guardam máquinas de verdade, desligadas e vazias. Levar uma para casa poupa horas de fabricação."
+				"Cada mod solta a máquina com a própria chave: Wrench no Create, Configurator no Mekanism, Engineer's Hammer no Immersive Engineering, Pneumatic Wrench no PneumaticCraft e Yeta Wrench no Ender IO. Na maioria deles, clique agachado."
+				"Leve também picareta de ferro, baú portátil e comida. Peça de era futura pode ser guardada, mas só funciona quando a era abrir."
 			]
 			icon: { id: "create:wrench" }
 			id: "25B62E2539C7E5F0"
@@ -26,26 +26,26 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Use a chave certa de cada mod para não perder máquinas!"
+			subtitle: "Leve a chave certa e volte com a máquina inteira"
 			tasks: [
 				{
 					id: "407A4AB902BDEEF8"
-					item: { count: 1, id: "create:wrench" }
-					type: "item"
+					title: "Separei as chaves dos mods que vou desmontar."
+					type: "checkmark"
 				}
 			]
-			title: "Guia: Kit de Desmontagem & Coleta Segura"
+			title: "Kit de Desmontagem"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["25B62E2539C7E5F0"]
+			dependencies: ["2216E9492026BEB6"]
 			description: [
-				"Estruturas como industrial_bunker, automotive_factory e deep_mining_shaft guardam máquinas reais de Mekanism, Modern Industrialization, Oritech, IE, PneumaticCraft, Ender IO e Industrial Foregoing."
-				"Como aproveitar: verifique se a máquina dropa com picareta ou Wrench (Shift+Botão Direito no Mekanism/Create) e leve para sua base para energizar."
-				"Dica: baús técnicos (oficinas e cofres) agora trazem cabos, circuitos, placas e chaves de manutenção."
+				"O bunker industrial guarda Heavy Engineering Blocks, peça cara dos multiblocos do Immersive Engineering."
+				"Quebre com picareta. Depois procure máquinas de processamento nas outras salas, na fábrica automotiva e na mina profunda."
+				"Os baús das oficinas têm cabos, circuitos e chapas. O saque do Lootr é individual, então cada jogador abre o seu."
 			]
-			icon: { id: "mekanism:enrichment_chamber" }
+			icon: { id: "immersiveengineering:heavy_engineering" }
 			id: "2ADD84D511DF6802"
 			optional: true
 			rewards: [
@@ -61,26 +61,30 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Salve salas de máquinas em fábricas, bunkers e minas"
+			subtitle: "O que sobrou do bunker industrial"
 			tasks: [
 				{
 					id: "17D09B6C79954118"
-					title: "[Checklist manual] Recuperei e reinstalei pelo menos uma máquina industrial abandonada."
-					type: "checkmark"
+					item: { count: 1, id: "immersiveengineering:heavy_engineering" }
+					type: "item"
 				}
 			]
-			title: "Recuperação de Máquinas Abandonadas"
-			x: 2.5d
-			y: 0.0d
+			title: "Blocos de Engenharia"
+			x: 0.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["25B62E2539C7E5F0"]
-			description: [
-				"A Usina Nuclear Abandonada (abandoned_nuclear_plant) e a Hidrelétrica (hydroelectric_dam) oferecem cascos, vidros, barras de combustível e rotores de turbina reais de Mekanism e Extreme Reactors."
-				"Segurança: os reatores geram deliberadamente incompletos e sem controladores/portas ativas — nunca há risco de explosão ou radiação passiva ao explorar."
-				"Dica: os blocos recuperados economizam bastante aço, chumbo e osso/grafite quando você montar seu próprio reator na Era VI."
+			dependencies: [
+				"39F30E6230BB7FD1"
+				"1B7A7A2F1EFBEE54"
 			]
-			icon: { id: "mekanismgenerators:fission_reactor_casing" }
+			min_required_dependencies: 1
+			description: [
+				"A usina nuclear abandonada e a hidrelétrica têm carcaças de turbina do Extreme Reactors."
+				"Os reatores nasceram incompletos e sem combustível. Pode desmontar à vontade: nada ali explode ou solta radiação."
+				"Leve tudo que for vidro e carcaça. A sua primeira turbina gasta dezenas desses blocos."
+			]
+			icon: { id: "bigreactors:reinforced_turbinecasing" }
 			id: "1C424548680C0783"
 			optional: true
 			rewards: [
@@ -96,26 +100,31 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Desmonte blocos reais de turbinas e contenções incompletas"
+			subtitle: "Usina nuclear ou hidrelétrica"
 			tasks: [
 				{
 					id: "62E88830F86295EB"
-					title: "[Checklist manual] Recuperei componentes de contenção ou turbina de uma usina abandonada."
-					type: "checkmark"
+					item: { count: 1, id: "bigreactors:reinforced_turbinecasing" }
+					type: "item"
 				}
 			]
-			title: "Reaproveitamento Nuclear & Usinas"
-			x: 5.0d
-			y: 0.0d
+			title: "Turbina sem Dono"
+			x: 0.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["25B62E2539C7E5F0"]
-			description: [
-				"As 8 estruturas Genesis (digsite, research paddock, island complex, visitor center, aviary, lagoon, monorail e predator isles) trazem máquinas reais do Jurassic Reborn."
-				"O que recuperar: Fossil Cleaner, Cleaning Station, DNA Extractor/Sequencer/Synthesizer, Embryonic Machine, Feeder e Display Blocks, além de fósseis e âmbar nos baús."
-				"Dica: use os chips e circuitos encontrados nos laboratórios como atalho legítimo para começar a genética sem fabricar tudo do zero."
+			dependencies: [
+				"60128949AAA55BF1"
+				"1AFA5D3634597EA0"
+				"3A9D61E531FAF90E"
 			]
-			icon: { id: "jurassicreborn:dna_extractor" }
+			min_required_dependencies: 1
+			description: [
+				"As ilhas e postos da Genesis ainda têm um Fossil Cleaner e outras máquinas do Jurassic Reborn."
+				"Recupere primeiro o Fossil Cleaner: ele é o início da cadeia. O DNA Extractor e a Cleaning Station são modelos antigos: servem de decoração, e o DNA Processor faz o trabalho hoje."
+				"Fósseis e âmbar aparecem nos baús. Guarde as amostras repetidas, porque a leitura de DNA pode falhar."
+			]
+			icon: { id: "jurassicreborn:fossil_cleaner" }
 			id: "7998F7AEADD58D7D"
 			optional: true
 			rewards: [
@@ -131,24 +140,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Laboratórios e fósseis no complexo paleontológico"
+			subtitle: "Comece a genética com máquina usada"
 			tasks: [
 				{
 					id: "3F8F44D74A90B887"
-					title: "[Checklist manual] Recuperei equipamentos genéticos ou fósseis de uma estrutura Genesis."
-					type: "checkmark"
+					item: { count: 1, id: "jurassicreborn:fossil_cleaner" }
+					type: "item"
 				}
 			]
-			title: "Recuperação de Equipamentos Genéticos"
-			x: 7.5d
-			y: 0.0d
+			title: "Laboratório de Fósseis"
+			x: 0.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["7998F7AEADD58D7D"]
 			description: [
-				"As cercas metálicas dos recintos Genesis agora usam blocos reais jurassicreborn:*_security_fence_wire e corrugated_steel que você pode desmontar e reaproveitar no seu parque."
-				"Combine as peças coletadas com os schematics de Centro de Visitantes, Recinto de Herbívoros, Recinto de Carnívoros e Aviário Geodésico."
-				"Segurança: confira sempre a altura e vedação do cercado antes de soltar carnívoros!"
+				"As cercas de segurança e o aço corrugado dos recintos servem no seu parque."
+				"Junte as peças com uma das plantas de recinto da Schematic Table. Confira a altura da cerca para a espécie escolhida."
+				"Feche e ande por toda a volta antes de soltar um carnívoro."
 			]
 			icon: { id: "jurassicreborn:feeder" }
 			id: "32E073DAE2C9DC91"
@@ -166,26 +175,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cercas de segurança e recintos reutilizados"
+			subtitle: "Cercas que já seguraram coisa pior"
 			tasks: [
 				{
 					id: "4DD57395665A4A8D"
-					title: "[Checklist manual] Reaproveitei cercas ou equipamentos recuperados no meu próprio parque."
+					title: "Usei peças recuperadas em um recinto meu."
 					type: "checkmark"
 				}
 			]
-			title: "Parque Próprio com Peças Recuperadas"
-			x: 10.0d
-			y: 0.0d
+			title: "Parque com Peças Antigas"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["25B62E2539C7E5F0"]
+			dependencies: ["7BA92A3FD3A14F9B"]
 			description: [
-				"O Centro de Dados (abandoned_data_center) e a ala eletrônica do Field Lab abrigam Drives AE2/RS2, Chargers, Inscribers, computadores CC: Tweaked, monitores e detectores do Advanced Peripherals."
-				"Como restaurar: verifique os cabos, forneça FE estável e conecte seus discos — os equipamentos encontrados chegam vazios e prontos para uso."
-				"Loot extra: os cofres de servidor têm chance de Processadores e Cell Components 1k/4k!"
+				"O centro de dados tem gabinetes do Refined Storage, drives do AE2 e computadores do CC: Tweaked."
+				"Machine Casing é a base de quase toda máquina do Refined Storage. Tire uma pilha antes de carregar o resto."
+				"Os discos vêm vazios. Os cofres de servidor podem trazer processadores e componentes de armazenamento."
 			]
-			icon: { id: "ae2:drive" }
+			icon: { id: "refinedstorage:machine_casing" }
 			id: "698483D856C3EBA4"
 			optional: true
 			rewards: [
@@ -201,26 +210,31 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "AE2, Refined Storage, CC: Tweaked e Advanced Peripherals"
+			subtitle: "Dados perdidos, gabinetes inteiros"
 			tasks: [
 				{
 					id: "2357DD2F3A14833C"
-					title: "[Checklist manual] Recuperei componentes digitais (AE2/RS2/CC) de um centro de dados ou laboratório."
-					type: "checkmark"
+					item: { count: 1, id: "refinedstorage:machine_casing" }
+					type: "item"
 				}
 			]
-			title: "Restauração de Data Centers & Redes"
-			x: 10.0d
-			y: 2.0d
+			title: "Servidores Abandonados"
+			x: 0.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["25B62E2539C7E5F0"]
-			description: [
-				"Estações ferroviárias e o metrô trazem estações, semáforos, acopladores e painéis do Create / Steam 'n' Rails. Aeroportos guardam hélices, sensores e displays Aeronautics/Flight Control/Propulsion."
-				"No espaço (e no Centro de Lançamento Terrestre), recupere Oxygen Loaders, Distributors, Fuel Refineries, painéis solares, Fuel Loaders e Rocket Sensors do Ad Astra + Giselle."
-				"Dica: traga sempre o seu próprio oxigênio e combustível de retorno ao visitar Lua, Marte, Vênus, Mercúrio, Glacio ou luas exteriores!"
+			dependencies: [
+				"17B25637CC0D1071"
+				"2F87F0A182839E0D"
+				"77D9E07426F99C5B"
 			]
-			icon: { id: "ad_astra:oxygen_distributor" }
+			min_required_dependencies: 1
+			description: [
+				"O metrô, o depósito ferroviário e o monotrilho da Genesis guardam semáforos do Steam 'n' Rails."
+				"Um semáforo mostra de longe se o trecho está livre. Ponha perto do Train Signal do Create."
+				"Hangares e estruturas espaciais têm peças de voo e suporte de vida. Vale levar a chave certa também para lá."
+			]
+			icon: { id: "railways:semaphore" }
 			id: "3293B8E6AC480C25"
 			optional: true
 			rewards: [
@@ -236,26 +250,34 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Sinalização Create, aviônicos e suporte à vida Ad Astra"
+			subtitle: "Metrô, depósito e monotrilho"
 			tasks: [
 				{
 					id: "5711113AC3861019"
-					title: "[Checklist manual] Recuperei peças de transporte (ferrovia, aviação ou espaço) em uma expedição."
-					type: "checkmark"
+					item: { count: 1, id: "railways:semaphore" }
+					type: "item"
 				}
 			]
-			title: "Tecnologia Ferroviária, Aérea & Espacial"
-			x: 7.5d
-			y: 2.0d
+			title: "Semáforos e Trilhos"
+			x: 0.0d
+			y: 7.5d
 		}
 		{
-			dependencies: ["25B62E2539C7E5F0"]
-			description: [
-				"As 8 estruturas marítimas (Atlantis, estação abissal, plataforma, porto, naufrágios, submarino e farol) integram difusores de oxigênio, lastro, sonar, hélices submarinas, âncoras, bóias e bombas."
-				"Dica de segurança: mantenha uma rota de emersão livre e use Lootr — cada jogador recebe seu próprio saque nos baús!"
-				"Recompensa: cofres subaquáticos guardam catalisadores abissais, pérolas e peças navais."
+			dependencies: [
+				"159C42A4C66A456B"
+				"564E48E360B57E7A"
+				"40929DCDF64F7577"
+				"1E3D61EB709CD07D"
+				"10B319A65F0BE3DB"
+				"59A7582914E678F3"
 			]
-			icon: { id: "create_submarine:oxygene_diffuser" }
+			min_required_dependencies: 1
+			description: [
+				"Porto, naufrágios e farol têm boias com sino. Elas marcam entrada de porto e ponto de mergulho."
+				"No mesmo passeio, procure difusores de oxigênio, sonar e tanques de lastro do Create Deep Seas para o seu submarino."
+				"Deixe uma rota de subida livre e marque a entrada antes de descer."
+			]
+			icon: { id: "hybrid_aquatic:bell_buoy" }
 			id: "1F508A2B61824C48"
 			optional: true
 			rewards: [
@@ -271,17 +293,17 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Create Deep Seas, High Seas e Hybrid Aquatic"
+			subtitle: "O que ainda flutua"
 			tasks: [
 				{
 					id: "2A04376C1FE9ED8C"
-					title: "[Checklist manual] Recuperei equipamentos subaquáticos em uma estrutura oceânica."
-					type: "checkmark"
+					item: { count: 1, id: "hybrid_aquatic:bell_buoy" }
+					type: "item"
 				}
 			]
-			title: "Exploração & Salvamento Subaquático"
-			x: 5.0d
-			y: 2.0d
+			title: "Boias e Sinais do Mar"
+			x: 0.0d
+			y: 9.75d
 		}
 		{
 			dependencies: [
@@ -289,11 +311,11 @@
 				"1F508A2B61824C48"
 			]
 			description: [
-				"Nas cidades, hospitais, comércios e vilas medievais você encontra móveis Refurbished, iluminação Simply Light, caixas Lightman's vazias, fogões Farmer's Delight, itens Let's Do, colmeias Productive Bees e altares Ars/Botania/Occultism/Forbidden."
-				"Objetivo opcional: construa ou restaure uma base própria misturando pelo menos duas famílias de equipamentos recuperados em expedições!"
-				"A exploração é sempre uma alternativa divertida e recompensadora à fabricação manual."
+				"Uma base feita com achados conta por onde você passou."
+				"Escolha um cômodo e use equipamentos de pelo menos duas ruínas: uma máquina, um móvel, uma luminária."
+				"Se jogar em grupo, cada pessoa pode montar o próprio cômodo e contar de onde veio cada peça."
 			]
-			icon: { id: "ars_nouveau:enchanting_apparatus" }
+			icon: { id: "refurbished_furniture:oak_chair" }
 			id: "303066B8BE5B9DFA"
 			optional: true
 			rewards: [
@@ -309,19 +331,19 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Mobiliário urbano, santuários e culinária aproveitados"
+			subtitle: "Duas expedições, um endereço"
 			tasks: [
 				{
 					id: "4E9C66204CD80807"
-					title: "[Checklist manual] Montei uma base usando equipamentos recuperados de pelo menos duas expedições."
+					title: "Montei um cômodo com achados de duas ruínas."
 					type: "checkmark"
 				}
 			]
-			title: "Base Integrada com Tecnologia, Magia & Fazenda"
-			x: 2.5d
-			y: 2.0d
+			title: "Base de Segunda Mão"
+			x: 2.0d
+			y: 1.5d
 		}
 	]
-	subtitle: ["Desmonte, recupere e reutilize máquinas e equipamentos encontrados nas 43 estruturas"]
+	subtitle: ["Desmonte e reaproveite máquinas encontradas nas ruínas"]
 	title: "Expedições · Recuperação Tecnológica"
 }

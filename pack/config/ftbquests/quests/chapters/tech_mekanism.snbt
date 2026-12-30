@@ -5,14 +5,14 @@
 	group: "113CF6BCDD285672"
 	icon: { id: "mekanism:metallurgic_infuser" }
 	id: "1C4915A32446538D"
-	order_index: 1
+	order_index: 2
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar um Metallurgic Infuser (mekanism:metallurgic_infuser) e um gerador inicial (Heat Generator ou Wind Generator)."
-				"Como funciona: o slot amarelo (esquerda) recebe o agente infusor (Redstone, Carvão, Diamante ou Obsidiana); o slot vermelho recebe o metal (Ferro, Ósmio ou Alloy). Use a aba 'Side Config' (canto superior esquerdo da GUI) para definir entradas (vermelho), saídas (azul) e Auto-Eject!"
-				"Dica de rendimento: passe Redstone, Carvão e Diamante na Enrichment Chamber para criar Enriched versions — cada unidade rende 8x mais infusão!"
+				"Essa máquina junta um metal com um material de infusão, como redstone, carvão, diamante ou obsidiana refinada. Quase todas as peças do Mekanism passam por ela."
+				"Exemplo: um lingote de cobre com redstone vira Infused Alloy. Um de ósmio com redstone vira o Basic Control Circuit. Faça alguns de cada antes da segunda máquina."
+				"Ela é barata: ferro, fornalha, redstone e ósmio. Uma sobra de infusão errada trava a próxima receita; esvazie o reservatório pela própria tela."
 			]
 			id: "426BB95D0EAECC6B"
 			rewards: [
@@ -28,7 +28,7 @@
 				}
 			]
 			shape: "gear"
-			subtitle: "Crie Infused Alloy, Steel e Basic Control Circuits"
+			subtitle: "A porta de entrada do Mekanism"
 			tasks: [
 				{
 					id: "4D6A7D45939ED775"
@@ -36,17 +36,16 @@
 					type: "item"
 				}
 			]
-			title: "Metallurgic Infuser · A Porta do Mekanism"
+			title: "Metallurgic Infuser"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["426BB95D0EAECC6B"]
 			description: [
-				"Objetivo: fabricar Enrichment Chamber (mekanism:enrichment_chamber) e Crusher (mekanism:crusher)."
-				"Cadeia 2x (simples): 3 Raw Ore → Enrichment Chamber → 4 Dust → Energized Smelter (fornalha elétrica) = 4 lingotes."
-				"Cadeia 3x (Purification): Electrolytic Separator (separa Água em Oxigênio + Hidrogênio) → alimente Oxigênio na Purification Chamber → Crusher → Enrichment Chamber → Smelter. O Hidrogênio excedente alimenta o Gas-Burning Generator!"
-				"Dica: instale Speed Upgrades e Energy Upgrades (8 de cada) para acelerar sem drenar sua bateria."
+				"A Enrichment Chamber transforma um bloco de minério em dois pós. Com o minério bruto, a conta é outra: três viram quatro pós. Quem tem Toque de Seda e quer render mais leva o bloco inteiro."
+				"O pó vira lingote em qualquer fornalha. O Crusher faz o caminho contrário, de lingote para pó, e também fabrica biocombustível com plantas."
+				"Com oxigênio você sobe para três partes por bloco na Purification Chamber. O guia de processamento mostra cada passo. Coloque melhorias de velocidade e de energia juntas, ou o gasto sobe demais."
 			]
 			id: "3C59DA37CAC4A8A1"
 			rewards: [
@@ -62,7 +61,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Enrichment Chamber, Crusher e Purification Chamber"
+			subtitle: "Enrichment Chamber e Crusher"
 			tasks: [
 				{
 					id: "646309BBF155FBD4"
@@ -75,16 +74,16 @@
 					type: "item"
 				}
 			]
-			title: "Duplicação e Triplicação de Minérios"
+			title: "Mais Metal por Minério"
 			x: 2.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3C59DA37CAC4A8A1"]
 			description: [
-				"Objetivo: produzir Advanced Control Circuit (mekanism:advanced_control_circuit) e Steel Casing (mekanism:steel_casing)."
-				"Truque prático: em vez de craftar 7 Enrichment Chambers, clique com um Basic/Advanced/Elite/Ultimate Tier Installer diretamente na máquina instalada para transformá-la em uma Factory com 3, 5, 7 ou 9 slots paralelos (ative 'Auto-Sort' na GUI!)."
-				"Progressão: Advanced Control Circuit + Alloy Reinforced + Steel Casing formam a Rota A do Processador Digital (Era IV)."
+				"Você não precisa de sete máquinas iguais. Agache e clique com um Tier Installer em uma já colocada: ela vira uma Factory com 3 espaços. Os níveis seguintes dão 5, 7 e 9."
+				"O nível precisa subir em ordem: Basic, Advanced, Elite e Ultimate. O que está dentro e as configurações dos lados continuam lá."
+				"Steel Casing é o corpo das máquinas médias e grandes. Circuito avançado, Reinforced Alloy e Steel Casing formam uma das rotas do Processador Digital."
 			]
 			id: "2CAB8FEED96FC696"
 			rewards: [
@@ -100,11 +99,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Escale máquinas para processar até 9 itens simultaneamente"
+			subtitle: "Uma máquina vira uma fábrica"
 			tasks: [
 				{
 					id: "1BE366AED6223C7C"
-					item: { count: 1, id: "mekanism:advanced_control_circuit" }
+					item: { count: 1, id: "mekanism:basic_tier_installer" }
 					type: "item"
 				}
 				{
@@ -113,16 +112,16 @@
 					type: "item"
 				}
 			]
-			title: "Circuitos, Ligas e Fábricas (Tier Installers)"
+			title: "Tier Installer e Steel Casing"
 			x: 5.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2CAB8FEED96FC696"]
 			description: [
-				"Objetivo: fabricar o Digital Miner (mekanism:digital_miner)."
-				"Como configurar: clique em Config → New Filter → Tag (ex.: 'c:ores/osmium' ou 'c:ores/uranium') ou Mod ID, ajuste o raio (até 32 blocos) e a faixa de altura Y, conecte energia FE e um baú/Ender Chest na saída traseira."
-				"Dica: o modo Silk Touch gasta mais energia, mas preserva minérios raros para processamento máximo!"
+				"Digital Miner olha uma área de até 32 blocos de raio, encontra só o que está no filtro e puxa para dentro. O terreno fica quase igual."
+				"Ele não é máquina de começo: pede um Robit, ligas atômicas, Teleportation Cores e Steel Casing. Se está longe disso, use a Steam Quarry ou uma broca do Create."
+				"Comece com um filtro por tag de minério e uma faixa de altura curta. O gasto cresce com raio, altura e Toque de Seda. Ponha um baú na saída, porque ele para quando enche."
 			]
 			id: "5BA205114DB70D7F"
 			optional: true
@@ -134,7 +133,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Extraia minérios específicos sem destruir a paisagem"
+			subtitle: "Escolha o minério e ele traz"
 			tasks: [
 				{
 					id: "3B2C945E41DD73E3"
@@ -142,19 +141,16 @@
 					type: "item"
 				}
 			]
-			title: "Digital Miner · Mineração Seletiva"
+			title: "Digital Miner"
 			x: 5.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["2CAB8FEED96FC696"]
 			description: [
-				"Objetivo: montar as peças principais de um Fission Reactor (mekanismgenerators:fission_reactor_casing e fission_fuel_assembly)."
-				"Regras OBRIGATÓRIAS de segurança (nunca ignore!):"
-				"1. Use o mod Just Enough Mekanism Multiblocks (já incluso no cliente!) no JEI para ver o tamanho exato e consumo de água do reator."
-				"2. Sempre abasteça água em excesso (Sink ou múltiplas Electric Pumps) — se a água acabar, a temperatura sobe e o reator explode espalhando radiação!"
-				"3. Instale um circuito de emergência com 2 Fission Reactor Logic Adapters (Damage/High Temp → SCRAM) para desligar automaticamente antes de qualquer dano."
-				"4. Armazene Nuclear Waste em Radioactive Waste Barrels e NUNCA quebre tubos ou barris contendo resíduo radioativo!"
+				"Aqui você só fabrica as peças. Cada torre de Fission Fuel Assembly recebe um Control Rod Assembly no topo; sem ele a estrutura não fecha. O menor reator tem 3×4×3."
+				"O reator produz calor. Água entra, vapor sai, e uma turbina transforma o vapor em energia. O resíduo é radioativo e precisa de saída própria desde o primeiro minuto."
+				"Não abasteça ainda. Montagem, desligamento de emergência e primeiro teste são quests separadas no guia nuclear. O Just Enough Mekanism Multiblocks mostra tamanho e custo no JEI."
 			]
 			id: "1EA207873F347B01"
 			rewards: [
@@ -166,12 +162,12 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Produza vapor, Plutônio e Polônio SEM derreter a base"
+			subtitle: "Fabricar é diferente de ligar"
 			tasks: [
 				{
 					id: "5F90D8EEBF625FFA"
-					item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
-					count: 8L
+					item: { count: 1, id: "mekanismgenerators:control_rod_assembly" }
+					count: 2L
 					type: "item"
 				}
 				{
@@ -181,15 +177,16 @@
 					type: "item"
 				}
 			]
-			title: "Reator de Fissão & Segurança Nuclear"
+			title: "Peças do Reator de Fissão"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1EA207873F347B01"]
 			description: [
-				"Objetivo: processar Nuclear Waste no Solar Neutron Activator (a céu aberto, sob luz solar) → Pressurized Reaction Chamber → Polonium Pellet (mekanism:pellet_polonium)."
-				"Dica: o Polonium é a chave tanto para a armadura modular MekaSuit quanto para a produção de Antimatéria no SPS!"
+				"O Solar Neutron Activator transforma resíduo nuclear em polônio usando a luz do sol. Dez partes de resíduo viram uma de polônio, então a produção é lenta e constante."
+				"Leve o gás para a Pressurized Reaction Chamber com água e pó de fluorita. Cada pastilha gasta 1.000 mB de polônio e deixa um resto que também é radioativo."
+				"O ativador precisa ver o céu; vidro em cima não atrapalha. Vários ativadores pequenos ajudam mais que um tanque grande cheio de resíduo parado."
 			]
 			id: "35714F333F7FF5B1"
 			rewards: [
@@ -200,7 +197,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Converta Nuclear Waste em Polonium Pellets sob a luz do sol"
+			subtitle: "O resíduo que vale mais que o combustível"
 			tasks: [
 				{
 					id: "7A3EEFF799717EEC"
@@ -208,16 +205,16 @@
 					type: "item"
 				}
 			]
-			title: "Polônio, Turbina Industrial & MekaSuit"
+			title: "Polônio"
 			x: 10.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["35714F333F7FF5B1"]
 			description: [
-				"Objetivo: montar o Supercritical Phase Shifter (mekanism:sps_casing) e sintetizar 1 Pellet of Antimatter (mekanism:pellet_antimatter)."
-				"Como alimentar: o SPS consome muita energia (centenas de milhares a milhões de FE/t) — combine sua Fission/Industrial Turbine, um Fusion Reactor do Mekanism (mekanismgenerators:fusion_reactor_controller) ou reatores Powah/Draconic."
-				"Progressão: entra na Rota A da Matriz Cósmica (Era IX)!"
+				"O Supercritical Phase Shifter é uma estrutura oca com portas. Uma Supercharged Coil fica encostada em uma porta e recebe energia; o polônio entra por outra e a antimatéria sai pela terceira."
+				"A quantidade de energia define a velocidade. Com pouca, ele funciona, só que devagar. Antes de montar, veja quanto sua turbina ou fusão deixa sobrar."
+				"A antimatéria sai como gás e vira pastilha no Chemical Crystallizer, com 1.000 mB cada. Ela é uma das rotas da Matriz Cósmica; o Oritech oferece outra, sem radiação."
 			]
 			id: "5A435E047B2CA964"
 			rewards: [
@@ -229,7 +226,7 @@
 			]
 			shape: "diamond"
 			size: 1.2d
-			subtitle: "Energia extrema + Polônio = Pellet of Antimatter"
+			subtitle: "O fim da linha do Mekanism"
 			tasks: [
 				{
 					id: "22E7512C38256D8D"
@@ -239,19 +236,21 @@
 				}
 				{
 					id: "5BED7D7B925FED73"
-					item: { count: 1, id: "mekanism:pellet_antimatter" }
+					item: { count: 1, id: "mekanism:sps_port" }
+					count: 3L
 					type: "item"
 				}
 			]
-			title: "SPS · Síntese de Antimatéria (Era IX)"
+			title: "SPS, a Máquina de Antimatéria"
 			x: 12.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["35714F333F7FF5B1"]
 			description: [
-				"Objetivo: fabricar o MekaSuit Bodyarmor (mekanism:mekasuit_bodyarmor)."
-				"Por quê: absorve dano usando energia FE interna e aceita dezenas de módulos na Modification Station (visão noturna, voo gravitacional, escudo contra radiação, alimentação automática)."
+				"A MekaSuit troca dano por energia. Sem carga ela protege pouco, então resolva a recarga antes de confiar nela: Chargepad na base e bateria na viagem."
+				"O corpo sai simples. Os módulos entram na Modification Station: energia extra primeiro, depois visão noturna, blindagem contra radiação e o que o seu projeto pedir."
+				"Ela é liberada na Era VIII. O módulo de voo gravitacional só chega na Era IX. Até lá um jetpack resolve."
 			]
 			id: "51948A3398F1EB1D"
 			optional: true
@@ -263,7 +262,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Proteção elétrica com módulos configuráveis (tecla MekaSuit)"
+			subtitle: "Armadura montada por módulos"
 			tasks: [
 				{
 					id: "684438688C5B42E1"
@@ -271,11 +270,11 @@
 					type: "item"
 				}
 			]
-			title: "Armadura Modular MekaSuit"
+			title: "MekaSuit"
 			x: 10.0d
 			y: -2.0d
 		}
 	]
-	subtitle: ["Infusão metalúrgica, multiplicação de minérios, fissão segura e SPS"]
+	subtitle: ["Infusão, minérios multiplicados, fissão e antimatéria"]
 	title: "Mekanism · Do Básico à Antimatéria"
 }

@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "exploracao_dimensoes_bosses"
-	group: "5A31534C146836A1"
+	group: "4810E88036EA4D54"
 	icon: { id: "cataclysm:flame_eye" }
 	id: "74855112C07E8952"
-	order_index: 4
+	order_index: 7
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: abrir o portal e entrar em The Twilight Forest (twilightforest:twilight_forest)."
-				"Como montar o portal: cave um quadrado 2x2 de 1 bloco de profundidade, encha de água, cerque toda a borda com flores/grama/mudas e jogue 1 Diamante na água!"
-				"Progressão interna: faça um Magic Map (twilightforest:magic_map) para localizar a ordem dos chefes: Naga → Twilight Lich → Minoshroom → Hydra → Ur-Ghast → Snow Queen."
+				"Cave um quadrado de 2 por 2 com um bloco de profundidade, encha de água e cerque com flores, mudas ou grama. Jogue um diamante na água e saia de perto do raio."
+				"Naga e Lich vêm primeiro. Depois abrem três caminhos: Labirinto e Hidra, Cavaleiros e Ur-Ghast, Yeti e Rainha da Neve. Áreas fora da ordem ficam protegidas."
+				"O Magic Map mostra as estruturas como ícones. Você ganha um ao entrar."
 			]
 			icon: { id: "twilightforest:naga_scale" }
 			id: "4A91853C5244F67A"
@@ -29,7 +29,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Crie o portal 2x2 com água, flores e 1 diamante"
+			subtitle: "Água, flores e um diamante"
 			tasks: [
 				{
 					id: "15D6C383F8C5CB29"
@@ -38,15 +38,15 @@
 					type: "dimension"
 				}
 			]
-			title: "The Twilight Forest · A Floresta do Crepúsculo"
+			title: "The Twilight Forest"
 			x: 0.0d
 			y: -2.0d
 		}
 		{
 			description: [
-				"Objetivo: entrar na dimensão The Aether (aether:the_aether) e conhecer o Altar (aether:altar) e Freezer (aether:freezer)."
-				"Como montar o portal: faça uma moldura igual à do Nether usando Glowstone e clique na base interna com um Balde de Água!"
-				"Dica: equipamentos vanilla são mais fracos no Aether — use ferramentas de Zanite e Gravitite e enfrente as dungeons Bronze, Silver e Gold."
+				"Monte uma moldura como a do Nether, mas de Glowstone, e use um balde de água por dentro."
+				"Ferramentas do mundo normal rendem pouco lá. Troque logo por Skyroot, Holystone e Zanite, e use o Altar para consertar e melhorar itens."
+				"Leve blocos para pontes. Cair da borda devolve você ao Overworld, bem alto no céu, então tenha um jeito de frear a queda."
 			]
 			icon: { id: "aether:enchanted_gravitite" }
 			id: "68C7C8F25ED7D59D"
@@ -63,7 +63,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Moldura de Glowstone ativada com Balde de Água"
+			subtitle: "Um portal claro para ilhas no céu"
 			tasks: [
 				{
 					id: "4E9C52ECE97621A7"
@@ -72,15 +72,15 @@
 					type: "dimension"
 				}
 			]
-			title: "The Aether · Ilhas Celestiais"
+			title: "The Aether"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: obter um Heart of the Deep (deeperdarker:heart_of_the_deep) derrotando o Warden nas Ancient Cities e entrar na dimensão Otherside (deeperdarker:otherside)."
-				"Como abrir o portal: limpe os blocos de Sculk do grande portal central da Ancient City e clique na moldura com o Heart of the Deep!"
-				"Recompensa do mod: armadura Warden (melhor que Netherite) e Soul Elytra."
+				"O Heart of the Deep cai do Warden. Ele abre o portal que fica no centro da Ancient City."
+				"Lute em espaço aberto e mantenha distância, mas lembre do ataque sônico, que atravessa paredes. Outra opção é preparar o terreno com armadilhas antes de chamar o bicho."
+				"Guarde também a Warden Carapace: ela entra no Reinforced Echo Shard e na armadura do mod."
 			]
 			id: "5BFF54C2ED5D3AF7"
 			rewards: [
@@ -91,7 +91,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Derrote o Warden para coletar o Heart of the Deep"
+			subtitle: "O Warden guarda a chave"
 			tasks: [
 				{
 					id: "72D8ECE6BC17E04B"
@@ -99,14 +99,15 @@
 					type: "item"
 				}
 			]
-			title: "Deeper and Darker · A Dimensão Otherside"
+			title: "Coração das profundezas"
 			x: 0.0d
 			y: 2.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar a Spelunkery Table (alexscaves:spelunkery_table) e decifrar um Cave Tablet (encontrado em Underground Cabins)."
-				"Como funciona: coloque o Cave Tablet + papel na Spelunkery Table e complete o minigame de palavras para gerar um Cave Codex → transforme em Biome Map e siga até cavernas magnéticas, abissais, primordiais, tóxicas ou doces!"
+				"Cave Tablets aparecem em cabanas subterrâneas abandonadas. Leve um Cave Tablet e papel para a Spelunkery Table e resolva o jogo de palavras."
+				"Acertar gera um Cave Codex. Com ele você faz um mapa que aponta para uma caverna magnética, primitiva, tóxica, abissal, sombria ou de doces."
+				"Cada uma pede preparo próprio. Leia o livro das cavernas antes de escavar o caminho até lá."
 			]
 			id: "21832DD9182483C0"
 			rewards: [
@@ -117,7 +118,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Decifre Cave Tablets na Spelunkery Table para gerar mapas"
+			subtitle: "Spelunkery Table"
 			tasks: [
 				{
 					id: "59C1620B8138125E"
@@ -125,15 +126,15 @@
 					type: "item"
 				}
 			]
-			title: "Alex's Caves · Biomas Subterrâneos Únicos"
+			title: "Mapas para cavernas raras"
 			x: 3.0d
 			y: -1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar um olho localizador como o Eye of Flame (cataclysm:flame_eye) ou Eye of Abyss (cataclysm:abyss_eye)."
-				"Como usar: clique com o botão direito para lançar o olho no ar — ele flutua na direção exata da arena daquele chefe (como a Burning Arena no Nether) e NÃO quebra!"
-				"Loot: armas e armaduras lendárias como Ignitium e Bulwark of the Flame."
+				"Cada chefe do L_Ender's Cataclysm tem um olho. Lance no ar e siga a direção. O de fogo procura a Burning Arena, no Nether."
+				"A receita do Eye of Flame leva dois Netherite Scrap, um Ender Eye, pó de blaze e areia das almas."
+				"Esses chefes foram feitos para quem já passou do Wither ou joga em grupo. Observe os golpes na primeira tentativa em vez de insistir no dano."
 			]
 			id: "1814FFC6C4886D7A"
 			rewards: [
@@ -149,7 +150,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Ignis, Leviathan, Harbinger, Maledictus e Ancient Remnant"
+			subtitle: "Eye of Flame e os outros"
 			tasks: [
 				{
 					id: "70248205A85C4F24"
@@ -157,14 +158,15 @@
 					type: "item"
 				}
 			]
-			title: "L_Ender's Cataclysm · Chefes Épicos & Olhos Localizadores"
+			title: "Olhos que acham chefes"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar a Gem Cutting Table (apotheosis:gem_cutting_table) para lapidar Gemas do Apotheosis e encaixá-las em armas e armaduras."
-				"Exploração e combate: procure chefes únicos do Mowzie's Mobs (Ferrous Wroughtnaut em cavernas, Umvuthi em savanas, Frostmaw em biomas nevados) e equipe acessórios descobertos de Artifacts e Relics nos seus slots de Curios!"
+				"Gemas caem de monstros e aparecem em baús. A Gem Cutting Table junta duas iguais em uma de pureza maior, com Gem Dust e material de raridade."
+				"Encaixe a gema no equipamento pela Smithing Table. O bônus muda conforme o tipo de item, então leia a descrição antes."
+				"Gemas repetidas ou fracas viram Gem Dust na Salvaging Table."
 			]
 			id: "643AE2DD9821F053"
 			rewards: [
@@ -180,7 +182,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Aprimore equipamentos com gemas, afixos e acessórios Curios"
+			subtitle: "Um encaixe, um bônus"
 			tasks: [
 				{
 					id: "779B96863B2ACA0B"
@@ -188,11 +190,11 @@
 					type: "item"
 				}
 			]
-			title: "Mowzie's Mobs, Apotheosis, Artifacts & Relics"
+			title: "Gemas do Apotheosis"
 			x: 6.0d
 			y: 0.0d
 		}
 	]
-	subtitle: ["Twilight Forest, Aether, Otherside, Alex's Caves, Cataclysm, Mowzie e Apotheosis"]
-	title: "Dimensões & Chefes · Aventura e Combate"
+	subtitle: ["Portas para outros mundos e o que enfrentar neles"]
+	title: "Dimensões e chefes"
 }

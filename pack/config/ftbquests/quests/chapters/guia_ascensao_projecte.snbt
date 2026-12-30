@@ -1,0 +1,496 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_ascensao_projecte"
+	group: "2E09145D8032F66F"
+	icon: { id: "projecte:swiftwolf_rending_gale" }
+	id: "6023332DD0463060"
+	order_index: 4
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["502BB82E28BBF394"]
+			description: [
+				"O guia básico mostrou a troca de materiais. Aqui ficam os objetos: talismã que conserta, tocha que afasta mobs, anéis que voam e fazem chover."
+				"Quase todos usam matéria escura, que é da Era VII. Os primeiros três saem antes, com pó de covalência e uma pedra filosofal."
+			]
+			icon: { id: "projecte:philosophers_stone" }
+			id: "6F3715DF82C35164"
+			optional: true
+			rewards: [
+				{
+					id: "5154386367810A73"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Ferramentas, anéis e muita luz"
+			tasks: [
+				{
+					id: "151D989B7F32012C"
+					title: "[Confirmação manual] Vi o que posso fazer antes e depois da matéria escura."
+					type: "checkmark"
+				}
+			]
+			title: "Alquimia além da mesa"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F3715DF82C35164"]
+			description: [
+				"O pó de covalência vem em três qualidades. O baixo leva carvão vegetal e oito pedregulhos, o médio leva ferro e redstone, o alto leva diamante e carvão. Cada receita rende 40."
+				"Na bancada, o pó conserta ferramentas. Mas o melhor uso é o talismã: guarde-o no inventário e ele recupera a durabilidade de tudo, aos poucos."
+				"Ele também funciona no pedestal, consertando o equipamento de quem estiver por perto."
+			]
+			icon: { id: "projecte:high_covalence_dust" }
+			id: "1E535CEEED672480"
+			optional: true
+			rewards: [
+				{
+					id: "37FBE07B6A3C4318"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "696948DB1085789E"
+					item: { count: 1, id: "minecraft:diamond" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Covalência e talismã"
+			tasks: [
+				{
+					id: "2508F15BA8E2CCA7"
+					item: { count: 1, id: "projecte:high_covalence_dust" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "1088A30A532F2B20"
+					item: { count: 1, id: "projecte:repair_talisman" }
+					type: "item"
+				}
+			]
+			title: "Três pós, um conserto"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E535CEEED672480"]
+			description: [
+				"A vara de adivinhação lê os blocos à frente e diz o valor médio de EMC. Uma média alta numa parede de pedra quer dizer que há algo melhor escondido."
+				"A primeira lê perto. A segunda, feita com oito pós médios em volta da primeira, também lê mais fundo. Troque o alcance com a tecla de modo."
+				"Lembre que só materiais comuns têm valor neste pack. A vara não enxerga minério de outros mods."
+			]
+			icon: { id: "projecte:divining_rod_2" }
+			id: "5A43B65164B3AB8D"
+			optional: true
+			rewards: [
+				{
+					id: "77843875DAB5E978"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "17AB3F3A16B43857"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mineração com faro"
+			tasks: [
+				{
+					id: "1510DCB8800488D2"
+					item: { count: 1, id: "projecte:divining_rod_2" }
+					type: "item"
+				}
+			]
+			title: "Vara que avalia pedra"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F3715DF82C35164"]
+			description: [
+				"A tocha de interdição afasta mobs hostis e projéteis que chegam perto. Ela não mata: só empurra. Ponha nas portas, no jardim e ao redor de máquinas delicadas."
+				"Leva uma pedra filosofal, mas ela volta para a sua mão depois da receita. O resto é diamante, glowstone e tochas de redstone."
+				"Não coloque perto da fazenda de mobs. Os mobs nunca chegarão ao fundo."
+			]
+			icon: { id: "projecte:interdiction_torch" }
+			id: "2E3EC3D8F7ACC0DD"
+			optional: true
+			rewards: [
+				{
+					id: "1CD50CFB994A888C"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um quintal sem visitas"
+			tasks: [
+				{
+					id: "1D3DB66F28F14799"
+					item: { count: 1, id: "projecte:interdiction_torch" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Tocha que empurra"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["46CDD0E1F8BDC5A3"]
+			description: [
+				"A fornalha de matéria escura funde muito mais rápido que a comum e às vezes devolve um item a mais quando o ingrediente é minério. São oito blocos de matéria escura em volta de uma fornalha."
+				"Ela aceita Klein Star como combustível. Uma estrela carregada pelos coletores mantém a fundição acesa sem carvão."
+				"A versão vermelha é ainda melhor e parte desta. Não venda a escura."
+			]
+			icon: { id: "projecte:dm_furnace" }
+			id: "35B1C4CDDE551AD3"
+			optional: true
+			rewards: [
+				{
+					id: "12B5FCD4CA4D68F5"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2F2F0281541CCC13"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Fundir em segundos"
+			tasks: [
+				{
+					id: "6B115633A7846BE7"
+					item: { count: 1, id: "projecte:dm_furnace" }
+					type: "item"
+				}
+			]
+			title: "Fornalha escura"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["46CDD0E1F8BDC5A3"]
+			description: [
+				"Ferramentas de matéria escura não têm durabilidade. A picareta usa três matérias e dois diamantes, e tem cargas: cada carga deixa a escavação mais rápida."
+				"As teclas do mod, nos Controles, mudam a carga e o modo. Nos modos de área, ela abre um túnel de três blocos por golpe."
+				"Depois, ela vira a base da picareta vermelha."
+			]
+			icon: { id: "projecte:dm_pick" }
+			id: "7A12922EF9699174"
+			optional: true
+			rewards: [
+				{
+					id: "420B98A06732DDB8"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Picareta de matéria escura"
+			tasks: [
+				{
+					id: "6D1D75AD9E8B63AB"
+					item: { count: 1, id: "projecte:dm_pick" }
+					type: "item"
+				}
+			]
+			title: "Ferramentas que não gastam"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["46CDD0E1F8BDC5A3"]
+			description: [
+				"O anel do lobo veloz permite voar. Ele usa quatro matérias escuras, quatro penas e uma faixa de ferro. Voar gasta EMC: tenha combustível alquímico ou uma Klein Star na mochila."
+				"O modo de proteção afasta mobs enquanto você voa. Quando o combustível acaba, o voo acaba, então olhe a reserva antes de sair por cima do vazio."
+				"A faixa de ferro serve de base para quase todos os anéis do mod. Faça algumas de uma vez."
+			]
+			icon: { id: "projecte:iron_band" }
+			id: "6E1AD5C17EE64AB8"
+			optional: true
+			rewards: [
+				{
+					id: "1FC2F89F01E3B80C"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "2C7B761F56916774"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Vento e pena"
+			tasks: [
+				{
+					id: "3CB739FA48161196"
+					item: { count: 1, id: "projecte:iron_band" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "739E0B79C24292E4"
+					item: { count: 1, id: "projecte:swiftwolf_rending_gale" }
+					type: "item"
+				}
+			]
+			title: "Voar com um anel"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["46CDD0E1F8BDC5A3"]
+			description: [
+				"O anel da deusa da colheita faz as plantas em volta crescerem mais rápido. Ligado, ele também colhe o que está maduro."
+				"No pedestal de matéria escura, ele trabalha sozinho e cuida de tudo em volta. É a fazenda mais simples do fim de jogo: terra, água e um anel parado no meio."
+				"Clique no pedestal com a mão vazia para ativar. As partículas mostram que está ligado."
+			]
+			icon: { id: "projecte:harvest_goddess_band" }
+			id: "659CBD630954EDD0"
+			optional: true
+			rewards: [
+				{
+					id: "216F88E474B28A23"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "107195E01BB4D423"
+					item: { count: 32, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O anel que planta e colhe"
+			tasks: [
+				{
+					id: "24B06CE88C15C0C5"
+					item: { count: 1, id: "projecte:harvest_goddess_band" }
+					type: "item"
+				}
+				{
+					id: "777E0723EA97FC64"
+					title: "[Confirmação manual] Deixei o anel ativo num pedestal ao lado da plantação."
+					type: "checkmark"
+				}
+			]
+			title: "Horta de deusa"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["46CDD0E1F8BDC5A3"]
+			description: [
+				"O amuleto da maré é um balde de água que não acaba, e usar é de graça. O amuleto vulcânico faz o mesmo com lava, mas cada uso gasta EMC."
+				"Os dois enchem tanques e caldeirões com um clique. Num pedestal, o da maré chama a chuva e o vulcânico faz o tempo abrir."
+				"A lava infinita abastece geradores. Compare o custo em EMC com o de uma bomba no Nether."
+			]
+			icon: { id: "projecte:evertide_amulet" }
+			id: "2C52D497C606854F"
+			optional: true
+			rewards: [
+				{
+					id: "42334ABFDA7FD7E1"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Dois amuletos"
+			tasks: [
+				{
+					id: "5F90E8912FD16440"
+					item: { count: 1, id: "projecte:evertide_amulet" }
+					type: "item"
+				}
+				{
+					id: "6447DA11644AD84F"
+					item: { count: 1, id: "projecte:volcanite_amulet" }
+					type: "item"
+				}
+			]
+			title: "Água e lava sem balde"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["6E1AD5C17EE64AB8"]
+			description: [
+				"A gema da densidade eterna junta os blocos comuns do seu inventário e os condensa em materiais mais valiosos, como ferro, ouro ou diamante. Você escolhe o alvo e a lista do que ela pode gastar."
+				"A faixa do buraco negro puxa itens do chão. Juntas, elas transformam uma escavação em lingotes sem parar o trabalho."
+				"Configure a lista antes de ligar. Sem ela, a gema pode consumir os blocos da sua construção."
+			]
+			icon: { id: "projecte:gem_of_eternal_density" }
+			id: "791BC6DD39337AF7"
+			optional: true
+			rewards: [
+				{
+					id: "3C50DFDE0CE7B3A2"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Densidade eterna e buraco negro"
+			tasks: [
+				{
+					id: "6DDCEA4E2DFEB2EA"
+					item: { count: 1, id: "projecte:gem_of_eternal_density" }
+					type: "item"
+				}
+				{
+					id: "6B8BED0DF56F0119"
+					item: { count: 1, id: "projecte:black_hole_band" }
+					type: "item"
+				}
+			]
+			title: "Mochila que se arruma"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"623381E51FBCC78E"
+				"46CDD0E1F8BDC5A3"
+			]
+			description: [
+				"O coletor do segundo nível é o primeiro com uma matéria escura e glowstone em volta. Ele rende bem mais no mesmo espaço. O relé do segundo nível acompanha a vazão."
+				"Arranjo clássico: relé no centro, coletores encostados nele, condensador ou estrela no fim. O bônus do relé vale para cada coletor vizinho."
+				"Um bloco luminoso em cima de cada coletor mantém a produção à noite."
+			]
+			icon: { id: "projecte:collector_mk2" }
+			id: "534EC3002546A3B8"
+			optional: true
+			rewards: [
+				{
+					id: "70F524A5179CCFFC"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "407FC447F6C88781"
+					item: { count: 8, id: "minecraft:glowstone" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Coletores e relés do segundo nível"
+			tasks: [
+				{
+					id: "3F8021164E977629"
+					item: { count: 1, id: "projecte:collector_mk2" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "6A7F1F344B788041"
+					item: { count: 1, id: "projecte:relay_mk2" }
+					type: "item"
+				}
+				{
+					id: "592E29548FD79B60"
+					item: { count: 1, id: "projecte:klein_star_zwei" }
+					type: "item"
+				}
+			]
+			title: "Mais luz, mais EMC"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["534EC3002546A3B8"]
+			description: [
+				"No primeiro condensador, o que entra e o que sai dividem o mesmo espaço. O segundo separa os dois: uma metade para o que será gasto, outra para o que ficou pronto."
+				"Ele usa quatro blocos de matéria vermelha, quatro de matéria escura e o condensador antigo, que é gasto. Esvazie-o antes."
+				"Marque como alvo um material de valor baixo que a sua obra consome muito. É o melhor uso para vidro e tijolo."
+			]
+			icon: { id: "projecte:condenser_mk2" }
+			id: "34AFD3C8CB59B700"
+			optional: true
+			rewards: [
+				{
+					id: "23A55553898E0B79"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "4A49510307415755"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Segundo nível: entrada e saída separadas"
+			tasks: [
+				{
+					id: "3EDC2D60BEC376F6"
+					item: { count: 1, id: "projecte:condenser_mk2" }
+					type: "item"
+				}
+			]
+			title: "Condensador que lota"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"34AFD3C8CB59B700"
+				"2C52D497C606854F"
+			]
+			description: [
+				"Cada peça parte da armadura vermelha, que parte da escura. O peitoral leva também o amuleto vulcânico, uma pedra do corpo e uma Klein Star Omega. A Omega são 1.024 estrelas do primeiro nível."
+				"Vestida, ela protege muito e dá visão noturna, passo alto e outros confortos, ligados por tecla. As habilidades de ataque estão desligadas neste pack."
+				"É um projeto longo, e nenhum objetivo principal depende dele."
+			]
+			icon: { id: "projecte:gem_chestplate" }
+			id: "7E6D85EB265F525F"
+			optional: true
+			rewards: [
+				{
+					id: "1EBD6D78F4D3E7BD"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "2919B07063FF4FD5"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "O fim da estrada alquímica"
+			tasks: [
+				{
+					id: "31ADF7FA0C969A6C"
+					item: { count: 1, id: "projecte:gem_chestplate" }
+					type: "item"
+				}
+			]
+			title: "Armadura de gema"
+			x: 4.0d
+			y: 10.5d
+		}
+	]
+	subtitle: ["Talismã, anéis, amuletos, coletores, condensador e armadura de gema"]
+	title: "Alquimia Avançada (ProjectE)"
+}

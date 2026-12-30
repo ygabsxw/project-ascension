@@ -234,6 +234,487 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Memorando 17"
+                  },
+                  "author": "Tomás Arruda",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-017 · Dia 77, Ano 59\\n\\nRefiz a conta oito vezes. O reator entrega 3% além do que o combustível contém. O conversor novo entrega 40%.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não existe energia sobrando. Se ela aparece aqui, falta em outro lugar. Peço que alguém procure esse lugar antes de ligarmos o próximo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Resposta da chefia, à mão: \\\"Bom trabalho. Não circule.\\\"\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-017"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Contagem de assentos"
+                  },
+                  "author": "Davi Reis",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-027 · Dia 125, Ano 61\\n\\nContei três vezes. Fora da Terra há 412 pessoas. Naves prontas até o dia 200: 9. Assentos: 171.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Mandei para cima com um pedido: que contem a eles antes de contar a nós.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Resposta: aguardar.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-027"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Rede: guia do técnico"
+                  },
+                  "author": "Nexus Technologies",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-007 · Ano 54\\n\\nModem sem fio alcança mais quanto mais alto estiver. Quatro computadores com posição conhecida bastam para o GPS local. Dê nome às máquinas antes de precisar delas.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os terminais públicos respondem ao comando legado. Funcionam em qualquer computador novo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O arquivo central fica no centro de dados: abandoned_data_center.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-007"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "ARCA: pedido de compra"
+                  },
+                  "author": "Lin Moura",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-016 · Dia 9, Ano 57\\n\\nARCA conta parafusos e prevê falta de parafusos. É só isso. Quem quiser que ela decida alguma coisa, contrate outra pessoa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Requisito extra da Directorate: que os arquivos continuem legíveis por mil anos, sem manutenção e sem rede externa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perguntei por que mil. Ninguém riu.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-016"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Previsão 24"
+                  },
+                  "author": "ARCA, saída automática",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-024 · Dia 300, Ano 59\\n\\nITEM: tensão de fundo (fonte: ABYSS-03). CONSUMO: contínuo. REPOSIÇÃO: nenhuma. ESTOQUE ZERO EM: 400 dias.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Observação do sistema: item sem fornecedor cadastrado. Favor informar fornecedor.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"À mão, letra de Lin: \\\"Liguei para ela às três da manhã.\\\"\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-024"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Terminais da colônia"
+                  },
+                  "author": "Suporte de Campo",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-032 · Dia 140, Ano 61\\n\\nTodas as unidades passam a guardar cópia local do arquivo. Nada depende da central. O programa se chama legado e abre sem senha.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para ler um documento, digite legado arquivo e o código dele. Sem código, o programa mostra só os que já foram lidos.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Se a tela pedir uma frase de sete palavras, ainda não é para você. Volte depois.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-032"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Teste de sincronia"
+                  },
+                  "author": "Lin Moura",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-045 · Dia 189, Ano 61\\n\\nSete pontos, um só instante. Erro permitido: um pulso. Na primeira tentativa erramos por nove. Na décima, por um.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A ordem de chamada é a de fundação: Industries, Helios, Abyssal, Genesis, Atlas, Nexus, Aether. Decorem.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A Directorate não entra na lista. Ela fala por último.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-045"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Comentário no código"
+                  },
+                  "author": "L. M.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-061 · Dia 199, Ano 61\\n\\n-- se alguém ler isto: o programa funciona. -- testei com a frase certa e com mil erradas. -- só não testei com quem vai usar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sexta palavra, da sexta casa:\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"MESMA\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última está num templo ou numa vila sem fios.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Carta de abertura"
+                  },
+                  "author": "Irene Valadão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-001 · Dia 1, Ano 52\\n\\nSete casas, uma mesa. O projeto tem um objetivo simples de dizer: que a nossa história não caiba num planeta só.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Cada casa mantém seus segredos. Peço apenas que não os guardem de mim.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os registros da Directorate ficam no complexo subterrâneo e no centro de dados. Cópias saem com quem viaja.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-001"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Incidente 3: resumo"
+                  },
+                  "author": "Directorate",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-013 · Dia 41, Ano 58\\n\\nLocal: ilha externa do End. Resultado: positivo por nove segundos. Depois, a rocha se abriu e algo passou a voar em volta do lugar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não é um animal. É uma cicatriz com asas.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Sítio abandonado. Cristais mantidos onde estão. Não removam nenhum sem plano para os outros.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-013"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Ata da reunião sem ata"
+                  },
+                  "author": "Secretaria",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-020 · Dia 305, Ano 60\\n\\nPresentes: sete casas e a Diretora. Pauta: uma.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Arruda mostrou a conta. Quental tocou a gravação. Salgueiro desenhou o fio na lousa. Moura leu o prazo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Ninguém discutiu os números. Discutimos quem contaria às pessoas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-020"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Lista das oito assinaturas"
+                  },
+                  "author": "Directorate",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-034 · Dia 198, Ano 61\\n\\nBrandt. Arruda. Quental. Monforte. Reis. Moura. Salgueiro.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Sete nomes, sete casas. Abaixo deles há um oitavo traço: um círculo feito à mão, sem nome.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perguntei à Diretora se era dela. Ela disse que a dela ainda não estava ali.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-034"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Para quem abrir a porta"
+                  },
+                  "author": "I. V.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-040 · Dia 200, Ano 61\\n\\nVocê já deve ter reparado: as máquinas estavam vazias, as portas abertas, os papéis em ordem. Foi de propósito.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não deixamos ruínas. Deixamos um começo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última carta está no terminal, atrás da frase das sete casas. Não tenha pressa. Nós temos tempo.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-040"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

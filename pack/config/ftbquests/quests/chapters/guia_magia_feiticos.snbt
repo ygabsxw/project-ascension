@@ -1,0 +1,786 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_magia_feiticos"
+	group: "4810E88036EA4D54"
+	icon: { id: "ars_nouveau:apprentice_spell_book" }
+	id: "379E7F026F324662"
+	order_index: 4
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["62945DB693F68101"]
+			description: [
+				"Starbuncles vivem em matas e adoram pepitas de ouro. Jogue uma perto dele: ele pega, some e deixa um Token. Quatro lingotes de ouro no Enchanting Apparatus transformam o Token em Charm."
+				"Use o Charm no chão para chamar o ajudante. Com a Dominion Wand, clique nele e no baú de destino; do baú de origem para ele, faça o contrário."
+				"Um bloco usado no Starbuncle vira o caminho preferido dele. Serve para evitar que ele passeie pela casa."
+			]
+			icon: { id: "ars_nouveau:starbuncle_charm" }
+			id: "1916885686F1FBFC"
+			optional: true
+			rewards: [
+				{
+					id: "243BAB71D0F4F57C"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "7CDBBD5433E77F33"
+					item: { count: 16, id: "minecraft:gold_nugget" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Starbuncle: carregador de itens"
+			tasks: [
+				{
+					id: "31C1653489787A26"
+					advancement: "ars_nouveau:starby_charm"
+					criterion: ""
+					title: "Obtenha o amuleto do Starbuncle"
+					type: "advancement"
+				}
+			]
+			title: "Um ladrão que trabalha"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1916885686F1FBFC"]
+			description: [
+				"Plante uma muda perto de um Whirlisprig selvagem e faça a árvore crescer. Ele deixa um Token, que vira Charm no aparato com Mageblooms, mudas e um diamante."
+				"Use o Charm em uma flor. A casa dele vai até 10 blocos em volta, e a produção cai em um baú encostado na flor."
+				"Ele produz o que existe por perto. Mais árvores dão mais troncos, e variedade deixa o humor melhor do que quantidade."
+			]
+			icon: { id: "ars_nouveau:whirlisprig_charm" }
+			id: "6B440DDF7A608D55"
+			optional: true
+			rewards: [
+				{
+					id: "442CDFDA31D27055"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "55ACFC9D8C492E4D"
+					item: { count: 16, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Whirlisprig: madeira, sementes e flores"
+			tasks: [
+				{
+					id: "209F4BE9B74EB274"
+					advancement: "ars_nouveau:whirlisprig_charm"
+					criterion: ""
+					title: "Obtenha o amuleto do Whirlisprig"
+					type: "advancement"
+				}
+			]
+			title: "Jardineira invisível"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1916885686F1FBFC"]
+			description: [
+				"O Drygmy recolhe itens de animais e monstros próximos sem machucar. Use o Charm em Mossy Cobblestone para criar a casa dele."
+				"O alcance é de 10 blocos. Cada tipo diferente de criatura aumenta a felicidade, e criaturas presas em Containment Jars também contam."
+				"Cada ciclo gasta Source. Um curral pequeno com seis espécies rende mais que um lotado de vacas."
+			]
+			icon: { id: "ars_nouveau:drygmy_charm" }
+			id: "4337026B2E095758"
+			optional: true
+			rewards: [
+				{
+					id: "3FC02C7436870548"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2E15E2FDD43C2967"
+					item: { count: 4, id: "minecraft:lead" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Drygmy: drops sem matar ninguém"
+			tasks: [
+				{
+					id: "194497E719F963E7"
+					advancement: "ars_nouveau:drygmy_charm"
+					criterion: ""
+					title: "Obtenha o amuleto do Drygmy"
+					type: "advancement"
+				}
+			]
+			title: "Pastor de criaturas"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1916885686F1FBFC"]
+			description: [
+				"Deixe uma bruxa com metade da vida ou menos e acerte Dispel nela. O Token vira Charm com muda, esmeralda, bancada e suporte de poções."
+				"Use o Charm em um caldeirão e depois o item que você quer. A Wixie escolhe os materiais nos baús próximos e gasta Source por fabricação."
+				"Para poções, deixe um Potion Jar vazio por perto. Cada preparo rende três doses."
+			]
+			icon: { id: "ars_nouveau:wixie_charm" }
+			id: "263C8AF59220A764"
+			optional: true
+			rewards: [
+				{
+					id: "202822A780209FA9"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "20EBDFAA5566F2BA"
+					item: { count: 8, id: "minecraft:nether_wart" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Wixie: fabricação e poções automáticas"
+			tasks: [
+				{
+					id: "3329199073CC2E51"
+					advancement: "ars_nouveau:wixie_charm"
+					criterion: ""
+					title: "Obtenha o amuleto da Wixie"
+					type: "advancement"
+				}
+			]
+			title: "A bruxa que virou cozinheira"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["263C8AF59220A764"]
+			description: [
+				"Um Potion Jar guarda cem doses e enche garrafas, frascos e até flechas. Ele é um Source Jar com Abjuration Essence."
+				"O Potion Melder junta duas poções em uma só. Ligue dois jarros de entrada com a Dominion Wand e, por último, o Melder ao jarro de saída."
+				"Agache e use a varinha no jarro para travar o tipo. Assim a Wixie não mistura poções."
+			]
+			icon: { id: "ars_nouveau:potion_jar" }
+			id: "43916DD1F23EAC9D"
+			optional: true
+			rewards: [
+				{
+					id: "4DCF0DE0E1DB28BD"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "51F269AFE6014FFF"
+					item: { count: 16, id: "minecraft:glass_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Potion Jar e Potion Melder"
+			tasks: [
+				{
+					id: "47E626407E786AE6"
+					item: { count: 1, id: "ars_nouveau:potion_jar" }
+					count: 3L
+					type: "item"
+				}
+				{
+					id: "341F3012064D0620"
+					item: { count: 1, id: "ars_nouveau:potion_melder" }
+					type: "item"
+				}
+			]
+			title: "Adega de poções"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["62945DB693F68101"]
+			description: [
+				"Cada ritual é uma tábua. Use-a no Ritual Brazier, acrescente reforços se quiser e clique com a mão vazia para começar."
+				"Bons primeiros rituais: Cloudshaping limpa o tempo, Harvest colhe em volta e Animal Summoning traz bichos do bioma."
+				"Depois de aceso não dá para voltar atrás, e a tábua é gasta. Um sinal de redstone pausa o ritual."
+			]
+			icon: { id: "ars_nouveau:ritual_brazier" }
+			id: "5BCA00421DFF0FA7"
+			optional: true
+			rewards: [
+				{
+					id: "319CB144E817CBE4"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "1E633A91883A8A80"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Chuva, colheita e ilhas em uma tábua"
+			tasks: [
+				{
+					id: "417FAC848884E207"
+					item: { count: 1, id: "ars_nouveau:ritual_brazier" }
+					type: "item"
+				}
+				{
+					id: "547AA0B2D789ACCD"
+					advancement: "ars_nouveau:ritual_brazier"
+					criterion: ""
+					title: "Prepare o braseiro"
+					type: "advancement"
+				}
+			]
+			title: "Braseiro de rituais"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1AB0AD043CCB77FB"]
+			description: [
+				"A Basic Spell Turret lança um feitiço gravado quando recebe redstone. O Spell Prism desvia o projétil para o lado que ele aponta."
+				"Uma torreta com Break e outra com Smelt resolvem uma parede de minério. Com Harvest, uma torreta cuida de uma lavoura pequena."
+				"Torretas gastam Source, não a sua mana. As versões melhoradas gastam metade."
+			]
+			icon: { id: "ars_nouveau:basic_spell_turret" }
+			id: "1D4532D07717A824"
+			optional: true
+			rewards: [
+				{
+					id: "4E1CF19C476D4E91"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "5CE1B9CD13A5006C"
+					item: { count: 2, id: "minecraft:redstone_block" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Feitiços que trabalham sozinhos"
+			tasks: [
+				{
+					id: "14773EFDFE4C2F5F"
+					item: { count: 1, id: "ars_nouveau:basic_spell_turret" }
+					type: "item"
+				}
+				{
+					id: "609AFFA245427929"
+					item: { count: 1, id: "ars_nouveau:spell_prism" }
+					type: "item"
+				}
+			]
+			title: "Torreta e prisma"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["1AB0AD043CCB77FB"]
+			description: [
+				"Use o Warp Scroll agachado para gravar o lugar atual. Ele leva você de volta uma vez, dentro da mesma dimensão."
+				"Para um portal fixo, monte um retângulo de Sourcestone, deixe um Source Jar cheio ao lado e jogue o pergaminho gravado na moldura. Vale de 1 por 1 até 21 por 21."
+				"O portal só tem ida. Para voltar, construa outro do lado de lá."
+			]
+			icon: { id: "ars_nouveau:warp_scroll" }
+			id: "1FF7DCD49BDC1489"
+			optional: true
+			rewards: [
+				{
+					id: "76EF7FF375ED2DA1"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "395768638BC9D6A9"
+					item: { count: 4, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Warp Scroll e moldura de Sourcestone"
+			tasks: [
+				{
+					id: "59F9CD44B7BA25E7"
+					item: { count: 1, id: "ars_nouveau:warp_scroll" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "1B6190E070A1879D"
+					advancement: "ars_nouveau:create_portal"
+					criterion: ""
+					title: "Abra um portal"
+					type: "advancement"
+				}
+			]
+			title: "Portal de pedra"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["1AB0AD043CCB77FB"]
+			description: [
+				"O Scry Crystal mostra a vista de onde ele está. Leve um Blank Parchment até o cristal para gravar a posição."
+				"Coloque os pergaminhos em pedestais em volta do Scryer's Oculus e escolha qual câmera abrir."
+				"O cristal precisa estar em área carregada. É ótimo para vigiar recintos e plantações."
+			]
+			icon: { id: "ars_nouveau:scryers_oculus" }
+			id: "571EEDD73DA15859"
+			optional: true
+			rewards: [
+				{
+					id: "1172F6977881A2A3"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3395C077404B89B9"
+					item: { count: 8, id: "minecraft:amethyst_shard" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Scry Crystal e Oculus"
+			tasks: [
+				{
+					id: "545031D238535333"
+					item: { count: 1, id: "ars_nouveau:scryers_oculus" }
+					type: "item"
+				}
+				{
+					id: "5C3824546DABB68B"
+					item: { count: 1, id: "ars_nouveau:scryers_crystal" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Olho no cristal"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["1AB0AD043CCB77FB"]
+			description: [
+				"Fios são melhorias para as roupas do Ars. Vista a armadura no suporte da Alteration Table e encaixe os fios no painel."
+				"As vestes de Sorcerer protegem pouco e têm os melhores encaixes. As de Battlemage protegem mais e aceitam fios menores."
+				"Melhorar o nível da roupa no aparato abre mais encaixes, então não gaste fios caros cedo."
+			]
+			icon: { id: "ars_nouveau:alteration_table" }
+			id: "5630DF464506BEEA"
+			optional: true
+			rewards: [
+				{
+					id: "1406727013EFD547"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "467E4B88F617B6F1"
+					item: { count: 16, id: "minecraft:string" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Alteration Table e armadura mágica"
+			tasks: [
+				{
+					id: "18CBF5FBFF0612F3"
+					item: { count: 1, id: "ars_nouveau:alteration_table" }
+					type: "item"
+				}
+				{
+					id: "538657CE1466850C"
+					item: { count: 1, id: "ars_nouveau:blank_thread" }
+					type: "item"
+				}
+			]
+			title: "Costura de fios"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5BCA00421DFF0FA7"]
+			description: [
+				"Os Wilden rondam tocas em florestas; as de guardião ficam em lugares frios. O caçador chama lobos, o perseguidor ataca do alto e o defensor bate forte e devagar."
+				"Os espólios deles entram no Ritual of Wilden Tribute, que invoca a Quimera. Ela resiste ao frio e pede feitiços de nível 2."
+				"Derrubar a Quimera rende o Wilden Tribute, usado no livro de Arquimago."
+			]
+			icon: { id: "ars_nouveau:wilden_tribute" }
+			id: "4C9C9263ADBB21F7"
+			optional: true
+			rewards: [
+				{
+					id: "4DA1E2C5D1523B43"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "5C5607310D84DDB8"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Matilhas da noite"
+			tasks: [
+				{
+					id: "152024239A3BA474"
+					structure: "ars_nouveau:hunter_wilden_den"
+					title: "Encontre uma toca de caçadores"
+					type: "structure"
+				}
+				{
+					id: "2B72B8AFE4356EE5"
+					advancement: "ars_nouveau:wilden_tribute"
+					criterion: ""
+					optional_task: true
+					title: "Obtenha um Wilden Tribute"
+					type: "advancement"
+				}
+			]
+			title: "Tocas dos Wilden"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["53FB9B74AA7327AA"]
+			description: [
+				"O livro de aprendiz pede três diamantes, obsidiana, dois blocos de quartzo e duas varas de blaze. Ele libera os glifos de nível 2."
+				"O de Arquimago é caro: Nether Star, Totem of Undying, três Ender Pearls, duas esmeraldas e um Wilden Tribute."
+				"Os glifos aprendidos continuam com você. Troque de livro sem medo."
+			]
+			icon: { id: "ars_nouveau:apprentice_spell_book" }
+			id: "5D20E9D944645522"
+			optional: true
+			rewards: [
+				{
+					id: "21DBBBCD5E0F3FA3"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "7A241AAD11263841"
+					item: { count: 8, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Os dois degraus do livro"
+			tasks: [
+				{
+					id: "78F84C5753096DD3"
+					item: { count: 1, id: "ars_nouveau:apprentice_spell_book" }
+					type: "item"
+				}
+				{
+					id: "49E19F2BEAC1DFDA"
+					advancement: "ars_nouveau:archmage_spell_book"
+					criterion: ""
+					optional_task: true
+					title: "Obtenha o livro de Arquimago"
+					type: "advancement"
+				}
+			]
+			title: "Aprendiz e Arquimago"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: [
+				"5BCA00421DFF0FA7"
+				"1916885686F1FBFC"
+			]
+			description: [
+				"O Ritual of Binding transforma uma criatura mágica próxima em Bound Script. Leia o pergaminho para ganhar o familiar."
+				"O Starbuncle dá velocidade, o Drygmy melhora o saque e a Wixie estica as poções. O Bookwyrm puxa itens e experiência."
+				"Chame pelo menu do livro de feitiços. Trocar de familiar deixa você enjoado por um tempo."
+			]
+			icon: { id: "ars_nouveau:ritual_binding" }
+			id: "72F67FD444E4CFEC"
+			optional: true
+			rewards: [
+				{
+					id: "639D30BCE0454A3C"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1745948782CF4DA3"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ritual of Binding e familiares"
+			tasks: [
+				{
+					id: "13D35BC3CCB5C180"
+					advancement: "ars_nouveau:familiar"
+					criterion: ""
+					title: "Invoque um familiar"
+					type: "advancement"
+				}
+			]
+			title: "Companheiro no ombro"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["7701702B17996CFB"]
+			description: [
+				"O Alchemist Cauldron sobe a qualidade da tinta em proporção de quatro para um. Cobre faz Uncommon, ferro faz Rare, ouro faz Epic e ametista faz Legendary."
+				"Coloque as tintas, jogue o material e recolha com garrafas. O caldeirão leva Cinder Essence, que cai de Ancient Knights."
+				"Com o Create, garrafas de tinta também passam por Item Drain e Spout."
+			]
+			icon: { id: "irons_spellbooks:alchemist_cauldron" }
+			id: "6401C69DFD68548B"
+			optional: true
+			rewards: [
+				{
+					id: "7A6837E67B5123B2"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "7E11304CBD699D3F"
+					item: { count: 16, id: "minecraft:glass_bottle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Quatro tintas viram uma melhor"
+			tasks: [
+				{
+					id: "35C78315D8323EA9"
+					item: { count: 1, id: "irons_spellbooks:alchemist_cauldron" }
+					type: "item"
+				}
+				{
+					id: "6E52B2C31F7852FC"
+					advancement: "irons_spellbooks:irons_spellbooks/ink_root"
+					criterion: ""
+					title: "Obtenha uma tinta mágica"
+					type: "advancement"
+				}
+			]
+			title: "Caldeirão de tintas"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["2FB4CBA5860ABD19"]
+			description: [
+				"A Wayward Compass leva Arcane Essence, ferro e uma Soul Lantern. Ela aponta para as Catacumbas mais próximas."
+				"Lá embaixo descansa o Dead King, com um cajado e um livro só dele. Entre com cura, luz e um caminho de volta marcado."
+				"Feche cada sala antes de abrir a próxima. Os corredores juntam inimigos rápido."
+			]
+			icon: { id: "irons_spellbooks:wayward_compass" }
+			id: "66CEBE21EC40286F"
+			optional: true
+			rewards: [
+				{
+					id: "338630869D9CEF28"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "695BF9A7CDDD898F"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Catacumbas e o Dead King"
+			tasks: [
+				{
+					id: "187C691088049D7E"
+					item: { count: 1, id: "irons_spellbooks:wayward_compass" }
+					type: "item"
+				}
+				{
+					id: "2DB2E5B772C800FA"
+					advancement: "irons_spellbooks:irons_spellbooks/enter_catacombs"
+					criterion: ""
+					title: "Entre nas Catacumbas"
+					type: "advancement"
+				}
+			]
+			title: "Bússola para os mortos"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["2FB4CBA5860ABD19"]
+			description: [
+				"Torres nas montanhas e torres de piromante têm magos, livros e baús. Abrir um baú na frente do dono irrita o mago."
+				"Fale com o mago antes de mexer nas coisas dele: alguns negociam."
+				"Um Furled Map aponta para uma estrutura específica. Guarde os que não usar para trocar."
+			]
+			icon: { id: "irons_spellbooks:furled_map" }
+			id: "78419F3D3504A365"
+			optional: true
+			rewards: [
+				{
+					id: "4939A4D4EDB393A1"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "75C66A27D42EED24"
+					item: { count: 8, id: "minecraft:book" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Magos que não gostam de visitas"
+			tasks: [
+				{
+					id: "5E36821E939F9787"
+					structure: "irons_spellbooks:mountain_tower"
+					title: "Encontre uma torre na montanha"
+					type: "structure"
+				}
+				{
+					id: "1FD61AF6B8A45669"
+					structure: "irons_spellbooks:pyromancer_tower"
+					title: "Encontre uma torre de piromante"
+					type: "structure"
+				}
+			]
+			title: "Torres habitadas"
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["78419F3D3504A365"]
+			description: [
+				"O forte dos Evokers guarda um grimório que só existe com os illagers. Os feitiços de Evocação combinam com ele."
+				"Derrube primeiro quem invoca Vexes. Corredores estreitos ajudam contra as presas que saem do chão."
+				"Desça com escudo e pergaminho de cura, e deixe a porta livre para recuar."
+			]
+			icon: { id: "minecraft:totem_of_undying" }
+			id: "56FCEA054C78EAE3"
+			optional: true
+			rewards: [
+				{
+					id: "163F99D76C19C2A6"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "1D63B01C78E759AB"
+					item: { count: 8, id: "minecraft:emerald" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um livro com dono"
+			tasks: [
+				{
+					id: "38103180D8C09E5E"
+					structure: "irons_spellbooks:evoker_fort"
+					title: "Encontre um forte de Evokers"
+					type: "structure"
+				}
+				{
+					id: "25F7A370AC5E56D8"
+					advancement: "irons_spellbooks:irons_spellbooks/spell_book_evoker"
+					criterion: ""
+					optional_task: true
+					title: "Obtenha o grimório dos illagers"
+					type: "advancement"
+				}
+			]
+			title: "Forte dos Evokers"
+			x: 2.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["6401C69DFD68548B"]
+			description: [
+				"O Enchanted Spell Book pede dois diamantes, quatro Hogskins, dois Magic Cloths e um livro encantado. Hogskin cai de hoglins no Nether."
+				"Cada livro tem número de espaços e um bônus próprio. Compare na descrição antes de trocar."
+				"Use a Inscription Table para tirar os pergaminhos do livro velho e passar para o novo."
+			]
+			icon: { id: "irons_spellbooks:diamond_spell_book" }
+			id: "2DAE7BD25571E625"
+			optional: true
+			rewards: [
+				{
+					id: "2DA10BF618797513"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "790433161FF145CD"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Couro de hoglin e pano mágico"
+			tasks: [
+				{
+					id: "62A65A88E98DA831"
+					item: { count: 1, id: "irons_spellbooks:diamond_spell_book" }
+					type: "item"
+				}
+			]
+			title: "Grimório de diamante"
+			x: 2.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["6401C69DFD68548B"]
+			description: [
+				"O Upgrade Orb usa Arcane Ingot, Cinder Essence e Mithril. Com um foco ele vira orbe de uma escola, de mana ou de recarga."
+				"Aplique na Arcane Anvil. Cada peça aceita um número limitado de melhorias."
+				"Concentrar tudo em uma escola rende muito mais que espalhar. Decida pelos feitiços que você realmente usa."
+			]
+			icon: { id: "irons_spellbooks:upgrade_orb" }
+			id: "29FCAE93E399B2C7"
+			optional: true
+			rewards: [
+				{
+					id: "15F4368AB62685A4"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "210C08A1C4767B38"
+					item: { count: 4, id: "minecraft:amethyst_block" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escolha uma escola e fique nela"
+			tasks: [
+				{
+					id: "28DFC07BD1BED11F"
+					item: { count: 1, id: "irons_spellbooks:upgrade_orb" }
+					type: "item"
+				}
+			]
+			title: "Orbes de melhoria"
+			x: 2.0d
+			y: 16.5d
+		}
+	]
+	subtitle: ["O que fazer depois do primeiro feitiço"]
+	title: "Magia · Ajudantes, rituais e grimórios"
+}

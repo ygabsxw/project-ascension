@@ -462,6 +462,52 @@
           "weight": 35
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Bilhete no quadro de luz"
+                  },
+                  "author": "C. B.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-061 · Dia 199, Ano 61\\n\\nEsvaziei a última linha eu mesmo. Trinta anos ouvindo este galpão e nunca tinha ouvido o silêncio dele.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Pediram a cada casa uma palavra. A nossa é a primeira, porque fomos os primeiros.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"NINGUEM\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Quem juntar as sete, siga a ordem em que nascemos. O terminal aceita a frase sem acento.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

@@ -99,6 +99,83 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Incidente 3: resumo"
+                  },
+                  "author": "Directorate",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-013 · Dia 41, Ano 58\\n\\nLocal: ilha externa do End. Resultado: positivo por nove segundos. Depois, a rocha se abriu e algo passou a voar em volta do lugar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não é um animal. É uma cicatriz com asas.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Sítio abandonado. Cristais mantidos onde estão. Não removam nenhum sem plano para os outros.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-013"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Lista das oito assinaturas"
+                  },
+                  "author": "Directorate",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-034 · Dia 198, Ano 61\\n\\nBrandt. Arruda. Quental. Monforte. Reis. Moura. Salgueiro.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Sete nomes, sete casas. Abaixo deles há um oitavo traço: um círculo feito à mão, sem nome.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perguntei à Diretora se era dela. Ela disse que a dela ainda não estava ali.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-034"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

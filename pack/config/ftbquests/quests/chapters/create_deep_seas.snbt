@@ -5,14 +5,14 @@
 	group: "591025DFA36F34D9"
 	icon: { id: "create_submarine:command_sub" }
 	id: "71D2D098C2C74467"
-	order_index: 3
+	order_index: 10
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar uma vela (create_high_seas:white_sail) ou motor naval (create_high_seas:boat_engine) e um leme (create_high_seas:rudder)."
-				"Por quê: antes dos submarinos da Era IV–V, barcos de superfície são ideais para explorar arquipélagos, naufrágios, vilas costeiras e navios do When Dungeons Arise: Seven Seas."
-				"Dica: leve uma Âncora (create_high_seas:anchor) para fundear o navio sem que ele derive enquanto você mergulha."
+				"Um barco começa por leme e âncora. O Rudder diz onde fica a popa e guia a curva; a Anchor segura o casco no lugar."
+				"Monte um casco leve, com o leme atrás e abaixo da linha da água. A recompensa traz quatro velas para a primeira viagem."
+				"Ligue a âncora a um Rope Winch com cabo de aço e baixe-a até tocar o fundo. Sem isso, o barco pode derivar enquanto você mergulha."
 			]
 			id: "1DE6BC6ADFAA0EC7"
 			rewards: [
@@ -28,7 +28,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cruze oceanos, ilhas e navios piratas do Seven Seas"
+			subtitle: "As duas peças que fazem um barco obedecer"
 			tasks: [
 				{
 					id: "32F366367EDDD4CE"
@@ -41,15 +41,15 @@
 					type: "item"
 				}
 			]
-			title: "High Seas · Seu Primeiro Barco a Vela ou Motor"
+			title: "High Seas · Leme e Âncora"
 			x: 0.0d
 			y: -1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar o Diving Chestplate (create_submarine:diving_chestplate) e Pressure Goggles (create_submarine:pressure_goggles)."
-				"Atenção fundamental: o oxigênio e a proteção contra pressão do Create Deep Seas são EXCLUSIVOS deste mod — não confunda com o Space Suit do Ad Astra, que serve apenas para o espaço!"
-				"Próximo passo: prepare o casco, tanques de lastro e o posto de comando do seu submarino."
+				"O Diving Chestplate protege da pressão e as Pressure Goggles mostram onde o casco sofre mais."
+				"O peitoral é uma parte do traje. Sem capacete, calças e botas, a pressão começa a ferir depois de 120 m. O Space Suit do Ad Astra não substitui nenhuma dessas peças."
+				"Use os óculos na superfície: eles mostram em vermelho os blocos que vão rachar primeiro. Reforce-os antes do mergulho."
 			]
 			id: "7E25AE42F71B0203"
 			rewards: [
@@ -60,7 +60,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Proteção individual para reparos externos e exploração"
+			subtitle: "Proteja o corpo e enxergue a pressão no casco"
 			tasks: [
 				{
 					id: "493E719D40BA4310"
@@ -73,7 +73,7 @@
 					type: "item"
 				}
 			]
-			title: "Equipamento de Mergulho (Deep Seas vs Ad Astra)"
+			title: "Equipamento de Mergulho"
 			x: 0.0d
 			y: 1.5d
 		}
@@ -84,12 +84,10 @@
 			]
 			min_required_dependencies: 1
 			description: [
-				"Objetivo: fabricar Command Sub (create_submarine:command_sub), Ballast Tank (create_submarine:ballast_tank) e Submarine Propeller (create_submarine:submarine_propeller)."
-				"Como funciona cada peça:"
-				"- Command Sub: painel de controle central do submarino."
-				"- Ballast Tank + Ballast Vent: enchem de água para afundar e expulsam água para subir."
-				"- Submarine Propeller: conectada à sua fonte de rotação (SU) embarcada, impulsiona o submarino sob a água."
-				"Dica de casco: mantenha o interior totalmente vedado com blocos sólidos/janelas resistentes e uma câmara de acesso."
+				"Um submarino precisa de comando, lastro e propulsão. Com essas três partes ele desce, anda e volta."
+				"O Command Sub é o computador de bordo: nele você marca profundidade e velocidade. Os Ballast Tanks enchem de água para descer e esvaziam para subir."
+				"A Submarine Propeller recebe rotação de um motor a bordo. Ligue tanques, bomba e Ballast Vent antes do teste, porque sem a válvula a água não entra nem sai."
+				"Feche a cabine por completo e faça a entrada por uma câmara dupla. Um bloco fraco no casco decide a profundidade máxima."
 			]
 			id: "7315AF030CED489A"
 			rewards: [
@@ -132,9 +130,10 @@
 		{
 			dependencies: ["7315AF030CED489A"]
 			description: [
-				"Objetivo: fabricar o Oxygene Diffuser (create_submarine:oxygene_diffuser), Sonar (create_submarine:sonar) e Barometer (create_submarine:barometer)."
-				"Por quê: o Oxygene Diffuser mantém a cabine respirável durante mergulhos longos (e também serve na receita craftável de fallback do ascension:abyssal_catalyst!). O Sonar e o Barometer ajudam a evitar colisões no fundo escuro e monitorar a profundidade."
-				"Diagnóstico: teste imersão, flutuação neutra e retorno à superfície em águas rasas antes de descer para fossas profundas do Deeper Oceans."
+				"Três instrumentos separam um passeio de uma expedição: ar para respirar, sonar para enxergar e barômetro para saber quando parar."
+				"O Oxygene Diffuser espalha oxigênio feito por um Electrolyzer e só liga com redstone. O Sonar desenha o fundo, rochas e outras naves."
+				"O Barometer compara a pressão atual com o limite do bloco mais fraco. Suba quando os dois se aproximarem, sem esperar o alarme."
+				"O Diffuser também entra na receita do Catalisador Abissal. Guarde dois se você não encontrar o item em tesouros do mar."
 			]
 			id: "54B98E9E4146CC6D"
 			rewards: [
@@ -175,9 +174,10 @@
 		{
 			dependencies: ["54B98E9E4146CC6D"]
 			description: [
-				"Objetivo (confirmação manual): realize um mergulho real com seu submarino (ou equipamento de mergulho), verifique vedação/oxigênio, visite uma estrutura oceânica e retorne com segurança."
-				"Dica de retorno: marque sua doca ou base costeira no Xaero's Map antes de submergir e leve uma Decompression Chamber (create_submarine:decompression_chamber) para expedições extremas."
-				"Próximo passo: confira o capítulo 'Oceanos · Profundezas, Recifes & Ruínas Submersas' para obter o Catalisador Abissal e a Liga de Pressão."
+				"Desça com submarino ou traje, visite uma estrutura submersa e volte à superfície com tudo o que levou."
+				"Marque a doca no mapa e deixe luz ou boia no ponto de saída. Uma Decompression Chamber permite sair e entrar debaixo d'água sem inundar a cabine."
+				"Em pane, esvazie o lastro primeiro e procure o defeito na superfície."
+				"Próximo passo: o capítulo de oceanos, onde o Catalisador Abissal vira Liga de Pressão."
 			]
 			icon: { id: "ascension:abyssal_catalyst" }
 			id: "735487DE3A4D1945"

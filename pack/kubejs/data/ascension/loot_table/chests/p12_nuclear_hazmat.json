@@ -198,6 +198,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Conversor D: ficha técnica"
+                  },
+                  "author": "Laboratório de Fusão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-033 · Dia 210, Ano 59\\n\\nNúcleo dracônico em gaiola de contenção. A contenção gasta energia para existir. Se o campo cai abaixo do mínimo, não há desligamento: desligue antes.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Arruda insiste que o cristal não gera nada, só deixa passar. A frase entrou na ficha como nota de rodapé.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Nunca opere sozinho e nunca perto de moradia.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-033"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

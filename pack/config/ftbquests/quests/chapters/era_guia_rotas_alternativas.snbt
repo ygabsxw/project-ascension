@@ -5,14 +5,14 @@
 	group: "29384ABE8DDDA347"
 	icon: { id: "ascension:ascension_core" }
 	id: "3D3A6703AA7923DF"
-	order_index: 6
+	order_index: 1
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Obrigatório entender] O Project Ascension tem 10 eras conectadas por marcos, sempre com pelo menos 2 rotas alternativas."
-				"Regra de ouro: decoração, comida, colônias, voz, fotografia e exploração básica são LIVRES desde a Era I."
-				"Dica: acompanhe os marcos oficiais no capítulo 'Mapa Geral das Dez Eras'!"
+				"Cada era termina com um componente. Fabricá-lo libera a era seguinte para a equipe toda. Da Era II em diante, o marco tem mais de uma receita ou fonte."
+				"Decoração, comida, colônias, voz, fotografia e exploração básica ficam livres desde o começo. Item de era futura pode ser guardado, mas não fabricado ou usado antes da hora."
+				"Os marcos oficiais estão em Mapa Geral das Dez Eras. As páginas abaixo servem para planejar: leia a próxima era enquanto termina a atual."
 			]
 			icon: { id: "ascension:ascension_core" }
 			id: "78A02FE011841788"
@@ -26,11 +26,11 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Campanha flexível, nunca um expert grind"
+			subtitle: "Um marco por era, mais de um caminho"
 			tasks: [
 				{
 					id: "6689EA39EA7688DE"
-					title: "[Checklist manual] Entendi que capítulos opcionais nunca travam a campanha."
+					title: "Entendi que capítulos opcionais nunca travam a campanha."
 					type: "checkmark"
 				}
 			]
@@ -41,9 +41,9 @@
 		{
 			dependencies: ["78A02FE011841788"]
 			description: [
-				"Objetivo: chegar à picareta de ferro, mochila, cama e um abrigo seguro com FTB Ultimine."
-				"Alternativas: mineração manual, exploração de ruínas (field_lab / rail_depot) ou Silent Gear."
-				"Próximo passo: separe cobre, andesito e zinco para iniciar Create (Era III)."
+				"A Era I pede só uma picareta de ferro. A Era II pede o Conjunto Mecânico, feito com latão e andesito do Create ou com aço, bronze e peças do Immersive Engineering."
+				"Monte abrigo, cama, fornalha e uma mochila. Separe ferro, cobre, zinco e andesito desde a primeira mina; eles servem às duas rotas."
+				"Não produza centenas de peças à mão. Um pequeno processo automático nesta fase economiza tempo em todas as outras."
 			]
 			icon: { id: "minecraft:iron_pickaxe" }
 			id: "18A944779C074AD0"
@@ -56,26 +56,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ferramentas, comida e primeira fundição"
+			subtitle: "Picareta de ferro e Conjunto Mecânico"
 			tasks: [
 				{
 					id: "3E9BC278800DB03C"
-					title: "[Checklist manual] Planejei minha base inicial e coleta de andesito/cobre/ferro."
+					title: "Planejei minha base inicial e coleta de andesito/cobre/ferro."
 					type: "checkmark"
 				}
 			]
 			title: "Eras I–II · Início Ágil"
-			x: 2.4d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["18A944779C074AD0"]
 			description: [
-				"Objetivo: montar roda d'água, prensa, mixer e produzir Brass para desbloquear máquinas avançadas."
-				"Dica: automatize ferro/tijolos/andesito em pequena escala — não fabrique centenas de engrenagens na mão."
-				"Bônus: trens, aviões Aeronautics e barcos Deep Seas já ficam acessíveis para transporte!"
+				"Latão é a metade da história. O Precision Mechanism mostra que sua oficina já faz montagem em etapas, usada por máquinas de Create e addons."
+				"Tenha prensa, Mixer com Blaze Burner e três Deployers. A chapa de ouro passa cinco vezes pelas mesmas peças. O capítulo de automação explica o circuito."
+				"Este passo não faz parte do marco. Quem escolheu a rota industrial pode ignorá-lo sem prejuízo."
 			]
-			icon: { id: "create:brass_ingot" }
+			icon: { id: "create:precision_mechanism" }
 			id: "23CC5AA7060F4454"
 			optional: true
 			rewards: [
@@ -86,24 +86,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Automatize cedo com Create"
+			subtitle: "Do latão ao Precision Mechanism"
 			tasks: [
 				{
 					id: "5844EFD9E145018C"
-					item: { count: 1, id: "create:brass_ingot" }
+					item: { count: 1, id: "create:precision_mechanism" }
 					type: "item"
 				}
 			]
-			title: "Era III · Rotação & Logística Mecânica"
-			x: 4.8d
-			y: 0.0d
+			title: "Era II · Por Dentro da Rota Create"
+			x: 4.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["23CC5AA7060F4454"]
+			dependencies: ["18A944779C074AD0"]
 			description: [
-				"Objetivo: fabricar o Electrical Core (ascension:electrical_core) e estabilizar geração de FE."
-				"Rotas: Wind/Gas-Burning (Mekanism), Alternator/Diesel (Create), Termogerador (Powah) ou IE."
-				"Dica: Flux Networks libera rede sem fio FE assim que a Era IV abre — sem cabos cruzando a base!"
+				"O Núcleo Elétrico usa o Conjunto Mecânico e um gerador: Alternator, pelo Create, ou Dynamo, pelo Immersive Engineering com caixa do Powah."
+				"Esta página pede o mesmo item do marco e se completa junto com ele. Aproveite para montar uma geração que fique ligada, em vez de carregar baterias à mão."
+				"Depois do marco, abre a Era IV, com Philosopher's Stone e Flux Networks. Até lá, transporte a energia por cabos."
 			]
 			icon: { id: "ascension:electrical_core" }
 			id: "3A9747BD85449FA4"
@@ -116,7 +116,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Create/IE/Powah/Mekanism"
+			subtitle: "A rotação vira FE"
 			tasks: [
 				{
 					id: "4ED3D68516273CA8"
@@ -124,16 +124,16 @@
 					type: "item"
 				}
 			]
-			title: "Era IV · Escolha sua Energia FE"
-			x: 7.2d
+			title: "Era III · Núcleo Elétrico"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3A9747BD85449FA4"]
 			description: [
-				"Objetivo: alcançar o Digital Processor (ascension:digital_processor) e montar rede digital com autocrafting."
-				"AE2: canais, P2P, químicos Mekanism, ExtendedAE/AdvancedAE/MEGA Cells. RS2: mais simples, sem canais."
-				"Dica: você pode começar no RS2 ou ir direto ao AE2 — ambas as rotas funcionam até o endgame."
+				"O Processador Digital aceita Mekanism, Modern Industrialization ou Oritech com Ender IO. Escolha uma e siga até o fim; misturar as três só triplica o trabalho."
+				"Quem explora tem um atalho: Ancient Telemetry Chips achados em ruínas entram em uma receita que rende dois processadores."
+				"A missão acompanha o marco oficial e serve de lembrete. Guarde processadores extras: a Era V consome mais de um."
 			]
 			icon: { id: "ascension:digital_processor" }
 			id: "2A0EE5B905A9F310"
@@ -146,7 +146,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Pare de procurar itens em 20 baús"
+			subtitle: "Três indústrias, um resultado"
 			tasks: [
 				{
 					id: "1D361358E3ABE0D2"
@@ -154,16 +154,16 @@
 					type: "item"
 				}
 			]
-			title: "Era V · Cérebro Digital (AE2 vs RS2)"
-			x: 7.2d
-			y: 1.9d
+			title: "Era IV · Processador Digital"
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["2A0EE5B905A9F310"]
 			description: [
-				"Objetivo: fabricar o Industrial Controller (ascension:industrial_controller) e gerar energia em larga escala."
-				"Rotas: Fissão Mekanism (com SCRAM!), Extreme Reactors, Modern Industrialization ou Oritech."
-				"Cuidado: descarte Nuclear Waste em barris radioativos e teste sua segurança antes de ligar o reator!"
+				"O Controlador Industrial parte do ME Controller, do AE2, ou do Controller do Refined Storage. Os dois valem o mesmo para a campanha."
+				"No AE2 você planeja canais e ganha muitas expansões. No Refined Storage a rede é direta e cobra energia por aparelho. Automatize circuitos antes de sair fabricando discos."
+				"Concluído o marco, abre a Era VI. É lá que ficam o Controlador Aeroespacial, o primeiro foguete e os motores Steel Engine e Rocket Thruster."
 			]
 			icon: { id: "ascension:industrial_controller" }
 			id: "28672FCB1EE070C9"
@@ -176,7 +176,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Prepare-se para o Espaço"
+			subtitle: "AE2 ou Refined Storage"
 			tasks: [
 				{
 					id: "27D7F613E61A4AB7"
@@ -184,18 +184,18 @@
 					type: "item"
 				}
 			]
-			title: "Era VI · Indústria Pesada & Nuclear"
-			x: 4.8d
-			y: 1.9d
+			title: "Era V · Controlador Industrial"
+			x: 8.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["28672FCB1EE070C9"]
 			description: [
-				"Objetivo: lançar o foguete Tier 1, pousar na Lua e retornar com Amostra Lunar (e depois Marte)."
-				"Segurança: traje com 100% de oxigênio, 3+ baldes de Fuel de reserva, Launch Pad extra e Waystone."
-				"Automação pós-descoberta: com a amostra trazida à base, sintetize Desh/Ostrum sem minerar para sempre."
+				"Na Era VI, o Controlador Aeroespacial abre a NASA Workbench, e o foguete Tier 1 leva à Lua. Na Era VII, amostras da Lua ou de Marte viram o Farol Orbital."
+				"Comece pela Launch Pad. Leve outra para o retorno, além de traje com oxigênio, combustível para voltar e um abrigo."
+				"Traga uma amostra para casa. Com ela, Desh ou Ostrum passam a ser feitos na base, e a amostra não é gasta."
 			]
-			icon: { id: "ad_astra:desh_ingot" }
+			icon: { id: "ad_astra:launch_pad" }
 			id: "58F07DD64B91BDD3"
 			optional: true
 			rewards: [
@@ -206,26 +206,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Checklist obrigatório de sobrevivência"
+			subtitle: "Plataforma, traje, ar e combustível"
 			tasks: [
 				{
 					id: "2FF60A941249505B"
-					item: { count: 1, id: "ad_astra:desh_ingot" }
+					item: { count: 1, id: "ad_astra:launch_pad" }
 					type: "item"
 				}
 			]
-			title: "Era VII · Lua, Marte & Retorno Seguro"
-			x: 2.4d
-			y: 1.9d
+			title: "Eras VI–VII · Preparar a Decolagem"
+			x: 10.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["58F07DD64B91BDD3"]
 			description: [
-				"Objetivo: avançar em Ad Astra: Planets, SPS/Antimatéria no Mekanism ou multiblocos MI/Oritech."
-				"Opcionais: Dragonsteel (Ice and Fire CE), Gaia (Botania), Eclipse Alloy (Just Dire Things)."
-				"Dica: use Quantum Entangloporter, Tesseract ou Ender Storage para abastecer colônias espaciais."
+				"O Núcleo Quântico junta Calorite, Wyvern Cores, um Farol Orbital e circuitos de ponta. A receita rende dois núcleos."
+				"Pela rota Mekanism, prepare Ultimate Control Circuits. Pela rota Modern Industrialization, a peça é o Digital Circuit, e esta missão pode ficar em aberto."
+				"Guarde o segundo núcleo, porque a Era IX pede um deles. O Warp Drive do CosmoWarp também pertence à Era VIII."
 			]
-			icon: { id: "mekanism:pellet_antimatter" }
+			icon: { id: "mekanism:ultimate_control_circuit" }
 			id: "25E1CE5DB6F86AB4"
 			optional: true
 			rewards: [
@@ -236,24 +236,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Sistemas avançados em escala"
+			subtitle: "Calorite, Wyvern e computação"
 			tasks: [
 				{
 					id: "1FBA59568647FABC"
-					item: { count: 1, id: "mekanism:pellet_antimatter" }
+					item: { count: 1, id: "mekanism:ultimate_control_circuit" }
 					type: "item"
 				}
 			]
-			title: "Era VIII · Interplanetária & Antimatéria"
-			x: 0.0d
-			y: 1.9d
+			title: "Era VIII · Núcleo Quântico"
+			x: 12.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["25E1CE5DB6F86AB4"]
+			dependencies: ["58F07DD64B91BDD3"]
 			description: [
-				"Objetivo: construir a Cosmic Matrix e realizar a fusão orbital com 8 injetores (Draconic Evolution)."
-				"Planejamento: guarde um segundo Farol Orbital para a etapa final — não consuma sem planejar!"
-				"Dica: verifique se os injetores estão no tier correto e recebendo FE contínuo antes de iniciar."
+				"A Matriz Cósmica pede Núcleo Quântico, dois Awakened Cores, Red Matter e um componente exótico: antimatéria do Mekanism ou Heisenberg Compensator do Oritech."
+				"A fusão que gera os Awakened Cores usa oito injetores Wyvern ou melhores e 8 milhões de FE. Encha o armazenamento antes de começar."
+				"Reserve um Farol Orbital para o fim da campanha. Esta página fecha com o próprio marco, para você conferir a lista em um lugar só."
 			]
 			icon: { id: "ascension:cosmic_matrix" }
 			id: "31F4406B00DECF55"
@@ -266,7 +266,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Rota para os 2 Awakened Cores"
+			subtitle: "Fusão orbital e componente exótico"
 			tasks: [
 				{
 					id: "3193DABDE91000EB"
@@ -274,16 +274,16 @@
 					type: "item"
 				}
 			]
-			title: "Era IX · Cósmica & Fusão Orbital"
-			x: 0.0d
-			y: 3.8d
+			title: "Era IX · Matriz Cósmica"
+			x: 12.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["31F4406B00DECF55"]
 			description: [
-				"Objetivo: escolher sua rota favorita para forjar o Núcleo da Ascensão (ascension:ascension_core)."
-				"Reutilizável: o núcleo retorna nas receitas de Infinity Ingots para recompensar sua infraestrutura!"
-				"Megaprojetos opcionais: parque Genesis completo, frota aérea/submarina, colônia MineColonies ou rede ferroviária."
+				"O último marco aceita dois finais: Chaotic Core, depois de vencer o Chaos Guardian, ou Infinity Catalyst, pela indústria do Re:Avaritia."
+				"Os dois também pedem duas Ligas de Pressão, a Matriz Cósmica e um Farol Orbital. Comece pela Liga de Pressão se ainda não foi ao oceano."
+				"Terminada a campanha, o núcleo volta para a grade na receita dos Infinity Ingots. Os megaprojetos continuam opcionais."
 			]
 			icon: { id: "ascension:ascension_core" }
 			id: "2580194012337A11"
@@ -297,7 +297,7 @@
 			]
 			shape: "octagon"
 			size: 1.15d
-			subtitle: "Chaotic (Draconic) ou Infinity (Avaritia)"
+			subtitle: "Caos ou Infinito"
 			tasks: [
 				{
 					id: "24AA119A6AAD1E15"
@@ -305,18 +305,18 @@
 					type: "item"
 				}
 			]
-			title: "Era X · Duas Rotas para a Ascensão"
-			x: 2.4d
-			y: 3.8d
+			title: "Era X · Núcleo da Ascensão"
+			x: 14.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["2580194012337A11"]
+			dependencies: ["78A02FE011841788"]
 			description: [
-				"Como funciona: use o ProjectE para acelerar materiais básicos (madeira, pedra, metais comuns, carvão)."
-				"Limite saudável: componentes de era, minérios espaciais, DNA, moedas, boss drops e endgame ficam sem EMC."
-				"Dica: passe o mouse sobre o item no JEI para confirmar se ele possui valor de EMC."
+				"O ProjectE serve para cortar repetição de material comum. Componentes de era, metais espaciais, moedas, DNA e prêmios de chefe não têm valor de EMC."
+				"Faça um Alchemical Coal com a Philosopher's Stone e quatro carvões. É um bom primeiro uso da pedra e a base dos combustíveis alquímicos."
+				"Antes de montar uma linha, passe o cursor sobre o item: se a dica não mostra EMC, a mesa não o aceita. A pedra abre na Era IV e a Transmutation Table, na Era V."
 			]
-			icon: { id: "projecte:transmutation_table" }
+			icon: { id: "projecte:alchemical_coal" }
 			id: "3A80D3B448E7091A"
 			optional: true
 			rewards: [
@@ -327,24 +327,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "42 materiais permitidos · 93 exclusões"
+			subtitle: "EMC para o básico, fábrica para o resto"
 			tasks: [
 				{
 					id: "1FE9B6195EBB28D2"
-					item: { count: 1, id: "projecte:transmutation_table" }
+					item: { count: 1, id: "projecte:alchemical_coal" }
 					type: "item"
 				}
 			]
-			title: "Política ProjectE (Sem Bypass)"
-			x: 4.8d
-			y: 3.8d
+			title: "ProjectE sem Atalho Proibido"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["3A80D3B448E7091A"]
+			dependencies: ["78A02FE011841788"]
 			description: [
-				"O que fazer: use Nature's Compass / Explorer's Compass para achar biomas e estruturas específicas."
-				"Estruturas Ascension: use /locate structure ascension:field_lab (ou lunar_crashed_probe na Lua) se precisar testar."
-				"Próximo passo: escolha qualquer capítulo de engenharia, magia, espaço ou construção abaixo!"
+				"Nature's Compass procura biomas e Explorer's Compass procura estruturas. As duas mostram direção e distância e só enxergam a dimensão em que você está."
+				"Pesquise pelo nome ou pelo mod, escolha o destino e marque o ponto no mapa. Se a busca falhar, afaste-se algumas centenas de blocos e tente outra vez."
+				"Quase todo item raro tem segunda fonte. Confira a receita no JEI antes de repetir a mesma ruína pela quinta vez."
 			]
 			icon: { id: "naturescompass:naturescompass" }
 			id: "61033B1C8D9C98CD"
@@ -357,17 +357,17 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Alternativas se o RNG atrasar"
+			subtitle: "Biomas, ruínas e recursos raros"
 			tasks: [
 				{
 					id: "53787E256E1333FA"
-					title: "[Checklist manual] Sei usar bússolas, JEI (R/U) e Ponder (W) para aprender qualquer mod."
+					title: "Sei usar bússolas, JEI (R/U) e Ponder (W) para aprender qualquer mod."
 					type: "checkmark"
 				}
 			]
-			title: "Recuperação de Recursos Raros"
-			x: 7.2d
-			y: 3.8d
+			title: "Sem Sorte? Use a Bússola"
+			x: 2.0d
+			y: 6.0d
 		}
 	]
 	subtitle: ["Como escolher caminhos alternativos, evitar softlocks e planejar do início à Ascensão"]

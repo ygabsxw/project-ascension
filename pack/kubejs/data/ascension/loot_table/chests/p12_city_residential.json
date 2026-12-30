@@ -170,6 +170,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Comunicado geral"
+                  },
+                  "author": "Irene Valadão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-027 · Dia 120, Ano 61\\n\\nO Projeto Ascension mudou. Vocês têm direito de saber por quê, e de dizer não. As assembleias começam hoje, em todas as cidades.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Quem ficar terá casa, terra e ferramenta. Quem vier, venha de mãos vazias.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Arrumem a casa como quem espera visita.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-027"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

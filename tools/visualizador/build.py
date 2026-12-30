@@ -69,7 +69,7 @@ def item_from_blocks(blocks, size, ident, title, category):
 @lru_cache(maxsize=1)
 def item_mapping():
     p = ROOT / "dist/p19/items.json"
-    return json.loads(p.read_text()) if p.exists() else {}
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
 def describe(view, row, group):
@@ -78,7 +78,7 @@ def describe(view, row, group):
     key = row["id"].split(":")[-1]
     tag = ROOT / f"pack/kubejs/data/ascension/tags/worldgen/biome/has_structure/{key}.json"
     if tag.exists():
-        biomes = json.loads(tag.read_text())["values"]
+        biomes = [b if isinstance(b, str) else b["id"] for b in json.loads(tag.read_text(encoding="utf-8"))["values"]]
     def dimension(b):
         if b.startswith("adastraplanets:"):
             return b.split("_")[0]
@@ -105,7 +105,7 @@ def describe(view, row, group):
 
 
 def collect(only=None, composed=True, pieces=True, seed=1, compact=False):
-    manifest = json.loads((ROOT / "pack/structures/manifest.json").read_text())
+    manifest = json.loads((ROOT / "pack/structures/manifest.json").read_text(encoding="utf-8"))
     items = []
 
     def pack_view(view):
@@ -143,7 +143,7 @@ def collect(only=None, composed=True, pieces=True, seed=1, compact=False):
                                                f"{item['title']} · {t['location'].split(':')[1]}", "Peça ou variação"))
                     describe(items[-1],item,item["category"])
                     pack_view(items[-1])
-    records = {p.stem:json.loads(p.read_text()) for p in sorted((ROOT/"pack/structures/f19").glob("*.json"))}
+    records = {p.stem:json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT/"pack/structures/f19").glob("*.json"))}
     for key,row in records.items():
         plan = row["kind"]=="schematic"
         ident = ("ascension_" if plan else "ascension:")+key
@@ -171,7 +171,7 @@ def write(items, dest):
     for it in items:
         if "materials" not in it:
             describe(it,{},it["category"])
-    template = Path(__file__).with_name("template.html").read_text()
+    template = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
     dest.parent.mkdir(parents=True, exist_ok=True)
     # Defer decoding geometry until selection. A full atlas has millions of cells.
     data = json.dumps([it if isinstance(it["blocks"],str) else dict(it,blocks=json.dumps(it["blocks"],separators=(",",":"))) for it in items],
@@ -183,7 +183,7 @@ def write(items, dest):
     if missing:
         print("Cores de reserva:", ", ".join(missing[:40]), "..." if len(missing) > 40 else "")
     template = template.replace("/*TEXTURES*/", json.dumps(textures))
-    dest.write_text(template.replace("/*DATA*/", data.replace("<", "\\u003c")))
+    dest.write_text(template.replace("/*DATA*/", data.replace("<", "\\u003c")), encoding="utf-8", newline="\n")
     print(len(items), "construções em", dest)
 
 

@@ -1,0 +1,551 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ciencia_engenharia"
+	group: "13542239B7A252E7"
+	icon: { id: "create:stressometer" }
+	id: "1CF01722ECD23827"
+	order_index: 0
+	quest_links: [
+		{
+			id: "36A49E33367BA47B"
+			linked_quest: "1801DADFEF639B00"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 9.6d
+		}
+		{
+			id: "580A0885BA0C59D7"
+			linked_quest: "5FC2D89A835AF799"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 9.6d
+		}
+		{
+			id: "7A64B39BD883A2AA"
+			linked_quest: "65CB80AF754FDE3F"
+			shape: "hexagon"
+			size: 1.25d
+			x: 4.0d
+			y: 9.6d
+		}
+		{
+			id: "1283E69E66B79A12"
+			linked_quest: "3B72FFF4CB4D908B"
+			shape: "hexagon"
+			size: 1.25d
+			x: 6.0d
+			y: 9.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"Cada descoberta liga uma ideia de ciência a algo que você faz no jogo. Quase todas se completam sozinhas, inclusive com o que você já fez antes de chegar aqui."
+				"Nada deste arquivo libera máquina, minério ou era. O ganho é prático: schematics para copiar, programas Lua para usar e receitas alternativas para escolher."
+				"Comece pela área que interessa hoje. Mecânica e química combinam com o início; órbita e dobra só fazem sentido bem depois."
+			]
+			icon: { id: "create:stressometer" }
+			id: "7729AB7048C5CDC2"
+			optional: true
+			rewards: [
+				{
+					id: "17372C0D6247F969"
+					xp: 30
+					type: "xp"
+				}
+				{
+					id: "4C9864F16CE0855A"
+					item: { count: 1, id: "minecraft:writable_book" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Como usar estes capítulos"
+			tasks: [
+				{
+					id: "43045B7CA59FDF73"
+					title: "[Confirmação manual] Li como o arquivo funciona"
+					type: "checkmark"
+				}
+			]
+			title: "Arquivo de Descobertas"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7729AB7048C5CDC2"]
+			description: [
+				"Uma roda-d'água transforma água corrente em rotação. No Create, rotação tem duas medidas: velocidade, em RPM, e capacidade de esforço, em SU."
+				"Coloque a roda onde a água empurre as pás e ligue um eixo. A direção da água define o sentido do giro. Se nada girar, confira se a água corre em vez de ficar parada."
+				"Benefício: o schematic ascension_workshop_hall tem espaço livre para eixos, correias e a primeira linha."
+			]
+			icon: { id: "create:stressometer" }
+			id: "24D72696EEF987B3"
+			optional: true
+			rewards: [
+				{
+					id: "1FD54A6BB31E29F6"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "11453312788A82B2"
+					item: { count: 8, id: "create:shaft" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Torque com água"
+			tasks: [
+				{
+					id: "49A4C80AD334371C"
+					advancement: "create:water_wheel"
+					criterion: ""
+					title: "Gere torque com uma roda-d'água"
+					type: "advancement"
+				}
+			]
+			title: "Energia em Movimento"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["24D72696EEF987B3"]
+			description: [
+				"Medir evita a parada mais comum do Create: a rede pede mais esforço do que a fonte entrega e tudo trava ao mesmo tempo."
+				"Ponha um Stressometer e um Speedometer na mesma linha de eixos e olhe com os óculos do engenheiro. O primeiro mostra o esforço usado e o disponível; o segundo, a velocidade."
+				"Se travar, tire a última máquina que entrou. Aumentar a velocidade também aumenta o esforço pedido por cada máquina."
+			]
+			icon: { id: "create:speedometer" }
+			id: "367A27F7670763F2"
+			optional: true
+			rewards: [
+				{
+					id: "413C957EC335F95A"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "6FF163BFD83C0A3A"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "RPM e esforço"
+			tasks: [
+				{
+					id: "204B09603863F147"
+					advancement: "create:stressometer"
+					criterion: ""
+					title: "Leia o esforço com os óculos"
+					type: "advancement"
+				}
+				{
+					id: "7C9E98A67CE59265"
+					item: { count: 1, id: "create:speedometer" }
+					type: "item"
+				}
+			]
+			title: "Medir Antes de Crescer"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["367A27F7670763F2"]
+			description: [
+				"Máquinas diferentes pedem velocidades diferentes. Engrenagens dobram ou reduzem pela metade; o Rotation Speed Controller escolhe o valor exato."
+				"Encaixe uma engrenagem grande em cima dele, na horizontal, e ajuste o número na lateral. A mudança vale para tudo o que vier depois da engrenagem."
+				"Use para acelerar só a prensa ou o triturador, sem pagar esforço extra na fábrica inteira."
+			]
+			icon: { id: "create:stressometer" }
+			id: "2FDFE120910BA822"
+			optional: true
+			rewards: [
+				{
+					id: "1880A507E492B88B"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "58AFC46635FD81F4"
+					item: { count: 2, id: "create:large_cogwheel" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transmissão ajustável"
+			tasks: [
+				{
+					id: "6E953271764FCCDB"
+					advancement: "create:speed_controller"
+					criterion: ""
+					title: "Ajuste uma rede com o controlador"
+					type: "advancement"
+				}
+			]
+			title: "Velocidade sob Controle"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["367A27F7670763F2"]
+			description: [
+				"O motor a vapor usa três coisas ao mesmo tempo: água entrando, calor embaixo e tamanho de caldeira. A que faltar primeiro limita o nível."
+				"Encoste o motor num tanque com água corrente e queimadores acesos embaixo. Olhe a caldeira com os óculos para ver qual das três está segurando o resultado."
+				"É o passo natural quando rodas e moinhos já não bastam para trituradores e serras grandes."
+			]
+			icon: { id: "create:stressometer" }
+			id: "1FDA9F9A42FD9773"
+			optional: true
+			rewards: [
+				{
+					id: "4E0575001F2233E6"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2B2841D48639A43E"
+					item: { count: 32, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Motor a vapor"
+			tasks: [
+				{
+					id: "422F8EF25C36B6DF"
+					advancement: "create:steam_engine"
+					criterion: ""
+					title: "Gere torque com vapor"
+					type: "advancement"
+				}
+			]
+			title: "Calor que Vira Trabalho"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2FDFE120910BA822"]
+			description: [
+				"O Sequenced Gearshift executa uma lista de instruções a cada pulso de redstone: girar um ângulo, mover um pistão por certa distância, esperar e repetir."
+				"Com ele dá para abrir um portão, mover uma mesa de trabalho e voltar ao ponto exato. Se a peça parar fora do lugar, confira se nada mudou a velocidade no meio da sequência."
+				"Quando a lógica pedir condições e contas, passe para a área de computação."
+			]
+			icon: { id: "create:sequenced_gearshift" }
+			id: "76BDC507AFB778BC"
+			optional: true
+			rewards: [
+				{
+					id: "39BD405AFAA7FBF6"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "293DB51083B0A014"
+					item: { count: 24, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sequências sem computador"
+			tasks: [
+				{
+					id: "267D62725C21188B"
+					item: { count: 1, id: "create:sequenced_gearshift" }
+					type: "item"
+				}
+				{
+					id: "5B58ED96CDA24C70"
+					advancement: "create:clockwork_bearing"
+					criterion: ""
+					optional_task: true
+					title: "Monte uma estrutura em Clockwork Bearing"
+					type: "advancement"
+				}
+			]
+			title: "Movimento Programado"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["24D72696EEF987B3"]
+			description: [
+				"O Encased Fan muda de função conforme o bloco que fica no fluxo de ar: água lava, fogo defuma, lava derrete e fogo das almas transforma."
+				"Deixe os itens no chão, numa correia ou num depósito dentro do fluxo. O alcance cresce com a velocidade."
+				"É a forma mais barata de fazer várias coisas ao mesmo tempo. Uma esteira longa na frente de um ventilador rende mais do que várias fornalhas."
+			]
+			icon: { id: "create:stressometer" }
+			id: "503ADD7D4CC58CAA"
+			optional: true
+			rewards: [
+				{
+					id: "6DF4576B720EF875"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "334914AEE3174AAA"
+					item: { count: 8, id: "create:andesite_alloy" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "O mesmo ventilador, quatro usos"
+			tasks: [
+				{
+					id: "7CD6DB72171B6080"
+					advancement: "create:fan_processing"
+					criterion: ""
+					title: "Processe um material com ventilador"
+					type: "advancement"
+				}
+			]
+			title: "Processar com o Ar"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2FDFE120910BA822"]
+			description: [
+				"Peças complexas saem de uma linha que repete os mesmos passos. O Precision Mechanism passa várias voltas entre Deployers, até ficar pronto."
+				"Coloque os Deployers na ordem da receita sobre a mesma correia e faça o item voltar ao início. O resultado às vezes é sucata: separe a sobra com um filtro."
+				"Benefício: ascension_modular_factory traz um galpão com baias repetidas, bom para esse tipo de linha."
+			]
+			icon: { id: "create:stressometer" }
+			id: "2E694797FDFF8B11"
+			optional: true
+			rewards: [
+				{
+					id: "7860CFAD2DD5C260"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1E5707D3F65CCBA0"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Precisão por repetição"
+			tasks: [
+				{
+					id: "4CDC63FD7724267B"
+					advancement: "create:precision_mechanism"
+					criterion: ""
+					title: "Monte um Precision Mechanism"
+					type: "advancement"
+				}
+			]
+			title: "Montagem em Sequência"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E694797FDFF8B11"]
+			description: [
+				"Produzir sem parar enche baús. O Factory Gauge inverte a lógica: ele olha o estoque e só pede mais quando a quantidade cai abaixo do que você marcou."
+				"Ligue o medidor à rede de Stock Links, diga qual item vigiar e quais ingredientes enviar. Os pacotes saem sozinhos quando falta."
+				"Comece com um item simples. Se nada for pedido, confira se o endereço do pacote é igual ao da máquina que recebe."
+			]
+			icon: { id: "create:stressometer" }
+			id: "22954D2DDCB3D777"
+			optional: true
+			rewards: [
+				{
+					id: "429923FEC002B635"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "4BC48BFE5A78C965"
+					item: { count: 16, id: "create:cardboard" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Produção por demanda"
+			tasks: [
+				{
+					id: "52E05905EDE4710A"
+					advancement: "create:factory_gauge"
+					criterion: ""
+					title: "Dispare um pedido automático"
+					type: "advancement"
+				}
+			]
+			title: "A Fábrica que se Repõe"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7729AB7048C5CDC2"]
+			description: [
+				"Energia elétrica anda por fios e só vai até onde há ligação. No Immersive Engineering, cada fio tem alcance, perda e um limite de carga."
+				"Prenda um conector no gerador, outro na máquina e ligue os dois com o rolo de fio. Baixa tensão serve para perto; longas distâncias pedem tensão maior e transformador."
+				"Fio com carga acima do limite queima. Fio exposto na altura da cabeça dá choque: passe por cima do caminho."
+			]
+			icon: { id: "create:stressometer" }
+			id: "7F935B0510311208"
+			optional: true
+			rewards: [
+				{
+					id: "7FEA739F8D002254"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "63C501F4440FA02E"
+					item: { count: 16, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Do gerador ao fio"
+			tasks: [
+				{
+					id: "1A11EF9287F53BBE"
+					advancement: "immersiveengineering:main/connect_wire"
+					criterion: ""
+					title: "Ligue um fio entre dois conectores"
+					type: "advancement"
+				}
+			]
+			title: "Corrente Elétrica"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7F935B0510311208"]
+			description: [
+				"Gerar 100 e gastar 120 parece funcionar até a bateria acabar. Medir o fluxo mostra o problema antes do apagão."
+				"O Energy Meter entra no meio do cabo e mostra quanto passa. O multímetro do engenheiro lê conectores e baterias na mão."
+				"Meça a linha principal com tudo ligado. Se o consumo passar da geração, corte máquinas ociosas ou some outra fonte."
+			]
+			icon: { id: "energymeter:meter" }
+			id: "26B71010613E90D8"
+			optional: true
+			rewards: [
+				{
+					id: "56ACB6278A80F75B"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "47CEB5D4A6514B31"
+					item: { count: 8, id: "minecraft:redstone_torch" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Medir FE"
+			tasks: [
+				{
+					id: "28CCFF32462239B9"
+					item: { count: 1, id: "energymeter:meter" }
+					type: "item"
+				}
+				{
+					id: "403D648FB8A0967E"
+					item: { count: 1, id: "immersiveengineering:voltmeter" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Quanto Passa por Aqui?"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"26B71010613E90D8"
+				"411AE6FFA7EE029E"
+			]
+			description: [
+				"Fonte solar, eólica ou de turbina varia. Um banco grande de energia absorve a sobra e segura a base quando a fonte cai."
+				"A matriz do Mekanism separa duas funções: as células definem quanto cabe e os provedores definem a vazão. A carcaça fecha a caixa e a porta liga os cabos."
+				"Só carga, sem provedor suficiente, vira gargalo. Monte pequena e cresça trocando o interior."
+			]
+			icon: { id: "mekanism:basic_induction_cell" }
+			id: "30DC4E42BCF75CBE"
+			optional: true
+			rewards: [
+				{
+					id: "6CC4BD3CE5C20251"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "55E187BCDBB43F6D"
+					item: { count: 16, id: "minecraft:lapis_lazuli" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Matriz de indução"
+			tasks: [
+				{
+					id: "201FF902A57054C4"
+					item: { count: 1, id: "mekanism:basic_induction_cell" }
+					type: "item"
+				}
+				{
+					id: "2FE1B1ADA745F8B4"
+					item: { count: 1, id: "mekanism:basic_induction_provider" }
+					type: "item"
+				}
+				{
+					id: "60285A3C8A66F1C9"
+					item: { count: 1, id: "mekanism:induction_port" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Guardar para Depois"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["26B71010613E90D8"]
+			description: [
+				"Uma rede bem feita separa geração, armazenamento e consumo. Assim uma falha na oficina não derruba o suporte de vida nem o reator."
+				"Dê uma chave para cada setor e deixe os essenciais por último no corte. Um cabo só para tudo é simples, mas não deixa isolar um defeito."
+				"Benefício: ascension_power_substation traz pátio, barramento e baias livres. Escolha você os cabos e transformadores."
+			]
+			icon: { id: "create:stressometer" }
+			id: "6C4E99328C3B9771"
+			optional: true
+			rewards: [
+				{
+					id: "3CBCD364B1EAE690"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "221E913B4560F832"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Separar para proteger"
+			tasks: [
+				{
+					id: "203D727FF73C63B0"
+					title: "[Confirmação manual] Separei minha rede em pelo menos dois setores com corte próprio"
+					type: "checkmark"
+				}
+			]
+			title: "Projeto de Rede Elétrica"
+			x: 6.0d
+			y: 7.5d
+		}
+	]
+	subtitle: ["Mecânica, eletricidade e automação"]
+	title: "Descobertas · Engenharia e Energia"
+}

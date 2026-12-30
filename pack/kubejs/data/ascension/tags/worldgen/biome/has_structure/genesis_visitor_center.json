@@ -10,8 +10,29 @@
     "regions_unexplored:eucalyptus_forest",
     "regions_unexplored:bamboo_forest",
     "regions_unexplored:baobab_savanna",
-    "biomesoplenty:tropics",
-    "biomesoplenty:rainforest",
-    "regions_unexplored:sparse_rainforest"
+    {
+      "id": "biomesoplenty:lush_savanna",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:scrubland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:dryland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:tropics",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:rainforest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:sparse_rainforest",
+      "required": false
+    }
   ]
 }

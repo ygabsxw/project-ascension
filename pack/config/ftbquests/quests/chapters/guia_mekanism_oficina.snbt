@@ -1,0 +1,1008 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_mekanism_oficina"
+	group: "113CF6BCDD285672"
+	icon: { id: "mekanism:configurator" }
+	id: "4532A23E39C76E2F"
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["44ACE00F3F1B3BE4"]
+			description: [
+				"Ósmio é o metal que define o ritmo do Mekanism. Ele entra nos circuitos básicos, na bomba, nas melhorias de velocidade e em várias armaduras. Traga uma boa quantidade na primeira viagem."
+				"Estanho faz bronze, e chumbo faz proteção contra radiação. Muitos mods do pack usam os mesmos lingotes, então não precisa separar por mod."
+				"Minério bruto rende mais na máquina que na fornalha. Se ainda não tem energia, funda só o necessário para a primeira máquina e guarde o resto."
+			]
+			icon: { id: "mekanism:raw_osmium" }
+			id: "5AAC8E6F9E6602EF"
+			optional: true
+			rewards: [
+				{
+					id: "11EC99869C547301"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "2F9D35A7CC583EB4"
+					item: { count: 32, id: "minecraft:torch" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Ósmio, estanho e chumbo"
+			tasks: [
+				{
+					id: "2A1EF2DBCDAA91B4"
+					item: { count: 1, id: "mekanism:raw_osmium" }
+					count: 32L
+					type: "item"
+				}
+			]
+			title: "Os Metais do Mekanism"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5A26CA8EB749AB59"]
+			description: [
+				"Aço sai do Metallurgic Infuser em duas etapas. O lingote de ferro recebe carbono e vira ferro enriquecido; ele recebe carbono de novo e vira pó de aço. O pó vai para a fornalha."
+				"Cada etapa gasta 10 de carbono. Um pó de carvão rende 10, carvão vegetal rende 20, e a versão enriquecida rende 80. Enriquecer o carvão antes economiza muito."
+				"Outros mods também fazem aço, em forno próprio. Use o que você já tem; o lingote é o mesmo nas receitas."
+			]
+			icon: { id: "mekanism:enriched_iron" }
+			id: "38C6222F3D0100F3"
+			optional: true
+			rewards: [
+				{
+					id: "501BB9370806AC29"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "35F735D8C309833D"
+					item: { count: 16, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Duas passagens de carvão"
+			tasks: [
+				{
+					id: "75E02BE9256CF1AA"
+					item: { count: 1, id: "mekanism:enriched_iron" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "3CED811BCF7A761F"
+					item: { count: 1, id: "mekanism:dust_steel" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Aço na Infusão"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7592C9467A2E78BB"]
+			description: [
+				"A melhoria de velocidade faz a máquina trabalhar mais rápido e gastar bem mais. A de energia reduz esse gasto e aumenta a reserva interna. Instale quantidades parecidas das duas."
+				"Elas entram por um espaço próprio na aba de melhorias. Dá para tirar depois, sem perder."
+				"Existe também a melhoria química, que economiza gás, e a de abafamento, que diminui o barulho. A de abafamento é a que mais agrada quem mora ao lado da fábrica."
+			]
+			icon: { id: "mekanism:upgrade_speed" }
+			id: "5F7FC454D4BE2C6E"
+			optional: true
+			rewards: [
+				{
+					id: "5D0E05E68A77CBCB"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "4CD2B47BBFCE1F64"
+					item: { count: 4, id: "mekanism:alloy_infused" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Melhorias em pares"
+			tasks: [
+				{
+					id: "2766C8EB7E35CFC0"
+					item: { count: 1, id: "mekanism:upgrade_speed" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "4D0F8282D8D88808"
+					item: { count: 1, id: "mekanism:upgrade_energy" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Velocidade com Energia"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"483228316C401146"
+				"5A26CA8EB749AB59"
+			]
+			description: [
+				"O cubo guarda energia entre o gerador e as máquinas. Quebre e carregue: ele mantém a carga. Assim ele também abastece um acampamento por um dia."
+				"Os lados vêm configuráveis. Uma face recebe e outra entrega; se o cubo enche e nada liga, a saída está fechada."
+				"Dentro da tela há espaço para carregar ferramentas. Subir de Basic para Advanced aumenta a reserva e a velocidade de entrega."
+			]
+			icon: { id: "mekanism:energy_tablet" }
+			id: "7AC42D93432B3286"
+			optional: true
+			rewards: [
+				{
+					id: "57D3D1962379CD09"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "23C090BC3F579B67"
+					item: { count: 16, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "A bateria que você leva na mão"
+			tasks: [
+				{
+					id: "2D699F540A063B84"
+					item: { count: 1, id: "mekanism:energy_tablet" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "165C13ED8BED93C4"
+					item: { count: 1, id: "mekanism:basic_energy_cube" }
+					type: "item"
+				}
+			]
+			title: "Energy Cube"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["5A26CA8EB749AB59"]
+			description: [
+				"Ajuste uma máquina do jeito certo e copie com o Configuration Card: agache e clique nela. Depois clique nas outras, e lados, saída automática e filtros vão junto."
+				"Vale para máquinas do mesmo tipo e para muitas parecidas. Em uma sala de fábricas, isso poupa meia hora de cliques."
+				"Refaça a cópia quando mudar a primeira. O cartão guarda uma foto, não um vínculo."
+			]
+			icon: { id: "mekanism:configuration_card" }
+			id: "2A36C0714D21A3EF"
+			optional: true
+			rewards: [
+				{
+					id: "3CD10A786206413D"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "28AFB86D5879A687"
+					item: { count: 2, id: "mekanism:basic_control_circuit" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Um cartão para vinte máquinas"
+			tasks: [
+				{
+					id: "7FF9EB8067AA89D8"
+					item: { count: 1, id: "mekanism:configuration_card" }
+					type: "item"
+				}
+				{
+					id: "235ECCE017BD4426"
+					advancement: "mekanism:configuration_copying"
+					criterion: ""
+					optional_task: true
+					title: "Copie uma configuração para outra máquina"
+					type: "advancement"
+				}
+			]
+			title: "Copiar Configuração"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["5A26CA8EB749AB59"]
+			description: [
+				"Um Bin guarda um único tipo de item em grande quantidade. Clique para colocar a pilha e bata para tirar. Ele mantém o conteúdo quando você o quebra."
+				"Funciona bem na saída de uma máquina: o que enche o Bin não ocupa baú. Uma linha deles mostra o estoque sem abrir tela nenhuma."
+				"Esvazie antes de mudar o item. Se um resto ficou dentro, nada diferente entra."
+			]
+			icon: { id: "mekanism:basic_bin" }
+			id: "77D7BA438343ADDF"
+			optional: true
+			rewards: [
+				{
+					id: "176CDDC80ECF50C1"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "47E6C03225E6203D"
+					item: { count: 8, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Muito de um item só"
+			tasks: [
+				{
+					id: "2EE681D995788933"
+					item: { count: 1, id: "mekanism:basic_bin" }
+					count: 3L
+					type: "item"
+				}
+				{
+					id: "4F1EB773C6A43DB2"
+					advancement: "mekanism:simple_mass_storage"
+					criterion: ""
+					optional_task: true
+					title: "Guarde itens em um Bin"
+					type: "advancement"
+				}
+			]
+			title: "Bins"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["5A26CA8EB749AB59"]
+			description: [
+				"O Basic Fluid Tank guarda líquido no lugar e na mão. Quebre cheio, leve e coloque de novo. Ele também tem um modo de balde: com ele ligado, clique para encher ou despejar."
+				"Dois tanques empilhados se comportam como uma coluna. Para gás existe o Chemical Tank, que funciona do mesmo modo."
+				"Marque o que há dentro com uma placa ou deixe sempre no mesmo lugar. Tanque de lava confundido com o de água custa caro."
+			]
+			icon: { id: "mekanism:basic_fluid_tank" }
+			id: "767D28105432633A"
+			optional: true
+			rewards: [
+				{
+					id: "6E958AB4F91B1755"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "7B817CCF7F637EAA"
+					item: { count: 2, id: "minecraft:bucket" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Um balde bem maior"
+			tasks: [
+				{
+					id: "6AFB9A9BF3B565EB"
+					item: { count: 1, id: "mekanism:basic_fluid_tank" }
+					type: "item"
+				}
+			]
+			title: "Tanque Portátil"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"411AE6FFA7EE029E"
+				"5A26CA8EB749AB59"
+			]
+			description: [
+				"A Electric Pump puxa qualquer fluido que esteja embaixo dela. Coloque sobre o lago, dê energia e ligue um tubo na saída."
+				"Com a melhoria de filtro, ela tira água pesada da água comum. É dela que sai o deutério da fusão, mais tarde."
+				"Bombear lava do Nether por tanque é um bom combustível para geradores de calor. Longe da base, use um Energy Cube para alimentar."
+			]
+			icon: { id: "mekanism:electric_pump" }
+			id: "1DBA8C3A2B92A882"
+			optional: true
+			rewards: [
+				{
+					id: "2884A3C2B40B0B17"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "6C4CAB657B55CDAC"
+					item: { count: 8, id: "mekanism:basic_mechanical_pipe" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Água, lava e água pesada"
+			tasks: [
+				{
+					id: "799132B65E2F0300"
+					item: { count: 1, id: "mekanism:electric_pump" }
+					type: "item"
+				}
+				{
+					id: "2ED8A8551A357751"
+					item: { count: 1, id: "mekanism:upgrade_filter" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Bomba Elétrica"
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["38C6222F3D0100F3"]
+			description: [
+				"Esta máquina é uma bancada que sabe repetir. Monte a receita, grave em uma Crafting Formula e deixe os ingredientes entrarem por tubo."
+				"Ela trabalha uma receita por vez, então serve para peças que você usa sempre: circuito básico, tocha, trilho."
+				"A receita dela pede um Crafter. Se a sua rede digital já fabrica, você pode pular; sem rede, ela resolve cedo."
+			]
+			icon: { id: "mekanism:formulaic_assemblicator" }
+			id: "29D30A3DCC6255A4"
+			optional: true
+			rewards: [
+				{
+					id: "112F0847E922DEE5"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "33F3C2771F5A29D2"
+					item: { count: 1, id: "minecraft:crafter" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Formulaic Assemblicator"
+			tasks: [
+				{
+					id: "1759A6962105A374"
+					item: { count: 1, id: "mekanism:formulaic_assemblicator" }
+					type: "item"
+				}
+				{
+					id: "62E0235D7B8253F3"
+					item: { count: 1, id: "mekanism:crafting_formula" }
+					type: "item"
+				}
+			]
+			title: "Fabricar por Fórmula"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["38C6222F3D0100F3"]
+			description: [
+				"A Precision Sawmill tira seis tábuas de cada tronco, contra quatro na bancada, e ainda solta serragem. Ela também desmonta barcos, portas e cercas em madeira."
+				"Serragem vira papelão e outras peças simples. Quem constrói em madeira paga a máquina em poucas pilhas."
+				"Ligue na saída de uma fazenda de árvores. Se você só precisa de carvão vegetal, mande o tronco direto para o forno."
+			]
+			icon: { id: "mekanism:precision_sawmill" }
+			id: "3329ED871B54C145"
+			optional: true
+			rewards: [
+				{
+					id: "528227270EE7D4C7"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "1D473B4E83F5ACC1"
+					item: { count: 32, id: "minecraft:oak_log" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Seis tábuas por tronco"
+			tasks: [
+				{
+					id: "43A92E00D7963EE6"
+					item: { count: 1, id: "mekanism:precision_sawmill" }
+					type: "item"
+				}
+				{
+					id: "119173C9DCE219CD"
+					item: { count: 1, id: "mekanism:sawdust" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Serraria de Precisão"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3329ED871B54C145"]
+			description: [
+				"Quatro serragens fazem uma caixa. Clique com ela em um bloco, e o bloco inteiro vai para dentro, com o conteúdo. Coloque a caixa em outro lugar e abra."
+				"Serve para mudar baú cheio, máquina configurada e muito mais. Alguns blocos são proibidos por segurança, e a caixa avisa não funcionando."
+				"Teste em um baú comum primeiro. Não use em estruturas montadas, como reatores: elas desmontam."
+			]
+			icon: { id: "mekanism:cardboard_box" }
+			id: "397FED2A6728E44C"
+			optional: true
+			rewards: [
+				{
+					id: "6126DDE38159FDB2"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "26D8CF38DC958B33"
+					item: { count: 8, id: "minecraft:paper" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cardboard Box"
+			tasks: [
+				{
+					id: "178F853732E67A94"
+					item: { count: 1, id: "mekanism:cardboard_box" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "3A7DBFF9F18295D5"
+					advancement: "mekanism:moving_blocks"
+					criterion: ""
+					optional_task: true
+					title: "Mova um bloco com a caixa"
+					type: "advancement"
+				}
+			]
+			title: "Mudança em Caixa"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"51C3F3DE2A9C2DE7"
+				"38C6222F3D0100F3"
+			]
+			description: [
+				"O jetpack do Mekanism queima hidrogênio. Encha no Chemical Tank ou em qualquer máquina com espaço para tanque. O medidor aparece na tela."
+				"Troque o modo com a tecla de modo do mod: normal, pairar e desligado. Pairar é o que salva em obras altas."
+				"Existe a versão com placa de armadura. Sem combustível ele não segura a queda, então leve algo para amortecer."
+			]
+			icon: { id: "mekanism:jetpack" }
+			id: "518DEF2A6C62FF7A"
+			optional: true
+			rewards: [
+				{
+					id: "1DBFF1F68CFB0910"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "456282A3DC70DA22"
+					item: { count: 4, id: "minecraft:feather" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Voo com hidrogênio"
+			tasks: [
+				{
+					id: "5CE10C102A6D4B00"
+					item: { count: 1, id: "mekanism:jetpack" }
+					type: "item"
+				}
+				{
+					id: "2D6F5BDE71FBF6DB"
+					advancement: "mekanism:hydrogen_powered_flight"
+					criterion: ""
+					optional_task: true
+					title: "Voe com hidrogênio"
+					type: "advancement"
+				}
+			]
+			title: "Jetpack"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["7AC42D93432B3286"]
+			description: [
+				"Free Runners são botas elétricas. Elas gastam carga para anular a queda e fazem você subir degraus de um bloco sem pular."
+				"A máscara e o Scuba Tank dão ar debaixo d’água. O tanque leva oxigênio, o mesmo gás que sobra do separador."
+				"São baratos perto do que evitam. Carregue as botas junto com as ferramentas, no cubo de energia."
+			]
+			icon: { id: "mekanism:free_runners" }
+			id: "525912D5BF6F9360"
+			optional: true
+			rewards: [
+				{
+					id: "730ADE544CFDBE33"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "325CAFC088A09EE1"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Free Runners e máscara de mergulho"
+			tasks: [
+				{
+					id: "759ED136D8F21F30"
+					item: { count: 1, id: "mekanism:free_runners" }
+					type: "item"
+				}
+				{
+					id: "4835F4EE8AC56543"
+					item: { count: 1, id: "mekanism:scuba_mask" }
+					type: "item"
+				}
+				{
+					id: "10575B4366C2D53D"
+					item: { count: 1, id: "mekanism:scuba_tank" }
+					type: "item"
+				}
+			]
+			title: "Pés e Pulmões"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["3B02C9AB0888DF9A"]
+			description: [
+				"Obsidiana moída vira quatro pós. Cada pó recebe 10 de infusão de diamante e vira obsidiana refinada em pó. O Osmium Compressor transforma o pó em lingote."
+				"O pó enriquecido também é a infusão da Atomic Alloy e dos circuitos Ultimate. Por isso a obsidiana some rápido: faça uma fonte automática."
+				"O compressor aceita ósmio pelo espaço de químico. Pó de glowstone na mesma máquina vira lingote de glowstone refinada."
+			]
+			icon: { id: "mekanism:osmium_compressor" }
+			id: "41F4BD8831A6911E"
+			optional: true
+			rewards: [
+				{
+					id: "249F0F43303399B3"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "40FD9A6C3503CD7E"
+					item: { count: 16, id: "minecraft:obsidian" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O material das ligas atômicas"
+			tasks: [
+				{
+					id: "5374E6B805577D8F"
+					item: { count: 1, id: "mekanism:osmium_compressor" }
+					type: "item"
+				}
+				{
+					id: "778AAAD93AD0BD15"
+					item: { count: 1, id: "mekanism:ingot_refined_obsidian" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Obsidiana Refinada"
+			x: 0.0d
+			y: 21.0d
+		}
+		{
+			dependencies: ["41F4BD8831A6911E"]
+			description: [
+				"Reinforced Alloy recebe 40 de obsidiana refinada e vira Atomic Alloy. Ela aparece no Robit, nos núcleos de teleporte e em peças da Era VII."
+				"O circuito Ultimate usa 240 dessa mesma infusão sobre um circuito Elite. Reserve obsidiana enriquecida, que rende oito vezes mais."
+				"Faça oito de cada vez. Se a máquina parar no meio, veja se a infusão certa está carregada."
+			]
+			icon: { id: "mekanism:alloy_atomic" }
+			id: "5DFE4C634EF5232E"
+			optional: true
+			rewards: [
+				{
+					id: "777AACD87696E69D"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "20B288C913054F8D"
+					item: { count: 4, id: "minecraft:diamond" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "O degrau mais caro da liga"
+			tasks: [
+				{
+					id: "640748435B7FCEB5"
+					item: { count: 1, id: "mekanism:alloy_atomic" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Atomic Alloy"
+			x: 2.0d
+			y: 21.0d
+		}
+		{
+			dependencies: ["5DFE4C634EF5232E"]
+			description: [
+				"O Atomic Disassembler cava pedra, terra e madeira e também serve de arma. Ele usa energia em vez de se gastar."
+				"A tecla de modo muda a velocidade. O modo mais lento economiza, e o de veio quebra o grupo inteiro de minério ligado."
+				"Com a bateria vazia ele quase não cava. Leve um Energy Tablet no bolso para uma recarga de emergência."
+			]
+			icon: { id: "mekanism:atomic_disassembler" }
+			id: "4F05027217EBEF25"
+			optional: true
+			rewards: [
+				{
+					id: "640804701F188CF6"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "200FAB5CDD0A07C2"
+					item: { count: 1, id: "mekanism:energy_tablet" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma ferramenta para tudo"
+			tasks: [
+				{
+					id: "79D6477EBB8369D3"
+					item: { count: 1, id: "mekanism:atomic_disassembler" }
+					type: "item"
+				}
+			]
+			title: "Atomic Disassembler"
+			x: 4.0d
+			y: 21.0d
+		}
+		{
+			dependencies: ["5DFE4C634EF5232E"]
+			description: [
+				"Monte uma moldura de Teleporter Frame com o Teleporter na base e escolha uma frequência. Outra moldura na mesma frequência é o destino. A distância muda só o gasto."
+				"A moldura pede lingotes de obsidiana e glowstone refinadas, e o centro pede um Teleportation Core. A versão portátil leva você até qualquer portal da lista."
+				"Deixe energia nos dois lados. Sem carga na volta, você precisa ir a pé."
+			]
+			icon: { id: "mekanism:teleporter" }
+			id: "351BAA39A53EE72F"
+			optional: true
+			rewards: [
+				{
+					id: "61F915AF00AAC582"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "63CC61981E385C45"
+					item: { count: 4, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um portal entre bases"
+			tasks: [
+				{
+					id: "2B9FFA5808BDF3F6"
+					item: { count: 1, id: "mekanism:teleporter" }
+					type: "item"
+				}
+				{
+					id: "3130AFB1633D5A04"
+					item: { count: 1, id: "mekanism:teleporter_frame" }
+					count: 9L
+					type: "item"
+				}
+				{
+					id: "29AE26391E23FD7B"
+					advancement: "mekanism:teleporter"
+					criterion: ""
+					optional_task: true
+					title: "Atravesse um teleporte"
+					type: "advancement"
+				}
+			]
+			title: "Teleporte do Mekanism"
+			x: 4.0d
+			y: 22.5d
+		}
+		{
+			dependencies: ["7AC42D93432B3286"]
+			description: [
+				"Quatro geradores solares viram um grande. Ele ocupa mais espaço no alto, precisa de céu livre e só trabalha de dia."
+				"O solar rende pouco no início, mas não consome nada. Combine com vento: um cobre a hora fraca do outro."
+				"Em base espacial ou deserto, ele é o primeiro gerador a levar. Coloque a bateria antes de ligar as máquinas noturnas."
+			]
+			icon: { id: "mekanismgenerators:advanced_solar_generator" }
+			id: "69B5456EB55815F8"
+			optional: true
+			rewards: [
+				{
+					id: "538A2CB935C642A0"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "56D79D2FDF1CCF8B"
+					item: { count: 16, id: "minecraft:glass" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Advanced Solar Generator"
+			tasks: [
+				{
+					id: "55D78B375885F666"
+					item: { count: 1, id: "mekanismgenerators:advanced_solar_generator" }
+					type: "item"
+				}
+			]
+			title: "Quatro Painéis em Um"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5A26CA8EB749AB59"]
+			description: [
+				"O Personal Chest tem 54 espaços e abre também pela mão, sem colocar no chão. Ele é uma mochila simples no meio de uma viagem."
+				"Quase toda máquina do Mekanism tem um cadeado na tela: pública, confiável ou privada. Em servidor, escolha confiável e adicione sua equipe."
+				"O Security Desk reúne essas permissões em um só lugar. Ele pede um circuito Elite, então fica para depois."
+			]
+			icon: { id: "mekanism:personal_chest" }
+			id: "4FA8A1C7CA23907F"
+			optional: true
+			rewards: [
+				{
+					id: "48A7175DD42E62F3"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "21B9F99211F416AD"
+					item: { count: 4, id: "minecraft:chest" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "54 espaços só seus"
+			tasks: [
+				{
+					id: "2C2EC372A67FF59B"
+					item: { count: 1, id: "mekanism:personal_chest" }
+					type: "item"
+				}
+				{
+					id: "3814D50EAEE04372"
+					item: { count: 1, id: "mekanism:security_desk" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Baú Pessoal"
+			x: 0.0d
+			y: 25.5d
+		}
+		{
+			dependencies: ["7AC42D93432B3286"]
+			description: [
+				"O Seismic Vibrator faz o chão tremer. Com ele ligado, clique com o Seismic Reader no chão do mesmo chunk e veja as camadas de blocos até o fundo."
+				"É ótimo para decidir onde abrir uma mina ou achar uma caverna. Ele mostra uma coluna por vez; ande e repita."
+				"O leitor gasta a própria carga. Leve carregado e não esqueça de tirar o vibrador da obra."
+			]
+			icon: { id: "mekanism:seismic_vibrator" }
+			id: "4FAE387F07879440"
+			optional: true
+			rewards: [
+				{
+					id: "4B924BD24F266319"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "49F07CA3EF093ED1"
+					item: { count: 2, id: "minecraft:map" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Seismic Vibrator"
+			tasks: [
+				{
+					id: "168CE8D08DD79C5D"
+					item: { count: 1, id: "mekanism:seismic_vibrator" }
+					type: "item"
+				}
+				{
+					id: "6D9EDD5F65BEE37C"
+					item: { count: 1, id: "mekanism:seismic_reader" }
+					type: "item"
+				}
+				{
+					id: "7E27621E4BDEBA4F"
+					advancement: "mekanism:seismic_vibrations"
+					criterion: ""
+					optional_task: true
+					title: "Leia o subsolo com o leitor"
+					type: "advancement"
+				}
+			]
+			title: "Ver o Subsolo"
+			x: 2.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["38C6222F3D0100F3"]
+			description: [
+				"O Nutritional Liquifier transforma comida em pasta. O cantil guarda a pasta, e você bebe quando tem fome. Comida ruim também serve, sem o efeito ruim."
+				"Use a sobra da fazenda: batata venenosa, carne podre e pão velho. A pasta também abastece um módulo da MekaSuit."
+				"Encha o cantil no próprio aparelho antes de uma viagem espacial."
+			]
+			icon: { id: "mekanism:nutritional_liquifier" }
+			id: "5E775E9010E9136C"
+			optional: true
+			rewards: [
+				{
+					id: "2A9BA3E0B6EEA637"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "7EB3567B227EA14A"
+					item: { count: 16, id: "minecraft:bread" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma refeição que não ocupa espaço"
+			tasks: [
+				{
+					id: "7D30DAE730DB92CE"
+					item: { count: 1, id: "mekanism:nutritional_liquifier" }
+					type: "item"
+				}
+				{
+					id: "25334B78B417E792"
+					item: { count: 1, id: "mekanism:canteen" }
+					type: "item"
+				}
+			]
+			title: "Comida em Pasta"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["38C6222F3D0100F3"]
+			description: [
+				"O paxel junta três ferramentas do mesmo metal em uma. Ele abre dois espaços na barra e gasta uma durabilidade só."
+				"O de aço é um bom começo. Os de obsidiana refinada e de ósmio são mais fortes, e todos aceitam encantamentos de picareta."
+				"Encante o paxel, não as peças: a união não guarda os encantamentos das três ferramentas."
+			]
+			icon: { id: "mekanismtools:steel_paxel" }
+			id: "5E206507CFFA371E"
+			optional: true
+			rewards: [
+				{
+					id: "2BB0ABEFF09A94FE"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "37C257AC949DDDF6"
+					item: { count: 4, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Picareta, machado e pá juntos"
+			tasks: [
+				{
+					id: "3235C1ABA3D803F7"
+					item: { count: 1, id: "mekanismtools:steel_paxel" }
+					type: "item"
+				}
+			]
+			title: "Paxel"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["41F4BD8831A6911E"]
+			description: [
+				"A armadura de obsidiana refinada protege mais que a de netherita e serve até a MekaSuit chegar. Ela gasta muitos lingotes, então comece pelo peitoral."
+				"A de glowstone refinada brilha e acalma os piglins, como a de ouro. Uma peça já basta para passear no Nether."
+				"As duas usam bancada comum. Coloque Remendo assim que puder, porque reparar sai caro."
+			]
+			icon: { id: "mekanismtools:refined_obsidian_chestplate" }
+			id: "7DC3A12B6EBF7D51"
+			optional: true
+			rewards: [
+				{
+					id: "4F8D557660158C08"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "1506E4366D9045AB"
+					item: { count: 2, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Obsidiana para lutar, glowstone para o Nether"
+			tasks: [
+				{
+					id: "2755CF908C726B77"
+					item: { count: 1, id: "mekanismtools:refined_obsidian_chestplate" }
+					type: "item"
+				}
+				{
+					id: "4277F0ADF8ED76BA"
+					item: { count: 1, id: "mekanismtools:refined_glowstone_boots" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Armadura Refinada"
+			x: 2.0d
+			y: 24.0d
+		}
+		{
+			dependencies: ["5A26CA8EB749AB59"]
+			description: [
+				"O Walkie-Talkie leva sua voz a quem está no mesmo canal. Escolha o canal com o aparelho na mão e segure o botão de usar para falar."
+				"O mesmo mod traz balões, plásticos coloridos e painéis que brilham sem gastar energia. São bons para sinalizar corredor e pista de pouso."
+				"Os plásticos nascem do HDPE. Deixe a decoração para depois da primeira linha de plástico."
+			]
+			icon: { id: "mekanismadditions:walkie_talkie" }
+			id: "60A09CF9C71143B3"
+			optional: true
+			rewards: [
+				{
+					id: "563F6607B92EC468"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "108A137E41491BC2"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Mekanism Additions"
+			tasks: [
+				{
+					id: "7F7CCE938C60D5CA"
+					item: { count: 1, id: "mekanismadditions:walkie_talkie" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Rádio de Bolso"
+			x: 0.0d
+			y: 27.0d
+		}
+	]
+	subtitle: ["Metais, energia portátil, ferramentas e utilidades do dia a dia"]
+	title: "Mekanism: oficina e equipamento"
+}

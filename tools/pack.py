@@ -248,7 +248,7 @@ def download(artifact, path):
     if path.exists() or path.is_symlink():
         verify_file(artifact, path)
         return
-    request = Request(artifact["url"], headers={"User-Agent": "Project-Ascension/0.8.0 (local pack)"})
+    request = Request(artifact["url"], headers={"User-Agent": "Project-Ascension/0.9.0 (local pack)"})
     stream = NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False)
     temporary = Path(stream.name)
     try:

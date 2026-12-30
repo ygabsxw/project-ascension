@@ -28,3 +28,18 @@ Não usar nomes/IDs acima como registro real sem implementar. Quantidades inicia
 
 ## Verificação
 Gerar índice de ingresso/saída de receitas, ausência de referências inválidas, ciclos e duplicações, rotas alternativas reais e recipe viewer. Testar recipes prioritárias nas máquinas, não apenas craft grid; mudanças de tags/EMC reavaliadas após reload/restart. Testar crafting automatizado e não usar bypass por máquina externa. Incluir relatório de mudanças e rationale por categoria.
+
+## Fase 18 — receitas novas
+Nenhuma receita nativa foi removida. As sete rotas são alternativas, sem catalisador e sem ganho sobre a rota nativa.
+
+| ID | Entrada → saída | Script |
+|---|---|---|
+| `ascension:p18_hdpe_from_ethylene` | etileno (TFMG), oxigênio e Substrate → HDPE Pellet | `05_ascension_phase18_petroleum.js` |
+| `ascension:p18_mi_rubber_from_petroleum` | borracha TFMG → folha de borracha MI | `05_ascension_phase18_petroleum.js` |
+| `ascension:p18_electron_tube_silicon` | vidro, silício, redstone e chapa de ferro → 2 Electron Tubes | `06_ascension_phase18_research.js` |
+| `ascension:p18_peripheral_casing_polymer` | aço, chapa de plástico e circuito básico do Mekanism → 2 Peripheral Casings | `06_ascension_phase18_research.js` |
+| `ascension:p18_storage_disc_batch` | ferro, chapa de plástico e circuito do Jurassic Reborn → 4 Storage Discs | `06_ascension_phase18_research.js` |
+| `ascension:p18_sturdy_sheet_steel` | pó de obsidiana e chapa de aço, aquecidos → Sturdy Sheet | `06_ascension_phase18_research.js` |
+| `ascension:p18_polymer_resin_ethanol` | areia e 250 mB de etanol, aquecidos → Polymer Resin | `06_ascension_phase18_research.js` |
+
+Quantidades e comparação de custo: `PETROCHEMISTRY.md` e `RESEARCH.md`. Há ainda 8 receitas de cortador de pedra (`p18_doc_*`) que copiam a primeira pista de cada organização.

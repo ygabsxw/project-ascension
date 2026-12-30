@@ -85,6 +85,86 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "ABYSS-03: medições"
+                  },
+                  "author": "Nadia Quental",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-022 · Dia 131, Ano 59\\n\\nChamo de Nota. Não é animal, nem placa, nem máquina: medi com tudo desligado. Ela baixa junto com a potência total das usinas de Helios. Um dia de atraso, sempre.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Pedi a Helios um único dia sem gerar. Negado.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O sonar mostra o templo três quilômetros a oeste vibrando na mesma altura. Pedi ajuda ao Aether Institute.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-022"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Placa do medidor"
+                  },
+                  "author": "N. Q.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-061 · Dia 199, Ano 61\\n\\nA Nota parou de descer hoje. Pela primeira vez em dois anos, ficou parada. Chorei em cima do gráfico.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Nossa palavra é a terceira.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"TODOS\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A quarta está com quem cuidou dos animais.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

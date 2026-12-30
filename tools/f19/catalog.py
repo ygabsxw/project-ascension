@@ -24,12 +24,12 @@ AIR = 'minecraft:air'
 
 
 def read(path):
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding='utf-8'))
 
 
 def save(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+    path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
 
 
 def require(ok,*why):
@@ -159,7 +159,7 @@ def inspect(m,reg,states):
     require(not eq & policy.POSITIVE_EMC_ITEMS and len(containers)<=16 and sum(counts[i] for i in eq)<=64,slug,'orçamento/EMC')
     require(sum(counts.values())<=250000,slug,'volume')
     m.update(size=size,materials=dict(counts.most_common()),mods=sorted({b.split(':')[0] for b in counts}),
-             loot=sorted(loot),nbt_file=str(path.relative_to(ROOT)))
+             loot=sorted(loot),nbt_file=path.relative_to(ROOT).as_posix())
     return links
 
 

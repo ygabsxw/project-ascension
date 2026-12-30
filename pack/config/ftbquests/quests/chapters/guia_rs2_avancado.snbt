@@ -1,0 +1,627 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_rs2_avancado"
+	group: "59C8B28EB9BEA3D6"
+	icon: { id: "refinedstorage:network_transmitter" }
+	id: "15CAD79492481B5B"
+	order_index: 4
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["2E2FFBAB7251FC09"]
+			description: [
+				"A rede do Refined Storage cresce encaixando aparelhos. Cada um faz uma coisa simples, e quase todos aceitam melhorias. Este capítulo mostra os que o guia básico deixou de fora."
+				"Quer automatizar a entrada e a saída? Comece por interface e detector. Joga em grupo? Vá para a segurança. Viaja muito? Siga o ramo sem fio."
+			]
+			icon: { id: "refinedstorage:grid" }
+			id: "4CF8BA50D7A1C378"
+			optional: true
+			rewards: [
+				{
+					id: "5788B87441749340"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Ramos curtos, sem fila"
+			tasks: [
+				{
+					id: "6B81B89DCA41FDEE"
+					title: "[Confirmação manual] Escolhi o próximo aparelho da minha rede."
+					type: "checkmark"
+				}
+			]
+			title: "O que falta na sua rede?"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4CF8BA50D7A1C378"]
+			description: [
+				"Três peças de armazenamento de um tamanho, com processador, viram uma peça do tamanho seguinte. Ou seja, os discos pequenos do começo viram parte dos grandes."
+				"Um disco vazio pode ser desmontado: agache e clique com ele na mão para recuperar a peça e a carcaça. Se ele tiver itens dentro, nada acontece."
+				"Passe o conteúdo para outro disco com a interface de disco e só depois desmonte."
+			]
+			icon: { id: "refinedstorage:16k_storage_disk" }
+			id: "14E22A073E143683"
+			optional: true
+			rewards: [
+				{
+					id: "3963D3BA21FF80DF"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "4F019205F56BAC33"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "As peças se somam"
+			tasks: [
+				{
+					id: "72B101924B3F749F"
+					item: { count: 1, id: "refinedstorage:16k_storage_disk" }
+					type: "item"
+				}
+			]
+			title: "Disco maior sem jogar o velho fora"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["14E22A073E143683"]
+			description: [
+				"Coloque um disco na interface, escolha o sentido e ela passa tudo para a rede, ou da rede para o disco. Os discos prontos mudam para o outro lado da tela."
+				"Serve para mover sua coleção para um disco maior e para abastecer um disco que vai viajar numa grade portátil."
+				"Filtre antes de encher. Sem filtro, o disco de viagem leva o estoque inteiro, começando pelo que você não precisa."
+			]
+			icon: { id: "refinedstorage:disk_interface" }
+			id: "6FCF8C73E14E80BC"
+			optional: true
+			rewards: [
+				{
+					id: "288A34A88C8254CD"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Interface de disco"
+			tasks: [
+				{
+					id: "588958662E163429"
+					item: { count: 1, id: "refinedstorage:disk_interface" }
+					type: "item"
+				}
+			]
+			title: "Esvaziar e encher discos"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4CF8BA50D7A1C378"]
+			description: [
+				"A interface junta num bloco o que entra e o que sai. De um lado ela recebe itens e manda para a rede. Do outro, mantém o que você marcou, na quantidade marcada."
+				"A melhoria reguladora ensina um exportador a parar. Ela diz quantos itens devem existir no destino, e ele só completa o que falta."
+				"Funciona bem com reatores, geradores e colônias: 16 de combustível sempre prontos, nunca mil."
+			]
+			icon: { id: "refinedstorage:interface" }
+			id: "1482273562DDB6E2"
+			optional: true
+			rewards: [
+				{
+					id: "575E3006C564219A"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "1641BA8136244489"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Interface e regulador"
+			tasks: [
+				{
+					id: "111DB6406EB93056"
+					item: { count: 1, id: "refinedstorage:interface" }
+					type: "item"
+				}
+				{
+					id: "6B40072B61C88099"
+					item: { count: 1, id: "refinedstorage:regulator_upgrade" }
+					type: "item"
+				}
+			]
+			title: "Quantidade certa na máquina"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1482273562DDB6E2"]
+			description: [
+				"O detector compara o estoque de um item com um número e liga um sinal: abaixo, igual ou acima. Uma lâmpada já vira alarme de falta de comida."
+				"Ligue o sinal na fazenda ou na pedreira para ela parar quando houver o bastante. Isso poupa energia, disco e desempenho."
+				"Quase todos os aparelhos da rede têm um modo de redstone na própria tela. Assim, um detector desliga um importador distante."
+			]
+			icon: { id: "refinedstorage:detector" }
+			id: "1E6BF18EF3B1C1B5"
+			optional: true
+			rewards: [
+				{
+					id: "710D8F4A1FEED2F4"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "3EF66990D3ADC254"
+					item: { count: 2, id: "minecraft:redstone_lamp" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Detector"
+			tasks: [
+				{
+					id: "450D9947EBDDEA41"
+					item: { count: 1, id: "refinedstorage:detector" }
+					type: "item"
+				}
+				{
+					id: "4A46E19E8EE1441E"
+					advancement: "refinedstorage:detecting"
+					criterion: ""
+					optional_task: true
+					title: "Detector em uso"
+					type: "advancement"
+				}
+			]
+			title: "A rede avisa por redstone"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1482273562DDB6E2"]
+			description: [
+				"O destruidor quebra o bloco à frente e guarda o resultado na rede. O construtor faz o contrário e também pode soltar o item no chão. Um diante do outro formam um gerador de pedra que se guarda sozinho."
+				"O destruidor aceita melhorias de Fortuna e Toque Suave, então serve para minério e para cristais."
+				"Defina o filtro do construtor antes de ligar. Ele coloca o que encontrar, até um bloco caro."
+			]
+			icon: { id: "refinedstorage:constructor" }
+			id: "1C058E719694892A"
+			optional: true
+			rewards: [
+				{
+					id: "116B7119547915D2"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Destruidor e construtor"
+			tasks: [
+				{
+					id: "341153D7295F7BF5"
+					item: { count: 1, id: "refinedstorage:constructor" }
+					type: "item"
+				}
+				{
+					id: "5F425E52D9E27D40"
+					item: { count: 1, id: "refinedstorage:destructor" }
+					type: "item"
+				}
+			]
+			title: "Quebrar e colocar pela rede"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1E6BF18EF3B1C1B5"]
+			description: [
+				"O relé divide a rede em duas partes e decide se elas conversam. Desligado, tudo que está depois dele apaga: um jeito simples de parar a fábrica à noite sem mexer no resto."
+				"No modo avançado, ele deixa passar só o que você permitir: energia, armazenamento ou fabricação. Uma sala de visitas pode ter luz e grade sem ver o seu estoque."
+				"O relé tem uma direção. A frente dele aponta para a parte controlada."
+			]
+			icon: { id: "refinedstorage:relay" }
+			id: "70A0CA3349B3F1F1"
+			optional: true
+			rewards: [
+				{
+					id: "3162132F6F579E27"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Relé"
+			tasks: [
+				{
+					id: "785DF619CA4CD875"
+					item: { count: 1, id: "refinedstorage:relay" }
+					type: "item"
+				}
+				{
+					id: "6F77F483A3D0F81D"
+					advancement: "refinedstorage:conditional_connecting"
+					criterion: ""
+					optional_task: true
+					title: "Trecho da rede controlado por relé"
+					type: "advancement"
+				}
+			]
+			title: "Um interruptor para meia rede"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4CF8BA50D7A1C378"]
+			description: [
+				"Ajustar dez exportadores iguais cansa. O cartão de configuração copia filtros, prioridade e modo de um aparelho e cola nos outros do mesmo tipo."
+				"O monitor de armazenamento mostra na parede a quantidade de um item. Clique nele para guardar ou retirar, como numa gaveta, mas com o estoque inteiro por trás."
+				"Uma fileira de monitores com os seus dez itens mais usados evita abrir a grade."
+			]
+			icon: { id: "refinedstorage:configuration_card" }
+			id: "66F311E8692274C0"
+			optional: true
+			rewards: [
+				{
+					id: "736CCF4878DD84C7"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cartão de configuração e monitor"
+			tasks: [
+				{
+					id: "74D691C8F04F0789"
+					item: { count: 1, id: "refinedstorage:configuration_card" }
+					type: "item"
+				}
+				{
+					id: "678E368D36F48856"
+					item: { count: 1, id: "refinedstorage:storage_monitor" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Copiar ajustes, ver de longe"
+			x: 2.0d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"1482273562DDB6E2"
+				"791EA03FF0F9D52C"
+			]
+			description: [
+				"Com esta melhoria, um exportador que não acha o item pede a fabricação. O mesmo vale para a interface e para o construtor."
+				"O estoque mínimo nasce daí: ponha uma interface marcada com 64 vidros, a melhoria dentro, e a rede repõe sempre que alguém gasta."
+				"Precisa existir um padrão para o item. Sem ele, o aparelho espera calado."
+			]
+			icon: { id: "refinedstorage:autocrafting_upgrade" }
+			id: "1BFA214617676456"
+			optional: true
+			rewards: [
+				{
+					id: "509172B7AED5B2EA"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "4A2D81036DDD9CA5"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Melhoria de autocrafting"
+			tasks: [
+				{
+					id: "403A2A8FA6CD73B9"
+					item: { count: 1, id: "refinedstorage:autocrafting_upgrade" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "30104A27FEE6EAB6"
+					advancement: "refinedstorage:autocrafting_on_demand"
+					criterion: ""
+					optional_task: true
+					title: "Fabricação sob demanda"
+					type: "advancement"
+				}
+			]
+			title: "Fabricar só quando pedirem"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["791EA03FF0F9D52C"]
+			description: [
+				"Um autocrafter guarda poucos padrões. Aponte outro para as costas dele e os dois passam a usar a mesma máquina. Dá para encadear vários."
+				"Só o primeiro da fila toca na máquina. Os demais entregam os pedidos por meio dele. Dê um nome a cada um para achá-los no gerente."
+				"Misturar receitas de máquinas diferentes na mesma fila manda ingrediente para o lugar errado. Uma fila, uma máquina."
+			]
+			icon: { id: "refinedstorage:autocrafter" }
+			id: "63F83F3024C2E105"
+			optional: true
+			rewards: [
+				{
+					id: "1A35841435A19E3E"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Mais padrões para a mesma máquina"
+			tasks: [
+				{
+					id: "1FCD2909F70C1B11"
+					item: { count: 1, id: "refinedstorage:autocrafter" }
+					count: 3L
+					type: "item"
+				}
+				{
+					id: "5403A2120A089DDD"
+					item: { count: 1, id: "refinedstorage:pattern" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Autocrafters em fila"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["4CF8BA50D7A1C378"]
+			description: [
+				"Assim que você liga o gerente de segurança, a rede fica fechada para todos que não têm cartão. Prepare o seu cartão antes de ligar o bloco."
+				"Cada cartão pertence a um jogador e tem permissões separadas: retirar, guardar, abrir, fabricar e construir. O cartão reserva vale para quem não tem nenhum."
+				"Num servidor, dê ao cartão reserva só a permissão de guardar. Visitantes contribuem e não levam."
+			]
+			icon: { id: "refinedstorage:security_card" }
+			id: "169D1BBE0F32A0AD"
+			optional: true
+			rewards: [
+				{
+					id: "27ADF31DF449F7F6"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gerente de segurança"
+			tasks: [
+				{
+					id: "3A279C092A085810"
+					item: { count: 1, id: "refinedstorage:security_card" }
+					type: "item"
+				}
+				{
+					id: "73EF1DF526388DE8"
+					item: { count: 1, id: "refinedstorage:fallback_security_card" }
+					type: "item"
+				}
+				{
+					id: "14D64026898B038D"
+					item: { count: 1, id: "refinedstorage:security_manager" }
+					type: "item"
+				}
+			]
+			title: "Quem pode mexer no quê"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"4CF8BA50D7A1C378"
+				"4339E00BE3B01B7B"
+			]
+			description: [
+				"O transmissor cria a área em que a grade sem fio funciona. Cada melhoria de alcance aumenta o raio e o consumo."
+				"Vários transmissores na mesma rede somam cobertura. Um no topo da base e outro na fazenda valem mais que um só cheio de melhorias."
+				"O sinal não atravessa dimensões. Para isso existe outro aparelho."
+			]
+			icon: { id: "refinedstorage:wireless_transmitter" }
+			id: "502007B3620783B6"
+			optional: true
+			rewards: [
+				{
+					id: "3DF151F33AA9EDC6"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "366A4C9C358A81CC"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transmissor e alcance"
+			tasks: [
+				{
+					id: "2A3052E6E6B969A1"
+					item: { count: 1, id: "refinedstorage:wireless_transmitter" }
+					type: "item"
+				}
+				{
+					id: "1B3C7F92D17BA49E"
+					item: { count: 1, id: "refinedstorage:range_upgrade" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Sinal até o portão"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["502007B3620783B6"]
+			description: [
+				"Clique com o cartão de rede no receptor da base distante e coloque o cartão no transmissor da principal. As duas passam a ser a mesma rede, até em planetas diferentes."
+				"Os aparelhos usam netherita e pérola do End. Não há limite de distância, mas os dois lados precisam estar carregados e a energia sai da sua rede."
+				"Na estação orbital, isso evita levar um segundo estoque de peças."
+			]
+			icon: { id: "refinedstorage:network_transmitter" }
+			id: "16D256453468012E"
+			optional: true
+			rewards: [
+				{
+					id: "2FD7420592EE34B2"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "4D9357E9E52FC6BB"
+					table_id: 2295478896320405159L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transmissor e receptor de rede"
+			tasks: [
+				{
+					id: "24937A0C7B0AA150"
+					item: { count: 1, id: "refinedstorage:network_transmitter" }
+					type: "item"
+				}
+				{
+					id: "5B01681EE76A61AB"
+					item: { count: 1, id: "refinedstorage:network_receiver" }
+					type: "item"
+				}
+				{
+					id: "2D56AEF609F113E3"
+					item: { count: 1, id: "refinedstorage:network_card" }
+					type: "item"
+				}
+				{
+					id: "57F1DA579190644B"
+					advancement: "refinedstorage:no_cables_required"
+					criterion: ""
+					optional_task: true
+					title: "Rede ligada sem cabos"
+					type: "advancement"
+				}
+			]
+			title: "Uma base em dois mundos"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["6FCF8C73E14E80BC"]
+			description: [
+				"A grade portátil é uma grade com espaço para um disco. Ela não depende da rede nem de sinal: o estoque viaja com você. Também pode ser colocada no chão e usada como baú."
+				"Leve um disco com comida, tochas e blocos na ida. Na volta, ele traz o saque, e a interface de disco descarrega tudo em segundos."
+				"Ela tem bateria. Carregue antes de sair, porque sem energia o disco não abre."
+			]
+			icon: { id: "refinedstorage:portable_grid" }
+			id: "3E26D87C17BA1C83"
+			optional: true
+			rewards: [
+				{
+					id: "7E891E29BC8DC9A4"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "6AC2998E913A490A"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Grade portátil"
+			tasks: [
+				{
+					id: "268805651AD2DDA4"
+					item: { count: 1, id: "refinedstorage:portable_grid" }
+					type: "item"
+				}
+				{
+					id: "4C04C24E1F13F3E1"
+					advancement: "refinedstorage:portable_storage"
+					criterion: ""
+					optional_task: true
+					title: "Grade portátil em uso"
+					type: "advancement"
+				}
+			]
+			title: "Um baú de disco para viagem"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1482273562DDB6E2"]
+			description: [
+				"Quando um importador não dá conta da pedreira, o Cable Tiers oferece versões maiores. A de elite usa quatro importadores comuns, quatro blocos de ferro e um processador avançado."
+				"Depois dela vêm a ultra, com blocos de diamante, e a mega. Construtores, destruidores, interfaces e autocrafters também têm as suas."
+				"Troque só o ponto que engasga. Trocar todos gasta energia sem ganho."
+			]
+			icon: { id: "cabletiers:elite_importer" }
+			id: "7EDA76AB62C69FCB"
+			optional: true
+			rewards: [
+				{
+					id: "27D471630E49CCAF"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cable Tiers: mais vazão no mesmo bloco"
+			tasks: [
+				{
+					id: "4C81B06275865C18"
+					item: { count: 1, id: "cabletiers:elite_importer" }
+					type: "item"
+				}
+			]
+			title: "Importador de elite"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4A0E6F605297A536"]
+			description: [
+				"Um disco próprio guarda oxigênio, hidrogênio, ácido e as pastas de minério do Mekanism. A carcaça pode ser montada com ósmio."
+				"Exportador e importador movem químicos como movem itens. Marque o químico no filtro clicando com um tanque cheio."
+				"Com ele, um padrão de máquina pode pedir gás junto com lingotes, e a linha de processamento de minério cabe em menos canos."
+			]
+			icon: { id: "refinedstorage_mekanism_integration:64b_chemical_storage_disk" }
+			id: "6C5B412BBFC2390E"
+			optional: true
+			rewards: [
+				{
+					id: "7CE0B7A8279DB509"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Mekanism dentro da rede"
+			tasks: [
+				{
+					id: "33D385DBE4EC769C"
+					item: { count: 1, id: "refinedstorage_mekanism_integration:64b_chemical_storage_disk" }
+					type: "item"
+				}
+			]
+			title: "Químicos em disco"
+			x: 0.0d
+			y: 13.5d
+		}
+	]
+	subtitle: ["Regulação, redstone, segurança, redes à distância, discos especiais e vazão"]
+	title: "Refined Storage 2 Avançado"
+}

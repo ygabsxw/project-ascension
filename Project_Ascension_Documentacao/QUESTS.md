@@ -2,6 +2,15 @@
 
 Meta de expansão 1.000–1.600 quests bem escritas, 40–60 capítulos se houver conteúdo. MVP deve cobrir caminho completo; não gerar 1.000 tarefas superficiais. Tudo PT-BR, nomes de item pesquisáveis em JEI, glossário FE, SU, EU se aplicável, pressão, canais, recipes, chunk, claim, LOD. Capítulos opcionais não bloqueiam eras.
 
+## Estado na Fase 18
+- **Livro atual:** 121 capítulos em 15 grupos, 1.336 quests, 2.201 tarefas, 1.192 opcionais e 202 só com confirmação manual.
+- **Grupos novos:** petróleo (58 quests), ciência (65), "O legado perdido" (89) e guias dos mods principais (422), todos opcionais.
+- **Fonte única:** o SNBT sai de `tools/questbook_data/` por `python3 tools/generate_questbook.py`. Não edite o SNBT à mão: o ID de cada quest, tarefa e recompensa vem da chave no arquivo Python.
+- **IDs:** `tools/baseline/quests_p17.json` guarda os da Fase 17. `python3 tools/audit_progression.py` falha se algum sumir.
+- **Texto padrão:** o que fazer, como fazer, o erro comum e para que serve. A era aparece quando há bloqueio. Tarefa manual diz isso no texto.
+- **Problemas e correções:** `QUEST_AUDIT.md`. Cobertura por mod: `docs/phase18-quest-coverage.md`.
+
+
 ## Organização
 - Inicial: sobrevivência/QoL, FTB Teams/Chunks/Ultimine, mapa, JEI/Jade, segurança, mochilas.
 - Dez capítulos Era I–X mostram marcos, alternativas e próximos desbloqueios.

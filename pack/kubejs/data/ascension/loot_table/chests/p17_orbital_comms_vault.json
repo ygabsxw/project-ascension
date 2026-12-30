@@ -102,6 +102,83 @@
           "weight": 45
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Relé: diário de turno"
+                  },
+                  "author": "Estação de Relé",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-035 · Dia 18, Ano 60\\n\\nSeis horas sem Terra. Do nosso lado passaram seis horas e onze minutos. Conferi com três relógios.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não foi pane. A Terra sumiu do rádio e continuou na janela.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sonda Sputnik mantém a região carregada enquanto estiver lá. Recolha a sua quando não precisar mais.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-035"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Previsão 24"
+                  },
+                  "author": "ARCA, saída automática",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-024 · Dia 300, Ano 59\\n\\nITEM: tensão de fundo (fonte: ABYSS-03). CONSUMO: contínuo. REPOSIÇÃO: nenhuma. ESTOQUE ZERO EM: 400 dias.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Observação do sistema: item sem fornecedor cadastrado. Favor informar fornecedor.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"À mão, letra de Lin: \\\"Liguei para ela às três da manhã.\\\"\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-024"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

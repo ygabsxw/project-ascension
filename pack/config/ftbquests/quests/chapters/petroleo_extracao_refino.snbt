@@ -1,0 +1,967 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "petroleo_extracao_refino"
+	group: "113CF6BCDD285672"
+	icon: { id: "createdieselgenerators:crude_oil_bucket" }
+	id: "3D2862E0C2EC0F77"
+	order_index: 17
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Petróleo é um líquido que as refinarias separam em combustíveis e matéria-prima de plástico, borracha e lubrificante. Ele rende bem quando você já tem motores, veículos ou máquinas que gastam muito."
+				"Nada aqui é obrigatório. As dez eras fecham com energia solar, eólica, nuclear, biomassa ou combustível de foguete comum. Você pode começar tarde, parar no meio ou nunca furar um poço."
+				"Cada ramo deste capítulo usa um mod. Escolha um só para começar: Diesel Generators é o mais simples, TFMG tem mais subprodutos, PneumaticCraft usa pressão, e Modern Industrialization e Oritech usam eletricidade."
+			]
+			icon: { id: "createdieselgenerators:crude_oil_bucket" }
+			id: "262F7AF610804C7C"
+			optional: true
+			rewards: [
+				{
+					id: "1F133216032DAB06"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Um caminho opcional, do poço ao tanque"
+			tasks: [
+				{
+					id: "356874CEF8235864"
+					title: "[Confirmação manual] Escolhi se quero investir em petróleo e por qual mod começar."
+					type: "checkmark"
+				}
+			]
+			title: "Petróleo: vale a pena?"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["522598626182B4A3"]
+			description: [
+				"O petróleo do Diesel Generators não aparece como bloco. Ele fica guardado no chunk, e cada chunk tem uma quantidade própria. O Oil Scanner mostra esse valor quando você clica com o botão direito."
+				"Procure em savana, deserto, badlands, planície e em qualquer oceano. Esses biomas estão na lista de petróleo do mod. Ande um chunk por vez (F3+G mostra as bordas) e anote o melhor resultado."
+				"Se o valor for baixo em toda a região, mude de bioma em vez de insistir. Marque o ponto no mapa e proteja o chunk com FTB Chunks antes de construir."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "757D0C688356C751"
+			optional: true
+			rewards: [
+				{
+					id: "3A03A27B22E9C695"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "280E339A4DCC4CE4"
+					item: { count: 2, id: "minecraft:map" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Diesel Generators: leia antes de furar"
+			tasks: [
+				{
+					id: "5BDDCCB032D61453"
+					title: "[Confirmação manual] Achei e marquei um chunk com petróleo usando o Oil Scanner."
+					type: "checkmark"
+				}
+			]
+			title: "Chunk com petróleo"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["757D0C688356C751"]
+			description: [
+				"Cave um poço vertical de um bloco e desça uma coluna de tubos até encostar na rocha-mãe. No topo da coluna entra o Pumpjack Hole, que recebe o óleo e o entrega para a sua tubulação."
+				"Um desvio no meio do caminho ou um tubo faltando deixa o poço sem produção. Fluid Pipe do Create e Industrial Pipe do TFMG servem para a coluna."
+				"O projeto ascension_oil_well, disponível na Schematic Table, já traz a base, o furo marcado, a bomba e o tanque."
+			]
+			icon: { id: "createdieselgenerators:pumpjack_hole" }
+			id: "3D89BFB81D6FA9BB"
+			optional: true
+			rewards: [
+				{
+					id: "4AC3D592FFE8A728"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "78492723B9C9926D"
+					item: { count: 16, id: "create:fluid_pipe" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "O tubo precisa ser reto"
+			tasks: [
+				{
+					id: "6A817BE13CC1A770"
+					item: { count: 1, id: "createdieselgenerators:pumpjack_hole" }
+					type: "item"
+				}
+				{
+					id: "4A7FF6788E05624E"
+					item: { count: 1, id: "create:fluid_pipe" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Furo até a rocha-mãe"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3D89BFB81D6FA9BB"]
+			description: [
+				"O pumpjack é uma estrutura móvel do Create. Um Pumpjack Bearing sustenta a viga, a Pumpjack Head fica sobre o furo e outro rolamento liga a viga à Pumpjack Crank, que recebe rotação."
+				"Cole todas as partes da viga com Super Glue antes de montar. Clique no rolamento de apoio para transformar tudo em estrutura móvel e use uma Mechanical Pump para puxar o óleo do furo."
+				"Se a viga quebra ou fica parada, confira nesta ordem: cola, rotação chegando à manivela, coluna reta até a rocha-mãe e óleo restante no chunk."
+			]
+			icon: { id: "createdieselgenerators:pumpjack_bearing" }
+			id: "3DE828B34AADCB59"
+			optional: true
+			rewards: [
+				{
+					id: "67030414FD7C7963"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3B048DDED4E5A6E0"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rolamentos, cabeça, manivela e cola"
+			tasks: [
+				{
+					id: "1E3195A1A7564EB0"
+					item: { count: 1, id: "createdieselgenerators:pumpjack_bearing" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "5D34419E485E9A50"
+					item: { count: 1, id: "create:super_glue" }
+					type: "item"
+				}
+				{
+					id: "49BD283E3A9D3C15"
+					title: "[Confirmação manual] O pumpjack está enchendo um tanque."
+					type: "checkmark"
+				}
+			]
+			title: "A viga que balança"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3DE828B34AADCB59"]
+			description: [
+				"Empilhe um Fluid Tank do Create com pelo menos 3 blocos de altura e aplique o Distillation Controller nele. O óleo entra pelo andar de baixo; cada produto sai por um andar acima."
+				"O calor vem de baixo. Com Blaze Burner aceso, 100 mB de óleo viram 50 mB de diesel e 50 mB de gasolina."
+				"Uma torre cheia de um produto para de trabalhar. Tire os dois ao mesmo tempo, mesmo que só um interesse, e guarde o outro para gerador, troca ou química."
+			]
+			icon: { id: "createdieselgenerators:diesel_bucket" }
+			id: "35026FFD55F9C62B"
+			optional: true
+			rewards: [
+				{
+					id: "30FD8ED184756010"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "17A64C24568CCDEE"
+					item: { count: 4, id: "create:fluid_tank" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Torre de destilação do Diesel Generators"
+			tasks: [
+				{
+					id: "7193BCE69F752979"
+					item: { count: 1, id: "createdieselgenerators:diesel_bucket" }
+					type: "item"
+				}
+				{
+					id: "23F35E0CA8301BAE"
+					item: { count: 1, id: "createdieselgenerators:gasoline_bucket" }
+					type: "item"
+				}
+			]
+			title: "Diesel e gasolina em partes iguais"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["35026FFD55F9C62B"]
+			description: [
+				"O Blaze Burner entra em superaquecimento quando recebe Blaze Cake. Nesse modo, os mesmos 100 mB de óleo rendem 75 mB de diesel e 75 mB de gasolina, e o ciclo fica mais curto."
+				"O bolo leva ovo, açúcar e Cinder Flour, prensados, e depois um banho de 250 mB de lava. Automatize a entrega com um Deployer ou um Mechanical Arm e compare o custo com o ganho: em poço grande compensa, em poço pequeno talvez não."
+			]
+			icon: { id: "create:blaze_cake" }
+			id: "69CDE5AA0CBA6CFA"
+			optional: true
+			rewards: [
+				{
+					id: "120B3597BAA59737"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1AFB223D4E1B8351"
+					item: { count: 16, id: "minecraft:sugar" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Destilação superaquecida"
+			tasks: [
+				{
+					id: "3211573F110755D7"
+					item: { count: 1, id: "create:blaze_cake" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "6F28C56BBB8500E7"
+					title: "[Confirmação manual] Rodei a torre com fogo superaquecido."
+					type: "checkmark"
+				}
+			]
+			title: "Fogo azul, mais rendimento"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["262F7AF610804C7C"]
+			description: [
+				"O Ad Astra gera poços de petróleo no oceano. São tanques naturais com o fluido Oil, que você retira com balde, Hose Pulley do Create ou uma bomba de outro mod."
+				"Explorer’s Compass encontra o poço se você procurar por oil_well. Leve ar para mergulho e marque a posição: o poço é finito e fica fácil de perder."
+				"Os chunks de oceano também têm reserva para o Oil Scanner e podem ter depósito do TFMG. Uma plataforma pode reunir as três fontes."
+			]
+			icon: { id: "ad_astra:oil_bucket" }
+			id: "1DA8FA9F0290184E"
+			optional: true
+			rewards: [
+				{
+					id: "676836196C964BE4"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2CB81B6F1A09FE38"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Poços que já nascem no fundo do oceano"
+			tasks: [
+				{
+					id: "4EAB577BE8660B17"
+					structure: "ad_astra:oil_well"
+					title: "Poço de petróleo no oceano"
+					type: "structure"
+				}
+				{
+					id: "6BAF543B5A06B3CA"
+					item: { count: 1, id: "ad_astra:oil_bucket" }
+					type: "item"
+				}
+			]
+			title: "Petróleo no mar"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["262F7AF610804C7C"]
+			description: [
+				"No TFMG o petróleo existe como bloco: o Oil Deposit fica encostado na rocha-mãe. O Surface Scanner desenha os 25 chunks em volta dele, e os quadrados que brilham têm depósito."
+				"Coloque uma Machine Input embaixo do scanner e leve rotação até ela. Se nada brilhar depois de alguns segundos, a área está vazia. Desmonte e tente outro lugar."
+				"Desertos às vezes têm poços expostos, com óleo na superfície. Eles são raros, mas dispensam o scanner."
+			]
+			icon: { id: "tfmg:surface_scanner" }
+			id: "7B56115E6F374E74"
+			optional: true
+			rewards: [
+				{
+					id: "7711877F066FFFEF"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "1E34DDCF048F2CBD"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "TFMG: um mapa de 25 chunks"
+			tasks: [
+				{
+					id: "19BCA648BF001960"
+					item: { count: 1, id: "tfmg:surface_scanner" }
+					type: "item"
+				}
+				{
+					id: "6A221FA8B793C286"
+					item: { count: 1, id: "tfmg:machine_input" }
+					type: "item"
+				}
+			]
+			title: "Radar de depósitos"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B56115E6F374E74"]
+			description: [
+				"Construa uma coluna de Industrial Pipe do depósito até a superfície e ponha a Pumpjack Base no topo. Atrás dela vai o Pumpjack Hammer Holder, que sustenta o martelo."
+				"O martelo tem cabeça, partes e conector. A cabeça fica sobre a base e o conector sobre a manivela, que recebe força de uma Machine Input. Cole tudo com Super Glue."
+				"Aço é a matéria-prima principal. Se ainda não tem, faça uma leva em qualquer forno de aço do pack; o TFMG não exige que o aço seja dele."
+			]
+			icon: { id: "tfmg:pumpjack_base" }
+			id: "1DCC9936A5EE98F6"
+			optional: true
+			rewards: [
+				{
+					id: "1B7DFCEAF99C8DFE"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "289B7E5625967CAB"
+					item: { count: 4, id: "tfmg:steel_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Suba o óleo do depósito"
+			tasks: [
+				{
+					id: "2987E5F321DBA970"
+					item: { count: 1, id: "tfmg:pumpjack_base" }
+					type: "item"
+				}
+				{
+					id: "67F0899C305302B7"
+					item: { count: 1, id: "tfmg:pumpjack_hammer" }
+					type: "item"
+				}
+				{
+					id: "367E80F9A8D8D45E"
+					item: { count: 1, id: "tfmg:pumpjack_crank" }
+					type: "item"
+				}
+				{
+					id: "768297E5D3B41347"
+					item: { count: 1, id: "tfmg:industrial_pipe" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Pumpjack de aço"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1DCC9936A5EE98F6"]
+			description: [
+				"A base é feita de Steel Fluid Tanks, com o Steel Distillation Controller encostado. Suba alternando Distillation Output e Industrial Pipe, com até seis saídas. O óleo entra pelo controlador."
+				"Coloque a fonte de calor sob os tanques. O mostrador do controlador indica a força da torre."
+				"Cada saída tem uma regra para quando enche: parar o processo ou descartar o excesso. Deixe em parar enquanto aprende, para não perder produto sem notar."
+			]
+			icon: { id: "tfmg:steel_distillation_controller" }
+			id: "628298DD9181A788"
+			optional: true
+			rewards: [
+				{
+					id: "77B6FEC47F93379D"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2F70B16E0721596E"
+					item: { count: 8, id: "tfmg:industrial_pipe" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "A refinaria do TFMG"
+			tasks: [
+				{
+					id: "5A2E9228B1A6F231"
+					item: { count: 1, id: "tfmg:steel_distillation_controller" }
+					type: "item"
+				}
+				{
+					id: "26C110BBD4A2D460"
+					item: { count: 1, id: "tfmg:steel_distillation_output" }
+					count: 6L
+					type: "item"
+				}
+				{
+					id: "1EF229EBE994E4E5"
+					item: { count: 1, id: "tfmg:steel_fluid_tank" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Torre de seis saídas"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["628298DD9181A788"]
+			description: [
+				"Com seis saídas, 340 mB de óleo cru dão 120 mB de óleo pesado, 60 de diesel, 30 de querosene, 10 de nafta, 60 de gasolina e 60 de GLP. A soma é a mesma: refinar separa, não multiplica."
+				"Torres menores usam uma receita leve, que entrega quase só óleo pesado e diesel. Se faltar nafta ou GLP, o motivo costuma ser o número de saídas."
+				"Encha um balde de cada para confirmar. Guarde as frações em tanques separados, com placa."
+			]
+			icon: { id: "tfmg:kerosene_bucket" }
+			id: "2A2B01E093CA4D1E"
+			optional: true
+			rewards: [
+				{
+					id: "7A0552F9A6B852C6"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "32F7B1A612D368E9"
+					item: { count: 3, id: "minecraft:bucket" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Frações do óleo cru"
+			tasks: [
+				{
+					id: "6217323D6D1BC861"
+					item: { count: 1, id: "tfmg:kerosene_bucket" }
+					type: "item"
+				}
+				{
+					id: "5953A3EC4195A3ED"
+					item: { count: 1, id: "tfmg:naphtha_bucket" }
+					type: "item"
+				}
+				{
+					id: "3CBE6AEE2040B8B8"
+					item: { count: 1, id: "tfmg:lpg_bucket" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "O que sai de cada andar"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["628298DD9181A788"]
+			description: [
+				"Uma refinaria para quando qualquer tanque enche. O Flarestack recebe fluido inflamável por baixo e o destrói com uma chama. Ele serve para o produto que você não usa."
+				"Ponha uma válvula antes dele. Assim, você decide quando queimar e não perde diesel por engano. Afaste a chama de madeira e telhados."
+				"Antes de instalar um, veja se o excedente serve para algo: óleo pesado vira asfalto e borracha, GLP vira plástico e gasolina move motores."
+			]
+			icon: { id: "tfmg:flarestack" }
+			id: "36AB129FE5F3805B"
+			optional: true
+			rewards: [
+				{
+					id: "2D87BF8FDD3E9463"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "6E7C84555104A125"
+					item: { count: 2, id: "create:fluid_valve" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Flarestack, a válvula de escape"
+			tasks: [
+				{
+					id: "394FCD0802888870"
+					item: { count: 1, id: "tfmg:flarestack" }
+					type: "item"
+				}
+				{
+					id: "55655628D954C4F0"
+					item: { count: 1, id: "create:fluid_valve" }
+					type: "item"
+				}
+			]
+			title: "Queima segura do excesso"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2A2B01E093CA4D1E"]
+			description: [
+				"Volte o óleo pesado para a torre. Cada 200 mB devolvem 100 mB de óleo pesado, 50 de diesel, 25 de lubrificante, 20 de querosene e 5 de nafta. Repita até sobrar pouco."
+				"Uma segunda torre, só para óleo pesado, evita trocar a entrada a toda hora. Ligue a saída de óleo pesado dela à própria entrada."
+				"O óleo pesado do Oritech também entra aqui."
+			]
+			icon: { id: "tfmg:lubrication_oil_bucket" }
+			id: "79F8BAC5003FBE10"
+			optional: true
+			rewards: [
+				{
+					id: "34AB99E4A37D3D79"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "190F812F312A7AF5"
+					item: { count: 8, id: "tfmg:steel_pipe" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Óleo pesado ainda vale muito"
+			tasks: [
+				{
+					id: "1AE9AA0A4336D4D8"
+					item: { count: 1, id: "tfmg:lubrication_oil_bucket" }
+					type: "item"
+				}
+				{
+					id: "2F96D5CB24AB4FF1"
+					item: { count: 1, id: "tfmg:heavy_oil_bucket" }
+					type: "item"
+				}
+			]
+			title: "Segunda passada"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["139C788374D92C1C"]
+			description: [
+				"O PneumaticCraft cria lagos de óleo na superfície e no subsolo. O Gas Lift desce seus próprios Drill Pipes até tocar no líquido e traz o fluido para cima usando ar comprimido."
+				"Coloque tubos na máquina e ligue uma linha de pressão. Quanto mais fundo o lago, maior a pressão mínima. Blocos sólidos no caminho são furados e gastam ar extra."
+				"Os lagos do subsolo aparecem do Y 0 para cima. Explore cavernas dessa faixa e marque os que encontrar."
+			]
+			icon: { id: "pneumaticcraft:gas_lift" }
+			id: "49DCB9ACE8EE0D76"
+			optional: true
+			rewards: [
+				{
+					id: "363CA9AABA620824"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "118E7B16C631A8C6"
+					item: { count: 8, id: "pneumaticcraft:pressure_tube" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "PneumaticCraft: Gas Lift"
+			tasks: [
+				{
+					id: "482C0BD60BE09526"
+					item: { count: 1, id: "pneumaticcraft:gas_lift" }
+					type: "item"
+				}
+				{
+					id: "1CEA37B3623AE8FC"
+					item: { count: 1, id: "pneumaticcraft:drill_pipe" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Elevador a ar comprimido"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["49DCB9ACE8EE0D76"]
+			description: [
+				"Encoste de 2 a 4 Refinery Outputs, empilhados, no controlador da refinaria. Cada bloco extra separa mais um produto. Ela trabalha a partir de 373 K, que são 100 °C."
+				"Lava ou um Vortex Tube servem como fonte de calor. Ponha a parte quente encostada na base e isole o resto. O indicador na tela mostra quando a temperatura basta."
+				"Se a barra não anda, falta calor, falta óleo ou um dos tanques de saída encheu."
+			]
+			icon: { id: "pneumaticcraft:refinery_output" }
+			id: "5B9BCFE12CDACE4B"
+			optional: true
+			rewards: [
+				{
+					id: "29964D89956461FE"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "133AE41E1840F1B7"
+					item: { count: 8, id: "pneumaticcraft:ingot_iron_compressed" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Calor no lugar de fogo"
+			tasks: [
+				{
+					id: "24A15ED9EE391BD7"
+					item: { count: 1, id: "pneumaticcraft:refinery_output" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "31CFEF430BF42F8F"
+					item: { count: 1, id: "pneumaticcraft:vortex_tube" }
+					type: "item"
+				}
+			]
+			title: "Refinaria por temperatura"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["5B9BCFE12CDACE4B"]
+			description: [
+				"Com quatro saídas, cada 10 mB de óleo dão 2 de diesel, 3 de querosene, 3 de gasolina e 2 de GLP. Com duas, dão 4 de diesel e 2 de GLP, e o resto se perde."
+				"O Thermopneumatic Processing Plant ajusta a mistura depois: diesel vira querosene, querosene vira gasolina e gasolina vira GLP. Cada passo devolve 80% do volume e pede 573 K e 2 bar."
+				"Monte o tamanho máximo assim que puder. O óleo é o mesmo e o rendimento é bem maior."
+			]
+			icon: { id: "pneumaticcraft:kerosene_bucket" }
+			id: "3F05A883E5743592"
+			optional: true
+			rewards: [
+				{
+					id: "144345BB08E49CB1"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "5C67BC5906977D00"
+					item: { count: 1, id: "pneumaticcraft:small_tank" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Diesel, querosene, gasolina e GLP"
+			tasks: [
+				{
+					id: "6B618F5B054E671B"
+					item: { count: 1, id: "pneumaticcraft:kerosene_bucket" }
+					type: "item"
+				}
+				{
+					id: "17D39667BDBEA685"
+					item: { count: 1, id: "pneumaticcraft:gasoline_bucket" }
+					type: "item"
+				}
+				{
+					id: "6693BF9099EC9B7C"
+					item: { count: 1, id: "pneumaticcraft:lpg_bucket" }
+					type: "item"
+				}
+			]
+			title: "Quatro produtos por vez"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["1522413D19C1EF25"]
+			description: [
+				"A Oil Drilling Rig do Modern Industrialization não depende de depósito. Ela consome energia e brocas e produz o fluido em qualquer chunk."
+				"Com broca de alumínio são 500 mB de óleo por ciclo de 10 segundos, a 8 EU/t. A broca tem 4% de chance de gastar em cada ciclo. Broca de aço inoxidável tira óleo de xisto, e a de cobre tira água."
+				"O esquema em 3D do controlador mostra os blocos que faltam. Leve um estoque de brocas para não parar."
+			]
+			icon: { id: "modern_industrialization:oil_drilling_rig" }
+			id: "239C3A11CD011623"
+			optional: true
+			rewards: [
+				{
+					id: "7273A64181D80460"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "520BC76262C1633D"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Modern Industrialization: óleo sem procurar"
+			tasks: [
+				{
+					id: "169CEBEA140908CD"
+					advancement: "modern_industrialization:oil_drilling_rig"
+					criterion: ""
+					title: "Torre de perfuração montada"
+					type: "advancement"
+				}
+				{
+					id: "1D6584DA5F472A6D"
+					item: { count: 1, id: "modern_industrialization:aluminum_drill" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Torre de perfuração"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["239C3A11CD011623"]
+			description: [
+				"A Distillery é pequena e faz um produto por receita. A Distillation Tower processa tudo de uma vez: 1.000 mB de óleo viram 500 de combustível leve, 200 de pesado e 300 de nafta."
+				"As três saídas são sulfurosas. Elas ainda não servem de combustível e precisam passar pelo reator químico."
+				"Comece com a Distillery para entender o processo. Mude para a torre quando a falta de um dos produtos parar a sua linha."
+			]
+			icon: { id: "modern_industrialization:distillery" }
+			id: "29148AA1B22AF497"
+			optional: true
+			rewards: [
+				{
+					id: "2BF1E9A640628704"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "28053B460BF64108"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "O tamanho muda o que você recebe"
+			tasks: [
+				{
+					id: "1A4E7F709A9C56ED"
+					advancement: "modern_industrialization:distillery"
+					criterion: ""
+					title: "Fabrique a Distillery"
+					type: "advancement"
+				}
+				{
+					id: "4D05FA51228111DF"
+					advancement: "modern_industrialization:distillation_tower"
+					criterion: ""
+					optional_task: true
+					title: "Monte a Distillation Tower"
+					type: "advancement"
+				}
+			]
+			title: "Destilaria ou torre?"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["29148AA1B22AF497"]
+			description: [
+				"No Chemical Reactor, 12.000 mB de combustível sulfuroso e 2.000 mB de hidrogênio viram 12.000 mB de combustível limpo. O enxofre sai como 2.000 mB de ácido sulfúrico."
+				"O ácido é útil em várias receitas do mod, então reserve um tanque para ele. O hidrogênio vem da eletrólise da água no Electrolyzer."
+				"Faça lotes completos. Quantidade menor que a da receita fica parada na entrada."
+			]
+			icon: { id: "modern_industrialization:chemical_reactor" }
+			id: "631EF52B557202E6"
+			optional: true
+			rewards: [
+				{
+					id: "296BCFB9E597BF70"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "12059077342F2A67"
+					item: { count: 4, id: "minecraft:bucket" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Hidrogênio limpa o combustível"
+			tasks: [
+				{
+					id: "279B4165A60D53E0"
+					item: { count: 1, id: "modern_industrialization:chemical_reactor" }
+					type: "item"
+				}
+				{
+					id: "750A21724870A996"
+					item: { count: 1, id: "modern_industrialization:light_fuel_bucket" }
+					type: "item"
+				}
+			]
+			title: "Tire o enxofre"
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["631EF52B557202E6"]
+			description: [
+				"No Mixer, 5.000 mB de combustível leve e 1.000 mB de pesado dão 6.000 mB de diesel. Cada mB de diesel vale 400 EU; o leve vale 160 e o pesado 240. Misturar aumenta o valor do lote."
+				"O diesel move os Diesel Generators do MI, a serra, a furadeira e o jetpack a diesel."
+				"As máquinas do MI só aceitam os fluidos do próprio MI. Diesel de outro mod não entra nelas, mas o diesel do MI serve nos motores do Create e no foguete."
+			]
+			icon: { id: "modern_industrialization:diesel_bucket" }
+			id: "28E5620511A2B623"
+			optional: true
+			rewards: [
+				{
+					id: "2BF9AC1833462F96"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "362D251577CB32E3"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "O combustível de trabalho do MI"
+			tasks: [
+				{
+					id: "1A18BC355BF0A806"
+					item: { count: 1, id: "modern_industrialization:diesel_bucket" }
+					type: "item"
+				}
+			]
+			title: "Diesel de mistura"
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["14459E3C3D0B7B06"]
+			description: [
+				"O Oritech cria nascentes de óleo, raras na maior parte do mundo e mais fáceis de achar no deserto. A Pump estende um tronco para baixo e drena a poça inteira."
+				"Alimente a bomba com FE e deixe um tanque ao lado. Em poças grandes ela demora um pouco para mapear o líquido antes de começar."
+				"Um sinal de redstone desliga a bomba. Use isso para parar quando o tanque encher."
+			]
+			icon: { id: "oritech:pump_block" }
+			id: "44606DB7428AFCA9"
+			optional: true
+			rewards: [
+				{
+					id: "3F44277D092FEA44"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "7B38E2734F64B6E2"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Oritech: Pump"
+			tasks: [
+				{
+					id: "3DD6AB52FB929A79"
+					item: { count: 1, id: "oritech:pump_block" }
+					type: "item"
+				}
+				{
+					id: "37BF08EC9668551A"
+					item: { count: 1, id: "oritech:basic_generator_block" }
+					type: "item"
+				}
+			]
+			title: "Bomba elétrica e nascentes"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["44606DB7428AFCA9"]
+			description: [
+				"A refinaria aceita até 2 Refinery Modules em cima. Sem módulos, só a primeira saída funciona, em dobro. Com dois, as três saídas funcionam."
+				"Uma carga de óleo dá metade em óleo pesado, um quarto em nafta e um quarto em ácido sulfúrico. Com Clay Catalyst Beads, a mesma carga dá metade em diesel, metade em nafta e ainda ácido."
+				"Nesta instalação, a refinaria aceita o óleo cru do Diesel Generators, TFMG, PneumaticCraft, MI e Ad Astra."
+			]
+			icon: { id: "oritech:refinery_module_block" }
+			id: "1EF2CF376914F33E"
+			optional: true
+			rewards: [
+				{
+					id: "4997B2F0521ACDFE"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1CBD5E77DB71BB0B"
+					item: { count: 16, id: "minecraft:clay_ball" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Refinaria do Oritech"
+			tasks: [
+				{
+					id: "4B8E4F1B854C9775"
+					item: { count: 1, id: "oritech:refinery_module_block" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "62869230248B2B61"
+					item: { count: 1, id: "oritech:still_naphtha_bucket" }
+					type: "item"
+				}
+			]
+			title: "Módulos que destravam tanques"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"35026FFD55F9C62B"
+				"2A2B01E093CA4D1E"
+				"3F05A883E5743592"
+				"1EF2CF376914F33E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O óleo de um mod entra na refinaria de quase todos os outros. Você pode extrair com pumpjack do Create e refinar com pressão, ou bombear um lago e destilar na torre de aço."
+				"Um tanque não mistura dois óleos com nomes diferentes, mesmo que as refinarias aceitem os dois. Dê um tanque para cada origem ou esvazie antes de trocar."
+				"Exceção: as máquinas do Modern Industrialization usam só o óleo próprio."
+			]
+			icon: { id: "create:fluid_tank" }
+			id: "213C371AA4E6B0C4"
+			optional: true
+			rewards: [
+				{
+					id: "25EEDF6B9F40F331"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "7BC745B0B8C42E4E"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Misture mods sem desperdiçar"
+			tasks: [
+				{
+					id: "3D0730BF1877C82E"
+					title: "[Confirmação manual] Refinei o óleo de um mod na máquina de outro."
+					type: "checkmark"
+				}
+			]
+			title: "Um óleo, várias refinarias"
+			x: 10.0d
+			y: 9.0d
+		}
+	]
+	subtitle: ["Seis formas de extrair e refinar. Escolha uma."]
+	title: "Petróleo · Extração e refino"
+}

@@ -426,6 +426,10 @@
       "emc": 0
     },
     {
+      "id": "rocketnautics:rcs_thruster",
+      "emc": 0
+    },
+    {
       "id": "minecraft:stone",
       "emc": 1
     },

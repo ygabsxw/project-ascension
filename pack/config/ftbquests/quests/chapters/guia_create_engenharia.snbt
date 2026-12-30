@@ -1,0 +1,541 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_create_engenharia"
+	group: "591025DFA36F34D9"
+	icon: { id: "create:factory_gauge" }
+	id: "387DE70693716D20"
+	order_index: 5
+	quest_links: [
+		{
+			id: "41E0B39F43B64962"
+			linked_quest: "27EDE4581829B5C4"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 11.1d
+		}
+		{
+			id: "72E7B1B6E56C5011"
+			linked_quest: "5FC2D89A835AF799"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 11.1d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"Toda máquina tem um consumo por RPM. Multiplique pelo RPM do trecho e você sabe quanto SU ela pede. Exemplo: uma peça que gasta 4 SU por RPM pede 128 SU a 32 RPM."
+				"Some as máquinas ligadas e compare com a capacidade no Stressometer. Os óculos mostram os dois números no item e na rede."
+				"Guarde uma folga. Rede no limite para inteira quando alguém liga mais uma prensa."
+			]
+			icon: { id: "create:stressometer" }
+			id: "1AF2A15A518DF1A3"
+			optional: true
+			rewards: [
+				{
+					id: "2152D2F36AAF6C54"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "44A26F2C051BF31F"
+					item: { count: 8, id: "create:shaft" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Meça antes de ampliar"
+			tasks: [
+				{
+					id: "226FEB445A407DD9"
+					item: { count: 1, id: "create:stressometer" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "4B6D6D03B41D3154"
+					title: "[Confirmação manual] Anotei a capacidade e o consumo de uma rede minha"
+					type: "checkmark"
+				}
+			]
+			title: "A Conta do Stress"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1AF2A15A518DF1A3"]
+			description: [
+				"O Rotational Speed Controller define o RPM de um ramo pelo painel lateral. A saída é uma engrenagem grande colocada em cima dele."
+				"Ponha um na entrada de cada setor. Misturadores podem correr enquanto a esteira segue devagar, e o consumo cai junto com a velocidade."
+				"Se a engrenagem de cima não gira, vire o eixo dela com a Wrench: ela só encaixa no controlador em uma direção."
+			]
+			icon: { id: "create:rotation_speed_controller" }
+			id: "60E1F20D6C3802B4"
+			optional: true
+			rewards: [
+				{
+					id: "71B087E22F1B5E4B"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "7DD98B051E861E68"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Acelere só quem precisa"
+			tasks: [
+				{
+					id: "2533B9ECB823411F"
+					item: { count: 1, id: "create:rotation_speed_controller" }
+					type: "item"
+				}
+			]
+			title: "Velocidade por Setor"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1AF2A15A518DF1A3"]
+			description: [
+				"O Overstress Clutch solta o ramo dele quando a rede fica sobrecarregada, depois de uma espera ajustável. O restante da fábrica continua girando."
+				"Instale um antes de cada setor secundário. Quando resolver a causa, clique nele com a Wrench para religar."
+				"Se ele desarmar sempre, o ramo está grande demais para a geração. Trocar por um eixo comum só devolve a parada geral."
+			]
+			icon: { id: "create_connected:overstress_clutch" }
+			id: "33BFEB0E3A734FCB"
+			optional: true
+			rewards: [
+				{
+					id: "7FD77A16D36140CC"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "47DD363B3B6E2594"
+					item: { count: 8, id: "create:shaft" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Desligue um ramo, salve o resto"
+			tasks: [
+				{
+					id: "48207CFBC9AACD36"
+					item: { count: 1, id: "create_connected:overstress_clutch" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Disjuntor da Fábrica"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"60E1F20D6C3802B4"
+				"33BFEB0E3A734FCB"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A Kinetic Battery armazena esforço em vez de FE. Sem redstone, ela carrega pela frente; com redstone, devolve capacidade à rede em velocidade fixa."
+				"Carregue nas horas paradas e descarregue quando a linha pesada ligar. Em fila, as baterias duram mais; em paralelo, sustentam mais máquinas."
+				"Ela guarda a carga ao virar item. Se não carrega, a rede não tem sobra de SU ou o sinal ficou ligado."
+			]
+			icon: { id: "create_connected:kinetic_battery" }
+			id: "4D8B612282D448DB"
+			optional: true
+			rewards: [
+				{
+					id: "699E37EDCDC65798"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "5C9F04D9BABF65C7"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Guarde rotação para o pico"
+			tasks: [
+				{
+					id: "61E30756ACA37851"
+					item: { count: 1, id: "create_connected:kinetic_battery" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Bateria Cinética"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["60E1F20D6C3802B4"]
+			description: [
+				"O Sequenced Pulse Generator executa uma lista de sinais com tempo definido. Serve para abrir a comporta, esperar, prensar e liberar, sempre na mesma ordem."
+				"Ele usa um Control Chip, feito em montagem sequencial com chapa de ouro, Electron Tube e redstone em 3 voltas. Um pulso por trás começa a lista; pela lateral, cancela."
+				"Ligue um comparador para acompanhar a etapa atual. Se a sequência recomeça sem parar, o sinal de entrada está contínuo."
+			]
+			icon: { id: "create_connected:sequenced_pulse_generator" }
+			id: "524F052D64EC74FF"
+			optional: true
+			rewards: [
+				{
+					id: "6DEC21211D7DF2D3"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "75D7E2AC4ACB7C7F"
+					item: { count: 4, id: "create:electron_tube" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um pulso, várias ordens"
+			tasks: [
+				{
+					id: "7061A35F3FD34665"
+					item: { count: 1, id: "create_connected:sequenced_pulse_generator" }
+					type: "item"
+				}
+				{
+					id: "6C009F3C908798F2"
+					item: { count: 1, id: "create_connected:control_chip" }
+					type: "item"
+				}
+			]
+			title: "Relógio de Processos"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Vento, pacotes e trens rendem mais quando recebem pilhas completas. O truque é segurar os itens até formar um lote e só então liberar."
+				"Use um Smart Observer para perceber quando o item certo chega e um funil de latão para mandar a quantidade exata. No vento, uma pilha leva bem menos tempo do que os mesmos itens passando um a um."
+				"Lote travado costuma ter um intruso na fila. Reserve uma saída para tudo o que não combinar com o filtro."
+			]
+			icon: { id: "create:content_observer" }
+			id: "30D55EB8D535D737"
+			optional: true
+			rewards: [
+				{
+					id: "44876F5F64A91D80"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "18D237231AC371C2"
+					item: { count: 4, id: "create:brass_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Encha antes de processar"
+			tasks: [
+				{
+					id: "2232B5AF4F6A3780"
+					item: { count: 1, id: "create:content_observer" }
+					type: "item"
+				}
+				{
+					id: "28A587D5C9AAE86E"
+					item: { count: 1, id: "create:filter" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Lotes, Não Unidades"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["30D55EB8D535D737"]
+			description: [
+				"O Empty Fan Catalyst recebe o material e passa a tratar o ar como se fosse água, lava ou fogo, sem escorrer nem incendiar nada em volta."
+				"Para lavar, encha um deles com um balde de água no Spout. Alinhe ventilador, catalisador e Depot. Troque o bloco e a mesma bancada muda de função."
+				"Se o item não muda, veja no JEI qual catalisador a receita usa e se o ar realmente chega ao Depot."
+			]
+			icon: { id: "create_connected:empty_fan_catalyst" }
+			id: "39929361477229AA"
+			optional: true
+			rewards: [
+				{
+					id: "6CACB431E698E2DC"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "41F01D74562A70DE"
+					item: { count: 12, id: "create:andesite_alloy" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Lave itens sem água pela base"
+			tasks: [
+				{
+					id: "65145495BADB6631"
+					item: { count: 1, id: "create_connected:empty_fan_catalyst" }
+					type: "item"
+				}
+				{
+					id: "2DA9FC61C0B786F5"
+					item: { count: 1, id: "create_connected:fan_splashing_catalyst" }
+					type: "item"
+				}
+			]
+			title: "Catalisador de Vento Fechado"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["39929361477229AA"]
+			description: [
+				"Uma linha completa: ferro bruto nas rodas de britagem, Crushed Raw Iron na esteira, água no vento e pepitas no cofre. Cada unidade lavada rende 9 pepitas e, às vezes, redstone."
+				"Ponha o catalisador de água acima da esteira e deixe o trecho comprido o bastante para o item não sair antes da hora."
+				"Se aparecer minério sujo no cofre, reduza o RPM da esteira. O ventilador não processa mais rápido com mais rotação."
+			]
+			icon: { id: "minecraft:iron_nugget" }
+			id: "37D17C87002EF472"
+			optional: true
+			rewards: [
+				{
+					id: "3C7903AF1B852A3D"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "47EAE95EACAEF317"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "De bruto a pepita sem tocar"
+			tasks: [
+				{
+					id: "2C5AA62688AFA37E"
+					item: { count: 1, id: "minecraft:iron_nugget" }
+					count: 64L
+					type: "item"
+				}
+				{
+					id: "5D9B83FB9247596A"
+					title: "[Confirmação manual] A linha lavou uma pilha sem ajuda"
+					type: "checkmark"
+				}
+			]
+			title: "Lavagem de Minério em Linha"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["30D55EB8D535D737"]
+			description: [
+				"Em uma receita sequencial, o JEI mostra a peça inicial, as etapas e o número de voltas. Monte um Deployer ou prensa para cada etapa, na ordem exibida."
+				"Treine com o Steam Engine portátil do Stuff & Additions: chapa de latão, Cogwheel, Large Cogwheel, Propeller e Andesite Alloy, em 3 voltas."
+				"Etapa pulada significa Deployer sem item. Um baú com funil para cada máquina evita que uma falta estrague o circuito inteiro."
+			]
+			icon: { id: "create_sa:steam_engine" }
+			id: "1878742E56494205"
+			optional: true
+			rewards: [
+				{
+					id: "2A8C32CCB3AA955E"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "4E5824CDB2650E00"
+					item: { count: 8, id: "create:cogwheel" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma máquina para cada passo da receita"
+			tasks: [
+				{
+					id: "575CB284CDD2B2BC"
+					item: { count: 1, id: "create_sa:steam_engine" }
+					type: "item"
+				}
+			]
+			title: "Montagem Sequencial sem Etapa Pulada"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["30D55EB8D535D737"]
+			description: [
+				"O Factory Gauge acompanha um item da rede e pede ingredientes quando o estoque cai. Você define a quantidade e o endereço da oficina; ele cuida do resto."
+				"Ligue os medidores dos ingredientes ao medidor do produto. A saída precisa voltar para um inventário da mesma rede, senão ele pede para sempre."
+				"Conexão verde quer dizer meta cumprida. Um Repackager antes da oficina evita que duas encomendas se misturem."
+			]
+			icon: { id: "create:factory_gauge" }
+			id: "68B7E0298EF3F1A0"
+			optional: true
+			rewards: [
+				{
+					id: "170C9D82B26F068F"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "6026FF1FF2D588DF"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "A fábrica repõe o que falta"
+			tasks: [
+				{
+					id: "66C29A0F738D8304"
+					item: { count: 1, id: "create:factory_gauge" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Meta de Estoque"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["68B7E0298EF3F1A0"]
+			description: [
+				"Um Display Link lê a máquina em que foi preso e envia o dado a um Display Board. Estoque, stress, velocidade e trens podem dividir a mesma parede."
+				"Clique primeiro no painel com o Link na mão e depois coloque-o na fonte. O Display Board precisa de rotação para virar as letras."
+				"Painel que não muda está sem rotação ou tem redstone no Link, que congela o envio até o sinal sair."
+			]
+			icon: { id: "create:display_link" }
+			id: "1EC6A47CC8988647"
+			optional: true
+			rewards: [
+				{
+					id: "7B815657DDAB6F1A"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "723F816C6F110254"
+					item: { count: 8, id: "create:brass_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Veja o problema antes que ele cresça"
+			tasks: [
+				{
+					id: "6D84F3B9B1839849"
+					item: { count: 1, id: "create:display_link" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "24F957BDD5A9073D"
+					item: { count: 1, id: "create:display_board" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Painel da Fábrica"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["68B7E0298EF3F1A0"]
+			description: [
+				"O Redstone Requester guarda um pedido pronto e o repete a cada pulso. Bom para kits: trilhos e lastro, comida de expedição, munição."
+				"Vincule-o a um Stock Link antes de posicionar, monte a lista na tela e escreva o endereço de entrega. Um botão no lugar certo vira um almoxarifado."
+				"Se nada chega, teste o mesmo pedido pelo Stock Ticker. Funcionou lá, o erro está no endereço ou na rede do Requester."
+			]
+			icon: { id: "create:redstone_requester" }
+			id: "66CB47DC0E31D18C"
+			optional: true
+			rewards: [
+				{
+					id: "1CA197F691BC7994"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "4935525E2B25B313"
+					item: { count: 8, id: "create:cardboard" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Reabasteça a oficina com um pulso"
+			tasks: [
+				{
+					id: "1C116D068BFCA31B"
+					item: { count: 1, id: "create:redstone_requester" }
+					type: "item"
+				}
+				{
+					id: "6D1FAB47F7614301"
+					item: { count: 1, id: "create:package_filter" }
+					type: "item"
+				}
+			]
+			title: "Pedido por Botão"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"33BFEB0E3A734FCB"
+				"68B7E0298EF3F1A0"
+			]
+			description: [
+				"Antes de ampliar, provoque três falhas: encha o destino, tire um ingrediente e derrube a rotação. O Brake serve para isso: com redstone, ele sobrecarrega a rede e para tudo."
+				"Observe onde os itens param. A linha boa trava limpa e volta sozinha quando a causa some. A ruim derrama itens, mistura estoques ou exige desmontar algo."
+				"Anote cada ponto que pediu sua mão e resolva com sensor, saída extra ou disjuntor."
+			]
+			icon: { id: "create_connected:brake" }
+			id: "1A63392581CB61F9"
+			optional: true
+			rewards: [
+				{
+					id: "3AA37AA14B7A0D1C"
+					xp: 160
+					type: "xp"
+				}
+				{
+					id: "1F1C4BCF75381257"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Quebre a fábrica de propósito"
+			tasks: [
+				{
+					id: "19AFA82807F2CD57"
+					title: "[Confirmação manual] Testei destino cheio, falta de ingrediente e queda de rotação"
+					type: "checkmark"
+				}
+				{
+					id: "6943A7ABBB37D3D7"
+					item: { count: 1, id: "create_connected:brake" }
+					type: "item"
+				}
+			]
+			title: "Prova de Carga"
+			x: 4.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["Conta de stress, lotes, montagem sequencial e estoque com meta."]
+	title: "Create · Engenharia de Fábrica"
+}

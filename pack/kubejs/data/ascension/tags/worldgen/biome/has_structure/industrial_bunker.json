@@ -7,8 +7,45 @@
     "regions_unexplored:clover_plains",
     "regions_unexplored:prairie",
     "regions_unexplored:barley_fields",
-    "biomesoplenty:redwood_forest",
-    "regions_unexplored:sparse_redwoods",
-    "bloomingnature:highland_woods"
+    {
+      "id": "biomesoplenty:grassland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:prairie",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:pasture",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:field",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:lush_savanna",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:scrubland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:dryland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:redwood_forest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:sparse_redwoods",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:highland_woods",
+      "required": false
+    }
   ]
 }

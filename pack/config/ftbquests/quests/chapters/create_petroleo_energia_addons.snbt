@@ -5,14 +5,14 @@
 	group: "591025DFA36F34D9"
 	icon: { id: "tfmg:steel_distillation_controller" }
 	id: "277B691928A8CC08"
-	order_index: 6
+	order_index: 4
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: conhecer os principais addons industriais e utilitários do Create neste pack."
-				"Ordem sugerida: TFMG/Diesel (petróleo e aço) → New Age/Crafts & Additions (FE) → Enchantment Industry / Schematicannon."
-				"Dica: todos os combustíveis e aços são unificados pelo Almost Unified — verifique sempre o JEI!"
+				"Este capítulo tem ramos independentes. Petróleo com Diesel Generators, aço e cabos com TFMG, eletricidade com Crafts & Additions ou New Age, e plantas com o Schematicannon."
+				"Comece pelo que sua base precisa hoje. Quem quer combustível segue o Oil Scanner; quem quer metal vai ao Coke Oven; quem já tem rotação de sobra pode ir direto à eletricidade."
+				"Petróleo, diesel e gasolina de mods diferentes podem ter nomes parecidos. Antes de ligar um cano, confira no JEI qual líquido a máquina aceita."
 			]
 			icon: { id: "tfmg:steel_ingot" }
 			id: "2489D58D0FDC5AFF"
@@ -26,24 +26,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Indústria pesada sobre cinética"
+			subtitle: "Petróleo, aço, eletricidade ou construção"
 			tasks: [
 				{
 					id: "2DE1E343AA806E26"
-					title: "[Checklist manual] Conheci os addons instalados do Create."
+					title: "Conheci os addons instalados do Create."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Ecossistema Create Expandido"
+			title: "Guia: Escolha um Ramo da Indústria"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2489D58D0FDC5AFF"]
 			description: [
-				"Como usar: clique direito com oil_scanner no chão até encontrar leitura alta ('high') de petróleo."
-				"Dica: prefira biomas oceânicos ou planícies abertas onde é fácil construir a torre de extração."
-				"Próximo passo: monte o Pumpjack sobre o ponto encontrado."
+				"O Oil Scanner informa quanto petróleo existe no chunk em que você está. A quantidade muda de chunk para chunk e conforme o bioma."
+				"Clique com o botão direito em um lugar, ande até o chunk vizinho e repita. Vale procurar em desertos, savanas, badlands, planícies e oceanos profundos. Anote os melhores no mapa."
+				"Leitura zerada não é defeito: aquele chunk está seco. Escolha um ponto com espaço para a torre e com caminho para canos ou trem."
 			]
 			icon: { id: "createdieselgenerators:oil_scanner" }
 			id: "522598626182B4A3"
@@ -56,7 +56,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Encontre reservas subterrâneas"
+			subtitle: "Leia o chunk antes de furar"
 			tasks: [
 				{
 					id: "10317F23CDDF449C"
@@ -64,16 +64,16 @@
 					type: "item"
 				}
 			]
-			title: "Diesel Generators · Oil Scanner"
-			x: 2.4d
+			title: "Oil Scanner · Ache o Petróleo"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["522598626182B4A3"]
 			description: [
-				"Como montar: alinhe pumpjack_hole até o lençol, conecte bearing, crank e head e dê rotação."
-				"Dica: leve o petróleo para tanques ou encha vagões-tanque para refinar na base principal."
-				"Verificação: confira o nível de óleo cru subindo no Fluid Tank conectado."
+				"O Pumpjack puxa o petróleo do chunk marcado pelo scanner. O corpo é uma peça móvel, colada, apoiada em dois bearings e movida pela Pumpjack Crank."
+				"Leve o Pumpjack Hole e um cano reto até a rocha matriz. Monte cabeça, braço e bearings, passe Super Glue no conjunto e dê rotação à manivela. Uma Mechanical Pump recolhe o óleo."
+				"Se balança e não sai nada, o furo não chega ao fundo, falta a bomba ou o chunk está seco. Segure W na cabeça do Pumpjack para conferir a posição de cada parte."
 			]
 			icon: { id: "createdieselgenerators:pumpjack_head" }
 			id: "5787CB304812CB8C"
@@ -86,7 +86,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Bombeie óleo cru continuamente"
+			subtitle: "A torre que balança e bombeia"
 			tasks: [
 				{
 					id: "5C5D524F23C6E429"
@@ -99,16 +99,16 @@
 					type: "item"
 				}
 			]
-			title: "Pumpjack & Extração de Petróleo"
-			x: 4.8d
+			title: "Pumpjack · Extração de Petróleo"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5787CB304812CB8C"]
 			description: [
-				"Como montar: empilhe Fluid Tanks e aplique Distillation Controller com calor abaixo (Blaze Burner)."
-				"Uso: combustível direto para motores Diesel, geradores elétricos e foguetes Ad Astra (via Fuel Refinery)."
-				"Dica: mantenha saída separada em tanques distintos para cada fração destilada."
+				"A Distillation Controller transforma uma coluna de Fluid Tanks, com 3 ou mais blocos de altura, em uma torre. O óleo cru entra e sai separado em diesel e gasolina."
+				"Aplique o controlador no tanque, ponha Blaze Burners embaixo e um cano para cada saída. Com calor comum, 100 mB de óleo rendem 50 de cada; com superaquecimento, 75 de cada."
+				"Torre parada quase sempre tem uma saída cheia. Esvazie os dois tanques, mesmo que você só use um dos combustíveis."
 			]
 			icon: { id: "createdieselgenerators:distillation_controller" }
 			id: "1ECD7D20B9828482"
@@ -121,7 +121,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Separe Diesel e Gasoline"
+			subtitle: "Do óleo cru a diesel e gasolina"
 			tasks: [
 				{
 					id: "291D906891961D96"
@@ -129,18 +129,18 @@
 					type: "item"
 				}
 			]
-			title: "Distillation Tower (Diesel Gen)"
-			x: 7.2d
+			title: "Torre de Destilação"
+			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1ECD7D20B9828482"]
 			description: [
-				"O que são: diesel_engine, modular_diesel_engine e huge_diesel_engine geram milhares de SU compactos."
-				"Por quê: ideais para grandes fábricas, usinas ou motores industriais longe de quedas d'água."
-				"Erro comum: misturar combustível errado ou esquecer exaustão/abastecimento contínuo."
+				"O Large Diesel Engine é o motor modular: encoste um no outro e a força soma. O Canister leva combustível de um lado para o outro."
+				"Alimente por cano com diesel, gasolina, biodiesel, etanol ou óleo vegetal. O diesel é o mais forte deles. Um sinal de redstone desliga o motor quando a oficina está parada."
+				"Motor parado está sem combustível no cano ou com sinal ligado. Turbocharger e Silencer são melhorias opcionais para quando a linha já estiver estável."
 			]
-			icon: { id: "createdieselgenerators:diesel_engine" }
+			icon: { id: "createdieselgenerators:large_diesel_engine" }
 			id: "7336EC4BF110C897"
 			optional: true
 			rewards: [
@@ -151,11 +151,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Transforme combustível em SU"
+			subtitle: "Potência que cresce em fila"
 			tasks: [
 				{
 					id: "36B8B6EF0AF3A6A5"
-					item: { count: 1, id: "createdieselgenerators:diesel_engine" }
+					item: { count: 1, id: "createdieselgenerators:large_diesel_engine" }
 					type: "item"
 				}
 				{
@@ -164,16 +164,16 @@
 					type: "item"
 				}
 			]
-			title: "Diesel Engines · Torque Pesado"
-			x: 7.2d
-			y: 1.9d
+			title: "Motor Modular e Canister"
+			x: 8.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["7336EC4BF110C897"]
+			dependencies: ["2489D58D0FDC5AFF"]
 			description: [
-				"Como montar: construa o Coke Oven do TFMG com entrada de carvão e saída de creosoto e Coal Coke."
-				"Por quê: Coal Coke é o combustível base do Alto-Forno (Blast Furnace) e de receitas pesadas."
-				"Dica: use também o Coke Oven do IE se preferir — os resultados são compatíveis por tag."
+				"O Coke Oven do TFMG assa carvão devagar e entrega Coal Coke, o combustível do alto-forno. De quebra, saem creosoto e dióxido de carbono."
+				"Encha o forno com carvão por qualquer bloco dele. O gás sai por cima e o creosoto pelos lados, então prepare um cano para cada um antes de deixar trabalhando."
+				"O processo é lento de propósito; construa mais de um forno em vez de esperar. Se ele parar, uma das saídas está cheia."
 			]
 			icon: { id: "tfmg:coke_oven" }
 			id: "5F20027588CDAA69"
@@ -186,7 +186,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Carbono industrial para aço"
+			subtitle: "O carbono que faz aço"
 			tasks: [
 				{
 					id: "513F0E58140518B8"
@@ -200,16 +200,16 @@
 					type: "item"
 				}
 			]
-			title: "TFMG · Coke Oven & Coal Coke"
-			x: 4.8d
-			y: 1.9d
+			title: "TFMG · Coke Oven e Coal Coke"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["5F20027588CDAA69"]
 			description: [
-				"Como montar: monte o Alto-Forno com blast_furnace_output, reinforcement e hatch."
-				"Por quê: aço (Steel) e alumínio (Aluminum) alimentam cabos, motores, tanques e foguetes."
-				"Verificação: acompanhe no JEI a receita de Steel usando ferro + Coal Coke."
+				"O alto-forno do TFMG derrete ferro com Coal Coke e devolve aço líquido e escória. O alumínio não passa por aqui: ele sai de uma cuba com eletrodos."
+				"Levante um anel de tijolos refratários ao redor da saída, ponha os reforços e uma Hatch para o ar quente. Os itens entram por cima. O Blast Stove aquece o ar com combustível."
+				"Leve o aço líquido à Casting Basin para virar lingote. Se o Blast Stove para, dê saída ao dióxido de carbono por uma chaminé."
 			]
 			icon: { id: "tfmg:blast_furnace_output" }
 			id: "252C5F16F562FDBE"
@@ -222,7 +222,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Produção de aço e alumínio"
+			subtitle: "Ar quente, coque e ferro"
 			tasks: [
 				{
 					id: "5C8EF87578DD8200"
@@ -236,16 +236,16 @@
 					type: "item"
 				}
 			]
-			title: "TFMG · Blast Furnace & Aço"
-			x: 2.4d
-			y: 1.9d
+			title: "TFMG · Alto-Forno e Aço"
+			x: 4.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["252C5F16F562FDBE"]
 			description: [
-				"O que é: infraestrutura elétrica própria do TFMG (aluminum_wire, capacitor, cable_connector)."
-				"Como usar: ligue em série para alimentar máquinas TFMG e iluminação industrial da fábrica."
-				"Dica: evite sobrecarregar a mesma linha sem capacitor intermediário."
+				"O TFMG tem rede elétrica própria, com cabos, resistência e aparelhos industriais. Cable Connectors fazem a ponte entre essa rede e as máquinas que usam FE."
+				"Ligue dois conectores com um carretel de fio de cobre, alumínio ou constantan. Com a chave, escolha se o conector recebe ou entrega FE. O acumulador recebe por baixo e entrega por cima."
+				"Aparelho apagado com fio no lugar costuma ser conector no modo errado. Olhe a rede com os óculos antes de dobrar a geração."
 			]
 			icon: { id: "tfmg:capacitor" }
 			id: "598E05FD32775CA5"
@@ -258,7 +258,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Geradores, capacitores e conectores"
+			subtitle: "Leve eletricidade sem perder a linha"
 			tasks: [
 				{
 					id: "3737E4E9553C9078"
@@ -272,18 +272,18 @@
 					type: "item"
 				}
 			]
-			title: "TFMG · Cabos & Eletricidade"
-			x: 0.0d
-			y: 1.9d
+			title: "TFMG · Cabos e Capacitores"
+			x: 6.0d
+			y: 2.25d
 		}
 		{
-			dependencies: ["598E05FD32775CA5"]
+			dependencies: ["2489D58D0FDC5AFF"]
 			description: [
-				"Como funciona: Alternator converte SU → FE; Electric Motor converte FE → SU!"
-				"Rolling Mill: estica lingotes em barras e fios (spool) essenciais para eletrônica."
-				"Verificação: teste um Alternator ligado a uma Water Wheel carregando um Modular Accumulator."
+				"O Alternator gera FE a partir de 32 RPM e produz mais conforme acelera. Falta guardar essa energia: o Modular Accumulator cresce em bloco e armazena muito."
+				"Prenda um Connector no gerador e outro no acumulador, una os dois com um carretel e escolha puxar ou empurrar energia em cada ponta. A Rolling Mill faz os fios."
+				"Se o acumulador não enche, o Connector do gerador está empurrando em vez de puxar. Motores elétricos gastam mais FE quanto maior o RPM pedido."
 			]
-			icon: { id: "createaddition:alternator" }
+			icon: { id: "createaddition:modular_accumulator" }
 			id: "1F953A5D6EE1FA6B"
 			optional: true
 			rewards: [
@@ -294,16 +294,17 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ponte direta entre SU e FE"
+			subtitle: "Guarde e distribua o que o Alternator gera"
 			tasks: [
 				{
 					id: "3A4CF899B6C9B9A1"
-					item: { count: 1, id: "createaddition:alternator" }
+					item: { count: 1, id: "createaddition:modular_accumulator" }
 					type: "item"
 				}
 				{
 					id: "36A8FBA029E04C04"
-					item: { count: 1, id: "createaddition:electric_motor" }
+					item: { count: 1, id: "createaddition:connector" }
+					count: 2L
 					type: "item"
 				}
 				{
@@ -312,16 +313,16 @@
 					type: "item"
 				}
 			]
-			title: "Crafts & Additions · Alternator & Motor"
-			x: 0.0d
-			y: 3.8d
+			title: "Rede Elétrica do Crafts & Additions"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["1F953A5D6EE1FA6B"]
+			dependencies: ["2489D58D0FDC5AFF"]
 			description: [
-				"Como montar: gire Generator Coil cercada por ímãs (Magnetite/Redstone/Netherite) junto a Carbon Brushes."
-				"Energiser: carrega itens e transforma ouro/ferro/diamante em fios sobrecarregados."
-				"Próximo passo: experimente o reator nuclear térmico do New Age apenas em área segura e resfriada."
+				"No New Age, Generator Coils giram cercadas por ímãs e as Carbon Brushes recolhem a energia. Ímãs melhores aproveitam uma parte maior do SU gasto."
+				"Monte as bobinas em um eixo, feche os quatro lados com ímãs e ponha uma Brush na ponta. O Energiser usa energia e rotação para carregar itens em um Depot ou esteira."
+				"Pouca energia quase sempre é ímã fraco ou lado aberto. O reator do mesmo mod gera calor extremo: bloco superaquecido vira lava, então deixe-o para uma área isolada."
 			]
 			icon: { id: "create_new_age:carbon_brushes" }
 			id: "30E52724C1BF98F7"
@@ -334,7 +335,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Geração elétrica escalável"
+			subtitle: "Eletricidade que cresce com o campo magnético"
 			tasks: [
 				{
 					id: "7986EA50B22E76EF"
@@ -352,18 +353,18 @@
 					type: "item"
 				}
 			]
-			title: "Create: New Age · Bobinas & Ímãs"
-			x: 2.4d
-			y: 3.8d
+			title: "Create: New Age · Bobinas e Ímãs"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["30E52724C1BF98F7"]
+			dependencies: ["2489D58D0FDC5AFF"]
 			description: [
-				"Como usar: coloque um arquivo .nbt em schematics/, grave em um Empty Schematic na Table e carregue no Cannon."
-				"Abastecimento: coloque baús ao lado com os materiais listados no livro e pólvora dentro do canhão."
-				"Lembrete: este pack já traz 5 schematics originais prontos na pasta schematics/!"
+				"Depois de imprimir uma planta pronta, faça a sua. A Schematic And Quill marca dois cantos e salva a construção na pasta schematics."
+				"Leve o arquivo à Schematic Table para gravar em um Empty Schematic. Posicione o holograma, encoste baús com os blocos no Schematicannon e abasteça-o de pólvora."
+				"Peças do Create, trilhos e baús cheios pedem revisão depois da impressão. O canhão espera pelo bloco que falta, a menos que você mande pular. A lista de materiais também vale como pedido no Stock Ticker."
 			]
-			icon: { id: "create:schematic_table" }
+			icon: { id: "create:schematic_and_quill" }
 			id: "57F31ED5D4995CFD"
 			optional: true
 			rewards: [
@@ -374,34 +375,41 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Imprima megaconstruções automaticamente"
+			subtitle: "Schematic And Quill e pólvora"
 			tasks: [
 				{
 					id: "182787689EAFE6D4"
-					item: { count: 1, id: "create:schematic_table" }
+					item: { count: 1, id: "create:schematic_and_quill" }
 					type: "item"
 				}
 				{
 					id: "4069ABF544500009"
-					item: { count: 1, id: "create:schematicannon" }
+					item: { count: 1, id: "create:schematic" }
 					type: "item"
 				}
 				{
 					id: "50C42278236314DD"
-					item: { count: 1, id: "create:empty_schematic" }
+					item: { count: 1, id: "minecraft:gunpowder" }
+					count: 16L
 					type: "item"
 				}
 			]
-			title: "Schematicannon & Schematic Table"
-			x: 4.8d
-			y: 3.8d
+			title: "Copie Suas Próprias Construções"
+			x: 2.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["57F31ED5D4995CFD"]
+			dependencies: [
+				"1F953A5D6EE1FA6B"
+				"57F31ED5D4995CFD"
+				"252C5F16F562FDBE"
+				"7336EC4BF110C897"
+			]
+			dependency_requirement: "one_completed"
 			description: [
-				"Objetivo: testar uma usina Diesel/TFMG/New Age ou imprimir uma das 5 plantas prontas no Schematicannon."
-				"Verificação: confirme que todos os materiais foram colocados sem obstruções e sem quebrar o terreno."
-				"Dica: faça backup antes de imprimir perto de máquinas ou veículos montados."
+				"Este fechamento aceita qualquer ramo: um motor a combustível, uma corrida de aço, uma rede elétrica carregando ou uma planta impressa inteira."
+				"Deixe a instalação trabalhar por alguns minutos e observe o ponto fraco: tanque que enche, fio que não entrega, bloco que faltou no canhão."
+				"Faça uma cópia do mundo antes de imprimir perto de máquinas ou veículos. O holograma mostra o que será trocado, mas um baú coberto pela planta se perde."
 			]
 			icon: { id: "create:schematicannon" }
 			id: "5ACFDE6E19EEAD55"
@@ -414,19 +422,19 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Teste real de energia + impressão"
+			subtitle: "Conclua qualquer um dos ramos"
 			tasks: [
 				{
 					id: "7EA56A6FC234062E"
-					title: "[Checklist manual] Testei o Schematicannon ou uma linha TFMG/Diesel/New Age em funcionamento."
+					title: "Testei o Schematicannon ou uma linha TFMG/Diesel/New Age em funcionamento."
 					type: "checkmark"
 				}
 			]
-			title: "Check: Construção / Usina Operando"
-			x: 7.2d
-			y: 3.8d
+			title: "Check: Usina ou Construção Operando"
+			x: 10.0d
+			y: 0.0d
 		}
 	]
-	subtitle: ["Petróleo, aço industrial, eletricidade rotativa, encantamentos, jetpack e plantas"]
+	subtitle: ["Petróleo, aço industrial, eletricidade rotativa e plantas, em ramos independentes"]
 	title: "Create Addons · TFMG, Diesel, New Age & Schematicannon"
 }

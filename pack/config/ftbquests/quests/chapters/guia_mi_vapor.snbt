@@ -1,0 +1,483 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_mi_vapor"
+	group: "113CF6BCDD285672"
+	icon: { id: "modern_industrialization:steel_upgrade" }
+	id: "4D2907E63E4CB193"
+	order_index: 10
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["26A0EEDF2DB633A8"]
+			description: [
+				"Moa tijolos no Forge Hammer para fazer pó de tijolo. Na bancada, dois pós e duas bolas de argila rendem três de argila refratária. Asse, junte quatro tijolos e você tem um bloco."
+				"O processo fica mais barato com um martelo na mão ou com as máquinas a vapor. No misturador, a mesma mistura rende quatro em vez de três. Faça só o necessário no primeiro dia."
+				"Uma boa margem de rio tem argila de sobra. Leve uma pá com Fortuna se tiver."
+			]
+			icon: { id: "modern_industrialization:fire_clay_bricks" }
+			id: "57D5C2EC8EB83620"
+			optional: true
+			rewards: [
+				{
+					id: "74298B40462C09FA"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "3A6ABD4946BDF0B7"
+					item: { count: 32, id: "minecraft:clay_ball" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Tijolo moído que aguenta o fogo"
+			tasks: [
+				{
+					id: "7AFAC23B318F3087"
+					item: { count: 1, id: "modern_industrialization:fire_clay_bricks" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Argila Refratária"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["57D5C2EC8EB83620"]
+			description: [
+				"A Steam Mining Drill abre um túnel de 3×3. Ela leva água e um combustível de fornalha, e o próprio aparelho faz o vapor."
+				"Pede três diamantes, então não é a primeira ferramenta. Em troca, limpa espaço para a fábrica em minutos."
+				"Leve um balde e uma pilha de carvão. Quando ficar lenta, está sem um dos dois."
+			]
+			icon: { id: "modern_industrialization:steam_mining_drill" }
+			id: "569456E7AD3987BB"
+			optional: true
+			rewards: [
+				{
+					id: "57C9C75795BB9494"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "151394D51443E12D"
+					item: { count: 32, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma mina de 3×3 no começo do jogo"
+			tasks: [
+				{
+					id: "1A085539A2B74C32"
+					item: { count: 1, id: "modern_industrialization:steam_mining_drill" }
+					type: "item"
+				}
+			]
+			title: "Broca a Vapor"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2ABF816E4469375A"]
+			description: [
+				"O barril guarda muito de um item, e o tanque guarda um fluido. Os dois usam oito chapas de bronze e mantêm o conteúdo quando quebrados."
+				"Um tanque entre a caldeira e as máquinas aguenta os momentos de pico. Um barril na saída evita que a linha pare por falta de espaço."
+				"Cada metal melhor aumenta a capacidade. Comece com bronze onde o volume é pequeno."
+			]
+			icon: { id: "modern_industrialization:bronze_barrel" }
+			id: "48CABC77B2D7E311"
+			optional: true
+			rewards: [
+				{
+					id: "6984C6F5C1A18484"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "4599940663D1FF58"
+					item: { count: 2, id: "minecraft:barrel" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Guardar sem baú"
+			tasks: [
+				{
+					id: "472C742D27B896AE"
+					item: { count: 1, id: "modern_industrialization:bronze_barrel" }
+					type: "item"
+				}
+				{
+					id: "6EC3B9166A723A64"
+					item: { count: 1, id: "modern_industrialization:bronze_tank" }
+					type: "item"
+				}
+			]
+			title: "Barril e Tanque de Bronze"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["64B1FB39FEDC0489"]
+			description: [
+				"Clique com o Steel Upgrade em uma máquina de bronze e ela vira de aço. O que estava dentro e as saídas continuam iguais."
+				"A de aço trabalha no dobro da velocidade e aceita receitas de até 4 por tick, contra 2 da de bronze."
+				"Melhore primeiro a que forma fila: em geral o compressor. Mais máquinas de aço também pedem mais vapor, então olhe a caldeira."
+			]
+			icon: { id: "modern_industrialization:steel_upgrade" }
+			id: "1B1CF0E73A879941"
+			optional: true
+			rewards: [
+				{
+					id: "3FD4F4B50E5C47A2"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "36A333A44B7B02F4"
+					item: { count: 4, id: "modern_industrialization:steel_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Aproveite a máquina que já existe"
+			tasks: [
+				{
+					id: "1D462701F3F2D1F8"
+					item: { count: 1, id: "modern_industrialization:steel_upgrade" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "1E0872D9A17FD4ED"
+					advancement: "modern_industrialization:used_steel_upgrade"
+					criterion: ""
+					optional_task: true
+					title: "Use a melhoria em uma máquina"
+					type: "advancement"
+				}
+			]
+			title: "Melhoria de Aço"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["64B1FB39FEDC0489"]
+			description: [
+				"O Packer junta peças: nove pepitas em um lingote, dois lingotes em um lingote duplo. Um molde dentro dele decide o que sai."
+				"Ele também veste o fio com borracha para fazer cabo. O Unpacker faz o contrário e desmonta máquinas e portas."
+				"O molde não se gasta. Se a receita certa não sai, há dois resultados possíveis e falta o molde."
+			]
+			icon: { id: "modern_industrialization:steel_packer" }
+			id: "6B686931439A97E5"
+			optional: true
+			rewards: [
+				{
+					id: "64F0E36654F284A9"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "50C3E0C606C41B0F"
+					item: { count: 8, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Packer, moldes e cabos"
+			tasks: [
+				{
+					id: "12132AA646C6FF03"
+					item: { count: 1, id: "modern_industrialization:steel_packer" }
+					type: "item"
+				}
+				{
+					id: "370938F6D5B08B84"
+					item: { count: 1, id: "modern_industrialization:steel_unpacker" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Empacotar e Separar"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["64B1FB39FEDC0489"]
+			description: [
+				"A lixeira do Modern Industrialization apaga itens e fluidos que chegam por tubo. Leva oito chapas de aço e um balde de lava."
+				"Ela mantém a linha andando quando um subproduto não tem uso. Creosoto antes da química é um bom exemplo."
+				"Coloque um tanque antes dela e deixe só o excesso passar. Você vai querer aquele creosoto de volta quando precisar de lubrificante."
+			]
+			icon: { id: "modern_industrialization:trash_can" }
+			id: "4483686E2DB55974"
+			optional: true
+			rewards: [
+				{
+					id: "233CFD99021B4AD2"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "3D28424AFA6351A6"
+					item: { count: 1, id: "minecraft:lava_bucket" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Para o subproduto que ninguém quer"
+			tasks: [
+				{
+					id: "5C6536D63F660559"
+					item: { count: 1, id: "modern_industrialization:trash_can" }
+					type: "item"
+				}
+			]
+			title: "Lixeira"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7F6959AC9FF4B85E"]
+			description: [
+				"A Solar Boiler, do Extended Industrialization, faz vapor com luz do sol. Ela rende metade da caldeira comum do mesmo metal e não consome combustível."
+				"Com água comum ela acumula calcário e perde até 33% do rendimento. Limpe com um machado ou use água destilada."
+				"Precisa de céu livre em cima e para à noite. Duas delas economizam o carvão que iria para uma máquina leve."
+			]
+			icon: { id: "extended_industrialization:bronze_solar_boiler" }
+			id: "5081AAC755F2793E"
+			optional: true
+			rewards: [
+				{
+					id: "136EA182D25BF84E"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2764889254E9BC96"
+					item: { count: 8, id: "minecraft:glass" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Vapor sem carvão"
+			tasks: [
+				{
+					id: "2AAA272FFBC20C10"
+					item: { count: 1, id: "extended_industrialization:bronze_solar_boiler" }
+					type: "item"
+				}
+			]
+			title: "Caldeira Solar"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["2ABF816E4469375A"]
+			description: [
+				"A Bending Machine transforma uma chapa em chapa curva e uma vara em anel. As duas peças aparecem em rotores, tanques e canos."
+				"No martelo, uma chapa curva gasta mais metal ou desgasta a ferramenta. A máquina faz com uma chapa só."
+				"Ponha logo depois do compressor. Um tubo com filtro separa o que segue plano do que vai ser curvado."
+			]
+			icon: { id: "extended_industrialization:bronze_bending_machine" }
+			id: "3D229571B0DE8B42"
+			optional: true
+			rewards: [
+				{
+					id: "75E191E059679D75"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "301737040898A27B"
+					item: { count: 12, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Chapas curvas e anéis"
+			tasks: [
+				{
+					id: "611346889F6AE9DA"
+					item: { count: 1, id: "extended_industrialization:bronze_bending_machine" }
+					type: "item"
+				}
+			]
+			title: "Dobradeira"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["1B1CF0E73A879941"]
+			description: [
+				"O Steam Farmer é uma estrutura com terra em volta. Ele ara, planta e colhe, e mantém a terra úmida quando recebe água. Gasta 32 por tick de vapor."
+				"Coloque sementes ou mudas na porta de entrada. Para árvores, desligue o arado e a água na configuração da forma."
+				"Trave as saídas em tronco e muda para descartar o resto. A versão elétrica gasta 64 e aceita fertilizante líquido."
+			]
+			icon: { id: "extended_industrialization:steam_farmer" }
+			id: "28FF3F1FD53BCB77"
+			optional: true
+			rewards: [
+				{
+					id: "69EC45C7F628702E"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "15CBDD3ABBCDEBE7"
+					item: { count: 32, id: "minecraft:wheat_seeds" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma lavoura em estrutura"
+			tasks: [
+				{
+					id: "7B3731F46394EDD5"
+					item: { count: 1, id: "extended_industrialization:steam_farmer" }
+					type: "item"
+				}
+				{
+					id: "766112481A61BB6F"
+					item: { count: 1, id: "extended_industrialization:steel_combine" }
+					type: "item"
+				}
+			]
+			title: "Fazendeiro a Vapor"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2ABF816E4469375A"]
+			description: [
+				"O Waste Collector fica embaixo dos animais e recolhe o esterco líquido. O Composter mistura isso com farinha de osso e outros restos e faz adubo."
+				"O adubo melhora a lavoura do Farmer elétrico e entra em fertilizantes mais fortes. É um bom uso para semente e folha em excesso."
+				"Coloque o coletor no piso do curral. Sem animais em cima, ele não trabalha."
+			]
+			icon: { id: "extended_industrialization:bronze_composter" }
+			id: "768372D17F3100B1"
+			optional: true
+			rewards: [
+				{
+					id: "50357AF417518130"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "69307BC4A98968B1"
+					item: { count: 16, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O resto da fazenda vira adubo"
+			tasks: [
+				{
+					id: "16EDE791FC02BDB5"
+					item: { count: 1, id: "extended_industrialization:bronze_composter" }
+					type: "item"
+				}
+				{
+					id: "46CBE7543C7B43E8"
+					item: { count: 1, id: "extended_industrialization:bronze_waste_collector" }
+					type: "item"
+				}
+			]
+			title: "Composto e Esterco"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"3D229571B0DE8B42"
+				"64B1FB39FEDC0489"
+			]
+			description: [
+				"A Canning Machine coloca comida em latas de estanho. A lata empilha, não ocupa a mesa e serve para qualquer refeição que você tenha em excesso."
+				"Faça as latas com chapas curvas de estanho. A máquina também enche e esvazia recipientes de fluido."
+				"Uma pilha de latas na nave resolve a semana. Troque o item da linha conforme a colheita."
+			]
+			icon: { id: "extended_industrialization:steel_canning_machine" }
+			id: "6AD8C76172A388E0"
+			optional: true
+			rewards: [
+				{
+					id: "4D9313D1124156CD"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "6401A645E57E6D60"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Latas para a viagem"
+			tasks: [
+				{
+					id: "2C4C226BCCB76CD9"
+					item: { count: 1, id: "extended_industrialization:steel_canning_machine" }
+					type: "item"
+				}
+				{
+					id: "41B3AF62FE59A6B4"
+					item: { count: 1, id: "extended_industrialization:tin_can" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Comida Enlatada"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["64B1FB39FEDC0489"]
+			description: [
+				"A Brewery faz as receitas do suporte de poções, sempre quatro por vez. Em vez de pó de blaze, ela usa Blazing Essence, um milibalde por rodada."
+				"Um cano com água e uma caixa de ingredientes já formam a linha. Cada etapa da poção é uma rodada, como no suporte comum."
+				"É a companheira do Electric Beacon, que consome poções. Para uso próprio, o suporte comum basta."
+			]
+			icon: { id: "extended_industrialization:steel_brewery" }
+			id: "574E8901117956F4"
+			optional: true
+			rewards: [
+				{
+					id: "2E995B02D853BCAB"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "3AF6C82B9F32041F"
+					item: { count: 4, id: "minecraft:blaze_powder" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Brewery"
+			tasks: [
+				{
+					id: "17CCB5F127D7F89F"
+					item: { count: 1, id: "extended_industrialization:steel_brewery" }
+					type: "item"
+				}
+			]
+			title: "Quatro Poções por Vez"
+			x: 0.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["Peças, estoque e fazenda antes da eletricidade"]
+	title: "Modern Industrialization: vida a vapor"
+}

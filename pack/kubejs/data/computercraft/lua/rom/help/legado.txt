@@ -1,0 +1,14 @@
+legado: terminal local do Projeto Ascension.
+Funciona em qualquer computador, sem rede.
+
+legado                  menu
+legado arquivo          lista o que foi lido
+legado arquivo GEN-012  abre um documento
+legado telemetria       ultimos dias (SIMULACAO)
+                        e dados reais do computador
+legado caixapreta       gravadores de voo e mergulho
+legado convergencia     frase das sete casas
+
+Perdeu um livro? Digite o codigo dele em
+"legado arquivo". O codigo aparece nas quests,
+na capa do livro e em outros documentos.

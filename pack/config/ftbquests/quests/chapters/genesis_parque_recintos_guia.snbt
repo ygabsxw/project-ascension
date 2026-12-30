@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "genesis_parque_recintos_guia"
-	group: "292D530A162DABE7"
+	group: "7D959BB4AA9FF2D9"
 	icon: { id: "jurassicreborn:feeder" }
 	id: "29F00B17184413F3"
-	order_index: 1
+	order_index: 2
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional/Megaprojeto] Objetivo: transformar suas criaturas criadas em um complexo seguro e visitável."
-				"Estrutura sugerida: Laboratório Central → Quarentena → Herbívoros → Carnívoros → Aquário → Aviário → Safári/Monotrilho!"
-				"Dica: combine MFFS (Era VI) para barreiras de energia invisíveis em recintos de predadores!"
+				"Marque entrada, laboratório, quarentena e recintos antes de construir. Deixe um corredor de serviço por trás de cada cerca."
+				"Separe herbívoros, carnívoros e aquáticos em blocos afastados. Um animal solto deve encontrar outra porta antes do público."
+				"Use as construções abandonadas do mundo como referência, inclusive para ver o que deu errado nelas."
 			]
 			icon: { id: "jurassicreborn:attraction_sign_safari_tour" }
 			id: "7CB5241771CB8701"
@@ -26,26 +26,26 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Identidade própria, sem copiar franquias!"
+			subtitle: "Um mapa evita demolição"
 			tasks: [
 				{
 					id: "2A7C9BC6734063E8"
-					title: "[Checklist manual] Desenhei o mapa básico do meu parque Genesis original."
+					title: "Tenho um mapa do parque com pelo menos três áreas."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Construa Seu Parque Original"
+			title: "Desenhe o parque primeiro"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["7CB5241771CB8701"]
+			dependencies: ["230D160C6371C76C"]
 			description: [
-				"Como usar: coloque o Feeder (jurassicreborn:feeder) dentro de cada recinto e abasteça com plantas ou carne conforme a dieta!"
-				"Automação: ligue um Functional Storage ou esteira Create/LaserIO para manter comida sempre cheia."
-				"Erro comum: colocar carne em recinto de herbívoro (ou vice-versa) e deixar os animais com fome."
+				"Food Crates concentram muitas porções em um item só. A de herbívoros leva madeira, um baú e quatro alimentos vegetais."
+				"Existem versões para carnívoros, onívoros, insetívoros, aquáticos e saurópodes. A caixa errada deixa o animal com fome ao lado do comedouro cheio."
+				"Uma esteira ou funil pode repor as caixas. Confira o nível a cada visita até confiar no sistema."
 			]
-			icon: { id: "jurassicreborn:feeder" }
+			icon: { id: "jurassicreborn:food_crate_herbivore" }
 			id: "6DB3FDBA9B8D03C6"
 			optional: true
 			rewards: [
@@ -56,26 +56,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Herbívoros vs Carnívoros"
+			subtitle: "O comedouro entende caixas"
 			tasks: [
 				{
 					id: "539C91EA2E510BE2"
-					item: { count: 1, id: "jurassicreborn:feeder" }
+					item: { count: 1, id: "jurassicreborn:food_crate_herbivore" }
 					type: "item"
 				}
 			]
-			title: "Feeders · Alimentação Automática"
-			x: 2.4d
-			y: 0.0d
+			title: "Uma caixa por dieta"
+			x: 0.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["6DB3FDBA9B8D03C6"]
+			dependencies: ["7CB5241771CB8701"]
 			description: [
-				"Materiais: combine blocos reforçados (SecurityCraft), vidros grossos, Bar Panels (Decorative Blocks Reborn) e MFFS!"
-				"Dica: sempre use portas duplas (antecâmara / airlock) na entrada de recintos de predadores grandes."
-				"Verificação: confira se nenhuma árvore encosta na cerca permitindo escalada ou salto."
+				"A cerca tem três partes: base, poste e fio. Todas precisam ser do mesmo nível de segurança, e os postes da mesma altura."
+				"O nível baixo usa só ferro, pedra e redstone. Ele segura animais pequenos e calmos."
+				"Faça sempre duas portas em sequência na entrada. Se uma falhar, a outra ainda fecha."
 			]
-			icon: { id: "decorative_blocks:bar_panel" }
+			icon: { id: "jurassicreborn:low_security_fence_wire" }
 			id: "108D25365E05BF81"
 			optional: true
 			rewards: [
@@ -86,26 +86,27 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Evite fugas catastróficas"
+			subtitle: "Base, poste e fio do mesmo nível"
 			tasks: [
 				{
 					id: "2B8DE327F1970D41"
-					item: { count: 1, id: "decorative_blocks:bar_panel" }
+					item: { count: 1, id: "jurassicreborn:low_security_fence_wire" }
+					count: 16L
 					type: "item"
 				}
 			]
-			title: "Cercas, Portões & Contenção"
-			x: 4.8d
+			title: "Cerca elétrica básica"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["108D25365E05BF81"]
 			description: [
-				"Sugestão: use biomas verdes, lagos rasos, samambaias e placas Gold Plaque (Supplementaries²) identificando cada espécie."
-				"Dica: deixe passarelas elevadas para observação segura dos visitantes!"
-				"Próximo passo: planeje o recinto de carnívoros isolado e com torre de vigilância."
+				"Manadas grandes pedem chão plano, água rasa e árvores altas nas bordas. Evite buracos: animais pesados ficam presos."
+				"Uma passarela elevada dá boa visão e mantém o público fora do caminho."
+				"A Paddock Sign identifica a espécie. Coloque também o que ela come, para quem cuidar do parque no seu lugar."
 			]
-			icon: { id: "suppsquared:gold_plaque" }
+			icon: { id: "jurassicreborn:paddock_sign" }
 			id: "16CAF6E3231F8760"
 			optional: true
 			rewards: [
@@ -116,24 +117,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ambientes vivos e amplos"
+			subtitle: "Espaço, sombra e placa na frente"
 			tasks: [
 				{
 					id: "1312FB3A3BB71E5E"
-					item: { count: 1, id: "suppsquared:gold_plaque" }
+					item: { count: 1, id: "jurassicreborn:paddock_sign" }
 					type: "item"
 				}
 			]
-			title: "Recinto de Herbívoros & Paisagismo"
-			x: 7.2d
+			title: "Recinto de herbívoros"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["16CAF6E3231F8760"]
+			dependencies: ["7CB5241771CB8701"]
 			description: [
-				"Sugestão: tanque profundo de vidro conectado, iluminação submarina (Simply Light / lanternas) e passarela submersa!"
-				"Dica: combine espécies do Jurassic Reborn com fauna decorativa do Hybrid Aquatic."
-				"Verificação: confirme que não há blocos vazando água na área de observação."
+				"Répteis marinhos precisam de profundidade para mergulhar. Comece com um tanque pequeno e um peixe antigo, como o Celacanto."
+				"Construa o vidro em seco, confira as bordas e só depois encha. Um túnel por baixo dá a melhor vista."
+				"A alimentação aquática tem caixa própria, que aceita peixe comum."
 			]
 			icon: { id: "simplylight:illuminant_block" }
 			id: "3845409A177DF7F2"
@@ -146,24 +147,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Criaturas aquáticas pré-históricas"
+			subtitle: "Fundo antes de largo"
 			tasks: [
 				{
 					id: "1665D60BD4AA3890"
-					title: "[Checklist manual] Projetei ou construí a área aquática/lagoa do parque."
+					title: "Minha área aquática está pronta e sem vazamentos."
 					type: "checkmark"
 				}
 			]
-			title: "Aquário Marinho & Lagoa"
-			x: 7.2d
-			y: 1.9d
+			title: "Lagoa ou aquário"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["3845409A177DF7F2"]
+			dependencies: ["7CB5241771CB8701"]
 			description: [
-				"Sugestão: construa uma cúpula envidraçada alta usando FramedBlocks/Chipped e um posto veterinário próximo para quarentena."
-				"Dica: luz natural e vegetação aérea deixam o aviário incrível nas fotos do Exposure!"
-				"Próximo passo: adicione uma sala de controle e um passeio de trem ou carro Offroad!"
+				"Reserve um recinto vazio perto do laboratório. Todo filhote passa por ali antes de conhecer os outros."
+				"Tenha dardos tranquilizantes, uma jaula de transporte e comida de todas as dietas à mão."
+				"Um teto alto de vidro transforma parte do espaço em viveiro."
 			]
 			icon: { id: "framedblocks:framed_cube" }
 			id: "1D6088F036C95B66"
@@ -176,24 +177,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cúpula alta + tratamento"
+			subtitle: "Uma sala pequena que salva o parque"
 			tasks: [
 				{
 					id: "33828E660BE96914"
-					title: "[Checklist manual] Planejei o aviário e/ou ala veterinária/quarentena."
+					title: "Tenho um recinto vazio de quarentena com jaula e dardos."
 					type: "checkmark"
 				}
 			]
-			title: "Aviário & Centro Veterinário"
-			x: 4.8d
-			y: 1.9d
+			title: "Enfermaria e quarentena"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["1D6088F036C95B66"]
+			dependencies: ["108D25365E05BF81"]
 			description: [
-				"Ideia: use computadores/monitores do CC: Tweaked para exibir status de portões, energia, alarmes e luzes de emergência!"
-				"Transporte: monte um monotrilho Create Trains ou um veículo de safári Offroad para percorrer o parque com os amigos!"
-				"Parabéns — tire uma foto com Exposure e compartilhe sua obra!"
+				"Ligue comparadores aos comedouros e mostre o nível em um monitor do CC: Tweaked ou em Display Links do Create."
+				"Portões com redstone podem fechar juntos em um botão de emergência. Teste com o parque vazio."
+				"Quando tudo responder, abra o passeio: trem, trilho de visita ou carro."
 			]
 			icon: { id: "computercraft:monitor_advanced" }
 			id: "3402CFBC33D2467B"
@@ -206,19 +207,19 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Tecnologia encontrando paleontologia"
+			subtitle: "Ver tudo de um lugar só"
 			tasks: [
 				{
 					id: "16DED93753E88768"
-					title: "[Checklist manual] Integrei iluminação/alarme, sala de controle ou rota de safári no parque."
+					title: "Minha sala de controle mostra ou comanda pelo menos uma parte do parque."
 					type: "checkmark"
 				}
 			]
-			title: "Sala de Controle (CC: Tweaked) & Safári"
-			x: 2.4d
-			y: 1.9d
+			title: "Sala de controle"
+			x: 4.0d
+			y: 1.5d
 		}
 	]
-	subtitle: ["Alimentação, contenção, segurança, CC: Tweaked e arquitetura de parque original"]
-	title: "Projeto Genesis · Recintos, Aquário, Aviário & Safári"
+	subtitle: ["Comida, cercas, quarentena e sala de controle"]
+	title: "Projeto Genesis · Recintos e parque"
 }

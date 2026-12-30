@@ -1,0 +1,644 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_genesis_parque"
+	group: "7D959BB4AA9FF2D9"
+	icon: { id: "jurassicreborn:jp_car_gate" }
+	id: "293D4C676779A078"
+	order_index: 4
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["108D25365E05BF81"]
+			description: [
+				"A cerca média pede aço no lugar do ferro. O fio só encaixa em poste do mesmo nível, com a mesma altura e base embaixo de tudo."
+				"Com a Configuration Tool você põe a placa de perigo no fio e gira as luzes do poste."
+				"Se o fio não instala, procure um bloco no caminho. A mensagem na tela diz qual é o problema."
+			]
+			icon: { id: "jurassicreborn:med_security_fence_pole" }
+			id: "1F83DE0D339A8A6F"
+			optional: true
+			rewards: [
+				{
+					id: "7F9BE9AD5685B285"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "59BC1ED394D00CBE"
+					item: { count: 32, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Cerca com placa de perigo"
+			tasks: [
+				{
+					id: "10E7594E7F84F454"
+					item: { count: 1, id: "jurassicreborn:med_security_fence_pole" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "1E58EBCD09871236"
+					item: { count: 1, id: "jurassicreborn:med_security_fence_wire" }
+					count: 12L
+					type: "item"
+				}
+				{
+					id: "14168A5C7967AD84"
+					item: { count: 1, id: "jurassicreborn:configuration_tool" }
+					type: "item"
+				}
+			]
+			title: "Segurança média"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1F83DE0D339A8A6F"]
+			description: [
+				"A cerca alta é feita a partir da média, com mais aço e redstone. Ela é a única sensata para grandes predadores."
+				"Faça duas voltas com um corredor no meio. Se a primeira cair, a segunda dá tempo de agir."
+				"Deixe um ponto de observação elevado do lado de fora."
+			]
+			icon: { id: "jurassicreborn:high_security_fence_pole" }
+			id: "7DC905E9673EA11D"
+			optional: true
+			rewards: [
+				{
+					id: "562F0CB256182953"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "44B28E9B277C7D30"
+					item: { count: 2, id: "minecraft:iron_block" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Para o que não pode sair"
+			tasks: [
+				{
+					id: "17DAF4C369F542D8"
+					item: { count: 1, id: "jurassicreborn:high_security_fence_pole" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "1995271272172D97"
+					item: { count: 1, id: "jurassicreborn:high_security_fence_wire" }
+					count: 12L
+					type: "item"
+				}
+			]
+			title: "Segurança máxima"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CB5241771CB8701"]
+			description: [
+				"O portão grande leva pedra reforçada e grades de aço. Ele abre para carros e marca a entrada do parque."
+				"Pedra reforçada rende oito por lingote de ferro. Use também em muros e no laboratório."
+				"Plante árvores altas dos dois lados e deixe a estrada reta por alguns blocos."
+			]
+			icon: { id: "jurassicreborn:jp_car_gate" }
+			id: "229466CB58B2856A"
+			optional: true
+			rewards: [
+				{
+					id: "598116A164888FCE"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "1A191AB1309EA95F"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "A foto que todo mundo tira"
+			tasks: [
+				{
+					id: "17102A33FBA04CF5"
+					item: { count: 1, id: "jurassicreborn:jp_car_gate" }
+					type: "item"
+				}
+				{
+					id: "2ED144046BE1F2E9"
+					item: { count: 1, id: "jurassicreborn:reinforced_stone" }
+					count: 32L
+					type: "item"
+				}
+			]
+			title: "Portão do parque"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1D6088F036C95B66"]
+			description: [
+				"A Dart Gun leva linha, ferro e redstone. Os dardos tranquilizantes rendem seis por pederneira e pepita de ferro."
+				"Animais grandes precisam de mais de um dardo e não caem na hora. Atire de longe e com saída atrás de você."
+				"Existem dardos com veneno e com poção. Guarde separado para não confundir em uma emergência."
+			]
+			icon: { id: "jurassicreborn:dart_gun" }
+			id: "443DC78FFCEA52F4"
+			optional: true
+			rewards: [
+				{
+					id: "1888C75B67698C3C"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "7442ACF2685562C0"
+					item: { count: 16, id: "minecraft:flint" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Dormir em vez de matar"
+			tasks: [
+				{
+					id: "2AA26DF42179D7FE"
+					item: { count: 1, id: "jurassicreborn:dart_gun" }
+					type: "item"
+				}
+				{
+					id: "6D97751282FAA1BA"
+					item: { count: 1, id: "jurassicreborn:dart_tranquilizer" }
+					count: 12L
+					type: "item"
+				}
+			]
+			title: "Dardos de campo"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["443DC78FFCEA52F4"]
+			description: [
+				"A Cage guarda um animal para transporte e mostra na descrição quem está dentro. Ela custa quatro diamantes, quatro hastes de ferro e uma guia de laço."
+				"A versão aquática troca as hastes por linha."
+				"Tranquilize o animal antes e abra a jaula com o recinto já fechado."
+			]
+			icon: { id: "jurassicreborn:cage" }
+			id: "3A6086BB3BAA3838"
+			optional: true
+			rewards: [
+				{
+					id: "2E7B5BF931478F85"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "47754902997AF6A2"
+					item: { count: 4, id: "minecraft:lead" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Jaulas de terra e de água"
+			tasks: [
+				{
+					id: "1C5BEC8F842ED978"
+					item: { count: 1, id: "jurassicreborn:cage" }
+					type: "item"
+				}
+				{
+					id: "448535A14E2BFD5E"
+					item: { count: 1, id: "jurassicreborn:aquatic_cage" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Transporte seguro"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["443DC78FFCEA52F4"]
+			description: [
+				"O Tracking Dart marca um animal, e o Tracker aponta para ele. Os dois usam bússola, ferro e redstone."
+				"Marque os predadores assim que saírem da quarentena, não depois da primeira fuga."
+				"Também serve para herbívoros soltos em reserva grande."
+			]
+			icon: { id: "jurassicreborn:tracker" }
+			id: "2DAA374FD2057FCD"
+			optional: true
+			rewards: [
+				{
+					id: "155D4B7E3DBB88BF"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1301A08EE58AF518"
+					item: { count: 2, id: "minecraft:compass" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rastreador e dardo de rastreio"
+			tasks: [
+				{
+					id: "38AB5F108ABD6742"
+					item: { count: 1, id: "jurassicreborn:tracker" }
+					type: "item"
+				}
+				{
+					id: "268768CDBB287E88"
+					item: { count: 1, id: "jurassicreborn:tracker_dart" }
+					count: 6L
+					type: "item"
+				}
+			]
+			title: "Quem saiu do lugar"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6DB3FDBA9B8D03C6"]
+			description: [
+				"Carnívoros usam carne crua e onívoros aceitam uma mistura de carne e planta. A caixa certa evita briga no comedouro."
+				"Marque cada baú com uma placa. Trocar caixas por engano é o erro mais comum de quem cuida de dois recintos."
+				"Uma fazenda comum de bois e trigo sustenta um parque médio."
+			]
+			icon: { id: "jurassicreborn:food_crate_carnivore" }
+			id: "464253E896B675E3"
+			optional: true
+			rewards: [
+				{
+					id: "2E7D7495372A60EB"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "16FE11B2630917E5"
+					item: { count: 32, id: "minecraft:beef" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Uma caixa para cada boca"
+			tasks: [
+				{
+					id: "6BA84C125784ECD2"
+					item: { count: 1, id: "jurassicreborn:food_crate_carnivore" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "534C49782949F55D"
+					item: { count: 1, id: "jurassicreborn:food_crate_omnivore" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Cardápio completo"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["6DB3FDBA9B8D03C6"]
+			description: [
+				"Insetívoros comem insetos, e eles aparecem de vez em quando ao quebrar mato, folhas de carvalho, trigo, batata, abóbora ou fardo de feno."
+				"Junte quatro e faça uma Insectivore Food Crate com um baú e tábuas. A caixa vai no comedouro, como as outras."
+				"Uma fazenda automática de trigo ou batata rende insetos sem esforço: ponha um filtro para separá-los da colheita."
+			]
+			icon: { id: "jurassicreborn:food_crate_insectivore" }
+			id: "12D3317B51BF9B59"
+			optional: true
+			rewards: [
+				{
+					id: "148CAB3B3FD5DB67"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3483DADCFEBCF57E"
+					item: { count: 32, id: "minecraft:wheat" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Grilos, baratas e besouros"
+			tasks: [
+				{
+					id: "470705BE323ED23B"
+					item: { count: 1, id: "jurassicreborn:food_crate_insectivore" }
+					type: "item"
+				}
+			]
+			title: "Cardápio de insetívoro"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["1D6088F036C95B66"]
+			description: [
+				"O Field Guide mostra o estado do animal que você examina. Consulte antes de decidir se ele está doente ou só com fome."
+				"O Pregnancy Test responde na hora e só funciona em fêmeas. O Growth Serum adianta o crescimento."
+				"Use o soro com cuidado: um adulto em cercado de filhote é um problema novo."
+			]
+			icon: { id: "jurassicreborn:field_guide" }
+			id: "69D381AECBB888FB"
+			optional: true
+			rewards: [
+				{
+					id: "3BEEC8B76242A668"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "24A6BFEFFD1FC174"
+					item: { count: 8, id: "minecraft:golden_carrot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Guia de campo, teste e soro"
+			tasks: [
+				{
+					id: "788D0B5675CD7468"
+					item: { count: 1, id: "jurassicreborn:field_guide" }
+					type: "item"
+				}
+				{
+					id: "10D6A082EC34205C"
+					item: { count: 1, id: "jurassicreborn:pregnancy_test" }
+					type: "item"
+				}
+				{
+					id: "41BEBFD5A74AEB2B"
+					item: { count: 1, id: "jurassicreborn:growth_serum" }
+					type: "item"
+				}
+			]
+			title: "Prontuário"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["6DB3FDBA9B8D03C6"]
+			description: [
+				"O Paleo Pad reúne informações do parque em uma tela portátil. O aplicativo Feeder Tracker ajuda a acompanhar os comedouros."
+				"Ele leva circuitos básicos, vidro, ferro e dois diamantes."
+				"Consulte antes da ronda e visite só os recintos que precisam."
+			]
+			icon: { id: "jurassicreborn:paleo_pad" }
+			id: "12B006B60E0ECEE6"
+			optional: true
+			rewards: [
+				{
+					id: "58FDE4B8C85A76F9"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "3FE5B2850630042B"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Paleo Pad"
+			tasks: [
+				{
+					id: "2C200C4B8441A724"
+					item: { count: 1, id: "jurassicreborn:paleo_pad" }
+					type: "item"
+				}
+			]
+			title: "Parque na palma da mão"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["3402CFBC33D2467B"]
+			description: [
+				"As câmeras combinam com a sala de controle e ajudam a mostrar que a área é vigiada. Elas usam um circuito avançado cada."
+				"Coloque nos cantos, no portão e no corredor entre as cercas."
+				"Para ver a imagem de longe, instale também a câmera do SecurityCraft com o Camera Monitor, ou um Scry Crystal do Ars Nouveau."
+			]
+			icon: { id: "jurassicreborn:security_camera" }
+			id: "32CE3BCD8D05982C"
+			optional: true
+			rewards: [
+				{
+					id: "43241AF9C88E2223"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1BEBD0E8B71BA3CB"
+					item: { count: 16, id: "minecraft:glass_pane" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Câmeras de segurança"
+			tasks: [
+				{
+					id: "39871B9E770803EA"
+					item: { count: 1, id: "jurassicreborn:security_camera" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Olhos na cerca"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["229466CB58B2856A"]
+			description: [
+				"Tour Rail guia o carro de visita sozinho. A receita rende dezesseis, e na bancada o trilho alterna entre as versões lenta, média e rápida."
+				"Use trechos lentos em frente aos recintos e rápidos entre eles."
+				"O Ford Explorer combina com o trilho. Dê uma volta sozinho antes de levar visitas."
+			]
+			icon: { id: "jurassicreborn:tour_rail" }
+			id: "5BB9C97F075C4D84"
+			optional: true
+			rewards: [
+				{
+					id: "77D417D98AEE5463"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "59BF256D35A2C00A"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "O carro que não sai da rota"
+			tasks: [
+				{
+					id: "4254B01408597AF1"
+					item: { count: 1, id: "jurassicreborn:tour_rail" }
+					count: 32L
+					type: "item"
+				}
+				{
+					id: "4A5234AA38070B35"
+					item: { count: 1, id: "jurassicreborn:ford_explorer" }
+					type: "item"
+				}
+			]
+			title: "Passeio sobre trilho"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["229466CB58B2856A"]
+			description: [
+				"O Jeep vai aonde o trilho não chega. Ele nasce de um carro inacabado, com motor, bancos, para-brisa e pneus."
+				"A Gyrosphere é uma esfera de vidro para andar entre herbívoros. O River Cruiser faz o mesmo pela água."
+				"Nunca use a esfera em recinto de predador. O vidro não foi feito para isso."
+			]
+			icon: { id: "jurassicreborn:jeep_wrangler" }
+			id: "1167F07719DD8F73"
+			optional: true
+			rewards: [
+				{
+					id: "57E5DF3D0D23F406"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "15D1F56FC6AAC707"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Jeep, esfera e barco"
+			tasks: [
+				{
+					id: "544C648E2910E569"
+					item: { count: 1, id: "jurassicreborn:jeep_wrangler" }
+					type: "item"
+				}
+				{
+					id: "1D0D3B0C0C0E5D5B"
+					item: { count: 1, id: "jurassicreborn:gyrosphere" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "5EA21E9669E6DDF4"
+					item: { count: 1, id: "jurassicreborn:river_cruiser" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Carro de serviço"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7CB5241771CB8701"]
+			description: [
+				"O centro de visitantes ainda está de pé em algumas regiões. O laboratório da ilha guarda máquinas antigas, que hoje são só peças."
+				"Ande pelos dois como quem lê um relatório: onde ficava a saída, o que quebrou primeiro, quem ficou para trás."
+				"Volte ao seu mapa e corrija o que for parecido."
+			]
+			icon: { id: "minecraft:lectern" }
+			id: "2CF9DDDC938C008A"
+			optional: true
+			rewards: [
+				{
+					id: "316DC910D4FB17FC"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "48FF91E9D461CB67"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Centro de visitantes e laboratório da ilha"
+			tasks: [
+				{
+					id: "4B411F438720D372"
+					structure: "jurassicreborn:visitor_centre"
+					title: "Visite o centro de visitantes"
+					type: "structure"
+				}
+				{
+					id: "3EA94691F340526A"
+					structure: "jurassicreborn:isla_sorna_lab"
+					title: "Visite o laboratório da ilha"
+					type: "structure"
+				}
+			]
+			title: "O que restou do primeiro"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"12B006B60E0ECEE6"
+				"5BB9C97F075C4D84"
+				"3402CFBC33D2467B"
+			]
+			description: [
+				"Faça uma lista e percorra o parque inteiro: comedouros cheios, portas em sequência, dardos na enfermaria e rota de saída livre."
+				"Convide outras pessoas e deixe que andem sem você por alguns minutos."
+				"Se algo falhar, você descobriu a tempo."
+			]
+			icon: { id: "jurassicreborn:jw_car_gate" }
+			id: "5968F41D962BD119"
+			optional: true
+			rewards: [
+				{
+					id: "32348E4EA2221BA7"
+					xp: 500
+					type: "xp"
+				}
+				{
+					id: "563B698B1714A7D9"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+				{
+					id: "516DC00EA82042A3"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Tudo ligado, tudo fechado"
+			tasks: [
+				{
+					id: "7CA0E63667FEB28E"
+					title: "[Confirmação manual] Recebi visitas e nenhum animal saiu do recinto."
+					type: "checkmark"
+				}
+			]
+			title: "Dia de abertura"
+			x: 4.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["Cercas, dardos, rações, passeio e abertura"]
+	title: "Projeto Genesis · Operação do parque"
+}

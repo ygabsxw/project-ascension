@@ -1,0 +1,528 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_ascensao_avaritia"
+	group: "2E09145D8032F66F"
+	icon: { id: "avaritia:infinity_catalyst" }
+	id: "133E9B304901720A"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["74F20008CB108EF8"]
+			description: [
+				"O Re:Avaritia existe para gastar o que sobra de uma base enorme. A rota principal usa só parte dele, com atalhos do pack. O resto é coleção: ferramentas exageradas, comidas absurdas e bancadas em escada."
+				"Siga por gosto. O caminho original das bancadas não é exigido em lugar nenhum da campanha."
+			]
+			icon: { id: "avaritia:compressed_crafting_table" }
+			id: "295F1F9821E32E7B"
+			optional: true
+			rewards: [
+				{
+					id: "267D07A4F033349A"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O que vale a pena de verdade"
+			tasks: [
+				{
+					id: "4151EEC4AFE7EA8E"
+					title: "[Confirmação manual] Sei quais partes deste mod são coleção."
+					type: "checkmark"
+				}
+			]
+			title: "Um mod feito para o excesso"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["295F1F9821E32E7B"]
+			description: [
+				"Nove bancadas viram uma comprimida, e nove dessas viram a dupla. São 81 bancadas: uma floresta pequena."
+				"Com fragmentos de eco, sculk e um catalisador em volta, a dupla vira a bancada de sculk, também de 3×3. Ela faz as primeiras receitas próprias do mod."
+				"Tudo de sculk vem das cidades antigas. Vá em silêncio e leve lã para abafar os passos."
+			]
+			icon: { id: "avaritia:double_compressed_crafting_table" }
+			id: "4C95D2460B06CB32"
+			optional: true
+			rewards: [
+				{
+					id: "1500AB16C950B755"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "505CDBDB4C49C4C5"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Nove vezes nove"
+			tasks: [
+				{
+					id: "22E89615D196979F"
+					item: { count: 1, id: "avaritia:double_compressed_crafting_table" }
+					type: "item"
+				}
+				{
+					id: "5CD597291C8F0958"
+					item: { count: 1, id: "avaritia:sculk_crafting_table" }
+					type: "item"
+				}
+			]
+			title: "A bancada de sculk"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C95D2460B06CB32"]
+			description: [
+				"Feita na bancada de sculk com crânios de esqueleto Wither, uma âncora de renascimento, netherita e uma estrela do Nether. Ela abre receitas de 5×5."
+				"Vale guardar crânios desde cedo. O encantamento de Saque aumenta a chance, e a fazenda do Wither pede os mesmos."
+				"É nela que nasce o cubo de blaze, usado nas ferramentas de fogo."
+			]
+			icon: { id: "avaritia:nether_crafting_table" }
+			id: "1A09CD1C4BF239A8"
+			optional: true
+			rewards: [
+				{
+					id: "148234F5D427C783"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Grade de 5×5"
+			tasks: [
+				{
+					id: "282B3F7D07D3D460"
+					item: { count: 1, id: "avaritia:nether_crafting_table" }
+					type: "item"
+				}
+			]
+			title: "A bancada do Nether"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1A09CD1C4BF239A8"
+				"184CE81BC6E28A81"
+			]
+			description: [
+				"Esta pede três molduras de portal do End, que não se quebram na mão. O próprio mod tem uma receita para fabricá-las na bancada do Nether, com cristais do End, blocos de esmeralda e matriz de cristal."
+				"O restante é comum do End: cristais, púrpura, sopro do dragão e um baú do Ender. Colha o sopro com garrafas vazias durante a luta."
+				"Com 49 espaços, ela já faz as ferramentas de cristal."
+			]
+			icon: { id: "avaritia:end_crafting_table" }
+			id: "4450686C5BF82505"
+			optional: true
+			rewards: [
+				{
+					id: "23EBD900FB9F18C2"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Grade de 7×7"
+			tasks: [
+				{
+					id: "26E3D01A2BEDB68D"
+					item: { count: 1, id: "avaritia:end_crafting_table" }
+					type: "item"
+				}
+			]
+			title: "A bancada do End"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["295F1F9821E32E7B"]
+			description: [
+				"Oito diamantes em volta de um fragmento de netherita formam uma treliça. Seis treliças e três estrelas do Nether dão um lingote de matriz de cristal."
+				"O pack oferece uma leva maior: oito matrizes com blocos de diamante, calorita, draconium e uma única estrela. Quase sempre é a melhor conta."
+				"A matriz é da Era VIII. A treliça pode ser adiantada antes."
+			]
+			icon: { id: "avaritia:diamond_lattice" }
+			id: "184CE81BC6E28A81"
+			optional: true
+			rewards: [
+				{
+					id: "1FCA5DEE614FA78D"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "60E8DC0BB08AB387"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Diamante levado a sério"
+			tasks: [
+				{
+					id: "1757CA8758B0D266"
+					item: { count: 1, id: "avaritia:diamond_lattice" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "62941F71B4BDAF02"
+					item: { count: 1, id: "avaritia:crystal_matrix_ingot" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Treliça e matriz"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"135C3CAEB4B69C8D"
+				"184CE81BC6E28A81"
+			]
+			description: [
+				"Quatro lingotes de nêutron e uma matriz fazem uma engrenagem. Oito baús em volta dela formam o baú comprimido, com muito mais espaço que um baú duplo no lugar de um bloco."
+				"Use onde cabem poucos blocos, como dentro de um veículo ou de uma sala compacta."
+				"Mais tarde, ele é a base do baú infinito."
+			]
+			icon: { id: "avaritia:neutron_gear" }
+			id: "180E3A3A44DCB073"
+			optional: true
+			rewards: [
+				{
+					id: "1901B924602D1345"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Engrenagem de nêutron e baú comprimido"
+			tasks: [
+				{
+					id: "2FB1BF615F03E25E"
+					item: { count: 1, id: "avaritia:neutron_gear" }
+					type: "item"
+				}
+				{
+					id: "1645211751A8530D"
+					item: { count: 1, id: "avaritia:compressed_chest" }
+					type: "item"
+				}
+			]
+			title: "Um baú que não acaba"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"135C3CAEB4B69C8D"
+				"1A09CD1C4BF239A8"
+			]
+			description: [
+				"Oito carvões em volta de uma pepita de nêutron, numa grade de 5×5, dão um carvão refinado. Ele queima por muito mais tempo que o comum."
+				"É também o caminho curto para o combustível estelar, que junta blocos desse carvão e uma singularidade eterna."
+				"Compare antes: uma pepita de nêutron vale mais em outra receita se você ainda não tem a bancada extrema."
+			]
+			icon: { id: "avaritia:refined_coal" }
+			id: "73236EE459CDFF12"
+			optional: true
+			rewards: [
+				{
+					id: "3EC9CF667D0C5CC1"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma pepita e oito carvões"
+			tasks: [
+				{
+					id: "6DB3EFDBE0ABBE6F"
+					item: { count: 1, id: "avaritia:refined_coal" }
+					type: "item"
+				}
+			]
+			title: "Carvão refinado"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1A09CD1C4BF239A8"]
+			description: [
+				"A picareta de blaze funde o que quebra: o minério já cai em lingote. O machado queima a floresta e deixa carvão vegetal. A espada corta crânios de esqueletos e os escurece."
+				"Todas usam cubos de blaze, feitos de varas, pó, bolas de fogo e detritos antigos."
+				"São fortes e divertidas, mas não substituem o equipamento do Draconic em combate sério."
+			]
+			icon: { id: "avaritia:blaze_cube" }
+			id: "65D32FFE0A39DB3E"
+			optional: true
+			rewards: [
+				{
+					id: "7D1BCE29A99FEBAD"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ferramentas de blaze"
+			tasks: [
+				{
+					id: "1FFC6E1178FB71E2"
+					item: { count: 1, id: "avaritia:blaze_cube" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "2270F7F12E94116A"
+					item: { count: 1, id: "avaritia:blaze_pickaxe" }
+					type: "item"
+				}
+			]
+			title: "Picareta que derrete"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"4450686C5BF82505"
+				"180E3A3A44DCB073"
+			]
+			description: [
+				"A picareta de cristal quebra rocha-mãe e molduras de portal do End. Ela também alterna entre Fortuna III e Toque Suave: a mesma ferramenta serve para minério e para bloco bonito."
+				"Ela gasta blocos de matriz e de nêutron. É cara, então faça depois de garantir o catalisador."
+				"Cuidado com o fundo do mundo: um buraco na rocha-mãe leva ao vazio."
+			]
+			icon: { id: "avaritia:crystal_pickaxe" }
+			id: "1A0212266F8ABFD0"
+			optional: true
+			rewards: [
+				{
+					id: "3AECADD00E7D6947"
+					xp: 130
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Quebra até a rocha-mãe"
+			tasks: [
+				{
+					id: "1EFB5C8D6DA3794B"
+					item: { count: 1, id: "avaritia:crystal_pickaxe" }
+					type: "item"
+				}
+			]
+			title: "Picareta de cristal"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"180E3A3A44DCB073"
+				"4580E35AE0251784"
+			]
+			description: [
+				"O compressor esmaga uma quantidade enorme de um só material até formar uma singularidade. O JEI mostra quanto cada metal pede. Trave a receita para que nada estranho entre."
+				"Alimente por cano direto do armazenamento. À mão, ninguém termina."
+				"Neste pack, o catalisador do infinito não precisa de singularidades. Faça o compressor pelo projeto, não por obrigação."
+			]
+			icon: { id: "avaritia:neutron_compressor" }
+			id: "60CBCFDF6889DB47"
+			optional: true
+			rewards: [
+				{
+					id: "7358F48EC5082BDF"
+					xp: 160
+					type: "xp"
+				}
+				{
+					id: "6F35AA990061719B"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Milhares de itens num ponto"
+			tasks: [
+				{
+					id: "7528D0938E65A93A"
+					item: { count: 1, id: "avaritia:neutron_compressor" }
+					type: "item"
+				}
+				{
+					id: "59909E88BAB712E5"
+					advancement: "avaritia:main/singularity"
+					criterion: ""
+					title: "Primeira singularidade"
+					type: "advancement"
+				}
+			]
+			title: "Compressor de nêutron"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4580E35AE0251784"]
+			description: [
+				"As almôndegas cósmicas juntam todas as carnes e peixes do jogo, ovos e uma pepita de nêutron. O ensopado supremo faz o mesmo com frutas, legumes e cogumelos."
+				"São as comidas mais completas do pack. O difícil não é o nêutron: é lembrar do peixe tropical e da batata venenosa."
+				"Boa desculpa para usar a fazenda, o aquário e a cozinha no mesmo dia."
+			]
+			icon: { id: "avaritia:cosmic_meatballs" }
+			id: "55640F3926B7A56C"
+			optional: true
+			rewards: [
+				{
+					id: "195984CE8E5F8400"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "776904497E7B3E56"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Uma almôndega de tudo"
+			tasks: [
+				{
+					id: "54400C50714079E6"
+					item: { count: 1, id: "avaritia:cosmic_meatballs" }
+					type: "item"
+				}
+				{
+					id: "4068CDFD1C9E58F1"
+					item: { count: 1, id: "avaritia:ultimate_stew" }
+					type: "item"
+				}
+			]
+			title: "Jantar cósmico"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"4580E35AE0251784"
+				"180E3A3A44DCB073"
+			]
+			description: [
+				"Pérolas, pedra do End, lingotes de nêutron e uma estrela formam a Endest Pearl. Atirada, ela abre um buraco negro que puxa e destrói o que está perto. Nunca use dentro de casa."
+				"Ela é ingrediente dos coletores densos, do núcleo de aprimoramento e dos anéis. Faça duas: uma para testar bem longe, outra para guardar."
+			]
+			icon: { id: "avaritia:endest_pearl" }
+			id: "3DCCEE2784986674"
+			optional: true
+			rewards: [
+				{
+					id: "5FC95BA440BA290C"
+					xp: 120
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Endest Pearl"
+			tasks: [
+				{
+					id: "28C811F6441651FC"
+					item: { count: 1, id: "avaritia:endest_pearl" }
+					type: "item"
+				}
+			]
+			title: "A pérola mais pesada"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["22291BEEC34BEEE1"]
+			description: [
+				"Depois do Núcleo da Ascensão, uma leva de Infinity rende oito lingotes e devolve o Núcleo. Isso muda a conta de todas as ferramentas."
+				"A picareta tem um modo martelo que abre uma cratera a cada golpe e guarda o resultado num aglomerado de matéria. Abra o aglomerado em casa, perto de um armazém vazio."
+				"Há filtro para proteger blocos na área. Configure antes de cavar perto da base."
+			]
+			icon: { id: "avaritia:infinity_ingot" }
+			id: "576E3518B0503B83"
+			optional: true
+			rewards: [
+				{
+					id: "168DB678324ED960"
+					xp: 200
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O bloco não resiste"
+			tasks: [
+				{
+					id: "19D8775D22AAC5B4"
+					item: { count: 1, id: "avaritia:infinity_ingot" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "74620F3872C89FFF"
+					item: { count: 1, id: "avaritia:infinity_pickaxe" }
+					type: "item"
+				}
+			]
+			title: "Picareta do infinito"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"3DCCEE2784986674"
+				"22291BEEC34BEEE1"
+			]
+			description: [
+				"O anel de nêutron guarda um cubo de 16 blocos e o recoloca em outro lugar. Marque a base com um clique, confira a prévia e solte. Dá para mudar uma casa inteira."
+				"O anel do infinito vai além: cria uma dimensão só sua, com regras de estruturas e mobs, e uma lista de quem pode entrar."
+				"Apagar essa dimensão é definitivo. Tire tudo de lá antes."
+			]
+			icon: { id: "avaritia:neutron_ring" }
+			id: "6A570909FAA9F530"
+			optional: true
+			rewards: [
+				{
+					id: "21546784E9050976"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "5B0522EAD06C1719"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "Anéis de nêutron e do infinito"
+			tasks: [
+				{
+					id: "45C3E28DD8C88457"
+					item: { count: 1, id: "avaritia:neutron_ring" }
+					type: "item"
+				}
+				{
+					id: "76F006798D1330C4"
+					item: { count: 1, id: "avaritia:infinity_ring" }
+					type: "item"
+				}
+			]
+			title: "Uma dimensão no dedo"
+			x: 8.0d
+			y: 4.5d
+		}
+	]
+	subtitle: ["Bancadas em escada, cristal, nêutron, comidas cósmicas e anéis"]
+	title: "Re:Avaritia: a Coleção do Excesso"
+}

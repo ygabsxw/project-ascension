@@ -156,6 +156,86 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Guia do visitante"
+                  },
+                  "author": "Genesis Corporation",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Genesis Corporation\\nGEN-012 · Ano 57\\n\\nBem-vindo! Antes de entrar: o vidro é duplo, o alimentador é automático e o animal ouve melhor do que você.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Da rocha ao ovo: limpar o fóssil, extrair, sequenciar, sintetizar, incubar. O laboratório aberto fica no centro de visitantes.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perdeu o ônibus? Procure genesis_visitor_center na bússola, em selvas, savanas e manguezais.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "GEN-012"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Etiqueta de incubadora"
+                  },
+                  "author": "E. M.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Genesis Corporation\\nGEN-061 · Dia 199, Ano 61\\n\\nA incubadora está limpa e vazia. Pus um bilhete no lugar do ovo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Nossa palavra é a quarta. Escolhi pensando nas mãos da Rosa no portão.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"SEGURAM\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A quinta está com quem voa.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "GEN-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

@@ -5,15 +5,14 @@
 	group: "591025DFA36F34D9"
 	icon: { id: "aeronautics:andesite_propeller" }
 	id: "1B62A7415BD33919"
-	order_index: 2
+	order_index: 9
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: entender as regras de construção e proteção de veículos físicos."
-				"Como funciona: Create Aeronautics, Offroad e Deep Seas montam estruturas reais de blocos em sublevels físicos (motor Rapier/Sable) — ou seja, seu avião, carro ou barco tem massa, centro de gravidade e empuxo de verdade!"
-				"Proteção em equipe: o mod AeroClaims está configurado para respeitar os claims do FTB Chunks e equipes do FTB Teams."
-				"Atenção importante: veículos físicos (Sable) operam na dimensão onde foram construídos — NÃO tente atravessar portais dimensionais com um veículo montado; construa ou use foguetes Ad Astra para trocar de planeta."
+				"Aeronautics, Offroad e Deep Seas transformam blocos em veículos com física: massa, centro de gravidade, empuxo e atrito. O motor por trás disso é o Sable."
+				"Por isso, um carro alto capota e um avião pesado de um lado gira. O AeroClaims estende aos veículos a proteção de terreno da sua equipe."
+				"Não leve um veículo montado por um portal comum: essa travessia não foi testada no pack. Para trocar de planeta, use os foguetes do Ad Astra e monte o veículo no destino."
 			]
 			icon: { id: "aeronautics:aviators_goggles" }
 			id: "2DEDFD498B14DA8D"
@@ -40,9 +39,9 @@
 		{
 			dependencies: ["2DEDFD498B14DA8D"]
 			description: [
-				"Objetivo: fabricar Aviator's Goggles (aeronautics:aviators_goggles) e uma Andesite Propeller (aeronautics:andesite_propeller)."
-				"Como funciona: a hélice conectada a uma fonte de rotação (ex.: motor a vapor, Electric Motor ou motor a diesel embarcado) gera empuxo proporcional à velocidade e ao tamanho das pás."
-				"Dica Ponder: segure 'W' sobre os blocos do Aeronautics para visualizar a orientação do empuxo e o posicionamento correto dos controles!"
+				"Aviator's Goggles mostram os mesmos dados dos óculos de engenheiro, em um visual de piloto. A Andesite Propeller é a hélice pronta mais simples."
+				"Ligue a hélice a um motor embarcado, como Electric Motor, diesel ou Portable Engine. Mais RPM dá mais empuxo; inverter a rotação empurra para o outro lado."
+				"Olhe a hélice com os óculos para ler empuxo e fluxo de ar. A força diminui com a altitude, então deixe margem de potência."
 			]
 			id: "3604DBC3ED4B3302"
 			rewards: [
@@ -78,9 +77,9 @@
 		{
 			dependencies: ["3604DBC3ED4B3302"]
 			description: [
-				"Objetivo: fabricar envelopes de dirigível (aeronautics:white_envelope) e um Adjustable Burner (aeronautics:adjustable_burner)."
-				"Por quê: um dirigível (airship) é a aeronave mais fácil e segura para começar! O envelope fornece sustentação para cima conforme o queimador aquece o ar, permitindo pairar, pousar em qualquer clareira e carregar baús de expedição."
-				"Dica de equilíbrio: mantenha o centro de massa simétrico (mesmo peso à esquerda e à direita) e teste o primeiro voo em um terreno aberto ou sobre água."
+				"O dirigível é o melhor primeiro veículo voador: sobe com ar quente, paira e pousa em qualquer clareira."
+				"Feche um volume com blocos de Envelope, sem frestas, e ponha o Adjustable Burner embaixo. O sinal de redstone controla o ar quente."
+				"O balão enche de cima para baixo, e o tamanho dele limita a sustentação. Se não sobe, aumente o volume ou tire peso. Teste sobre água ou campo aberto."
 			]
 			id: "3213DEA3CE248565"
 			rewards: [
@@ -96,7 +95,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Sustentação segura com balão de ar quente (Envelope + Burner)"
+			subtitle: "Sustentação com balão de ar quente"
 			tasks: [
 				{
 					id: "452952F5F0DC1957"
@@ -117,9 +116,9 @@
 		{
 			dependencies: ["3213DEA3CE248565"]
 			description: [
-				"Objetivo: fabricar o Gyroscopic Propeller Bearing (aeronautics:gyroscopic_propeller_bearing)."
-				"Por quê: permite inclinação controlada e manobras responsivas para helicópteros (excelentes para cavernas grandes, ilhas e o Projeto Genesis) e aeronaves de alta velocidade."
-				"Dica de save/reopen: sempre estacione ou pouse em local plano e desligue o empuxo antes de desconectar do servidor."
+				"O Gyroscopic Propeller Bearing inclina a própria hélice para mantê-la apontada para cima. É a peça que faz um helicóptero parar de rodopiar."
+				"Monte-o sobre o centro de massa. Redstone zera a inclinação quando você não quer a correção. Virado para baixo, ele estabiliza estruturas pesadas no topo."
+				"Levitite é outra opção de sustentação: segura o peso, mas não faz subir sozinho. Antes de sair do servidor, pouse em terreno plano e corte o empuxo."
 			]
 			id: "3BEB9E7EB83779CD"
 			optional: true
@@ -146,9 +145,9 @@
 		{
 			dependencies: ["2DEDFD498B14DA8D"]
 			description: [
-				"Objetivo: fabricar pneus (offroad:tire) e suportes de roda (offroad:wheel_mount)."
-				"Como montar: conecte os Wheel Mounts ao chassi com transmissão de rotação (Shafts/Gearboxes ligados a um motor embarcado) e instale um assento/controle de direção. Pneus maiores (Large Tire / Monstrous Tire) sobem terrenos acidentados com facilidade!"
-				"Uso recomendado: expedições por estradas entre bases, transporte de carga pesada e safári no seu parque do Projeto Genesis."
+				"Rodas do Offroad têm suspensão e atrito reais. Cada Wheel Mount recebe um pneu e a rotação que move o carro."
+				"Monte quatro suportes em pares, leve a rotação do motor até eles e clique com o pneu. Motor e carga devem ficar baixos, entre os eixos."
+				"Redstone por cima do suporte freia; pela lateral, vira a roda para aquele lado. Se patinar em subida, reduza a carga antes de trocar o motor."
 			]
 			id: "23D7EDAAF229877E"
 			rewards: [
@@ -164,7 +163,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Caminhões de carga, jipes de safári e escavadeiras móveis"
+			subtitle: "Suspensão, tração e carga por terra"
 			tasks: [
 				{
 					id: "3C6254E58F83C1DB"
@@ -186,9 +185,9 @@
 		{
 			dependencies: ["23D7EDAAF229877E"]
 			description: [
-				"Objetivo: conhecer o Borehead Bearing (offroad:borehead_bearing) e a Rockcutting Wheel (offroad:rockcutting_wheel)."
-				"Por quê: permite montar uma tuneladora sobre rodas para abrir túneis ferroviários ou rodovias inteiras através de montanhas!"
-				"Dica: instale baús ou vaults no chassi com funis para coletar automaticamente toda a pedra escavada."
+				"O Borehead Bearing gira uma cabeça de Rockcutting Wheels e abre túneis largos. Combina com ferrovias e estradas em montanha."
+				"As rodas de corte grudam umas nas outras sem cola. Inclua um baú ou vault na cabeça: é nele que os blocos quebrados vão parar."
+				"Quanto mais blocos ao mesmo tempo, mais devagar ela avança. Divida a área em dois bearings ou aumente a rotação. Sem armazenamento, ela não perfura."
 			]
 			id: "2954902F3E818107"
 			optional: true
@@ -215,8 +214,9 @@
 		{
 			dependencies: ["2DEDFD498B14DA8D"]
 			description: [
-				"Objetivo (confirmação manual honesta): após montar seu primeiro carro, barco ou aeronave, realize uma volta completa saindo da base, pousando/estacionando e retornando inteiro."
-				"Dica de segurança: leve sempre uma Waystone ou coordenadas anotadas no Xaero's Map e combustível/carvão reserva para a viagem de volta!"
+				"Faça uma volta completa com o seu primeiro veículo: sair da base, cumprir um trajeto, parar e retornar inteiro. Vale carro, barco ou aeronave."
+				"Leve combustível para o dobro da distância e anote as coordenadas do ponto de parada. Uma Waystone portátil evita a caminhada se algo quebrar."
+				"Depois, liste o que incomodou: curva larga, freio fraco, subida lenta. Corrija uma coisa por vez e repita o mesmo trajeto."
 			]
 			icon: { id: "minecraft:spyglass" }
 			id: "5B8300C5E4939D17"

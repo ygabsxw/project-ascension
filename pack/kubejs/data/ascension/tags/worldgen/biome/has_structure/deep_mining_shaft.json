@@ -9,10 +9,38 @@
     "minecraft:taiga",
     "regions_unexplored:arid_mountains",
     "regions_unexplored:highland_fields",
-    "biomesoplenty:highland",
-    "biomesoplenty:volcanic_plains",
-    "biomesoplenty:crag",
-    "regions_unexplored:mountains",
+    {
+      "id": "biomesoplenty:highland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:crag",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:wasteland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:wasteland_steppe",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:coniferous_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:fir_clearing",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:volcanic_plains",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mountains",
+      "required": false
+    },
     "minecraft:eroded_badlands"
   ]
 }

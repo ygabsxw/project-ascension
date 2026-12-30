@@ -50,20 +50,23 @@ def make_track_chapter(
         if s.get("item"):
             it = s["item"]
             if isinstance(it, str):
-                tasks.append(make_item_task(f"{key}_i", it, 1))
+                tasks.append(make_item_task(f"{key}_{s.get('task_id') or 'i'}", it, 1))
             else:
                 for j, (iid, cnt) in enumerate(it):
-                    tasks.append(make_item_task(f"{key}_i{j}", iid, cnt))
+                    # first_id mantém o ID da tarefa única que existia antes da troca.
+                    sid = s["first_id"] if j == 0 and s.get("first_id") else f"i{j}"
+                    tasks.append(make_item_task(f"{key}_{sid}", iid, cnt))
         if s.get("dim"):
             dim_id, dim_title = s["dim"]
-            tasks.append(make_dimension_task(f"{key}_d", dim_id, dim_title))
+            tasks.append(make_dimension_task(f"{key}_{s.get('task_id') or 'd'}", dim_id, dim_title))
         if s.get("struct"):
             st_id, st_title = s["struct"]
-            tasks.append(make_structure_task(f"{key}_s", st_id, st_title))
+            tasks.append(make_structure_task(f"{key}_{s.get('task_id') or 's'}", st_id, st_title))
         if s.get("check"):
-            tasks.append(make_checkmark_task(f"{key}_c", s["check"]))
+            sid = "c" if len(tasks) else s.get("task_id") or "c"
+            tasks.append(make_checkmark_task(f"{key}_{sid}", s["check"]))
         if not tasks:
-            tasks.append(make_checkmark_task(f"{key}_c", f"[Checklist manual] {s['title']}"))
+            tasks.append(make_checkmark_task(f"{key}_c", s["title"]))
 
         rewards = [make_xp_reward(key, s.get("xp", 60))]
         if s.get("table"):
@@ -95,6 +98,7 @@ def make_track_chapter(
                 shape=s.get("shape", "gear" if i == 0 else "circle"),
                 size=s.get("size", 1.15 if i == 0 else 1.0),
                 optional=s.get("optional", False),
+                min_required_dependencies=1 if s.get("any_dep") else 0,
             )
         )
     return {
@@ -125,12 +129,15 @@ def step(
     size: float = 1.0,
     optional: bool = True,
     deps=None,
+    any_dep: bool = False,
+    task_id: str | None = None,
+    first_id: str | None = None,
 ) -> dict:
     return {
         "key": key,
         "title": title,
         "subtitle": subtitle,
-        "desc": [what, how, tip],
+        "desc": [p for p in (what, how, tip) if p],
         "item": item,
         "dim": dim,
         "struct": struct,
@@ -142,4 +149,7 @@ def step(
         "size": size,
         "optional": optional,
         "deps": deps,
+        "any_dep": any_dep,
+        "task_id": task_id,
+        "first_id": first_id,
     }

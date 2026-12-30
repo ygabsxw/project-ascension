@@ -21,7 +21,10 @@
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:hot_springs",
+        "biomesoplenty:volcanic_plains",
+        "regions_unexplored:frozen_tundra"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_field_lab",
@@ -79,14 +82,17 @@
         36,
         59
       ],
-      "blocks_non_air": 31495,
+      "blocks_non_air": 31507,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:redwood_forest",
+        "regions_unexplored:sparse_redwoods",
+        "bloomingnature:highland_woods"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_industrial_bunker",
@@ -145,14 +151,18 @@
         21,
         43
       ],
-      "blocks_non_air": 11815,
+      "blocks_non_air": 11823,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:field",
+        "biomesoplenty:grassland",
+        "biomesoplenty:prairie",
+        "bloomingnature:cold_grassland"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_aeronautics_hangar",
@@ -192,14 +202,18 @@
         20,
         43
       ],
-      "blocks_non_air": 16741,
+      "blocks_non_air": 16752,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:field",
+        "biomesoplenty:grassland",
+        "biomesoplenty:prairie",
+        "bloomingnature:cold_grassland"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_rail_depot",
@@ -235,7 +249,7 @@
         18,
         73
       ],
-      "blocks_non_air": 14350,
+      "blocks_non_air": 14362,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -289,7 +303,7 @@
         27,
         61
       ],
-      "blocks_non_air": 16618,
+      "blocks_non_air": 16629,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -346,7 +360,7 @@
         48,
         59
       ],
-      "blocks_non_air": 10350,
+      "blocks_non_air": 10357,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -370,28 +384,28 @@
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/ocean_platform.nbt",
       "recoverable_equipment": [
-        "create_high_seas:anchor",
-        "create_submarine:ballast_vent",
-        "create_submarine:oxygene_diffuser",
-        "create_submarine:pump_controller",
-        "create_submarine:sonar",
-        "create_submarine:submarine_propeller",
-        "enderio:pressurized_fluid_tank",
-        "immersiveengineering:heavy_engineering",
-        "immersiveengineering:metal_barrel",
+        "createdieselgenerators:bulk_fermenter",
+        "createdieselgenerators:diesel_engine",
+        "createdieselgenerators:oil_barrel",
+        "createdieselgenerators:pumpjack_bearing",
+        "createdieselgenerators:pumpjack_crank",
         "immersiveengineering:radiator",
         "industrialforegoing:fluid_extractor",
         "industrialforegoing:latex_processing_unit",
-        "mekanism:basic_fluid_tank",
-        "modern_industrialization:bronze_boiler",
-        "modern_industrialization:steel_tank",
-        "oritech:fuel_generator_block",
         "pneumaticcraft:air_compressor",
         "pneumaticcraft:pressure_chamber_wall",
         "pneumaticcraft:refinery",
         "pneumaticcraft:refinery_output",
         "pneumaticcraft:small_tank",
-        "pneumaticcraft:thermopneumatic_processing_plant"
+        "pneumaticcraft:thermopneumatic_processing_plant",
+        "tfmg:casting_basin",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:machine_input",
+        "tfmg:pumpjack_base",
+        "tfmg:pumpjack_crank",
+        "tfmg:steel_distillation_controller",
+        "tfmg:steel_distillation_output",
+        "tfmg:surface_scanner"
       ],
       "license": "CC0-1.0"
     },
@@ -404,7 +418,7 @@
         21,
         65
       ],
-      "blocks_non_air": 35751,
+      "blocks_non_air": 35763,
       "biomes": [
         "minecraft:desert",
         "minecraft:savanna",
@@ -459,14 +473,17 @@
         22,
         81
       ],
-      "blocks_non_air": 40584,
+      "blocks_non_air": 40596,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:tropics",
+        "biomesoplenty:rainforest",
+        "regions_unexplored:sparse_rainforest"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_genesis_paddock",
@@ -519,7 +536,7 @@
         25,
         69
       ],
-      "blocks_non_air": 50054,
+      "blocks_non_air": 50066,
       "biomes": [
         "ad_astra:lunar_wastelands"
       ],
@@ -578,7 +595,7 @@
         30,
         75
       ],
-      "blocks_non_air": 37941,
+      "blocks_non_air": 37953,
       "biomes": [
         "ad_astra:martian_wastelands",
         "ad_astra:martian_canyon_creek",
@@ -1478,7 +1495,14 @@
         "lightmanscurrency:cash_register",
         "lightmanscurrency:display_case",
         "mekanism:basic_energy_cube",
-        "simplylight:wall_lamp"
+        "simplylight:wall_lamp",
+        "tfmg:asphalt",
+        "tfmg:asphalt_slab",
+        "tfmg:concrete",
+        "tfmg:concrete_slab",
+        "tfmg:concrete_wall",
+        "tfmg:traffic_light",
+        "tfmg:yellow_caution_block"
       ],
       "license": "CC0-1.0"
     },
@@ -1500,7 +1524,11 @@
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
         "regions_unexplored:grassland",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:field",
+        "biomesoplenty:grassland",
+        "biomesoplenty:prairie",
+        "bloomingnature:cold_grassland"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -1836,7 +1864,7 @@
         28,
         49
       ],
-      "blocks_non_air": 46062,
+      "blocks_non_air": 46068,
       "biomes": [
         "minecraft:forest",
         "minecraft:birch_forest",
@@ -1846,7 +1874,11 @@
         "regions_unexplored:autumnal_maple_forest",
         "regions_unexplored:deciduous_forest",
         "regions_unexplored:maple_forest",
-        "regions_unexplored:boreal_taiga"
+        "regions_unexplored:boreal_taiga",
+        "biomesoplenty:origin_valley",
+        "biomesoplenty:pasture",
+        "biomesoplenty:orchard",
+        "regions_unexplored:orchard"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -1865,7 +1897,7 @@
             28,
             49
           ],
-          "blocks_non_air": 14216,
+          "blocks_non_air": 14218,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_a.nbt"
         },
         {
@@ -1877,7 +1909,7 @@
             28,
             49
           ],
-          "blocks_non_air": 16555,
+          "blocks_non_air": 16557,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_b.nbt"
         },
         {
@@ -1889,7 +1921,7 @@
             28,
             49
           ],
-          "blocks_non_air": 15291,
+          "blocks_non_air": 15293,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_c.nbt"
         }
       ],
@@ -1929,7 +1961,7 @@
         28,
         49
       ],
-      "blocks_non_air": 45332,
+      "blocks_non_air": 45345,
       "biomes": [
         "minecraft:forest",
         "minecraft:birch_forest",
@@ -1939,7 +1971,11 @@
         "regions_unexplored:autumnal_maple_forest",
         "regions_unexplored:deciduous_forest",
         "regions_unexplored:maple_forest",
-        "regions_unexplored:boreal_taiga"
+        "regions_unexplored:boreal_taiga",
+        "biomesoplenty:origin_valley",
+        "biomesoplenty:pasture",
+        "biomesoplenty:orchard",
+        "regions_unexplored:orchard"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -1958,7 +1994,7 @@
             28,
             49
           ],
-          "blocks_non_air": 13957,
+          "blocks_non_air": 13961,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_a.nbt"
         },
         {
@@ -1970,7 +2006,7 @@
             28,
             49
           ],
-          "blocks_non_air": 16337,
+          "blocks_non_air": 16341,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_b.nbt"
         },
         {
@@ -1982,7 +2018,7 @@
             28,
             49
           ],
-          "blocks_non_air": 15038,
+          "blocks_non_air": 15043,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_c.nbt"
         }
       ],
@@ -2023,7 +2059,7 @@
         60,
         108
       ],
-      "blocks_non_air": 155193,
+      "blocks_non_air": 155214,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -2058,7 +2094,7 @@
             60,
             108
           ],
-          "blocks_non_air": 76658,
+          "blocks_non_air": 76668,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a.nbt"
         },
         {
@@ -2070,7 +2106,7 @@
             62,
             104
           ],
-          "blocks_non_air": 78535,
+          "blocks_non_air": 78546,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_b.nbt"
         }
       ],
@@ -2122,7 +2158,11 @@
         "mekanismgenerators:reactor_glass",
         "mekanismgenerators:turbine_casing",
         "mekanismgenerators:turbine_rotor",
-        "mekanismgenerators:turbine_vent"
+        "mekanismgenerators:turbine_vent",
+        "tfmg:asphalt",
+        "tfmg:metal_smokestack",
+        "tfmg:traffic_light",
+        "tfmg:yellow_caution_block"
       ],
       "license": "CC0-1.0"
     },
@@ -2136,7 +2176,7 @@
         52,
         86
       ],
-      "blocks_non_air": 113389,
+      "blocks_non_air": 113407,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -2169,7 +2209,7 @@
             52,
             86
           ],
-          "blocks_non_air": 38044,
+          "blocks_non_air": 38051,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_a.nbt"
         },
         {
@@ -2181,7 +2221,7 @@
             50,
             84
           ],
-          "blocks_non_air": 36414,
+          "blocks_non_air": 36419,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_b.nbt"
         },
         {
@@ -2193,19 +2233,21 @@
             54,
             88
           ],
-          "blocks_non_air": 38931,
+          "blocks_non_air": 38937,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_c.nbt"
         }
       ],
       "recoverable_equipment": [
-        "enderio:pressurized_fluid_tank",
+        "createdieselgenerators:bulk_fermenter",
+        "createdieselgenerators:diesel_engine",
+        "createdieselgenerators:oil_barrel",
+        "createdieselgenerators:pumpjack_bearing",
+        "createdieselgenerators:pumpjack_crank",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
         "immersiveengineering:concrete_pillar",
         "immersiveengineering:concrete_reinforced",
         "immersiveengineering:concrete_tile",
-        "immersiveengineering:heavy_engineering",
-        "immersiveengineering:metal_barrel",
         "immersiveengineering:radiator",
         "immersiveengineering:sheetmetal_colored_gray",
         "immersiveengineering:sheetmetal_colored_light_gray",
@@ -2222,22 +2264,23 @@
         "immersiveengineering:wooden_barrel",
         "industrialforegoing:fluid_extractor",
         "industrialforegoing:latex_processing_unit",
-        "mekanism:basic_energy_cube",
-        "mekanism:basic_fluid_tank",
-        "mekanism:crusher",
-        "mekanism:energized_smelter",
-        "mekanism:enrichment_chamber",
-        "mekanism:metallurgic_infuser",
-        "mekanism:steel_casing",
-        "modern_industrialization:bronze_boiler",
-        "modern_industrialization:steel_tank",
-        "oritech:fuel_generator_block",
         "pneumaticcraft:air_compressor",
         "pneumaticcraft:pressure_chamber_wall",
         "pneumaticcraft:refinery",
         "pneumaticcraft:refinery_output",
         "pneumaticcraft:small_tank",
-        "pneumaticcraft:thermopneumatic_processing_plant"
+        "pneumaticcraft:thermopneumatic_processing_plant",
+        "tfmg:asphalt",
+        "tfmg:casting_basin",
+        "tfmg:concrete_smokestack",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:machine_input",
+        "tfmg:metal_smokestack",
+        "tfmg:pumpjack_base",
+        "tfmg:pumpjack_crank",
+        "tfmg:steel_distillation_controller",
+        "tfmg:steel_distillation_output",
+        "tfmg:surface_scanner"
       ],
       "license": "CC0-1.0"
     },
@@ -2251,7 +2294,7 @@
         40,
         86
       ],
-      "blocks_non_air": 89125,
+      "blocks_non_air": 89133,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -2283,7 +2326,7 @@
             40,
             86
           ],
-          "blocks_non_air": 42387,
+          "blocks_non_air": 42391,
           "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_a.nbt"
         },
         {
@@ -2295,7 +2338,7 @@
             36,
             92
           ],
-          "blocks_non_air": 46738,
+          "blocks_non_air": 46742,
           "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_b.nbt"
         }
       ],
@@ -2330,7 +2373,9 @@
         "modern_industrialization:bronze_macerator",
         "oritech:assembler_block",
         "oritech:foundry_block",
-        "oritech:fragment_forge_block"
+        "oritech:fragment_forge_block",
+        "tfmg:asphalt",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },
@@ -2344,7 +2389,7 @@
         74,
         64
       ],
-      "blocks_non_air": 357065,
+      "blocks_non_air": 357081,
       "biomes": [
         "minecraft:windswept_hills",
         "minecraft:windswept_gravelly_hills",
@@ -2353,7 +2398,12 @@
         "minecraft:savanna_plateau",
         "minecraft:taiga",
         "regions_unexplored:arid_mountains",
-        "regions_unexplored:highland_fields"
+        "regions_unexplored:highland_fields",
+        "biomesoplenty:highland",
+        "biomesoplenty:volcanic_plains",
+        "biomesoplenty:crag",
+        "regions_unexplored:mountains",
+        "minecraft:eroded_badlands"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -2376,7 +2426,7 @@
             74,
             64
           ],
-          "blocks_non_air": 171833,
+          "blocks_non_air": 171841,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_mining_shaft_a.nbt"
         },
         {
@@ -2388,7 +2438,7 @@
             70,
             72
           ],
-          "blocks_non_air": 185232,
+          "blocks_non_air": 185240,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_mining_shaft_b.nbt"
         }
       ],
@@ -2433,7 +2483,8 @@
         "modern_industrialization:steel_tank",
         "oritech:fragment_forge_block",
         "oritech:pulverizer_block",
-        "pneumaticcraft:air_compressor"
+        "pneumaticcraft:air_compressor",
+        "tfmg:asphalt"
       ],
       "license": "CC0-1.0"
     },
@@ -2447,12 +2498,16 @@
         44,
         76
       ],
-      "blocks_non_air": 254326,
+      "blocks_non_air": 254337,
       "biomes": [
         "minecraft:river",
         "regions_unexplored:cold_river",
         "regions_unexplored:ancient_delta",
-        "minecraft:stony_shore"
+        "minecraft:stony_shore",
+        "bloomingnature:cold_river",
+        "bloomingnature:desert_river",
+        "regions_unexplored:muddy_river",
+        "regions_unexplored:tropical_river"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -2474,7 +2529,7 @@
             44,
             76
           ],
-          "blocks_non_air": 125876,
+          "blocks_non_air": 125882,
           "nbt_file": "pack/kubejs/data/ascension/structure/hydroelectric_dam_a.nbt"
         },
         {
@@ -2486,7 +2541,7 @@
             58,
             80
           ],
-          "blocks_non_air": 128450,
+          "blocks_non_air": 128455,
           "nbt_file": "pack/kubejs/data/ascension/structure/hydroelectric_dam_b.nbt"
         }
       ],
@@ -2530,7 +2585,8 @@
         "modern_industrialization:steel_compressor",
         "modern_industrialization:steel_macerator",
         "modern_industrialization:steel_tank",
-        "oritech:pulverizer_block"
+        "oritech:pulverizer_block",
+        "tfmg:asphalt"
       ],
       "license": "CC0-1.0"
     },
@@ -2544,7 +2600,7 @@
         28,
         49
       ],
-      "blocks_non_air": 45599,
+      "blocks_non_air": 45612,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -2575,7 +2631,7 @@
             28,
             49
           ],
-          "blocks_non_air": 17250,
+          "blocks_non_air": 17254,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_a.nbt"
         },
         {
@@ -2587,7 +2643,7 @@
             28,
             49
           ],
-          "blocks_non_air": 13162,
+          "blocks_non_air": 13166,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_b.nbt"
         },
         {
@@ -2599,7 +2655,7 @@
             28,
             49
           ],
-          "blocks_non_air": 15187,
+          "blocks_non_air": 15192,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_c.nbt"
         }
       ],
@@ -2646,7 +2702,7 @@
         24,
         45
       ],
-      "blocks_non_air": 47283,
+      "blocks_non_air": 47287,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -2747,7 +2803,7 @@
             22,
             31
           ],
-          "blocks_non_air": 8509,
+          "blocks_non_air": 8510,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_temple_shrine.nbt"
         },
         {
@@ -2759,7 +2815,7 @@
             18,
             31
           ],
-          "blocks_non_air": 6739,
+          "blocks_non_air": 6740,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_sub_berth.nbt"
         },
         {
@@ -2795,7 +2851,7 @@
             17,
             19
           ],
-          "blocks_non_air": 1608,
+          "blocks_non_air": 1609,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_dome_garden.nbt"
         },
         {
@@ -2807,7 +2863,7 @@
             16,
             19
           ],
-          "blocks_non_air": 3534,
+          "blocks_non_air": 3535,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_dome_archive.nbt"
         },
         {
@@ -2951,7 +3007,7 @@
         28,
         32
       ],
-      "blocks_non_air": 25934,
+      "blocks_non_air": 25935,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -2976,7 +3032,7 @@
             28,
             32
           ],
-          "blocks_non_air": 13409,
+          "blocks_non_air": 13410,
           "nbt_file": "pack/kubejs/data/ascension/structure/research_vessel_wreck_a.nbt"
         },
         {
@@ -3040,7 +3096,7 @@
         26,
         30
       ],
-      "blocks_non_air": 22602,
+      "blocks_non_air": 22606,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -3065,7 +3121,7 @@
             26,
             30
           ],
-          "blocks_non_air": 10059,
+          "blocks_non_air": 10061,
           "nbt_file": "pack/kubejs/data/ascension/structure/crashed_submarine_a.nbt"
         },
         {
@@ -3077,7 +3133,7 @@
             26,
             46
           ],
-          "blocks_non_air": 12543,
+          "blocks_non_air": 12545,
           "nbt_file": "pack/kubejs/data/ascension/structure/crashed_submarine_b.nbt"
         }
       ],
@@ -3126,12 +3182,14 @@
         48,
         48
       ],
-      "blocks_non_air": 64804,
+      "blocks_non_air": 64810,
       "biomes": [
         "minecraft:beach",
         "minecraft:stony_shore",
         "regions_unexplored:grassy_beach",
-        "regions_unexplored:gravel_beach"
+        "regions_unexplored:gravel_beach",
+        "biomesoplenty:gravel_beach",
+        "biomesoplenty:dune_beach"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -3150,7 +3208,7 @@
             48,
             48
           ],
-          "blocks_non_air": 29420,
+          "blocks_non_air": 29423,
           "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_a.nbt"
         },
         {
@@ -3162,7 +3220,7 @@
             46,
             50
           ],
-          "blocks_non_air": 35384,
+          "blocks_non_air": 35387,
           "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_b.nbt"
         }
       ],
@@ -3208,7 +3266,7 @@
         27,
         47
       ],
-      "blocks_non_air": 61473,
+      "blocks_non_air": 61502,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -3245,7 +3303,7 @@
             27,
             47
           ],
-          "blocks_non_air": 13057,
+          "blocks_non_air": 13062,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_ops_hub.nbt"
         },
         {
@@ -3305,7 +3363,7 @@
             14,
             33
           ],
-          "blocks_non_air": 1842,
+          "blocks_non_air": 1844,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_junction_b.nbt"
         },
         {
@@ -3317,7 +3375,7 @@
             20,
             32
           ],
-          "blocks_non_air": 6886,
+          "blocks_non_air": 6890,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_genetics.nbt"
         },
         {
@@ -3329,7 +3387,7 @@
             20,
             32
           ],
-          "blocks_non_air": 4767,
+          "blocks_non_air": 4770,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_herbivore.nbt"
         },
         {
@@ -3341,7 +3399,7 @@
             20,
             32
           ],
-          "blocks_non_air": 6310,
+          "blocks_non_air": 6314,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_vet.nbt"
         },
         {
@@ -3353,7 +3411,7 @@
             16,
             32
           ],
-          "blocks_non_air": 4682,
+          "blocks_non_air": 4684,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_maintenance.nbt"
         },
         {
@@ -3365,7 +3423,7 @@
             24,
             32
           ],
-          "blocks_non_air": 8913,
+          "blocks_non_air": 8918,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_bunker.nbt"
         },
         {
@@ -3377,7 +3435,7 @@
             20,
             21
           ],
-          "blocks_non_air": 3012,
+          "blocks_non_air": 3014,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_term_gate.nbt"
         },
         {
@@ -3401,7 +3459,7 @@
             18,
             21
           ],
-          "blocks_non_air": 3036,
+          "blocks_non_air": 3038,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_term_overlook.nbt"
         }
       ],
@@ -3491,7 +3549,7 @@
         30,
         52
       ],
-      "blocks_non_air": 31858,
+      "blocks_non_air": 31875,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -3501,7 +3559,10 @@
         "regions_unexplored:bayou",
         "regions_unexplored:eucalyptus_forest",
         "regions_unexplored:bamboo_forest",
-        "regions_unexplored:baobab_savanna"
+        "regions_unexplored:baobab_savanna",
+        "biomesoplenty:tropics",
+        "biomesoplenty:rainforest",
+        "regions_unexplored:sparse_rainforest"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -3525,7 +3586,7 @@
             30,
             52
           ],
-          "blocks_non_air": 16380,
+          "blocks_non_air": 16389,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_a.nbt"
         },
         {
@@ -3537,7 +3598,7 @@
             28,
             44
           ],
-          "blocks_non_air": 15478,
+          "blocks_non_air": 15486,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_b.nbt"
         }
       ],
@@ -3611,7 +3672,7 @@
         38,
         66
       ],
-      "blocks_non_air": 63719,
+      "blocks_non_air": 63730,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -3643,7 +3704,7 @@
             38,
             66
           ],
-          "blocks_non_air": 36139,
+          "blocks_non_air": 36145,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aviary_dome_a.nbt"
         },
         {
@@ -3655,7 +3716,7 @@
             36,
             50
           ],
-          "blocks_non_air": 27580,
+          "blocks_non_air": 27585,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aviary_dome_b.nbt"
         }
       ],
@@ -3734,7 +3795,7 @@
         26,
         51
       ],
-      "blocks_non_air": 54493,
+      "blocks_non_air": 54498,
       "biomes": [
         "minecraft:beach",
         "minecraft:jungle",
@@ -3763,7 +3824,7 @@
             26,
             51
           ],
-          "blocks_non_air": 27087,
+          "blocks_non_air": 27090,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aquatic_lagoon_a.nbt"
         },
         {
@@ -3775,7 +3836,7 @@
             26,
             51
           ],
-          "blocks_non_air": 27406,
+          "blocks_non_air": 27408,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aquatic_lagoon_b.nbt"
         }
       ],
@@ -3832,7 +3893,7 @@
         26,
         51
       ],
-      "blocks_non_air": 31893,
+      "blocks_non_air": 31899,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -3863,7 +3924,7 @@
             26,
             51
           ],
-          "blocks_non_air": 15467,
+          "blocks_non_air": 15470,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_a.nbt"
         },
         {
@@ -3875,7 +3936,7 @@
             26,
             51
           ],
-          "blocks_non_air": 16426,
+          "blocks_non_air": 16429,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_b.nbt"
         }
       ],
@@ -3930,7 +3991,7 @@
         49,
         75
       ],
-      "blocks_non_air": 215828,
+      "blocks_non_air": 215832,
       "biomes": [
         "minecraft:warm_ocean",
         "minecraft:lukewarm_ocean"
@@ -3956,7 +4017,7 @@
             49,
             75
           ],
-          "blocks_non_air": 107469,
+          "blocks_non_air": 107471,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_predator_rock.nbt"
         },
         {
@@ -3968,7 +4029,7 @@
             49,
             75
           ],
-          "blocks_non_air": 108359,
+          "blocks_non_air": 108361,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_predator_atoll.nbt"
         }
       ],
@@ -4018,7 +4079,7 @@
         38,
         53
       ],
-      "blocks_non_air": 35669,
+      "blocks_non_air": 35675,
       "biomes": [
         "minecraft:desert",
         "minecraft:savanna",
@@ -4044,7 +4105,7 @@
             38,
             53
           ],
-          "blocks_non_air": 16796,
+          "blocks_non_air": 16799,
           "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_a.nbt"
         },
         {
@@ -4056,7 +4117,7 @@
             38,
             53
           ],
-          "blocks_non_air": 18873,
+          "blocks_non_air": 18876,
           "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_b.nbt"
         }
       ],
@@ -4100,7 +4161,7 @@
         30,
         49
       ],
-      "blocks_non_air": 35948,
+      "blocks_non_air": 35956,
       "biomes": [
         "ad_astra:lunar_wastelands"
       ],
@@ -4121,7 +4182,7 @@
             30,
             49
           ],
-          "blocks_non_air": 12485,
+          "blocks_non_air": 12488,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt"
         },
         {
@@ -4133,7 +4194,7 @@
             30,
             49
           ],
-          "blocks_non_air": 12445,
+          "blocks_non_air": 12448,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_b.nbt"
         },
         {
@@ -4145,7 +4206,7 @@
             30,
             49
           ],
-          "blocks_non_air": 11018,
+          "blocks_non_air": 11020,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
         }
       ],
@@ -4267,7 +4328,7 @@
         30,
         49
       ],
-      "blocks_non_air": 26103,
+      "blocks_non_air": 26109,
       "biomes": [
         "ad_astra:mercury_deltas"
       ],
@@ -4288,7 +4349,7 @@
             30,
             49
           ],
-          "blocks_non_air": 13031,
+          "blocks_non_air": 13034,
           "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt"
         },
         {
@@ -4300,7 +4361,7 @@
             30,
             49
           ],
-          "blocks_non_air": 13072,
+          "blocks_non_air": 13075,
           "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_b.nbt"
         }
       ],
@@ -4426,7 +4487,7 @@
         33,
         51
       ],
-      "blocks_non_air": 35612,
+      "blocks_non_air": 35615,
       "biomes": [
         "adastraplanets:europa_ice_shell",
         "adastraplanets:titan_highlands",
@@ -4455,7 +4516,7 @@
             33,
             51
           ],
-          "blocks_non_air": 10586,
+          "blocks_non_air": 10587,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_a.nbt"
         },
         {
@@ -4467,7 +4528,7 @@
             33,
             51
           ],
-          "blocks_non_air": 11561,
+          "blocks_non_air": 11562,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_b.nbt"
         },
         {
@@ -4479,7 +4540,7 @@
             33,
             51
           ],
-          "blocks_non_air": 13465,
+          "blocks_non_air": 13466,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_c.nbt"
         }
       ],
@@ -4523,7 +4584,7 @@
         31,
         55
       ],
-      "blocks_non_air": 13817,
+      "blocks_non_air": 13822,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4544,7 +4605,7 @@
             31,
             55
           ],
-          "blocks_non_air": 7022,
+          "blocks_non_air": 7025,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt"
         },
         {
@@ -4556,7 +4617,7 @@
             31,
             55
           ],
-          "blocks_non_air": 6795,
+          "blocks_non_air": 6797,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_freighter.nbt"
         }
       ],
@@ -4602,7 +4663,7 @@
         30,
         49
       ],
-      "blocks_non_air": 26449,
+      "blocks_non_air": 26455,
       "biomes": [
         "ad_astra:martian_wastelands"
       ],
@@ -4623,7 +4684,7 @@
             30,
             49
           ],
-          "blocks_non_air": 13227,
+          "blocks_non_air": 13230,
           "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt"
         },
         {
@@ -4635,7 +4696,7 @@
             30,
             49
           ],
-          "blocks_non_air": 13222,
+          "blocks_non_air": 13225,
           "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_b.nbt"
         }
       ],
@@ -4681,7 +4742,7 @@
         13,
         19
       ],
-      "blocks_non_air": 312,
+      "blocks_non_air": 314,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4704,7 +4765,7 @@
             13,
             19
           ],
-          "blocks_non_air": 312,
+          "blocks_non_air": 314,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_relay_satellite.nbt"
         }
       ],
@@ -4736,7 +4797,7 @@
         17,
         25
       ],
-      "blocks_non_air": 769,
+      "blocks_non_air": 772,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4759,7 +4820,7 @@
             17,
             25
           ],
-          "blocks_non_air": 769,
+          "blocks_non_air": 772,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_shipyard_berth.nbt"
         }
       ],
@@ -4909,7 +4970,7 @@
         16,
         27
       ],
-      "blocks_non_air": 1036,
+      "blocks_non_air": 1039,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4932,7 +4993,7 @@
             16,
             27
           ],
-          "blocks_non_air": 1036,
+          "blocks_non_air": 1039,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_space_observatory.nbt"
         }
       ],
@@ -4966,7 +5027,7 @@
         12,
         19
       ],
-      "blocks_non_air": 1310,
+      "blocks_non_air": 1313,
       "biomes": [
         "ad_astra:lunar_wastelands",
         "rocketnautics:lunar_highlands",
@@ -4991,7 +5052,7 @@
             12,
             19
           ],
-          "blocks_non_air": 1310,
+          "blocks_non_air": 1313,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_emergency_bunker.nbt"
         }
       ],
@@ -6352,13 +6413,15 @@
         17,
         9
       ],
-      "total_blocks": 128,
+      "total_blocks": 133,
       "materials": {
-        "rocketnautics:titanium_casing": 82,
-        "ad_astra:steel_pillar": 20,
+        "rocketnautics:titanium_casing": 80,
+        "ad_astra:steel_pillar": 24,
         "ae2:quartz_glass": 18,
-        "create:fluid_tank": 2,
+        "create:fluid_tank": 3,
         "ad_astra:desh_plating": 1,
+        "create:cogwheel": 1,
+        "create:mechanical_pump": 1,
         "minecraft:end_rod": 1,
         "minecraft:orange_concrete": 1,
         "rocketnautics:engine_nozzle": 1,
@@ -6366,7 +6429,16 @@
         "rocketnautics:sputnik": 1
       },
       "nbt_file": "pack/schematics/ascension_space_starter_rocket.nbt",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "assembly": {
+        "montagem": "As quatro pernas e o casco já saem ligados por travessas. Aplique Super Glue antes de montar o veículo.",
+        "massa": "Confira a massa após encher o tanque.",
+        "propulsao": "Rocket Thruster sob a bomba. O RPM da bomba regula o empuxo.",
+        "controle": "Sputnik no casco. Ligue uma fonte de rotação à engrenagem ao lado da bomba.",
+        "combustivel": "Combustível aceito pela tag rocketnautics:rocket_fuel, no tanque central.",
+        "seguranca": "O voo deste projeto ainda não foi testado no jogo. Faça o primeiro teste sem carga e sem tripulante.",
+        "desmontagem": "Pouse, pare a rotação da bomba, esvazie o tanque e desmonte."
+      }
     },
     {
       "id": "ascension_space_explorer_rocket",
@@ -6379,15 +6451,17 @@
         21,
         11
       ],
-      "total_blocks": 170,
+      "total_blocks": 188,
       "materials": {
-        "rocketnautics:titanium_casing": 114,
-        "ad_astra:steel_pillar": 24,
+        "rocketnautics:titanium_casing": 112,
+        "ad_astra:steel_pillar": 40,
         "ae2:quartz_glass": 18,
+        "create:fluid_tank": 4,
         "rocketnautics:booster_thruster": 4,
-        "create:fluid_tank": 2,
         "rocketnautics:rcs_thruster": 2,
         "ad_astranautics:steel_engine": 1,
+        "create:cogwheel": 1,
+        "create:mechanical_pump": 1,
         "minecraft:end_rod": 1,
         "minecraft:orange_concrete": 1,
         "rocketnautics:magnetic_stabilizer": 1,
@@ -6395,7 +6469,16 @@
         "rocketnautics:titanium_block": 1
       },
       "nbt_file": "pack/schematics/ascension_space_explorer_rocket.nbt",
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "assembly": {
+        "montagem": "Pernas e boosters saem presos ao casco por duas travessas cada. Aplique Super Glue antes de montar.",
+        "massa": "Os quatro boosters pesam na base. Confira o equilíbrio com o tanque cheio.",
+        "propulsao": "Steel Engine central e quatro Booster Thrusters, que queimam blocos de carvão e não desligam depois de acesos.",
+        "controle": "RCS nas laterais, estabilizador magnético e Sputnik. Ligue rotação à engrenagem da bomba.",
+        "combustivel": "Combustível líquido no tanque central; blocos de carvão nos boosters.",
+        "seguranca": "O voo deste projeto ainda não foi testado no jogo. Teste a uma distância segura e sem tripulante.",
+        "desmontagem": "Espere os boosters apagarem, pare a bomba, esvazie o tanque e desmonte."
+      }
     },
     {
       "id": "ascension_space_cargo_ship",
@@ -6644,6 +6727,233 @@
         "simplylight:illuminant_block_on": 1
       },
       "nbt_file": "pack/schematics/ascension_space_orbital_station.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_oil_well",
+      "title": "Poço de Petróleo",
+      "description": "Base com furo, tubo coletor, bomba, tanque e sala de controle. Monte a cabeça e a viga conforme o Ponder.",
+      "kind": "industry",
+      "phase": 18,
+      "size": [
+        17,
+        9,
+        17
+      ],
+      "total_blocks": 465,
+      "materials": {
+        "minecraft:light_gray_concrete": 218,
+        "minecraft:white_concrete": 99,
+        "minecraft:yellow_concrete": 64,
+        "create:fluid_tank": 36,
+        "create:metal_girder": 22,
+        "minecraft:glass": 8,
+        "create:industrial_iron_block": 5,
+        "create:fluid_pipe": 4,
+        "minecraft:sea_lantern": 4,
+        "create:cogwheel": 1,
+        "create:mechanical_pump": 1,
+        "createdieselgenerators:pumpjack_hole": 1,
+        "minecraft:barrel": 1,
+        "minecraft:lectern": 1
+      },
+      "nbt_file": "pack/schematics/ascension_oil_well.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_oil_refinery",
+      "title": "Refinaria Modular",
+      "description": "Duas torres de tanque com queimadores embaixo e saídas em três alturas. Aplique o Distillation Controller à mão.",
+      "kind": "industry",
+      "phase": 18,
+      "size": [
+        23,
+        14,
+        17
+      ],
+      "total_blocks": 821,
+      "materials": {
+        "minecraft:light_gray_concrete": 315,
+        "create:fluid_tank": 144,
+        "minecraft:white_concrete": 99,
+        "minecraft:yellow_concrete": 76,
+        "create:metal_girder": 56,
+        "minecraft:gray_concrete": 56,
+        "create:fluid_pipe": 36,
+        "create:blaze_burner": 18,
+        "minecraft:glass": 8,
+        "minecraft:cauldron": 6,
+        "minecraft:sea_lantern": 5,
+        "minecraft:barrel": 1,
+        "minecraft:lectern": 1
+      },
+      "nbt_file": "pack/schematics/ascension_oil_refinery.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_tank_farm",
+      "title": "Parque de Tanques",
+      "description": "Quatro tanques em bacias de contenção, com um tubo central e uma válvula por tanque.",
+      "kind": "industry",
+      "phase": 18,
+      "size": [
+        25,
+        10,
+        25
+      ],
+      "total_blocks": 1020,
+      "materials": {
+        "minecraft:light_gray_concrete": 529,
+        "create:fluid_tank": 216,
+        "minecraft:stone_bricks": 140,
+        "minecraft:yellow_concrete": 96,
+        "create:fluid_pipe": 21,
+        "create:metal_girder": 12,
+        "create:fluid_valve": 4,
+        "minecraft:sea_lantern": 2
+      },
+      "nbt_file": "pack/schematics/ascension_tank_farm.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_fuel_rail_terminal",
+      "title": "Terminal de Vagões-Tanque",
+      "description": "Plataforma coberta com três braços de carga. Assente os trilhos sobre o lastro.",
+      "kind": "industry",
+      "phase": 18,
+      "size": [
+        27,
+        10,
+        17
+      ],
+      "total_blocks": 837,
+      "materials": {
+        "minecraft:light_gray_concrete": 250,
+        "minecraft:gray_concrete": 150,
+        "minecraft:gravel": 125,
+        "minecraft:yellow_concrete": 109,
+        "minecraft:smooth_stone": 75,
+        "create:fluid_tank": 60,
+        "create:metal_girder": 42,
+        "create:fluid_pipe": 18,
+        "minecraft:sea_lantern": 5,
+        "create:portable_fluid_interface": 3
+      },
+      "nbt_file": "pack/schematics/ascension_fuel_rail_terminal.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_oil_tanker",
+      "title": "Navio-Tanque",
+      "description": "Casco estático com três tanques, tubo de convés e ponte. Falta instalar leme, motor e lastro.",
+      "kind": "vehicle_shell",
+      "phase": 18,
+      "size": [
+        13,
+        15,
+        39
+      ],
+      "total_blocks": 2060,
+      "materials": {
+        "minecraft:gray_concrete": 1014,
+        "minecraft:smooth_stone": 471,
+        "minecraft:white_concrete": 229,
+        "minecraft:red_concrete": 180,
+        "create:fluid_tank": 135,
+        "create:fluid_pipe": 19,
+        "minecraft:glass": 10,
+        "minecraft:sea_lantern": 2
+      },
+      "nbt_file": "pack/schematics/ascension_oil_tanker.nbt",
+      "license": "CC0-1.0",
+      "assembly": {
+        "montagem": "Cole casco, convés e ponte com Super Glue. Instale leme na popa, âncora no convés e motor no vão da casa de máquinas, conforme o Ponder do High Seas.",
+        "massa": "Navegue primeiro com os três tanques vazios. O peso cresce com os blocos e a carga desloca o equilíbrio.",
+        "propulsao": "Vela ou Boat Engine do High Seas.",
+        "controle": "Leme com acesso pela ponte e âncora ao alcance.",
+        "combustivel": "Use a fonte indicada para o motor no JEI. Não ligue o motor ao tanque de carga.",
+        "seguranca": "Encha um tanque com pouca água, navegue, desmonte e confira o volume antes de levar combustível. O pack não garante a carga na montagem.",
+        "desmontagem": "Atraque em local raso, baixe a âncora, descarregue os tanques e só então desmonte."
+      }
+    },
+    {
+      "id": "ascension_chemistry_lab",
+      "title": "Laboratório de Química",
+      "description": "Bancadas com bacias, tanque e tubo de serviço para uma linha pequena.",
+      "kind": "science",
+      "phase": 18,
+      "size": [
+        15,
+        7,
+        13
+      ],
+      "total_blocks": 619,
+      "materials": {
+        "minecraft:white_concrete": 501,
+        "minecraft:yellow_concrete": 52,
+        "minecraft:glass": 36,
+        "create:fluid_tank": 12,
+        "create:fluid_pipe": 4,
+        "create:basin": 3,
+        "minecraft:cauldron": 3,
+        "minecraft:sea_lantern": 3,
+        "minecraft:smooth_stone": 3,
+        "minecraft:brewing_stand": 1,
+        "minecraft:lectern": 1
+      },
+      "nbt_file": "pack/schematics/ascension_chemistry_lab.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_power_substation",
+      "title": "Subestação Elétrica",
+      "description": "Pátio com barramento, baias livres e sala de proteção. Escolha os cabos e transformadores.",
+      "kind": "science",
+      "phase": 18,
+      "size": [
+        21,
+        9,
+        15
+      ],
+      "total_blocks": 476,
+      "materials": {
+        "minecraft:gravel": 202,
+        "minecraft:bricks": 79,
+        "minecraft:yellow_concrete": 68,
+        "minecraft:smooth_stone": 45,
+        "create:metal_girder": 36,
+        "minecraft:waxed_copper_block": 25,
+        "minecraft:iron_bars": 14,
+        "minecraft:lightning_rod": 6,
+        "minecraft:sea_lantern": 1
+      },
+      "nbt_file": "pack/schematics/ascension_power_substation.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_convergence_chamber",
+      "title": "Câmara da Convergência",
+      "description": "Salão circular com sete púlpitos e um núcleo vazio.",
+      "kind": "science",
+      "phase": 18,
+      "size": [
+        25,
+        13,
+        25
+      ],
+      "total_blocks": 1704,
+      "materials": {
+        "minecraft:deepslate_tiles": 581,
+        "minecraft:tinted_glass": 562,
+        "minecraft:polished_deepslate": 324,
+        "minecraft:smooth_quartz": 142,
+        "minecraft:polished_blackstone": 56,
+        "minecraft:end_rod": 16,
+        "minecraft:crying_obsidian": 9,
+        "minecraft:amethyst_block": 7,
+        "minecraft:lectern": 7
+      },
+      "nbt_file": "pack/schematics/ascension_convergence_chamber.nbt",
       "license": "CC0-1.0"
     }
   ]

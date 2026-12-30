@@ -38,7 +38,10 @@ def extend():
         for target in targets.split():
             path=DATA/f'tags/worldgen/biome/has_structure/{target}.json'
             biome_tag=read(path)
-            biome_tag['values']=list(dict.fromkeys(biome_tag['values']+values.split()))
+            known={v if isinstance(v,str) else v['id'] for v in biome_tag['values']}
+            # Mesma regra da fase 18: bioma de outro mod é opcional, para a tag continuar válida sem ele.
+            biome_tag['values']+=[b if b.startswith('minecraft:') else {'id':b,'required':False}
+                                  for b in dict.fromkeys(values.split()) if b not in known]
             save(path,biome_tag)
 
 

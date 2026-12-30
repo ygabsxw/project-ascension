@@ -10,9 +10,9 @@
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar uma Wrench (create:wrench) e os Engineer's Goggles (create:goggles)."
-				"Por quê: a Wrench gira, desmonta instantaneamente (Shift + clique direito) e ajusta máquinas do Create sem quebrá-las. Os Óculos de Engenheiro revelam SU, RPM e nível de fluidos ao olhar para qualquer máquina!"
-				"Dica Ponder: segure 'W' sobre quase qualquer bloco do Create no inventário ou JEI para assistir à animação interativa (Ponder) direto dentro do jogo!"
+				"Andesite Alloy é a matéria-prima de quase todo o começo do Create. Com ela você faz a Wrench e as primeiras engrenagens."
+				"A Wrench gira peças e recolhe blocos inteiros com Shift + clique direito. Os Engineer's Goggles mostram RPM, uso de SU e nível de líquidos quando você olha para uma máquina."
+				"Segure W sobre um bloco do Create, no inventário ou no JEI, para ver a montagem animada. Isso resolve a maior parte das dúvidas de posição."
 			]
 			id: "3DB1872ADB4D2791"
 			rewards: [
@@ -48,9 +48,9 @@
 		{
 			dependencies: ["3DB1872ADB4D2791"]
 			description: [
-				"Objetivo: fabricar uma Water Wheel ou Large Water Wheel (create:large_water_wheel)."
-				"Como instalar: posicione a roda e faça água corrente fluir ao redor das pás na mesma direção para gerar rotação contínua. A Large Water Wheel gera o dobro de capacidade de SU (512 SU) a metade do RPM (4 RPM)."
-				"Diagnóstico: use Shafts e Gearboxes para transmitir a rotação. Se a roda parar, confira se a água realmente está fluindo (não apenas blocos parados sem correnteza)."
+				"A Large Water Wheel dá mais capacidade de SU que a roda comum, girando na metade da velocidade. É uma boa base para a primeira oficina."
+				"Faça a água correr por um dos lados, sempre no mesmo sentido, e leve a rotação com Shafts. Cobrir mais lados com água não aumenta o rendimento."
+				"Roda parada é água sem correnteza ou dois fluxos opostos. Se as máquinas ficarem lentas, use uma engrenagem grande tocando uma pequena para dobrar o RPM."
 			]
 			id: "1801DADFEF639B00"
 			rewards: [
@@ -81,9 +81,9 @@
 		{
 			dependencies: ["1801DADFEF639B00"]
 			description: [
-				"Objetivo: fabricar Cogwheel, Large Cogwheel, Gearbox e um Stressometer (create:stressometer)."
-				"Regra de transmissão: ligar uma Large Cogwheel (engrenagem grande) a uma Small Cogwheel (engrenagem pequena) DOBRA o RPM — mas também DOBRA o consumo de SU das máquinas ligadas depois dela!"
-				"Diagnóstico: olhe para o Stressometer com Engineer's Goggles para ver a barra de uso (ex.: 192 / 512 SU). Se passar de 100%, a linha entra em 'Overstressed' — adicione mais fontes de energia ou reduza a marcha."
+				"Engrenagens mudam a velocidade, e o Stressometer mostra quanto do esforço disponível está em uso."
+				"De engrenagem grande para pequena, o RPM dobra, e o consumo de SU das máquinas depois dela também. No sentido contrário, os dois caem pela metade."
+				"Olhe para o Stressometer com os óculos antes de ligar cada máquina nova. Passou do limite, tudo para: acrescente uma roda ou reduza a velocidade de um trecho."
 			]
 			id: "27EDE4581829B5C4"
 			rewards: [
@@ -126,9 +126,9 @@
 		{
 			dependencies: ["27EDE4581829B5C4"]
 			description: [
-				"Objetivo: fabricar a Mechanical Press (create:mechanical_press)."
-				"Como montar: coloque a prensa 2 blocos acima de um Depot (ou esteira) ou 2 blocos acima de um Basin (para compactação). Conecte um Shaft lateralmente e jogue lingotes de ferro, cobre ou ouro embaixo para obter chapas (Sheets/Plates)."
-				"Próximo passo: combine a prensa com um Mechanical Mixer para criar ligas como Latão."
+				"A Mechanical Press transforma um lingote em uma chapa. Chapas entram em tubos, máquinas e no marco da Era II."
+				"Deixe um bloco vazio entre a prensa e o Depot, a esteira ou o Basin. Ligue o Shaft pela lateral e ponha os lingotes embaixo. Sobre um Basin, ela compacta em vez de achatar."
+				"Se a prensa não desce, falta rotação ou o item não tem receita. Próximo passo: o Mixer, que usa a mesma distância e abre o caminho do latão."
 			]
 			id: "2DFDD276208E9CC9"
 			rewards: [
@@ -144,7 +144,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Produza chapas metálicas com rendimento 1:1"
+			subtitle: "Um lingote, uma chapa"
 			tasks: [
 				{
 					id: "465C624BB2F55454"
@@ -159,9 +159,9 @@
 		{
 			dependencies: ["27EDE4581829B5C4"]
 			description: [
-				"Objetivo: montar Mechanical Mixer (create:mechanical_mixer), Basin (create:basin) e Blaze Burner (create:blaze_burner)."
-				"Como capturar um Blaze: leve um Empty Blaze Burner ao Nether e clique com o botão direito em um Blaze (ou em um spawner de Blaze). Coloque o Blaze Burner logo abaixo do Basin e alimente-o com carvão/madeira."
-				"Atenção ao RPM: o Mechanical Mixer exige no mínimo 30 RPM para girar! Use uma redução inversa (Large → Small Cogwheel) para acelerar sua Water Wheel."
+				"O Mechanical Mixer mistura o que está no Basin. Com um Blaze Burner aceso embaixo, cobre e zinco viram latão."
+				"Leve um Empty Blaze Burner ao Nether e clique em um Blaze ou em seu gerador. Monte Burner, Basin, um bloco vazio e Mixer, nessa ordem de baixo para cima. Alimente com carvão ou madeira."
+				"O Mixer só trabalha a partir de 30 RPM. Se ele gira e nada acontece, o fogo apagou ou o Basin guarda sobras de outra receita."
 			]
 			id: "782726BEE159D9F7"
 			rewards: [
@@ -205,9 +205,9 @@
 				"782726BEE159D9F7"
 			]
 			description: [
-				"Objetivo: fabricar Brass Casing (create:brass_casing) e um Deployer (create:deployer)."
-				"Por quê: o Latão libera máquinas inteligentes do Create — filtros exatos no Brass Funnel, o braço mecânico (Mechanical Arm) e o Deployer, que simula cliques de jogador para montar Precision Mechanisms e circuitos complexos."
-				"Dica: o Brass Casing também é ingrediente da Rota A do Conjunto Mecânico (Era II)."
+				"O latão separa a oficina manual da fábrica que decide sozinha. Dele saem funis com filtro, o Mechanical Arm e o Deployer."
+				"Aplique um Brass Ingot em tronco descascado para fazer Brass Casing. O Deployer age dois blocos à frente e usa o item que segura, como um jogador faria."
+				"Quatro Brass Casings cobrem este passo e servem à Rota A do Conjunto Mecânico, na Era II. Depois escolha: britagem, vapor ou construção automática."
 			]
 			id: "1D3D8CB94C6BB841"
 			rewards: [
@@ -244,9 +244,9 @@
 		{
 			dependencies: ["1D3D8CB94C6BB841"]
 			description: [
-				"Objetivo: fabricar um par de Crushing Wheels (create:crushing_wheel) usando Mechanical Crafters (21 blocos em formato circular)."
-				"Como instalar: posicione as duas rodas com 1 bloco de espaço entre elas, girando EM DIREÇÕES OPOSTAS para dentro (a seta do meio puxa os itens para baixo). Jogue minérios brutos por cima para gerar Crushed Ore + XP nuggets!"
-				"Dica: lave Crushed Ore atrás de um Encased Fan com água (Bulk Washing) para extrair pepitas extras e subprodutos raros."
+				"Um par de Crushing Wheels tritura minério em volume. Rende Crushed Ore, sobras úteis e um pouco de experiência."
+				"Faça as rodas em Mechanical Crafters. Coloque-as com um bloco de vão, girando uma contra a outra, e jogue o minério por cima. Um funil ou esteira recolhe embaixo."
+				"Passe o Crushed Ore pela água de um Encased Fan para obter pepitas e um subproduto. Se os itens não entram, uma das rodas gira ao contrário."
 			]
 			id: "394350D2BE8A60BE"
 			rewards: [
@@ -273,9 +273,9 @@
 		{
 			dependencies: ["1D3D8CB94C6BB841"]
 			description: [
-				"Objetivo: fabricar um Steam Engine (create:steam_engine)."
-				"Como montar: construa um tanque de Fluid Tanks (ex.: 2x2x3 ou 3x3x4) sobre Blaze Burners, bombeie água continuamente com Mechanical Pumps e encaixe Steam Engines + Shafts nas laterais da caldeira."
-				"Diagnóstico: use os Óculos de Engenheiro para verificar o nível de água, calor e tamanho da caldeira. Um boiler nível 9 gera mais de 147.000 SU!"
+				"O Steam Engine entrega muito mais SU que a água e cresce com a caldeira. É o motor das fábricas grandes do Create."
+				"Empilhe pelo menos 4 Fluid Tanks sobre calor, mantenha água entrando por bomba e encaixe o motor na lateral. Um Shaft no motor cria a saída."
+				"Olhe a caldeira com os óculos: o nível é limitado pelo menor valor entre água, calor e tamanho. Suba só o que estiver baixo. Cada nível a mais sustenta outro motor a plena carga."
 			]
 			id: "190839DE9984490A"
 			rewards: [
@@ -291,7 +291,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Milhares de SU compactos para megafábricas"
+			subtitle: "Água, calor e tamanho em equilíbrio"
 			tasks: [
 				{
 					id: "7BDF336A29FBCD41"
@@ -299,16 +299,16 @@
 					type: "item"
 				}
 			]
-			title: "Turbina a Vapor (Steam Engine)"
+			title: "Motor a Vapor (Steam Engine)"
 			x: 10.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["1D3D8CB94C6BB841"]
 			description: [
-				"Objetivo: fabricar uma Schematicannon (create:schematicannon) e uma Schematic Table (create:schematic_table)."
-				"Como usar: capture uma construção com Schematic And Quill ou selecione um dos 5 blueprints originais já incluídos na pasta schematics/ (Casa Starter, Galpão Industrial, Hangar de Aeronaves, Doca Costeira e Laboratório Científico) na Schematic Table!"
-				"Posicione o holograma no mundo, coloque a Schematicannon ao lado com pólvora e um baú com os blocos necessários — o canhão constrói tudo bloco por bloco."
+				"O Schematicannon lê uma planta e a constrói bloco por bloco. A Schematic Table grava o arquivo em um Empty Schematic."
+				"O pack já traz plantas próprias na pasta schematics, de casas e galpões a cascos de veículos. O arquivo Ascension - Plantas.txt lista cada uma, com materiais e cuidados."
+				"Posicione o holograma, encoste no canhão baús com os blocos e abasteça de pólvora. Se ele parar, a tela diz qual bloco está faltando. Confira o terreno antes de disparar."
 			]
 			id: "7E3F8AA7D16E9D77"
 			optional: true
@@ -325,7 +325,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Salve ou use os 5 schematics prontos do Project Ascension!"
+			subtitle: "Use as plantas prontas do pack ou grave as suas"
 			tasks: [
 				{
 					id: "242F9B93BFD5114D"

@@ -142,6 +142,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Diário de bordo, navio 2"
+                  },
+                  "author": "Capitão Teles",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-015 · Dia 88, Ano 59\\n\\nParamos o motor para ouvir. Ela tinha razão. É um som só, contínuo, e vem de baixo em qualquer lugar onde se pare.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A Dra. Quental anotou a altura do som e pediu que voltássemos em um mês, ao mesmo ponto. Voltamos. Estava mais grave.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Destino seguinte: ABYSS-03.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-015"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

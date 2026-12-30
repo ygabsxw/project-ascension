@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "tech_p9_redes_logistica"
-	group: "113CF6BCDD285672"
+	group: "59C8B28EB9BEA3D6"
 	icon: { id: "fluxnetworks:flux_controller" }
 	id: "4AA61440FA93F3E0"
-	order_index: 7
+	order_index: 6
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar Flux Plug (fluxnetworks:flux_plug), Flux Point (fluxnetworks:flux_point) e Flux Controller (fluxnetworks:flux_controller — integrado ao Núcleo Elétrico na Era IV)."
-				"Como usar: ligue um Flux Plug à saída do seu gerador/bateria para enviar FE à rede; coloque um Flux Point na máquina que deseja alimentar. O Flux Controller libera Wireless Charging no inventário!"
-				"Nota de equilíbrio: o chunk loading nativo do Flux Networks foi desativado — use os chunks forçados do FTB Chunks (até 12 por equipe)."
+				"O Flux Plug recebe energia e joga na rede. O Flux Point tira da rede e entrega à máquina. Os dois precisam estar na mesma rede, escolhida na tela de cada um."
+				"O Flux Controller recarrega o que está com você: marque armadura, mão ou barra rápida. É assim que muita gente mantém ferramenta e traje sempre cheios."
+				"Dê uma prioridade mais alta ao que não pode parar, como oxigênio e refrigeração. O carregamento de chunks do mod está desligado; use FTB Chunks."
 			]
 			id: "34DA76D1619AD112"
 			rewards: [
@@ -28,7 +28,7 @@
 				}
 			]
 			shape: "gear"
-			subtitle: "Plugs, Points e recarga sem fio em qualquer dimensão"
+			subtitle: "Energia sem fio na Era IV"
 			tasks: [
 				{
 					id: "4C77408C79BA5268"
@@ -46,15 +46,15 @@
 					type: "item"
 				}
 			]
-			title: "Flux Networks · Energia FE Sem Fio (Era IV)"
+			title: "Flux Networks"
 			x: 0.0d
-			y: -2.0d
+			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar Laser Node (laserio:laser_node), Laser Wrench (laserio:laser_wrench) e cartões de item/fluido/energia."
-				"Por quê usar: em vez de empilhar 4 tipos de tubos ao redor de uma máquina, o LaserIO transfere itens, fluidos, FE e redstone simultaneamente por canais coloridos configuráveis com filtros e Overclockers!"
-				"Dica: conecte dois Laser Nodes apontando com a Laser Wrench (Shift + clique direito para alternar modo)."
+				"O Laser Node encosta em uma máquina e se liga a outro nó por um feixe. Clique em um e depois no outro com a Laser Wrench para criar a ligação."
+				"Dentro do nó, cada face recebe cartões. Um cartão em extração tira, outro em inserção coloca, e o canal igual faz os dois se encontrarem."
+				"Comece com um cartão de item para cada lado, no mesmo canal. Depois acrescente fluido e energia no mesmo nó, sem mexer nos tubos."
 			]
 			id: "22C914BC114917A6"
 			rewards: [
@@ -65,7 +65,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Itens, fluidos, energia, químicos e redstone em 1 único bloco"
+			subtitle: "Vários recursos pelo mesmo nó"
 			tasks: [
 				{
 					id: "2B2E726980E44325"
@@ -84,16 +84,16 @@
 					type: "item"
 				}
 			]
-			title: "LaserIO · Logística Total por Feixes"
-			x: 2.5d
-			y: -2.0d
+			title: "LaserIO"
+			x: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["34DA76D1619AD112"]
 			description: [
-				"Objetivo: fabricar Entangled Block (entangled:block) ou Tesseract (tesseract:tesseract) — ambos integrados ao Processador Digital na Era V."
-				"Diferença: o Entangled Block espelha TODAS as faces de um único bloco/tanque/máquina à distância (inclusive entre dimensões); o Tesseract cria canais nomeados de envio/recebimento de itens, fluidos e FE."
-				"Aviso: não substitui a primeira viagem espacial! Use para abastecer colônias já conquistadas."
+				"O Entangled Block imita outro bloco à distância. Ligue os dois com o Entangled Binder e o que você conectar nele funciona como se estivesse no original."
+				"O Tesseract trabalha por canal: um envia, outro recebe itens, fluidos e energia. Ele é melhor quando há vários destinos."
+				"Os dois exigem que o lado de origem esteja carregado. Eles abastecem colônias que você já alcançou; a primeira viagem continua sendo de foguete."
 			]
 			id: "4C917AB95909648C"
 			rewards: [
@@ -104,7 +104,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Conecte blocos e transfira recursos entre bases e planetas"
+			subtitle: "Acesso remoto na Era V"
 			tasks: [
 				{
 					id: "5BB90B7E23CEB4D7"
@@ -117,14 +117,15 @@
 					type: "item"
 				}
 			]
-			title: "Entangled & Tesseract · Acesso Remoto (Era V)"
-			x: 5.0d
-			y: -2.0d
+			title: "Entangled e Tesseract"
+			x: 2.0d
+			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar Ender Chest (enderstorage:ender_chest), Ender Tank (enderstorage:ender_tank) ou Ender Pouch."
-				"Como usar: clique com corantes nos 3 fechos superiores do baú/tanque para criar um canal exclusivo. Use um Diamante no fecho frontal para torná-lo privado (pessoal/equipe)."
+				"Três faixas de lã em cima do baú formam um código. Todo baú com o mesmo código abre o mesmo estoque, em qualquer dimensão. O tanque faz o mesmo com fluido."
+				"Clique com corante em cada faixa para mudar a cor. Um diamante no fecho torna o código particular."
+				"Escolha um código seu logo no início. As três faixas brancas são o primeiro código que todo mundo usa, e itens de estranhos podem aparecer lá."
 			]
 			id: "44DF204A77F5E370"
 			optional: true
@@ -136,7 +137,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Logística interdimensional simples com 3 lãs coloridas"
+			subtitle: "Ender Storage: três cores, um endereço"
 			tasks: [
 				{
 					id: "4D041736821EC537"
@@ -149,16 +150,15 @@
 					type: "item"
 				}
 			]
-			title: "Ender Storage · Baús e Tanques por Código de Cor"
+			title: "Baú e Tanque por Cores"
 			x: 0.0d
-			y: 0.0d
+			y: 3.0d
 		}
 		{
 			description: [
-				"Objetivo: conhecer três utilitários leves para qualquer fábrica:"
-				"- Wireless Chargers (wirelesschargers:basic_wireless_player_charger): recarrega ferramentas no inventário na base."
-				"- Energy Meter (energymeter:meter): mede exatamente quantos FE/t passam por uma linha de cabos."
-				"- Trash Cans (trashcans:ultimate_trash_can): descarta excedentes de itens, fluidos e energia com filtro — e o TrashSlot adiciona lixeira direto no inventário!"
+				"O carregador sem fio enche baterias e ferramentas de quem passa perto. Bom ao lado da mesa ou da saída da base."
+				"O Energy Meter vai no meio de um cabo e mostra quanta energia passa por tick. Use antes de culpar o gerador: às vezes o gargalo é o cabo."
+				"A lixeira apaga o excesso de item, fluido e energia. Preencha o filtro antes de ligar, porque o que entra não volta."
 			]
 			id: "28CB0E3A415A911C"
 			optional: true
@@ -170,7 +170,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Diagnóstico de energia, recarga local e descarte limpo"
+			subtitle: "Carregar, medir e descartar"
 			tasks: [
 				{
 					id: "71CDDBE59DCD65F5"
@@ -188,14 +188,15 @@
 					type: "item"
 				}
 			]
-			title: "Wireless Chargers, Energy Meter & Trash Cans"
-			x: 2.5d
-			y: 0.0d
+			title: "Três Ajudantes da Fábrica"
+			x: 0.0d
+			y: 4.5d
 		}
 		{
 			description: [
-				"Objetivo: conhecer o Crafter Tier 3 (rftoolsutility:crafter3) e o sistema de teleporte energético (rftoolsutility:matter_transmitter + matter_receiver + dialing_device — Era V)."
-				"Dica: o Crafter Tier 3 processa até 8 receitas encadeadas num único bloco sem precisar de AE2/RS — ótimo para compactar essências do Mystical Agriculture!"
+				"O Crafter guarda até oito receitas e roda uma depois da outra. Ele resolve compactar pepitas, essências e pó sem precisar de uma rede digital."
+				"O teleporte usa um transmissor, um receptor e o Dialing Device perto do transmissor para escolher o destino. A viagem gasta energia e, com pouca carga, faz mal."
+				"Transmissor e receptor chegam na Era V. Dê nome aos receptores: a lista do discador só mostra o nome."
 			]
 			id: "110652F309677226"
 			optional: true
@@ -207,7 +208,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Crafters ultrarrápidos e Matter Transmitter/Receiver"
+			subtitle: "RFTools Utility"
 			tasks: [
 				{
 					id: "75EA2C5B462E8932"
@@ -220,14 +221,15 @@
 					type: "item"
 				}
 			]
-			title: "RFTools Utility · Crafter & Teleporte (Era V)"
-			x: 5.0d
-			y: 0.0d
+			title: "Crafter e Teleporte"
+			x: 0.0d
+			y: 6.0d
 		}
 		{
 			description: [
-				"Objetivo: montar um Coercion Deriver (mffs:coercion_deriver), Fortron Capacitor (mffs:fortron_capacitor) e Force Field Projector (mffs:projector — Era VI)."
-				"Por quê usar: cria cúpulas e paredes de energia configuráveis para conter reatores, áreas de teste ou recintos de carnívoros do Projeto Genesis!"
+				"O Coercion Deriver transforma energia em Fortron. O capacitor guarda e distribui, e o projetor gasta para erguer a parede. Os três precisam da mesma frequência."
+				"No projetor vai um molde, como cubo ou esfera, e módulos de tamanho. Comece pequeno: o gasto cresce com a área do campo."
+				"Serve para conter um reator em teste ou fechar um recinto do Projeto Genesis. Pense na queda de energia; a parede some na hora. O projetor é liberado na Era VI."
 			]
 			id: "17A55463993C31EF"
 			optional: true
@@ -239,7 +241,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Projetores, Coercion Deriver e segurança energética"
+			subtitle: "MFFS: paredes feitas de energia"
 			tasks: [
 				{
 					id: "7A5B9931596731D8"
@@ -257,14 +259,15 @@
 					type: "item"
 				}
 			]
-			title: "MFFS · Campos de Força e Contenção (Era VI)"
-			x: 2.5d
-			y: 2.0d
+			title: "Campo de Força"
+			x: 0.0d
+			y: 7.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar o Building Gadget (buildinggadgets2:gadget_building) e o Template Manager (buildinggadgets2:template_manager)."
-				"Como usar: selecione blocos com Shift + clique direito e use a tecla de menu do gadget para trocar modo (parede, coluna, escada). O Copy & Paste Gadget libera na Era IV!"
+				"O gadget de construção coloca fileiras, paredes e escadas. O de troca substitui um bloco por outro na área apontada, bom para mudar o piso inteiro."
+				"Agache e clique em um bloco para escolher o material. A tecla de menu muda o formato e o alcance. Tudo sai do seu inventário e gasta energia."
+				"O modelo de copiar e colar chega na Era IV e usa o Template Manager para salvar. Se errou, a tecla de desfazer devolve os últimos passos."
 			]
 			id: "44C3568A1FC3D69A"
 			optional: true
@@ -276,7 +279,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Building, Exchanging, Cut & Paste e Copy & Paste (Era IV)"
+			subtitle: "Obra grande em poucos cliques"
 			tasks: [
 				{
 					id: "2559ACEC293E8813"
@@ -289,14 +292,15 @@
 					type: "item"
 				}
 			]
-			title: "Building Gadgets 2 · Construção de Megafábricas"
+			title: "Building Gadgets"
 			x: 0.0d
-			y: 2.0d
+			y: 9.0d
 		}
 		{
 			description: [
-				"Objetivo: conhecer as salas dimensionais do Compact Machines (compactmachines:personal_shrinking_device + new_machine) e a dimensão dedicada de mineração (everyminingdimension:teleport_overworld_mining_dimension — Era V)."
-				"Nota de design: a dimensão de mineração ajuda a poupar a paisagem do Overworld após chegar à Era V, mas NUNCA substitui a exploração espacial para Desh, Ostrum ou Calorite!"
+				"O Personal Shrinking Device leva você para dentro de uma Compact Machine: uma sala vazia do tamanho da máquina. Túneis nas paredes passam item, fluido e energia."
+				"É ótimo para esconder uma linha barulhenta ou separar um projeto. Uma sala cheia de máquinas pesa igual; compacto não quer dizer leve."
+				"Na Era V existe também a dimensão de mineração, que poupa a paisagem da superfície. Ela não tem desh, ostrum nem calorite."
 			]
 			id: "1F2B0A92A78F0132"
 			optional: true
@@ -308,7 +312,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Salas compactas para automação limpa e dimensão de mineração (Era V)"
+			subtitle: "Uma fábrica dentro de um bloco"
 			tasks: [
 				{
 					id: "418F1CEFDC2D295C"
@@ -321,9 +325,9 @@
 					type: "item"
 				}
 			]
-			title: "Compact Machines & Every Mining Dimension"
-			x: 5.0d
-			y: 2.0d
+			title: "Salas Compactas"
+			x: 0.0d
+			y: 10.5d
 		}
 	]
 	subtitle: ["Energia FE sem fio, logística a laser, acesso remoto, contenção e utilidades"]

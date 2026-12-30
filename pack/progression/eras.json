@@ -215,7 +215,11 @@
         "reliquary:phoenix_down",
         "reliquary:angelic_feather",
         "cataclysm_spellbooks:abyss_spell_book",
-        "cataclysm_spellbooks:ignis_spell_book"
+        "cataclysm_spellbooks:ignis_spell_book",
+        "ad_astranautics:steel_engine",
+        "rocketnautics:rocket_thruster",
+        "rocketnautics:booster_thruster",
+        "rocketnautics:rcs_thruster"
       ]
     },
     {
@@ -255,7 +259,8 @@
         "ad_astra:tier_3_rocket",
         "ad_astra:tier_4_rocket",
         "projecte:dark_matter_block",
-        "projecte:swiftwolf_rending_gale"
+        "projecte:swiftwolf_rending_gale",
+        "rocketnautics:vector_thruster"
       ]
     },
     {
@@ -318,7 +323,8 @@
         "iceandfire:dragonsteel_fire_ingot",
         "iceandfire:dragonsteel_ice_ingot",
         "iceandfire:dragonsteel_lightning_ingot",
-        "ad_astra_giselle_addon:gravity_normalizer"
+        "ad_astra_giselle_addon:gravity_normalizer",
+        "cosmowarp:warp_drive"
       ]
     },
     {
@@ -377,7 +383,8 @@
         "avaritia:extreme_crafting_table",
         "avaritia:neutron_collector",
         "avaritia:neutron_compressor",
-        "avaritia:neutron_ingot"
+        "avaritia:neutron_ingot",
+        "cosmowarp:hyper_drive"
       ]
     },
     {
@@ -589,6 +596,7 @@
     "rocketnautics:magnetic_stabilizer",
     "rocketnautics:titanium_alloy",
     "cosmowarp:warp_drive",
-    "cosmowarp:hyper_drive"
+    "cosmowarp:hyper_drive",
+    "rocketnautics:rcs_thruster"
   ]
 }

@@ -85,6 +85,80 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Aviso aos turnos"
+                  },
+                  "author": "Caio Brandt",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-004 · Dia 188, Ano 61\\n\\nTodas as máquinas devem ser esvaziadas antes do fim do turno. Sem material dentro, sem carga, sem combustível. Quem abrir isto depois não pode se machucar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não levem as peças. Deixem tudo no lugar e as portas destrancadas. As plantas das linhas ficam no arquivo do complexo subterrâneo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para achar o complexo: na Explorer's Compass, procure por industrial_bunker. Ele fica sob planícies e savanas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-004"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Rota de carga 9"
+                  },
+                  "author": "Setor de Trens",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-009 · Dia 40, Ano 60\\n\\nRefinaria, depósito ferroviário, porto. Três composições por dia. O sinal fica entre os trechos, nunca dentro da estação, senão a fila trava a entrada.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Desde ontem a carga 9 leva caixas de Helios sem nota. Peso de metal, frio ao toque. O destino é o centro de lançamento, não a usina.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-009"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

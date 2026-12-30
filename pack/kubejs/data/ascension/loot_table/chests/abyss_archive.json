@@ -197,6 +197,83 @@
           "weight": 40
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "ABYSS-03: medições"
+                  },
+                  "author": "Nadia Quental",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-022 · Dia 131, Ano 59\\n\\nChamo de Nota. Não é animal, nem placa, nem máquina: medi com tudo desligado. Ela baixa junto com a potência total das usinas de Helios. Um dia de atraso, sempre.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Pedi a Helios um único dia sem gerar. Negado.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O sonar mostra o templo três quilômetros a oeste vibrando na mesma altura. Pedi ajuda ao Aether Institute.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-022"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Transferência GEN/ABY"
+                  },
+                  "author": "Almoxarifado ABYSS-03",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-029 · Dia 20, Ano 60\\n\\nRecebido de Genesis: doze amostras seladas, setor aquático. Motivo declarado: ruído baixo no fundo do mar ajuda a incubação.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Motivo real, segundo Nadia: os animais dormem quando a Nota toca. As pessoas, não.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"As cópias dos ensaios estão na lagoa, genesis_aquatic_lagoon, em praias e pântanos.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-029"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

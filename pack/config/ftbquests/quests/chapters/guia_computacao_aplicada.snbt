@@ -1,0 +1,269 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_computacao_aplicada"
+	group: "59C8B28EB9BEA3D6"
+	icon: { id: "computercraft:pocket_computer_advanced" }
+	id: "14FCDB1A13059D99"
+	order_index: 10
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["78B2A7878E1E8F32"]
+			description: [
+				"Abra o computador e digite help. Depois, edit teste abre um editor. Escreva uma linha com print e uma frase entre aspas, salve com Ctrl e digite teste para rodar."
+				"Um programa é uma lista de ordens lida de cima para baixo. Se ele travar, segure Ctrl+T para interromper. Nada na base quebra por causa de um erro de digitação."
+				"O capítulo de ciência traz programas prontos do pack. Leia um deles por dentro: é o melhor exemplo."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "2AD1C861EFF520CE"
+			optional: true
+			rewards: [
+				{
+					id: "2110613B430D61E6"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Do primeiro comando ao primeiro programa"
+			tasks: [
+				{
+					id: "58FBA0E581411E05"
+					title: "[Confirmação manual] Escrevi e rodei meu primeiro programa."
+					type: "checkmark"
+				}
+			]
+			title: "Computador para quem nunca programou"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2AD1C861EFF520CE"]
+			description: [
+				"O computador solta redstone só pelos próprios lados. O relé de redstone, ligado pela rede de modems, leva mais seis lados para qualquer canto da base."
+				"Com ele, um único computador abre portas, liga bombas e para máquinas em salas diferentes. Cada relé recebe um nome na rede, e o programa usa esse nome."
+				"Anote os nomes numa placa ao lado de cada relé antes de escrever o programa."
+			]
+			icon: { id: "computercraft:redstone_relay" }
+			id: "184A132F6187C8D1"
+			optional: true
+			rewards: [
+				{
+					id: "7BA5B614B959EB14"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "5C5EE9E3A8376986"
+					item: { count: 16, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Relé de redstone"
+			tasks: [
+				{
+					id: "468E95585F9451C3"
+					item: { count: 1, id: "computercraft:redstone_relay" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "42B89614B3115E57"
+					item: { count: 1, id: "computercraft:wired_modem_full" }
+					type: "item"
+				}
+			]
+			title: "Ligar tudo por código"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["184A132F6187C8D1"]
+			description: [
+				"O computador de bolso roda os mesmos programas. Combine-o na bancada com um modem sem fio e ele conversa com a base por rádio."
+				"Exemplo simples: a base envia a carga da bateria a cada dez segundos, e o portátil mostra. Outro: um menu no bolso que manda a porta abrir."
+				"Mensagem de rádio pode ser ouvida por qualquer um. Não envie senhas por ela."
+			]
+			icon: { id: "computercraft:pocket_computer_advanced" }
+			id: "29C8878C9FD3539A"
+			optional: true
+			rewards: [
+				{
+					id: "6BF26649B5EA0EB1"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Computador portátil com rádio"
+			tasks: [
+				{
+					id: "3DB6D6707DA34E59"
+					item: { count: 1, id: "computercraft:pocket_computer_advanced" }
+					type: "item"
+				}
+			]
+			title: "A tela no bolso"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2AD1C861EFF520CE"
+				"2D9FD42B604C34C1"
+			]
+			description: [
+				"O gerente de inventário mexe no inventário do jogador dono do cartão de memória que está dentro dele. Um programa pode tirar o saque da mochila e completar comida e flechas quando você pisa numa placa."
+				"Clique com o cartão na mão para gravá-lo como seu e guarde o bloco num lugar protegido. Quem tiver o cartão mexe na sua mochila."
+				"Comece só guardando itens de uma lista curta."
+			]
+			icon: { id: "advancedperipherals:inventory_manager" }
+			id: "7F58749CDE5F292B"
+			optional: true
+			rewards: [
+				{
+					id: "27E19FD7B7113FB0"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "12F967BA984BE8B4"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gerente de inventário"
+			tasks: [
+				{
+					id: "427A1DB1BF1E7958"
+					item: { count: 1, id: "advancedperipherals:inventory_manager" }
+					type: "item"
+				}
+				{
+					id: "1DF044DEEEF64491"
+					item: { count: 1, id: "advancedperipherals:memory_card" }
+					type: "item"
+				}
+			]
+			title: "Mochila sob controle"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"184A132F6187C8D1"
+				"2D9FD42B604C34C1"
+			]
+			description: [
+				"O detector informa ao computador quem está por perto. Isso permite acender luzes na chegada, tocar um aviso ou fechar o laboratório quando não há ninguém."
+				"Junte com o relé de redstone: se há alguém no raio, liga; se não, espera um minuto e desliga. É um programa de dez linhas."
+				"Avise os colegas de servidor. Um sensor na porta de casa é útil, um sensor espionando os outros não é."
+			]
+			icon: { id: "advancedperipherals:player_detector" }
+			id: "154AD651137FFA55"
+			optional: true
+			rewards: [
+				{
+					id: "45B67E3CAE1E80A1"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Detector de jogadores"
+			tasks: [
+				{
+					id: "1A6A41D20066BC74"
+					item: { count: 1, id: "advancedperipherals:player_detector" }
+					type: "item"
+				}
+			]
+			title: "A base sabe quem chegou"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["11B35C3FFB4E0947"]
+			description: [
+				"O Data Center roda até 25 modelos ao mesmo tempo e junta os drops num só lugar. Só aceita modelos no nível Self Aware: treine antes."
+				"É uma casca oca de 7×7×7, com chão de obsidiana e paredes de vidro preto. Portas próprias levam energia, matrizes e saída. O bloco central custa uma estrela do Nether e dois fragmentos de eco."
+				"Comece com poucos modelos, os que você mais gasta. Uma sala cheia precisa de muita energia e de lugar para guardar tudo."
+			]
+			icon: { id: "hostilenetworks:data_center" }
+			id: "15C1910C41D5E140"
+			optional: true
+			rewards: [
+				{
+					id: "2BE7BC62D7685731"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "200F9C7DD4013AD1"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Vinte e cinco simulações numa sala"
+			tasks: [
+				{
+					id: "6A28A4AB680165DD"
+					item: { count: 1, id: "hostilenetworks:data_center" }
+					type: "item"
+				}
+				{
+					id: "31937532C776E69F"
+					item: { count: 1, id: "hostilenetworks:data_center_io_port" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Centro de dados"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2AD1C861EFF520CE"]
+			description: [
+				"Escreva um programa em que a turtle cave um túnel de 16 blocos, guarde o que achou e volte ao ponto de partida. Antes de andar, confira o combustível, porque sem ele o robô fica preso no caminho."
+				"Trate os imprevistos: cascalho cai depois de cavado, e um animal pode bloquear a passagem. Repita a ordem de cavar até a frente ficar livre."
+				"Quando o básico funcionar, faça-a plantar ou construir um muro. A lógica é a mesma."
+			]
+			icon: { id: "computercraft:turtle_normal" }
+			id: "44865A5B6541C8DF"
+			optional: true
+			rewards: [
+				{
+					id: "58AE0365CE5F216A"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "2DB85CACC69BC011"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um robô que volta para casa"
+			tasks: [
+				{
+					id: "550CB7F6B7C3D6FA"
+					title: "[Confirmação manual] Minha turtle completou uma tarefa e voltou sozinha ao início."
+					type: "checkmark"
+				}
+			]
+			title: "Turtle com um trabalho"
+			x: 2.0d
+			y: 4.5d
+		}
+	]
+	subtitle: ["Primeiro programa, relés, rádio, sensores, turtles e centro de dados"]
+	title: "Computação Aplicada"
+}

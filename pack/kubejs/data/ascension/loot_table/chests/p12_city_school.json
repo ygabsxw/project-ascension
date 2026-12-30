@@ -170,6 +170,151 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Guia do visitante"
+                  },
+                  "author": "Genesis Corporation",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Genesis Corporation\\nGEN-012 · Ano 57\\n\\nBem-vindo! Antes de entrar: o vidro é duplo, o alimentador é automático e o animal ouve melhor do que você.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Da rocha ao ovo: limpar o fóssil, extrair, sequenciar, sintetizar, incubar. O laboratório aberto fica no centro de visitantes.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perdeu o ônibus? Procure genesis_visitor_center na bússola, em selvas, savanas e manguezais.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "GEN-012"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Lista antes do voo"
+                  },
+                  "author": "Controle de Missão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-019 · Ano 58\\n\\nCombustível, oxigênio, comida, volta. Nesta ordem, em voz alta. Leve o material de outra plataforma no próprio foguete.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Booster sólido não desliga depois de aceso. Ele é peso e pressa, não controle.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Treinamento no centro de lançamento: terrestrial_launch_center, em deserto, savana e planície.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-019"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Rede: guia do técnico"
+                  },
+                  "author": "Nexus Technologies",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-007 · Ano 54\\n\\nModem sem fio alcança mais quanto mais alto estiver. Quatro computadores com posição conhecida bastam para o GPS local. Dê nome às máquinas antes de precisar delas.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os terminais públicos respondem ao comando legado. Funcionam em qualquer computador novo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O arquivo central fica no centro de dados: abandoned_data_center.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-007"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Cartilha de ritos simples"
+                  },
+                  "author": "Aether Institute",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-003 · Ano 50\\n\\nTodo círculo traçado se apaga. Todo canto termina no tom em que começou. Quem abre, fecha. O resto é enfeite.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A magia pequena devolve o que toma. Por isso cansa quem a faz, e não o mundo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os mais velhos vivem sem fios em medieval_hamlet, em florestas e taigas. Vá a pé e bata antes de entrar.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-003"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
     }
   ]
 }

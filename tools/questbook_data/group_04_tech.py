@@ -19,27 +19,27 @@ def build_group_04_tech() -> list[dict]:
         "quests": [
             quest(
                 "en_ie_dynamo", 0, -1.5,
-                "Immersive Engineering · Dínamo e Fiação",
-                "Geração limpa com rodas d'água e postes de alta tensão",
+                "Roda d'Água e Fios de Baixa Tensão",
+                "Immersive Engineering: energia sem combustível",
                 [
-                    "Objetivo: construir um Kinetic Dynamo (immersiveengineering:dynamo) e bobinas de baixa tensão (immersiveengineering:coil_lv).",
-                    "Como montar: conecte até 3 Water Wheels do IE na face frontal do Dynamo e puxe energia usando LV Wire Connectors + LV Wire Coils. Também entra na Rota B do Núcleo Elétrico (Era III)!",
-                    "Dica: o Engineer's Manual (livro interno do IE) mostra a montagem em camadas de todos os multiblocos (Coke Oven, Blast Furnace, Crusher, Metal Press)."
+                    "A Water Wheel gira com água corrente e passa a rotação para um Kinetic Dynamo encostado nela. É a forma mais barata de ter energia dia e noite no Immersive Engineering.",
+                    "O fio não encosta na máquina. Ponha um LV Wire Connector no dínamo e outro no consumidor, depois clique nos dois com a bobina de baixa tensão na mão. Se o fio não prender, a distância passou do limite.",
+                    "Fio sem isolamento dá choque em quem encosta. Passe por cima da altura da cabeça ou use a bobina isolada. O Engineer’s Manual mostra a montagem em camadas de todas as estruturas do mod.",
                 ],
                 [
-                    make_item_task("en_dyn", "immersiveengineering:dynamo"),
+                    make_item_task("en_dyn", "immersiveengineering:watermill"),
                     make_item_task("en_coil", "immersiveengineering:coil_lv"),
                 ],
                 rewards=[make_xp_reward("en_ie_dynamo", 80), make_item_reward("en_ie_dynamo", "immersiveengineering:cokebrick", 9)],
             ),
             quest(
                 "en_powah_start", 0, 1.5,
-                "Powah · Geradores Compactos e Energizing Orb",
-                "Do Furnator ao Thermo Generator passivo",
+                "Energizing Orb",
+                "Powah: ligas feitas com um raio de energia",
                 [
-                    "Objetivo: montar o sistema de fabricação do Powah — Energizing Orb (powah:energizing_orb) e pelo menos um Energizing Rod (powah:energizing_rod_basic).",
-                    "Como funciona: posicione o Energizing Rod num raio de 4 blocos apontado para o Orb e alimente o Rod com FE. Coloque os ingredientes dentro do Orb (ex.: ferro + ouro → Energized Steel) para avançar pelos tiers Starter → Basic → Hardened → Blazing → Niotic → Spirited → Nitro!",
-                    "Dica: o Thermo Generator colocado sobre lava (ou Blazing Crystal Block) com água bombeada gera energia passiva 24h sem consumir combustível."
+                    "O Energizing Orb transforma itens usando energia. Os Energizing Rods apontam para ele e entregam a carga; eles funcionam em uma área de 9×9 em volta do Orb e precisam receber FE.",
+                    "Exemplo: um lingote de ferro e um de ouro viram dois Energized Steel. Com uma blaze rod sai o Blazing Crystal, e com um diamante sai o Niotic Crystal, que gasta 300.000 FE.",
+                    "Se nada acontece, confira se o rod está com carga e se a receita está completa dentro do Orb. Um rod de nível maior não muda a receita, só termina antes.",
                 ],
                 [
                     make_item_task("en_orb", "powah:energizing_orb"),
@@ -49,12 +49,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "en_powah_ender", 3, 1.5,
-                "Powah · Ender Cell e Cristais Niotic/Spirited",
-                "Transporte FE sem fios entre bases e planetas",
+                "Ender Cell e Niotic Crystal",
+                "Energia sem fio pelo mesmo canal",
                 [
-                    "Objetivo: fabricar um Ender Cell (powah:ender_cell_basic) e produzir Niotic Crystal (powah:crystal_niotic).",
-                    "Como usar o Ender Cell: clique com o botão direito, insira uma Energy Cell do Powah dentro de um canal para aumentar a capacidade da rede sem fio, e conecte outros Ender Cells ou Ender Gates no mesmo canal em qualquer dimensão!",
-                    "Progressão: Niotic Crystal entra na Rota B do Controlador Aeroespacial (Era VI) e Spirited Crystal entra na Rota Lunar do Farol Orbital (Era VII)."
+                    "A Ender Cell guarda a energia em um canal do dono, não no bloco. Coloque outra Ender Cell ou um Ender Gate no mesmo canal e a energia aparece lá, inclusive em outra dimensão.",
+                    "A capacidade do canal cresce quando você insere uma Energy Cell do Powah na tela da Ender Cell. Sem isso o canal fica pequeno e parece defeito.",
+                    "O Niotic Crystal entra em uma das rotas do Controlador Aeroespacial. Guarde dois antes de gastar tudo em geradores.",
                 ],
                 [
                     make_item_task("en_ecell", "powah:ender_cell_basic"),
@@ -66,10 +66,11 @@ def build_group_04_tech() -> list[dict]:
             quest(
                 "en_powah_reactor", 6, 1.5,
                 "Reator Compacto do Powah",
-                "36 blocos que se montam sozinhos em um cubo 3x4x3",
+                "36 blocos que se montam sozinhos",
                 [
-                    "Objetivo: fabricar blocos de Reactor (powah:reactor_starter ou tier superior).",
-                    "Como montar: basta colocar 36 blocos no inventário e clicar no chão — o reator se monta automaticamente! Alimente com Uraninite (obrigatório), além de carvão, redstone, água e gelo seco/gelo para multiplicar a eficiência."
+                    "O reator do Powah usa 36 blocos do mesmo nível. Com todos no inventário, clique no chão: ele se monta sozinho em uma área de 3×3 com 4 de altura.",
+                    "Uraninite é o combustível. Carvão e redstone aumentam o rendimento, e um refrigerante sólido, como gelo seco, segura a temperatura.",
+                    "No modo automático ele para quando a bateria enche e volta quando ela cai abaixo de 70%. Assim você não gasta uraninite à toa. Ele não solta radiação.",
                 ],
                 [make_item_task("en_preactor", "powah:reactor_starter", 4)],
                 deps=["en_powah_ender"],
@@ -78,28 +79,29 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "en_er_reactor", 3, -1.5,
-                "Extreme Reactors · Reator Seguro e Escalável",
-                "Alta geração de FE sem explosões nem radiação",
+                "Reator do Extreme Reactors",
+                "Caixa, hastes e uma saída de energia",
                 [
-                    "Objetivo: fabricar Basic Reactor Controller (bigreactors:basic_reactorcontroller), Basic Reactor Casing e Fuel Rods.",
-                    "Como montar o multibloco (mínimo 3x3x3): moldura externa de Reactor Casing, 1 Controller, 1 Access Port (entra Urânio/Yellorium, sai Cyanite), 1 Power Tap (saída FE) e no miolo colunas de Fuel Rods encimadas por Control Rods no teto.",
-                    "Dica: preencha o espaço interno ao redor das hastes com refrigerante (água, blocos de diamante ou ferro) e use Control Rods para ajustar a potência. Também entra na Rota B da Era VI!"
+                    "O reator é uma caixa fechada de 3×3×3 ou maior. As arestas são de Reactor Casing; nas faces entram o Controller, uma porta de combustível e o Power Tap, que entrega FE.",
+                    "Dentro, cada coluna de Fuel Rod vai do chão ao teto e termina em um Control Rod na tampa. O espaço em volta recebe um material que conduz calor; blocos melhores rendem mais.",
+                    "O combustível é urânio ou yellorium e o resíduo é cyanite, retirado também por uma porta. Se o Controller não acende, falta uma peça na moldura: clique nele para ler o motivo.",
                 ],
                 [
-                    make_item_task("en_er_ctrl", "bigreactors:basic_reactorcontroller"),
+                    make_item_task("en_er_ctrl", "bigreactors:basic_reactorpowertapfe_passive"),
                     make_item_task("en_er_case", "bigreactors:basic_reactorcasing", 16),
                     make_item_task("en_er_rod", "bigreactors:basic_reactorfuelrod", 2),
                 ],
-                deps=["en_ie_dynamo"],
+                deps=[],
                 rewards=[make_xp_reward("en_er_reactor", 175), make_table_reward("en_er_reactor", "pecas_engenharia", "random")],
             ),
             quest(
                 "en_er_turbine", 6, -1.5,
-                "Extreme Reactors · Turbina a Vapor",
-                "Transforme vapor do reator em dezenas de milhares de FE/t",
+                "Turbina do Extreme Reactors",
+                "Vapor do reator em rotação",
                 [
-                    "Objetivo: evoluir seu reator para modo ativo (vapor) acoplado a uma Basic Turbine (bigreactors:basic_turbinecontroller).",
-                    "Por quê: uma turbina bem ajustada com bobinas de ouro, enderium ou ludicrite extrai muito mais FE por lingote de urânio do que um reator passivo."
+                    "Um reator com portas de fluido trabalha em modo ativo: em vez de energia ele entrega vapor. A turbina recebe esse vapor, gira o rotor e devolve água para o reator.",
+                    "O que decide o rendimento é a bobina em volta do eixo. Metal melhor segura mais energia em menos giros; pouca bobina deixa a turbina rápida demais e fraca.",
+                    "Comece com uma turbina pequena e compare com o reator passivo na mesma taxa de combustível. Só aumente depois de fechar o circuito de água sem falta.",
                 ],
                 [make_item_task("en_er_turb", "bigreactors:basic_turbinecontroller")],
                 deps=["en_er_reactor"],
@@ -113,17 +115,17 @@ def build_group_04_tech() -> list[dict]:
     ch_mek = {
         "filename": "tech_mekanism",
         "title": "Mekanism · Do Básico à Antimatéria",
-        "subtitle": "Infusão metalúrgica, multiplicação de minérios, fissão segura e SPS",
+        "subtitle": "Infusão, minérios multiplicados, fissão e antimatéria",
         "icon": "mekanism:metallurgic_infuser",
         "quests": [
             quest(
                 "mek_infuser", 0, 0,
-                "Metallurgic Infuser · A Porta do Mekanism",
-                "Crie Infused Alloy, Steel e Basic Control Circuits",
+                "Metallurgic Infuser",
+                "A porta de entrada do Mekanism",
                 [
-                    "Objetivo: fabricar um Metallurgic Infuser (mekanism:metallurgic_infuser) e um gerador inicial (Heat Generator ou Wind Generator).",
-                    "Como funciona: o slot amarelo (esquerda) recebe o agente infusor (Redstone, Carvão, Diamante ou Obsidiana); o slot vermelho recebe o metal (Ferro, Ósmio ou Alloy). Use a aba 'Side Config' (canto superior esquerdo da GUI) para definir entradas (vermelho), saídas (azul) e Auto-Eject!",
-                    "Dica de rendimento: passe Redstone, Carvão e Diamante na Enrichment Chamber para criar Enriched versions — cada unidade rende 8x mais infusão!"
+                    "Essa máquina junta um metal com um material de infusão, como redstone, carvão, diamante ou obsidiana refinada. Quase todas as peças do Mekanism passam por ela.",
+                    "Exemplo: um lingote de cobre com redstone vira Infused Alloy. Um de ósmio com redstone vira o Basic Control Circuit. Faça alguns de cada antes da segunda máquina.",
+                    "Ela é barata: ferro, fornalha, redstone e ósmio. Uma sobra de infusão errada trava a próxima receita; esvazie o reservatório pela própria tela.",
                 ],
                 [make_item_task("mek_infuser", "mekanism:metallurgic_infuser")],
                 rewards=[make_xp_reward("mek_infuser", 80), make_item_reward("mek_infuser", "mekanism:ingot_osmium", 8)],
@@ -131,13 +133,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "mek_ore_2x", 2.5, 0,
-                "Duplicação e Triplicação de Minérios",
-                "Enrichment Chamber, Crusher e Purification Chamber",
+                "Mais Metal por Minério",
+                "Enrichment Chamber e Crusher",
                 [
-                    "Objetivo: fabricar Enrichment Chamber (mekanism:enrichment_chamber) e Crusher (mekanism:crusher).",
-                    "Cadeia 2x (simples): 3 Raw Ore → Enrichment Chamber → 4 Dust → Energized Smelter (fornalha elétrica) = 4 lingotes.",
-                    "Cadeia 3x (Purification): Electrolytic Separator (separa Água em Oxigênio + Hidrogênio) → alimente Oxigênio na Purification Chamber → Crusher → Enrichment Chamber → Smelter. O Hidrogênio excedente alimenta o Gas-Burning Generator!",
-                    "Dica: instale Speed Upgrades e Energy Upgrades (8 de cada) para acelerar sem drenar sua bateria."
+                    "A Enrichment Chamber transforma um bloco de minério em dois pós. Com o minério bruto, a conta é outra: três viram quatro pós. Quem tem Toque de Seda e quer render mais leva o bloco inteiro.",
+                    "O pó vira lingote em qualquer fornalha. O Crusher faz o caminho contrário, de lingote para pó, e também fabrica biocombustível com plantas.",
+                    "Com oxigênio você sobe para três partes por bloco na Purification Chamber. O guia de processamento mostra cada passo. Coloque melhorias de velocidade e de energia juntas, ou o gasto sobe demais.",
                 ],
                 [
                     make_item_task("mek_enrich", "mekanism:enrichment_chamber"),
@@ -148,15 +149,15 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "mek_circuits", 5, 0,
-                "Circuitos, Ligas e Fábricas (Tier Installers)",
-                "Escale máquinas para processar até 9 itens simultaneamente",
+                "Tier Installer e Steel Casing",
+                "Uma máquina vira uma fábrica",
                 [
-                    "Objetivo: produzir Advanced Control Circuit (mekanism:advanced_control_circuit) e Steel Casing (mekanism:steel_casing).",
-                    "Truque prático: em vez de craftar 7 Enrichment Chambers, clique com um Basic/Advanced/Elite/Ultimate Tier Installer diretamente na máquina instalada para transformá-la em uma Factory com 3, 5, 7 ou 9 slots paralelos (ative 'Auto-Sort' na GUI!).",
-                    "Progressão: Advanced Control Circuit + Alloy Reinforced + Steel Casing formam a Rota A do Processador Digital (Era IV)."
+                    "Você não precisa de sete máquinas iguais. Agache e clique com um Tier Installer em uma já colocada: ela vira uma Factory com 3 espaços. Os níveis seguintes dão 5, 7 e 9.",
+                    "O nível precisa subir em ordem: Basic, Advanced, Elite e Ultimate. O que está dentro e as configurações dos lados continuam lá.",
+                    "Steel Casing é o corpo das máquinas médias e grandes. Circuito avançado, Reinforced Alloy e Steel Casing formam uma das rotas do Processador Digital.",
                 ],
                 [
-                    make_item_task("mek_adv_c", "mekanism:advanced_control_circuit"),
+                    make_item_task("mek_adv_c", "mekanism:basic_tier_installer"),
                     make_item_task("mek_scase", "mekanism:steel_casing"),
                 ],
                 deps=["mek_ore_2x"],
@@ -164,12 +165,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "mek_miner", 5, -2.0,
-                "Digital Miner · Mineração Seletiva",
-                "Extraia minérios específicos sem destruir a paisagem",
+                "Digital Miner",
+                "Escolha o minério e ele traz",
                 [
-                    "Objetivo: fabricar o Digital Miner (mekanism:digital_miner).",
-                    "Como configurar: clique em Config → New Filter → Tag (ex.: 'c:ores/osmium' ou 'c:ores/uranium') ou Mod ID, ajuste o raio (até 32 blocos) e a faixa de altura Y, conecte energia FE e um baú/Ender Chest na saída traseira.",
-                    "Dica: o modo Silk Touch gasta mais energia, mas preserva minérios raros para processamento máximo!"
+                    "Digital Miner olha uma área de até 32 blocos de raio, encontra só o que está no filtro e puxa para dentro. O terreno fica quase igual.",
+                    "Ele não é máquina de começo: pede um Robit, ligas atômicas, Teleportation Cores e Steel Casing. Se está longe disso, use a Steam Quarry ou uma broca do Create.",
+                    "Comece com um filtro por tag de minério e uma faixa de altura curta. O gasto cresce com raio, altura e Toque de Seda. Ponha um baú na saída, porque ele para quando enche.",
                 ],
                 [make_item_task("mek_miner", "mekanism:digital_miner")],
                 deps=["mek_circuits"],
@@ -178,18 +179,15 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "mek_fission", 7.5, 0,
-                "Reator de Fissão & Segurança Nuclear",
-                "Produza vapor, Plutônio e Polônio SEM derreter a base",
+                "Peças do Reator de Fissão",
+                "Fabricar é diferente de ligar",
                 [
-                    "Objetivo: montar as peças principais de um Fission Reactor (mekanismgenerators:fission_reactor_casing e fission_fuel_assembly).",
-                    "Regras OBRIGATÓRIAS de segurança (nunca ignore!):",
-                    "1. Use o mod Just Enough Mekanism Multiblocks (já incluso no cliente!) no JEI para ver o tamanho exato e consumo de água do reator.",
-                    "2. Sempre abasteça água em excesso (Sink ou múltiplas Electric Pumps) — se a água acabar, a temperatura sobe e o reator explode espalhando radiação!",
-                    "3. Instale um circuito de emergência com 2 Fission Reactor Logic Adapters (Damage/High Temp → SCRAM) para desligar automaticamente antes de qualquer dano.",
-                    "4. Armazene Nuclear Waste em Radioactive Waste Barrels e NUNCA quebre tubos ou barris contendo resíduo radioativo!"
+                    "Aqui você só fabrica as peças. Cada torre de Fission Fuel Assembly recebe um Control Rod Assembly no topo; sem ele a estrutura não fecha. O menor reator tem 3×4×3.",
+                    "O reator produz calor. Água entra, vapor sai, e uma turbina transforma o vapor em energia. O resíduo é radioativo e precisa de saída própria desde o primeiro minuto.",
+                    "Não abasteça ainda. Montagem, desligamento de emergência e primeiro teste são quests separadas no guia nuclear. O Just Enough Mekanism Multiblocks mostra tamanho e custo no JEI.",
                 ],
                 [
-                    make_item_task("mek_fcas", "mekanismgenerators:fission_reactor_casing", 8),
+                    make_item_task("mek_fcas", "mekanismgenerators:control_rod_assembly", 2),
                     make_item_task("mek_ffuel", "mekanismgenerators:fission_fuel_assembly", 2),
                 ],
                 deps=["mek_circuits"],
@@ -198,11 +196,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "mek_polonium", 10, 0,
-                "Polônio, Turbina Industrial & MekaSuit",
-                "Converta Nuclear Waste em Polonium Pellets sob a luz do sol",
+                "Polônio",
+                "O resíduo que vale mais que o combustível",
                 [
-                    "Objetivo: processar Nuclear Waste no Solar Neutron Activator (a céu aberto, sob luz solar) → Pressurized Reaction Chamber → Polonium Pellet (mekanism:pellet_polonium).",
-                    "Dica: o Polonium é a chave tanto para a armadura modular MekaSuit quanto para a produção de Antimatéria no SPS!"
+                    "O Solar Neutron Activator transforma resíduo nuclear em polônio usando a luz do sol. Dez partes de resíduo viram uma de polônio, então a produção é lenta e constante.",
+                    "Leve o gás para a Pressurized Reaction Chamber com água e pó de fluorita. Cada pastilha gasta 1.000 mB de polônio e deixa um resto que também é radioativo.",
+                    "O ativador precisa ver o céu; vidro em cima não atrapalha. Vários ativadores pequenos ajudam mais que um tanque grande cheio de resíduo parado.",
                 ],
                 [make_item_task("mek_pol", "mekanism:pellet_polonium")],
                 deps=["mek_fission"],
@@ -210,16 +209,16 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "mek_sps_antimatter", 12.5, 0,
-                "SPS · Síntese de Antimatéria (Era IX)",
-                "Energia extrema + Polônio = Pellet of Antimatter",
+                "SPS, a Máquina de Antimatéria",
+                "O fim da linha do Mekanism",
                 [
-                    "Objetivo: montar o Supercritical Phase Shifter (mekanism:sps_casing) e sintetizar 1 Pellet of Antimatter (mekanism:pellet_antimatter).",
-                    "Como alimentar: o SPS consome muita energia (centenas de milhares a milhões de FE/t) — combine sua Fission/Industrial Turbine, um Fusion Reactor do Mekanism (mekanismgenerators:fusion_reactor_controller) ou reatores Powah/Draconic.",
-                    "Progressão: entra na Rota A da Matriz Cósmica (Era IX)!"
+                    "O Supercritical Phase Shifter é uma estrutura oca com portas. Uma Supercharged Coil fica encostada em uma porta e recebe energia; o polônio entra por outra e a antimatéria sai pela terceira.",
+                    "A quantidade de energia define a velocidade. Com pouca, ele funciona, só que devagar. Antes de montar, veja quanto sua turbina ou fusão deixa sobrar.",
+                    "A antimatéria sai como gás e vira pastilha no Chemical Crystallizer, com 1.000 mB cada. Ela é uma das rotas da Matriz Cósmica; o Oritech oferece outra, sem radiação.",
                 ],
                 [
                     make_item_task("mek_sps", "mekanism:sps_casing", 4),
-                    make_item_task("mek_anti", "mekanism:pellet_antimatter"),
+                    make_item_task("mek_anti", "mekanism:sps_port", 3),
                 ],
                 deps=["mek_polonium"],
                 rewards=[make_xp_reward("mek_sps_antimatter", 500)],
@@ -227,11 +226,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "mek_mekasuit", 10, -2.0,
-                "Armadura Modular MekaSuit",
-                "Proteção elétrica com módulos configuráveis (tecla MekaSuit)",
+                "MekaSuit",
+                "Armadura montada por módulos",
                 [
-                    "Objetivo: fabricar o MekaSuit Bodyarmor (mekanism:mekasuit_bodyarmor).",
-                    "Por quê: absorve dano usando energia FE interna e aceita dezenas de módulos na Modification Station (visão noturna, voo gravitacional, escudo contra radiação, alimentação automática)."
+                    "A MekaSuit troca dano por energia. Sem carga ela protege pouco, então resolva a recarga antes de confiar nela: Chargepad na base e bateria na viagem.",
+                    "O corpo sai simples. Os módulos entram na Modification Station: energia extra primeiro, depois visão noturna, blindagem contra radiação e o que o seu projeto pedir.",
+                    "Ela é liberada na Era VIII. O módulo de voo gravitacional só chega na Era IX. Até lá um jetpack resolve.",
                 ],
                 [make_item_task("mek_suit", "mekanism:mekasuit_bodyarmor")],
                 deps=["mek_polonium"],
@@ -245,44 +245,47 @@ def build_group_04_tech() -> list[dict]:
     ch_alt = {
         "filename": "tech_mi_oritech_enderio",
         "title": "Indústria · MI, Oritech, Ender IO, PNC & IF",
-        "subtitle": "Cinco caminhos industriais distintos para fugir da mesmice",
+        "subtitle": "Cinco indústrias diferentes; escolha uma e avance",
         "icon": "oritech:assembler_block",
         "quests": [
             quest(
                 "alt_mi_steam", 0, -2.0,
-                "Modern Industrialization · Era do Vapor",
-                "Automação contínua por cadeias químicas e mecânicas",
+                "Martelo, Caldeira e Triturador",
+                "Modern Industrialization: primeiro dia",
                 [
-                    "Objetivo: fabricar Forge Hammer (modern_industrialization:forge_hammer), Bronze Boiler e Bronze Macerator.",
-                    "Filosofia do MI: diferente de mods que exigem dezenas de upgrades por bloco, o MI recompensa linhas dedicadas onde cada máquina vai acelerando (overclock) conforme trabalha sem parar!",
-                    "Dica: use a chave inglesa do MI para girar a face de saída automática (quadrado amarelo) direto para a próxima máquina."
+                    "O Forge Hammer trabalha sem energia: ele transforma lingote em chapa e tira dois minérios brutos de cada bloco de minério. É por ele que o mod começa.",
+                    "A Bronze Boiler queima combustível com água e entrega vapor às máquinas encostadas. O Bronze Macerator é a primeira que compensa: três brutos rendem quatro pós e meio.",
+                    "Ordem que economiza bronze: martelo, compressor, caldeira e só então o triturador. Uma caldeira quente sustenta quatro máquinas de bronze.",
                 ],
                 [
                     make_item_task("alt_mi_fh", "modern_industrialization:forge_hammer"),
                     make_item_task("alt_mi_bb", "modern_industrialization:bronze_boiler"),
+                    make_item_task("alt_mi_bm", "modern_industrialization:bronze_macerator"),
                 ],
                 rewards=[make_xp_reward("alt_mi_steam", 90)],
             ),
             quest(
                 "alt_mi_elec", 2.5, -2.0,
-                "Modern Industrialization · Circuitos Eletrônicos e Digitais",
-                "Rota B completa das Eras IV e VIII",
+                "Do Vapor à Eletrônica",
+                "Modern Industrialization: cada circuito abre um nível",
                 [
-                    "Objetivo: avançar da era a vapor para máquinas elétricas e fabricar Electronic Circuit (modern_industrialization:electronic_circuit).",
-                    "Progressão: o Electronic Circuit + Advanced Machine Hull libera a Rota B do Processador Digital (Era IV), e o Digital Circuit (modern_industrialization:digital_circuit) libera a Rota B do Núcleo Quântico (Era VIII)!"
+                    "O mod avança pelos circuitos. O analógico faz máquinas de baixa tensão; o eletrônico abre química e média tensão; o digital abre aço inox e petróleo pesado. Depois vêm a unidade de processamento e o circuito quântico.",
+                    "Não pule etapas. Para o eletrônico você já precisa de turbina a vapor, montadora e forno elétrico de explosão. Feitas à mão, as peças tomam uma tarde; na montadora, saem sozinhas.",
+                    "Circuito eletrônico e Advanced Machine Hull servem ao Processador Digital da Era IV. O circuito digital volta na Era VIII, no Núcleo Quântico.",
                 ],
-                [make_item_task("alt_mi_ec", "modern_industrialization:electronic_circuit")],
+                [make_item_task("alt_mi_ec", "modern_industrialization:electronic_circuit_board", 2),
+                    make_item_task("alt_mi_an", "modern_industrialization:analog_circuit", 4)],
                 deps=["alt_mi_steam"],
                 rewards=[make_xp_reward("alt_mi_elec", 150)],
             ),
             quest(
                 "alt_ori_start", 0, 0.0,
-                "Oritech · Máquinas Modulares e Addons",
-                "Pulverizer, Foundry, Assembler e entregas por Drones",
+                "Fundição e Montadora",
+                "Oritech: a ordem que funciona",
                 [
-                    "Objetivo: fabricar Foundry (oritech:foundry_block) e Assembler (oritech:assembler_block).",
-                    "Como funciona o Oritech: máquinas se expandem acoplando Machine Extenders e Addons (velocidade, eficiência, câmara de processamento) ao redor do núcleo. Use o Drone Port (oritech:drone_port_block) para logística aérea automática dentro da fábrica!",
-                    "Dica: o Oritech também tem compatibilidade direta com Sable (Oritech Sable Compat já instalado)."
+                    "O Oritech segue uma ordem: Basic Generator, Pulverizer, Powered Furnace, Foundry e Assembler. A montadora pede um lingote de Adamant, e ele só sai da fundição, com diamante e níquel.",
+                    "As máquinas maiores têm posições de núcleo em volta. Clique na máquina para ver onde falta Machine Core; ela não liga incompleta.",
+                    "A Foundry junta dois materiais: ouro e redstone viram Electrum, ferro e pó de carvão viram aço. A Assembler junta quatro e faz motores e bobinas, base de tudo que vem depois.",
                 ],
                 [
                     make_item_task("alt_ori_f", "oritech:foundry_block"),
@@ -292,23 +295,25 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "alt_ori_adv", 2.5, 0.0,
-                "Oritech · Atomic Forge e Acelerador de Partículas",
-                "Rota C da Era IV e Rota B da Era IX (Heisenberg Compensator)",
+                "Carbono para a Processing Unit",
+                "Oritech: plástico, fibra e Electrum",
                 [
-                    "Objetivo: fabricar Processing Unit (oritech:processing_unit) e conhecer a linha avançada (Atomic Forge + Particle Accelerator).",
-                    "Progressão: o Processing Unit entra na Rota C do Processador Digital (Era IV); no endgame, o Heisenberg Compensator (oritech:heisenberg_compensator) substitui a Antimatéria do Mekanism na Rota B da Matriz Cósmica (Era IX)!"
+                    "A Processing Unit leva uma chapa de plástico, uma fibra de carbono, um Electrum e um pó de redstone na montadora. O difícil é ter plástico e fibra sem parar.",
+                    "A fibra sai do pó de carvão na centrífuga. O plástico vem de biomassa ou de nafta com areia. Escolha pelo que já sobra: fazenda grande ou refinaria.",
+                    "Ela serve a uma rota do Processador Digital. No fim do jogo o Oritech ainda oferece o Heisenberg Compensator no lugar da antimatéria. Faça um lote de dezesseis; tudo pede mais.",
                 ],
-                [make_item_task("alt_ori_pu", "oritech:processing_unit")],
+                [make_item_task("alt_ori_pu", "oritech:carbon_fibre_strands", 8)],
                 deps=["alt_ori_start"],
                 rewards=[make_xp_reward("alt_ori_adv", 150)],
             ),
             quest(
                 "alt_eio", 5.5, -1.0,
-                "Ender IO · Alloy Smelter, SAG Mill & Conduits",
-                "Ligas clássicas e múltiplos conduítes no mesmo bloco",
+                "Alloy Smelter e Conduítes",
+                "Ender IO: várias redes em um bloco",
                 [
-                    "Objetivo: fabricar Alloy Smelter (enderio:alloy_smelter), SAG Mill (enderio:sag_mill) e Conduit Binder (enderio:conduit_binder).",
-                    "Por quê: o Ender IO permite passar energia, itens, fluidos e redstone pelo MESMO espaço de 1 bloco usando conduítes (enderio:conduit), mantendo a fábrica limpa. Double-Layer Capacitors melhoram velocidade e entram na Rota C da Era IV!"
+                    "Máquinas do Ender IO não funcionam vazias: elas precisam de um capacitor no espaço próprio. É o motivo de quase todo “está com energia e não liga”.",
+                    "O Alloy Smelter junta até três materiais em uma liga. Com Conduit Binder você faz conduítes, que passam energia, item, fluido e redstone pelo mesmo bloco.",
+                    "Capacitor de camada dupla deixa as máquinas mais rápidas e serve a uma rota da Era IV. Clique na ponta do conduíte com a chave para escolher entrada, saída e filtro.",
                 ],
                 [
                     make_item_task("alt_eio_as", "enderio:alloy_smelter"),
@@ -318,11 +323,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "alt_pnc_start", 0, 2.0,
-                "PneumaticCraft · Ar Comprimido e Câmara de Pressão",
-                "Engenharia pneumática com segurança contra explosões",
+                "Ar Comprimido",
+                "PneumaticCraft: pressão tem limite",
                 [
-                    "Objetivo: fabricar Air Compressor (pneumaticcraft:air_compressor), Pressure Tubes (pneumaticcraft:pressure_tube) e Pressure Gauge (pneumaticcraft:pressure_gauge).",
-                    "Regra de segurança: conecte um Pressure Gauge Tube com fio de redstone ao compressor (ou instale Safety Tube Module) para limitar em ~4,5 bar nos tubos básicos. Construa uma Pressure Chamber (cubo 3x3x3 oco) para fabricar Compressed Iron, transistores e capacitores."
+                    "O Air Compressor queima carvão e enche os tubos com ar. As máquinas gastam essa pressão como outros mods gastam energia.",
+                    "Tubo comum aguenta 5 bar. Passou disso, ele pode explodir. Ponha um Pressure Gauge e desligue o compressor por redstone antes do limite, ou use um módulo de segurança para soltar o excesso.",
+                    "Ponta de tubo aberta vaza sem parar. Feche o circuito e observe o ponteiro por um minuto: se cai com tudo desligado, há vazamento.",
                 ],
                 [
                     make_item_task("alt_pnc_c", "pneumaticcraft:air_compressor"),
@@ -332,12 +338,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "alt_pnc_pcb", 2.5, 2.0,
-                "PneumaticCraft · Placas de Circuito (PCB) & Drones",
-                "Litografia UV e automação aérea programável",
+                "Placa de Circuito",
+                "PneumaticCraft: luz, ácido e paciência",
                 [
-                    "Objetivo: fabricar um Printed Circuit Board (pneumaticcraft:printed_circuit_board).",
-                    "Fluxo real: destile plástico na Refinery + Thermopneumatic Processing Plant → Empty PCB → exponha na UV Light Box (pneumaticcraft:uv_light_box) → corroa em Etching Acid → monte com transistores/capacitores.",
-                    "Progressão: entra na Rota B do Controlador Aeroespacial (Era VI) e libera Drones programáveis!"
+                    "A placa verde começa com plástico. Exponha a Empty PCB na UV Light Box, e só depois mergulhe no Etching Tank. A exposição define a chance de dar certo; em cem por cento você não perde nenhuma.",
+                    "A placa gravada recebe transistores e capacitores, que vêm da câmara de pressão. O tanque aceita 25 placas de uma vez, então prepare um lote.",
+                    "Ela entra em uma rota do Controlador Aeroespacial e abre os drones. Erro comum: tirar a placa da luz cedo para ganhar tempo e perder metade no ácido.",
                 ],
                 [make_item_task("alt_pnc_pcb", "pneumaticcraft:printed_circuit_board")],
                 deps=["alt_pnc_start"],
@@ -345,12 +351,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "alt_if_plastic", 5.5, 1.5,
-                "Industrial Foregoing · Látex, Plástico & Ore Laser",
-                "Extração de látex em árvores, mob farms e mineração a laser",
+                "Látex e Plástico",
+                "Industrial Foregoing: a borracha vem da árvore",
                 [
-                    "Objetivo: fabricar Fluid Extractor (industrialforegoing:fluid_extractor), Latex Processing Unit e produzir Plastic (industrialforegoing:plastic).",
-                    "Como funciona: coloque o Fluid Extractor encostado em um tronco de Acácia (dá mais látex!) sem precisar de energia; bombeie o Látex + Água na Latex Processing Unit para gerar Tiny Dry Rubber → cozinhe em Plastic.",
-                    "Próximo nível: Dissolution Chamber, Mob Crusher e Ore Laser Base (mineração infinita limpa alimentada por FE!)."
+                    "O Fluid Extractor tira látex de um tronco encostado. Acácia rende mais, carvalho-escuro vem depois e carvalho comum rende pouco. O tronco se gasta devagar e precisa ser trocado.",
+                    "A Latex Processing Unit usa 75 mB de látex e 1.000 mB de água para cada bolinha de borracha seca. Junte as bolinhas em borracha e leve ao forno para fazer plástico.",
+                    "O plástico abre as outras máquinas do mod. Automatize a troca do tronco com um colocador de blocos antes de aumentar, porque é ela que costuma parar tudo.",
                 ],
                 [
                     make_item_task("alt_if_fe", "industrialforegoing:fluid_extractor"),
@@ -365,17 +371,17 @@ def build_group_04_tech() -> list[dict]:
     ch_net = {
         "filename": "tech_redes_ae2_rs",
         "title": "Redes Digitais · AE2 & Refined Storage",
-        "subtitle": "Chega de baús: células, canais, import/export e autocrafting real",
+        "subtitle": "Estoque em uma tela, entrada e saída automáticas e fabricação sob pedido",
         "icon": "ae2:controller",
         "quests": [
             quest(
                 "ae_start", 0, -1.5,
-                "AE2 · Certus Quartz, Charger e Inscriber",
-                "A base cristalina do Applied Energistics 2",
+                "Quartzo Certus e Inscriber",
+                "AE2: começa em um meteorito",
                 [
-                    "Objetivo: fabricar Charger (ae2:charger) e Inscriber (ae2:inscriber).",
-                    "Como começar: encontre um meteorito do AE2 (use a Meteorite Compass!) para coletar as 4 Inscriber Presses (Calculation, Engineering, Logic e Silicon) e Budding Certus Quartz.",
-                    "Dica: carregue Certus Quartz no Charger e jogue Charged Certus + Redstone + Nether Quartz numa poça d'água para formar Fluix Crystals!"
+                    "Procure um meteorito com a Meteorite Compass. No centro dele há um Mysterious Cube; quebre-o para receber as prensas do Inscriber. Em volta crescem os cristais de Certus.",
+                    "O Charger carrega o quartzo. Jogue um quartzo carregado, um redstone e um quartzo do Nether na água para formar Fluix, a base dos cabos.",
+                    "Não quebre os blocos que fazem o cristal brotar: eles se desgastam se você minerar errado. Colha só os cristais grandes e volte depois.",
                 ],
                 [
                     make_item_task("ae_chg", "ae2:charger"),
@@ -385,16 +391,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "ae_first_net", 2.5, -1.5,
-                "AE2 · Chega de Baús! (Primeira Rede ME)",
-                "Energy Acceptor + ME Drive + Storage Cell + Crafting Terminal",
+                "Sua Primeira Rede ME",
+                "AE2: quatro peças e um cabo",
                 [
-                    "Objetivo: montar sua primeira rede digital funcional do AE2.",
-                    "Entenda cada peça (sem confusão):",
-                    "- Energy Acceptor (ae2:energy_acceptor): converte FE dos seus geradores em energia AE para a rede.",
-                    "- ME Drive (ae2:drive): é o 'gabinete/leitor' — sozinho ele não guarda nada!",
-                    "- Storage Cell (ae2:item_storage_cell_4k): é o 'disco rígido' que vai DENTRO do ME Drive. Cada célula guarda até 63 tipos diferentes de itens (então evite jogar ferramentas quebradas/armaduras com NBT único!).",
-                    "- Crafting Terminal (ae2:crafting_terminal): tela ligada por Fluix Glass Cable para acessar e craftar direto do estoque.",
-                    "Dica JEI: conecte um Storage Bus no seu Storage Controller do Functional Storage para somar todas as gavetas à rede ME!"
+                    "Cada peça tem um papel. O Energy Acceptor recebe FE. O ME Drive segura as células. A célula guarda os itens. O terminal mostra tudo e serve de bancada.",
+                    "Uma célula guarda até 63 tipos. Machados gastos e armaduras com encantamentos diferentes ocupam um tipo cada um, então mantenha isso fora da rede.",
+                    "Com um Storage Bus encostado em um controlador de gavetas, o estoque das gavetas aparece no terminal. É a forma mais barata de guardar muito de poucos itens.",
                 ],
                 [
                     make_item_task("ae_ea", "ae2:energy_acceptor"),
@@ -408,15 +410,15 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "ae_channels", 5, -1.5,
-                "AE2 · Canais e ME Controller",
-                "Saia do limite de 8 canais para redes massivas",
+                "Canais sem Mistério",
+                "AE2: por que o terminal desligou",
                 [
-                    "Objetivo: fabricar o ME Controller (ae2:controller) e Smart Cables (ae2:fluix_smart_cable).",
-                    "Como funcionam canais: sem Controller, sua rede suporta no máximo 8 dispositivos (canais). Com 1 ME Controller, cada uma das 6 faces libera 32 canais (use Dense Cable saindo do Controller e ramifique com Smart Cables de 8 canais).",
-                    "Diagnóstico: olhe para um Smart Cable com o Jade para ver 'Channels: 4 / 8'. Se um terminal ficar offline ('Missing Channel'), puxe uma nova linha de outra face do Controller! Também é a Rota A do Controlador Industrial (Era V)."
+                    "Cada aparelho ligado à rede usa um canal. Sem ME Controller, a rede inteira aceita 8. Com ele, cada face entrega 32.",
+                    "Cabo comum leva 8 canais e cabo denso leva 32. Saia do controlador com o denso e separe em cabos comuns, um para cada grupo de até 8 aparelhos.",
+                    "O cabo inteligente mostra os canais em uso com linhas coloridas. Quando um aparelho aparece sem canal, puxe outra linha de uma face livre em vez de alongar a cheia.",
                 ],
                 [
-                    make_item_task("ae_ctrl", "ae2:controller"),
+                    make_item_task("ae_ctrl", "ae2:fluix_covered_dense_cable", 4),
                     make_item_task("ae_scab", "ae2:fluix_smart_cable", 8),
                 ],
                 deps=["ae_first_net"],
@@ -424,32 +426,28 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "ae_buses", 7.5, -2.5,
-                "AE2 · Import Bus e Export Bus",
-                "Conecte fazendas, mineradores e fornalhas à rede",
+                "Import Bus e Export Bus",
+                "AE2: a rede entra e sai das máquinas",
                 [
-                    "Objetivo: fabricar Import Bus (ae2:import_bus) e Export Bus (ae2:export_bus).",
-                    "- Import Bus: PUXA itens de um baú ou máquina para dentro da rede ME.",
-                    "- Export Bus: EMPURRA continuamente itens filtrados da rede ME para uma máquina (ex.: manter carvão sempre abastecido num gerador).",
-                    "Dica: instale Acceleration Cards nos buses para multiplicar a velocidade de transferência."
+                    "O Import Bus puxa o que está no bloco encostado e guarda na rede. O Export Bus faz o contrário, e só com o que você põe no filtro.",
+                    "Exemplo: um Export Bus com carvão no filtro mantém um gerador aceso. Um Import Bus na saída da fazenda guarda a colheita sem você passar lá.",
+                    "Cuidado com o Export Bus sem limite, que pode esvaziar o estoque. Cartões de aceleração movem mais itens por vez; use só onde há fila.",
                 ],
                 [
                     make_item_task("ae_imp", "ae2:import_bus"),
                     make_item_task("ae_exp", "ae2:export_bus"),
                 ],
-                deps=["ae_channels"],
+                deps=["ae_first_net"],
                 rewards=[make_xp_reward("ae_buses", 125)],
             ),
             quest(
                 "ae_autocraft", 7.5, -0.5,
-                "AE2 · Autocrafting & Processamento Externo",
-                "CPU de Crafting + Pattern Provider + Molecular Assembler",
+                "Fabricação Automática",
+                "AE2: peça e a rede faz",
                 [
-                    "Objetivo: montar sua primeira estrutura de autocrafting real!",
-                    "Os 3 blocos essenciais:",
-                    "1. Crafting CPU: um cubo sólido de Crafting Storage (ae2:crafting_unit + Co-Processing Unit) que guarda os passos do pedido.",
-                    "2. Pattern Encoding Terminal (ae2:pattern_encoding_terminal): grava receitas em Blank Patterns (modo Crafting para bancada; modo Processing para máquinas como Metallurgic Infuser ou Alloy Smelter).",
-                    "3. Pattern Provider (ae2:pattern_provider): encostado num Molecular Assembler (para crafts de bancada) OU encostado numa máquina externa do Mekanism/IE/Oritech (configure a máquina para devolver o produto de volta ao Pattern Provider!).",
-                    "Desafio prático: automatize Infused Alloy ou Steel no Mekanism via Pattern Provider e peça 64 unidades com 1 clique! E confira ExtendedAE/AdvancedAE no JEI para versões ainda mais rápidas."
+                    "Grave a receita em um padrão no Pattern Encoding Terminal e guarde no Pattern Provider. Encostado em um Molecular Assembler, ele faz receitas de bancada; encostado em uma máquina, entrega os ingredientes a ela.",
+                    "O pedido precisa de uma CPU: um bloco retangular com pelo menos um armazenamento de fabricação. A Crafting Unit sozinha é só parede e não forma a CPU.",
+                    "Na máquina, o resultado precisa voltar para a rede. Mande a saída dela para o próprio Pattern Provider. Teste com 1 item antes de pedir 64.",
                 ],
                 [
                     make_item_task("ae_pp", "ae2:pattern_provider"),
@@ -457,21 +455,21 @@ def build_group_04_tech() -> list[dict]:
                     make_item_task("ae_cpu", "ae2:crafting_unit"),
                     make_item_task("ae_pet", "ae2:pattern_encoding_terminal"),
                 ],
-                deps=["ae_channels"],
+                deps=["ae_first_net"],
                 rewards=[make_xp_reward("ae_autocraft", 250), make_table_reward("ae_autocraft", "pecas_engenharia", "choice")],
                 shape="diamond", size=1.15,
             ),
             quest(
                 "rs_start", 0, 2.0,
-                "Refined Storage · Alternativa Sem Canais",
-                "Controller + Disk Drive + Storage Disk + Crafting Grid",
+                "Rede do Refined Storage",
+                "A opção sem canais",
                 [
-                    "Objetivo: montar uma rede funcional do Refined Storage 2.0!",
-                    "Por quê escolher RS: não tem sistema de canais nem limite de 63 tipos por disco — cada Storage Disk armazena a quantidade exata de itens indicada (1k, 4k, 16k, 64k), custando apenas energia FE crescente.",
-                    "Como montar: alimente o Controller (refinedstorage:controller) com FE, encoste o Disk Drive com Storage Disks dentro e conecte a Crafting Grid (refinedstorage:crafting_grid) com Cables. É a Rota B do Controlador Industrial (Era V)!"
+                    "Refined Storage não usa canais nem limita tipos por disco. Um disco de 1k guarda mil itens, sejam iguais ou todos diferentes. Quanto mais aparelhos, mais energia ele pede.",
+                    "O Controller recebe FE. Encoste ou ligue por cabo o Disk Drive com o disco e a Crafting Grid. Tudo que toca o cabo entra na rede.",
+                    "Escolha um sistema para a base principal. O AE2 exige planejar canais e tem mais acessórios; o Refined Storage é direto. Os dois servem ao Controlador Industrial.",
                 ],
                 [
-                    make_item_task("rs_ctrl", "refinedstorage:controller"),
+                    make_item_task("rs_ctrl", "refinedstorage:quartz_enriched_iron", 8),
                     make_item_task("rs_drv", "refinedstorage:disk_drive"),
                     make_item_task("rs_dsk", "refinedstorage:1k_storage_disk"),
                     make_item_task("rs_grd", "refinedstorage:crafting_grid"),
@@ -481,12 +479,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "rs_autocraft", 3, 2.0,
-                "Refined Storage · Importer, Exporter & Autocrafter",
-                "Automatize bancadas e máquinas externas com facilidade",
+                "Importer, Exporter e Autocrafter",
+                "Refined Storage trabalhando sozinho",
                 [
-                    "Objetivo: fabricar Importer (refinedstorage:importer), Exporter (refinedstorage:exporter) e Autocrafter (refinedstorage:autocrafter).",
-                    "Como funciona: grave Patterns na Pattern Grid e insira no Autocrafter. Para crafts de bancada, basta o Autocrafter conectado à rede; para máquinas externas (Mekanism/Ender IO), aponte o Autocrafter para a máquina e use um Importer devolvendo o resultado à rede.",
-                    "Bônus: o pacote inclui Refined Storage Mekanism Integration (armazenamento de químicos/gases!) e Quartz Arsenal."
+                    "Importer guarda na rede o que está no bloco da frente. Exporter entrega o item do filtro. Eles resolvem fornalha, gerador e fazenda sem nenhum padrão.",
+                    "Grave receitas na Pattern Grid e ponha no Autocrafter. Receita de bancada ele faz sozinho. Para máquina, aponte o Autocrafter para ela e use um Importer na saída.",
+                    "Se o pedido fica parado, quase sempre é a volta: a máquina terminou e ninguém recolheu o produto. O pack também tem discos para químicos do Mekanism.",
                 ],
                 [
                     make_item_task("rs_imp", "refinedstorage:importer"),
@@ -508,11 +506,12 @@ def build_group_04_tech() -> list[dict]:
         "quests": [
             quest(
                 "log_pipez", 0, 0,
-                "Pipez · Tubos Simples e Upgrades",
-                "Transporte rápido de itens, fluidos, energia e gases",
+                "Pipez",
+                "O tubo mais simples do pack",
                 [
-                    "Objetivo: fabricar Universal Pipe (pipez:universal_pipe) e Improved Upgrade (pipez:improved_upgrade).",
-                    "Como usar: use a Wrench do Pipez (Shift + clique direito na ponta conectada ao bloco de saída) para alternar para o modo 'Extract'. Insira upgrades na ponta de extração para liberar filtros e aumentar muito a taxa de transferência."
+                    "Um tubo, uma chave e pronto. Clique com a chave do Pipez na ponta encostada no bloco de origem para ligar a extração. As outras pontas entregam sozinhas.",
+                    "O Universal Pipe leva item, fluido, energia e gás. Se você só precisa de um deles, o tubo próprio é mais barato.",
+                    "A melhoria vai na ponta que extrai, não no destino. Ela aumenta a velocidade e libera filtros e distribuição. Se nada anda, a extração está ligada do lado errado.",
                 ],
                 [
                     make_item_task("log_upipe", "pipez:universal_pipe", 4),
@@ -522,79 +521,82 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "log_routers", 2.5, -1.5,
-                "Modular Routers · Logística Sem Fios",
-                "Envie e puxe itens pelo ar entre máquinas próximas",
+                "Modular Router",
+                "Um bloco, várias tarefas pequenas",
                 [
-                    "Objetivo: fabricar um Modular Router (modularrouters:modular_router).",
-                    "Por quê: com Sender Modules e Puller Modules, um único bloco substitui uma teia de tubos — ideal para fábricas estéticas, altares mágicos (Ars Nouveau / Forbidden) e automação limpa!"
+                    "O Modular Router tem um espaço de item e nove módulos, que rodam em ordem. Um módulo puxa, outro envia, outro larga no chão ou quebra o bloco da frente.",
+                    "Exemplo: um Puller tira do baú e um Sender manda para uma máquina à vista. Você troca uma linha de tubos por dois módulos.",
+                    "Ele é ótimo em altares e salas bonitas, onde tubo aparece. Para grandes volumes, prefira cabos ou AE2. A ordem dos módulos muda o resultado.",
                 ],
                 [make_item_task("log_mr", "modularrouters:modular_router")],
-                deps=["log_pipez"],
+                deps=[],
                 rewards=[make_xp_reward("log_routers", 100)],
             ),
             quest(
                 "log_xnet", 2.5, 1.5,
-                "XNet · Redes de Cabos Inteligentes",
-                "Até 8 canais de itens, fluidos, energia e lógica por 1 cabo",
+                "XNet",
+                "Uma rede com regras por conexão",
                 [
-                    "Objetivo: fabricar um XNet Controller (xnet:controller) e Connectors (xnet:connector_blue).",
-                    "Por quê: permite configurar exatamente quantos itens manter num inventário ('keep 16 in machine'), prioridades e condições de redstone sem lag — excelente para reatores e linhas químicas!"
+                    "O XNet leva item, fluido, energia e sinal pelo mesmo cabo, em até oito canais. O controlador guarda as regras; cada máquina recebe um conector da cor do cabo.",
+                    "A força dele está no detalhe. Você pode manter 16 itens dentro de uma máquina, dar prioridade a um destino ou só agir com sinal de redstone.",
+                    "Dê nome aos conectores assim que colocar. Sem nome, a tela vira uma lista de blocos iguais. Comece com um canal só e confirme que funciona.",
                 ],
                 [
                     make_item_task("log_xctrl", "xnet:controller"),
                     make_item_task("log_xcon", "xnet:connector_blue", 4),
                 ],
-                deps=["log_pipez"],
+                deps=[],
                 rewards=[make_xp_reward("log_xnet", 125)],
             ),
             quest(
                 "log_sfm", 5.0, 0.0,
-                "Super Factory Manager (SFM) · Logística Programável",
-                "Controle fábricas inteiras com programas simples e baixíssimo TPS",
+                "Super Factory Manager",
+                "Você escreve o que a fábrica faz",
                 [
-                    "Objetivo: fabricar Factory Manager (sfm:manager), Inventory Cables (sfm:cable), Program Disk (sfm:disk) e Label Gun (sfm:labelgun).",
-                    "Como funciona: conecte suas máquinas ao Manager com Inventory Cables, rotule cada bloco com a Label Gun (ex.: 'entrada', 'fornalha', 'saida') e escreva um script legível no Disk como 'EVERY 20 TICKS DO INPUT FROM entrada OUTPUT TO fornalha END'.",
-                    "Por quê: é um dos mods mais leves em TPS de todo o Minecraft para automação pesada!"
+                    "Ligue as máquinas ao Factory Manager com cabos de inventário e marque cada uma com a Label Gun, por exemplo “entrada”, “forno” e “saida”.",
+                    "O programa fica no disco e parece uma frase: EVERY 20 TICKS DO, INPUT FROM entrada, OUTPUT TO forno, END. A tela tem exemplos prontos para copiar.",
+                    "Vale a pena quando tubos com filtro começam a virar um nó. Se o programa tem erro, o Manager mostra a linha. Etiqueta escrita diferente do programa é o engano mais comum.",
                 ],
                 [
                     make_item_task("log_sfm_m", "sfm:manager"),
                     make_item_task("log_sfm_d", "sfm:disk"),
                     make_item_task("log_sfm_g", "sfm:labelgun"),
                 ],
-                deps=["log_pipez"],
+                deps=[],
                 rewards=[make_xp_reward("log_sfm", 150), make_item_reward("log_sfm", "sfm:cable", 16)],
                 shape="gear",
             ),
             quest(
                 "log_cc", 7.5, -1.5,
-                "CC: Tweaked & Advanced Peripherals · Computadores Lua",
-                "Monitore reatores, trens, energia e seu parque em painéis reais",
+                "Computadores",
+                "Um painel para a sua base",
                 [
-                    "Objetivo: fabricar um Advanced Computer (computercraft:computer_advanced) e Monitors (computercraft:monitor_normal).",
-                    "Ideias práticas: exibir o status de energia do Powah/Draconic/Mekanism num painel gigante da sala de controle, programar Turtles (computercraft:turtle_normal) para escavação ou criar placares na central do Projeto Genesis!"
+                    "Computadores do CC: Tweaked rodam programas em Lua. Encostados em um Monitor, mostram energia, estoque ou o estado de uma máquina à distância.",
+                    "Digite “edit painel” para criar um programa e “painel” para rodar. O nome “startup” faz ele iniciar com o mundo.",
+                    "Advanced Peripherals acrescenta leitores para redes, jogador e ambiente. Se um aparelho não aparece, ligue os modems nas duas pontas do cabo com um clique.",
                 ],
                 [
                     make_item_task("log_cc_c", "computercraft:computer_advanced"),
                     make_item_task("log_cc_m", "computercraft:monitor_normal", 2),
                 ],
-                deps=["log_sfm"],
+                deps=[],
                 rewards=[make_xp_reward("log_cc", 125)],
                 optional=True,
             ),
             quest(
                 "log_hnn_builder", 7.5, 1.5,
-                "Hostile Neural Networks & RFTools Builder",
-                "Drops de mobs sem lag de mob farm + escavação em área",
+                "Drops sem Fazenda de Monstros",
+                "Hostile Neural Networks",
                 [
-                    "Objetivo: fabricar a Simulation Chamber (hostilenetworks:sim_chamber) e o Loot Fabricator (hostilenetworks:loot_fabricator).",
-                    "Por quê: em vez de criar mob farms gigantes que derrubam o FPS/TPS, treine um Data Model derrotando alguns mobs e simule os drops (Ender Pearls, Blaze Rods, Wither Skulls, Nether Stars) dentro da Simulation Chamber consumindo apenas energia FE e Prediction Matrix!",
-                    "Dica extra: o RFTools Builder (rftoolsbuilder:builder) com Quarry Card ou Shape Card constrói domos, limpa áreas ou minera dimensões remotas com muita eficiência."
+                    "Um Data Model aprende um monstro. Faça um em branco, use no monstro e derrote alguns deles com o modelo no Deep Learner para subir o nível.",
+                    "A Simulation Chamber roda o modelo com energia e gera previsões. O Loot Fabricator troca as previsões pelo item que você escolher: pérola, blaze rod, crânio.",
+                    "Isso substitui salas cheias de monstros, que pesam no jogo de todo mundo. No modo de treino a câmara só ensina o modelo, sem gerar itens.",
                 ],
                 [
                     make_item_task("log_hnn_s", "hostilenetworks:sim_chamber"),
                     make_item_task("log_hnn_l", "hostilenetworks:loot_fabricator"),
                 ],
-                deps=["log_sfm"],
+                deps=[],
                 rewards=[make_xp_reward("log_hnn_builder", 150)],
                 optional=True,
             ),
@@ -610,50 +612,52 @@ def build_group_04_tech() -> list[dict]:
         "quests": [
             quest(
                 "pe_policy", 0, 0,
-                "Como o ProjectE Funciona Neste Modpack",
-                "Útil desde a Era IV–V, mas sem destruir a graça da engenharia",
+                "Como o ProjectE Funciona Aqui",
+                "Troca de sobras por material comum",
                 [
-                    "Objetivo: entender o papel do ProjectE no Project Ascension.",
-                    "Por quê existe: ninguém merece passar horas cavando argila, areia, tábuas ou ferro comum na Era V. O ProjectE converte excedentes em EMC para replicar materiais comuns e blocos decorativos instantaneamente.",
-                    "Teste com ferro e diamante. A mesa só aprende itens com valor definido. A pólvora e os cogumelos ficam fora da lista. Os produtos das máquinas precisam de uma receita própria."
+                    "O ProjectE dá um valor, o EMC, a muitos itens. Você queima o que sobra e retira material comum: terra, areia, tábua, ferro.",
+                    "As peças das eras, os metais dos planetas e os produtos das máquinas ficam sem valor. Elas pedem a própria produção. O mesmo vale para pólvora e cogumelos.",
+                    "Use como apoio de construção. Sobrou pedregulho? Vira vidro para a estufa. Faltou processador? Ainda é a fábrica que faz.",
                 ],
-                [make_checkmark_task("pe_policy", "Entendi a política balanceada de EMC")],
+                [make_checkmark_task("pe_policy", "Entendi quais itens têm EMC e quais não têm")],
                 rewards=[make_xp_reward("pe_policy", 50)],
                 icon="projecte:philosophers_stone", shape="octagon",
             ),
             quest(
                 "pe_stone", 2.5, 0,
-                "Pedra Filosofal (Era IV)",
-                "Transmutação de blocos no mundo e crafting portátil",
+                "Transmutar com a Pedra",
+                "Carvão que vira combustível melhor",
                 [
-                    "Objetivo: fabricar a Philosopher's Stone (projecte:philosophers_stone) — desbloqueada na Era IV (ascension:era_4) integrando 1 Núcleo Elétrico.",
-                    "Controles úteis: aperte 'C' (ou tecla configurada) segurando a pedra para abrir uma bancada portátil em qualquer lugar; clique com o botão direito em blocos (ex.: areia ↔ terra, carvão ↔ carvão vegetal) para transmutar no local."
+                    "Com a Pedra Filosofal na mão, clique em um bloco para trocá-lo por outro parecido, como areia e terra. A tecla de carga aumenta a área.",
+                    "Na bancada, a pedra junta quatro carvões em um Alchemical Coal. Quatro deles viram um Mobius Fuel, que queima muito mais tempo. A pedra não se gasta na receita.",
+                    "A tecla extra do mod abre uma bancada portátil com a pedra na mão. Antes de carregar a área inteira, teste em um bloco: a troca não tem botão de voltar.",
                 ],
-                [make_item_task("pe_stone", "projecte:philosophers_stone")],
+                [make_item_task("pe_stone", "projecte:mobius_fuel")],
                 deps=["pe_policy"],
                 rewards=[make_xp_reward("pe_stone", 125)],
             ),
             quest(
                 "pe_table", 5.0, 0,
-                "Mesa & Tablet de Transmutação (Era V)",
-                "Sua biblioteca pessoal de materiais comuns",
+                "Aprender e Retirar na Mesa",
+                "A biblioteca de materiais",
                 [
-                    "Objetivo: fabricar a Transmutation Table (projecte:transmutation_table) — desbloqueada na Era V (ascension:era_5) integrando 1 Processador Digital.",
-                    "Como usar: arraste qualquer item com valor de EMC para o ícone de chama (queimar/aprender) para registrá-lo e acumular saldo de EMC. Depois, pesquise o nome na barra superior para retirar quantas unidades quiser usando seu saldo!",
-                    "Dica: evolua depois para o Transmutation Tablet (projecte:transmutation_tablet) para levar sua biblioteca de EMC no bolso durante construções."
+                    "A mesa aprende um item quando você o queima nela. A partir daí você retira cópias, pagando com o EMC acumulado.",
+                    "Ensine o básico primeiro: um de cada madeira, pedra, corante e metal comum. Depois queime em pilha só o que sobra de verdade na fazenda ou na mina.",
+                    "A Klein Star guarda EMC para levar com você. Quatro da menor viram uma Zwei, com quatro vezes mais espaço. O tablet é a versão de bolso da própria mesa. Item sem valor simplesmente não entra; confira o EMC na dica do item antes de insistir.",
                 ],
-                [make_item_task("pe_table", "projecte:transmutation_table")],
+                [make_item_task("pe_table", "projecte:klein_star_zwei")],
                 deps=["pe_stone"],
                 rewards=[make_xp_reward("pe_table", 175)],
                 shape="gear",
             ),
             quest(
                 "pe_condenser", 7.5, -1.5,
-                "Condensador de Energia & Coletor (Era VI)",
-                "Automatize conversão de excedentes para sua rede AE2/RS",
+                "Condensador e Coletor",
+                "EMC sem você por perto",
                 [
-                    "Objetivo: fabricar Energy Condenser MK1 (projecte:condenser_mk1) — desbloqueado na Era VI.",
-                    "Marque vidro, ferro ou redstone como alvo e abasteça com excedentes que tenham EMC. O condensador usa 2 Processadores Digitais. Para gerar EMC com luz, reserve 1 Controlador Industrial para o Collector MK1."
+                    "O Energy Condenser recebe um item como alvo e troca tudo o que entra por cópias dele. Ponha o vidro como modelo e mande pedregulho por um tubo.",
+                    "O Collector faz EMC com a luz e entrega ao condensador encostado. É lento: serve para manter um estoque, não para uma obra com pressa.",
+                    "O condensador só aceita alvo que tenha valor. No pack ele usa dois Processadores Digitais, e o coletor pede um Controlador Industrial.",
                 ],
                 [make_item_task("pe_cond", "projecte:condenser_mk1")],
                 deps=["pe_table"],
@@ -662,15 +666,16 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "pe_matters", 7.5, 1.5,
-                "Dark Matter (Era VII) & Red Matter (Era VIII)",
-                "Combustível alquímico para equipamentos e para a Matriz Cósmica",
+                "Dark Matter e Red Matter",
+                "Alquimia que serve ao fim do jogo",
                 [
-                    "Objetivo: sintetizar Dark Matter (projecte:dark_matter, Era VII) e posteriormente Red Matter (projecte:red_matter, Era VIII).",
-                    "A Pedra Filosofal refina carvão em Alchemical Coal, Mobius Fuel e Aeternalis Fuel. Com Desh e Atomic Alloy você produz 3 Dark Matter por lote. Com Ostrum, transforme as três em 2 Red Matter. Guarde uma para a Matriz e outra para a rota industrial."
+                    "O caminho é o combustível: carvão vira Alchemical Coal, depois Mobius Fuel e, por fim, Aeternalis Fuel. Cada passo usa quatro do anterior e a Pedra Filosofal.",
+                    "No pack, a Dark Matter também pede desh e Atomic Alloy, e um lote rende três. Com ostrum, as três viram duas Red Matter mais tarde, na Era VIII.",
+                    "Separe uma Red Matter para a Matriz Cósmica. As ferramentas de matéria escura são boas, mas comem o estoque de que a campanha precisa.",
                 ],
                 [
                     make_item_task("pe_dm", "projecte:dark_matter"),
-                    make_item_task("pe_rm", "projecte:red_matter"),
+                    make_item_task("pe_rm", "projecte:aeternalis_fuel"),
                 ],
                 deps=["pe_table"],
                 rewards=[make_xp_reward("pe_matters", 250)],
@@ -682,16 +687,17 @@ def build_group_04_tech() -> list[dict]:
     ch_end = {
         "filename": "tech_endgame_draconic_avaritia",
         "title": "Endgame · Draconic Evolution & Re:Avaritia",
-        "subtitle": "Fusion Crafting, Energy Core, Chaos Guardian, Neutrônio e equipamentos OP atingíveis",
+        "subtitle": "Fusão de itens, bateria gigante, Chaos Guardian e nêutrons",
         "icon": "draconicevolution:awakened_core",
         "quests": [
             quest(
                 "de_draconium", 0, -1.5,
-                "Draconium & Núcleo Básico",
-                "O metal das estrelas e do Fim",
+                "Draconium",
+                "O metal do End",
                 [
-                    "Objetivo: minerar Draconium no The End (cometas/ilhas) ou dimensões compatíveis e fabricar Draconium Core (draconicevolution:draconium_core).",
-                    "Lembrete: Draconium e todos os núcleos Draconic têm EMC = 0, valorizando sua infraestrutura de mineração e energia!"
+                    "O minério de Draconium aparece no End e também dentro de cometas por lá. Leve picareta de diamante ou melhor e olhe as ilhas de fora.",
+                    "Com ele você faz o Draconium Core, peça de quase tudo no mod. O bloco de Draconium ainda pode ser carregado com energia para receitas maiores.",
+                    "Draconium não tem EMC no pack: precisa ser minerado. Fortuna ajuda bastante, então guarde a melhor picareta para essa viagem.",
                 ],
                 [
                     make_item_task("de_ing", "draconicevolution:draconium_ingot", 8),
@@ -701,12 +707,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "de_fusion", 2.5, -1.5,
-                "Fusion Crafting · A Bancada de Energia Extrema",
-                "Monte o Fusion Crafting Core cercado por Crafting Injectors",
+                "Fusion Crafting",
+                "Um núcleo cercado de injetores",
                 [
-                    "Objetivo: fabricar o Fusion Crafting Core (draconicevolution:crafting_core) e pelo menos 4 Wyvern Crafting Injectors (draconicevolution:wyvern_crafting_injector).",
-                    "Como montar corretamente: posicione os Injectors a pelo menos 1 bloco de distância do Core (até 16 blocos), com a frente de cada Injector APONTADA para o Core, e conecte cabos de energia FE na traseira de CADA Injector!",
-                    "Diagnóstico: coloque o catalisador no Core e os ingredientes secundários nos Injectors. Clique em 'Start' na GUI do Core — se não iniciar, confira se o tier dos Injectors (Basic/Wyvern/Draconic/Chaotic) atende ao tier pedido no JEI."
+                    "O item principal vai no Fusion Crafting Core e cada ingrediente vai em um injetor. Os injetores ficam a pelo menos um bloco de distância, virados para o núcleo.",
+                    "Cada injetor precisa receber energia. O nível deles também conta: uma receita Wyvern não começa com injetores básicos. O JEI mostra o nível pedido.",
+                    "Se nada inicia, confira nesta ordem: direção dos injetores, energia em todos, ingredientes completos e nível.",
                 ],
                 [
                     make_item_task("de_fcore", "draconicevolution:crafting_core"),
@@ -718,11 +724,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "de_energy_core", 5.0, -2.5,
-                "Draconic Energy Core · Bateria Estelar",
-                "Armazene bilhões ou trilhões de FE em uma esfera visual",
+                "Energy Core",
+                "A bateria que cresce em camadas",
                 [
-                    "Objetivo: fabricar o Energy Core (draconicevolution:energy_core).",
-                    "Como montar: clique com o botão direito no Energy Core e ative o 'Build Guide' (holograma interno) para escolher o Tier (1 a 8) e ver exatamente onde colocar os Energy Core Stabilizers e blocos de Draconium/Redstone. Conecte Energy Pylons acima/abaixo para enviar e puxar FE!"
+                    "O Energy Core começa pequeno e cresce por níveis. Cada nível pede mais blocos de Draconium e redstone em volta dele e guarda muito mais energia.",
+                    "Abra a tela e ligue o guia de construção: ele mostra no ar onde vai cada bloco. Quatro estabilizadores ficam em volta, à mesma distância do centro.",
+                    "Energy Pylons levam a energia para dentro e para fora. Só compensa quando você produz mais do que gasta; antes disso, uma Induction Matrix ocupa menos.",
                 ],
                 [make_item_task("de_ecore", "draconicevolution:energy_core")],
                 deps=["de_fusion"],
@@ -731,11 +738,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "de_awakened", 5.0, -0.5,
-                "Wyvern → Awakened Draconium & Equipamento Modular",
-                "Armadura com escudo de energia e módulos personalizáveis",
+                "Draconium Desperto",
+                "Do Wyvern ao Draconic",
                 [
-                    "Objetivo: produzir Awakened Draconium (draconicevolution:awakened_draconium_ingot) via Fusion Crafting com Dragon Heart e evoluir para Draconic Chestpiece (draconicevolution:draconic_chestpiece).",
-                    "Por quê: o Draconic Chestpiece equipado no slot de peitoral (ou Curios) gera um escudo regenerativo alimentado por FE e aceita módulos de voo criativo, velocidade, escudo extra e imunidade — recompensa OP justa para o endgame!"
+                    "Awakened Draconium sai de uma fusão com blocos de Draconium, núcleos e coração de dragão. Isso exige derrotar o Ender Dragon de novo, então prepare os cristais.",
+                    "O Draconic Chestpiece aceita módulos de escudo, voo e energia. O espaço interno é uma grade: módulos maiores ocupam mais casas e precisam caber.",
+                    "Na campanha ele chega na Era IX. Carregue antes de sair; o escudo gasta energia para voltar.",
                 ],
                 [
                     make_item_task("de_aw_ing", "draconicevolution:awakened_draconium_ingot", 4),
@@ -746,12 +754,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "de_chaos_reactor", 7.5, -1.5,
-                "Chaos Guardian & Segurança do Draconic Reactor",
-                "O maior desafio de combate — e o alerta máximo de engenharia",
+                "Chaos Guardian",
+                "O combate mais difícil do pack",
                 [
-                    "Objetivo: derrotar o Chaos Guardian nas ilhas do Caos no The End (coordenadas múltiplas de 10.000, ex.: 10000, 0) para coletar Chaos Shards (draconicevolution:chaos_shard) e fabricar Chaotic Core (draconicevolution:chaotic_core).",
-                    "Preparação recomendada: Draconic Chestpiece totalmente carregado + Capacitor + módulos de escudo + arco/arma de alto dano para destruir os cristais protegidos.",
-                    "AVISO sobre o Draconic Reactor (draconicevolution:reactor_core): o reator do Draconic produz energia absurda, mas se o campo de contenção cair a 0%, a explosão destrói centenas de blocos! Só construa o Draconic Reactor em uma dimensão descartável ou muito longe da sua base, sempre com automação de Flux Gates/CC!"
+                    "As ilhas do caos ficam no End, a cada 10.000 blocos do centro. O guardião protege o cristal de onde saem os Chaos Shards.",
+                    "Destrua primeiro os cristais que curam o guardião. Leve arma de longo alcance, escudo cheio e uma bateria reserva. Marque um ponto de volta antes de começar.",
+                    "Sobre o Draconic Reactor: se a contenção chegar a zero, ele explode uma área enorme. Só construa longe de tudo e com desligamento automático já testado.",
                 ],
                 [
                     make_item_task("de_cshard", "draconicevolution:chaos_shard"),
@@ -763,11 +771,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "av_extreme", 0, 2.0,
-                "Re:Avaritia · Mesa Extrema 9×9 e Crystal Matrix",
-                "Rota alternativa industrial rumo à Era X",
+                "Mesa de 81 Espaços",
+                "Re:Avaritia: a bancada final",
                 [
-                    "Objetivo: fabricar a Extreme Crafting Table (avaritia:extreme_crafting_table) e Crystal Matrix Ingots (avaritia:crystal_matrix_ingot).",
-                    "Na Era VIII, use Calorite e Draconium para fazer 8 Crystal Matrix Ingots por estrela. Na IX, combine 4 lingotes com o Quantum Core reserva, Mechanical Crafter, Precision Mechanism e duas bancadas."
+                    "A Extreme Crafting Table aceita receitas de 9×9. Use o botão de transferência do JEI, porque montar à mão é onde todo mundo erra.",
+                    "O Crystal Matrix Ingot vem antes, na Era VIII, com estrela do Nether, calorite e Draconium. Uma estrela rende oito lingotes.",
+                    "A mesa usa quatro desses lingotes, o Núcleo Quântico reserva e peças do Create. Se você só fez um núcleo, volte e faça o segundo.",
                 ],
                 [
                     make_item_task("av_table", "avaritia:extreme_crafting_table"),
@@ -777,11 +786,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "av_neutron", 3.5, 2.0,
-                "Re:Avaritia · Coletor de Nêutrons e Lingotes",
-                "Automatize a produção de Neutron Ingots",
+                "Coletor de Nêutrons",
+                "Um pouquinho por vez",
                 [
-                    "Fabrique um Neutron Collector. O Neutronium Compressor é um projeto opcional para quem quiser automatizar singularidades.",
-                    "Extraia Neutron Piles para sua rede. Combine duas pilhas com Draconium, Calorite e Atomic Alloy para obter 4 Neutron Ingots. O lote reduz a espera e economiza espaço na fábrica."
+                    "O Neutron Collector junta Neutron Piles sozinho, sem energia e bem devagar. Coloque cedo, ligue um tubo na saída e esqueça dele.",
+                    "No pack, duas pilhas com Draconium, calorite e Atomic Alloy rendem quatro lingotes. O lote deixa a espera bem menor que a receita original.",
+                    "O Neutronium Compressor faz singularidades e é opcional. Ele come blocos aos montes; pense nele só com uma mina automática sobrando.",
                 ],
                 [
                     make_item_task("av_coll", "avaritia:neutron_collector"),
@@ -792,11 +802,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "av_infinity", 7.5, 2.0,
-                "Re:Avaritia · Infinity Catalyst & Infinity Ingot",
-                "O ápice opcional da metalurgia cósmica (Era X)",
+                "Infinity Catalyst",
+                "O último projeto",
                 [
-                    "Objetivo: fabricar Infinity Catalyst (avaritia:infinity_catalyst) — desbloqueado na Era X — e, se desejar os equipamentos cósmicos finais, Infinity Ingot (avaritia:infinity_ingot).",
-                    "Na mesa extrema, combine 4 Neutron Ingots, 4 Crystal Matrix Ingots, 4 Precision Mechanisms, 12 obsidianas e 1 Red Matter para obter 2 catalisadores. Depois da Ascensão, o núcleo reutilizável abre a produção em lotes de Infinity Ingots para a armadura e as ferramentas."
+                    "O catalisador junta o que cada caminho fez de melhor: lingotes de nêutron, Crystal Matrix, mecanismos de precisão e uma Red Matter. Uma receita rende dois.",
+                    "Com ele começa o Infinity Ingot, que vira armadura e ferramentas acima de qualquer outra. Não é necessário para terminar a campanha.",
+                    "Depois da Ascensão, o núcleo que não se gasta permite fazer lotes. Deixe a produção de nêutron ligada desde já.",
                 ],
                 [make_item_task("av_icat", "avaritia:infinity_catalyst")],
                 deps=["av_neutron"],
@@ -815,12 +826,12 @@ def build_group_04_tech() -> list[dict]:
         "quests": [
             quest(
                 "p9_flux", 0, -2.0,
-                "Flux Networks · Energia FE Sem Fio (Era IV)",
-                "Plugs, Points e recarga sem fio em qualquer dimensão",
+                "Flux Networks",
+                "Energia sem fio na Era IV",
                 [
-                    "Objetivo: fabricar Flux Plug (fluxnetworks:flux_plug), Flux Point (fluxnetworks:flux_point) e Flux Controller (fluxnetworks:flux_controller — integrado ao Núcleo Elétrico na Era IV).",
-                    "Como usar: ligue um Flux Plug à saída do seu gerador/bateria para enviar FE à rede; coloque um Flux Point na máquina que deseja alimentar. O Flux Controller libera Wireless Charging no inventário!",
-                    "Nota de equilíbrio: o chunk loading nativo do Flux Networks foi desativado — use os chunks forçados do FTB Chunks (até 12 por equipe)."
+                    "O Flux Plug recebe energia e joga na rede. O Flux Point tira da rede e entrega à máquina. Os dois precisam estar na mesma rede, escolhida na tela de cada um.",
+                    "O Flux Controller recarrega o que está com você: marque armadura, mão ou barra rápida. É assim que muita gente mantém ferramenta e traje sempre cheios.",
+                    "Dê uma prioridade mais alta ao que não pode parar, como oxigênio e refrigeração. O carregamento de chunks do mod está desligado; use FTB Chunks.",
                 ],
                 [
                     make_item_task("p9_fplug", "fluxnetworks:flux_plug"),
@@ -832,12 +843,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_laserio", 2.5, -2.0,
-                "LaserIO · Logística Total por Feixes",
-                "Itens, fluidos, energia, químicos e redstone em 1 único bloco",
+                "LaserIO",
+                "Vários recursos pelo mesmo nó",
                 [
-                    "Objetivo: fabricar Laser Node (laserio:laser_node), Laser Wrench (laserio:laser_wrench) e cartões de item/fluido/energia.",
-                    "Por quê usar: em vez de empilhar 4 tipos de tubos ao redor de uma máquina, o LaserIO transfere itens, fluidos, FE e redstone simultaneamente por canais coloridos configuráveis com filtros e Overclockers!",
-                    "Dica: conecte dois Laser Nodes apontando com a Laser Wrench (Shift + clique direito para alternar modo)."
+                    "O Laser Node encosta em uma máquina e se liga a outro nó por um feixe. Clique em um e depois no outro com a Laser Wrench para criar a ligação.",
+                    "Dentro do nó, cada face recebe cartões. Um cartão em extração tira, outro em inserção coloca, e o canal igual faz os dois se encontrarem.",
+                    "Comece com um cartão de item para cada lado, no mesmo canal. Depois acrescente fluido e energia no mesmo nó, sem mexer nos tubos.",
                 ],
                 [
                     make_item_task("p9_lnode", "laserio:laser_node", 2),
@@ -848,12 +859,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_entangled_tess", 5.0, -2.0,
-                "Entangled & Tesseract · Acesso Remoto (Era V)",
-                "Conecte blocos e transfira recursos entre bases e planetas",
+                "Entangled e Tesseract",
+                "Acesso remoto na Era V",
                 [
-                    "Objetivo: fabricar Entangled Block (entangled:block) ou Tesseract (tesseract:tesseract) — ambos integrados ao Processador Digital na Era V.",
-                    "Diferença: o Entangled Block espelha TODAS as faces de um único bloco/tanque/máquina à distância (inclusive entre dimensões); o Tesseract cria canais nomeados de envio/recebimento de itens, fluidos e FE.",
-                    "Aviso: não substitui a primeira viagem espacial! Use para abastecer colônias já conquistadas."
+                    "O Entangled Block imita outro bloco à distância. Ligue os dois com o Entangled Binder e o que você conectar nele funciona como se estivesse no original.",
+                    "O Tesseract trabalha por canal: um envia, outro recebe itens, fluidos e energia. Ele é melhor quando há vários destinos.",
+                    "Os dois exigem que o lado de origem esteja carregado. Eles abastecem colônias que você já alcançou; a primeira viagem continua sendo de foguete.",
                 ],
                 [
                     make_item_task("p9_ent", "entangled:block"),
@@ -864,11 +875,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_enderstorage", 0, 0.0,
-                "Ender Storage · Baús e Tanques por Código de Cor",
-                "Logística interdimensional simples com 3 lãs coloridas",
+                "Baú e Tanque por Cores",
+                "Ender Storage: três cores, um endereço",
                 [
-                    "Objetivo: fabricar Ender Chest (enderstorage:ender_chest), Ender Tank (enderstorage:ender_tank) ou Ender Pouch.",
-                    "Como usar: clique com corantes nos 3 fechos superiores do baú/tanque para criar um canal exclusivo. Use um Diamante no fecho frontal para torná-lo privado (pessoal/equipe)."
+                    "Três faixas de lã em cima do baú formam um código. Todo baú com o mesmo código abre o mesmo estoque, em qualquer dimensão. O tanque faz o mesmo com fluido.",
+                    "Clique com corante em cada faixa para mudar a cor. Um diamante no fecho torna o código particular.",
+                    "Escolha um código seu logo no início. As três faixas brancas são o primeiro código que todo mundo usa, e itens de estranhos podem aparecer lá.",
                 ],
                 [
                     make_item_task("p9_echest", "enderstorage:ender_chest"),
@@ -879,13 +891,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_wireless_util", 2.5, 0.0,
-                "Wireless Chargers, Energy Meter & Trash Cans",
-                "Diagnóstico de energia, recarga local e descarte limpo",
+                "Três Ajudantes da Fábrica",
+                "Carregar, medir e descartar",
                 [
-                    "Objetivo: conhecer três utilitários leves para qualquer fábrica:",
-                    "- Wireless Chargers (wirelesschargers:basic_wireless_player_charger): recarrega ferramentas no inventário na base.",
-                    "- Energy Meter (energymeter:meter): mede exatamente quantos FE/t passam por uma linha de cabos.",
-                    "- Trash Cans (trashcans:ultimate_trash_can): descarta excedentes de itens, fluidos e energia com filtro — e o TrashSlot adiciona lixeira direto no inventário!"
+                    "O carregador sem fio enche baterias e ferramentas de quem passa perto. Bom ao lado da mesa ou da saída da base.",
+                    "O Energy Meter vai no meio de um cabo e mostra quanta energia passa por tick. Use antes de culpar o gerador: às vezes o gargalo é o cabo.",
+                    "A lixeira apaga o excesso de item, fluido e energia. Preencha o filtro antes de ligar, porque o que entra não volta.",
                 ],
                 [
                     make_item_task("p9_wchg", "wirelesschargers:basic_wireless_player_charger"),
@@ -897,11 +908,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_rftools_util", 5.0, 0.0,
-                "RFTools Utility · Crafter & Teleporte (Era V)",
-                "Crafters ultrarrápidos e Matter Transmitter/Receiver",
+                "Crafter e Teleporte",
+                "RFTools Utility",
                 [
-                    "Objetivo: conhecer o Crafter Tier 3 (rftoolsutility:crafter3) e o sistema de teleporte energético (rftoolsutility:matter_transmitter + matter_receiver + dialing_device — Era V).",
-                    "Dica: o Crafter Tier 3 processa até 8 receitas encadeadas num único bloco sem precisar de AE2/RS — ótimo para compactar essências do Mystical Agriculture!"
+                    "O Crafter guarda até oito receitas e roda uma depois da outra. Ele resolve compactar pepitas, essências e pó sem precisar de uma rede digital.",
+                    "O teleporte usa um transmissor, um receptor e o Dialing Device perto do transmissor para escolher o destino. A viagem gasta energia e, com pouca carga, faz mal.",
+                    "Transmissor e receptor chegam na Era V. Dê nome aos receptores: a lista do discador só mostra o nome.",
                 ],
                 [
                     make_item_task("p9_crafter", "rftoolsutility:crafter3"),
@@ -912,11 +924,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_mffs", 2.5, 2.0,
-                "MFFS · Campos de Força e Contenção (Era VI)",
-                "Projetores, Coercion Deriver e segurança energética",
+                "Campo de Força",
+                "MFFS: paredes feitas de energia",
                 [
-                    "Objetivo: montar um Coercion Deriver (mffs:coercion_deriver), Fortron Capacitor (mffs:fortron_capacitor) e Force Field Projector (mffs:projector — Era VI).",
-                    "Por quê usar: cria cúpulas e paredes de energia configuráveis para conter reatores, áreas de teste ou recintos de carnívoros do Projeto Genesis!"
+                    "O Coercion Deriver transforma energia em Fortron. O capacitor guarda e distribui, e o projetor gasta para erguer a parede. Os três precisam da mesma frequência.",
+                    "No projetor vai um molde, como cubo ou esfera, e módulos de tamanho. Comece pequeno: o gasto cresce com a área do campo.",
+                    "Serve para conter um reator em teste ou fechar um recinto do Projeto Genesis. Pense na queda de energia; a parede some na hora. O projetor é liberado na Era VI.",
                 ],
                 [
                     make_item_task("p9_mffs_d", "mffs:coercion_deriver"),
@@ -928,11 +941,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_building_gadgets", 0, 2.0,
-                "Building Gadgets 2 · Construção de Megafábricas",
-                "Building, Exchanging, Cut & Paste e Copy & Paste (Era IV)",
+                "Building Gadgets",
+                "Obra grande em poucos cliques",
                 [
-                    "Objetivo: fabricar o Building Gadget (buildinggadgets2:gadget_building) e o Template Manager (buildinggadgets2:template_manager).",
-                    "Como usar: selecione blocos com Shift + clique direito e use a tecla de menu do gadget para trocar modo (parede, coluna, escada). O Copy & Paste Gadget libera na Era IV!"
+                    "O gadget de construção coloca fileiras, paredes e escadas. O de troca substitui um bloco por outro na área apontada, bom para mudar o piso inteiro.",
+                    "Agache e clique em um bloco para escolher o material. A tecla de menu muda o formato e o alcance. Tudo sai do seu inventário e gasta energia.",
+                    "O modelo de copiar e colar chega na Era IV e usa o Template Manager para salvar. Se errou, a tecla de desfazer devolve os últimos passos.",
                 ],
                 [
                     make_item_task("p9_bg", "buildinggadgets2:gadget_building"),
@@ -943,11 +957,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_compact_mining", 5.0, 2.0,
-                "Compact Machines & Every Mining Dimension",
-                "Salas compactas para automação limpa e dimensão de mineração (Era V)",
+                "Salas Compactas",
+                "Uma fábrica dentro de um bloco",
                 [
-                    "Objetivo: conhecer as salas dimensionais do Compact Machines (compactmachines:personal_shrinking_device + new_machine) e a dimensão dedicada de mineração (everyminingdimension:teleport_overworld_mining_dimension — Era V).",
-                    "Nota de design: a dimensão de mineração ajuda a poupar a paisagem do Overworld após chegar à Era V, mas NUNCA substitui a exploração espacial para Desh, Ostrum ou Calorite!"
+                    "O Personal Shrinking Device leva você para dentro de uma Compact Machine: uma sala vazia do tamanho da máquina. Túneis nas paredes passam item, fluido e energia.",
+                    "É ótimo para esconder uma linha barulhenta ou separar um projeto. Uma sala cheia de máquinas pesa igual; compacto não quer dizer leve.",
+                    "Na Era V existe também a dimensão de mineração, que poupa a paisagem da superfície. Ela não tem desh, ostrum nem calorite.",
                 ],
                 [
                     make_item_task("p9_cm_psd", "compactmachines:personal_shrinking_device"),
@@ -968,11 +983,12 @@ def build_group_04_tech() -> list[dict]:
         "quests": [
             quest(
                 "p9_metalworks", 0, -2.0,
-                "Productive Metalworks · Fundição Multibloco",
-                "Derreta minérios, faça ligas e molhe peças em moldes",
+                "Fundição do Productive Metalworks",
+                "Metal líquido, molde e liga",
                 [
-                    "Objetivo: montar uma fundição básica com Foundry Controller (productivemetalworks:black_foundry_controller ou qualquer cor), Foundry Tap (productivemetalworks:foundry_tap) e Casting Table.",
-                    "Por quê usar: excelente alternativa visual e eficiente para criar ligas e fundir minérios em paralelo ao Create, Mekanism e IE!"
+                    "A fundição é uma caixa de tijolos refratários com o controlador na parede e o combustível em um tanque. As bobinas de aquecimento ficam na base.",
+                    "Minério bruto derretido rende o dobro. Metais líquidos dentro da mesma caixa podem se misturar em uma liga, então derreta um por vez quando não quiser isso.",
+                    "O Foundry Tap despeja na mesa ou na bacia. Um molde na mesa decide a forma; molde errado gasta metal na peça errada. Confira antes de abrir.",
                 ],
                 [
                     make_item_task("p9_pm_ctrl", "productivemetalworks:black_foundry_controller"),
@@ -983,11 +999,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_advgen", 2.5, -2.0,
-                "Advanced Generators Reforged · Turbinas Modulares",
-                "Geração industrial com combustíveis líquidos, vapor e Syngas",
+                "Advanced Generators",
+                "Turbinas que crescem com você",
                 [
-                    "Objetivo: conhecer as turbinas multibloco do Advanced Generators Reforged — Gas Turbine (advgenerators:fuel_turbine_controller) ou Steam Turbine (advgenerators:steam_turbine_controller).",
-                    "Dica: escale a potência adicionando blocos Turbine Tier 1–5 conforme sua produção de combustível/vapor crescer!"
+                    "O controlador é o centro. Em volta entram turbinas, entradas de fluido, saída de energia e capacitores. A tela mostra o que cada peça acrescenta.",
+                    "A turbina a combustível queima líquidos refinados; a turbina a vapor usa o vapor de caldeiras e reatores. Decida pelo que você já produz.",
+                    "Suba o nível das turbinas aos poucos. Uma turbina grande com pouco combustível só liga e desliga.",
                 ],
                 [
                     make_item_task("p9_ag_ctrl", "advgenerators:fuel_turbine_controller"),
@@ -998,11 +1015,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_jdt", 5.0, -2.0,
-                "Just Dire Things · Goo, Ligas & Automação",
-                "Ferricore → Blazegold → Celestigem (Era V) → Eclipse Alloy (Era VIII)",
+                "Just Dire Things",
+                "Gosma que evolui metal",
                 [
-                    "Objetivo: iniciar o Just Dire Things com Primogel Goo (justdirethings:gooblock_tier1) para transformar ferro em Ferricore Ingot (justdirethings:ferricore_ingot).",
-                    "Equilíbrio: as máquinas têm velocidade mínima ajustada em 4 ticks para preservar o TPS. Celestigem libera na Era V; Eclipse Alloy e Time Wand liberam na Era VIII."
+                    "A gosma transforma o bloco encostado. Com a primeira, um bloco de ferro vira Ferricore depois de algum tempo. A gosma para e precisa ser alimentada de novo.",
+                    "Ferricore faz ferramentas que ganham habilidades. Blazegold, Celestigem e Eclipse Alloy vêm em seguida; Celestigem chega na Era V e Eclipse na VIII.",
+                    "As máquinas do mod trabalham no mínimo a cada 4 ticks no pack. Elas clicam, quebram e colocam blocos, e isso cobre muitas automações pequenas.",
                 ],
                 [
                     make_item_task("p9_jdt_goo", "justdirethings:gooblock_tier1"),
@@ -1012,11 +1030,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_mek_plus", 0, 0.0,
-                "Mekanism: More Machine & More Mekanism Processing",
-                "Reciclador, Estação de Plantio, Coletor Ambiente e mais minérios",
+                "Reciclador e Plantio",
+                "Mekanism: More Machine",
                 [
-                    "Objetivo: experimentar as novas máquinas do Mekanism: More Machine (mekmm:recycler, mekmm:planting_station, mekmm:ambient_gas_collector).",
-                    "Bônus: o More Mekanism Processing estende automaticamente as cadeias de processamento do Mekanism para minérios de outros mods (como alumínio e outros metais compatíveis)."
+                    "O Recycler destrói blocos comuns e às vezes devolve sucata: terra e pedra em cerca de 17% das vezes. A sucata vai para caixas e receitas do mesmo mod.",
+                    "A Planting Station cultiva dentro da máquina com uma solução nutritiva. Uma semente de trigo rende cinco trigos e quase sempre devolve a semente.",
+                    "Ela pede circuitos Elite, então fica para o meio do jogo. Antes disso, uma fazenda do Create ou a colheita comum resolvem mais barato.",
                 ],
                 [
                     make_item_task("p9_mek_rec", "mekmm:recycler"),
@@ -1027,15 +1046,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_ae2_plus", 2.5, 0.0,
-                "AE2 Expandido · Químicos, Wireless, Requester & MEGA",
-                "Applied Mekanistics, ae2wtlib, ME Requester, Import/Export Card e Analyser",
+                "AE2 com Acessórios",
+                "Gases, estoque mínimo e diagnóstico",
                 [
-                    "Objetivo: levar sua rede AE2 ao nível de megafábrica com os novos addons:",
-                    "- Applied Mekanistics (appmek:chemical_storage_cell_4k): armazena gases e químicos do Mekanism direto no ME Drive!",
-                    "- AE2 Wireless Terminals (ae2wtlib:wireless_universal_terminal): junta Crafting/Pattern/Access em 1 terminal.",
-                    "- ME Requester (merequester:requester): mantém estoque automático de peças via autocrafting.",
-                    "- AE2 Network Analyser (ae2netanalyser:network_analyser) e AE2 Import Export Card (ae2importexportcard:import_card).",
-                    "- MEGA Cells (megacells:item_storage_cell_1m) e AE2 Things (ae2things:disk_drive_1k) para armazenamento massivo (256M na Era VIII)."
+                    "A célula de químicos do Applied Mekanistics guarda gases do Mekanism no mesmo ME Drive. O terminal passa a mostrar oxigênio ao lado de pedra.",
+                    "O ME Requester mantém um estoque: você diz “64 circuitos” e ele pede de novo quando baixa. É o que faz a fábrica parecer viva.",
+                    "O Network Analyser pinta os canais no mundo e mostra onde falta. Células MEGA guardam muito mais; a maior delas chega na Era VIII.",
                 ],
                 [
                     make_item_task("p9_appmek", "appmek:chemical_storage_cell_4k"),
@@ -1047,13 +1063,12 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_rs2_plus", 5.0, 0.0,
-                "Refined Storage 2 Expandido · Paridade com AE2",
-                "Universal Grid, Cable Tiers, Refined Types, Curios e JEI Integration",
+                "Refined Storage com Acessórios",
+                "Alcance e velocidade",
                 [
-                    "Objetivo: equipar seu Refined Storage 2 com o mesmo nível de conforto do AE2:",
-                    "- Universal Grid (universalgrid:wireless_universal_grid): grade sem fio compatível com slot Curios.",
-                    "- Cable Tiers (cabletiers:black_elite_exporter): exportadores, importadores e autocrafters ultrarrápidos.",
-                    "- Refined Types (refinedtypes:64k_energy_storage_disk): armazenamento digital de energia e almas."
+                    "A grade universal reúne várias telas em um item sem fio. Ela cabe no espaço de acessório e abre a rede de longe.",
+                    "Cable Tiers traz exportadores e importadores mais rápidos, em níveis. Troque só o que tem fila; o gasto de energia sobe junto.",
+                    "Refined Types guarda energia dentro da rede, em disco. Ajuda quem quer uma reserva única em vez de baterias espalhadas.",
                 ],
                 [
                     make_item_task("p9_ugrid", "universalgrid:wireless_universal_grid"),
@@ -1064,31 +1079,32 @@ def build_group_04_tech() -> list[dict]:
             ),
             quest(
                 "p9_quarry_souls", 0, 2.0,
-                "QuarryPlus & Industrial Foregoing: Souls",
-                "Mineração pesada (Era V/VI) e aceleração por almas (Era VI)",
+                "Mineração Pesada",
+                "QuarryPlus e Soul Laser",
                 [
-                    "Objetivo: conhecer a QuarryPlus (quarryplus:quarry — Era V, adv_quarry na Era VI) e o Soul Laser Base / Soul Surge do Industrial Foregoing: Souls (industrialforegoingsouls:soul_laser_base — Era VI).",
-                    "Equilíbrio: o Soul Surge está calibrado para +2 ticks extras, acelerando máquinas sem comprometer o TPS do servidor!"
+                    "Três marcadores desenham a área e a quarry escava tudo dentro dela. Ela chega na Era V e aceita encantamentos: Eficiência, Fortuna ou Toque de Seda.",
+                    "Ligue a saída a um estoque com lixeira para pedra. Quem esquece isso acorda com a máquina parada e um baú de pedregulho.",
+                    "O Soul Laser, na Era VI, tira almas do Warden e alimenta o Soul Surge, que acelera a máquina encostada. No pack a aceleração é moderada para não travar o servidor.",
                 ],
                 [
                     make_item_task("p9_qp", "quarryplus:quarry"),
-                    make_item_task("p9_ifs", "industrialforegoingsouls:soul_laser_base"),
+                    make_item_task("p9_ifs", "industrialforegoingsouls:soul_surge"),
                 ],
                 rewards=[make_xp_reward("p9_quarry_souls", 220)],
                 optional=True,
             ),
             quest(
                 "p9_modbees_mmr", 2.5, 2.0,
-                "Modular Bees & Modular Machinery Reborn",
-                "Colmeias multibloco e máquinas customizáveis para megafábricas",
+                "Colmeia Modular e Paredes Industriais",
+                "Estruturas grandes e opcionais",
                 [
-                    "Objetivo: conhecer duas plataformas multibloco de alta escala:",
-                    "- Modular Bees (modularbees:modular_beehive_core + modular_centrifuge_core): substitui dezenas de colmeias por um único multibloco otimizado para TPS!",
-                    "- Modular Machinery Reborn (modular_machinery_reborn:controller + blueprint): estrutura base para multiblocos industriais e expansões de endgame."
+                    "A colmeia modular reúne várias colmeias em uma estrutura, e a centrífuga modular processa os favos. Compensa depois que você já tem abelhas boas.",
+                    "Modular Machinery Reborn é uma base para máquinas criadas sob medida. O pack não define nenhuma máquina dele por enquanto; as carcaças servem como parede de fábrica.",
+                    "Uma colmeia avançada comum atende bem até a metade da campanha.",
                 ],
                 [
-                    make_item_task("p9_mbee", "modularbees:modular_beehive_core"),
-                    make_item_task("p9_mmr", "modular_machinery_reborn:controller"),
+                    make_item_task("p9_mbee", "modularbees:modular_centrifuge_core"),
+                    make_item_task("p9_mmr", "modular_machinery_reborn:casing_plain", 4),
                 ],
                 rewards=[make_xp_reward("p9_modbees_mmr", 180)],
                 optional=True,

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:writable_book"
+  },
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": {
+          "raw": "Carta de abertura"
+        },
+        "author": "Irene Valadão",
+        "generation": 0,
+        "pages": [
+          {
+            "raw": "{\"text\": \"Ascension Directorate\\nASC-001 · Dia 1, Ano 52\\n\\nSete casas, uma mesa. O projeto tem um objetivo simples de dizer: que a nossa história não caiba num planeta só.\"}"
+          },
+          {
+            "raw": "{\"text\": \"Cada casa mantém seus segredos. Peço apenas que não os guardem de mim.\"}"
+          },
+          {
+            "raw": "{\"text\": \"Os registros da Directorate ficam no complexo subterrâneo e no centro de dados. Cópias saem com quem viaja.\"}"
+          }
+        ],
+        "resolved": true
+      },
+      "minecraft:custom_data": {
+        "ascension_doc": "ASC-001"
+      }
+    }
+  }
+}

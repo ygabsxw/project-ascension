@@ -5,14 +5,14 @@
 	group: "292D530A162DABE7"
 	icon: { id: "farmersdelight:cooking_pot" }
 	id: "58609D94ED52A9CD"
-	order_index: 2
+	order_index: 1
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: explorar estações do ano, culinária de dimensões e a coleção Let's Do completa."
-				"Configuração amiga (Fase 10): em Serene Seasons, plantas fora de estação crescem mais devagar (comportamento 0), NUNCA quebram!"
-				"Dica: bases subterrâneas/estufas até Y=64 têm fertilidade garantida o ano todo."
+				"O ano tem quatro estações e cada planta prefere algumas. Fora da época ela não morre nem quebra, só cresce mais devagar. Passe o mouse sobre a semente para ver as estações boas."
+				"Quer colher o ano todo? Plante abaixo da altura 64, debaixo da terra: ali a estação não atrapalha. O calendário mostra em que parte do ano você está."
+				"Os mods de comida são independentes. Escolha um e complete uma refeição antes de abrir o próximo."
 			]
 			icon: { id: "sereneseasons:calendar" }
 			id: "5C66E2EED3826CA5"
@@ -26,12 +26,12 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Zero punição, máxima variedade!"
+			subtitle: "Plante no tempo certo, coma melhor"
 			tasks: [
 				{
 					id: "1DE6CA9674AA5A1E"
-					item: { count: 1, id: "sereneseasons:calendar" }
-					type: "item"
+					title: "Conferi no calendário a estação atual e plantei algo da época."
+					type: "checkmark"
 				}
 			]
 			title: "Guia: Cozinha, Estações & Lazer"
@@ -41,11 +41,11 @@
 		{
 			dependencies: ["5C66E2EED3826CA5"]
 			description: [
-				"Como usar: coloque Cooking Pot sobre um Stove aceso e combine ingredientes conforme o JEI."
-				"Por quê: refeições completas dão o efeito Nourishment/Comfort — excelente antes de bosses e dungeons!"
-				"Dica: use Cutting Board com faca (Knife) para cortes extras e reciclagem de couro/lã."
+				"Prato feito na panela alimenta mais e dá efeito. Nourishment impede a fome de cair. Comfort recupera vida aos poucos, mesmo com a barra de comida incompleta. Os dois valem ouro em exploração longa."
+				"Arroz nasce na água rasa. Corte a panícula na tábua, com uma faca, e cozinhe o grão na panela sobre uma fonte de calor. Muitos pratos do mod partem desse arroz."
+				"A frigideira também funciona na mão: chegue perto do fogo e segure a comida na outra mão."
 			]
-			icon: { id: "farmersdelight:stove" }
+			icon: { id: "farmersdelight:skillet" }
 			id: "2A5EBA53408F0039"
 			optional: true
 			rewards: [
@@ -56,31 +56,32 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Comidas com bônus de saturação e cura"
+			subtitle: "Frigideira, arroz e dois efeitos úteis"
 			tasks: [
 				{
 					id: "5AF15DF10DF08C9D"
-					item: { count: 1, id: "farmersdelight:stove" }
+					item: { count: 1, id: "farmersdelight:skillet" }
 					type: "item"
 				}
 				{
 					id: "79EB75F8EA77306D"
-					item: { count: 1, id: "farmersdelight:cooking_pot" }
+					item: { count: 1, id: "farmersdelight:cooked_rice" }
+					count: 4L
 					type: "item"
 				}
 			]
-			title: "Farmer's Delight · Panela, Fogão & Tábua"
-			x: 2.4d
+			title: "Farmer's Delight · Refeição de verdade"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2A5EBA53408F0039"]
 			description: [
-				"O que adicionam: pratos exclusivos usando drops do Nether, do End e dos oceanos profundos!"
-				"Dica: coloque uma cozinha dentro da sua base espacial ou submarina para explorar com estilo."
-				"Verificação: pesquise '@mynethersdelight', '@ends_delight' e '@oceansdelight' no JEI."
+				"Três complementos do Farmer's Delight levam a cozinha para longe. No Nether, asas picantes com pimenta local. No End, um fogão próprio que usa fruta do coro. No mar, rolinhos de baiacu com arroz."
+				"Cada um aproveita coisas que você já junta explorando. Guarde frutas do coro e peixes raros em vez de descartar."
+				"O fogão do End cozinha como os outros. Ele existe para você montar uma cozinha completa sem voltar para casa."
 			]
-			icon: { id: "mynethersdelight:blazier" }
+			icon: { id: "mynethersdelight:hot_wings" }
 			id: "2E7E5FCAD7339079"
 			optional: true
 			rewards: [
@@ -91,34 +92,34 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "My Nether's, End's & Ocean's Delight"
+			subtitle: "Nether, End e fundo do mar"
 			tasks: [
 				{
 					id: "496E6E4E64AAA651"
-					item: { count: 1, id: "mynethersdelight:blazier" }
+					item: { count: 1, id: "mynethersdelight:hot_wings" }
 					type: "item"
 				}
 				{
 					id: "7DDDCB7C2E40DD16"
-					item: { count: 1, id: "ends_delight:chorus_cookie" }
+					item: { count: 1, id: "ends_delight:end_stove" }
 					type: "item"
 				}
 				{
 					id: "439865219CB27A29"
-					item: { count: 1, id: "oceansdelight:bowl_of_guardian_soup" }
+					item: { count: 1, id: "oceansdelight:fugu_roll" }
 					type: "item"
 				}
 			]
-			title: "Culinária de Dimensões (FD Addons)"
-			x: 4.8d
+			title: "Pratos de outras dimensões"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["2E7E5FCAD7339079"]
+			dependencies: ["5C66E2EED3826CA5"]
 			description: [
-				"Base: Farm & Charm fornece Stove, Cooking Pot, Roaster e Mincer usados pelos addons."
-				"Expansão: Bakery (pães, tortas, doces) e Candlelight (jantares elegantes, mesas, máquinas de escrever decorativas)."
-				"Dica: coloque Silos para armazenar grandes colheitas rústicas!"
+				"Farm & Charm é a base: traz fermento, farinha, panela e moedor. Bakery usa a farinha para pães, tortas e doces. Candlelight monta o jantar, com fogão, panela e mesa posta."
+				"Comece pelo Farm & Charm, porque os outros dois pedem os ingredientes dele. A panela pequena da Bakery serve para geleias e coberturas."
+				"As panelas dessa coleção não são as do Farmer's Delight. Veja no JEI em qual delas a receita acontece."
 			]
 			icon: { id: "farm_and_charm:cooking_pot" }
 			id: "1168C516CD2491CB"
@@ -131,7 +132,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Padaria e restaurante completo"
+			subtitle: "Três mods que dividem a cozinha"
 			tasks: [
 				{
 					id: "28C9F16066C1608A"
@@ -140,27 +141,27 @@
 				}
 				{
 					id: "1ABC2A6123A82C2C"
-					item: { count: 1, id: "bakery:baker_station" }
+					item: { count: 1, id: "bakery:small_cooking_pot" }
 					type: "item"
 				}
 				{
 					id: "29B6F7CF07EA3359"
-					item: { count: 1, id: "candlelight:cooking_pan" }
+					item: { count: 1, id: "candlelight:cobblestone_stove" }
 					type: "item"
 				}
 			]
-			title: "Let's Do: Farm & Charm, Bakery & Candlelight"
-			x: 4.8d
-			y: 1.9d
+			title: "Let's Do · Fazenda, padaria e jantar"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["1168C516CD2491CB"]
+			dependencies: ["5C66E2EED3826CA5"]
 			description: [
-				"O que adicionam: barris de vinho/cerveja, fogão de montanha, queijos do Meadow e chás relaxantes com buffs."
-				"Dica: excelente temática para tavernas em vilas ou colônias do MineColonies!"
-				"Verificação: confira cada receita filtrando o @namespace no JEI."
+				"O barril de fermentação transforma suco em vinho. Leva um tempo real para ficar pronto, então deixe vários trabalhando enquanto você faz outra coisa. Cada bebida dá um efeito próprio."
+				"Meadow cuida de queijo e da vida na montanha, HerbalBrews de chás e café, e Brewery de cerveja. Uvas, ervas e lúpulo crescem no mundo: colha ao passar."
+				"Uma adega ao lado da cozinha rende um bom projeto de construção."
 			]
-			icon: { id: "brewery:wooden_brewingstation" }
+			icon: { id: "vinery:fermentation_barrel" }
 			id: "2624E08CFBAEBE24"
 			optional: true
 			rewards: [
@@ -171,26 +172,25 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Vinícola, queijaria, chás e cervejaria"
+			subtitle: "Bebidas que melhoram com o tempo"
 			tasks: [
 				{
 					id: "53C136CCA2FBCA8A"
-					item: { count: 1, id: "brewery:wooden_brewingstation" }
+					item: { count: 1, id: "vinery:fermentation_barrel" }
 					type: "item"
 				}
 			]
-			title: "Let's Do: Vinery, Meadow, HerbalBrews & Brewery"
-			x: 2.4d
-			y: 1.9d
+			title: "Let's Do · Vinho, queijo, chá e cerveja"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["2624E08CFBAEBE24"]
+			dependencies: ["5C66E2EED3826CA5"]
 			description: [
-				"Uso: Beachparty traz cadeiras, rádio e bar de praia; Camping traz barracas, sacos de dormir coloridos, grill e mochilas."
-				"Dica: ótimo kit de viagem para descansar longe da base sem alterar seu spawn definitivo!"
-				"Próximo passo: automatize fazendas com Create Harvester ou Garden Cloche (IE)!"
+				"O saco de dormir é um pouco de lã e cabe na mochila. A barraca protege do tempo e tem lugar para deitar. Leve um dos dois em qualquer viagem que passe da primeira noite."
+				"Beachparty traz palmeiras, coco, cadeiras e bar. A madeira da palmeira vem das praias, e o bar é um bom motivo para construir perto do mar."
 			]
-			icon: { id: "camping:grill" }
+			icon: { id: "camping:sleeping_bag_red" }
 			id: "16365254A73E6A3D"
 			optional: true
 			rewards: [
@@ -201,24 +201,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Praia, barracas e expedições"
+			subtitle: "Durma longe de casa"
 			tasks: [
 				{
 					id: "5DA2C6E5128B3E54"
-					item: { count: 1, id: "camping:grill" }
+					item: { count: 1, id: "camping:sleeping_bag_red" }
 					type: "item"
 				}
 				{
 					id: "2446B5B61A0AF4D2"
-					item: { count: 1, id: "beachparty:beach_chair" }
+					item: { count: 1, id: "beachparty:palm_bar" }
 					type: "item"
 				}
 			]
-			title: "Let's Do: Beachparty & Camping"
-			x: 0.0d
-			y: 1.9d
+			title: "Let's Do · Barraca e praia"
+			x: 2.0d
+			y: 4.5d
 		}
 	]
-	subtitle: ["Serene Seasons, Farmer's Delight + Addons e toda a coleção Let's Do"]
+	subtitle: ["Estações do ano, panelas, padaria, vinho e acampamento"]
 	title: "Agricultura, Estações & Culinária (Guia Completo)"
 }

@@ -16,7 +16,7 @@ assert len(set(m['hashes']['sha1'] for m in lock['mods']))==len(lock['mods'])
 for profile in ('core','visual','fallback','cosmonautics'):
     chosen=select_profile(lock,profile)
     for side in ('client','server'):
-        paths={str(rel) for source,rel in overrides(profile,side)}
+        paths={rel.as_posix() for source,rel in overrides(profile,side)}
         for m in models.values():
             assert (m['nbt_file'][5:] in paths)==(profile!='cosmonautics' and (side=='client' or m['kind']!='schematic'))
         if profile=='core':

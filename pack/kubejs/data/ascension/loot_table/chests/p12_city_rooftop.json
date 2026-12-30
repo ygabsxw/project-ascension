@@ -231,6 +231,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Para quem abrir a porta"
+                  },
+                  "author": "I. V.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-040 · Dia 200, Ano 61\\n\\nVocê já deve ter reparado: as máquinas estavam vazias, as portas abertas, os papéis em ordem. Foi de propósito.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não deixamos ruínas. Deixamos um começo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última carta está no terminal, atrás da frase das sete casas. Não tenha pressa. Nós temos tempo.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-040"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

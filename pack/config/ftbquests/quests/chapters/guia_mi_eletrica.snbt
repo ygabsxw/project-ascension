@@ -1,0 +1,794 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_mi_eletrica"
+	group: "113CF6BCDD285672"
+	icon: { id: "modern_industrialization:assembler" }
+	id: "48252D30E7135CD5"
+	order_index: 11
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["64B1FB39FEDC0489"]
+			description: [
+				"Fio nu não vira cabo: ele precisa de seis folhas de borracha para cada três fios. A borracha sai do misturador, com papel e óleo sintético."
+				"O óleo sintético vem de pó de coque com água. Se você já tem petróleo ou látex de outro mod, veja no JEI qual rota é mais curta."
+				"Produza em lote grande. Cascos, transformadores e linhas novas comem borracha o tempo todo."
+			]
+			icon: { id: "modern_industrialization:rubber_sheet" }
+			id: "52602B5D954718C2"
+			optional: true
+			rewards: [
+				{
+					id: "191CC4EAA62AD747"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2A5074947AFAF61E"
+					item: { count: 32, id: "minecraft:paper" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O que falta entre o fio e a máquina"
+			tasks: [
+				{
+					id: "3D350AB94460E13F"
+					item: { count: 1, id: "modern_industrialization:rubber_sheet" }
+					count: 24L
+					type: "item"
+				}
+			]
+			title: "Borracha para Cabos"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"52602B5D954718C2"
+				"37CF62B6C6DE696E"
+			]
+			description: [
+				"Cada cabo carrega uma tensão. Estanho, cobre e prata levam a baixa; Electrum e cuproníquel levam a média. Cabos de tensões diferentes não se ligam."
+				"O transformador muda de uma para outra na razão de cinco para um. Há um modelo que sobe e outro que desce, e o lado certo aparece na dica."
+				"Mande longe na tensão alta e baixe perto das máquinas. Isso evita uma parede de cabos grossos."
+			]
+			icon: { id: "modern_industrialization:tin_cable" }
+			id: "3D17FF17BAFFD21B"
+			optional: true
+			rewards: [
+				{
+					id: "320C7F962273A28C"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "199EF881C20F4363"
+					item: { count: 6, id: "modern_industrialization:rubber_sheet" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cinco para um"
+			tasks: [
+				{
+					id: "264A215043ABEF34"
+					item: { count: 1, id: "modern_industrialization:tin_cable" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "4343D56C3917276E"
+					item: { count: 1, id: "modern_industrialization:lv_mv_transformer" }
+					type: "item"
+				}
+			]
+			title: "Tensões e Transformadores"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D17FF17BAFFD21B"]
+			description: [
+				"A Assembler monta motores, circuitos, cascos e portas. Ela pede quatro braços robóticos e duas esteiras, e devolve o investimento na primeira semana."
+				"O guia do mod aconselha automatizar nesta ordem: motor, pistão, braço, esteira, circuito analógico e casco básico."
+				"Deixe uma montadora fixa por peça, com a saída travada. Trocar a receita na mão gasta mais do que uma segunda máquina."
+			]
+			icon: { id: "modern_industrialization:assembler" }
+			id: "26BAEE783C689C9A"
+			optional: true
+			rewards: [
+				{
+					id: "6D3A678C5243E8E8"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "4867D9F844431048"
+					item: { count: 2, id: "modern_industrialization:motor" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "A máquina que faz as outras"
+			tasks: [
+				{
+					id: "2C493C0F6186D9CE"
+					item: { count: 1, id: "modern_industrialization:assembler" }
+					type: "item"
+				}
+				{
+					id: "2BA9EEA8ED252C7F"
+					item: { count: 1, id: "modern_industrialization:robot_arm" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Montadora"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D17FF17BAFFD21B"]
+			description: [
+				"A Wiremill puxa chapa em fio e fio em fio fino. O Polarizer magnetiza varas e fios. As duas alimentam motores e bobinas."
+				"São pequenas e baratas, mas uma delas parada trava a montadora inteira. Encoste as duas na linha do motor."
+				"Quando a receita pedir uma peça “magnética”, é o Polarizer que falta."
+			]
+			icon: { id: "modern_industrialization:electric_wiremill" }
+			id: "6113BD9237E8381D"
+			optional: true
+			rewards: [
+				{
+					id: "26C92156BAE4E40D"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "7D81A453DE999623"
+					item: { count: 16, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Wiremill e Polarizer"
+			tasks: [
+				{
+					id: "583E49BE64A7CEA8"
+					item: { count: 1, id: "modern_industrialization:electric_wiremill" }
+					type: "item"
+				}
+				{
+					id: "7759E35E05D0AFA1"
+					item: { count: 1, id: "modern_industrialization:polarizer" }
+					type: "item"
+				}
+			]
+			title: "Fio Fino e Ímã"
+			x: 4.0d
+			y: 5.25d
+		}
+		{
+			dependencies: ["3D17FF17BAFFD21B"]
+			description: [
+				"O LV Storage Unit fica no meio do cabo e guarda energia. Ele tem uma face de saída; gire com a chave se a energia não segue."
+				"A Portable Storage Unit leva carga com você, mas chega vazia. Clique nela com baterias para dar capacidade, depois clique em uma unidade fixa para carregar."
+				"Tirar uma bateria faz perder a carga que não cabe mais. Descarregue antes de reorganizar."
+			]
+			icon: { id: "modern_industrialization:lv_storage_unit" }
+			id: "1BDEE258D7E1B4B4"
+			optional: true
+			rewards: [
+				{
+					id: "292740E131319904"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "73064DBD8251090D"
+					item: { count: 2, id: "modern_industrialization:redstone_battery" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Guardar energia fixa e no bolso"
+			tasks: [
+				{
+					id: "2023B1783BD75A76"
+					item: { count: 1, id: "modern_industrialization:lv_storage_unit" }
+					type: "item"
+				}
+				{
+					id: "4D46B59E3528185B"
+					item: { count: 1, id: "modern_industrialization:portable_storage_unit" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Baterias da Rede"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["37CF62B6C6DE696E"]
+			description: [
+				"Máquinas elétricas começam devagar e aceleram trabalhando. Vinte e cinco milibaldes de lubrificante adiantam um passo dessa aceleração."
+				"Ele sai de creosoto com redstone, e creosoto você já tem no Coke Oven. Clique na máquina com o recipiente na mão."
+				"Use em receita longa e única. Em linha contínua a máquina chega ao máximo sozinha. O limite é 32 por tick nas comuns e 128 nas estruturas."
+			]
+			icon: { id: "modern_industrialization:lubricant_bucket" }
+			id: "22C9C15D6A8817E5"
+			optional: true
+			rewards: [
+				{
+					id: "2B9B7E671EAB952E"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "539465E49CCFAB1A"
+					item: { count: 32, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Aceleração comprada em balde"
+			tasks: [
+				{
+					id: "19FB04C384C20757"
+					item: { count: 1, id: "modern_industrialization:lubricant_bucket" }
+					type: "item"
+				}
+			]
+			title: "Lubrificante"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["26BAEE783C689C9A"]
+			description: [
+				"O Configurable Chest tem espaços travados e saída automática, como uma máquina. Serve de parada entre duas linhas, com cada item no seu lugar."
+				"O cartão de configuração copia as regras de um tubo para outro. Na mão secundária, ele já aplica tudo nos tubos que você coloca."
+				"O mesmo cartão disfarça tubo de outro bloco. Fica bonito em parede de fábrica."
+			]
+			icon: { id: "modern_industrialization:configurable_chest" }
+			id: "6453B4F7DC145D39"
+			optional: true
+			rewards: [
+				{
+					id: "12967EEC188489A6"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "629BB81AAF3707A6"
+					item: { count: 2, id: "minecraft:hopper" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Configurable Chest e cartão"
+			tasks: [
+				{
+					id: "317A679EBE7065C5"
+					item: { count: 1, id: "modern_industrialization:configurable_chest" }
+					type: "item"
+				}
+				{
+					id: "573A9A536E166E7C"
+					item: { count: 1, id: "modern_industrialization:config_card" }
+					type: "item"
+				}
+			]
+			title: "Baú que Sabe Configurar"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4200D5B841EDC6AD"]
+			description: [
+				"A Centrifuge separa pós e fluidos pelo peso, e o Electrolyzer separa com eletricidade. Boa parte da química do mod passa por uma das duas."
+				"As duas pedem um circuito eletrônico. Cada uma tem várias saídas; esvazie todas, até as que você não quer."
+				"Trave as saídas na tela, para um resto não ocupar o espaço errado. Uma lixeira por linha basta."
+			]
+			icon: { id: "modern_industrialization:centrifuge" }
+			id: "5A153784DA79BE46"
+			optional: true
+			rewards: [
+				{
+					id: "17BA5A99B4AA145F"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "3EDD0D47EBD4F51F"
+					item: { count: 1, id: "modern_industrialization:large_pump" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Centrífuga e Electrolyzer"
+			tasks: [
+				{
+					id: "57C5BC8D5CE77072"
+					item: { count: 1, id: "modern_industrialization:centrifuge" }
+					type: "item"
+				}
+				{
+					id: "6B01A1484E377F48"
+					item: { count: 1, id: "modern_industrialization:electrolyzer" }
+					type: "item"
+				}
+			]
+			title: "Química de Bancada"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["4200D5B841EDC6AD"]
+			description: [
+				"A bauxita vem da pedreira a vapor com broca de aço. No Electric Blast Furnace, cada bloco de bauxita vira um lingote, e cada pó vira uma pepita."
+				"São nove pós por lingote, então a conta cresce rápido. Broca da sonda de petróleo, tanques e ferramentas a diesel usam alumínio."
+				"Se a pedreira não entrega bauxita, confira a broca. A de bronze traz só os metais comuns."
+			]
+			icon: { id: "modern_industrialization:aluminum_ingot" }
+			id: "22373311769BD639"
+			optional: true
+			rewards: [
+				{
+					id: "459D74E1130FACA2"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "35BFE67037FA402F"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Da bauxita ao casco avançado"
+			tasks: [
+				{
+					id: "51037BD53E958D50"
+					item: { count: 1, id: "modern_industrialization:aluminum_ingot" }
+					count: 32L
+					type: "item"
+				}
+			]
+			title: "Alumínio"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["29F6490C63C01666"]
+			description: [
+				"A Large Steam Boiler queima combustível oito vezes mais rápido e entrega 256 de vapor por tick quando quente. Combustível sólido rende o dobro nela."
+				"Vá sempre no máximo: se a demanda cai, 80% do calor que sobra se perde. Uma casa pequena não precisa dela."
+				"São uma camada de casco térmico e três de tijolo com bronze. As portas ficam só na camada de baixo."
+			]
+			icon: { id: "modern_industrialization:large_steam_boiler" }
+			id: "499E134279358EC5"
+			optional: true
+			rewards: [
+				{
+					id: "568EF107D23E5F02"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2D5D18084613FF46"
+					item: { count: 4, id: "minecraft:coal_block" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "256 de vapor por tick"
+			tasks: [
+				{
+					id: "6C9B1B1E8FE1E28E"
+					item: { count: 1, id: "modern_industrialization:large_steam_boiler" }
+					type: "item"
+				}
+			]
+			title: "Caldeira Grande"
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["26BAEE783C689C9A"]
+			description: [
+				"O Large Tank guarda 64 baldes por bloco da estrutura, contando as paredes. Você escolhe o tamanho pela tela do controlador."
+				"Só tubos entram nele, pelo controlador ou pelas portas próprias. Clique em uma porta para abrir a mesma tela."
+				"Nunca quebre o controlador com fluido dentro: tudo se perde. Marque-o com uma placa, porque isso acontece."
+			]
+			icon: { id: "modern_industrialization:large_tank" }
+			id: "60C994A000DC4802"
+			optional: true
+			rewards: [
+				{
+					id: "1BE1CC55ED4923E5"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3CC47A18D55D4693"
+					item: { count: 4, id: "minecraft:oak_sign" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "64 baldes por bloco"
+			tasks: [
+				{
+					id: "584AF78A9312BE26"
+					item: { count: 1, id: "modern_industrialization:large_tank" }
+					type: "item"
+				}
+			]
+			title: "Tanque Grande"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["22373311769BD639"]
+			description: [
+				"A Diesel Mining Drill substitui picareta e pá. Quanto melhor o combustível, mais rápido ela cava. Agache e clique para trocar entre Toque de Seda e Fortuna III."
+				"O Diesel Jetpack segue a mesma regra e precisa ser ligado na tecla de voo. Sem combustível, você cai."
+				"As duas se abastecem em um tanque. Uma motosserra completa o conjunto para quem trabalha com madeira."
+			]
+			icon: { id: "modern_industrialization:diesel_mining_drill" }
+			id: "68FDEA53EFCE20A9"
+			optional: true
+			rewards: [
+				{
+					id: "73CDE35C913C84DB"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "6E104E23351ABAFD"
+					item: { count: 4, id: "minecraft:slime_ball" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Perfurar, cortar e voar"
+			tasks: [
+				{
+					id: "58E00E050ABAE683"
+					item: { count: 1, id: "modern_industrialization:diesel_mining_drill" }
+					type: "item"
+				}
+				{
+					id: "6746A950A188A17C"
+					item: { count: 1, id: "modern_industrialization:diesel_jetpack" }
+					type: "item"
+				}
+			]
+			title: "Ferramentas a Diesel"
+			x: 2.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["26BAEE783C689C9A"]
+			description: [
+				"O Overdrive Module mantém a máquina acelerada mesmo sem trabalho, gastando energia o tempo todo. Serve para uma receita que não pode esperar."
+				"O Redstone Control Module obedece a um sinal. Com ele, um comparador no barril para a linha quando já há estoque."
+				"O segundo economiza muito mais do que o primeiro. Ponha em toda linha que faz peça de uso raro."
+			]
+			icon: { id: "modern_industrialization:redstone_control_module" }
+			id: "6867912999799ECA"
+			optional: true
+			rewards: [
+				{
+					id: "12FF511634E090C6"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "7ED24706E2EA18E9"
+					item: { count: 2, id: "minecraft:comparator" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Manter aquecida ou parar no sinal"
+			tasks: [
+				{
+					id: "6E3738270748D83A"
+					item: { count: 1, id: "modern_industrialization:redstone_control_module" }
+					type: "item"
+				}
+				{
+					id: "743E428545DACD7B"
+					item: { count: 1, id: "modern_industrialization:overdrive_module" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Módulos de Controle"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["26BAEE783C689C9A"]
+			description: [
+				"O painel do Extended Industrialization usa uma célula fotovoltaica. Ela se gasta ao sol e quebra, então a fábrica precisa fazer outras."
+				"Água destilada dobra a vida da célula. Uma célula leva vidro, prata e borracha."
+				"Compensa quando a montadora já faz células sozinha. Na mão, um gerador a vapor dá menos trabalho."
+			]
+			icon: { id: "extended_industrialization:lv_solar_panel" }
+			id: "62C526A68D422266"
+			optional: true
+			rewards: [
+				{
+					id: "509920F95901819A"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "54C8D9A8274A50AE"
+					item: { count: 16, id: "minecraft:glass_pane" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sol com peça de reposição"
+			tasks: [
+				{
+					id: "6F5D11E88CD54632"
+					item: { count: 1, id: "extended_industrialization:lv_solar_panel" }
+					type: "item"
+				}
+				{
+					id: "6EC242650071919C"
+					item: { count: 1, id: "extended_industrialization:lv_photovoltaic_cell" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Painel Solar de Célula"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["22373311769BD639"]
+			description: [
+				"Uma Tesla Coil transmite e qualquer número de receptores recebe. A tensão precisa ser igual: casco avançado de um lado, casco avançado do outro."
+				"Agache e clique na bobina com o calibrador; depois clique em cada receptor. Fora do alcance, nada chega."
+				"Existe um gasto fixo enquanto ela está ligada. Para uma máquina a dez blocos, um cabo é melhor."
+			]
+			icon: { id: "extended_industrialization:tesla_coil" }
+			id: "2D0F26A266F45DB2"
+			optional: true
+			rewards: [
+				{
+					id: "711EB7B3E29001AF"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "41290907E4CFDEE7"
+					item: { count: 4, id: "modern_industrialization:silver_wire" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Bobina e receptor Tesla"
+			tasks: [
+				{
+					id: "12ED2482E153FAD0"
+					item: { count: 1, id: "extended_industrialization:tesla_coil" }
+					type: "item"
+				}
+				{
+					id: "1D60BD5FC462D943"
+					item: { count: 1, id: "extended_industrialization:tesla_receiver" }
+					type: "item"
+				}
+				{
+					id: "24163FFD3E2F9800"
+					item: { count: 1, id: "extended_industrialization:tesla_calibrator" }
+					type: "item"
+				}
+			]
+			title: "Energia pelo Ar"
+			x: 2.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["22373311769BD639"]
+			description: [
+				"O Electric Beacon bebe poções e dá o efeito a quem estiver perto. O gasto é de 256 por tick para cada efeito, e a poção dura metade do tempo."
+				"O alcance depende das camadas de baixo: 30 blocos com uma, até 90 com quatro. Poção com dois efeitos gasta em dobro."
+				"Ligue a Brewery nele para não parar. Pressa e regeneração são as que mais ajudam em obra."
+			]
+			icon: { id: "extended_industrialization:electric_beacon" }
+			id: "6DF82F041D13B341"
+			optional: true
+			rewards: [
+				{
+					id: "249423C7B337DE5F"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "674AE47F873EE6A2"
+					item: { count: 4, id: "minecraft:glistering_melon_slice" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma poção para a base inteira"
+			tasks: [
+				{
+					id: "299E03A332E37580"
+					item: { count: 1, id: "extended_industrialization:electric_beacon" }
+					type: "item"
+				}
+			]
+			title: "Farol Elétrico"
+			x: 2.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["22373311769BD639"]
+			description: [
+				"O Machine Chainer junta máquinas e baús em linha reta como se fossem um só estoque. Você abastece o Chainer e ele distribui item, fluido e energia."
+				"A linha vai até 64 blocos. Se há um vão no meio, o relé preenche o espaço. A energia só passa para máquinas da mesma tensão."
+				"Ele brilha em paredes de máquinas iguais. Para duas ou três, um tubo com filtro é mais claro."
+			]
+			icon: { id: "extended_industrialization:machine_chainer" }
+			id: "6535F18860A0389B"
+			optional: true
+			rewards: [
+				{
+					id: "2364979465BBE1AA"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "1A9563B0BFBFDFFC"
+					item: { count: 2, id: "modern_industrialization:conveyor" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Machine Chainer"
+			tasks: [
+				{
+					id: "485C0F4CEF7BF947"
+					item: { count: 1, id: "extended_industrialization:machine_chainer" }
+					type: "item"
+				}
+			]
+			title: "Corrente de Máquinas"
+			x: 2.0d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"4200D5B841EDC6AD"
+				"22373311769BD639"
+			]
+			description: [
+				"O casco turbo é a base da torre de destilação, do trocador de calor e do pressurizador. Ele leva um circuito digital, duas baterias de sódio e um corpo próprio."
+				"As máquinas que o usam também pedem aço inox, que sai quente do forno e passa pelo Vacuum Freezer. Planeje essa volta antes do primeiro lote."
+				"Faça quatro. O jogo pede um para cada estrutura grande, e parar para refazer a linha é o que mais atrasa."
+			]
+			icon: { id: "modern_industrialization:turbo_machine_hull" }
+			id: "5BE3959A2C127B0D"
+			optional: true
+			rewards: [
+				{
+					id: "58652652DD9E99C1"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "1D88B594A56EA58E"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "A base das estruturas de alta tensão"
+			tasks: [
+				{
+					id: "55D7E248623847C7"
+					item: { count: 1, id: "modern_industrialization:turbo_machine_hull" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Casco Turbo"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5BE3959A2C127B0D"]
+			description: [
+				"O Pressurizer transforma água e vapor nas versões de alta pressão. Um milibalde desse vapor vale 8, contra 1 do comum."
+				"A turbina grande aceita os dois e passa de 16 mil por tick, mas não devolve a água. O trocador de calor recupera a água cara para outra volta."
+				"Isso conversa com o reator nuclear. Sem uma fonte de calor grande, fica só bonito."
+			]
+			icon: { id: "modern_industrialization:pressurizer" }
+			id: "1C6D56B9C1B170CC"
+			optional: true
+			rewards: [
+				{
+					id: "5AE3370C4B294145"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "2B80192D25F348E8"
+					item: { count: 2, id: "modern_industrialization:titanium_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Oito vezes mais energia por balde"
+			tasks: [
+				{
+					id: "76A7768D438230DB"
+					item: { count: 1, id: "modern_industrialization:pressurizer" }
+					type: "item"
+				}
+				{
+					id: "1EDC78A4757A1CA5"
+					item: { count: 1, id: "modern_industrialization:heat_exchanger" }
+					type: "item"
+				}
+			]
+			title: "Vapor de Alta Pressão"
+			x: 4.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["252364DE49D35655"]
+			description: [
+				"O reator de fusão entrega plasma de hélio, e esta turbina transforma o plasma em energia: cerca de um milhão por tick, com cem mil por milibalde."
+				"Ela pede bobinas supercondutoras e circuito quântico. Prepare cabo e armazenamento antes, ou a energia não tem para onde ir."
+				"É o maior gerador da linha. Se a base inteira gasta um décimo disso, use o projeto como troféu e não como necessidade."
+			]
+			icon: { id: "modern_industrialization:plasma_turbine" }
+			id: "7B9834204252F91D"
+			optional: true
+			rewards: [
+				{
+					id: "4904853EA2566D27"
+					xp: 160
+					type: "xp"
+				}
+				{
+					id: "4971CB21BA55F4E4"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "A saída da fusão"
+			tasks: [
+				{
+					id: "522D3C8F8B5A9B7E"
+					item: { count: 1, id: "modern_industrialization:plasma_turbine" }
+					type: "item"
+				}
+			]
+			title: "Turbina de Plasma"
+			x: 0.0d
+			y: 21.0d
+		}
+	]
+	subtitle: ["Tensões, montagem automática, química e grandes geradores"]
+	title: "Modern Industrialization: fábrica elétrica"
+}

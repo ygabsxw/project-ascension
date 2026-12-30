@@ -30,3 +30,11 @@ Combinar estruturas nativas de mods, conteúdo próprio modular e schematics de 
 
 ## Verificação
 Testar /place structure ou mecanismo real, gerar seeds distintas com limite de amostra, inspecionar visualmente terra/mar/ilha, reabrir mundo/servidor, testar mapas/locators e ausência de colisões graves. Verificar chunks novos; adição após worldgen não retrogera automaticamente. Recomendar mundo novo após congelar modlist de worldgen.
+
+## Fase 18 — documentos, identidade e petróleo
+- **Sem estrutura nova:** 49 estruturas e 174 templates, como na Fase 17. Schematics: 56 (8 novos).
+- **Refinaria e plataforma:** ganharam equipamento recuperável de TFMG e Diesel Generators.
+- **Documentos:** 119 tabelas de loot podem trazer livros escritos. `tools/structures_p12/loot_p18_docs.py` faz o sorteio.
+- **Identidade:** `tools/structures_p12/identity_p18.py` coloca placas e estandartes em ar livre junto às arcas, sem trocar parede, máquina ou arca. Regras e símbolos: `NARRATIVE.md`, seção 1.
+- **Schematics do jogador** não recebem placas nem estandartes.
+- **Mundos existentes:** só chunks novos mudam.

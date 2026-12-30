@@ -1,0 +1,495 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "legado_arquivo"
+	group: "222A9A0B6A2AAF6B"
+	icon: { id: "minecraft:writable_book" }
+	id: "4D00BE5F6DA83D63"
+	order_index: 0
+	quest_links: [
+		{
+			id: "49242918C3B060FB"
+			linked_quest: "70B0D4E1AE5ABE0A"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 11.1d
+		}
+		{
+			id: "294686AF81645370"
+			linked_quest: "25B62E2539C7E5F0"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 11.1d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"Cidades vazias, laboratórios em silêncio e máquinas desligadas. Os documentos espalhados por aí contam o que houve."
+				"A história é opcional e pode ser lida em qualquer ordem. Nada da campanha principal depende dela."
+				"Comece por qualquer investigação ao lado. Os códigos, como GEN-012, ligam livros, quests e terminais."
+			]
+			icon: { id: "minecraft:writable_book" }
+			id: "556C1DA5D9B76A26"
+			optional: true
+			rewards: [
+				{
+					id: "6E86631BCCE12C43"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Quem viveu aqui antes"
+			tasks: [
+				{
+					id: "243182EF4677B588"
+					title: "[Confirmação manual] Entendi que a campanha é opcional e pode ser lida fora de ordem."
+					type: "checkmark"
+				}
+			]
+			title: "O legado perdido"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["556C1DA5D9B76A26"]
+			description: [
+				"Os documentos citam lugares pelo nome usado na Explorer's Compass, como abandoned_data_center. Abra a bússola, digite parte do nome e escolha."
+				"A busca só enxerga a dimensão em que você está. Pista da Lua se procura na Lua."
+				"Se a distância for grande demais, siga outra pista: toda investigação tem mais de uma entrada."
+			]
+			icon: { id: "explorerscompass:explorerscompass" }
+			id: "609BB55ADAC6C751"
+			optional: true
+			rewards: [
+				{
+					id: "73D0C339D8103E30"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "1738BF55E734D83C"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Do código ao lugar"
+			tasks: [
+				{
+					id: "75F0A7BFA27B5859"
+					item: { count: 1, id: "explorerscompass:explorerscompass" }
+					type: "item"
+				}
+			]
+			title: "Seguir uma pista"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["609BB55ADAC6C751"]
+			description: [
+				"Arcas de arquivo, controle e direção têm mais chance de guardar documentos. Com o Lootr, cada jogador abre a própria versão da arca."
+				"Um mesmo documento aparece em pelo menos dois lugares diferentes. Não achou aqui? Tente outro da mesma organização."
+				"Leve um baú para casa: a coleção fica melhor junta."
+			]
+			icon: { id: "minecraft:writable_book" }
+			id: "1B19015814F1166A"
+			optional: true
+			rewards: [
+				{
+					id: "6C63C998EC2BF417"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cada jogador sorteia o seu"
+			tasks: [
+				{
+					id: "11EBCD0750721CFA"
+					title: "[Confirmação manual] Abri uma arca de arquivo ou sala de controle em uma instalação."
+					type: "checkmark"
+				}
+			]
+			title: "Livros nas arcas"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["556C1DA5D9B76A26"]
+			description: [
+				"Coloque um computador do CC: Tweaked, clique nele e digite legado. O programa já vem no pacote e não usa rede."
+				"Digite legado arquivo GEN-012 para ler um documento pelo código. Assim ninguém fica preso por um livro perdido."
+				"A parte de telemetria avisa na tela o que é simulação da história e o que é dado real do seu computador."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "7836B733ADBA0555"
+			optional: true
+			rewards: [
+				{
+					id: "2C143A455AC370C6"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "5A720C326F015E05"
+					item: { count: 2, id: "computercraft:disk" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "O comando legado"
+			tasks: [
+				{
+					id: "20B1AB041D92E7F4"
+					item: { count: 1, id: "computercraft:computer_normal" }
+					type: "item"
+				}
+				{
+					id: "38A95BB56A9BA0A5"
+					title: "[Confirmação manual] Abri o programa legado em um computador."
+					type: "checkmark"
+				}
+			]
+			title: "Terminal local"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["556C1DA5D9B76A26"]
+			description: [
+				"A primeira pista de cada organização pode ser copiada: ponha um livro com pena no cortador de pedra e escolha o título."
+				"As outras pistas continuam no mundo e no terminal. A cópia existe para você sempre ter por onde começar."
+				"A cópia conta nas quests do mesmo jeito que o original."
+			]
+			icon: { id: "minecraft:writable_book" }
+			id: "515DFF5A18566D19"
+			optional: true
+			rewards: [
+				{
+					id: "4245116C9A748D7A"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Livro e pena no cortador de pedra"
+			tasks: [
+				{
+					id: "67DA10767E9E6FF6"
+					item: { count: 1, id: "minecraft:writable_book" }
+					type: "item"
+				}
+				{
+					id: "582C14AC0BFAAD19"
+					item: { count: 1, id: "minecraft:stonecutter" }
+					type: "item"
+				}
+			]
+			title: "Segunda via"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"1B19015814F1166A"
+				"515DFF5A18566D19"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Monte um canto de leitura: atril para o livro da vez e estantes entalhadas para o resto. A estante entalhada aceita livros escritos."
+				"Um comparador ao lado da estante lê o último espaço usado. Dá para acender uma luz quando um livro sai do lugar."
+				"Em equipe, deixe a sala aberta aos aliados no FTB Chunks."
+			]
+			icon: { id: "minecraft:lectern" }
+			id: "671B0F5C989558E2"
+			optional: true
+			rewards: [
+				{
+					id: "1B982CED25D5E7C6"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "3FCAF9B487122CF4"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Guarde o que encontrar"
+			tasks: [
+				{
+					id: "263BE926E2A3ECF1"
+					item: { count: 1, id: "minecraft:lectern" }
+					type: "item"
+				}
+				{
+					id: "451C006AC89E33C5"
+					item: { count: 1, id: "minecraft:chiseled_bookshelf" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Sala de arquivo"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["556C1DA5D9B76A26"]
+			description: [
+				"IND: Industries, fábricas e trens. HEL: Helios, energia. ABY: Abyssal, fundo do mar. GEN: Genesis, genética."
+				"ATL: Atlas, aviação e espaço. NEX: Nexus, redes. AET: Aether, magia e história. ASC: Directorate, coordenação."
+				"As três primeiras letras do código dizem quem escreveu. Quem escreveu sabia só a sua parte."
+			]
+			icon: { id: "minecraft:writable_book" }
+			id: "735EFFB08C0B599C"
+			optional: true
+			rewards: [
+				{
+					id: "349DAE47A09FE71D"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Quem é quem"
+			tasks: [
+				{
+					id: "408F327227003D3C"
+					title: "[Confirmação manual] Sei reconhecer a organização pelo código do documento."
+					type: "checkmark"
+				}
+			]
+			title: "Oito organizações"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7836B733ADBA0555"]
+			description: [
+				"Não achou os livros? Leia no computador, nesta ordem: IND-004, IND-009, IND-023, IND-038 e IND-061. O comando é legado arquivo seguido do código."
+				"O texto é o mesmo dos livros. O que muda é o passeio: as fábricas e a mina têm peças que ainda servem."
+			]
+			icon: { id: "minecraft:writable_book" }
+			id: "6FEB2E5DDA08FC2D"
+			optional: true
+			rewards: [
+				{
+					id: "49828D6A4AA4B5EC"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Outra entrada · Industries"
+			tasks: [
+				{
+					id: "16082C2E8C4F6331"
+					title: "[Confirmação manual] Li no terminal os documentos desta investigação."
+					type: "checkmark"
+				}
+			]
+			title: "Só pelo terminal"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["735EFFB08C0B599C"]
+			description: [
+				"Um aviso colado no quadro de turnos de uma fábrica. Pede para esvaziar as máquinas e deixar tudo no lugar."
+				"Procure em fábricas, vilas operárias, estações de carga e complexos de pesquisa. Também dá para copiar."
+				"Repare nas máquinas que você já recuperou: alguma tinha material dentro?"
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "6E4CDEFD17A65EA2"
+			optional: true
+			rewards: [
+				{
+					id: "12D1E81101A00D34"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "4F890783863BD0AD"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Industries · IND-004"
+			tasks: [
+				{
+					id: "4818ED9861B777B8"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "IND-004" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Aviso aos turnos"
+					type: "item"
+				}
+			]
+			title: "Aviso aos turnos"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6E4CDEFD17A65EA2"
+				"17B25637CC0D1071"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Um registro de rota de trem com um detalhe fora do comum. O papel costuma estar em cabines, depósitos e no porto."
+				"O texto também ensina onde pôr os sinais: entre os trechos, para um trem parado não travar a estação."
+				"O destino da carga é a próxima pergunta. Compare com o que a Helios escreveu."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "161FB277F76CD695"
+			optional: true
+			rewards: [
+				{
+					id: "4FEE5865B64F079F"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Industries · IND-009"
+			tasks: [
+				{
+					id: "1E973ACFF2AAD82E"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "IND-009" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Rota de carga 9"
+					type: "item"
+				}
+			]
+			title: "Carga sem nota"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6E4CDEFD17A65EA2"
+				"74BFFB22A99467D1"
+				"59970B73A9A44A74"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O turno da refinaria achou um número que não devia existir e recebeu ordem de não anotar outra vez."
+				"Está em salas de controle de refinarias e plataformas de petróleo. A nota sobre saída cheia vale para a sua torre também."
+				"Guarde este código. Outra organização fez a mesma conta por outro caminho."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "126A861959B46CBA"
+			optional: true
+			rewards: [
+				{
+					id: "4730CA822F74A24C"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Industries · IND-023"
+			tasks: [
+				{
+					id: "468084C0745E0437"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "IND-023" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Relatório da refinaria"
+					type: "item"
+				}
+			]
+			title: "Rendimento acima do teto"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"6E4CDEFD17A65EA2"
+				"6E2343CBB1D72D66"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Um chefe de frente descreve um veio estranho no fundo da mina e quem comprou tudo que saiu dali."
+				"As minas profundas ficam em serras e picos rochosos. Leve luz, comida e um caminho de volta marcado."
+				"Draconium natural aparece no End e, em menor quantidade, perto do fundo do mundo e no Nether."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "523D785FDEE0D82B"
+			optional: true
+			rewards: [
+				{
+					id: "32B4353F858463BF"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Industries · IND-038"
+			tasks: [
+				{
+					id: "28DD4C1C08C17A82"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "IND-038" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Mina profunda, frente 7"
+					type: "item"
+				}
+			]
+			title: "Frente 7"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"161FB277F76CD695"
+				"126A861959B46CBA"
+				"523D785FDEE0D82B"
+				"6FEB2E5DDA08FC2D"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O último bilhete da Industries é curto e guarda uma palavra. Anote a palavra e o código."
+				"Está em complexos subterrâneos, na mina e na fábrica de automóveis. O terminal também abre o texto."
+				"Cada organização tem um documento com o número 061. Junte os sete antes de tentar a frase."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "46BCCE82A545D784"
+			optional: true
+			rewards: [
+				{
+					id: "1C9A74453DF6B8BA"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2C1E3318180969B6"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Industries · IND-061"
+			tasks: [
+				{
+					id: "74BFF93883C6B124"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "IND-061" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Bilhete no quadro de luz"
+					type: "item"
+				}
+			]
+			title: "Bilhete no quadro de luz"
+			x: 8.0d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Como investigar, terminais e a primeira organização"]
+	title: "O Legado · Arquivo e Industries"
+}

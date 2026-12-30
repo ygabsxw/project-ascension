@@ -10,9 +10,9 @@
 	quests: [
 		{
 			description: [
-				"Objetivo: construir um Kinetic Dynamo (immersiveengineering:dynamo) e bobinas de baixa tensão (immersiveengineering:coil_lv)."
-				"Como montar: conecte até 3 Water Wheels do IE na face frontal do Dynamo e puxe energia usando LV Wire Connectors + LV Wire Coils. Também entra na Rota B do Núcleo Elétrico (Era III)!"
-				"Dica: o Engineer's Manual (livro interno do IE) mostra a montagem em camadas de todos os multiblocos (Coke Oven, Blast Furnace, Crusher, Metal Press)."
+				"A Water Wheel gira com água corrente e passa a rotação para um Kinetic Dynamo encostado nela. É a forma mais barata de ter energia dia e noite no Immersive Engineering."
+				"O fio não encosta na máquina. Ponha um LV Wire Connector no dínamo e outro no consumidor, depois clique nos dois com a bobina de baixa tensão na mão. Se o fio não prender, a distância passou do limite."
+				"Fio sem isolamento dá choque em quem encosta. Passe por cima da altura da cabeça ou use a bobina isolada. O Engineer’s Manual mostra a montagem em camadas de todas as estruturas do mod."
 			]
 			id: "6F179AE8F1EE0535"
 			rewards: [
@@ -28,11 +28,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Geração limpa com rodas d'água e postes de alta tensão"
+			subtitle: "Immersive Engineering: energia sem combustível"
 			tasks: [
 				{
 					id: "73B7FF5F8B94AAD0"
-					item: { count: 1, id: "immersiveengineering:dynamo" }
+					item: { count: 1, id: "immersiveengineering:watermill" }
 					type: "item"
 				}
 				{
@@ -41,15 +41,15 @@
 					type: "item"
 				}
 			]
-			title: "Immersive Engineering · Dínamo e Fiação"
+			title: "Roda d'Água e Fios de Baixa Tensão"
 			x: 0.0d
-			y: -1.5d
+			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: montar o sistema de fabricação do Powah — Energizing Orb (powah:energizing_orb) e pelo menos um Energizing Rod (powah:energizing_rod_basic)."
-				"Como funciona: posicione o Energizing Rod num raio de 4 blocos apontado para o Orb e alimente o Rod com FE. Coloque os ingredientes dentro do Orb (ex.: ferro + ouro → Energized Steel) para avançar pelos tiers Starter → Basic → Hardened → Blazing → Niotic → Spirited → Nitro!"
-				"Dica: o Thermo Generator colocado sobre lava (ou Blazing Crystal Block) com água bombeada gera energia passiva 24h sem consumir combustível."
+				"O Energizing Orb transforma itens usando energia. Os Energizing Rods apontam para ele e entregam a carga; eles funcionam em uma área de 9×9 em volta do Orb e precisam receber FE."
+				"Exemplo: um lingote de ferro e um de ouro viram dois Energized Steel. Com uma blaze rod sai o Blazing Crystal, e com um diamante sai o Niotic Crystal, que gasta 300.000 FE."
+				"Se nada acontece, confira se o rod está com carga e se a receita está completa dentro do Orb. Um rod de nível maior não muda a receita, só termina antes."
 			]
 			id: "15AC288C9B033C93"
 			rewards: [
@@ -65,7 +65,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Do Furnator ao Thermo Generator passivo"
+			subtitle: "Powah: ligas feitas com um raio de energia"
 			tasks: [
 				{
 					id: "2C808D0CD61F2EB6"
@@ -78,16 +78,16 @@
 					type: "item"
 				}
 			]
-			title: "Powah · Geradores Compactos e Energizing Orb"
+			title: "Energizing Orb"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["15AC288C9B033C93"]
 			description: [
-				"Objetivo: fabricar um Ender Cell (powah:ender_cell_basic) e produzir Niotic Crystal (powah:crystal_niotic)."
-				"Como usar o Ender Cell: clique com o botão direito, insira uma Energy Cell do Powah dentro de um canal para aumentar a capacidade da rede sem fio, e conecte outros Ender Cells ou Ender Gates no mesmo canal em qualquer dimensão!"
-				"Progressão: Niotic Crystal entra na Rota B do Controlador Aeroespacial (Era VI) e Spirited Crystal entra na Rota Lunar do Farol Orbital (Era VII)."
+				"A Ender Cell guarda a energia em um canal do dono, não no bloco. Coloque outra Ender Cell ou um Ender Gate no mesmo canal e a energia aparece lá, inclusive em outra dimensão."
+				"A capacidade do canal cresce quando você insere uma Energy Cell do Powah na tela da Ender Cell. Sem isso o canal fica pequeno e parece defeito."
+				"O Niotic Crystal entra em uma das rotas do Controlador Aeroespacial. Guarde dois antes de gastar tudo em geradores."
 			]
 			id: "2F419CC4B98DAF18"
 			rewards: [
@@ -98,7 +98,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Transporte FE sem fios entre bases e planetas"
+			subtitle: "Energia sem fio pelo mesmo canal"
 			tasks: [
 				{
 					id: "5ACA100CC75EF011"
@@ -112,15 +112,16 @@
 					type: "item"
 				}
 			]
-			title: "Powah · Ender Cell e Cristais Niotic/Spirited"
-			x: 3.0d
+			title: "Ender Cell e Niotic Crystal"
+			x: 2.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["2F419CC4B98DAF18"]
 			description: [
-				"Objetivo: fabricar blocos de Reactor (powah:reactor_starter ou tier superior)."
-				"Como montar: basta colocar 36 blocos no inventário e clicar no chão — o reator se monta automaticamente! Alimente com Uraninite (obrigatório), além de carvão, redstone, água e gelo seco/gelo para multiplicar a eficiência."
+				"O reator do Powah usa 36 blocos do mesmo nível. Com todos no inventário, clique no chão: ele se monta sozinho em uma área de 3×3 com 4 de altura."
+				"Uraninite é o combustível. Carvão e redstone aumentam o rendimento, e um refrigerante sólido, como gelo seco, segura a temperatura."
+				"No modo automático ele para quando a bateria enche e volta quando ela cai abaixo de 70%. Assim você não gasta uraninite à toa. Ele não solta radiação."
 			]
 			id: "18F5EFD36B9F7366"
 			optional: true
@@ -132,7 +133,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "36 blocos que se montam sozinhos em um cubo 3x4x3"
+			subtitle: "36 blocos que se montam sozinhos"
 			tasks: [
 				{
 					id: "1AFC08979CAB201A"
@@ -142,15 +143,14 @@
 				}
 			]
 			title: "Reator Compacto do Powah"
-			x: 6.0d
+			x: 4.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["6F179AE8F1EE0535"]
 			description: [
-				"Objetivo: fabricar Basic Reactor Controller (bigreactors:basic_reactorcontroller), Basic Reactor Casing e Fuel Rods."
-				"Como montar o multibloco (mínimo 3x3x3): moldura externa de Reactor Casing, 1 Controller, 1 Access Port (entra Urânio/Yellorium, sai Cyanite), 1 Power Tap (saída FE) e no miolo colunas de Fuel Rods encimadas por Control Rods no teto."
-				"Dica: preencha o espaço interno ao redor das hastes com refrigerante (água, blocos de diamante ou ferro) e use Control Rods para ajustar a potência. Também entra na Rota B da Era VI!"
+				"O reator é uma caixa fechada de 3×3×3 ou maior. As arestas são de Reactor Casing; nas faces entram o Controller, uma porta de combustível e o Power Tap, que entrega FE."
+				"Dentro, cada coluna de Fuel Rod vai do chão ao teto e termina em um Control Rod na tampa. O espaço em volta recebe um material que conduz calor; blocos melhores rendem mais."
+				"O combustível é urânio ou yellorium e o resíduo é cyanite, retirado também por uma porta. Se o Controller não acende, falta uma peça na moldura: clique nele para ler o motivo."
 			]
 			id: "4FFB3C0CCB373840"
 			rewards: [
@@ -166,11 +166,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Alta geração de FE sem explosões nem radiação"
+			subtitle: "Caixa, hastes e uma saída de energia"
 			tasks: [
 				{
 					id: "18E34B2BAB360E95"
-					item: { count: 1, id: "bigreactors:basic_reactorcontroller" }
+					item: { count: 1, id: "bigreactors:basic_reactorpowertapfe_passive" }
 					type: "item"
 				}
 				{
@@ -186,15 +186,16 @@
 					type: "item"
 				}
 			]
-			title: "Extreme Reactors · Reator Seguro e Escalável"
-			x: 3.0d
-			y: -1.5d
+			title: "Reator do Extreme Reactors"
+			x: 0.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["4FFB3C0CCB373840"]
 			description: [
-				"Objetivo: evoluir seu reator para modo ativo (vapor) acoplado a uma Basic Turbine (bigreactors:basic_turbinecontroller)."
-				"Por quê: uma turbina bem ajustada com bobinas de ouro, enderium ou ludicrite extrai muito mais FE por lingote de urânio do que um reator passivo."
+				"Um reator com portas de fluido trabalha em modo ativo: em vez de energia ele entrega vapor. A turbina recebe esse vapor, gira o rotor e devolve água para o reator."
+				"O que decide o rendimento é a bobina em volta do eixo. Metal melhor segura mais energia em menos giros; pouca bobina deixa a turbina rápida demais e fraca."
+				"Comece com uma turbina pequena e compare com o reator passivo na mesma taxa de combustível. Só aumente depois de fechar o circuito de água sem falta."
 			]
 			id: "145CACE9C8DA716D"
 			optional: true
@@ -206,7 +207,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Transforme vapor do reator em dezenas de milhares de FE/t"
+			subtitle: "Vapor do reator em rotação"
 			tasks: [
 				{
 					id: "7FE61FDC3A35E5C2"
@@ -214,9 +215,9 @@
 					type: "item"
 				}
 			]
-			title: "Extreme Reactors · Turbina a Vapor"
-			x: 6.0d
-			y: -1.5d
+			title: "Turbina do Extreme Reactors"
+			x: 2.0d
+			y: 3.0d
 		}
 	]
 	subtitle: ["Geração elétrica escalável da Era III à Era VI sem risco de radiação"]

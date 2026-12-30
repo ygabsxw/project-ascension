@@ -1,0 +1,422 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "legado_helios"
+	group: "222A9A0B6A2AAF6B"
+	icon: { id: "minecraft:redstone_lamp" }
+	id: "46BC04C9B594E137"
+	order_index: 3
+	quest_links: [
+		{
+			id: "6FE2278CC613C23C"
+			linked_quest: "6F179AE8F1EE0535"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 6.6d
+		}
+		{
+			id: "162AD52498786D2D"
+			linked_quest: "486540D68F3BC4C1"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 6.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"A Helios abastecia tudo. Seus engenheiros deixaram procedimentos bons e uma dúvida sem resposta."
+				"Entre pela usina, pela barragem ou por qualquer documento de sala de controle."
+				"Os reatores abandonados estão incompletos e sem combustível. Mesmo assim, leia antes de remontar."
+			]
+			icon: { id: "minecraft:redstone_lamp" }
+			id: "3EA7D5C6290FC1A6"
+			optional: true
+			rewards: [
+				{
+					id: "1FDF5E134FB765A0"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Investigação Helios"
+			tasks: [
+				{
+					id: "42968D69670584E3"
+					title: "[Confirmação manual] Escolhi por onde começar a investigação Helios."
+					type: "checkmark"
+				}
+			]
+			title: "Contas de energia"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3EA7D5C6290FC1A6"]
+			description: [
+				"Sem usina ou rio no caminho, abra no computador: HEL-011, HEL-017, HEL-026, HEL-033, HEL-044 e HEL-061."
+				"Anote os números enquanto lê. A graça desta investigação é comparar medidas de gente que não se conhecia."
+			]
+			icon: { id: "minecraft:redstone_lamp" }
+			id: "6BE5912A84B6FBE6"
+			optional: true
+			rewards: [
+				{
+					id: "1E3172CE3D93A2E3"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Outra entrada · Helios"
+			tasks: [
+				{
+					id: "5EAA2D069FD736F5"
+					title: "[Confirmação manual] Li no terminal os documentos desta investigação."
+					type: "checkmark"
+				}
+			]
+			title: "Arquivo da subestação"
+			x: 2.0d
+			y: -2.25d
+		}
+		{
+			dependencies: ["3EA7D5C6290FC1A6"]
+			description: [
+				"Um roteiro de partida que serve para o seu reator de fissão do Mekanism: queima baixa, água sobrando e SCRAM testado."
+				"Está em salas de controle de usinas, subestações e barragens. Pode ser copiado."
+				"O rejeito é o detalhe que mais derruba reator. Planeje os barris antes do primeiro combustível."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "582CE27E5E7AB7D7"
+			optional: true
+			rewards: [
+				{
+					id: "56E83FBC51B51722"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "HEL-011"
+			tasks: [
+				{
+					id: "49935CF9A19DAEA7"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "HEL-011" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Procedimento de partida"
+					type: "item"
+				}
+			]
+			title: "Procedimento de partida"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"582CE27E5E7AB7D7"
+				"39F30E6230BB7FD1"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Leve um contador Geiger e um dosímetro às ruínas nucleares e, principalmente, à sua usina."
+				"O Geiger mede o lugar. O dosímetro mede quanto você já recebeu. Com traje completo, a dose cai muito."
+				"A usina abandonada é cenário: não vaza. A sua pode vazar."
+			]
+			icon: { id: "mekanism:geiger_counter" }
+			id: "55DB2F74800894CA"
+			optional: true
+			rewards: [
+				{
+					id: "592218B0ED09511F"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Segurança radiológica"
+			tasks: [
+				{
+					id: "74771C5E654F37C9"
+					item: { count: 1, id: "mekanism:geiger_counter" }
+					type: "item"
+				}
+				{
+					id: "6213CB5F89DEA6E9"
+					item: { count: 1, id: "mekanism:dosimeter" }
+					type: "item"
+				}
+			]
+			title: "Medir antes de tocar"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"582CE27E5E7AB7D7"
+				"126A861959B46CBA"
+				"1C424548680C0783"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Um engenheiro refez a conta oito vezes e ainda assim achou energia demais."
+				"Procure na administração da usina, no centro de dados e no despacho do complexo subterrâneo."
+				"A refinaria da Industries registrou a mesma estranheza. Duas medidas independentes valem mais que uma."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "389A116A5EF9A9E5"
+			optional: true
+			rewards: [
+				{
+					id: "2F6568BC56A606A8"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "HEL-017"
+			tasks: [
+				{
+					id: "15DC4FC4726865C0"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "HEL-017" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Memorando 17"
+					type: "item"
+				}
+			]
+			title: "Memorando 17"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"582CE27E5E7AB7D7"
+				"1B7A7A2F1EFBEE54"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O operador da barragem viu uma turbina girar sem água. E ouviu alguma coisa."
+				"A barragem fica em rios. A pista também aparece no complexo de pesquisa de superfície."
+				"Guarde a palavra que os visitantes usaram. O fundo do mar tem a outra metade."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "1FF7993F892FAE47"
+			optional: true
+			rewards: [
+				{
+					id: "1824F52FE69197FA"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "HEL-026"
+			tasks: [
+				{
+					id: "412C16E105913D2C"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "HEL-026" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Barragem: turno da noite"
+					type: "item"
+				}
+			]
+			title: "Turno da noite"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"389A116A5EF9A9E5"
+				"523D785FDEE0D82B"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A ficha técnica de uma máquina que funcionava bem demais, com uma nota de rodapé que ninguém quis ler."
+				"Está no núcleo da usina, na sala de energia do complexo subterrâneo e no observatório de Mercúrio."
+				"O aviso vale para o Draconic Reactor: o campo de contenção consome energia. Sem ele, não há segunda chance."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "79BEAC3C6E6D018C"
+			optional: true
+			rewards: [
+				{
+					id: "6DD58AB8158FC62C"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "HEL-033"
+			tasks: [
+				{
+					id: "612582DB8CC486FF"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "HEL-033" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Conversor D: ficha técnica"
+					type: "item"
+				}
+			]
+			title: "Conversor D"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"389A116A5EF9A9E5"
+				"1FF7993F892FAE47"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Ponha lado a lado o relatório da refinaria, o memorando 17 e a medição da base abissal."
+				"Repare nas datas e em qual número sobe quando o outro desce. As três equipes nunca se falaram."
+				"No terminal, a telemetria histórica mostra os mesmos valores em tabela. Ela avisa que é simulação."
+			]
+			icon: { id: "minecraft:redstone_lamp" }
+			id: "1E38A20EF3323899"
+			optional: true
+			rewards: [
+				{
+					id: "42DDA473513D0FF1"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Compare os registros"
+			tasks: [
+				{
+					id: "4FEC3B23B75B5748"
+					title: "[Confirmação manual] Comparei os registros de duas organizações."
+					type: "checkmark"
+				}
+			]
+			title: "Duas contas, um número"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"79BEAC3C6E6D018C"
+				"1E38A20EF3323899"
+				"6BE5912A84B6FBE6"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Um reator por dia, do mais novo para o mais velho. A ordem foi assinada por quem tinha sido afastado."
+				"Está na administração e na oficina da usina, na subestação da cidade e na barragem."
+				"Use a mesma lógica em casa: antes de sair por muito tempo, pare primeiro o que não para sozinho."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "6FC31B4858D31EC4"
+			optional: true
+			rewards: [
+				{
+					id: "26375391F1AB8DE4"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "HEL-044"
+			tasks: [
+				{
+					id: "45FBE80A4992AB23"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "HEL-044" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Ordem de desligamento"
+					type: "item"
+				}
+			]
+			title: "Ordem de desligamento"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6FC31B4858D31EC4"
+				"6BE5912A84B6FBE6"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Uma etiqueta amarrada na última alavanca, com a palavra da Helios."
+				"Procure em salas de controle da usina e da barragem, nas turbinas do complexo subterrâneo e no cofre da cidade."
+				"A etiqueta aponta para a organização seguinte."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "385EA2385143BAD4"
+			optional: true
+			rewards: [
+				{
+					id: "64FFEB14CFBB2581"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "HEL-061"
+			tasks: [
+				{
+					id: "107C8018806F17C0"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "HEL-061" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Etiqueta do último disjuntor"
+					type: "item"
+				}
+			]
+			title: "Etiqueta do último disjuntor"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"582CE27E5E7AB7D7"
+				"55DB2F74800894CA"
+			]
+			description: [
+				"Instale na sua usina um corte geral que uma pessoa cansada consiga usar: uma alavanca, um lugar, um aviso ao lado."
+				"No Mekanism, o adaptador lógico recebe o sinal. Em Extreme Reactors, a porta de redstone faz o papel."
+				"Teste com carga e confira se a base continua de pé com a reserva."
+			]
+			icon: { id: "minecraft:lever" }
+			id: "11FD6DEF9C6FA424"
+			optional: true
+			rewards: [
+				{
+					id: "54A385C794EDA815"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "338A95B90322D9C5"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aplicação da investigação"
+			tasks: [
+				{
+					id: "1FB23D02CECEDB4A"
+					item: { count: 1, id: "minecraft:lever" }
+					type: "item"
+				}
+				{
+					id: "7C34C06C20327265"
+					title: "[Confirmação manual] Testei o corte geral da minha usina com a reserva ligada."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: desligar com segurança"
+			x: 6.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["Usinas, barragens e uma conta que não fecha"]
+	title: "O Legado · Helios"
+}

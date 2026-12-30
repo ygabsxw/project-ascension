@@ -1,0 +1,628 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_combate_equipamentos"
+	group: "4810E88036EA4D54"
+	icon: { id: "apothic_enchanting:hellshelf" }
+	id: "6E03E54CC9F18A96"
+	order_index: 9
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Artefatos aparecem em baús, em areia suspeita e às vezes no corpo de um zumbi ou esqueleto. Nenhum tem receita."
+				"Vista pelo menu de acessórios. Cada um muda uma coisa só: pulo duplo, corrida, visão noturna, imã de itens."
+				"Teste antes de guardar. O efeito mais útil costuma ser o que você não esperava."
+			]
+			icon: { id: "artifacts:cloud_in_a_bottle" }
+			id: "4EF790542C3C492C"
+			optional: true
+			rewards: [
+				{
+					id: "4E7B07360EBEBC74"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "67FEEF2BA29263CF"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Artifacts: não se fabrica, se encontra"
+			tasks: [
+				{
+					id: "29C5BB3A4FA039A0"
+					advancement: "artifacts:amateur_archaeologist"
+					criterion: ""
+					title: "Encontre um artefato"
+					type: "advancement"
+				}
+			]
+			title: "Um achado estranho"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4EF790542C3C492C"]
+			description: [
+				"Acampamentos subterrâneos às vezes têm um Mimic no lugar do baú. Bata uma vez antes de abrir."
+				"Ele salta e acerta forte, mas é lento para virar. Lute com espaço em volta."
+				"Um Mimic derrotado sempre compensa o susto: ele carrega um artefato."
+			]
+			icon: { id: "minecraft:chest" }
+			id: "23BF6E6808359691"
+			optional: true
+			rewards: [
+				{
+					id: "609D846BCDEAC6C4"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "6B5952CCBC22CA75"
+					item: { count: 4, id: "minecraft:chest" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mimic no acampamento"
+			tasks: [
+				{
+					id: "1208B953693BBFAB"
+					advancement: "artifacts:chest_slayer"
+					criterion: ""
+					title: "Derrote um Mimic"
+					type: "advancement"
+				}
+			]
+			title: "O baú que morde"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4EF790542C3C492C"]
+			description: [
+				"Relíquias também são achadas. Passe o mouse sobre uma e aperte a tecla de pesquisa para abrir a tela dela."
+				"Lá você conclui a pesquisa de cada habilidade e vê como ela ganha experiência. Usar a relíquia do jeito certo faz o nível subir."
+				"Experiência comum serve para sortear de novo os números de uma habilidade."
+			]
+			icon: { id: "relics:springy_boot" }
+			id: "6E63498DA4BFFBA3"
+			optional: true
+			rewards: [
+				{
+					id: "78D4605DA70C3B8E"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "39A1A27B90442DA8"
+					item: { count: 8, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Relics: pesquise antes de usar"
+			tasks: [
+				{
+					id: "284066A3F874388F"
+					title: "[Confirmação manual] Encontrei uma relíquia e concluí a pesquisa de uma habilidade."
+					type: "checkmark"
+				}
+			]
+			title: "Relíquias que aprendem"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E63498DA4BFFBA3"]
+			description: [
+				"Enquanto você usa o Experience Disperser, uma parte da experiência que uma relíquia ganha vai para todas as outras equipadas."
+				"Ele acelera um conjunto inteiro. Coloque-o assim que encontrar, mesmo fraco."
+				"Quebrar uma relíquia repetida dá pontos de classe para a que você mantém."
+			]
+			icon: { id: "relics:experience_disperser" }
+			id: "2495EAFA3399F986"
+			optional: true
+			rewards: [
+				{
+					id: "77E214389C83D620"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "1978590CCA92D0F6"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Experience Disperser"
+			tasks: [
+				{
+					id: "498614A768908DD0"
+					item: { count: 1, id: "relics:experience_disperser" }
+					type: "item"
+				}
+			]
+			title: "Uma relíquia ensina a outra"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E63498DA4BFFBA3"]
+			description: [
+				"A Astral Satchel abre um espaço próprio. Você entra, larga itens no chão e eles ficam guardados lá."
+				"Em classe mais alta ela ganha uma janela comum de inventário e pode salvar você de um golpe fatal dentro do espaço."
+				"Não deixe nela o que precisa na hora do aperto. Entrar leva tempo."
+			]
+			icon: { id: "relics:astral_satchel" }
+			id: "6D7D8210C95383F1"
+			optional: true
+			rewards: [
+				{
+					id: "6C0D8F1D2816D22E"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "6D812F8F02644210"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Astral Satchel"
+			tasks: [
+				{
+					id: "2CC28E8CA31ECBBC"
+					item: { count: 1, id: "relics:astral_satchel" }
+					type: "item"
+				}
+			]
+			title: "Céu dentro da bolsa"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"A mesa de encantamento mostra três medidas. Eterna é o nível máximo, Quanta é a variação do sorteio e Arcana aumenta a chance de encantamentos raros."
+				"Cada estante muda esses números. A descrição dela mostra quanto."
+				"Com estantes comuns você chega ao nível 30. Para passar disso, você precisa de estantes melhores e de um World Tier mais alto."
+			]
+			icon: { id: "minecraft:enchanting_table" }
+			id: "29918987EA898E86"
+			optional: true
+			rewards: [
+				{
+					id: "534ABA3F2D43DF42"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "1B3B45F853E19B20"
+					item: { count: 16, id: "minecraft:lapis_lazuli" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Eterna, Quanta e Arcana"
+			tasks: [
+				{
+					id: "351E716BA5686FE0"
+					advancement: "apothic_enchanting:30ench"
+					criterion: ""
+					title: "Encante no nível 30"
+					type: "advancement"
+				}
+			]
+			title: "Três números na mesa"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["29918987EA898E86"]
+			description: [
+				"A Hellshelf leva tijolos do Nether, varas de blaze, uma estante e uma poção. A Seashelf usa prismarinho e baiacu."
+				"O tipo da poção importa, então confira no JEI antes de preparar."
+				"Misture as duas famílias. Só uma delas desequilibra os três números."
+			]
+			icon: { id: "apothic_enchanting:hellshelf" }
+			id: "3B38F1765BCFBC18"
+			optional: true
+			rewards: [
+				{
+					id: "7AB74A977F611173"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "287FFD623966A6A8"
+					item: { count: 16, id: "minecraft:book" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Hellshelf e Seashelf"
+			tasks: [
+				{
+					id: "611777FB246931BE"
+					item: { count: 1, id: "apothic_enchanting:hellshelf" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "11E8B18E3C5AAF81"
+					item: { count: 1, id: "apothic_enchanting:seashelf" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Estantes do Nether e do mar"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"3B38F1765BCFBC18"
+				"34E2D6051828D8AA"
+			]
+			description: [
+				"Coloque uma Hellshelf na mesa como se fosse uma espada. Com Eterna 45 e Quanta 30, o encantamento a transforma em Infused Hellshelf."
+				"A infusão só aparece quando os números batem com a receita. Ajuste trocando estantes, uma por vez."
+				"O World Tier limita a Eterna: 30 no Haven e 45 no Frontier. Ative o Frontier antes de tentar."
+			]
+			icon: { id: "apothic_enchanting:infused_hellshelf" }
+			id: "65BA5EE91DB0D487"
+			optional: true
+			rewards: [
+				{
+					id: "69B69918A4EC4C11"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "172120EFA05DF05E"
+					item: { count: 16, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "A estante vira o item encantado"
+			tasks: [
+				{
+					id: "2CFEE7D63F39240D"
+					item: { count: 1, id: "apothic_enchanting:infused_hellshelf" }
+					type: "item"
+				}
+			]
+			title: "Infundir na própria mesa"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["65BA5EE91DB0D487"]
+			description: [
+				"A biblioteca engole livros encantados e guarda tudo em pontos por encantamento. Depois você retira o livro no nível que precisar."
+				"Ela leva quatro Ender Chests, estantes infundidas e uma mesa de encantamento."
+				"Livros repetidos deixam de ocupar baús, e o grupo todo pode usar."
+			]
+			icon: { id: "apothic_enchanting:library" }
+			id: "4AF83D64347B340E"
+			optional: true
+			rewards: [
+				{
+					id: "3AAE01A89B9786B4"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "37E3C5AA0478F644"
+					item: { count: 16, id: "minecraft:book" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Livros viram pontos"
+			tasks: [
+				{
+					id: "6FE2A438EE88F91E"
+					item: { count: 1, id: "apothic_enchanting:library" }
+					type: "item"
+				}
+			]
+			title: "Biblioteca de encantamentos"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"65BA5EE91DB0D487"
+				"6DF3A41C139A3BCA"
+			]
+			description: [
+				"No Ascent, o limite de Eterna sobe para 60. É o que a Dormant Deepshelf pede para acordar, junto com Quanta 40 e Arcana 40."
+				"Misture estantes infundidas do Nether e do mar até os três números fecharem."
+				"Aproveite a mesma mesa para o primeiro encantamento de nível 60."
+			]
+			icon: { id: "apothic_enchanting:deepshelf" }
+			id: "52C0FCF3DDDCFE9E"
+			optional: true
+			rewards: [
+				{
+					id: "3715EB4E389E8128"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "29D1E590196FD0E4"
+					item: { count: 16, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Acorde uma Dormant Deepshelf"
+			tasks: [
+				{
+					id: "507AFAABE46E9872"
+					item: { count: 1, id: "apothic_enchanting:deepshelf" }
+					type: "item"
+				}
+				{
+					id: "3AB4FAAF9716F850"
+					advancement: "apothic_enchanting:60ench"
+					criterion: ""
+					title: "Encante no nível 60"
+					type: "advancement"
+				}
+			]
+			title: "Estante das profundezas"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"52C0FCF3DDDCFE9E"
+				"5BFF54C2ED5D3AF7"
+			]
+			description: [
+				"A Sculkshelf pede o tendão de um Warden e uma Deepshelf melhorada. Ela é o degrau antes do máximo."
+				"O limite de Eterna é 75 no Summit e só chega a 100 no Pinnacle. Sem esse World Tier, nenhuma estante resolve."
+				"O preço em experiência também sobe. Leve o que vai encantar já escolhido."
+			]
+			icon: { id: "minecraft:sculk_catalyst" }
+			id: "2207BABAC561067A"
+			optional: true
+			rewards: [
+				{
+					id: "6F20C5C398BBA4B5"
+					xp: 500
+					type: "xp"
+				}
+				{
+					id: "73F3F411AAAA6887"
+					item: { count: 32, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Sculk e o último World Tier"
+			tasks: [
+				{
+					id: "6B0C087A22A30623"
+					advancement: "apothic_enchanting:sculkshelf"
+					criterion: ""
+					title: "Fabrique uma Sculkshelf"
+					type: "advancement"
+				}
+				{
+					id: "5104B1B883F67A96"
+					advancement: "apothic_enchanting:100ench"
+					criterion: ""
+					title: "Encante no nível 100"
+					type: "advancement"
+				}
+			]
+			title: "Nível cem"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["643AE2DD9821F053"]
+			description: [
+				"Abra a tela com CTRL+T. Ela aparece quando você acha um equipamento com bônus. O Frontier pede as quatro peças de armadura e uma arma desse tipo."
+				"Cada nível deixa os monstros mais fortes e melhora os achados. A partir do Frontier aparecem Apothic Invaders, que são chefes errantes."
+				"Você ativa o nível à mão e pode voltar para o anterior."
+			]
+			icon: { id: "minecraft:diamond_chestplate" }
+			id: "34E2D6051828D8AA"
+			optional: true
+			rewards: [
+				{
+					id: "596FC63127089EA4"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "48D4DF3CC1798255"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "World Tiers do Apotheosis"
+			tasks: [
+				{
+					id: "73EDFE3E4F4C4668"
+					advancement: "apotheosis:progression/frontier"
+					criterion: ""
+					title: "Libere o Frontier"
+					type: "advancement"
+				}
+			]
+			title: "O mundo mais difícil"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["34E2D6051828D8AA"]
+			description: [
+				"Uma Gate Pearl abre um portal de ondas de monstros. A do First Frontier leva Ender Pearl, ferro, ossos, carne podre e olho de aranha."
+				"Use em lugar plano, longe da base. Cada onda tem dois minutos, e a primeira já traz zumbis e esqueletos com armadura."
+				"Passe na frente do tempo: atrasar uma onda faz perder o desafio."
+			]
+			icon: { id: "minecraft:ender_eye" }
+			id: "61C3EB3E021F0D31"
+			optional: true
+			rewards: [
+				{
+					id: "2D779A738013FF9E"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "7006C0AA4E1583E2"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+				{
+					id: "1DE116545E7AF4C2"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um desafio que você escolhe quando começa"
+			tasks: [
+				{
+					id: "39E2F5305BEF8CBE"
+					advancement: "apotheosis:gateways/frontier"
+					criterion: ""
+					title: "Conclua o portal First Frontier"
+					type: "advancement"
+				}
+			]
+			title: "Portal de ondas"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["34E2D6051828D8AA"]
+			description: [
+				"Um barulho, um aviso e um feixe de luz no céu anunciam um Apothic Invader. Ele deixa um equipamento especial garantido."
+				"Derrotar um deles e vestir um conjunto Uncommon completo, com arma, libera o Ascent."
+				"Volte ao Frontier se a noite ficar difícil demais. O nível é só seu, não do servidor inteiro."
+			]
+			icon: { id: "minecraft:beacon" }
+			id: "6DF3A41C139A3BCA"
+			optional: true
+			rewards: [
+				{
+					id: "541AF830A35C3584"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "1CDA3FC851B507A0"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Libere o Ascent"
+			tasks: [
+				{
+					id: "1AD20EA3CCB00185"
+					advancement: "apotheosis:progression/ascent"
+					criterion: ""
+					title: "Libere o Ascent"
+					type: "advancement"
+				}
+			]
+			title: "Caça ao invasor"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["203D46B23D6B59E9"]
+			description: [
+				"O Gem Case guarda gemas por tipo e pureza em um bloco só. Ele usa a Gem Cutting Table, vidro, basalto e um Ender Chest."
+				"Ele também junta duas gemas iguais em uma de pureza maior, se os materiais estiverem à mão."
+				"Guarde as que combinam com o seu estilo e recicle o resto."
+			]
+			icon: { id: "apotheosis:gem_case" }
+			id: "51D8AAC95DF4C954"
+			optional: true
+			rewards: [
+				{
+					id: "122D6119481AED53"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "71B091D337B2DFCA"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Organize antes de lapidar"
+			tasks: [
+				{
+					id: "3B8C8157B4710AD7"
+					item: { count: 1, id: "apotheosis:gem_case" }
+					type: "item"
+				}
+			]
+			title: "Estojo de gemas"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"51D8AAC95DF4C954"
+				"61C3EB3E021F0D31"
+			]
+			description: [
+				"A Augmenting Table melhora um bônus de cada vez, usando Sigils of Enhancement. É para a peça que você decidiu usar até o fim."
+				"A receita pede uma Nether Star, duas Godforged Pearls, blackstone polida e uma mesa de encantamento."
+				"Godforged Pearl vem de equipamento Mythic desmontado."
+			]
+			icon: { id: "apotheosis:augmenting_table" }
+			id: "280DAE97F51263FF"
+			optional: true
+			rewards: [
+				{
+					id: "1F168A2FD73B799D"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "33153C895A9DCCC5"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Augmenting Table"
+			tasks: [
+				{
+					id: "564874548A39B23B"
+					item: { count: 1, id: "apotheosis:augmenting_table" }
+					type: "item"
+				}
+			]
+			title: "Ajuste fino"
+			x: 4.0d
+			y: 7.5d
+		}
+	]
+	subtitle: ["Equipamento que se acha, se estuda e se melhora"]
+	title: "Combate · Artefatos, encantos e gemas"
+}

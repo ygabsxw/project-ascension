@@ -287,6 +287,120 @@
           "weight": 35
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "O jardim das camadas"
+                  },
+                  "author": "Ofélia Dantas",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-026 · Dia 14, Ano 58\\n\\nPense no mundo como pano dobrado. A floresta escura, as ilhas do céu, o escuro sob o escuro: tudo é o mesmo pano, em outra dobra.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O que separa as dobras não é distância. É tensão.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Visite uma delas com calma e volte pelo mesmo portal. Repare se o ar tem o mesmo som.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-026"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Santuário externo"
+                  },
+                  "author": "Expedição Conjunta",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-037 · Dia 77, Ano 61\\n\\nAtlas nos trouxe até aqui por causa de uma foto. São os mesmos selos, na mesma ordem, num mundo onde nunca houve mar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Eles não vieram da Terra. Ou nós é que não viemos.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Coordenadas não servem, porque cada mundo guarda o seu. Procure outer_planets_sanctuary nas luas de gelo.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-037"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Folha dobrada em quatro"
+                  },
+                  "author": "B. S.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-061 · Dia 199, Ano 61\\n\\nNa pedra quebrada devia haver sete mãos também. Hoje de manhã tive certeza e fui dormir em paz.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sétima casa fecha a frase.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"LINHA\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Junte as sete, na ordem das fundações, e diga ao terminal: legado convergencia.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 16
+        }
+      ]
     }
   ]
 }

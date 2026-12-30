@@ -5,10 +5,16 @@ from pathlib import Path
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import registry_index
+from questbook_lib import qid as quest_id
+
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "pack"
 KUBEJS = PACK / "kubejs"
 FTBQ = PACK / "config" / "ftbquests" / "quests"
+# Chapters of the optional Phase 18 pillars: the main campaign may never depend on them.
+OPTIONAL_PILLARS = ("petroleo_", "ciencia_", "legado_")
 
 
 def main():
@@ -40,21 +46,41 @@ def main():
 
     # 2. Check DAG of milestone crafting recipes in 01_ascension_progression.js + 03_ascension_phase14_integration.js + 04_ascension_phase17_space.js
     recipe_js = (KUBEJS / "server_scripts" / "01_ascension_progression.js").read_text(encoding="utf-8")
-    p14_js_path = KUBEJS / "server_scripts" / "03_ascension_phase14_integration.js"
-    p14_js = p14_js_path.read_text(encoding="utf-8") if p14_js_path.is_file() else ""
-    p17_js_path = KUBEJS / "server_scripts" / "04_ascension_phase17_space.js"
-    p17_js = p17_js_path.read_text(encoding="utf-8") if p17_js_path.is_file() else ""
     recipe_pat = r'event\.shaped\(\s*"([^"]+)"\s*,\s*\[[^\]]+\]\s*,\s*\{([^}]+)\}\s*\)(?:\.keepIngredient\([^)]+\))?\.id\(\s*"([^"]+)"\s*\)'
     recipe_blocks = re.findall(recipe_pat, recipe_js, re.S)
-    p14_blocks = re.findall(recipe_pat, p14_js, re.S)
-    p17_blocks = re.findall(recipe_pat, p17_js, re.S)
-    print(f"Parsed {len(recipe_blocks)} progression recipes in 01_ascension_progression.js + {len(p14_blocks)} in 03_ascension_phase14_integration.js + {len(p17_blocks)} in 04_ascension_phase17_space.js")
+    # Every later phase script (03_, 04_, 05_...) is audited automatically.
+    phase_blocks = []
+    phase_items = set()
+    for script in sorted((KUBEJS / "server_scripts").glob("0[3-9]_*.js")):
+        found = re.findall(recipe_pat, script.read_text(encoding="utf-8"), re.S)
+        phase_blocks += found
+        print(f"Parsed {len(found)} recipes in {script.name}")
+    # Phase 18 scripts also use shapeless and native JSON recipes: check every statement, whatever its shape.
+    side_recipes = 0
+    for script in sorted((KUBEJS / "server_scripts").glob("0[5-9]_*.js")):
+        body = re.sub(r"^\s*//.*$", "", script.read_text(encoding="utf-8"), flags=re.M)
+        for block in re.split(r"(?=\bevent\.(?:shaped|shapeless|custom|smelting|blasting|smoking|stonecutting)\()", body)[1:]:
+            rid = re.search(r"\.id\(\s*[\"']([^\"']+)", block)
+            if not rid or not rid[1].startswith("ascension:"):
+                errors.append(f"{script.name}: recipe without an ascension:* id: {block[:80]!r}")
+                continue
+            side_recipes += 1
+            block = block[: rid.start()]
+            outs = re.findall(r'\bid:\s*"([^"]+)"', block) if block.startswith("event.custom") else re.findall(r'\(\s*"(?:\d+x )?([^"]+)"', block)[:1]
+            if not outs and "chemical" not in block and "fluid" not in block:
+                errors.append(f"{rid[1]}: output not found")
+            for out in outs:
+                if out in item_unlock_era or out in spec["emc_exclusions"]:
+                    errors.append(f"{rid[1]}: optional recipe gives era-gated or EMC-excluded item {out}")
+            phase_items.update((i, rid[1]) for i in outs + re.findall(r'\bitem:\s*"([^"]+)"', block) + re.findall(r':\s*"([a-z0-9_]+:[a-z0-9_/]+)"', block.split("{", 1)[-1] if not block.startswith("event.custom") else ""))
+    print(f"Parsed {side_recipes} optional Phase 18 recipes")
+    print(f"Parsed {len(recipe_blocks)} progression recipes in 01_ascension_progression.js")
     if len(recipe_blocks) < 20:
         errors.append(f"Expected >=20 progression recipes, found {len(recipe_blocks)}")
 
     routes_by_output = {}
     recipe_inputs = {}
-    for out_raw, map_body, rid in recipe_blocks + p14_blocks + p17_blocks:
+    for out_raw, map_body, rid in recipe_blocks + phase_blocks:
         out_id = out_raw.split()[-1]
         inputs = re.findall(r'"([^"]+)"', map_body)
         routes_by_output.setdefault(out_id, []).append(rid)
@@ -146,6 +172,12 @@ def main():
     referenced_items = set()
     referenced_dims = set()
     referenced_structs = set()
+    referenced_biomes = set()
+    referenced_entities = set()
+    referenced_advancements = set()
+    line_warnings = []
+    quest_chapter = {}
+    quest_task_items = {}
 
     def register_id(hex_id: str, src: str):
         if hex_id[0] not in "1234567":
@@ -206,6 +238,9 @@ def main():
             referenced_dims.add(dim)
         for st in re.findall(r'\tstructure:\s*"([^"]+)"', txt):
             referenced_structs.add(st)
+        referenced_biomes.update(re.findall(r'\tbiome:\s*"([^"#]+)"', txt))
+        referenced_entities.update(re.findall(r'\tentity:\s*"([^"]+)"', txt))
+        referenced_advancements.update(re.findall(r'\tadvancement:\s*"([^"]+)"', txt))
         for tid in re.findall(r'\ttable_id:\s*(\d+)L', txt):
             if int(tid) not in valid_table_longs:
                 errors.append(f"Chapter {cf.name} references unknown reward table_id: {tid}L")
@@ -213,7 +248,7 @@ def main():
         # Check stage rewards
         for stg in re.findall(r'\tstage:\s*"(ascension:era_\d+)"', txt):
             stage_unlocks_found.add(stg)
-        for cmd in re.findall(r'\tcommand:\s*"/chapters add @p (ascension:era_\d+)"', txt):
+        for cmd in re.findall(r'\tcommand:\s*"/chapters add @s (ascension:era_\d+)"', txt):
             chapter_cmd_unlocks_found.add(cmd)
 
         # Parse quests and rewards inside quests section
@@ -228,6 +263,8 @@ def main():
             m_deps = re.search(r'dependencies:\s*\[([^\]]+)\]', qc)
             deps = re.findall(r'"([A-F0-9]{16})"', m_deps.group(1)) if m_deps else []
             q_deps[qid] = deps
+            quest_chapter[qid] = cf.stem
+            quest_task_items[qid] = re.findall(r'\bid:\s*"([a-z0-9_]+:[^"]+)"', qc.split("\t\t\ttasks: [", 1)[-1])
 
             # Validate non-empty title, description, tasks
             if not re.search(r'(?:^|\n)\t\t\ttitle:\s*"[^"]+"', qc):
@@ -259,6 +296,21 @@ def main():
                 my = re.search(r'(?:^|\n)\t\t\ty:\s*(-?\d+(?:\.\d+)?)d', qlc)
                 if mlid and mx and my:
                     chapter_coords.append((f"link:{mlid.group(1)}", float(mx.group(1)), float(my.group(1))))
+
+        # Dependency lines must not run over an unrelated node (they become unreadable in the book).
+        where = {qid: (x, y) for qid, x, y in chapter_coords}
+        for qid, (x2, y2) in where.items():
+            for dep in q_deps.get(qid, []):
+                if dep not in where:
+                    continue
+                x1, y1 = where[dep]
+                span = (x2 - x1) ** 2 + (y2 - y1) ** 2
+                for other, (x0, y0) in where.items():
+                    if other in (qid, dep) or not span:
+                        continue
+                    t = ((x0 - x1) * (x2 - x1) + (y0 - y1) * (y2 - y1)) / span
+                    if 0.02 < t < 0.98 and abs((x2 - x1) * (y1 - y0) - (x1 - x0) * (y2 - y1)) / span ** 0.5 < 0.45:
+                        line_warnings.append(f"{cf.stem}: {dep} -> {qid} over {other}")
 
         for i in range(len(chapter_coords)):
             id1, x1, y1 = chapter_coords[i]
@@ -301,74 +353,63 @@ def main():
             errors.append(f"Cycle detected in FTB Quests dependency graph at {q}")
             break
 
-    # 5. Optional strict check against local live server dumps when available in dist/
-    item_index_path = ROOT / "dist" / "p5" / "item_index.json"
-    if item_index_path.is_file():
-        idx = json.loads(item_index_path.read_text(encoding="utf-8"))
-        known_items = {it for arr in idx.values() for it in arr}
-        p9_index_path = ROOT / "dist" / "p9" / "dumps" / "p9_items.json"
-        if p9_index_path.is_file():
-            p9_idx = json.loads(p9_index_path.read_text(encoding="utf-8"))
-            known_items.update(it for arr in p9_idx.values() for it in arr)
-        p10_index_path = ROOT / "dist" / "p10" / "dumps" / "p10_items.json"
-        if p10_index_path.is_file():
-            p10_idx = json.loads(p10_index_path.read_text(encoding="utf-8"))
-            known_items.update(it for arr in p10_idx.values() for it in arr)
-        p16_reg_path = ROOT / "dist" / "p16" / "item_registry.json"
-        if p16_reg_path.is_file():
-            p16_idx = json.loads(p16_reg_path.read_text(encoding="utf-8"))
-            known_items.update(it for arr in p16_idx.values() for it in arr)
-        # Note: vanilla minecraft items aren't in mod JARs; check non-minecraft items strictly!
-        for it in sorted(referenced_items):
-            if it.startswith("minecraft:"):
-                continue
-            if it not in known_items:
-                errors.append(f"Unverified non-vanilla item ID in FTB Quests: {it}")
+    # The main campaign must finish without the optional pillars and never ask for an item from a later era.
+    gate = {i: era["number"] for era in spec["eras"] for i in era["gated_items"]}
+    for number in range(1, 11):
+        todo, path = [quest_id(f"era_{number}")], set()
+        while todo:
+            node = todo.pop()
+            if node not in path:
+                path.add(node)
+                todo.extend(q_deps.get(node, []))
+        for node in path:
+            if quest_chapter[node].startswith(OPTIONAL_PILLARS):
+                errors.append(f"Era {number} depends on optional pillar quest {node} ({quest_chapter[node]})")
+            for item in quest_task_items[node]:
+                if gate.get(item, 0) > number:
+                    errors.append(f"Era {number} path asks for {item}, unlocked only in era {gate[item]} ({node})")
 
-    dims_path = ROOT / "dist" / "p3" / "dumps" / "dimensions.json"
-    if dims_path.is_file():
-        known_dims = set(json.loads(dims_path.read_text(encoding="utf-8"))["ids"])
-        known_dims.update({
-            "the_bumblezone:the_bumblezone",
-            "undergarden:undergarden",
-            "everyminingdimension:overworld_mining_dimension",
-            "everyminingdimension:nether_mining_dimension",
-            "everyminingdimension:end_mining_dimension",
-            "compactmachines:compact_world",
-        })
-        for d in sorted(referenced_dims):
-            if d not in known_dims:
-                errors.append(f"Unknown dimension ID in FTB Quests: {d}")
+    # 5. Real registry check, read from the locked JARs. Never silent when the JARs are missing.
+    skipped = []
+    registry = registry_index.load()
+    if registry is None:
+        skipped.append("registry (items, dimensions, structures, biomes, entities, recipe inputs): JARs missing in dist/")
+    else:
+        known_items = registry["items"] | registry["models"] | registry_index.pack_items()
+        manifest_path = PACK / "structures" / "manifest.json"
+        own = {w["id"] for w in json.loads(manifest_path.read_text(encoding="utf-8"))["worldgen_structures"]}
+        # Dimensions made in code have no JSON; each one below is named in the mod's language file or docs.
+        code_dims = {"minecraft:the_nether", "minecraft:the_end", "minecraft:overworld", "compactmachines:compact_world",
+                     "everyminingdimension:overworld_mining_dimension", "everyminingdimension:nether_mining_dimension",
+                     "everyminingdimension:end_mining_dimension"}
+        for label, refs, known in (
+            ("item", referenced_items, known_items),
+            ("dimension", referenced_dims, registry["dimensions"] | code_dims),
+            ("structure", referenced_structs, registry["structures"] | own),
+            ("biome", referenced_biomes, registry["biomes"]),
+            ("entity", referenced_entities, registry["entities"]),
+            ("advancement", referenced_advancements, registry["advancements"]),
+        ):
+            for ref in sorted(refs):
+                if ref not in known:
+                    errors.append(f"Unknown {label} ID in FTB Quests: {ref}")
+        for ref, rid in sorted(phase_items):
+            if ref not in known_items:
+                errors.append(f"{rid}: unknown item {ref}")
+        for rid, (out_id, inputs) in recipe_inputs.items():
+            for ref in [out_id, *inputs]:
+                if not ref.startswith("#") and ref not in known_items:
+                    errors.append(f"Unknown item {ref} in recipe {rid}")
 
-    # Verify baseline quest IDs and quest links are 100% preserved (latest baseline first)
-    for b_rel in ("dist/p11/baseline_quest_ids.json", "dist/p14/baseline_quest_ids.json", "dist/p16/baseline_quest_ids.json", "dist/p17/baseline_quest_ids.json"):
-        baseline_path = ROOT / b_rel
-        if baseline_path.is_file():
-            base = json.loads(baseline_path.read_text(encoding="utf-8"))
-            missing_q = set(base["quest_ids"]) - set(q_deps.keys())
-            if missing_q:
-                errors.append(f"Baseline ({b_rel}) quest IDs lost ({len(missing_q)}): {sorted(missing_q)[:5]}")
-            current_links = set()
-            for cf in chapter_files:
-                txt_cf = cf.read_text(encoding="utf-8")
-                if "\tquest_links: [\n" in txt_cf:
-                    ql_sec = txt_cf.split("\tquest_links: [\n", 1)[1].split("\n\t]", 1)[0]
-                    current_links.update(re.findall(r'\n\t\t\tid:\s*"([A-F0-9]{16})"', ql_sec))
-            missing_l = set(base["link_ids"]) - current_links
-            if missing_l:
-                errors.append(f"Baseline ({b_rel}) quest_link IDs lost ({len(missing_l)}): {sorted(missing_l)[:5]}")
-
-    structs_path = ROOT / "dist" / "p3" / "dumps" / "structures.json"
-    if structs_path.is_file():
-        sdata = json.loads(structs_path.read_text(encoding="utf-8"))["byMod"]
-        known_structs = {s for d in sdata.values() for s in d["ids"]}
-        manifest_p6 = PACK / "structures" / "manifest.json"
-        if manifest_p6.is_file():
-            m6 = json.loads(manifest_p6.read_text(encoding="utf-8"))
-            known_structs.update(w["id"] for w in m6.get("worldgen_structures", []))
-        for s in sorted(referenced_structs):
-            if s not in known_structs:
-                errors.append(f"Unknown structure ID in FTB Quests: {s}")
+    # The Phase 17 IDs (quests, tasks, rewards, links, chapters) are player progress: none may disappear.
+    base = json.loads((ROOT / "tools/baseline/quests_p17.json").read_text(encoding="utf-8"))
+    for kind in ("quest_ids", "task_ids", "reward_ids", "link_ids"):
+        lost = set(base[kind]) - set(all_global_ids)
+        if lost:
+            errors.append(f"Phase 17 {kind} lost ({len(lost)}): {sorted(lost)[:5]}")
+    lost = set(base["chapters"]) - {cf.stem for cf in chapter_files}
+    if lost:
+        errors.append(f"Phase 17 chapters lost: {sorted(lost)}")
 
     # 6. Check Loot Modifiers JSON validity
     glm_index = json.loads((KUBEJS / "data" / "neoforge" / "loot_modifiers" / "global_loot_modifiers.json").read_text())
@@ -393,9 +434,14 @@ def main():
     print(
         f"PROGRESSION & QUESTBOOK AUDIT PASSED: {len(spec['eras'])} eras, {len(recipe_blocks)} recipes (>=2 routes/era), "
         f"{len(valid_group_ids)} quest groups, {len(chapter_files)} chapters, {len(q_deps)} acyclic quests, "
-        f"{len(q_links)} quest links, {len(table_files)} reward tables, {len(referenced_items)} unique item refs verified, "
+        f"{len(q_links)} quest links, {len(table_files)} reward tables, {len(referenced_items)} unique item refs {"NOT checked" if skipped else "checked against the JARs"}, "
         f"{len(emc_excluded)} EMC exclusions, {len(glm_index['entries'])} loot modifiers, 0 errors!"
     )
+    print(f"Dependency lines crossing another node: {len(line_warnings)}")
+    for warning in line_warnings[:15]:
+        print("  -", warning)
+    for item in skipped:
+        print("SKIPPED (not verified):", item)
 
 
 if __name__ == "__main__":

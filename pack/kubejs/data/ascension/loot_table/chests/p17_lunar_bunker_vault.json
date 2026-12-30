@@ -88,6 +88,154 @@
           "weight": 55
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Abrigo lunar: rotina"
+                  },
+                  "author": "Yara Sobral",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-048 · Dia 230, Ano 61\\n\\nTrinta dias de rádio vazio. O distribuidor de oxigênio só segura o ar em sala fechada; duas portas, sempre uma fechada.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Dividimos a comida por dois anos. Marte responde às terças. Vênus parou.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Escrevo para não perder a conta. E porque alguém vai chegar, um dia, e vai querer saber se fomos bem. Fomos.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-048"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Fita do último contato"
+                  },
+                  "author": "Davi Reis",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-061 · Dia 200, Ano 61\\n\\nFiquei no microfone até o fim. A Yara contou uma piada ruim. Foi a última coisa que ouvi dela, e eu ri.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A quinta palavra é a menor de todas. Sem ela a frase não fecha.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sexta está com quem ligou as sete casas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Ata da reunião sem ata"
+                  },
+                  "author": "Secretaria",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-020 · Dia 305, Ano 60\\n\\nPresentes: sete casas e a Diretora. Pauta: uma.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Arruda mostrou a conta. Quental tocou a gravação. Salgueiro desenhou o fio na lousa. Moura leu o prazo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Ninguém discutiu os números. Discutimos quem contaria às pessoas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-020"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Lista das oito assinaturas"
+                  },
+                  "author": "Directorate",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-034 · Dia 198, Ano 61\\n\\nBrandt. Arruda. Quental. Monforte. Reis. Moura. Salgueiro.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Sete nomes, sete casas. Abaixo deles há um oitavo traço: um círculo feito à mão, sem nome.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perguntei à Diretora se era dela. Ela disse que a dela ainda não estava ali.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-034"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
     }
   ]
 }

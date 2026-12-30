@@ -1,0 +1,813 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_combate_chefes"
+	group: "4810E88036EA4D54"
+	icon: { id: "cataclysm:void_eye" }
+	id: "7B9EA388273CC79F"
+	order_index: 10
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["27CD98B2E5326A18"]
+			description: [
+				"Ele fica parado em uma câmara subterrânea até alguém chegar perto. Durante a luta quase nada o machuca."
+				"Espere o golpe vertical. Quando o machado prende no chão, as costas ficam abertas: é o único momento para bater."
+				"Ele deixa o machado e o elmo. O machado cria uma onda de choque no chão."
+			]
+			icon: { id: "minecraft:iron_axe" }
+			id: "2F3FEE51D96B367A"
+			optional: true
+			rewards: [
+				{
+					id: "4F415A9E0DD00AE2"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "3D0A0BD044658DAE"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Ferrous Wroughtnaut"
+			tasks: [
+				{
+					id: "63847DA45DACCED0"
+					structure: "mowziesmobs:wrought_chamber"
+					title: "Encontre a câmara"
+					type: "structure"
+				}
+				{
+					id: "2E1DFED9D9C58C56"
+					advancement: "mowziesmobs:kill_ferrous_wroughtnaut"
+					criterion: ""
+					title: "Derrote o Wroughtnaut"
+					type: "advancement"
+				}
+			]
+			title: "Armadura vazia"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27CD98B2E5326A18"]
+			description: [
+				"O Frostmaw dorme na neve e só acorda se você incomodar. Dá para roubar o Ice Crystal da mão dele e fugir."
+				"Para vencer, use fogo e fique perto das pernas. O sopro congela quem está na frente."
+				"O cristal na sua mão vira um sopro de gelo só seu."
+			]
+			icon: { id: "minecraft:blue_ice" }
+			id: "5F46D8BC819D3918"
+			optional: true
+			rewards: [
+				{
+					id: "6E2F2047DC963DF2"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "28252BBEE28195E7"
+					item: { count: 4, id: "minecraft:campfire" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Frostmaw e o cristal de gelo"
+			tasks: [
+				{
+					id: "27B1C5855B4E9903"
+					structure: "mowziesmobs:frostmaw_spawn"
+					title: "Encontre um Frostmaw"
+					type: "structure"
+				}
+				{
+					id: "18DEF5189CB8612E"
+					advancement: "mowziesmobs:steal_ice_crystal"
+					criterion: ""
+					title: "Roube o cristal de gelo"
+					type: "advancement"
+				}
+				{
+					id: "5C05FB55E4D91086"
+					advancement: "mowziesmobs:kill_frostmaw"
+					criterion: ""
+					optional_task: true
+					title: "Derrote o Frostmaw"
+					type: "advancement"
+				}
+			]
+			title: "Sono pesado"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2F3FEE51D96B367A"]
+			description: [
+				"Os Umvuthana vivem em um bosque com fogueiras e cabanas de palha. Vista uma das máscaras deles para entrar sem briga e negociar com Umvuthi."
+				"Lutar também é possível, mas a tribo inteira ajuda o chefe."
+				"No mosteiro, entregue um Bluff Rod ao Escultor para começar outra prova: suba o percurso sem voar, teleportar, quebrar ou colocar blocos."
+			]
+			icon: { id: "minecraft:sunflower" }
+			id: "5FFE47871B962E5B"
+			optional: true
+			rewards: [
+				{
+					id: "127FB90BFDDFC33A"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "22335A605F4ACE12"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Umvuthi e o Escultor"
+			tasks: [
+				{
+					id: "14B3ACC77A01F912"
+					structure: "mowziesmobs:umvuthana_grove"
+					title: "Encontre o bosque"
+					type: "structure"
+				}
+				{
+					id: "5EDA22366C61F421"
+					advancement: "mowziesmobs:sneak_grove"
+					criterion: ""
+					optional_task: true
+					title: "Entre disfarçado"
+					type: "advancement"
+				}
+				{
+					id: "20C1D1C16057343E"
+					advancement: "mowziesmobs:sculptor_challenge"
+					criterion: ""
+					title: "Vença a prova do Escultor"
+					type: "advancement"
+				}
+			]
+			title: "Sol no bosque"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2CFD01B572EB1927"]
+			description: [
+				"O Monstrous Eye leva quatro baldes de lava, dois Netherite Scrap, blackstone e um Ender Eye. Ele procura a Soul Forge, no Nether."
+				"O chefe carrega o ataque com lava. Lute longe das poças e com resistência a fogo."
+				"Ela deixa a Infernal Forge, um martelo que também serve de picareta, e Lava Power Cells."
+			]
+			icon: { id: "cataclysm:monstrous_eye" }
+			id: "37ECB41DFBD16D0C"
+			optional: true
+			rewards: [
+				{
+					id: "417667BCEA8E06FF"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "1B5C20F27DF79D08"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Netherite Monstrosity"
+			tasks: [
+				{
+					id: "46FD8033069178D7"
+					item: { count: 1, id: "cataclysm:monstrous_eye" }
+					type: "item"
+				}
+				{
+					id: "5737849E69D07644"
+					advancement: "cataclysm:kill_monstrosity"
+					criterion: ""
+					title: "Derrote a Netherite Monstrosity"
+					type: "advancement"
+				}
+			]
+			title: "A forja das almas"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2CFD01B572EB1927"]
+			description: [
+				"O Void Eye usa Shulker Shells, purpur e um Ender Eye. A Ruined Citadel fica nas ilhas do End."
+				"O Guardião puxa você e quebra o chão. Fique no centro e carregue Slow Falling."
+				"O prêmio é a Gauntlet of Guard, que puxa inimigos para perto de você."
+			]
+			icon: { id: "cataclysm:void_eye" }
+			id: "7C4FCBC16999AC57"
+			optional: true
+			rewards: [
+				{
+					id: "78E6CB92EC1BC847"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "2B8FE9A513EB6919"
+					item: { count: 2, id: "minecraft:shulker_shell" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Ender Guardian"
+			tasks: [
+				{
+					id: "1FB9A7FDB5E21411"
+					item: { count: 1, id: "cataclysm:void_eye" }
+					type: "item"
+				}
+				{
+					id: "3376B5C6936F40CF"
+					advancement: "cataclysm:kill_ender_guardian"
+					criterion: ""
+					title: "Derrote o Ender Guardian"
+					type: "advancement"
+				}
+			]
+			title: "A cidadela em ruínas"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2CFD01B572EB1927"]
+			description: [
+				"O Desert Eye leva ouro, esmeralda, cacto e outros itens do deserto. Ele aponta para a Cursed Pyramid."
+				"Use o pincel na areia suspeita da pirâmide para acordar o chefe. Prepare-se antes de escovar o último bloco."
+				"Limpe os corredores antes. Lutar com o chefe e os guardas juntos é o pior cenário."
+			]
+			icon: { id: "cataclysm:desert_eye" }
+			id: "4E9713EE852EFABF"
+			optional: true
+			rewards: [
+				{
+					id: "2A5C27095AB7B8B0"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "466A6C3BD489EBBE"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Ancient Remnant"
+			tasks: [
+				{
+					id: "2A57F023AE21F659"
+					item: { count: 1, id: "cataclysm:desert_eye" }
+					type: "item"
+				}
+				{
+					id: "2651DBDA690DA451"
+					advancement: "cataclysm:kill_remnant"
+					criterion: ""
+					title: "Derrote o Ancient Remnant"
+					type: "advancement"
+				}
+			]
+			title: "O que dorme na areia"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2CFD01B572EB1927"]
+			description: [
+				"O Abyss Eye leva obsidiana, obsidiana chorona e um Ender Eye. A Sunken City fica no fundo do oceano, e o altar dela pede um Abyssal Sacrifice."
+				"A luta acontece na água. Leve respiração, visão noturna e velocidade de nado, ou não vale começar."
+				"Monte uma sala seca perto da entrada, com cama e baú."
+			]
+			icon: { id: "cataclysm:abyss_eye" }
+			id: "2FDB8B23431B92B0"
+			optional: true
+			rewards: [
+				{
+					id: "1BEEAF94610C4F96"
+					xp: 350
+					type: "xp"
+				}
+				{
+					id: "161329F66E32A0AC"
+					item: { count: 4, id: "minecraft:sponge" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "The Leviathan"
+			tasks: [
+				{
+					id: "1C1049F20B75844D"
+					item: { count: 1, id: "cataclysm:abyss_eye" }
+					type: "item"
+				}
+				{
+					id: "1050D1C793BCC859"
+					advancement: "cataclysm:kill_leviathan"
+					criterion: ""
+					title: "Derrote o Leviathan"
+					type: "advancement"
+				}
+			]
+			title: "Cidade afundada"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"37ECB41DFBD16D0C"
+				"7C4FCBC16999AC57"
+				"4E9713EE852EFABF"
+				"2FDB8B23431B92B0"
+			]
+			description: [
+				"Faltam Maledictus, na Frosted Prison, e Scylla, na Acropolis. O Cursed Eye e o Storm Eye mostram o caminho."
+				"Vá em grupo e troque de papel: um segura a atenção, outro cuida da cura."
+				"É um desafio de coleção. Nenhuma etapa do pack depende disto."
+			]
+			icon: { id: "cataclysm:cursed_eye" }
+			id: "1E6C64349A7DA212"
+			optional: true
+			rewards: [
+				{
+					id: "4C97C36BB755167E"
+					xp: 800
+					type: "xp"
+				}
+				{
+					id: "3EFF4C4E4BD77E5E"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+				{
+					id: "2A0DCD4D1382F8D3"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Todos os chefes do Cataclysm"
+			tasks: [
+				{
+					id: "62406E19768CE9EA"
+					item: { count: 1, id: "cataclysm:cursed_eye" }
+					type: "item"
+				}
+				{
+					id: "253CCC6EEF31F1D9"
+					item: { count: 1, id: "cataclysm:storm_eye" }
+					type: "item"
+				}
+				{
+					id: "4119E499DC28A3F4"
+					advancement: "cataclysm:kill_all_bosses"
+					criterion: ""
+					title: "Derrote todos os chefes"
+					type: "advancement"
+				}
+			]
+			title: "Lista completa"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1E5C7BAC8E417436"]
+			description: [
+				"O Bestiary Lectern gasta manuscritos para liberar páginas novas. As de dragão explicam fases, comida e fraquezas."
+				"Leia antes de caçar. Muita criatura do mod tem um jeito seguro de ser vencida ou domada."
+				"Manuscritos sobrando podem ficar no baú do grupo."
+			]
+			icon: { id: "iceandfire:lectern" }
+			id: "341B4EEFDF9F3686"
+			optional: true
+			rewards: [
+				{
+					id: "21603E0FE29F5CAD"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3C13BCC18DE405BD"
+					item: { count: 16, id: "minecraft:paper" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Transforme manuscritos em páginas"
+			tasks: [
+				{
+					id: "1EE0CC216EACB7FA"
+					item: { count: 1, id: "iceandfire:lectern" }
+					type: "item"
+				}
+			]
+			title: "Mesa do bestiário"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["341B4EEFDF9F3686"]
+			description: [
+				"Hippogryphs vivem em montanhas. Jogue pés de coelho no chão perto de um até ele aceitar você."
+				"Depois de domado, ele carrega sela e voa. É mais simples e mais seguro que um dragão."
+				"Leve um estábulo coberto em conta: ele não gosta de ficar solto perto de monstros."
+			]
+			icon: { id: "minecraft:rabbit_foot" }
+			id: "291E41AD284C02C2"
+			optional: true
+			rewards: [
+				{
+					id: "3B5F8F82715A6C5A"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "1F5A3CE2042F6D8A"
+					item: { count: 1, id: "minecraft:saddle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Hippogryph"
+			tasks: [
+				{
+					id: "6EB715C1C05BD609"
+					advancement: "iceandfire:iceandfire/tame_hippogryph"
+					criterion: ""
+					title: "Dome um Hippogryph"
+					type: "advancement"
+				}
+			]
+			title: "Montaria alada"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["1C2A63D264DE34C4"]
+			description: [
+				"Ataque de dia, com arco e resistência ao elemento dele. Dragões dormem; o primeiro golpe pode ser seu."
+				"O corpo fica no chão e guarda escamas, carne, sangue e, por último, ossos. Use garrafas vazias para o sangue antes do resto."
+				"Só as fêmeas adultas rendem um ovo."
+			]
+			icon: { id: "iceandfire:dragonbone" }
+			id: "10F3828F26C870B0"
+			optional: true
+			rewards: [
+				{
+					id: "25482091F4D17C1B"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "5D18DE4DF3E20776"
+					item: { count: 16, id: "minecraft:glass_bottle" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Escolha o menor da região"
+			tasks: [
+				{
+					id: "55C48957DBC4FF1B"
+					advancement: "iceandfire:iceandfire/kill_if_dragon"
+					criterion: ""
+					title: "Derrote um dragão"
+					type: "advancement"
+				}
+			]
+			title: "Primeiro dragão"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["10F3828F26C870B0"]
+			description: [
+				"Ovo de fogo choca em fogo aceso, ovo de gelo em água fria e ovo de raio sob chuva. Fique por perto quando ele abrir."
+				"Dragon Meal acelera o crescimento. A Dragon Flute faz pousar um dragão que saiu voando."
+				"Um dragão adulto não cabe na casa. Faça o pouso antes."
+			]
+			icon: { id: "iceandfire:dragon_flute" }
+			id: "42BA69E407223267"
+			optional: true
+			rewards: [
+				{
+					id: "651366F879DF60EA"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "12E7C62A73537CE8"
+					item: { count: 32, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Criar em vez de caçar"
+			tasks: [
+				{
+					id: "29D931E808FD3E3C"
+					advancement: "iceandfire:iceandfire/dragon_egg"
+					criterion: ""
+					title: "Obtenha um ovo de dragão"
+					type: "advancement"
+				}
+				{
+					id: "519B3CB875AF4E9D"
+					item: { count: 1, id: "iceandfire:dragon_flute" }
+					type: "item"
+				}
+				{
+					id: "2E3C86B64A2D3794"
+					item: { count: 1, id: "iceandfire:dragon_meal" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Ovo no calor certo"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["2C163182AB6CDCF1"]
+			description: [
+				"Depois do Lich, três rotas ficam livres. O Labirinto leva à Hidra, a cripta dos Cavaleiros leva à torre do Ur-Ghast e a caverna do Yeti leva à Rainha da Neve."
+				"O Labirinto só conta quando você come o Meef Stroganoff: ele protege do calor do Fire Swamp. Do Yeti, leve o pelo, que protege do frio."
+				"Quem vence Hidra, Ur-Ghast e Rainha da Neve abre o caminho para as terras altas."
+			]
+			icon: { id: "twilightforest:lich_trophy" }
+			id: "3C78CB2D14DA83CE"
+			optional: true
+			rewards: [
+				{
+					id: "15FC30181832B5CA"
+					xp: 400
+					type: "xp"
+				}
+				{
+					id: "382EAC3B9F48C96D"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Labirinto, Cavaleiros e Yeti"
+			tasks: [
+				{
+					id: "26EE005A93C9D72A"
+					advancement: "twilightforest:progress_labyrinth"
+					criterion: ""
+					title: "Conclua o Labirinto"
+					type: "advancement"
+				}
+				{
+					id: "37E2809B7B98B356"
+					advancement: "twilightforest:progress_knights"
+					criterion: ""
+					title: "Vença os Cavaleiros"
+					type: "advancement"
+				}
+				{
+					id: "3E7FC6F38076D4C1"
+					advancement: "twilightforest:progress_yeti"
+					criterion: ""
+					title: "Vença o Alpha Yeti"
+					type: "advancement"
+				}
+			]
+			title: "Os três caminhos do crepúsculo"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["3C78CB2D14DA83CE"]
+			description: [
+				"A Uncrafting Table desmonta itens nos ingredientes e cobra experiência. A receita põe um Maze Map Focus no centro de oito bancadas."
+				"O foco aparece no Labirinto e às vezes com os Minotauros."
+				"Compare o custo antes: às vezes o ingrediente novo sai mais barato."
+			]
+			icon: { id: "twilightforest:uncrafting_table" }
+			id: "4E597CF6778767AE"
+			optional: true
+			rewards: [
+				{
+					id: "6738928D95E1D7D0"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "29A58763E48034E8"
+					item: { count: 8, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uncrafting Table"
+			tasks: [
+				{
+					id: "679DB00981DC6DF5"
+					item: { count: 1, id: "twilightforest:uncrafting_table" }
+					type: "item"
+				}
+			]
+			title: "Mesa que desfaz"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["18113E2A4F64B0A3"]
+			description: [
+				"No templo de prata, vença Valquírias para juntar medalhas e desafiar a rainha. No de ouro, o Sun Spirit só sente o gelo que você rebate nele."
+				"Resistência a fogo ajuda na de ouro, e um arco ajuda pouco nas duas."
+				"Uma Regeneration Stone, da prata, faz muita diferença na última."
+			]
+			icon: { id: "aether:enchanted_gravitite" }
+			id: "71A2AE599ECF6D6E"
+			optional: true
+			rewards: [
+				{
+					id: "338C1FB0C8A248A7"
+					xp: 400
+					type: "xp"
+				}
+				{
+					id: "27AE382299070D2D"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "As duas masmorras finais do Aether"
+			tasks: [
+				{
+					id: "188314D6B2AEF6D7"
+					advancement: "aether:silver_dungeon"
+					criterion: ""
+					title: "Vença a masmorra de prata"
+					type: "advancement"
+				}
+				{
+					id: "5815EC44554892CB"
+					advancement: "aether:gold_dungeon"
+					criterion: ""
+					title: "Vença a masmorra de ouro"
+					type: "advancement"
+				}
+			]
+			title: "Prata e ouro"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["68C7C8F25ED7D59D"]
+			description: [
+				"O Incubator do Aether choca ovos de Moa e queima tochas de Ambrosium. A receita leva oito Holystone e uma dessas tochas."
+				"Alimente o filhote com pétalas de Aechor até ele crescer. Só um Moa nascido na incubadora aceita sela."
+				"A cor decide os pulos no ar: três no azul, quatro no branco e oito no preto, o mais raro."
+			]
+			icon: { id: "aether:incubator" }
+			id: "364C238EBF355E5E"
+			optional: true
+			rewards: [
+				{
+					id: "614D7224D0342FEC"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "1502C5363E0A1F19"
+					item: { count: 1, id: "minecraft:saddle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Incubadora de Moa"
+			tasks: [
+				{
+					id: "20EC93832FF13F52"
+					item: { count: 1, id: "aether:incubator" }
+					type: "item"
+				}
+				{
+					id: "55BA58A0183F62A4"
+					advancement: "aether:incubate_moa"
+					criterion: ""
+					title: "Choque um Moa"
+					type: "advancement"
+				}
+			]
+			title: "Pássaro de criação"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["3C446C95BA72A693"]
+			description: [
+				"O Otherside esconde templos antigos entre as raízes. Procure por construções que não combinam com o bioma."
+				"O Reinforced Echo Shard junta Warden Carapace, Echo Shards e membrana de Phantom. Ele é a base da armadura do Warden."
+				"Leve lã para abafar passos e blocos para tampar corredores."
+			]
+			icon: { id: "deeperdarker:reinforced_echo_shard" }
+			id: "1C0700C2E3E7BA20"
+			optional: true
+			rewards: [
+				{
+					id: "39012B8921498388"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "16E77E7555889B9D"
+					item: { count: 2, id: "minecraft:echo_shard" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Mais fundo no Otherside"
+			tasks: [
+				{
+					id: "731F7270BBAC2BD0"
+					advancement: "deeperdarker:main/find_ancient_temple"
+					criterion: ""
+					title: "Encontre um templo"
+					type: "advancement"
+				}
+				{
+					id: "5AEAEA044CACE5B1"
+					item: { count: 1, id: "deeperdarker:reinforced_echo_shard" }
+					type: "item"
+				}
+			]
+			title: "Templo sob o sculk"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["7F115673E7906D92"]
+			description: [
+				"As catacumbas do Undergarden guardam os Forgotten e um Guardião. Ele é lento e muito resistente."
+				"Escolha uma sala larga, bata e recue. Leve comida para uma luta longa."
+				"As pepitas dele formam o Forgotten Ingot, que pertence à Era V."
+			]
+			icon: { id: "undergarden:cloggrum_ingot" }
+			id: "25CB9D20B24B63F0"
+			optional: true
+			rewards: [
+				{
+					id: "320AB230BF3471D4"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "4E7F305CD5151F97"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "O chefe das catacumbas"
+			tasks: [
+				{
+					id: "35EAB6C3C041520D"
+					advancement: "undergarden:undergarden/catacombs"
+					criterion: ""
+					title: "Entre nas catacumbas"
+					type: "advancement"
+				}
+				{
+					id: "1A1518E83549545B"
+					advancement: "undergarden:undergarden/kill_forgotten_guardian"
+					criterion: ""
+					title: "Derrote o Guardião"
+					type: "advancement"
+				}
+			]
+			title: "Guardião esquecido"
+			x: 0.0d
+			y: 18.0d
+		}
+	]
+	subtitle: ["Como chegar, o que levar e quando bater"]
+	title: "Combate · Chefes e desafios"
+}

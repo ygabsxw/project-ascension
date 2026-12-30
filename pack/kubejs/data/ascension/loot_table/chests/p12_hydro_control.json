@@ -424,6 +424,117 @@
           "weight": 35
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Procedimento de partida"
+                  },
+                  "author": "Segurança da Usina",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-011 · Dia 3, Ano 58\\n\\nComece com queima mínima. Suba devagar e só com resfriamento sobrando. O SCRAM automático fica no adaptador lógico, ligado a um sinal de redstone. Teste antes de carregar combustível.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Tanque de rejeito cheio derruba o reator tão rápido quanto falta de água. Barris de rejeito reduzem o volume com o tempo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Cópia da sala de controle: usina, abandoned_nuclear_plant, em planícies, savanas e desertos.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-011"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Barragem: turno da noite"
+                  },
+                  "author": "Operador 3",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-026 · Dia 142, Ano 60\\n\\nTurbina 2 girou sozinha por quatro minutos com a comporta fechada. O gerador registrou carga. Desliguei e desci para olhar. Água parada, eixo quente.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O pessoal do Aether esteve aqui e só fez uma pergunta: se alguém ouviu um som grave. Ouvi. Achei que era o eixo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A barragem aparece na bússola como hydroelectric_dam, sempre em rios.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-026"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Etiqueta do último disjuntor"
+                  },
+                  "author": "T. A.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-061 · Dia 199, Ano 61\\n\\nA segunda casa entrega a segunda palavra. Escolhi a que mais nos acusaram de ter feito.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"CAIU\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A anterior está com a Industries, no complexo subterrâneo. A seguinte está com quem trabalha embaixo d'água.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 16
+        }
+      ]
     }
   ]
 }
