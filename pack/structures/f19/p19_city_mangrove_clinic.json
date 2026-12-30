@@ -1,0 +1,58 @@
+{
+  "id": "p19_city_mangrove_clinic",
+  "title": "Posto do Mangue",
+  "kind": "natural",
+  "category": "serviços",
+  "function": "Saúde, escola e apoio a comunidades ribeirinhas",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp",
+    "biomesoplenty:bog",
+    "bloomingnature:marshland",
+    "regions_unexplored:fen",
+    "regions_unexplored:old_growth_bayou"
+  ],
+  "equipment": [],
+  "decoration": [
+    "create:weathered_copper_shingle_stairs",
+    "create:weathered_copper_shingle_slab",
+    "create:weathered_copper_shingles",
+    "mcwdoors:mangrove_glass_door",
+    "refurbished_furniture:birch_storage_cabinet",
+    "cluttered:assorted_glass_jars",
+    "refurbished_furniture:birch_chair",
+    "refurbished_furniture:dark_ceiling_light",
+    "refurbished_furniture:birch_desk",
+    "handcrafted:birch_nightstand",
+    "mcwfurnitures:birch_counter",
+    "another_furniture:white_lamp",
+    "supplementaries:blackboard",
+    "handcrafted:terracotta_wide_pot"
+  ],
+  "recoverable": [],
+  "recovery": "Remédios e móveis à mão. Painéis solares saem com picareta e vêm sem ligação.",
+  "manual": [
+    "Tudo fica sobre estacas: o piso está 4 blocos acima da água e as estacas descem 10 blocos.",
+    "Subida pelo cais ao sul, ao lado da lancha."
+  ],
+  "compatibility": "Powah + Create + Refurbished Furniture",
+  "validation": "visual",
+  "floors": [
+    [
+      "Posto, escola e alojamento",
+      14,
+      19,
+      17
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 10,
+    "spacing": 48,
+    "depth": 1,
+    "radius": 40
+  }
+}
