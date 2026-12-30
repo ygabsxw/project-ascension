@@ -1,0 +1,62 @@
+{
+  "id": "p19_sea_abyssal_lab_dorm",
+  "title": "Laboratório abissal · alojamento",
+  "kind": "piece",
+  "category": "habitação",
+  "function": "Refeitório, cabines e sala de descanso",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "hybrid_aquatic:trench",
+    "hybrid_aquatic:cold_trench",
+    "hybrid_aquatic:lukewarm_trench",
+    "minecraft:deep_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "equipment": [],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "factory_blocks:rust_plates",
+    "mcwdoors:dark_oak_classic_door",
+    "another_furniture:cyan_sofa",
+    "refurbished_furniture:dark_oak_table",
+    "mcwfurnitures:dark_oak_counter",
+    "handcrafted:dark_oak_nightstand",
+    "mcwfurnitures:dark_oak_drawer",
+    "mcwfurnitures:dark_oak_modern_desk",
+    "refurbished_furniture:dark_oak_chair",
+    "handcrafted:white_cup",
+    "hybrid_aquatic:tube_worm"
+  ],
+  "recoverable": [],
+  "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
+  "manual": [
+    "O interior fica seco enquanto a casca estiver fechada. Entrada pelo poço do núcleo ou da doca, subindo por baixo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Refeitório",
+      9,
+      13,
+      12
+    ],
+    [
+      "Cabines",
+      14,
+      18,
+      16
+    ],
+    [
+      "Descanso",
+      19,
+      27,
+      21
+    ]
+  ]
+}
