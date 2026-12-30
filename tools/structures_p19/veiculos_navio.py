@@ -80,7 +80,7 @@ def container_ship():
         v.door(0, 2, z, "createdeco:industrial_iron_door", "north")
     for z in (17, 19, 22, 27, 29, 31, 36, 38, 40):
         v.fill(3, 2, z, 4, 3 + z % 2, z + 1 if z % 3 else z, "minecraft:barrel" if z % 4 else "create:cardboard_block", keep=True)
-    v.eq(0, 2, 33, "create:portable_storage_interface", facing="north")
+    v.eq(2, 2, 33, "create:portable_storage_interface", facing="north")
     for z in (20, 30, 39, 47):
         v.put(0, D - 2, z, k.lantern(True))
     # superestrutura de quatro andares na popa
@@ -155,7 +155,7 @@ def container_ship():
     return v
 
 
-@vehicle("p19_vehicle_research_ship", title="Navio de pesquisa oceânica", category="embarcação", era=6, organization="Abyssal Research",
+@vehicle("p19_vehicle_research_ship", validation="visual", title="Navio de pesquisa oceânica", category="embarcação", era=6, organization="Abyssal Research",
          function="Expedição com laboratório, pórtico para submersível e heliponto na proa")
 def research_ship():
     v = V(10, 32, 60)

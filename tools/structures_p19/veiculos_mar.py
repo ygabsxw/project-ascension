@@ -96,7 +96,7 @@ def hatch(v, x, deck, z, bottom, facing="north"):
         v.put(x, y, z + dz, "minecraft:spruce_planks", False)
 
 
-@vehicle("p19_vehicle_fishing_trawler", title="Traineira de pesca", category="embarcação", era=4, organization="Abyssal Research",
+@vehicle("p19_vehicle_fishing_trawler", validation="visual", title="Traineira de pesca", category="embarcação", era=4, organization="Abyssal Research",
          function="Pesca costeira com porão de peixe, guincho e pórtico de rede")
 def fishing_trawler():
     v = V(8, 26, 36)
@@ -164,7 +164,7 @@ def fishing_trawler():
     return v
 
 
-@vehicle("p19_vehicle_sailboat", title="Veleiro de cruzeiro", category="embarcação", era=2,
+@vehicle("p19_vehicle_sailboat", validation="visual", title="Veleiro de cruzeiro", category="embarcação", era=2,
          function="Viagem costeira a vela com cabine para dois")
 def sailboat():
     v = V(7, 36, 34)
