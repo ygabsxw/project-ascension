@@ -1,0 +1,91 @@
+{
+  "id": "p19_polar_seed_vault",
+  "title": "Silo polar de sementes",
+  "kind": "natural",
+  "category": "biologia",
+  "function": "Guarda criogênica de sementes e amostras de DNA",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_slopes",
+    "biomesoplenty:tundra",
+    "biomesoplenty:snowy_coniferous_forest",
+    "regions_unexplored:frozen_tundra",
+    "regions_unexplored:frozen_pine_taiga",
+    "regions_unexplored:icy_heights"
+  ],
+  "equipment": [
+    "functionalstorage:birch_4",
+    "immersiveengineering:capacitor_lv",
+    "jurassicreborn:cleaning_station",
+    "jurassicreborn:dna_extractor",
+    "jurassicreborn:dna_sequencer",
+    "jurassicreborn:dna_storage",
+    "jurassicreborn:dna_synthesizer",
+    "jurassicreborn:embryonic_machine",
+    "jurassicreborn:incubator",
+    "refurbished_furniture:light_fridge",
+    "tfmg:freezer"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "jurassicreborn:gypsum_tiles",
+    "jurassicreborn:corrugated_steel",
+    "jurassicreborn:refined_gypsum_panel",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:slab_concrete",
+    "jurassicreborn:araucaria_planks",
+    "immersiveengineering:concrete_leaded",
+    "tfmg:factory_floor",
+    "ecologics:snow_brick_slab",
+    "jurassicreborn:araucaria_log",
+    "immersiveengineering:stairs_concrete",
+    "refurbished_furniture:birch_crate",
+    "immersiveengineering:concrete_reinforced"
+  ],
+  "recoverable": [
+    "functionalstorage:birch_4",
+    "immersiveengineering:capacitor_lv",
+    "jurassicreborn:cleaning_station",
+    "jurassicreborn:dna_extractor",
+    "jurassicreborn:dna_sequencer",
+    "jurassicreborn:dna_storage",
+    "jurassicreborn:dna_synthesizer",
+    "jurassicreborn:embryonic_machine",
+    "jurassicreborn:incubator",
+    "refurbished_furniture:light_fridge",
+    "tfmg:freezer"
+  ],
+  "recovery": "Gaveteiros, sequenciador, extrator e armazém de DNA saem com picareta. Retire o conteúdo antes.",
+  "manual": [
+    "O frio das câmaras vem da rocha gelada. Os freezers da sala técnica esperam energia e fluido refrigerante do jogador.",
+    "As máquinas de DNA pedem energia, tubos de ensaio e amostras próprias. Nenhuma amostra pronta foi deixada nelas."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Câmaras e corredor",
+      4,
+      10,
+      7
+    ],
+    [
+      "Vestíbulo",
+      14,
+      20,
+      17
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 14,
+    "spacing": 52,
+    "depth": 1,
+    "radius": 48
+  }
+}

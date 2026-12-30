@@ -60,6 +60,7 @@ Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) fora
 | 3 | `p19_vehicle_dump_truck` (Caminhão fora de estrada, era 6); `p19_vehicle_tanker_truck` (Caminhão-tanque, era 5); `p19_vehicle_container_ship` (Porta-contêineres, era 6); `p19_vehicle_tugboat` (Rebocador de porto, era 5); `p19_vehicle_steam_locomotive` (Locomotiva a vapor 2-4-0, era 4); `p19_vehicle_metro_unit` (Unidade de metrô, era 6) | check sem erro, registro real, foto revista | veículos, primeiro lote |
 | 4 | `p19_sea_icebreaker` (Quebra-gelo preso na banquisa, era 4); `p19_sea_abyssal_lab` (Laboratório abissal modular, era 6) | check sem erro, registro real, foto revista | mar, quebra-gelo e laboratório abissal |
 | 5 | `p19_vehicle_cargo_plane` (Cargueiro quadrimotor, era 7); `p19_vehicle_heavy_helicopter` (Helicóptero pesado, era 7); `p19_plan_wind_farm` (Parque eólico de três torres, era 4); `p19_plan_nuclear_island` (Ilha nuclear, era 8) | check sem erro, registro real, foto revista | aeronaves e energia |
+| 6 | `p19_directorate_site_zero` (Sítio Zero, era 9); `p19_polar_seed_vault` (Silo polar de sementes, era 5) | check sem erro, registro real, foto revista | Sítio Zero e cofre polar |
 
 ## Pendente em jogo
 
