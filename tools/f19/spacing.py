@@ -263,6 +263,7 @@ INTOCADOS = ('betterfortresses:', 'betterstrongholds:', 'twilightforest:', 'icea
 # Estas têm preferência sobre as nossas: a fortaleza do Nether e as cavernas que formam os biomas do Alex's Caves.
 CAVERNAS = {'dino_bowl': 'primordial_caves', 'ferrocave': 'magnetic_caves', 'acid_pit': 'toxic_caves', 'cake_cave': 'candy_cavity',
             'ocean_trench': 'abyssal_chasm', 'forlorn_canyon': 'forlorn_hollows'}
+# Elas nunca cedem: em teste, a caverna cedia ao sorteio de uma construção nossa que não nascia ali, e o bioma ficava vazio.
 ACIMA = ('betterfortresses:fortress', *('alexscaves:' + k for k in CAVERNAS))
 RARO = .02  # parte mínima de um conjunto que cruzava as nossas para ele passar a ceder
 DIMENSAO = {'minecraft:overworld': 'terra', 'minecraft:the_nether': 'nether'}
@@ -311,7 +312,7 @@ def aprender(pasta):
             continue
         geral = dict(alcance=[max(v) for v in zip(*(m['alcance'] for m in vistos))], dims=set().union(*(m['dims'] for m in vistos)))
         for t in membros if any(cruzou[m] for m in membros) else ():
-            if not t.startswith(INTOCADOS):
+            if not t.startswith(INTOCADOS) and t not in ACIMA:
                 m = mede.get(t, geral)
                 outros[t] = dict(alcance=m['alcance'], dims=sorted(m['dims'] & dims), **({'vilas': True} if nome == 'minecraft:villages' else {}))
     tabela['terceiros'] = dict(sorted(outros.items()))
@@ -354,14 +355,11 @@ def terceiros(tabela, nominal):
             if alc and set(tabela['altura'].get(j, (0, v['dims']))[1]) & set(v['dims']) and not (v.get('vilas') and zona.get(j, 0) >= r):
                 perto.append((j, r))
         if perto:
-            grupos.setdefault((t in tabela['acima'], tuple(perto)), []).append(t)
-    for (caverna, perto), nomes in sorted(grupos.items()):
-        nome = f'outros_{zlib.crc32(repr((caverna, perto)).encode()):08x}'
+            grupos.setdefault(tuple(perto), []).append(t)
+    for perto, nomes in sorted(grupos.items()):
+        nome = f'outros_{zlib.crc32(repr((False, perto)).encode()):08x}'
         # O ponto delas pode estar no fundo: lê o bioma bem acima, onde vale o da superfície.
         regra = sem([(j, r, OUTRO) for j, r in perto], zona)
-        if caverna:  # dentro do bioma dela, quem cede são as nossas; fora, é ela
-            regra = dict(type=CHAO + 'any_of', conditions=[
-                dict(type=CHAO + 'in_biome', biomes='#ascension:cavernas/' + t.split(':')[1]) for t in nomes] + [regra])
         files[DATA / f'tags/worldgen/structure/cede_lugar/{nome}.json'] = dict(replace=False, values=[dict(id=t, required=False) for t in sorted(nomes)])
         files[DATA / f'lithostitched/worldgen_modifier/{nome}.json'] = dict(
             type=CHAO + 'set_structure_spawn_condition', structures='#ascension:cede_lugar/' + nome, append=True, spawn_condition=regra)

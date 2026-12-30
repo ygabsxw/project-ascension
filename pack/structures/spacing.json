@@ -2980,32 +2980,6 @@
         "minecraft:overworld"
       ]
     },
-    "alexscaves:dino_bowl": {
-      "alcance": [
-        111,
-        111,
-        111,
-        111,
-        111,
-        111
-      ],
-      "dims": [
-        "minecraft:overworld"
-      ]
-    },
-    "alexscaves:ferrocave": {
-      "alcance": [
-        95,
-        95,
-        95,
-        95,
-        95,
-        95
-      ],
-      "dims": [
-        "minecraft:overworld"
-      ]
-    },
     "ars_nouveau:guardian_wilden_den": {
       "alcance": [
         39,
