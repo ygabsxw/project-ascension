@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "nova_structures:illager_hideout",
-      "required": false
-    }
-  ]
-}

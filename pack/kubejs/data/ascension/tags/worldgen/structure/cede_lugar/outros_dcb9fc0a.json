@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "minecraft:ancient_city",
-      "required": false
-    }
-  ]
-}

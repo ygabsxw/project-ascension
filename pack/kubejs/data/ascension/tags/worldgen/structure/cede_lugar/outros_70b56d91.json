@@ -6,10 +6,6 @@
       "required": false
     },
     {
-      "id": "minecraft:ruined_portal_mountain",
-      "required": false
-    },
-    {
       "id": "nova_structures:wild_ruin",
       "required": false
     }

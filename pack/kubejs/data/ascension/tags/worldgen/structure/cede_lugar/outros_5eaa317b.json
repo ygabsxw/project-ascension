@@ -8,10 +8,6 @@
     {
       "id": "dungeons_arise:illager_fort",
       "required": false
-    },
-    {
-      "id": "jurassicreborn:desert_digsite",
-      "required": false
     }
   ]
 }

@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "ad_astra:lunar_tower",
-      "required": false
-    }
-  ]
-}

@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "iceandfire:graveyard",
-      "required": false
-    },
-    {
       "id": "nova_structures:tavern_desert",
       "required": false
     },

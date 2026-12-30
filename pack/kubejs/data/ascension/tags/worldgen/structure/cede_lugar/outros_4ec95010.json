@@ -2,31 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "bloomingnature:cave",
-      "required": false
-    },
-    {
-      "id": "bloomingnature:swamp_hut",
-      "required": false
-    },
-    {
-      "id": "bloomingnature:swamp_ruin_2",
-      "required": false
-    },
-    {
       "id": "botania:exploration_plant",
-      "required": false
-    },
-    {
-      "id": "mowziesmobs:frostmaw_spawn",
-      "required": false
-    },
-    {
-      "id": "repurposed_structures:igloo_mushroom",
-      "required": false
-    },
-    {
-      "id": "repurposed_structures:igloo_stone",
       "required": false
     }
   ]

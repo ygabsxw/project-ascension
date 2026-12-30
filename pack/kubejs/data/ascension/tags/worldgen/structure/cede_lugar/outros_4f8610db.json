@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "supplementaries:galleon",
-      "required": false
-    }
-  ]
-}

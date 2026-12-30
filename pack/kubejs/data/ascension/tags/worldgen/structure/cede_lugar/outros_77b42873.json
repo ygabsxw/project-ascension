@@ -2,15 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "friendsandfoes:illusioner_shack",
-      "required": false
-    },
-    {
       "id": "minecolonies:barbarian_camp",
-      "required": false
-    },
-    {
-      "id": "minecolonies:desert_camp",
       "required": false
     }
   ]

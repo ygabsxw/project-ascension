@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "nova_structures:end_ship",
-      "required": false
-    }
-  ]
-}

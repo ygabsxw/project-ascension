@@ -47,6 +47,7 @@ public final class Spacing {
                     for (int x = -q; x < q; x++) for (int z = -q; z < q; z++) cs.add(new ChunkPos(x, z));
                     mede(e.getServer(), "quadrado", d.getKey(), cs, true);
                 }
+                if (area.has("biomas")) biomas(e.getServer(), area.getAsJsonArray("biomas"));
                 LOG.info("ESPACO FIM");
             } catch (Throwable t) {
                 LOG.error("ESPACO ERRO", t);
@@ -106,6 +107,18 @@ public final class Spacing {
         Files.writeString(DIR.resolve(modo + "__" + dim.replace(":", "__") + ".json"),
                 "{\"chunks\":" + chunks.size() + ",\"erros\":[" + String.join(",", erros) + "],\"starts\":[" + String.join(",", starts) + "]}");
         LOG.info("ESPACO {} {} chunks {} erros {} s {}", modo, dim, chunks.size(), erros.size(), (System.currentTimeMillis() - t) / 1000);
+    }
+
+    /** Bioma do overworld em cada ponto [x, y, z] pedido em area.json. */
+    static void biomas(MinecraftServer server, JsonArray pontos) throws IOException {
+        var fonte = server.overworld().getChunkSource();
+        JsonArray out = new JsonArray();
+        for (var p : pontos) {
+            var a = p.getAsJsonArray();
+            out.add(fonte.getGenerator().getBiomeSource().getNoiseBiome(a.get(0).getAsInt() >> 2, a.get(1).getAsInt() >> 2, a.get(2).getAsInt() >> 2,
+                    fonte.randomState().sampler()).unwrapKey().get().location().toString());
+        }
+        Files.writeString(DIR.resolve("biomas.json"), out.toString());
     }
 
     /** Conjuntos, biomas de cada estrutura e conjuntos por dimensão, como o jogo carregou. */

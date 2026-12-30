@@ -2,23 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "alexscaves:underground_cabin",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:starbuncle_shrine",
-      "required": false
-    },
-    {
       "id": "nova_structures:illager_camp",
-      "required": false
-    },
-    {
-      "id": "nova_structures:mangrove_witch_hut",
-      "required": false
-    },
-    {
-      "id": "underwater_village:cold_gate",
       "required": false
     }
   ]

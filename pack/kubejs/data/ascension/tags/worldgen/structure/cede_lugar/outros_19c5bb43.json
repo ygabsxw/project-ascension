@@ -8,10 +8,6 @@
     {
       "id": "botania:exploration_lake",
       "required": false
-    },
-    {
-      "id": "dungeons_arise:wishing_well",
-      "required": false
     }
   ]
 }

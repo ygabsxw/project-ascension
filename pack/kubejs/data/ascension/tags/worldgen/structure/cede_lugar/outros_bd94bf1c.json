@@ -12,10 +12,6 @@
     {
       "id": "dungeons_arise:typhon",
       "required": false
-    },
-    {
-      "id": "nova_structures:jungle_ruins",
-      "required": false
     }
   ]
 }

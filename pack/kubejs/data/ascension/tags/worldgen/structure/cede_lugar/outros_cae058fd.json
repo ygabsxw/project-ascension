@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "minecolonies:asian_colony",
-      "required": false
-    },
-    {
       "id": "repurposed_structures:village_giant_taiga",
       "required": false
     }

@@ -44,7 +44,7 @@ def compilar(servidor, destino):
                 z.write(c, c.relative_to(Path(d, "c")).as_posix())
 
 
-def medir(servidor, saida, seeds, quadrado, dados):
+def medir(servidor, saida, seeds, quadrado, dados, biomas=None):
     saida.mkdir(parents=True, exist_ok=True)
     props, troca, mod = servidor / "server.properties", servidor / "espaco", servidor / "mods/espaco-medicao.jar"
     original = props.read_bytes()
@@ -64,7 +64,7 @@ def medir(servidor, saida, seeds, quadrado, dados):
                     raise SystemExit(f"porta {porta} em uso: já há um servidor ligado")
             shutil.rmtree(troca, ignore_errors=True)
             troca.mkdir()
-            (troca / "area.json").write_text(json.dumps(dict(lista=lista, quadrado=quadrado)), encoding="utf-8")
+            (troca / "area.json").write_text(json.dumps(dict(lista=lista, quadrado=quadrado, **({"biomas": json.loads(biomas.read_text())} if biomas else {}))), encoding="utf-8")
             novo = re.sub(rb"(?m)^level-seed=.*?(\r?)$", b"level-seed=%d\\1" % seed, original)
             # A medição segura a thread do servidor; sem isto o vigia o derrubaria.
             props.write_bytes(re.sub(rb"(?m)^max-tick-time=.*?(\r?)$", b"max-tick-time=-1\\1", novo))
@@ -90,7 +90,8 @@ def medir(servidor, saida, seeds, quadrado, dados):
                 modo, ns, dim = f.stem.split("__", 2)
                 juntos[f"{modo} {ns}:{dim}"] = json.loads(f.read_text(encoding="utf-8"))
             (saida / f"{seed}.json").write_text(json.dumps(juntos, separators=(",", ":")), encoding="utf-8")
-            shutil.copyfile(troca / "conjuntos.json", saida / "conjuntos.json")
+            for f in ("conjuntos.json", *(["biomas.json"] if biomas else [])):
+                shutil.copyfile(troca / f, saida / f)
             shutil.rmtree(mundo, ignore_errors=True)
     finally:
         if p and p.poll() is None:
@@ -170,9 +171,10 @@ if __name__ == "__main__":
     m = s.add_parser("medir"); m.add_argument("--servidor", type=Path, required=True); m.add_argument("--saida", type=Path, required=True)
     m.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     m.add_argument("--dados", type=Path, default=AQUI.parents[1] / "pack/kubejs/data/ascension", help="dados a medir; use os de outro checkout para o antes")
+    m.add_argument("--biomas", type=Path, help="JSON com pontos [x, y, z] do overworld: grava o bioma de cada um em biomas.json")
     c = s.add_parser("comparar"); c.add_argument("depois", type=Path); c.add_argument("antes", type=Path, nargs="?"); c.add_argument("--detalhes", action="store_true")
     a = p.parse_args()
     if a.acao == "medir":
-        medir(a.servidor.resolve(), a.saida.resolve(), a.seeds, QUADRADO, a.dados.resolve())
+        medir(a.servidor.resolve(), a.saida.resolve(), a.seeds, QUADRADO, a.dados.resolve(), a.biomas)
     else:
         sys.exit(1 if comparar(a.depois, a.antes, a.detalhes) else 0)

@@ -16,10 +16,6 @@
     {
       "id": "repurposed_structures:ruins_land_warm",
       "required": false
-    },
-    {
-      "id": "unusual_prehistory:cliff_fossil",
-      "required": false
     }
   ]
 }

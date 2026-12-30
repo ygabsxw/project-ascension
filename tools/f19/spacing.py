@@ -18,7 +18,8 @@ chunks em volta e confere o bioma dela. Três partes:
 
 As fichas e os geradores continuam declarando o espaçamento nominal. Este módulo é o único que escreve o final.
 """
-import gzip, json, math, struct, sys, zlib
+import gzip, importlib.util, json, math, struct, sys, zlib
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -195,10 +196,14 @@ def sem(vizinhas, zona):
                 type=CHAO + 'grid', radius=malha, distance_between_points=passo, condition=em, allowed_count=dict(min_inclusive=1, max_inclusive=999))))
         if zona.get(j):  # e, se houver uma vila sorteada mais perto que isto, ela não nasce
             aqui.insert(1, dict(type=CHAO + 'sample_density', density_function='ascension:espaco/vilas', min_inclusive=zona[j]))
-        # A primeira conta descarta quase tudo sem percorrer a grade.
-        perto.append(dict(type=CHAO + 'all_of', conditions=[sorteio(round(max(r, 1) * 2 ** .5 + .01, 2)), dict(
-            type=CHAO + 'grid', radius=16 * max(r, 1), distance_between_points=16, allowed_count=dict(min_inclusive=1, max_inclusive=9999),
-            condition=dict(type=CHAO + 'all_of', conditions=aqui) if len(aqui) > 1 else aqui[0])]))
+        aqui = dict(type=CHAO + 'all_of', conditions=aqui) if len(aqui) > 1 else aqui[0]
+        r, grade = max(r, 1), lambda raio, passo, cond: dict(type=CHAO + 'grid', radius=16 * raio, distance_between_points=16 * passo,
+                                                             condition=cond, allowed_count=dict(min_inclusive=1, max_inclusive=9999))
+        # Cada sorteio lido custa: a primeira conta descarta quase tudo, a malha larga acha o canto e só ali se olha chunk a chunk.
+        busca = grade(1, 1, aqui)
+        if r > 1:
+            busca = grade(r - 1, 2, dict(type=CHAO + 'all_of', conditions=[sorteio(1.42), busca]))
+        perto.append(dict(type=CHAO + 'all_of', conditions=[sorteio(round(r * 2 ** .5 + .01, 2)), busca]))
     return dict(type=CHAO + 'not', condition=dict(type=CHAO + 'any_of', conditions=perto))
 
 
@@ -259,6 +264,7 @@ INTOCADOS = ('betterfortresses:', 'betterstrongholds:', 'twilightforest:', 'icea
 CAVERNAS = {'dino_bowl': 'primordial_caves', 'ferrocave': 'magnetic_caves', 'acid_pit': 'toxic_caves', 'cake_cave': 'candy_cavity',
             'ocean_trench': 'abyssal_chasm', 'forlorn_canyon': 'forlorn_hollows'}
 ACIMA = ('betterfortresses:fortress', *('alexscaves:' + k for k in CAVERNAS))
+RARO = .02  # parte mínima de um conjunto que cruzava as nossas para ele passar a ceder
 DIMENSAO = {'minecraft:overworld': 'terra', 'minecraft:the_nether': 'nether'}
 
 
@@ -270,10 +276,17 @@ def nivel(tabela, slug):
 
 def aprender(pasta):
     """Guarda na tabela o que a medição diz dos outros mods: alcance por altura, dimensões e as que têm preferência."""
-    conj, mede, nossas = read(pasta / 'conjuntos.json')['conjuntos'], {}, []
+    conj, mede, cruzou, quantos = read(pasta / 'conjuntos.json')['conjuntos'], {}, Counter(), Counter()
+    medidor = importlib.util.spec_from_file_location('medidor', ROOT / 'tests/phase19/spacing.py')
+    medidor.loader.exec_module(pares := importlib.util.module_from_spec(medidor))
     for f in sorted(pasta.glob('[0-9]*.json')):
         for chave, d in read(f).items():
             dim = chave.split(' ', 1)[1]
+            quantos.update(s[0] for s in d['starts'])
+            for par in pares.pares(d['starts']):
+                fora = [s[0] for s in par if not s[0].startswith('ascension:')]
+                if len(fora) == 1:
+                    cruzou.update(fora)
             for nome, cx, cz, caixas in d['starts']:
                 x, z = cx * 16, cz * 16
                 m = mede.setdefault(nome, dict(alcance=[0] * len(NIVEIS), base=999, dims=set(), onde=[]))
@@ -292,11 +305,12 @@ def aprender(pasta):
     for nome, c in sorted(conj.items()):
         membros = [e['structure'] for e in c['structures']]
         vistos = [mede[m] for m in membros if m in mede and mede[m]['dims'] & dims]
-        # Em anéis o número é fixo por mundo, e perder uma faria falta.
-        if nome.startswith('ascension:') or not vistos or c['placement']['type'] == 'minecraft:concentric_rings':
+        # Em anéis o número é fixo por mundo, e perder uma faria falta. Quem quase nunca cruza as nossas não precisa ceder.
+        if nome.startswith('ascension:') or not vistos or c['placement']['type'] == 'minecraft:concentric_rings' \
+                or sum(cruzou[m] for m in membros) < RARO * sum(quantos[m] for m in membros):
             continue
         geral = dict(alcance=[max(v) for v in zip(*(m['alcance'] for m in vistos))], dims=set().union(*(m['dims'] for m in vistos)))
-        for t in membros:
+        for t in membros if any(cruzou[m] for m in membros) else ():
             if not t.startswith(INTOCADOS):
                 m = mede.get(t, geral)
                 outros[t] = dict(alcance=m['alcance'], dims=sorted(m['dims'] & dims), **({'vilas': True} if nome == 'minecraft:villages' else {}))

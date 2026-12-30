@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "nova_structures:undead_crypt",
-      "required": false
-    }
-  ]
-}

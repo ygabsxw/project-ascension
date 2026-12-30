@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "betterdungeons:skeleton_dungeon",
-      "required": false
-    }
-  ]
-}

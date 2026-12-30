@@ -2,18 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "apotheosis:tower_spruce",
-      "required": false
-    },
-    {
-      "id": "ars_additions:ruined_portal",
-      "required": false
-    },
-    {
-      "id": "minecraft:igloo",
-      "required": false
-    },
-    {
       "id": "repurposed_structures:pyramid_badlands",
       "required": false
     },
@@ -35,10 +23,6 @@
     },
     {
       "id": "repurposed_structures:pyramid_jungle",
-      "required": false
-    },
-    {
-      "id": "repurposed_structures:pyramid_mushroom",
       "required": false
     },
     {
