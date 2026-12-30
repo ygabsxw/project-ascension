@@ -1,0 +1,76 @@
+# Fase 19 · Claude (19.1, 19.2, 19.3, 19.4, 19.6 e 19.8)
+
+Branch `fase19-structures`, a partir de 18a4fb5, com `fase19-integracao` (6755e9b) mesclada. Regras e comandos em `tools/structures_p19/README.md`. Para retomar: leia "Próxima ação", depois `git log`, depois `dist/p19/LOTE_*.md` (lotes prontos das frentes, só locais).
+
+## Próxima ação
+
+Espaço concluído (28 peças). Receber os lotes das frentes abertas (terra; mar e Genesis; veículos e energia; cidade e indústria), revisar as fotos, commitar com `dist/p19/lote.py` e atualizar a tabela de lotes. O que está gerado e ainda sem revisão fica em `fase19-structures-wip`; `dist/p19/novos.sh` lista o que já está pronto para revisar. Às 05:00 de 30/12 fecha o último lote; depois entram integração e servidor.
+
+## 19.1 · Vistoria do acervo (30/12/2026)
+
+Fotografados 54 tipos naturais e 59 plantas no visualizador (`shots.py --legacy mundo|plantas`, pranchas em `dist/p19/acervo_*.jpg`).
+
+| Situação | Peças | Decisão |
+|---|---|---|
+| Boas por fora, manter | field_lab, aeronautics_hangar, rail_depot, abandoned_port, ocean_platform, genesis_digsite_lab, lunar_crashed_probe, residential_suburb, abandoned_nuclear_plant, hydroelectric_dam, cargo_shipwreck, coastal_lighthouse_drydock, genesis_visitor_center, genesis_aviary_dome | Só recebem ligação e identidade |
+| Mesmo prédio repetido | lunar_mining_colony, venus_atmospheric_lab, mercury_solar_observatory, glacio_cryo_outpost, mars_biosphere, orbital_derelict (o mesmo bloco de três andares com cúpula e tanques) | A frente de espaço cria peças de forma própria. A troca do prédio antigo fica proposta à integração |
+| Caixas simples | orbital_relay_satellite, orbital_shipyard_berth, orbital_fuel_refinery, asteroid_mining_rig, deep_space_observatory, lunar_emergency_bunker | Idem |
+| Pouca leitura | crashed_submarine (casco cinza em degraus), genesis_aquatic_lagoon (tanque sem ambiente), abandoned_data_center (dois blocos iguais) | Alternativas novas em mar e Genesis |
+| Plantas em caixa | space_cargo_ship, mining_vessel, passenger_shuttle, módulos habitat, research, power e docking, orbital_station, comm_satellite, logistics_warehouse, research_lab, modular_factory, aquarium | Versões novas com prefixo `p19_`, sem apagar as antigas |
+| Veículos só casco | offroad_truck, prop_plane, cargo_boat, exploration_submarine | Versões novas com cabine e componentes |
+
+A vistoria foi externa; interiores antigos seguem cobertos só por `audit_structures.py`.
+
+Lacunas: Aether Institute e Ascension Directorate sem sede, biomas frios quase vazios, Nether e End sem peça própria, nenhum helicóptero, locomotiva ou nave com forma própria.
+
+## Base comum
+
+- `registry.py`: índice local de 40.834 blocos, 56.276 itens, 394 biomas e 78 dimensões, com o nível de evidência de cada bloco (servidor, vanilla ou jar). Fora do índice: IDs que o servidor já negou e os `UNREGISTERED` de `tools/registry_index.py`.
+- `base.py`: ficha, pool, loot e estado validado em um só decorador. Paletas das oito organizações conforme NARRATIVE.md.
+- `check.py`: contrato, blocos proibidos, apoio, portas e camas inteiras, partes soltas, caminho até os baús, montagem jigsaw em três sementes. ERRO bloqueia; aviso pede olhar.
+- `dist/p19/PAUSA`: enquanto existir, `shots.py` recusa rodar (servidor de teste de outro Dev no ar).
+- `shots.py`: fotos no visualizador real, um processo pesado por vez, prioridade baixa.
+
+Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) foram copiados para `dist/p19/real` e viraram o índice (`real.py --adopt`). Cada bloco, propriedade, item de loot e bioma das peças é comparado com ele por `real.py`. Na primeira comparação, 107 modelos tinham só dois blocos inexistentes, já em troca: `bellsandwhistles:sliding_metro_door` e `createaddition:accumulator`.
+
+## Decisões
+
+- As instalações foram esvaziadas e arrumadas antes da partida (LORE.md): máquinas desligadas, portas destrancadas, desgaste só de tempo. Títulos e fichas sem revelação da história.
+- Sem placas nem estandartes nos NBT (o contrato não aceita). A sinalização entra por `identity_p18.py`.
+- Veículos são plantas estáticas. O manual de cada um lista a montagem; nada é declarado operado.
+
+## Pontos para o integrador
+
+1. `tools/f19/catalog.py --write` registra as peças novas. Rode só na integração; aqui existe apenas a prévia em `dist/p19/registro`.
+2. Nether: os quatro modos do contrato usam mapa de altura e colocariam a peça sobre o teto de bedrock. Proposta: modo `fixed`, sem `project_start_to_heightmap`, `start_height` absoluto, `terrain_adaptation: none`. Até lá a peça do Nether é `kind: piece`.
+3. `tools/structures_p12/identity_p18.py`: incluir os slugs `p19_` em `OWNER`, pela organização de cada ficha.
+4. Visualizador: `farmersdelight:canvas_rug` aparece como cubo cheio; no modelo do JAR ele é fino.
+5. `registration()` em `tools/f19/catalog.py`: incluir `"liquid_settings": "ignore_waterlogging"` nos modos `coast` e `seabed`. Sem isso, escadas, lajes e baús dos interiores secos podem alagar.
+6. Peças com piso bem abaixo do solo (rift, seed vault, Sítio Zero, End, colisor): testar `terrain_adaptation: none`, porque `beard_thin` pode escavar um vão em volta do subsolo.
+7. Nether, valores pretendidos: `start_height` absoluto 31 (piso em Y 44), etapa `underground_decoration`, spacing 48.
+8. Jurassic Reborn 1.4.2: `cleaning_station`, `dna_extractor`, `dna_sequencer`, `dna_synthesizer`, `embryonic_machine` e `embryo_calcification_machine` parecem só kits sem função (leitura do JAR). As peças novas usam a linha atual, de `fossil_cleaner` a `incubator`. Conferir quests e receitas que citem as antigas.
+
+## Lotes
+
+| Lote | Peças | Validação | Commit |
+|---|---|---|---|
+| 0 | p19_survey_camp (posto de topografia, 25×15×23, Era I) | check sem erro nem aviso, foto revista | este |
+| 1 | `p19_space_europa_drill` (Estação subglacial de Europa, era 8); `p19_space_lunar_heritage` (Sítio do primeiro pouso, era 7); `p19_space_orbit_ring` (Colônia orbital em anel, era 9); `p19_space_plan_heavy_lifter` (Foguete pesado de dois estágios, era 7); `p19_space_plan_crew_shuttle` (Ônibus espacial tripulado, era 7); `p19_space_plan_station_core` (Núcleo de estação, era 8); `p19_space_plan_station_habitat` (Módulo inflável de habitação, era 8) | check sem erro, registro real, foto revista | espaço, primeira amostra |
+| 2 | `p19_space_titan_extractor` (Extrator de metano de Titã, era 8); `p19_space_lunar_farside` (Radiobservatório da face oculta, era 7); `p19_space_mars_spaceport` (Porto espacial de Marte, era 8); `p19_space_mars_ice_mine` (Mina de gelo polar, era 8); `p19_space_plan_lander` (Módulo de pouso Pioneiro, era 6); `p19_space_plan_station_lab` (Módulo de laboratório, era 8); `p19_space_plan_station_greenhouse` (Módulo de estufa, era 8); `p19_space_plan_station_truss` (Treliça solar da estação, era 8) | check sem erro, registro real, foto revista | espaço, Titã, Lua, porto de Marte e módulos |
+| 3 | `p19_vehicle_dump_truck` (Caminhão fora de estrada, era 6); `p19_vehicle_tanker_truck` (Caminhão-tanque, era 5); `p19_vehicle_container_ship` (Porta-contêineres, era 6); `p19_vehicle_tugboat` (Rebocador de porto, era 5); `p19_vehicle_steam_locomotive` (Locomotiva a vapor 2-4-0, era 4); `p19_vehicle_metro_unit` (Unidade de metrô, era 6) | check sem erro, registro real, foto revista | veículos, primeiro lote |
+| 4 | `p19_sea_icebreaker` (Quebra-gelo preso na banquisa, era 4); `p19_sea_abyssal_lab` (Laboratório abissal modular, era 6) | check sem erro, registro real, foto revista | mar, quebra-gelo e laboratório abissal |
+| 5 | `p19_vehicle_cargo_plane` (Cargueiro quadrimotor, era 7); `p19_vehicle_heavy_helicopter` (Helicóptero pesado, era 7); `p19_plan_wind_farm` (Parque eólico de três torres, era 4); `p19_plan_nuclear_island` (Ilha nuclear, era 8) | check sem erro, registro real, foto revista | aeronaves e energia |
+| 6 | `p19_directorate_site_zero` (Sítio Zero, era 9); `p19_polar_seed_vault` (Silo polar de sementes, era 5) | check sem erro, registro real, foto revista | Sítio Zero e cofre polar |
+| 7 | `p19_aether_rift_observatory` (Observatório Arcano da Fenda, era 5); `p19_vehicle_fishing_trawler` (Traineira de pesca, era 4); `p19_vehicle_research_ship` (Navio de pesquisa oceânica, era 6); `p19_vehicle_sailboat` (Veleiro de cruzeiro, era 2) | check sem erro, registro real, foto revista | Observatório Arcano e barcos |
+| 8 | `p19_aether_sky_observatory` (Observatório das Ilhas, era 5); `p19_end_containment` (Santuário do Anel Aberto, era 8); `p19_nether_geothermal` (Posto geotérmico Fornalha Baixa, era 4); `p19_genesis_coast_labs` (Laboratórios costeiros Genesis, era 6); `p19_sea_nodule_mine` (Mina de nódulos, era 5) | check sem erro, registro real, foto revista | Nether, End, céu do Aether, nódulos e biologia marinha |
+| 9 | `p19_vehicle_box_truck` (Caminhão baú, era 4); `p19_vehicle_bus` (Ônibus rodoviário, era 4); `p19_vehicle_cargo_submarine` (Submarino cargueiro, era 7); `p19_vehicle_crane_truck` (Caminhão guindaste, era 6); `p19_vehicle_diesel_locomotive` (Locomotiva diesel de linha, era 6); `p19_vehicle_micro_submersible` (Submersível de observação, era 5); `p19_vehicle_mobile_lab` (Laboratório móvel, era 5); `p19_vehicle_pickup` (Picape de serviço, era 4); `p19_vehicle_safari_jeep` (Jipe de safári, era 4); `p19_vehicle_scout_car` (Carro batedor, era 3); `p19_genesis_safari_lodge` (Hospedaria Safári Genesis, era 5) | check sem erro, registro real, foto revista | carros, caminhões, submarinos e hospedagem de safári |
+| 10 | `p19_space_io_forge` (Posto geotérmico de Io, era 8); `p19_space_orbit_debris` (Destroços do cargueiro Rota 9, era 7); `p19_space_orbit_solar_array` (Usina solar orbital Hélio-2, era 7); `p19_space_phobos_outpost` (Garimpo ancorado de Fobos, era 8); `p19_space_plan_launch_pad` (Plataforma de lançamento terrestre, era 6); `p19_space_plan_mining_tug` (Rebocador minerador Cinzel, era 8); `p19_space_plan_orbital_freighter` (Cargueiro orbital de espinha, era 8); `p19_space_plan_orbital_shipyard` (Estaleiro orbital, era 9); `p19_space_plan_planet_base` (Base planetária pressurizada, era 7); `p19_space_plan_weather_satellite` (Satélite meteorológico, era 6) | check sem erro, registro real, foto revista | espaço completo: Io, Fobos, órbita, naves e base |
+| 11 | `p19_terra_deep_dish` (Radiotelescópio Cume Branco, era 5); `p19_nexus_automation_foundry` (Fundição de automação Nexus, era 5); `p19_genesis_plan_vet_center` (Centro veterinário Genesis, era 5) | check sem erro, registro real, foto revista | antena, fundição Nexus e centro veterinário |
+| 12 | `p19_helios_collider` (Colisor Hélios, era 6); `p19_helios_ring` (Anel do colisor, era 6); `p19_helios_injector` (Injetor linear, era 6); `p19_sea_tanker_wreck` (Petroleiro partido, era 4); `p19_genesis_plan_incubation` (Centro de incubação Genesis, era 5); `p19_plan_battery_bank` (Banco de baterias, era 7); `p19_plan_diesel_powerhouse` (Casa de motores diesel, era 6); `p19_plan_geothermal` (Usina geotérmica, era 6); `p19_plan_solar_field` (Campo solar com seguidores, era 6); `p19_plan_steam_turbine_hall` (Salão de máquinas a vapor, era 5) | check sem erro, registro real, foto revista | colisor Helios, petroleiro, incubação e cinco usinas |
+| 13 | `p19_helios_wind_ridge` (Usina de crista Helios, era 4); `p19_industry_oil_rail_terminal` (Terminal ferroviário de combustíveis, era 4); `p19_industry_quarry` (Pedreira escalonada, era 3); `p19_terra_rural_airfield` (Aeródromo rural, era 4); `p19_terra_alpine_village` (Vila alpina, era 3); `p19_terra_alpine_village_b` (Vila alpina, planta B, era 3); `p19_sea_shipyard` (Estaleiro da carreira única, era 4); `p19_genesis_plan_marine_lagoon` (Laguna marinha Genesis, era 6); `p19_genesis_plan_paddock_module` (Módulo de cerca de recinto Genesis, era 5); `p19_genesis_plan_safari_gate` (Portão de safári com eclusa Genesis, era 5) | check sem erro, registro real, foto revista | aeródromo, pedreira, terminal de óleo, crista eólica, vila alpina, estaleiro e recintos Genesis |
+| 14 | `p19_plan_hydro_turbine` (Hidrelétrica em arco, era 5); `p19_vehicle_scout_airship` (Dirigível de reconhecimento, era 5); `p19_vehicle_flat_wagon` (Vagão prancha, era 4); `p19_vehicle_hopper_wagon` (Vagão tremonha, era 5); `p19_vehicle_passenger_car` (Carro de passageiros, era 4); `p19_vehicle_shunter` (Locomotiva manobreira, era 5); `p19_vehicle_tank_wagon` (Vagão-tanque, era 5); `p19_vehicle_bush_plane` (Avião de mato, era 4); `p19_vehicle_utility_helicopter` (Helicóptero utilitário, era 5) | check sem erro, registro real, foto revista | trens, aeronaves leves e hidrelétrica |
+| 15 | `p19_vehicle_biplane` (Biplano de acrobacia, era 3); `p19_vehicle_seaplane` (Hidroavião bimotor, era 5); `p19_vehicle_vtol_transport` (Transporte VTOL, era 8) | check sem erro, registro real, foto revista | biplano, hidroavião e transporte VTOL |
+
+## Pendente em jogo
+
+Colocação natural, `/place`, recuperação das máquinas, Lootr, Schematicannon, montagem física dos veículos, pressão e oxigênio. Nada disso foi testado nesta etapa.

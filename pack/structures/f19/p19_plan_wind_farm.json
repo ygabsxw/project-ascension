@@ -1,0 +1,69 @@
+{
+  "id": "p19_plan_wind_farm",
+  "title": "Parque eólico de três torres",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Geração a partir de velas do Create, com alternadores nas naceles e subestação com armazenamento",
+  "organization": "Helios Energy",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:windmill_bearing",
+    "createaddition:alternator",
+    "createaddition:large_connector",
+    "createaddition:modular_accumulator",
+    "energymeter:meter",
+    "immersiveengineering:capacitor_hv",
+    "mekanism:basic_energy_cube",
+    "minecraft:lectern"
+  ],
+  "decoration": [
+    "tfmg:white_concrete",
+    "tfmg:light_gray_concrete",
+    "create:white_sail",
+    "mekanism:basic_universal_cable",
+    "tfmg:orange_concrete",
+    "tfmg:gray_concrete",
+    "tfmg:steel_ladder",
+    "create:andesite_casing",
+    "tfmg:orange_concrete_slab",
+    "tfmg:white_concrete_slab",
+    "tfmg:concrete",
+    "create:red_sail",
+    "mcwfences:mesh_metal_fence",
+    "tfmg:gray_concrete_slab"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 57×54×51. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Terreno plano, aberto e alto. O raio de cada rotor é de 14 blocos à frente da torre. Manter o plano das pás livre de árvores. As três torres têm alturas de cubo diferentes, 33, 37 e 43 blocos sobre a base.",
+    "Insumos · Vento gratuito do Create. Cerca de 90, 102 e 105 velas por rotor. Nenhum combustível.",
+    "Conexões · Rotor, windmill_bearing, eixo, três pares de engrenagem 2:1, alternador, cabo pelo centro da torre, vala até a casa de controle, medidor e cubos. O pátio recebe a saída para a rede local.",
+    "Partida · 1) Conferir se pás, cubo e ponta do cone estão unidos com Super Glue e livres da torre. 2) Ajustar o sentido no windmill_bearing. 3) Clicar no mancal para montar o rotor. 4) Ler velocidade e tensão no Goggles. 5) Configurar as faces dos cubos: entrada no cabo e saída para a rede.",
+    "Controle · O computador da casa sai sem programa. O energymeter mostra a produção. Para parar uma torre, desmontar o rotor clicando no mancal.",
+    "Segurança · Parar o rotor antes de subir à nacele. A escada interna sai por alçapão de ferro, que precisa de botão ou alavanca.",
+    "Manutenção · Escada em toda a torre, luz a cada oito blocos e barril de peças na nacele.",
+    "Limitações · O alternador exige rotação mínima definida no servidor. Se a leitura ficar abaixo, acrescentar rotation_speed_controller. Orientação da face de eixo do alternator a confirmar no jogo.",
+    "Equipamento impresso · computercraft:computer_normal ×1, create:windmill_bearing ×3, createaddition:alternator ×3, createaddition:large_connector ×2, createaddition:modular_accumulator ×4, energymeter:meter ×1, immersiveengineering:capacitor_hv ×2, mekanism:basic_energy_cube ×3, minecraft:lectern ×1. Tudo vazio e desligado.",
+    "Peça manual · 37,1,3 · minecraft:stone_button · 1 · ao lado de cada porta de ferro · abertura das portas e alçapões · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "visual",
+  "floors": [
+    [
+      "Subestação e torres",
+      0,
+      4,
+      2
+    ],
+    [
+      "Nacele baixa",
+      31,
+      36,
+      33
+    ]
+  ]
+}

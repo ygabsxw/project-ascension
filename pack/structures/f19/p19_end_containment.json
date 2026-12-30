@@ -1,0 +1,61 @@
+{
+  "id": "p19_end_containment",
+  "title": "Santuário do Anel Aberto",
+  "kind": "natural",
+  "category": "ciência",
+  "function": "Vigília e contenção, hoje sem nada dentro",
+  "organization": "Aether Institute",
+  "era": 8,
+  "dimension": "minecraft:the_end",
+  "biomes": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands"
+  ],
+  "equipment": [
+    "ars_nouveau:arcane_pedestal",
+    "ars_nouveau:ritual_brazier",
+    "ars_nouveau:scribes_table",
+    "computercraft:computer_normal"
+  ],
+  "decoration": [
+    "create:industrial_iron_block",
+    "immersiveengineering:concrete_leaded",
+    "cluttered:card_index",
+    "handcrafted:dark_oak_desk",
+    "handcrafted:warped_table"
+  ],
+  "recoverable": [
+    "ars_nouveau:arcane_pedestal",
+    "ars_nouveau:ritual_brazier",
+    "ars_nouveau:scribes_table",
+    "computercraft:computer_normal"
+  ],
+  "recovery": "Pedestais, braseiro ritual, mesa do escriba e computadores saem com picareta.",
+  "manual": [
+    "A esfera está aberta e vazia. As correntes são só estrutura.",
+    "Mesa, pedestais e braseiro voltam a funcionar com fonte trazida pelo jogador; os computadores ligam isolados."
+  ],
+  "compatibility": "Core · sem alimentação · com Directorate",
+  "validation": "visual",
+  "floors": [
+    [
+      "Claustro e praça",
+      11,
+      17,
+      14
+    ],
+    [
+      "Interior da esfera",
+      15,
+      27,
+      19
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 11,
+    "spacing": 84,
+    "depth": 1,
+    "radius": 52
+  }
+}

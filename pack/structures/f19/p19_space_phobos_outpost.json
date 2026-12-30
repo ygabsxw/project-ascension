@@ -1,0 +1,75 @@
+{
+  "id": "p19_space_phobos_outpost",
+  "title": "Garimpo ancorado de Fobos",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Lavra leve de carbonáceos e lançamento de fardos",
+  "organization": "Ascension Industries",
+  "era": 8,
+  "dimension": "adastraplanets:phobos",
+  "biomes": [
+    "adastraplanets:phobos_grooves"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:mechanical_drill",
+    "mekanism:basic_energy_cube"
+  ],
+  "decoration": [
+    "adastraplanets:carbon_rock",
+    "adastraplanets:carbon_regolith",
+    "adastraplanets:dark_regolith",
+    "adastraplanets:carbon_cobblestone",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "create:industrial_iron_block",
+    "adastraplanets:ferrolith_ore",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "immersiveengineering:alu_scaffolding_standard",
+    "createdeco:brown_shipping_container",
+    "immersiveengineering:alu_fence"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:mechanical_drill",
+    "mekanism:basic_energy_cube"
+  ],
+  "recovery": "Perfuratriz, bateria e suporte à vida saem com configurador ou picareta, vazios.",
+  "manual": [
+    "Gravidade mínima: amarrar-se aos cabos-guia. Tudo aqui está preso por estacas.",
+    "O trilho de lançamento é estrutural. A rede ainda guarda o último fardo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Vala",
+      2,
+      7,
+      6
+    ],
+    [
+      "Abrigo",
+      8,
+      12,
+      10
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 6,
+    "spacing": 80,
+    "depth": 1,
+    "radius": 28
+  }
+}

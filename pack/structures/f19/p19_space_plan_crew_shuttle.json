@@ -1,0 +1,59 @@
+{
+  "id": "p19_space_plan_crew_shuttle",
+  "title": "Ônibus espacial tripulado",
+  "kind": "schematic",
+  "category": "naves",
+  "function": "Transporte de equipe e carga leve à órbita",
+  "organization": "Atlas Aerospace",
+  "era": 7,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced",
+    "rocketnautics:rcs_thruster",
+    "rocketnautics:rocket_thruster",
+    "rocketnautics:sputnik"
+  ],
+  "decoration": [
+    "ad_astra:iron_plating",
+    "ad_astra:steel_plating",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_iron",
+    "create:fluid_tank",
+    "immersiveengineering:steel_scaffolding_standard",
+    "createdeco:cyan_shipping_container",
+    "create:light_blue_seat",
+    "mcwdoors:metal_windowed_door",
+    "ad_astra:iron_panel",
+    "rocketnautics:thruster_mount",
+    "tfmg:industrial_pipe",
+    "ad_astra:small_white_industrial_lamp",
+    "factory_blocks:circuit"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto branco, preto e cinza, sheetmetal_iron, vidro escuro, ad_astra:iron_plating. Quantidades exatas na mesa do Schematicannon.",
+    "Orientação: nariz para o norte (z=0). Precisa de pista plana de 39x54. O trem de pouso é fixo, com a barriga 3 blocos acima do chão.",
+    "Entrada pela porta lateral oeste, em (14,6,13), com escada dobrável de bloco comum.",
+    "Motores: 3 rocketnautics:rocket_thruster com facing=south em (19,10,45), (16,7,45) e (22,7,45). 4 rocketnautics:rcs_thruster em (17,8,3), (21,8,3), (15,11,45) e (23,11,45). Colocar à mão se o canhão recusar.",
+    "Baía central de 6x14: as portas do teto são blocos fixos em quartzo; trocar por contraption de Create para abrir.",
+    "Energia e oxigênio: energizer e oxygen_loader na antessala; ligar cabos e tanque de oxigênio antes da partida. Computador avançado na cabine sem programa.",
+    "Conector padrão da fase 19 no teto não incluído: acoplar pela porta lateral com passarela pressurizada ou transportar módulos na baía.",
+    "Motores e computador de voo contam como não operados até o teste de voo em mundo de criação ou cópia do save.",
+    "Ligar o corpo com o Physics Assembler (Simulated) ou o montador do Cosmonautics e conferir massa, centro de empuxo e colisão antes de embarcar."
+  ],
+  "compatibility": "Create Cosmonautics + Ad Astra · impressão, massa e voo pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabine e compartimento",
+      5,
+      10,
+      7
+    ]
+  ]
+}

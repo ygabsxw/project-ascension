@@ -1,0 +1,85 @@
+{
+  "id": "p19_space_titan_extractor",
+  "title": "Extrator de metano de Titã",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Extração, separação e carga de hidrocarbonetos",
+  "organization": "Ascension Industries",
+  "era": 8,
+  "dimension": "adastraplanets:titan",
+  "biomes": [
+    "adastraplanets:titan_highlands",
+    "adastraplanets:titan_dunes"
+  ],
+  "equipment": [
+    "ad_astra:compressor",
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "mekanism:basic_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "mekanism:chemical_infuser",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator",
+    "mekanism:pressurized_reaction_chamber",
+    "tfmg:flarestack"
+  ],
+  "decoration": [
+    "adastraplanets:hazed_rock",
+    "adastraplanets:tholin_sand",
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:steel_fence",
+    "tfmg:industrial_pipe",
+    "create:industrial_iron_block",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "adastraplanets:hazed_cobblestone",
+    "immersiveengineering:slab_sheetmetal_colored_yellow"
+  ],
+  "recoverable": [
+    "ad_astra:compressor",
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "mekanism:basic_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "mekanism:chemical_infuser",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator",
+    "mekanism:pressurized_reaction_chamber",
+    "tfmg:flarestack"
+  ],
+  "recovery": "Bombas, separadores, câmaras e tanques Mekanism saem com configurador ou picareta, vazios. Carregador de oxigênio e refinaria Ad Astra saem com picareta de ferro.",
+  "manual": [
+    "Atmosfera densa e fria: traje obrigatório fora e dentro até ligar oxigênio e energia.",
+    "Esferas e colunas são cascos vazios. Os cavalos de pau são cênicos; usar bomba própria no poço.",
+    "Sequência original: poço, separador, coluna, esferas, braço de carga na plataforma."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio e habitação",
+      5,
+      9,
+      7
+    ],
+    [
+      "Ponte de tubos",
+      10,
+      14,
+      11
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 5,
+    "spacing": 88,
+    "depth": 1,
+    "radius": 48
+  }
+}

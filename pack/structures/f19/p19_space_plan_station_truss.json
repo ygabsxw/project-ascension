@@ -1,0 +1,56 @@
+{
+  "id": "p19_space_plan_station_truss",
+  "title": "Treliça solar da estação",
+  "kind": "schematic",
+  "category": "estações",
+  "function": "Energia, radiadores e passagem pressurizada",
+  "organization": "Atlas Aerospace",
+  "era": 8,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:solar_panel"
+  ],
+  "decoration": [
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:alu_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_aluminum",
+    "ad_astra:iron_plating",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_iron",
+    "ad_astra:iron_panel",
+    "ad_astra:small_white_industrial_lamp",
+    "mcwdoors:metal_windowed_door",
+    "simplylight:illuminant_light_blue_block_on",
+    "ad_astra:cable_duct",
+    "factory_blocks:circuit"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos: andaimes de alumínio e aço do Immersive Engineering, slab_sheetmetal_colored_blue nos painéis cênicos, concreto branco no túnel. Quantidades na mesa do Schematicannon.",
+    "Orientação: eixo norte-sul. Centros das portas em (32,7,0) e (32,7,34). Asas de leste a oeste; prever 65 blocos de largura livre.",
+    "Conector único: vão de 3x3 blocos centrado na face, com centro em y=7 da planta (7 blocos acima da base impressa) e piso em y=5. O colar 5x5 tem quinas de light_blue_concrete. Alinhar as quinas azuis dos dois módulos e encostar as faces, sem folga.",
+    "Eclusa: cada módulo traz uma porta comum 2 blocos para dentro. Com dois módulos encostados, a câmara entre elas mede 4 blocos. Para vedação automática, montar à mão uma ad_astra:iron_sliding_door (multibloco 3x3) no vão externo: um item por porta, com o centro em y=7. O canhão não a imprime.",
+    "Energia real: seis ad_astra:solar_panel em y=12, x=22 e 42, z=9, 15 e 27. As asas azuis são chapas; trocar por painéis do mod que preferir, uma célula de cada vez.",
+    "Cabo: o conduto em y=5 sob o túnel está vazio. Passar steel_cable de uma porta à outra e subir por (32,9,17).",
+    "Radiadores brancos são cênicos. A junta central gira apenas se for trocada por mechanical_bearing.",
+    "Casco em duas camadas de lógica: não trocar blocos cheios por lajes. Testar vazamento com oxygen_distributor e oxygen_sensor antes de tirar o capacete.",
+    "Limitações: conferir se a órbita escolhida tem ciclo de luz; Ad Astra define a potência solar por planeta."
+  ],
+  "compatibility": "Ad Astra + Create · impressão, vedação e acoplamento pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Túnel de serviço",
+      5,
+      9,
+      7
+    ]
+  ],
+  "floating_ok": true
+}

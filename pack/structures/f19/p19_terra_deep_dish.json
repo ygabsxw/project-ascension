@@ -1,0 +1,86 @@
+{
+  "id": "p19_terra_deep_dish",
+  "title": "Radiotelescópio Cume Branco",
+  "kind": "natural",
+  "category": "ciência",
+  "function": "Escuta de céu profundo e enlace de longa distância",
+  "organization": "Atlas Aerospace",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:snowy_slopes",
+    "minecraft:grove",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "biomesoplenty:crag",
+    "biomesoplenty:snowy_fir_clearing",
+    "regions_unexplored:icy_heights",
+    "regions_unexplored:mountains"
+  ],
+  "equipment": [
+    "ae2:drive",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "tfmg:generator",
+    "tfmg:regular_engine"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:slab_concrete",
+    "create:industrial_iron_block",
+    "factory_blocks:cables",
+    "factory_blocks:megacell",
+    "tfmg:steel_fluid_tank",
+    "mcwdoors:metal_windowed_door",
+    "mcwfurnitures:birch_modern_desk",
+    "factory_blocks:bcircuit",
+    "tfmg:steel_pipe",
+    "factory_blocks:circuit"
+  ],
+  "recoverable": [
+    "ae2:drive",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "tfmg:generator",
+    "tfmg:regular_engine"
+  ],
+  "recovery": "Computadores, monitores, modem e gerador saem com picareta. O refletor devolve chapa metálica comum.",
+  "manual": [
+    "A antena é cenário e está travada. Sinal, rede e programa são montagem do jogador nos computadores recuperados.",
+    "O gerador do anexo está sem combustível e desligado do quadro."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Controle e alojamento",
+      6,
+      11,
+      9
+    ],
+    [
+      "Mirante de operação",
+      12,
+      17,
+      15
+    ],
+    [
+      "Trilho de azimute",
+      6,
+      20,
+      13
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 6,
+    "spacing": 60,
+    "depth": 1,
+    "radius": 52
+  }
+}

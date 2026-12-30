@@ -1,0 +1,76 @@
+{
+  "id": "p19_space_orbit_solar_array",
+  "title": "Usina solar orbital Hélio-2",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Concentração solar em calhas e transmissão",
+  "organization": "Helios Energy",
+  "era": 7,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [
+    "ad_astra:orbit"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:solar_panel",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv"
+  ],
+  "decoration": [
+    "immersiveengineering:storage_aluminum",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:concrete_leaded",
+    "immersiveengineering:alu_fence",
+    "immersiveengineering:sheetmetal_iron",
+    "mekanismgenerators:turbine_casing",
+    "immersiveengineering:concrete",
+    "mekanismgenerators:turbine_vent",
+    "ad_astra:iron_plating",
+    "ad_astra:small_white_industrial_lamp",
+    "immersiveengineering:sheetmetal_steel",
+    "tfmg:industrial_pipe",
+    "ad_astra:iron_panel"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:solar_panel",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv"
+  ],
+  "recovery": "Painéis solares, capacitores, computador e suporte à vida saem com picareta de ferro, sem carga.",
+  "manual": [
+    "Doca no extremo sul, com porta dupla. Laranja marca linha quente, ciano marca retorno frio.",
+    "Espelhos e tubos focais são estruturais: a usina não gera energia sozinha.",
+    "Os seis painéis Ad Astra no topo são reais e podem alimentar o suporte à vida depois de religar o cabo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Túnel e casa de turbinas",
+      11,
+      17,
+      13
+    ],
+    [
+      "Sala do operador",
+      18,
+      23,
+      20
+    ]
+  ],
+  "placement": {
+    "mode": "orbit",
+    "ground": 128,
+    "spacing": 92,
+    "depth": 1,
+    "radius": 40
+  }
+}

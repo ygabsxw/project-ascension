@@ -1,0 +1,64 @@
+{
+  "id": "p19_space_plan_orbital_shipyard",
+  "title": "Estaleiro orbital",
+  "kind": "schematic",
+  "category": "estações",
+  "function": "Doca de montagem para naves de até 21x21x50",
+  "organization": "Atlas Aerospace",
+  "era": 9,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:solar_panel",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal"
+  ],
+  "decoration": [
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:alu_fence",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "create:industrial_iron_block",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "ad_astra:iron_plating",
+    "immersiveengineering:alu_scaffolding_standard",
+    "simplylight:illuminant_light_blue_block_on",
+    "createdeco:blue_shipping_container",
+    "createdeco:brown_shipping_container",
+    "createdeco:gray_shipping_container"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: andaimes de aço e alumínio, sheetmetal_iron, concreto branco e laranja, industrial_iron_block. Lista exata na mesa do Schematicannon.",
+    "Orientação: boca da doca para o norte e o sul. Vão livre octogonal de 21 blocos, centro em (22,21).",
+    "Módulo de controle: conector único na face leste, centro em (44,7,34) e piso em y=5. Encostar um módulo de estação da mesma série.",
+    "Montagem: ancorar a nave nos seis berços laranja e só remover os andaimes depois de montar o corpo físico. O berço não pode entrar na seleção do Physics Assembler.",
+    "Pontes rolantes: trilhos em y=33. A ponte é fixa; trocar por gantry_shaft e gantry_carriage do Create para mover.",
+    "Energia: seis ad_astra:solar_panel no dorso, em y=38. Levar cabo pelo quadro de z=34 até o energizer em (36,6,31).",
+    "Suprimento: schematicannon e baú vão no estrado em (10,6,34); não acompanham a planta.",
+    "Limitações: braços e guinchos estruturais. A quilha dentro da doca é um gabarito opcional de 1 bloco por costela."
+  ],
+  "compatibility": "Create + Ad Astra · impressão e montagem física pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Módulo de controle",
+      5,
+      10,
+      7
+    ],
+    [
+      "Eixo da doca",
+      18,
+      24,
+      21
+    ]
+  ],
+  "floating_ok": true
+}

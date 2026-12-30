@@ -1,0 +1,71 @@
+{
+  "id": "p19_terra_alpine_village_b",
+  "title": "Vila alpina, planta B",
+  "kind": "piece",
+  "category": "vila",
+  "function": "Pousada junto ao lago gelado, capela, resgate e teleférico",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:speaker",
+    "create:gearbox"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:concrete_brick_cracked",
+    "immersiveengineering:sheetmetal_steel",
+    "refurbished_furniture:spruce_chair",
+    "mcwfurnitures:spruce_wardrobe",
+    "handcrafted:spruce_nightstand",
+    "create:industrial_iron_block",
+    "another_furniture:white_lamp",
+    "mcwfurnitures:spruce_modern_desk",
+    "handcrafted:spruce_fancy_bed",
+    "refurbished_furniture:spruce_table",
+    "beautify:spruce_picture_frame",
+    "mcwdoors:metal_windowed_door",
+    "mcwfurnitures:spruce_drawer"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:speaker",
+    "create:gearbox"
+  ],
+  "recovery": "Computadores, caixa de falante e engrenagem saem com picareta. Cabine, cabos e torres são de material comum.",
+  "manual": [
+    "O teleférico é cenário: roda, cabos e cabine não se movem. A caixa de engrenagens é real e está sem rotação.",
+    "No posto de resgate, a escada leva ao mezanino com duas camas.",
+    "O lago congelado cobre um fundo de pedra. O gelo é comum e derrete perto de luz forte."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Lago, capela e resgate",
+      6,
+      10,
+      7
+    ],
+    [
+      "Patamar da pousada",
+      11,
+      15,
+      12
+    ],
+    [
+      "Quartos e campanário",
+      16,
+      20,
+      17
+    ],
+    [
+      "Sótão",
+      21,
+      28,
+      22
+    ]
+  ]
+}

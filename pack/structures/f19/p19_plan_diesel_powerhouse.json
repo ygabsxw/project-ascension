@@ -1,0 +1,67 @@
+{
+  "id": "p19_plan_diesel_powerhouse",
+  "title": "Casa de motores diesel",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Quatro grupos geradores a diesel com tanques diários, radiadores e parque de combustível",
+  "organization": "Ascension Industries",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:mechanical_pump",
+    "create:portable_fluid_interface",
+    "create:stressometer",
+    "createaddition:alternator",
+    "createdieselgenerators:large_diesel_engine",
+    "energymeter:meter",
+    "energymeter:monitor",
+    "factory_blocks:fan",
+    "mekanism:advanced_energy_cube",
+    "minecraft:lectern",
+    "tfmg:steel_fluid_tank"
+  ],
+  "decoration": [
+    "tfmg:gray_concrete",
+    "tfmg:light_gray_concrete",
+    "tfmg:orange_concrete_slab",
+    "tfmg:concrete",
+    "tfmg:white_concrete",
+    "create:metal_girder",
+    "mcwfences:mesh_metal_fence",
+    "tfmg:orange_concrete",
+    "tfmg:yellow_concrete",
+    "create:andesite_bars",
+    "create:fluid_pipe",
+    "tfmg:light_gray_concrete_slab",
+    "create:industrial_iron_block",
+    "mekanism:advanced_universal_cable"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 53×20×45. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Terreno plano ao lado de estrada, com descarga de caminhão a leste. Parque de tanques fica dentro da bacia amarela e preta.",
+    "Insumos · Diesel do Create Diesel Generators ou combustível aceito pelo mod, cerca de um tanque diário de aço. Tudo sai vazio.",
+    "Conexões · Tanque principal, bomba, tanque diário elevado, coletor aéreo e duas entradas por motor. Cada grupo é uma linha de quatro módulos, volante e alternador. Os cabos saem sob o piso até o medidor e o cubo ao sul.",
+    "Partida · 1) Conferir no Goggles se os quatro módulos formaram um motor só. 2) Encher o tanque diário e abrir uma linha por vez. 3) Partir o primeiro grupo sem carga. 4) Ver rotação e tensão. 5) Fechar a saída e repetir nos outros grupos.",
+    "Controle · Redstone no motor muda o estado de marcha. Sala de comando a oeste com monitor de energia e computador sem programa.",
+    "Segurança · Sem fogo aberto perto da bacia. Fechar a bomba antes de trocar tubo. O tanque branco grande é casca de concreto, não guarda fluido.",
+    "Manutenção · Corredor de três blocos entre grupos e ponte rolante cenográfica. Um grupo pode parar sem desligar os demais.",
+    "Limitações · Chaminés, radiadores e parque de tanques são arquitetura. Para armazenar de verdade, trocar o miolo de cada tanque por tfmg:steel_fluid_tank 3×3. A bomba precisa de eixo próprio.",
+    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×1, create:mechanical_pump ×1, create:portable_fluid_interface ×1, create:stressometer ×2, createaddition:alternator ×4, createdieselgenerators:large_diesel_engine ×16, energymeter:meter ×1, energymeter:monitor ×1, factory_blocks:fan ×4, mekanism:advanced_energy_cube ×1, minecraft:lectern ×1, tfmg:steel_fluid_tank ×7. Tudo vazio e desligado.",
+    "Peça manual · 41,2,18 · create:hand_crank · 1 · na engrenagem da bomba · ou motor elétrico createaddition:electric_motor · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "visual",
+  "floors": [
+    [
+      "Salão de motores",
+      0,
+      6,
+      3
+    ]
+  ]
+}

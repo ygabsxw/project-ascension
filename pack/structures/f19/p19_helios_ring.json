@@ -1,0 +1,37 @@
+{
+  "id": "p19_helios_ring",
+  "title": "Anel do colisor",
+  "kind": "piece",
+  "category": "ciência",
+  "function": "Arco do acelerador com linha de transferência",
+  "organization": "Helios Energy",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:concrete_leaded",
+    "immersiveengineering:sheetmetal_steel",
+    "factory_blocks:cables",
+    "create:copper_casing",
+    "create:industrial_iron_block",
+    "factory_blocks:circuit",
+    "simplylight:illuminant_panel"
+  ],
+  "recoverable": [],
+  "recovery": "Bobinas, terminais e bombas saem com picareta ou martelo de engenharia. Ímãs e detector são cenário de concreto e cobre.",
+  "manual": [
+    "O passeio fica do lado de fora da curva. A linha de transferência sai a leste, para o injetor."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Túnel do anel",
+      2,
+      9,
+      5
+    ]
+  ]
+}

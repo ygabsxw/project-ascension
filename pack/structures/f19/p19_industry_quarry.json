@@ -1,0 +1,101 @@
+{
+  "id": "p19_industry_quarry",
+  "title": "Pedreira escalonada",
+  "kind": "natural",
+  "category": "mineração",
+  "function": "Extração de pedra com britagem e pilhas de agregado",
+  "organization": "Ascension Industries",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:stony_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:savanna_plateau",
+    "minecraft:plains",
+    "biomesoplenty:rocky_shrubland",
+    "biomesoplenty:highland",
+    "regions_unexplored:rocky_meadow"
+  ],
+  "equipment": [
+    "create:crushing_wheel",
+    "create:encased_fan",
+    "create:gearbox",
+    "create:hand_crank",
+    "create:mechanical_drill",
+    "create:mechanical_pump",
+    "create:millstone"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:concrete",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "immersiveengineering:concrete_brick_cracked",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "industrialforegoing:conveyor",
+    "factory_blocks:rust_plates",
+    "create:andesite_casing",
+    "factory_blocks:rust",
+    "mcwfurnitures:spruce_wardrobe",
+    "createdeco:yellow_industrial_iron_lamp"
+  ],
+  "recoverable": [
+    "create:crushing_wheel",
+    "create:encased_fan",
+    "create:gearbox",
+    "create:hand_crank",
+    "create:mechanical_drill",
+    "create:mechanical_pump",
+    "create:millstone"
+  ],
+  "recovery": "Rodas de britagem, engrenagens, computador e furadeira saem com picareta ou chave do Create. Correias podem ser recolhidas à mão.",
+  "manual": [
+    "A estrada desce as três bancadas por rampas de meio bloco. O fundo tem um poço de água: leve bomba para drenar.",
+    "Rodas de britagem, prensa e peneira são reais, sem rotação. As correias estão paradas e vazias.",
+    "As paredes mostram as camadas do subsolo e podem ser mineradas. Não há minério escondido."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Fundo da cava",
+      2,
+      7,
+      5
+    ],
+    [
+      "Segunda bancada",
+      8,
+      12,
+      10
+    ],
+    [
+      "Primeira bancada",
+      13,
+      17,
+      15
+    ],
+    [
+      "Pátio, britagem e escritório",
+      18,
+      23,
+      20
+    ],
+    [
+      "Peneiras e correias altas",
+      24,
+      39,
+      26
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 18,
+    "spacing": 64,
+    "depth": 1,
+    "radius": 64
+  }
+}

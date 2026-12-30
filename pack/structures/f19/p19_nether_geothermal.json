@@ -1,0 +1,78 @@
+{
+  "id": "p19_nether_geothermal",
+  "title": "Posto geotérmico Fornalha Baixa",
+  "kind": "piece",
+  "category": "energia",
+  "function": "Captação de calor da lava e geração a vapor",
+  "organization": "Helios Energy",
+  "era": 4,
+  "dimension": "minecraft:the_nether",
+  "biomes": [
+    "minecraft:nether_wastes",
+    "minecraft:basalt_deltas",
+    "minecraft:crimson_forest",
+    "minecraft:warped_forest"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:steam_engine",
+    "create:stressometer",
+    "createaddition:alternator",
+    "immersiveengineering:capacitor_lv",
+    "powah:thermo_generator_basic",
+    "tfmg:steel_mechanical_pump"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:concrete_leaded",
+    "immersiveengineering:concrete",
+    "tfmg:rebar_concrete",
+    "tfmg:concrete",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:concrete_brick",
+    "tfmg:steel_pipe",
+    "create:fluid_tank",
+    "create:metal_girder",
+    "tfmg:heavy_machinery_casing",
+    "factory_blocks:gvent",
+    "immersiveengineering:stairs_steel_scaffolding_grate_top"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:steam_engine",
+    "create:stressometer",
+    "createaddition:alternator",
+    "immersiveengineering:capacitor_lv",
+    "powah:thermo_generator_basic",
+    "tfmg:steel_mechanical_pump"
+  ],
+  "recovery": "Motores a vapor, alternador, geradores térmicos e bombas saem com picareta ou chave do Create, sempre vazios.",
+  "manual": [
+    "Altura fixa: piso em Y=44, com o índice 0 da peça em Y=31, sobre o mar de lava.",
+    "Caldeira, motores a vapor e geradores térmicos estão vazios e desligados. Água, lava e transmissão são ligadas pelo jogador.",
+    "Leve proteção contra fogo: a grade do convés deixa ver a lava."
+  ],
+  "compatibility": "Core · sem alimentação · registro de altura fixa a propor ao integrador",
+  "validation": "visual",
+  "floors": [
+    [
+      "Estacas e subida de lava",
+      0,
+      12,
+      8
+    ],
+    [
+      "Convés e casa de máquinas",
+      13,
+      19,
+      17
+    ],
+    [
+      "Controle elevado",
+      20,
+      27,
+      23
+    ]
+  ]
+}

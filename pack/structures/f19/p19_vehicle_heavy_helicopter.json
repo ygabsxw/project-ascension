@@ -1,0 +1,67 @@
+{
+  "id": "p19_vehicle_heavy_helicopter",
+  "title": "Helicóptero pesado",
+  "kind": "schematic",
+  "category": "aviação",
+  "function": "Içamento de módulos e tropa com dois rotores em tandem e rampa traseira",
+  "organization": "Ascension Industries",
+  "era": 7,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "aeronautics:gyroscopic_propeller_bearing",
+    "create_flight_control:altitude_hold",
+    "create_flight_control:attitude_display",
+    "create_flight_control:flight_control_computer",
+    "offroad:wheel_mount",
+    "simulated:green_portable_engine",
+    "simulated:physics_assembler",
+    "simulated:rope_winch",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "regions_unexplored:green_painted_planks",
+    "regions_unexplored:green_painted_slab",
+    "create:andesite_casing",
+    "simulated:black_symmetric_sail",
+    "regions_unexplored:green_painted_stairs",
+    "create:industrial_iron_block",
+    "regions_unexplored:gray_painted_slab",
+    "create:green_seat",
+    "regions_unexplored:black_painted_planks",
+    "simulated:yellow_symmetric_sail",
+    "create:andesite_bars",
+    "createdeco:zinc_door",
+    "regions_unexplored:black_painted_slab",
+    "regions_unexplored:black_painted_stairs"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 21×15×47. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. ",
+    "Massa/equilíbrio · Estimativa vazia de 719 unidades de massa pelas classes do Sable, com centro perto de x 10.5, y 5.7, z 23.0, sem os marcadores e as peças manuais. Dois rotores iguais, um em cada ponta. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. Carga interna entre as rodas. A carga externa pende do rope_winch, no centro do piso, sob o alçapão.",
+    "Propulsão · Dois gyroscopic_propeller_bearing com quatro pás de dez velas. Devem girar em sentidos opostos. O gyroscopic_propeller_bearing gira só o cubo e as pás. As pás são velas coladas entre si e ao cubo, nunca à fuselagem.",
+    "Controle · flight_control_computer na antecâmara, com altitude_hold. steering_wheel e throttle_lever no comando. Inclinar pela diferença entre o rotor da frente e o de trás.",
+    "Combustível/energia · Motores vazios e apagados. Abastecer com combustível de fornalha e levar reserva para a volta.",
+    "Segurança · Rotores em alturas diferentes, três blocos entre os discos. Área livre de 30 por 60 blocos. Fechar o alçapão antes de levar passageiros.",
+    "Desmontagem · Pousar, parar as hélices, cortar redstone e acionar o physics_assembler. Recolher combustível antes dos blocos.",
+    "Pendências · Sustentação, empuxo, estabilidade e pouso não foram testados no jogo. A empuxo real depende da rotação e do número de velas. Conferir a capacidade do guincho com carga de teste. A transmissão entre o motor traseiro e o rotor dianteiro é percurso a montar no túnel superior.",
+    "Peça manual · 14,1,14 · offroad:tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 6,1,14 · offroad:tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 14,1,29 · offroad:tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 6,1,29 · offroad:tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 10,8,15 · create:shaft · 15 · eixo norte-sul · no túnel superior, trocando a tábua, entre os dois mastros · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Porão e cabine",
+      2,
+      7,
+      5
+    ]
+  ]
+}

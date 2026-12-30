@@ -1,0 +1,54 @@
+{
+  "id": "p19_vehicle_sailboat",
+  "title": "Veleiro de cruzeiro",
+  "kind": "schematic",
+  "category": "embarcação",
+  "function": "Viagem costeira a vela com cabine para dois",
+  "organization": "",
+  "era": 2,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create_high_seas:anchor",
+    "create_high_seas:rudder",
+    "create_high_seas:wind_vane",
+    "simulated:physics_assembler",
+    "simulated:rope_winch",
+    "simulated:steering_wheel"
+  ],
+  "decoration": [
+    "create_high_seas:white_sail",
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:blue_painted_planks",
+    "regions_unexplored:white_painted_slab",
+    "regions_unexplored:blue_painted_slab",
+    "create_high_seas:blue_sail",
+    "create:white_seat",
+    "create:blue_seat",
+    "regions_unexplored:white_painted_stairs"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×32×25. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em dique seco ou sobre a água rasa, com o casco livre dos lados. 2) Trocar os marcadores pelas peças reais. 3) Colar casco, convés, casas e mastros com Super Glue numa seleção só, sem o cais. 4) Acionar o physics_assembler com o casco já apoiado na água. Ferramentas: Super Glue, Wrench, Engineer's Goggles e balde para secar o porão. ",
+    "Massa/equilíbrio · Estimativa vazia de 274 unidades de massa pelas classes do Sable, com centro perto de x 3.6, y 7.8, z 11.8, sem os marcadores e as peças manuais. Quilha com cinco blocos de ferro de lastro, 4 de massa cada. Marcar a linha d'água vazio e carregar aos poucos, sempre pelo centro. Não retirar o ferro da quilha.",
+    "Propulsão · Vela grande e buja do High Seas ao longo do convés. As bordas em escada cortam sozinhas em diagonal, conforme o Ponder. Sem motor.",
+    "Controle · O leme sob a popa define a proa. Montar em swivel_bearing para virar. wind_vane no topo mostra a direção do vento. rope_winch serve de adriça.",
+    "Combustível/energia · Vento. Levar remos do High Seas para calmaria.",
+    "Segurança · Rizar com vento forte. Sair do vento quase de proa, pois a vela perde rendimento.",
+    "Desmontagem · Atracar em água rasa, parar o motor, recolher a âncora e acionar o physics_assembler. Esvaziar baús antes.",
+    "Pendências · Flutuação, estanqueidade, velocidade e governo não foram testados no jogo. ",
+    "Peça manual · 3,5,24 · simulated:swivel_bearing · 1 · face para baixo, sobre o leme · no lugar do bloco branco acima do rudder · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabine",
+      4,
+      7,
+      6
+    ]
+  ]
+}

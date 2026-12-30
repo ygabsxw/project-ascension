@@ -1,0 +1,61 @@
+{
+  "id": "p19_space_plan_station_habitat",
+  "title": "Módulo inflável de habitação",
+  "kind": "schematic",
+  "category": "estações",
+  "function": "Moradia para seis pessoas em dois andares",
+  "organization": "Atlas Aerospace",
+  "era": 8,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader"
+  ],
+  "decoration": [
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "ad_astra:small_white_industrial_lamp",
+    "ad_astra:iron_panel",
+    "immersiveengineering:alu_fence",
+    "refurbished_furniture:birch_chair",
+    "mcwdoors:metal_windowed_door",
+    "refurbished_furniture:birch_desk",
+    "refurbished_furniture:white_kitchen_storage_cabinet",
+    "refurbished_furniture:birch_table",
+    "refurbished_furniture:white_kitchen_drawer",
+    "simplylight:illuminant_light_blue_block_on"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos: lã branca e cinza (manta inflável), sheetmetal_iron nos anéis, ad_astra:iron_plating, móveis de bétula. Quantidades na mesa do Schematicannon.",
+    "Orientação: eixo norte-sul. Centros das portas em (11,7,0) e (11,7,32).",
+    "Conector único: vão de 3x3 blocos centrado na face, com centro em y=7 da planta (7 blocos acima da base impressa) e piso em y=5. O colar 5x5 tem quinas de light_blue_concrete. Alinhar as quinas azuis dos dois módulos e encostar as faces, sem folga.",
+    "Eclusa: cada módulo traz uma porta comum 2 blocos para dentro. Com dois módulos encostados, a câmara entre elas mede 4 blocos. Para vedação automática, montar à mão uma ad_astra:iron_sliding_door (multibloco 3x3) no vão externo: um item por porta, com o centro em y=7. O canhão não a imprime.",
+    "Energia: um energizer em (8,6,9). Oxigênio: oxygen_loader em (14,6,9) e oxygen_distributor em (14,6,23).",
+    "Água: a pia e o chuveiro são móveis; não há encanamento.",
+    "Casco em duas camadas de lógica: não trocar blocos cheios por lajes. Testar vazamento com oxygen_distributor e oxygen_sensor antes de tirar o capacete.",
+    "Limitações: a manta de lã queima. Trocar por white_concrete se houver fogo ou lava por perto."
+  ],
+  "compatibility": "Ad Astra + Create · impressão, vedação e acoplamento pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Convívio e cozinha",
+      5,
+      9,
+      7
+    ],
+    [
+      "Cabines",
+      10,
+      14,
+      12
+    ]
+  ],
+  "floating_ok": true
+}

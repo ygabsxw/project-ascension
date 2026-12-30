@@ -1,0 +1,64 @@
+{
+  "id": "p19_space_mars_fuel",
+  "title": "Processamento de combustível marciano",
+  "kind": "piece",
+  "category": "espaço",
+  "function": "Extração de água e síntese de combustível",
+  "organization": "Atlas Aerospace",
+  "era": 8,
+  "dimension": "ad_astra:mars",
+  "biomes": [
+    "ad_astra:martian_wastelands",
+    "ad_astra:martian_canyon_creek"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:fuel_refinery",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:water_pump",
+    "mekanism:basic_fluid_tank",
+    "mekanism:chemical_infuser",
+    "mekanism:electrolytic_separator",
+    "mekanism:pressurized_reaction_chamber"
+  ],
+  "decoration": [
+    "ad_astra:mars_stone",
+    "ad_astra:mars_sand",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "tfmg:industrial_pipe",
+    "ad_astra:mars_cobblestone",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "create:fluid_tank",
+    "ad_astra:mars_stone_bricks",
+    "ad_astra:conglomerate",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "ad_astra:small_white_industrial_lamp"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:fuel_refinery",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:water_pump",
+    "mekanism:basic_fluid_tank",
+    "mekanism:chemical_infuser",
+    "mekanism:electrolytic_separator",
+    "mekanism:pressurized_reaction_chamber"
+  ],
+  "recovery": "Separador, refinaria, bomba e tanques saem com picareta de ferro ou configurador, vazios.",
+  "manual": [
+    "Linha: bomba de água, eletrolisador, reator, refinaria, tanques. Todos vazios e sem tubos ligados."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio de tanques",
+      6,
+      11,
+      8
+    ]
+  ]
+}

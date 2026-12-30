@@ -1,0 +1,62 @@
+{
+  "id": "p19_vehicle_utility_helicopter",
+  "title": "Helicóptero utilitário",
+  "kind": "schematic",
+  "category": "aviação",
+  "function": "Resgate, ligação entre bases e carga leve com quatro lugares",
+  "organization": "Aether Institute",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "aeronautics:gyroscopic_propeller_bearing",
+    "aeronautics:propeller_bearing",
+    "create_flight_control:altitude_hold",
+    "create_flight_control:attitude_hold",
+    "simulated:altitude_sensor",
+    "simulated:physics_assembler",
+    "simulated:red_portable_engine",
+    "simulated:rope_winch",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "regions_unexplored:red_painted_planks",
+    "regions_unexplored:red_painted_slab",
+    "simulated:black_symmetric_sail",
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "simulated:red_symmetric_sail",
+    "createdeco:zinc_door",
+    "simulated:yellow_symmetric_sail",
+    "create:black_seat",
+    "regions_unexplored:white_painted_slab",
+    "simulated:white_symmetric_sail",
+    "create:andesite_ladder",
+    "create:industrial_iron_block",
+    "create:andesite_bars"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 19×11×27. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. ",
+    "Massa/equilíbrio · Estimativa vazia de 154 unidades de massa pelas classes do Sable, com centro perto de x 9.6, y 5.2, z 9.6, sem os marcadores e as peças manuais. Rotor sobre a cabine. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. O rotor fica logo acima do meio da cabine. Lastro no nariz se a cauda baixar.",
+    "Propulsão · Rotor principal de quatro pás e nove velas por pá, movido pelo portable_engine da casa superior. O gyroscopic_propeller_bearing gira só o cubo e as pás. As pás são velas coladas entre si e ao cubo, nunca à fuselagem.",
+    "Controle · throttle_lever regula a rotação e a altura. O rotor de cauda, no propeller_bearing leste, segura o giro. steering_wheel controla o rotor de cauda. attitude_hold e altitude_hold ajudam no pairado.",
+    "Combustível/energia · Motores vazios e apagados. Abastecer com combustível de fornalha e levar reserva para a volta.",
+    "Segurança · Área livre de 21 blocos em volta do rotor. Primeiro teste a dois blocos do chão e com corda de segurança.",
+    "Desmontagem · Pousar, parar as hélices, cortar redstone e acionar o physics_assembler. Recolher combustível antes dos blocos.",
+    "Pendências · Sustentação, empuxo, estabilidade e pouso não foram testados no jogo. A empuxo real depende da rotação e do número de velas. A força do rotor de cauda precisa de ajuste em voo."
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabine",
+      2,
+      6,
+      5
+    ]
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "p19_vehicle_cargo_submarine",
+  "title": "Submarino cargueiro",
+  "kind": "schematic",
+  "category": "submarino",
+  "function": "Abastecimento de bases submersas com porão central e escotilhas largas",
+  "organization": "Abyssal Research",
+  "era": 7,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:portable_storage_interface",
+    "create_submarine:ballast_tank",
+    "create_submarine:ballast_vent",
+    "create_submarine:barometer",
+    "create_submarine:electrolyzer",
+    "create_submarine:industrial_alarm",
+    "create_submarine:iron_pressurizer",
+    "create_submarine:oxygene_diffuser",
+    "create_submarine:pump_controller",
+    "create_submarine:sonar",
+    "create_submarine:submarine_propeller",
+    "simulated:black_portable_engine",
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "mekanismadditions:gray_plastic",
+    "mekanismadditions:red_plastic",
+    "create:industrial_iron_block",
+    "mekanismadditions:white_plastic",
+    "mekanismadditions:red_plastic_slab",
+    "regions_unexplored:gray_painted_planks",
+    "mekanismadditions:gray_plastic_slab",
+    "mekanismadditions:gray_plastic_stairs",
+    "create:andesite_casing",
+    "mekanismadditions:white_plastic_stairs",
+    "regions_unexplored:black_painted_planks",
+    "create:cardboard_block",
+    "regions_unexplored:black_painted_slab",
+    "create:metal_girder"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 15×20×52. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em doca seca. 2) Ligar ballast_vent, pump_controller e ballast_tank com fluid_pipe. 3) Trocar os marcadores. 4) Colar casco e equipamento com Super Glue numa seleção só. 5) Acionar o physics_assembler e só então alagar a doca. Ferramentas: Super Glue, Wrench, Pressure Goggles. A torre tem escada até o alojamento. Vedar as escotilhas do porão com blocos cheios antes de mergulhar, pois alçapão não veda.",
+    "Massa/equilíbrio · Estimativa vazia de 2920 unidades de massa pelas classes do Sable, com centro perto de x 7.5, y 5.2, z 24.4, sem os marcadores e as peças manuais. Trinta e seis tanques em dois bordos. O número de tanques precisa crescer com a massa. Comparar a força de lastro no Goggles. Distribuir a carga ao longo do porão. A carga impressa é amostra e pode sair.",
+    "Propulsão · Dois conjuntos de quatro submarine_propeller em quadrado, que se fundem em hélices grandes. Quatro portable_engine na popa fornecem rotação.",
+    "Controle · Controle na proa com steering_wheel, throttle_lever, sonar e barometer. pump_controller na popa, comandados pelo computador de bordo.",
+    "Combustível/energia · Tudo vazio. O electrolyzer pede água e FE, ou eixo com o módulo instalado. O oxygene_diffuser pede oxigênio e sinal de redstone.",
+    "Segurança · Mergulho inicial sem carga e com porão vedado. Não abrir a escotilha da torre abaixo da superfície.",
+    "Desmontagem · Emergir, esvaziar o lastro, entrar na doca, secar e acionar o physics_assembler.",
+    "Pendências · Estanqueidade, profundidade máxima de cada bloco, lastro e oxigênio não foram testados no jogo. Número de tanques e margem de pressão precisam de ajuste com a massa real.",
+    "Peça manual · 6,3,9 · create_submarine:command_sub · 1 · tela para o sul, voltada ao piloto · computador de bordo · custo a conferir no JEI",
+    "Peça manual · 12,2,24 · create:fluid_pipe · 40 · coletor longitudinal sob o piso, dos dois bordos · rede de lastro · custo a conferir no JEI",
+    "Peça manual · 7,10,25 · create:industrial_iron_block · 16 · em cada retângulo de alçapões · vedação para mergulho · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Piso único",
+      2,
+      7,
+      5
+    ]
+  ]
+}

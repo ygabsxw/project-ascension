@@ -1,0 +1,93 @@
+{
+  "id": "p19_helios_wind_ridge",
+  "title": "Usina de crista Helios",
+  "kind": "natural",
+  "category": "energia",
+  "function": "Geração eólica e solar com subestação",
+  "organization": "Helios Energy",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:meadow",
+    "minecraft:savanna_plateau",
+    "biomesoplenty:highland",
+    "biomesoplenty:moor",
+    "regions_unexplored:highland_fields",
+    "regions_unexplored:rocky_meadow"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "createaddition:alternator",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:capacitor_mv",
+    "immersiveengineering:coil_hv",
+    "powah:solar_panel_starter"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_fence",
+    "immersiveengineering:concrete_brick_cracked",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "create:industrial_iron_block",
+    "regions_unexplored:fireweed",
+    "immersiveengineering:stairs_concrete",
+    "regions_unexplored:blue_lupine",
+    "regions_unexplored:daisy",
+    "mcwdoors:metal_windowed_door",
+    "regions_unexplored:hyssop",
+    "regions_unexplored:clover",
+    "immersiveengineering:connector_hv_relay"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "createaddition:alternator",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:capacitor_mv",
+    "immersiveengineering:coil_hv",
+    "powah:solar_panel_starter"
+  ],
+  "recovery": "Painéis, alternadores, transformador e capacitores saem com picareta ou martelo. Torres e pás são de concreto.",
+  "manual": [
+    "Cada torre tem escada interna até a nacele. As pás são cenário e não giram.",
+    "As mesas solares funcionam depois de ligadas a cabo. A subestação está sem fiação: use bobina de alta e média tensão.",
+    "A pá no berço, ao lado da oficina, é a terceira pá da torre leste, retirada para reparo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Subestação e sopé",
+      5,
+      9,
+      7
+    ],
+    [
+      "Casa de comando",
+      10,
+      15,
+      11
+    ],
+    [
+      "Crista e torres",
+      15,
+      36,
+      18
+    ],
+    [
+      "Naceles",
+      37,
+      53,
+      38
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 5,
+    "spacing": 60,
+    "depth": 1,
+    "radius": 60
+  }
+}

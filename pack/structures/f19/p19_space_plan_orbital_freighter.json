@@ -1,0 +1,75 @@
+{
+  "id": "p19_space_plan_orbital_freighter",
+  "title": "Cargueiro orbital de espinha",
+  "kind": "schematic",
+  "category": "naves",
+  "function": "Transporte de oito contêineres entre órbitas",
+  "organization": "Ascension Industries",
+  "era": 8,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_advanced",
+    "computercraft:computer_normal",
+    "computercraft:monitor_advanced",
+    "computercraft:monitor_normal",
+    "mekanism:electric_pump",
+    "rocketnautics:rcs_thruster",
+    "rocketnautics:rocket_thruster"
+  ],
+  "decoration": [
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "createdeco:blue_shipping_container",
+    "createdeco:brown_shipping_container",
+    "createdeco:cyan_shipping_container",
+    "createdeco:gray_shipping_container",
+    "immersiveengineering:sheetmetal_iron",
+    "ad_astra:iron_plating",
+    "ad_astra:steel_plating",
+    "immersiveengineering:alu_scaffolding_standard",
+    "immersiveengineering:sheetmetal_aluminum",
+    "ad_astra:iron_panel",
+    "create:fluid_tank",
+    "ad_astra:small_white_industrial_lamp"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: sheetmetal_iron e sheetmetal_steel, andaimes de aço, contêineres do Create Deco, concreto laranja, ad_astra:iron_plating. Lista exata na mesa do Schematicannon.",
+    "Orientação: proa para o norte (z=0). A doca da proa usa o conector único: vão 3x3 com centro em (17,12,0) e piso em y=10. Alinhar a altura de y=12 com o y=7 da estação.",
+    "Tripulação entra pela doca, passa pela eclusa e segue pelo túnel central até a sala de máquinas.",
+    "Motores: 4 rocketnautics:rocket_thruster com facing=south em (12,8,66), (22,8,66), (12,16,66) e (22,16,66). 8 rcs_thruster nas quinas dos anéis em z=17 e z=53. Se o canhão recusar, montar à mão.",
+    "Carga: oito berços de 4x4x8. Cada contêiner é chapa decorativa; para carga real, trocar o miolo por create:item_vault e deixar a face interna livre.",
+    "Combustível: duas esferas e o par de fluid_tank da popa. Ligar por fluid_pipe aos motores, tudo vazio na entrega.",
+    "Feito para montar e operar em órbita: não tem trem de pouso nem asa.",
+    "Motores e computador de voo contam como não operados até o teste de voo em mundo de criação ou cópia do save.",
+    "Ligar o corpo com o Physics Assembler (Simulated) ou o montador do Cosmonautics e conferir massa, centro de empuxo e colisão antes de embarcar."
+  ],
+  "compatibility": "Create Cosmonautics + Ad Astra · impressão, massa e voo pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Porões",
+      3,
+      9,
+      6
+    ],
+    [
+      "Passagem e comando",
+      10,
+      15,
+      12
+    ],
+    [
+      "Passadiço",
+      16,
+      21,
+      18
+    ]
+  ],
+  "floating_ok": true
+}

@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "immersiveengineering:dust_sulfur",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "adastraplanets:ember_crystal_shard",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:steel_plate",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "immersiveengineering:wire_steel",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "adastraplanets:raw_igneum",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:quartz",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:magma_cream"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "p19_plan_solar_field",
+  "title": "Campo solar com seguidores",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Geração diurna com mesas inclinadas, seguidores avançados e casa de inversores",
+  "organization": "Helios Energy",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create_high_seas:wind_vane",
+    "energymeter:meter",
+    "mekanism:advanced_energy_cube",
+    "mekanismgenerators:advanced_solar_generator",
+    "minecraft:lectern"
+  ],
+  "decoration": [
+    "mekanism:basic_universal_cable",
+    "tfmg:gray_concrete",
+    "mekanismgenerators:solar_generator",
+    "mcwfences:mesh_metal_fence",
+    "tfmg:cyan_concrete_slab",
+    "tfmg:white_concrete",
+    "tfmg:light_gray_concrete",
+    "tfmg:cyan_concrete",
+    "tfmg:concrete",
+    "create:metal_girder",
+    "tfmg:steel_pipe",
+    "createdeco:industrial_iron_door",
+    "create:andesite_bars",
+    "createdeco:industrial_iron_sheet_metal"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 51×12×56. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Terreno plano com céu aberto o dia todo. As mesas descem para o sul e ficam seis blocos entre si, sem sombra. Nivelar antes de imprimir.",
+    "Insumos · Luz do sol. 408 painéis comuns nas mesas e 12 avançados na avenida. Pode ser impresso por fileiras, da casa para o fundo.",
+    "Conexões · Cada fileira tem cabo sob os dois degraus, que desce ao tronco enterrado da avenida. O tronco chega à casa pelo norte e alimenta os cubos em linha.",
+    "Partida · 1) Conferir o cabo de uma fileira com o Configurator. 2) Nos cubos, pôr entrada na face de baixo e saída na face da rede. 3) Ler o energymeter ao meio-dia.",
+    "Controle · Medidores na entrada e na saída. O computador sai sem programa. A biruta e os sensores de luz são auxiliares.",
+    "Segurança · Não há armazenamento para muitas noites. Prever banco de baterias. Manter o para-raios da estação meteorológica.",
+    "Manutenção · Corredor de três blocos entre fileiras. O tanque branco guarda água de lavagem, que é cenário, e a cobertura ciano abriga veículo de serviço.",
+    "Limitações · O advanced_solar_generator ocupa 3×3 acima do poste. O volume foi deixado livre, mas a impressora pode exigir colocar os 12 à mão. Chuva e bioma mudam a produção.",
+    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×1, create_high_seas:wind_vane ×1, energymeter:meter ×2, mekanism:advanced_energy_cube ×5, mekanismgenerators:advanced_solar_generator ×12, minecraft:lectern ×1. Tudo vazio e desligado."
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "visual",
+  "floors": [
+    [
+      "Campo e casa de inversores",
+      0,
+      4,
+      2
+    ]
+  ]
+}

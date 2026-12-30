@@ -1,0 +1,48 @@
+{
+  "id": "p19_helios_injector",
+  "title": "Injetor linear",
+  "kind": "piece",
+  "category": "ciência",
+  "function": "Fonte e acelerador linear do colisor",
+  "organization": "Helios Energy",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "immersiveengineering:coil_hv",
+    "immersiveengineering:coil_mv"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:concrete_leaded",
+    "create:copper_casing",
+    "create:industrial_iron_block",
+    "create:fluid_pipe",
+    "simplylight:illuminant_panel",
+    "immersiveengineering:sheetmetal_steel",
+    "createdeco:yellow_industrial_iron_lamp",
+    "mcwdoors:metal_windowed_door",
+    "mcwfurnitures:birch_modern_desk",
+    "refurbished_furniture:birch_chair"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "immersiveengineering:coil_hv",
+    "immersiveengineering:coil_mv"
+  ],
+  "recovery": "Bobinas, terminais e bombas saem com picareta ou martelo de engenharia. Ímãs e detector são cenário de concreto e cobre.",
+  "manual": [
+    "A torre de bobinas é decorativa: não gera alta tensão. O túnel termina na sala da fonte."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Injetor",
+      2,
+      12,
+      5
+    ]
+  ]
+}

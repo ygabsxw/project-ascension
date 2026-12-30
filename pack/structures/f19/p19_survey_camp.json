@@ -1,0 +1,55 @@
+{
+  "id": "p19_survey_camp",
+  "title": "Posto de topografia",
+  "kind": "natural",
+  "category": "exploração",
+  "function": "Acampamento de reconhecimento e mapas",
+  "organization": "Ascension Industries",
+  "era": 1,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:meadow",
+    "regions_unexplored:deciduous_forest",
+    "biomesoplenty:woodland",
+    "bloomingnature:aspen_forest"
+  ],
+  "equipment": [],
+  "decoration": [
+    "regions_unexplored:daisy",
+    "farmersdelight:canvas_rug",
+    "regions_unexplored:hyssop",
+    "regions_unexplored:fireweed",
+    "handcrafted:spruce_table",
+    "supplementaries:sack",
+    "farmersdelight:cutting_board",
+    "refurbished_furniture:spruce_crate",
+    "regions_unexplored:blue_lupine",
+    "regions_unexplored:clover",
+    "supplementaries:globe"
+  ],
+  "recoverable": [],
+  "recovery": "Mesa de cartografia, barris e lampiões retirados à mão ou com machado.",
+  "manual": [
+    "Peças de madeira e lona saem com ferramentas simples. Nenhuma máquina presente."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Acampamento",
+      3,
+      6,
+      4
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 3,
+    "spacing": 34,
+    "depth": 1,
+    "radius": 24
+  }
+}
