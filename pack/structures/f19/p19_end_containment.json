@@ -33,7 +33,8 @@
   "recovery": "Pedestais, braseiro ritual, mesa do escriba e computadores saem com picareta.",
   "manual": [
     "A esfera está aberta e vazia. As correntes são só estrutura.",
-    "Mesa, pedestais e braseiro voltam a funcionar com fonte trazida pelo jogador; os computadores ligam isolados."
+    "Mesa, pedestais e braseiro voltam a funcionar com fonte trazida pelo jogador; os computadores ligam isolados.",
+    "Os alojamentos têm esteiras: cama explode no End."
   ],
   "compatibility": "Core · sem alimentação · com Directorate",
   "validation": "visual",
