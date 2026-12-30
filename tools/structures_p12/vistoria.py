@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "tools/visualizador"))
 
 from nbt_lib import write_gzip_nbt  # noqa: E402
 import block_states  # noqa: E402
+from structures_p12 import portas  # noqa: E402
 
 DATA = ROOT / "pack/kubejs/data/ascension"
 SHOTS = ROOT / "dist/p12/shots"
@@ -73,7 +74,8 @@ def climbable(name: str) -> bool:
     return any(w in name for w in ("ladder", "scaffolding", "vine", "water", "rope"))
 
 
-def walk_check(blocks, size):
+def walk_check(blocks, size, livres=None):
+    """(baús, inacessíveis). Porta de ferro sem acionador é parede; `livres` troca a lista liberada (ver portas.py)."""
     sx, sy, sz = size
 
     def name_at(x, y, z):
@@ -98,12 +100,13 @@ def walk_check(blocks, size):
     def ok(x, y, z):
         return free(x, y, z) and free(x, y + 1, z) and support(x, y, z)
 
+    fechadas = portas.fechadas(blocks, livres)
     starts = set()
     for x in range(sx):
         for z in range(sz):
             if x in (0, sx - 1) or z in (0, sz - 1):
                 for y in range(sy):
-                    if ok(x, y, z):
+                    if ok(x, y, z) and (x, y, z) not in fechadas and (x, y + 1, z) not in fechadas:
                         starts.add((x, y, z))
     seen = set(starts)
     queue = deque(starts)
@@ -118,10 +121,10 @@ def walk_check(blocks, size):
             for ny in (y, y + 1):
                 if ny == y + 1 and not free(x, y + 2, z):
                     continue
-                if ok(nx, ny, nz):
+                if ok(nx, ny, nz) and not portas.barra(fechadas, (x, y, z), (nx, ny, nz)):
                     moves.append((nx, ny, nz))
             # falling
-            if free(nx, y, nz) and free(nx, y + 1, nz) and not support(nx, y, nz):
+            if not portas.barra(fechadas, (x, y, z), (nx, y, nz)) and free(nx, y, nz) and free(nx, y + 1, nz) and not support(nx, y, nz):
                 ny = y
                 while ny > 0 and not support(nx, ny, nz):
                     ny -= 1

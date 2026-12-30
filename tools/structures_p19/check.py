@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from f19 import catalog  # noqa: E402
 from nbt_lib import read_gzip_nbt  # noqa: E402
 from structures_p12 import jigsaw_preview as preview  # noqa: E402
+from structures_p12 import portas  # noqa: E402
 from structures_p12.vistoria import climbable, passable, walk_check  # noqa: E402
 from structures_p19 import base  # noqa: E402
 
@@ -71,7 +72,8 @@ def components(solid):
 
 
 def reach(cells, size):
-    """Standable cells, and those reachable on foot from the model edges (doors open)."""
+    """Standable cells, and those reachable on foot from the model edges (iron doors as portas.py says)."""
+    fechadas = portas.fechadas(cells)
     sx, sy, sz = size
 
     def name(p):
@@ -95,13 +97,15 @@ def reach(cells, size):
         return y == 0 or not passable(below) or climbable(here) or climbable(below)
 
     spots = {(x, y, z) for x in range(sx) for z in range(sz) for y in range(sy) if stand(x, y, z)}
-    seen = {p for p in spots if p[0] in (0, sx - 1) or p[2] in (0, sz - 1)}
+    seen = {p for p in spots if p[0] in (0, sx - 1) or p[2] in (0, sz - 1)} - set(fechadas)
     queue = deque(seen)
     while queue:
         x, y, z = queue.popleft()
         nxt = []
         for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             a, b = x + dx, z + dz
+            if portas.barra(fechadas, (x, y, z), (a, y, b)):
+                continue
             if (a, y, b) in spots:
                 nxt.append((a, y, b))
             if (a, y + 1, b) in spots and free(x, y + 2, z):
@@ -159,8 +163,11 @@ def quality(m, cells, size):
         warns.append(f"{len(loose)} partes soltas, ex. {[(min(p), len(p)) for p in loose[:4]]}")
     if natural:
         n, unreachable = walk_check(cells, size)
-        if unreachable:
-            errors.append(f"baús sem acesso {unreachable}")
+        presos = walk_check(cells, size, livres=portas.FERRO)[1] if unreachable else []
+        if presos:
+            errors.append(f"baús sem acesso {presos}")
+        if set(unreachable) - set(presos):
+            errors.append(f"baús atrás de porta de ferro sem acionador {sorted(set(unreachable) - set(presos))}")
     # Rooms: covered standing area the player cannot reach, and covered area without furniture.
     spots, seen = reach(cells, size)
     roof = {}
