@@ -223,7 +223,18 @@ Rodada `equipes-20261230-083728` (servidor aberto, fechado e reaberto; saída no
 | Claims | Quem é de fora não quebra, não coloca, não abre baú, não despeja lava, não toma nem desfaz o claim. Colega e aliado conseguem. Quem sai da equipe perde o acesso |
 | Limites | 150 chunks protegidos por equipe e 12 ativos. Uma equipe não gasta o limite da outra |
 
-**Falta rodar de novo:** trava do Conjunto Mecânico, avanço para a Era III com um membro desconectado e loot do Lootr por jogador. Essas checagens falharam por erro do próprio teste, já corrigido: item lido antes do registro, espera curta demais e baú posto por comando, que o Lootr não converte.
+Rodada `20261230-111255`, na `integracao-final`, em `project-ascension-otimizacao/teste/registros/`. As 11 checagens depois de reabrir passaram; antes de reabrir, 45 de 47:
+
+| Item | Resultado |
+|---|---|
+| Conjunto Mecânico | Liberado na Alfa e bloqueado na Beta, pela regra do Chapters. Fabricar na bancada não foi testado |
+| Membro desconectado | A equipe avança sem ele. Ao voltar, ele já está na Era III |
+| Lootr | Em baú natural do pack, cada jogador tem os seus itens, até dentro da mesma equipe. O vazio e o cheio continuam depois de reabrir |
+| Quem sai da equipe | Mantém as eras, mas as quests feitas pela equipe não vão junto |
+
+**As duas falhas são de tempo do teste.** A área da Beta ainda não estava ativa no servidor lento, e o jogador só tem o inventário lido em área ativa. A leitura foi às 11:49:59, e o mundo salvo mostra a Beta concluindo a Era I às 11:50:13, na mesma sessão. Depois de reabrir, ela estava na Era II e não na III. Essa checagem nunca passou no momento da leitura; a prova é o dado salvo.
+
+As falhas da primeira rodada no Conjunto Mecânico, na Era III e no Lootr eram erro do teste, já corrigido.
 
 ## 30/12/2026 — Primeiro teste no jogo: cliente
 
