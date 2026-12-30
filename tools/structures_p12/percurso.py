@@ -3,11 +3,15 @@
     python tools/structures_p12/percurso.py                 # as 13 bases _f19 e todas as p19_ naturais
     python tools/structures_p12/percurso.py lunar p19_sea   # filtro
     python tools/structures_p12/percurso.py --todas         # todas as construções do manifesto
+    python tools/structures_p12/percurso.py --delta         # biomas que põem lava e colunas dentro da base (Vênus, Mercúrio): pior caso nos andares de cima
 
 Mais rígido que walk_check: célula ausente abaixo do solo é terreno, o vácuo não é piso, queda de no máximo 12 blocos,
-pulo sobre vão de um bloco e o baú conta só com linha de visão livre a até 4,5 blocos dos olhos,
+pulo correndo sobre vão de até três blocos e o baú conta só com linha de visão livre a até 4,5 blocos dos olhos,
 contra a forma real de lajes, escadas, cercas e grades; bloco de forma desconhecida (móvel, por exemplo) conta como cheio. Ainda é um modelo: não prova o jogo.
-Partida: beirada com céu aberto em terra; qualquer pouso externo em órbita; água livre em volta no fundo do mar.
+O pulo sobe o que a gravidade do planeta permite (1 bloco na Terra e em Vênus, 2 em Marte, Mercúrio e Glacio, 4 na Lua).
+Partida em terra: beirada com céu aberto. Nos planetas, com beard_thin, só o chão de fora, dois blocos abaixo do piso e nunca abaixo da sola,
+como medido nas bases geradas. Na Terra a vala também existe, mas nos mundos salvos o jogador a atravessa pulando do chão natural.
+Qualquer pouso externo em órbita; água livre em volta no fundo do mar.
 Peças de encaixe entram montadas (sementes 1 a 3; vale o baú alcançado na montagem em que aparece).
 """
 from __future__ import annotations
@@ -18,6 +22,7 @@ from functools import lru_cache
 import json
 import os
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,12 +33,16 @@ from structures_p12 import vistoria  # noqa: E402
 
 # vistoria.passable casa por pedaço de nome; estes caem na lista por acaso ("rug" em corrugated, "rope" em propeller).
 SOLIDO = ("corrugated", "_slab", "slab_", "_stairs", "stairs_", "railing", "railway", "mangrove_roots", "kelp_block",
-          "propeller", "winch", "pulley", "azalea", "chorus", "track_signal", "snow_brick")
+          "propeller", "winch", "pulley", "azalea", "chorus", "track_signal", "snow_brick", "paving")
+# Só palavra inteira conta: "fern" não pode casar com infernal_spire_block, nem "_door" com treasure_doorway ou "snow" com snowman.
+PALAVRA = re.compile("(^|[_/])(" + "|".join(sorted((w.strip("_") for w in vistoria.PASSABLE_WORDS), key=len, reverse=True)) + ")s?(?=[_/]|$)")
+INTEIROS = ("air", "cave_air", "water", "light", "structure_void", "torchflower")
 
 
 @lru_cache(None)
 def passable(nome):
-    return vistoria.passable(nome) and not any(w in nome for w in SOLIDO)
+    curto = nome.split(":")[-1]
+    return vistoria.passable(nome) and not any(w in nome for w in SOLIDO) and (curto in INTEIROS or bool(PALAVRA.search(curto)))
 
 
 @lru_cache(None)
@@ -43,7 +52,55 @@ def climbable(nome):
 
 DATA = ROOT / "pack/kubejs/data/ascension"
 AIR, QUEDA = "minecraft:air", 12
+# m/s², dos arquivos planets/ do Ad Astra e do Ad Astra Planets; fora desta lista vale a da Terra.
+GRAVIDADE = {"ad_astra:lunar": 1.622, "rocketnautics:lunar": 1.622, "ad_astra:mercury": 3.7, "ad_astra:venus": 8.87, "ad_astra:infernal_venus": 8.87,
+             "ad_astra:martian": 3.721, "ad_astra:glacio": 3.721, "adastraplanets:europa": 1.315, "adastraplanets:titan": 1.352,
+             "adastraplanets:io": 1.796, "adastraplanets:phobos": .6, "adastraplanets:enceladus": .113, "adastraplanets:ganymede": 1.428,
+             "adastraplanets:callisto": 1.235, "adastraplanets:triton": .779, "adastraplanets:pluto": .62, "adastraplanets:eris": .82}
+COLUNA = "ad_astra:infernal_venus_barrens"  # além do delta, ergue ad_astra:infernal_spire_column
+DELTA = {COLUNA, "ad_astra:mercury_deltas"}  # têm minecraft:delta, que troca piso fechado por lava
+FIRMES = ("bedrock", "nether_bricks", "nether_brick_fence", "nether_brick_stairs", "nether_wart", "chest", "spawner")
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+@lru_cache(None)
+def biomas(ref):
+    """Biomas de uma lista ou marcador do pacote; marcador de fora fica como está."""
+    f = DATA / f"tags/worldgen/biome/{ref.split(':')[1]}.json" if ref.startswith("#ascension:") else None
+    if not f:
+        return frozenset([ref])
+    itens = [v if isinstance(v, str) else v["id"] for v in json.loads(f.read_text(encoding="utf-8"))["values"]]
+    return frozenset().union(*(biomas(v) for v in itens))
+
+
+def pulo(lugares):
+    """Blocos inteiros que um pulo comum (0,42) sobe no lugar de maior gravidade, no máximo 5."""
+    g = max(max((v for k, v in GRAVIDADE.items() if b.startswith(k)), default=9.807) for b in lugares)
+    v, h = .42, 0.
+    while v > 0:
+        h, v = h + v, (v - .08 * g / 9.807) * .98
+    return min(5, int(h))
+
+
+def pior_caso(cells, size, acima, coluna):
+    """O que o bioma pode fazer dentro da base, tudo de uma vez, conforme o código do jogo e do Ad Astra.
+    Delta: piso com ar só em cima vira lava. Coluna: o ar em cima de qualquer apoio enche até o teto. Os FIRMES ficam de fora dos dois."""
+    nome = lambda p: cells.get(p, (AIR,))[0]  # noqa: E731
+    firme = lambda p: nome(p).split(":")[1] in FIRMES  # noqa: E731
+    out = dict(cells)
+    for (x, y, z), v in cells.items():
+        if y >= acima and v[0] != AIR and not firme((x, y, z)) and nome((x, y + 1, z)) == AIR \
+                and not any(nome((x + i, y + j, z + k)) == AIR for i, j, k in ((0, -1, 0), (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))):
+            out.update({(x, y + i, z): ("minecraft:barrier", {}) for i in (0, 1, 2) if not i or nome((x, y + i, z)) == AIR})
+    for x in range(size[0]) if coluna else ():
+        for z in range(size[2]):
+            apoio = False
+            for y in range(size[1]):
+                if nome((x, y, z)) != AIR:
+                    apoio = not firme((x, y, z))
+                elif apoio and y > acima:
+                    out[x, y, z] = ("minecraft:barrier", {})
+    return out
 
 
 def montar(sid, seed):
@@ -66,7 +123,15 @@ def montar(sid, seed):
     altura = spec["start_height"].get("absolute", 0)
     flutua = "project_start_to_heightmap" not in spec
     solo = 0 if flutua else r_base(r, base) - altura
-    return r["blocks"], r["size"], baus, dict(mar=spec.get("project_start_to_heightmap") == "OCEAN_FLOOR_WG", flutua=flutua, solo=solo)
+    mar = spec.get("project_start_to_heightmap") == "OCEAN_FLOOR_WG"
+    lugares = frozenset().union(*(biomas(b) for b in ([spec["biomes"]] if isinstance(spec["biomes"], str) else spec["biomes"])))
+    planeta = all(b.startswith(tuple(GRAVIDADE)) for b in lugares)
+    barba = planeta and not flutua and spec.get("terrain_adaptation", "none").startswith("beard")
+    if barba:
+        solo = max(r_base(r, base) + 1, solo - 2)
+    if "--delta" in sys.argv:
+        r["blocks"] = pior_caso(r["blocks"], r["size"], solo + 4, COLUNA in lugares)
+    return r["blocks"], r["size"], baus, dict(mar=mar, flutua=flutua, solo=solo, barba=barba, pulo=1 if flutua or mar else pulo(lugares))
 
 
 def r_base(r, base):
@@ -128,10 +193,11 @@ def alcance(cells, size, modo, livres):
         for (x, y, z), v in cells.items():
             if not passable(v[0]):
                 teto[(x, z)] = max(y, teto.get((x, z), -1))
-        seen = {p for p in spots if p[1] >= max(solo - 3, 0) and (p[0] <= 0 or p[0] >= sx - 1 or p[2] <= 0 or p[2] >= sz - 1)
+        seen = {p for p in spots if not modo.get("barba") and p[1] >= max(solo - 3, 0) and (p[0] <= 0 or p[0] >= sx - 1 or p[2] <= 0 or p[2] >= sz - 1)
                 and teto.get((p[0], p[2]), -1) < p[1]}
         # Colunas de fora do molde: o terreno natural liga toda a volta.
-        seen |= {(x, solo, z) for x in fora[0] for z in fora[2] if x in (-1, sx) or z in (-1, sz)}
+        # O jogo assenta a camada 0 no lugar do bloco do chão (JigsawPlacement): sem adaptação de terreno, fora fica um acima.
+        seen |= {(x, v, z) for x in fora[0] for z in fora[2] for v in ((solo,) if modo.get("barba") else (solo, solo + 1)) if x in (-1, sx) or z in (-1, sz)}
         spots |= seen
     seen = {p for p in seen if p not in fechadas}
     fila = deque(seen)
@@ -142,8 +208,8 @@ def alcance(cells, size, modo, livres):
             a, b = x + dx, z + dz
             if a not in fora[0] or b not in fora[2]:
                 continue
-            for q in ((a, y, b), (a, y + 1, b)):
-                if q in spots and (q[1] == y or livre((x, y + 2, z))) and not barra(p, q):
+            for q in [(a, y + i, b) for i in range(modo.get("pulo", 1) + 1)]:
+                if q in spots and all(livre((x, v + 1, z)) for v in range(y + 1, q[1] + 1)) and not barra(p, q):
                     prox.append(q)
             if livre((a, y, b)) and livre((a, y + 1, b)) and not barra(p, (a, y, b)):
                 v = y
@@ -151,10 +217,12 @@ def alcance(cells, size, modo, livres):
                     v -= 1
                 if (a, v, b) in spots:
                     prox.append((a, v, b))
-            # Pulo em linha reta por cima de um vão de um bloco, no mesmo nível ou descendo até três.
-            c, e = x + 2 * dx, z + 2 * dz
-            if all(livre((x + i * dx, y + v, z + i * dz)) for i in (0, 1, 2) for v in (0, 1, 2)) \
-                    and not barra(p, (a, y, b)) and not barra((a, y, b), (c, y, e)):
+            # Pulo correndo, em linha reta, sobre vão de até três blocos, no mesmo nível ou descendo até três.
+            for n in (2, 3, 4):
+                c, e, w = x + n * dx, z + n * dz, (x + (n - 1) * dx, y, z + (n - 1) * dz)
+                if not all(livre((x + i * dx, y + v, z + i * dz)) for i in range(n + 1) for v in (0, 1, 2)) \
+                        or barra(p, (a, y, b)) or barra(w, (c, y, e)):
+                    break
                 v = y
                 while y - v < 3 and (c, v, e) not in spots and livre((c, v - 1, e)):
                     v -= 1
@@ -281,6 +349,8 @@ def main():
     sids = bases + sorted(p.stem for p in (DATA / "worldgen/structure").glob("p19_*.json"))
     if "--todas" in sys.argv:
         sids = sorted(p.stem for p in (DATA / "worldgen/structure").glob("*.json"))
+    if "--delta" in sys.argv:
+        sids = sorted(p.stem for p in (DATA / "worldgen/structure").glob("*.json") if DELTA & biomas(f"#ascension:has_structure/{p.stem}"))
     if filtros:
         sids = [s for s in sids if any(f in s for f in filtros)]
     total, ruim = [0, 0, 0], 0

@@ -4281,7 +4281,7 @@
         30,
         59
       ],
-      "blocks_non_air": 33910,
+      "blocks_non_air": 33913,
       "biomes": [
         "ad_astra:venus_wastelands",
         "ad_astra:infernal_venus_barrens"
@@ -4315,7 +4315,7 @@
             30,
             59
           ],
-          "blocks_non_air": 15723,
+          "blocks_non_air": 15726,
           "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_f19b.nbt"
         }
       ],

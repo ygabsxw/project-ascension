@@ -1,7 +1,8 @@
 """Acertos pontuais de acesso, aplicados ao molde pronto, depois de equipamento, placas e desgaste.
 
 Ficam no fim de propósito: mexer nos construtores muda os sorteios seguintes e reembaralha plantas, máquinas e placas.
-As quatro orbitais nasceram com o casco fechado; duas peças antigas tinham um objeto em frente à porta do baú.
+As quatro orbitais nasceram com o casco fechado; duas peças antigas tinham um objeto em frente à porta do baú;
+em Vênus o bioma punha lava e colunas no caminho do baú de cima.
 """
 from __future__ import annotations
 
@@ -20,6 +21,19 @@ TROCAS = {
     "coastal_lighthouse_drydock_b": ((9, 12, 23), "minecraft:chain", None),
     "city_dt_gallery": ((10, 5, 5), "refurbished_furniture:recycle_bin", AIR),
 }
+# molde: trechos (de, até) do piso no caminho dos baús, em tijolo do Nether.
+# No bioma infernal de Vênus, minecraft:delta troca piso por lava e ad_astra:infernal_spire_column ergue colunas dentro da base, em lugares
+# sorteados. O código dos dois deixa em paz o tijolo do Nether e o ar em cima dele. Escada de mão e porta também não são ocupadas.
+TRILHAS = {
+    "venus_atmospheric_lab_f19a": [((26, 8, 13), (26, 8, 17)), ((26, 8, 19), (26, 8, 21)), ((26, 8, 23), (26, 8, 23)),
+                                   ((25, 1, 23), (27, 1, 23)), ((25, 1, 24), (25, 1, 24)), ((27, 1, 24), (27, 1, 24)), ((41, 1, 54), (41, 1, 55))],
+    "venus_atmospheric_lab_f19b": [((39, 8, 40), (41, 8, 40)), ((39, 8, 37), (39, 8, 39)), ((31, 8, 37), (38, 8, 37)), ((31, 8, 24), (31, 8, 36)),
+                                   ((31, 8, 20), (31, 8, 22)), ((32, 8, 20), (33, 8, 20)), ((35, 8, 20), (38, 8, 20)), ((38, 8, 19), (38, 8, 19)),
+                                   ((30, 1, 48), (30, 1, 52)), ((30, 1, 44), (30, 1, 46)), ((30, 1, 38), (30, 1, 42)), ((29, 1, 38), (29, 1, 38)), ((23, 1, 38), (27, 1, 38)),
+                                   ((20, 1, 38), (21, 1, 38)), ((20, 1, 39), (20, 1, 41))],
+}
+# molde: degrau em tijolo do Nether no lugar de um bloco que o caminho já pisava (posição, lado alto)
+DEGRAUS = {"venus_atmospheric_lab_f19a": ((41, 2, 53), None), "venus_atmospheric_lab_f19b": ((22, 2, 38), "west")}
 
 
 def acertar(loc, c):
@@ -33,6 +47,21 @@ def acertar(loc, c):
             c.set(*pos, novo)
         else:
             del c.blocks[pos]
+    for de, ate in TRILHAS.get(loc, ()):
+        for x in range(de[0], ate[0] + 1):
+            for z in range(de[2], ate[2] + 1):
+                if c.blocks[x, de[1], z][2] or c.blocks.get((x, de[1] + 1, z), (AIR,))[0] != AIR:
+                    raise ValueError(f"{loc}: {(x, de[1], z)} não é piso livre")
+                c.set(x, de[1], z, "minecraft:nether_bricks")
+    if loc in DEGRAUS:
+        pos, lado = DEGRAUS[loc]
+        estado = dict(c.blocks[pos][1]) if not lado else {"facing": lado, "half": "bottom", "shape": "straight", "waterlogged": "false"}
+        c.set(*pos, "minecraft:nether_brick_stairs", estado)
+    if loc == "venus_atmospheric_lab_f19b":  # a escada passa dois blocos do terraço: nada nasce em cima dela
+        nome, estado, _ = c.blocks[42, 8, 40]
+        for y in (9, 10):
+            c.set(42, y, 40, nome, dict(estado))
+            c.set(43, y, 40, c.blocks[43, 8, 40][0])
 
 
 def entrada(c, x, y, z, sentido, porta, patamar):
