@@ -5,7 +5,8 @@
     python tools/structures_p12/percurso.py --todas         # todas as construções do manifesto
 
 Mais rígido que walk_check: célula ausente abaixo do solo é terreno, o vácuo não é piso, queda de no máximo 12 blocos,
-pulo sobre vão de um bloco e o baú conta só com linha de visão livre a até 4,5 blocos dos olhos. Ainda é um modelo: não prova o jogo.
+pulo sobre vão de um bloco e o baú conta só com linha de visão livre a até 4,5 blocos dos olhos,
+contra a forma real de lajes, escadas, cercas e grades; bloco de forma desconhecida (móvel, por exemplo) conta como cheio. Ainda é um modelo: não prova o jogo.
 Partida: beirada com céu aberto em terra; qualquer pouso externo em órbita; água livre em volta no fundo do mar.
 Peças de encaixe entram montadas (sementes 1 a 3; vale o baú alcançado na montagem em que aparece).
 """
@@ -25,7 +26,20 @@ from nbt_lib import read_gzip_nbt  # noqa: E402
 from structures_p12 import jigsaw_preview as preview, portas  # noqa: E402
 from structures_p12 import vistoria  # noqa: E402
 
-passable, climbable = lru_cache(None)(vistoria.passable), lru_cache(None)(vistoria.climbable)
+# vistoria.passable casa por pedaço de nome; estes caem na lista por acaso ("rug" em corrugated, "rope" em propeller).
+SOLIDO = ("corrugated", "_slab", "slab_", "_stairs", "stairs_", "railing", "railway", "mangrove_roots", "kelp_block",
+          "propeller", "winch", "pulley", "azalea", "chorus", "track_signal", "snow_brick")
+
+
+@lru_cache(None)
+def passable(nome):
+    return vistoria.passable(nome) and not any(w in nome for w in SOLIDO)
+
+
+@lru_cache(None)
+def climbable(nome):
+    return vistoria.climbable(nome) and (passable(nome) or "scaffolding" in nome)
+
 
 DATA = ROOT / "pack/kubejs/data/ascension"
 AIR, QUEDA = "minecraft:air", 12
@@ -73,7 +87,8 @@ def alcance(cells, size, modo, livres):
             return "terreno"
         return vazio if p[1] >= 0 or modo["flutua"] else "terreno"
 
-    livre = lambda p: passable(nome(p))  # noqa: E731
+    grades = {p: {d for d in BRACO if dict(v[1] or {}).get(d) == "true"} for p, v in cells.items() if v[0].endswith("_railing")}
+    livre = lambda p: p in grades or passable(nome(p))  # noqa: E731
     fechadas = portas.fechadas(cells, livres)
 
     def pode(x, y, z):
@@ -81,6 +96,12 @@ def alcance(cells, size, modo, livres):
             return False
         aqui, chao = nome((x, y, z)), nome((x, y - 1, z))
         return (not passable(chao)) or climbable(aqui) or climbable(chao)
+
+    def barra(de, para):
+        d = {(0, -1): "north", (0, 1): "south", (-1, 0): "west", (1, 0): "east"}.get((para[0] - de[0], para[2] - de[2]))
+        volta = dict(north="south", south="north", west="east", east="west").get(d)
+        return portas.barra(fechadas, de, para) or d in grades.get(de, ()) or volta in grades.get((para[0], de[1], para[2]), ()) \
+            or volta in grades.get(para, ())
 
     fora = range(-1, sx + 1), range(-1, sy + 1), range(-1, sz + 1)
     spots = {(x, y, z) for x in fora[0] for z in fora[2] for y in range(0, sy + 1) if pode(x, y, z)}
@@ -122,9 +143,9 @@ def alcance(cells, size, modo, livres):
             if a not in fora[0] or b not in fora[2]:
                 continue
             for q in ((a, y, b), (a, y + 1, b)):
-                if q in spots and (q[1] == y or livre((x, y + 2, z))) and not portas.barra(fechadas, p, q):
+                if q in spots and (q[1] == y or livre((x, y + 2, z))) and not barra(p, q):
                     prox.append(q)
-            if livre((a, y, b)) and livre((a, y + 1, b)) and not portas.barra(fechadas, p, (a, y, b)):
+            if livre((a, y, b)) and livre((a, y + 1, b)) and not barra(p, (a, y, b)):
                 v = y
                 while y - v < QUEDA and v > 0 and (a, v, b) not in spots and livre((a, v, b)):
                     v -= 1
@@ -133,7 +154,7 @@ def alcance(cells, size, modo, livres):
             # Pulo em linha reta por cima de um vão de um bloco, no mesmo nível ou descendo até três.
             c, e = x + 2 * dx, z + 2 * dz
             if all(livre((x + i * dx, y + v, z + i * dz)) for i in (0, 1, 2) for v in (0, 1, 2)) \
-                    and not portas.barra(fechadas, p, (a, y, b)) and not portas.barra(fechadas, (a, y, b), (c, y, e)):
+                    and not barra(p, (a, y, b)) and not barra((a, y, b), (c, y, e)):
                 v = y
                 while y - v < 3 and (c, v, e) not in spots and livre((c, v - 1, e)):
                     v -= 1
@@ -149,35 +170,84 @@ def alcance(cells, size, modo, livres):
     return seen, nome, fechadas
 
 
-# Por estes dá para mirar o baú; vidro fino, grade e porta de ferro fechada param o clique.
-VAZADO = ("chain", "fence", "slab", "carpet", "stairs", "chair", "stool", "table", "desk", "railing")
+CHEIO = ((0, 0, 0, 1, 1, 1),)
+BRACO = dict(north=(None, 0, None, .5), south=(None, .5, None, 1), west=(0, None, .5, None), east=(.5, None, 1, None))
+PONTOS = (.04, .28, .5, .72, .96)
 
 
-def enxerga(p, bau, nome, fechadas):
-    ox, oy, oz = p[0] + .5, p[1] + 1.62, p[2] + .5
-    for alvo in ((.5, .5, .5), (.5, .9, .5), (.05, .5, .5), (.95, .5, .5), (.5, .5, .05), (.5, .5, .95)):
-        d = [b + a - o for b, a, o in zip(bau, alvo, (ox, oy, oz))]
-        comp = sum(i * i for i in d) ** .5
-        if comp > 4.5:
-            continue
-        for i in range(1, int(comp * 12)):
-            c = tuple(int((o + v * i / (comp * 12)) // 1) for o, v in zip((ox, oy, oz), d))
-            if c == bau:
-                return True
-            n = nome(c)
-            if c in fechadas or (not passable(n) and not any(w in n for w in VAZADO)):
-                break
-        else:
+@lru_cache(None)
+def caixas(nome, props):
+    """Caixas que param a mira. Forma que não se conhece conta como cubo cheio: na dúvida, o baú sai como inacessível."""
+    curto, p = nome.split(":")[-1], dict(props)
+    if passable(nome):
+        return ()
+    if "slab" in curto:
+        return dict(top=((0, .5, 0, 1, 1, 1),), bottom=((0, 0, 0, 1, .5, 1),)).get(p.get("type"), CHEIO)
+    if "stairs" in curto and "facing" in p and not p.get("shape", "").startswith("inner"):  # quina externa vale como reta
+        y = .5 if p.get("half") == "top" else 0
+        meia = dict(north=(0, 0, 1, .5), south=(0, .5, 1, 1), west=(0, 0, .5, 1), east=(.5, 0, 1, 1))[p["facing"]]
+        return (0, y, 0, 1, y + .5, 1), (meia[0], .5 - y, meia[1], meia[2], 1 - y, meia[3])
+    if curto == "chain":
+        return (tuple(v for v in (0 if p.get("axis", "y") == e else .4 for e in "xyz")) + tuple(1 if p.get("axis", "y") == e else .6 for e in "xyz"),)
+    if curto in ("lantern", "soul_lantern") or curto.startswith("potted_"):
+        return ((.3, 0, .3, .7, 1, .7),)
+    if curto.endswith("chest"):
+        return ((.06, 0, .06, .94, .88, .94),)
+    if curto.endswith("railing"):
+        beira = dict(north=(0, 0, 0, 1, 1, .13), south=(0, 0, .87, 1, 1, 1), west=(0, 0, 0, .13, 1, 1), east=(.87, 0, 0, 1, 1, 1))
+        return tuple(beira[d] for d in beira if p.get(d) == "true")
+    meio = .07 if curto.endswith(("_pane", "_bars")) else .13 if curto.endswith("_fence") else .25 if curto.endswith("_wall") else 0
+    if not meio or not all(d in p for d in BRACO):
+        return CHEIO
+    out = [(.5 - meio, 0, .5 - meio, .5 + meio, 1, .5 + meio)] if p.get("up") != "false" else []
+    for d, (x1, z1, x2, z2) in BRACO.items():
+        if p[d] not in ("false", "none"):
+            out.append((.5 - meio if x1 is None else x1, 0, .5 - meio if z1 is None else z1, .5 + meio if x2 is None else x2, 1, .5 + meio if z2 is None else z2))
+    return tuple(out)
+
+
+def raio(olho, alvo, bau, forma):
+    """O segmento chega ao baú sem bater em outra forma?"""
+    d = [a - o for a, o in zip(alvo, olho)]
+    n = int(sum(i * i for i in d) ** .5 * 24) + 1
+    for i in range(1, n):
+        q = [o + v * i / n for o, v in zip(olho, d)]
+        c = tuple(int(v // 1) for v in q)
+        if c == bau:
             return True
+        x, y, z = (v - w for v, w in zip(q, c))
+        if any(a <= x <= e and b <= y <= f and g <= z <= h for a, b, g, e, f, h in forma(c)):
+            return False
+    return True
+
+
+def enxerga(postos, bau, forma):
+    """Olhos em pé e agachado, no meio da célula e encostado nos quatro lados, para 25 pontos de cada face visível."""
+    alvos = [(eixo, lado, tuple(b + (lado if i == eixo else u if i == (eixo + 1) % 3 else v) for i, b in enumerate(bau)))
+             for eixo in range(3) for lado in (.06, .9) for u in PONTOS for v in PONTOS]
+    for dx, dz, alto in [(i, j, a) for a in (1.62, 1.27) for i, j in ((0, 0), (.2, 0), (-.2, 0), (0, .2), (0, -.2))]:
+        for p in postos:
+            olho = (p[0] + .5 + dx, p[1] + alto, p[2] + .5 + dz)
+            for eixo, lado, alvo in alvos:
+                if (olho[eixo] > alvo[eixo]) == (lado > .5) and sum((a - o) ** 2 for a, o in zip(alvo, olho)) <= 20.25 and raio(olho, alvo, bau, forma):
+                    return True
     return False
 
 
 def baus_sem_rota(cells, size, baus, modo, livres):
     seen, nome, fechadas = alcance(cells, size, modo, livres)
     fora = []
+
+    @lru_cache(None)
+    def forma(c):
+        v = cells.get(c)
+        return CHEIO if c in fechadas or nome(c) == "terreno" else caixas(v[0], tuple(sorted(dict(v[1] or {}).items()))) if v else ()
+
     for b in baus:
         perto = [(b[0] + i, b[1] + j, b[2] + k) for i in range(-4, 5) for j in range(-5, 4) for k in range(-4, 5)]
-        if not any(p in seen and enxerga(p, b, nome, fechadas) for p in perto):
+        cima = cells.get((b[0], b[1] + 1, b[2]))   # laje dupla é cubo cheio: prende a tampa (o resto, audit_structures confere)
+        preso = nome(b).endswith("chest") and cima and "slab" in cima[0] and dict(cima[1] or {}).get("type") == "double"
+        if preso or not enxerga([p for p in perto if p in seen], b, forma):
             fora.append(b)
     return fora
 
