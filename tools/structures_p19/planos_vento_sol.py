@@ -127,7 +127,7 @@ def wind_farm():
     return v
 
 
-@power("p19_plan_solar_field", title="Campo solar com seguidores", era=6,
+@power("p19_plan_solar_field", validation="visual", title="Campo solar com seguidores", era=6,
        function="Geração diurna com mesas inclinadas, seguidores avançados e casa de inversores")
 def solar_field():
     v = P(28, 20, 60)

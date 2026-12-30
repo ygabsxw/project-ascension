@@ -344,3 +344,12 @@ def tidy(c, limit=60):
         if len(seen) <= limit and any(c.blocks[p][0] in k.SOIL or c.blocks[p][0] in ("minecraft:stone", "minecraft:gravel", "minecraft:snow_block", "minecraft:end_stone") or "glass" in c.blocks[p][0] for p in seen):
             for p in seen:
                 del c.blocks[p]
+
+
+def seal(c, block, y1, y2):
+    """Fecha frestas de sala enterrada: todo vizinho vazio de uma célula de ar, dentro do modelo, vira parede."""
+    for (x, y, z), v in list(c.blocks.items()):
+        if v[0] == AIR and y1 <= y <= y2:
+            for q in ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1)):
+                if q not in c.blocks and 0 <= q[0] < c.sx and 0 <= q[1] < c.sy and 0 <= q[2] < c.sz:
+                    k.put(c, *q, block)

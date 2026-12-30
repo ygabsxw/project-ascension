@@ -44,7 +44,7 @@ def matrix(v, x, y, z):
     v.eq(x, y + 1, z + r, "mekanism:induction_port", active="false"), v.eq(x, y + 1, z - r, "mekanism:induction_port", active="true")
 
 
-@power("p19_plan_battery_bank", title="Banco de baterias", era=7, function="Armazenamento de rede com duas matrizes de indução, contêineres modulares e pátio de manobra")
+@power("p19_plan_battery_bank", validation="visual", title="Banco de baterias", era=7, function="Armazenamento de rede com duas matrizes de indução, contêineres modulares e pátio de manobra")
 def battery_bank():
     v = P(34, 26, 58)
     v.fill(-28, 0, 0, 28, 0, 48, "minecraft:gravel"), v.fill(-3, 0, 0, 3, 0, 14, GRY), v.fill(-27, 0, 9, 27, 0, 12, GRY)
@@ -128,7 +128,7 @@ def battery_bank():
     return v
 
 
-@power("p19_plan_steam_turbine_hall", title="Salão de máquinas a vapor", era=5, organization="Ascension Industries",
+@power("p19_plan_steam_turbine_hall", validation="visual", title="Salão de máquinas a vapor", era=5, organization="Ascension Industries",
        function="Caldeira do Create com doze máquinas a vapor, volantes, alternadores e carvoeira")
 def steam_turbine_hall():
     v = P(32, 46, 54)
@@ -239,7 +239,7 @@ def steam_turbine_hall():
     return v
 
 
-@power("p19_plan_diesel_powerhouse", title="Casa de motores diesel", era=6, organization="Ascension Industries",
+@power("p19_plan_diesel_powerhouse", validation="visual", title="Casa de motores diesel", era=6, organization="Ascension Industries",
        function="Quatro grupos geradores a diesel com tanques diários, radiadores e parque de combustível")
 def diesel_powerhouse():
     v = P(32, 32, 54)

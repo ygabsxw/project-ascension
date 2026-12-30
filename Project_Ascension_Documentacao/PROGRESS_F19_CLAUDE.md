@@ -4,7 +4,7 @@ Branch `fase19-structures`, a partir de 18a4fb5, com `fase19-integracao` (6755e9
 
 ## Próxima ação
 
-Receber os lotes das quatro frentes (terra, mar e Genesis, espaço, schematics e veículos), revisar as fotos, commitar e atualizar a tabela de lotes. Às 05:00 de 30/12 fecha o último lote; depois entram integração e servidor.
+Espaço concluído (28 peças). Receber os lotes das frentes abertas (terra; mar e Genesis; veículos e energia; cidade e indústria), revisar as fotos, commitar com `dist/p19/lote.py` e atualizar a tabela de lotes. O que está gerado e ainda sem revisão fica em `fase19-structures-wip`; `dist/p19/novos.sh` lista o que já está pronto para revisar. Às 05:00 de 30/12 fecha o último lote; depois entram integração e servidor.
 
 ## 19.1 · Vistoria do acervo (30/12/2026)
 
@@ -66,6 +66,7 @@ Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) fora
 | 9 | `p19_vehicle_box_truck` (Caminhão baú, era 4); `p19_vehicle_bus` (Ônibus rodoviário, era 4); `p19_vehicle_cargo_submarine` (Submarino cargueiro, era 7); `p19_vehicle_crane_truck` (Caminhão guindaste, era 6); `p19_vehicle_diesel_locomotive` (Locomotiva diesel de linha, era 6); `p19_vehicle_micro_submersible` (Submersível de observação, era 5); `p19_vehicle_mobile_lab` (Laboratório móvel, era 5); `p19_vehicle_pickup` (Picape de serviço, era 4); `p19_vehicle_safari_jeep` (Jipe de safári, era 4); `p19_vehicle_scout_car` (Carro batedor, era 3); `p19_genesis_safari_lodge` (Hospedaria Safári Genesis, era 5) | check sem erro, registro real, foto revista | carros, caminhões, submarinos e hospedagem de safári |
 | 10 | `p19_space_io_forge` (Posto geotérmico de Io, era 8); `p19_space_orbit_debris` (Destroços do cargueiro Rota 9, era 7); `p19_space_orbit_solar_array` (Usina solar orbital Hélio-2, era 7); `p19_space_phobos_outpost` (Garimpo ancorado de Fobos, era 8); `p19_space_plan_launch_pad` (Plataforma de lançamento terrestre, era 6); `p19_space_plan_mining_tug` (Rebocador minerador Cinzel, era 8); `p19_space_plan_orbital_freighter` (Cargueiro orbital de espinha, era 8); `p19_space_plan_orbital_shipyard` (Estaleiro orbital, era 9); `p19_space_plan_planet_base` (Base planetária pressurizada, era 7); `p19_space_plan_weather_satellite` (Satélite meteorológico, era 6) | check sem erro, registro real, foto revista | espaço completo: Io, Fobos, órbita, naves e base |
 | 11 | `p19_terra_deep_dish` (Radiotelescópio Cume Branco, era 5); `p19_nexus_automation_foundry` (Fundição de automação Nexus, era 5); `p19_genesis_plan_vet_center` (Centro veterinário Genesis, era 5) | check sem erro, registro real, foto revista | antena, fundição Nexus e centro veterinário |
+| 12 | `p19_helios_collider` (Colisor Hélios, era 6); `p19_helios_ring` (Anel do colisor, era 6); `p19_helios_injector` (Injetor linear, era 6); `p19_sea_tanker_wreck` (Petroleiro partido, era 4); `p19_genesis_plan_incubation` (Centro de incubação Genesis, era 5); `p19_plan_battery_bank` (Banco de baterias, era 7); `p19_plan_diesel_powerhouse` (Casa de motores diesel, era 6); `p19_plan_geothermal` (Usina geotérmica, era 6); `p19_plan_solar_field` (Campo solar com seguidores, era 6); `p19_plan_steam_turbine_hall` (Salão de máquinas a vapor, era 5) | check sem erro, registro real, foto revista | colisor Helios, petroleiro, incubação e cinco usinas |
 
 ## Pendente em jogo
 

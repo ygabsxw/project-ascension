@@ -1,0 +1,65 @@
+{
+  "id": "p19_plan_battery_bank",
+  "title": "Banco de baterias",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Armazenamento de rede com duas matrizes de indução, contêineres modulares e pátio de manobra",
+  "organization": "Helios Energy",
+  "era": 7,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "createaddition:modular_accumulator",
+    "energymeter:meter",
+    "energymeter:monitor",
+    "factory_blocks:fan",
+    "immersiveengineering:breaker_switch",
+    "mekanism:induction_port",
+    "minecraft:lectern",
+    "tfmg:transformer"
+  ],
+  "decoration": [
+    "tfmg:gray_concrete",
+    "tfmg:white_concrete",
+    "tfmg:cyan_concrete",
+    "tfmg:concrete",
+    "tfmg:light_gray_concrete",
+    "mekanism:structural_glass",
+    "mcwfences:mesh_metal_fence",
+    "mekanism:advanced_induction_cell",
+    "tfmg:cyan_concrete_slab",
+    "tfmg:black_concrete",
+    "mekanism:induction_casing",
+    "tfmg:light_gray_concrete_slab",
+    "create:metal_girder",
+    "mekanism:advanced_universal_cable"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 57×15×49. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Terreno plano perto da usina. A carga entra pelo sul e a saída segue ao norte e às alas. Deixar dois blocos livres em volta de cada contêiner.",
+    "Insumos · Energia da rede. Duas matrizes 9×8×9 e 10 contêineres com um par de acumuladores. Imprimir uma matriz primeiro e conferir antes da segunda.",
+    "Conexões · Barramento sul enterrado, porto sul de cada matriz em modo de entrada e porto norte em modo de saída. As alas ligam os contêineres ao mesmo barramento.",
+    "Partida · 1) Conferir se cada matriz formou, clicando na carcaça. 2) Ajustar os portos com o Configurator. 3) Carregar devagar e observar a taxa. 4) Fechar o breaker_switch da saída.",
+    "Controle · Monitor de energia e computador sem programa na casa oeste. O limite de transferência depende dos provedores do miolo.",
+    "Segurança · Parede corta-fogo entre as matrizes. Descarregar antes de abrir qualquer carcaça, porque desmontar uma matriz carregada perde energia.",
+    "Manutenção · Corredores de dois blocos e portas nas duas pontas do salão. Células podem ser trocadas por níveis maiores sem mudar o prédio.",
+    "Limitações · As duas matrizes ficam lado a lado e não somam capacidade sozinhas. Os contêineres são casca de concreto, com acumulador real só na cabeceira. Os cabos pelo ar não são impressos.",
+    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×2, createaddition:modular_accumulator ×20, energymeter:meter ×1, energymeter:monitor ×1, factory_blocks:fan ×4, immersiveengineering:breaker_switch ×1, mekanism:induction_port ×4, minecraft:lectern ×1, tfmg:transformer ×2. Tudo vazio e desligado.",
+    "Peça manual · 21,3,18 · mekanism:configurator · 1 · ferramenta · portos: sul em entrada, norte em saída · custo a conferir no JEI",
+    "Peça manual · 28,9,45 · immersiveengineering:wirecoil_steel · 4 · entre os isoladores dos pórticos · acabamento da linha · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "visual",
+  "floors": [
+    [
+      "Salão, contêineres e controle",
+      0,
+      5,
+      3
+    ]
+  ]
+}

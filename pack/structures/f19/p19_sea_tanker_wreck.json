@@ -1,0 +1,92 @@
+{
+  "id": "p19_sea_tanker_wreck",
+  "title": "Petroleiro partido",
+  "kind": "natural",
+  "category": "Naufrágio",
+  "function": "casco partido com casa de máquinas alagada",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:deep_ocean",
+    "minecraft:cold_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "createaddition:alternator",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "createdeco:industrial_iron_catwalk_railing",
+    "factory_blocks:grate",
+    "immersiveengineering:steel_scaffolding_standard",
+    "factory_blocks:large_pipes",
+    "create:industrial_iron_block",
+    "createdeco:industrial_iron_hull",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "factory_blocks:large_plating",
+    "mcwdoors:metal_reinforced_door",
+    "refurbished_furniture:spruce_table",
+    "refurbished_furniture:spruce_chair",
+    "factory_blocks:metalbox",
+    "immersiveengineering:steel_post"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "createaddition:alternator",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "As três bombas mecânicas, os tanques, os alternadores e os capacitores saem com chave ou picareta e voltam a funcionar secos.",
+  "manual": [
+    "A proa e a popa estão separadas. Entre pela seção rasgada, que fica no nível do leito.",
+    "Leve poção ou tanque de respiração: não há ar em nenhum compartimento.",
+    "Na popa, passe da casa de bombas para a praça de máquinas. A escada de bombordo sobe ao castelo.",
+    "Os tanques estão lavados e vazios. A mancha escura no leito é só resíduo sólido."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Praça de máquinas e leito",
+      5,
+      13,
+      9
+    ],
+    [
+      "Refeitório e convés",
+      15,
+      19,
+      18
+    ],
+    [
+      "Camarotes",
+      19,
+      23,
+      22
+    ],
+    [
+      "Rádio e capitão",
+      23,
+      27,
+      26
+    ]
+  ],
+  "placement": {
+    "mode": "seabed",
+    "ground": 6,
+    "spacing": 64,
+    "depth": 3,
+    "radius": 50
+  }
+}
