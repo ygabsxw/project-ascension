@@ -1,0 +1,80 @@
+{
+  "id": "p19_industry_recycling_yard",
+  "title": "Pátio de Reciclagem Volta",
+  "kind": "natural",
+  "category": "indústria",
+  "function": "Recebe, separa, prensa e empilha sucata",
+  "organization": "Independente",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:windswept_forest",
+    "regions_unexplored:deciduous_forest",
+    "minecraft:wooded_badlands"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "create:basin",
+    "create:depot",
+    "create:mechanical_press",
+    "create:millstone",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "createdeco:blue_shipping_container",
+    "mcwlights:classic_street_lamp",
+    "simplylight:illuminant_panel",
+    "factory_blocks:rust_plates",
+    "another_furniture:cyan_sofa"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "create:basin",
+    "create:depot",
+    "create:mechanical_press",
+    "create:millstone",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Prensa, moinhos, computadores e capacitores saem com picareta. As pilhas são blocos comuns.",
+  "manual": [
+    "O caminhão pesa na balança, descarrega no galpão e a esteira sobe até os separadores.",
+    "Cada boxe guarda um material. O monte sob a lança é o que ainda vai para a prensa.",
+    "Esteiras e pórtico são cena. Prensa, moinho, bacia e depósitos do Create são reais e estão parados."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Galpão, boxes e pátio",
+      3,
+      7,
+      5
+    ],
+    [
+      "Passarela de triagem e controle",
+      7,
+      12,
+      10
+    ],
+    [
+      "Cobertura e pórtico",
+      13,
+      20,
+      16
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 3,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 56
+  }
+}
