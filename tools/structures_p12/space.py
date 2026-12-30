@@ -373,9 +373,10 @@ ESPACO_SPECS: list[dict] = [
         "loot_table": "ascension:chests/p12_mercury_obs",
         "additional_loot_tables": [],
         "elements": [
-            ("mercury_solar_observatory_a", 3, lambda: surface("mercury",0)),
-            ("mercury_solar_observatory_b", 2, lambda: surface("mercury",1)),
+            ("mercury_solar_observatory_f19a", 3, base("mercury_solar_observatory_f19a")),
+            ("mercury_solar_observatory_f19b", 2, base("mercury_solar_observatory_f19b")),
         ],
+        "legacy": ["mercury_solar_observatory_a", "mercury_solar_observatory_b"],
     },
     {
         "id": "glacio_cryo_outpost",

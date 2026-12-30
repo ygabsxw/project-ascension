@@ -4326,9 +4326,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 26109,
+      "blocks_non_air": 25033,
       "biomes": [
         "ad_astra:mercury_deltas"
       ],
@@ -4338,63 +4338,66 @@
       "separation": 16,
       "loot_table": "ascension:chests/p12_mercury_obs",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:mercury_solar_observatory_a",
+          "location": "ascension:mercury_solar_observatory_f19a",
           "pool": "ascension:mercury_solar_observatory",
           "weight": 3,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13034,
-          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt"
+          "blocks_non_air": 12615,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19a.nbt"
         },
         {
-          "location": "ascension:mercury_solar_observatory_b",
+          "location": "ascension:mercury_solar_observatory_f19b",
           "pool": "ascension:mercury_solar_observatory",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13075,
-          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_b.nbt"
+          "blocks_non_air": 12418,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19b.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt",
+        "pack/kubejs/data/ascension/structure/mercury_solar_observatory_b.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
-        "ad_astra:compressor",
-        "ad_astra:cryo_freezer",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
-        "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
-        "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
+        "ad_astra:mercury_cobblestone",
+        "ad_astra:mercury_globe",
+        "ad_astra:mercury_stone",
+        "ad_astra:mercury_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
+        "ad_astra:oxygen_sensor",
+        "ad_astra:polished_mercury_stone",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:solar_panel",
+        "ad_astra:steel_trapdoor",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
-        "ae2:charger",
-        "ae2:crafting_monitor",
-        "ae2:crafting_unit",
-        "ae2:drive",
-        "ae2:energy_acceptor",
-        "ae2:inscriber",
-        "ae2:molecular_assembler",
         "computercraft:computer_normal",
+        "computercraft:disk_drive",
         "computercraft:monitor_normal",
-        "immersiveengineering:sheetmetal_iron",
+        "computercraft:printer",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:sheetmetal_lead",
         "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_aluminum",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_lead",
         "mekanism:basic_chemical_tank",
-        "refinedstorage:disk_drive"
+        "mekanism:basic_fluid_tank",
+        "mekanism:electrolytic_separator",
+        "mekanism:rotary_condensentrator",
+        "simplylight:illuminant_light_blue_block_on"
       ],
       "license": "CC0-1.0"
     },
