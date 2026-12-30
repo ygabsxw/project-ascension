@@ -4,7 +4,9 @@ Branch `fase19-structures`, a partir de 18a4fb5, com `fase19-integracao` (6755e9
 
 ## Próxima ação
 
-Espaço concluído (28 peças). Receber os lotes das frentes abertas (terra; mar e Genesis; veículos e energia; cidade e indústria), revisar as fotos, commitar com `dist/p19/lote.py` e atualizar a tabela de lotes. O que está gerado e ainda sem revisão fica em `fase19-structures-wip`; `dist/p19/novos.sh` lista o que já está pronto para revisar. Às 05:00 de 30/12 fecha o último lote; depois entram integração e servidor.
+As grandes estão prontas (120 peças às 02:50 de 30/12). Em produção, até 04:15: Vênus, Mercúrio e Glacio (`espaco_interno.py`) e doze tipos pequenos com três versões cada, slugs `p19_small_*` (`terra_pequenas.py`, `mar_pequenas.py`, `veiculos_achados.py`). Só entra tipo completo e com foto vista.
+
+Para retomar: `dist/p19/novos.sh` lista o que está pronto e sem commit; `dist/p19/prancha.py` monta a prancha; `dist/p19/lote.py "título" slugs` confere, registra e envia. O que não foi revisto fica só em `fase19-structures-wip`. Às 05:00 fecha o último lote e entra a integração com a fase 18 e o servidor.
 
 ## 19.1 · Vistoria do acervo (30/12/2026)
 
