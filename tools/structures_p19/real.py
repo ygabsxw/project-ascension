@@ -42,7 +42,7 @@ def report(words=()):
     chosen = lambda p: not words or any(w in p.name for w in words)  # noqa: E731
     bad = defaultdict(set)
     slugs = 0
-    for path in [*DATA.glob("structure/p19_*.nbt"), *(ROOT / "pack/schematics").glob("ascension_p19_*.nbt")]:
+    for path in [*DATA.glob("structure/p19_*.nbt"), *DATA.glob("structure/*_f19*.nbt"), *(ROOT / "pack/schematics").glob("ascension_p19_*.nbt")]:
         if "p19_link" in path.name or not chosen(path):
             continue
         slugs += 1

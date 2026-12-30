@@ -277,6 +277,16 @@ def orbital(v):
     return k.finish(c)
 
 
+def base(loc):
+    """Modelo com forma própria (tools/structures_p19/bases.py). Importado só na hora de gerar."""
+    def build():
+        from structures_p19 import bases
+        return bases.build(loc)
+    return build
+
+
+# "legacy": modelos que saíram do pool. O arquivo fica no pack, porque um mundo aberto pode ter uma construção
+# começada com ele; audit_structures.py confere que continua lá.
 EXTRA_LOOT = {"p12_orbital":{"type":"minecraft:chest","pools":[{"rolls":3,"entries":[
     {"type":"minecraft:item","name":item,"weight":w} for item,w in [
         ("minecraft:iron_ingot",5),("minecraft:redstone",6),("minecraft:bread",4),

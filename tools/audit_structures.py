@@ -264,6 +264,14 @@ def main():
         for t in templates:
             lts += audit_nbt(ROOT / t["nbt_file"], t["size"], False, known_items, errors, jigsaw_pools,
                              off_world=ws["category"] == "espaco" and not any(b.startswith("minecraft:") for b in ws["biomes"]))
+        # Fora do pool, mas um mundo já aberto pode ter peça salva com estes nomes: o arquivo não pode sumir.
+        for rel in ws.get("legacy_templates", []):
+            path = ROOT / rel
+            if not path.is_file():
+                errors.append(f"Missing legacy template {rel} of {ws['id']}")
+                continue
+            for table in audit_nbt(path, read_gzip_nbt(path)["size"], False, known_items, errors, jigsaw_pools, off_world=True):
+                check_loot_table(table, known_items, errors)
         if ws["loot_table"] not in lts:
             errors.append(f"Structure {ws['id']} templates missing expected LootTable {ws['loot_table']}")
 

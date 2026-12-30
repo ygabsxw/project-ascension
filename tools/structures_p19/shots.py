@@ -66,7 +66,7 @@ def free_gb():
     return m.avail / 2 ** 30
 
 
-def wait_memory(floor=4.0, limit=600):
+def wait_memory(floor=5.0, limit=600):
     start = time.time()
     while free_gb() < floor:
         if time.time() - start > limit:
@@ -84,7 +84,7 @@ def game_running():
 
 @contextlib.contextmanager
 def generation():
-    """While the game is open, one make.py at a time and only with 4 GB free."""
+    """While the game is open, one make.py at a time and only with 5 GB free."""
     if not game_running():
         yield
         return
