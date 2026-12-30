@@ -1,0 +1,45 @@
+{
+  "id": "p19_small_sea_marker_b",
+  "title": "Farolete de estacas",
+  "kind": "piece",
+  "category": "Mar aberto",
+  "function": "farol de navegação",
+  "organization": "Aether Institute",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean",
+    "minecraft:cold_ocean"
+  ],
+  "equipment": [
+    "immersiveengineering:floodlight",
+    "mekanism:basic_fluid_tank",
+    "minecraft:cartography_table"
+  ],
+  "decoration": [
+    "mcwdoors:spruce_classic_door",
+    "hybrid_aquatic:oak_crate"
+  ],
+  "recoverable": [
+    "immersiveengineering:floodlight",
+    "mekanism:basic_fluid_tank",
+    "minecraft:cartography_table"
+  ],
+  "recovery": "Leve holofote, tanque e bancada.",
+  "manual": [
+    "Encoste no patamar sul e suba pela escada de mão.",
+    "O holofote está desligado. Leve energia até ele para acender."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Casa da lanterna",
+      17,
+      22,
+      19
+    ]
+  ]
+}

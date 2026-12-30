@@ -1,0 +1,62 @@
+{
+  "id": "p19_small_genesis_hide_b",
+  "title": "Torre de armadilha fotográfica",
+  "kind": "piece",
+  "category": "Genesis",
+  "function": "torre com câmeras e ceva",
+  "organization": "Genesis Corporation",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "biomesoplenty:rocky_rainforest",
+    "biomesoplenty:rainforest"
+  ],
+  "equipment": [
+    "jurassicreborn:security_camera",
+    "refurbished_furniture:computer"
+  ],
+  "decoration": [
+    "beachparty:thatch_stairs",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:gypsum_pathway",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:araucaria_log",
+    "jurassicreborn:raphaelia",
+    "jurassicreborn:largestipule_leather_root",
+    "jurassicreborn:small_royal_fern",
+    "jurassicreborn:bennettitalean_cycadeoidea",
+    "jurassicreborn:bristle_fern",
+    "jurassicreborn:dictyophyllum",
+    "jurassicreborn:rhacophyton",
+    "jurassicreborn:umaltolepis"
+  ],
+  "recoverable": [
+    "jurassicreborn:security_camera",
+    "refurbished_furniture:computer"
+  ],
+  "recovery": "Leve as três câmeras e o computador.",
+  "manual": [
+    "Suba pela escada do esteio central.",
+    "As câmeras cobrem a ceva de feno, mas saem sem ligação."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Clareira",
+      3,
+      10,
+      6
+    ],
+    [
+      "Plataforma",
+      11,
+      15,
+      13
+    ]
+  ]
+}

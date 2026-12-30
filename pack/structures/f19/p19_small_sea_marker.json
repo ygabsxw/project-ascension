@@ -1,0 +1,56 @@
+{
+  "id": "p19_small_sea_marker",
+  "title": "Boia-laboratório",
+  "kind": "natural",
+  "category": "Mar aberto",
+  "function": "boia habitável de medição",
+  "organization": "Aether Institute",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean",
+    "minecraft:cold_ocean"
+  ],
+  "equipment": [
+    "create_submarine:barometer",
+    "mekanism:basic_fluid_tank",
+    "minecraft:daylight_detector",
+    "refurbished_furniture:computer"
+  ],
+  "decoration": [
+    "immersiveengineering:steel_post",
+    "mcwdoors:metal_windowed_door",
+    "createdeco:red_industrial_iron_lamp",
+    "supplementaries:jar"
+  ],
+  "recoverable": [
+    "create_submarine:barometer",
+    "mekanism:basic_fluid_tank",
+    "minecraft:daylight_detector",
+    "refurbished_furniture:computer"
+  ],
+  "recovery": "Leve computador, barômetro, tanque e sensores de luz.",
+  "manual": [
+    "Encoste o barco na ponte flutuante e entre pela porta sul.",
+    "A escada interna leva ao terraço da antena."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabine",
+      13,
+      19,
+      16
+    ]
+  ],
+  "placement": {
+    "mode": "coast",
+    "ground": 13,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 20
+  }
+}
