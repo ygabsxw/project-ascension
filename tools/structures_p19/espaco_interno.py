@@ -277,6 +277,9 @@ def mercury_crawler():
     k.fill(c, 17, f, zc - 1, 17, f + 2, zc + 1, WHITE)
     airlock(c, 17, f, zc, "west", 4, 2, 3, WHITE, PLATE, None, BLUE)
     k.fill(c, 13, D + 1, zc - 2, 16, f - 2, zc + 2, STEEL)
+    # minecraft:delta roda depois da construção e troca piso fechado por lava; só estes 4 do caminho são fechados, e ele não toca o tijolo do Nether.
+    for x in (14, 15, 16, 18):
+        k.put(c, x, f - 1, zc, "minecraft:nether_bricks")
     for i in range(f - D - 1):
         for z in range(zc - 1, zc + 2):
             k.fill(c, 12 - i, D + 1, z, 12 - i, f - 2 - i, z, STEEL), k.put(c, 12 - i, f - 1 - i, z, k.stair("minecraft:polished_deepslate_stairs", "east"))
