@@ -35,6 +35,10 @@ O ModernFix carrega modelos sob demanda. O Every Compat guarda os recursos gerad
 
 Extraia `dist/project-ascension-0.9.0-core-server.zip` em uma pasta nova e rode `python3 tools/install_server.py` dentro dela. Consulte o [manual do servidor](SERVIDOR.md) para Java, EULA, whitelist, rede privada e backup. Em solo, saia do jogo e copie a pasta da instância com `saves` antes de atualizar. Faça o primeiro teste em cópia.
 
+**Variantes de madeira que deixaram de existir.** O Every Compat não cria mais peças do Chipped, Rechiseled, Handcrafted e Another Furniture nas madeiras de outros mods. As que já estiverem no mundo, em baús ou no inventário somem quando a versão nova abrir o mundo. O que estiver guardado dentro de um móvel desses se perde junto. Os quatro mods e as peças originais continuam.
+
+Antes de atualizar, abra o mundo na versão antiga, esvazie esses móveis e troque as peças. O ID delas começa com `everycomp:af/`, `everycomp:ch/`, `everycomp:hc/` ou `everycomp:rcd/`. Para ver o ID na dica do item, use F3+H.
+
 [Versões e limites de QA](docs/phase8-qa.md) · [Histórico](CHANGELOG.md)
 
 ## Roteiro de validação no cliente

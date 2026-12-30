@@ -1,5 +1,23 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Every Compat sem Chipped, Rechiseled, Handcrafted e Another Furniture
+
+Decisão do Cauê, para o jogo abrir mais rápido e usar menos memória. O Every Compat cria peças desses quatro mods nas madeiras e folhas dos outros mods. Agora esses quatro módulos ficam desligados em `pack/config/everycomp-hazardous.toml`. Nenhum mod saiu, e as peças originais continuam.
+
+| Módulo | Variantes que saem | Blocos originais que ficam |
+|---|---|---|
+| Chipped | 13.757 | 6.981 |
+| Rechiseled | 10.434 | 4.047 |
+| Handcrafted | 1.399 | 267 |
+| Another Furniture | 646 | 174 |
+| **Total** | **26.236** | |
+
+- **Conta feita sobre o registro do servidor de 30/12 (04:06):** o pack deve passar de 82.360 para 56.124 blocos e de 3.390.698 para 1.960.338 estados (menos 42%). A redução ainda não foi confirmada com o jogo aberto.
+- **Cliente e servidor:** a config fica em `pack/config`, então entra nos dois pacotes. Ela precisa ser igual dos dois lados. `tests/release.py` agora confere isso nos três perfis.
+- **Citações:** nenhuma quest, script, receita, tag, tabela de loot, estrutura ou planta usa `everycomp:`. A busca leu também os 444 arquivos comprimidos do repositório, inclusive as peças da fase 19 e o trabalho em andamento do ajuste de espaçamento.
+- **Mundo existente:** as variantes já colocadas ou guardadas somem. O aviso está no `README.md`, no `SERVIDOR.md` e no guia de migração (`docs/phase15-qa-release.md`).
+- **Falta testar:** abrir servidor e cliente com a poda, e medir memória, tempo até o menu e FPS contra a base sem ela. Também não foi testado abrir um mundo antigo que tenha essas peças.
+
 ## 30/12/2026 — Quedas do servidor pelo Watchdog: causa e correção
 
 O servidor caiu quatro vezes com a fase 19 junta: 03:06:54, 03:23:46, 03:39:55 e 03:59:34. Todas aconteceram dentro de um `/forceload` do roteiro de teste.

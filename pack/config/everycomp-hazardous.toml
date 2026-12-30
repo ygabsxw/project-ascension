@@ -35,11 +35,18 @@
 	blacklist = []
 
 [module]
-	#Exclude Phase 10 cross-compat modules from EveryCompat (each mod keeps 100% of its native blocks)
+	#Exclude cross-compat modules from EveryCompat (each mod keeps 100% of its native blocks)
+	#Phase 10: decorative_blocks, friendsandfoes, lightmanscurrency, refurbished_furniture
+	#Client load/RAM pruning (30/12/2026): another_furniture, chipped, handcrafted, rechiseled
+	#WARNING: CLIENT & SERVER must match
 	blacklist = [
+		"another_furniture",
+		"chipped",
 		"decorative_blocks",
 		"friendsandfoes",
+		"handcrafted",
 		"lightmanscurrency",
+		"rechiseled",
 		"refurbished_furniture",
 	]
 

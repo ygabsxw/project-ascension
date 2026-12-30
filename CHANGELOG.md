@@ -35,6 +35,11 @@
   - **Servidor:** gerar terreno podia travar o jogo por mais de 60 s e derrubar o servidor. O conversor de mundos antigos do Steam 'n' Rails agora fica desligado (`pack/config/railways-common.toml`). Não use esta versão em mundo com monobogeys anteriores ao Create 0.5.1.
   - **Teste no jogo:** servidor e cliente do perfil `core` abertos em 30/12. O que falta está em `docs/phase18-petroleum-science-legacy.md`.
 
+- **Every Compat mais enxuto (30/12/2026):**
+  - Saem as variantes de madeira de outros mods criadas para Chipped, Rechiseled, Handcrafted e Another Furniture: 26.236 blocos, 32% de todos os blocos do pack. Os quatro mods e as peças originais ficam.
+  - **Mundos existentes:** essas variantes somem do mundo, dos baús e do inventário. Troque as peças antes de atualizar. Veja o guia de migração.
+  - A primeira abertura depois de atualizar demora mais, porque o Every Compat refaz o cache.
+
 - **Guia de migração e pendências:** ver [docs/phase15-qa-release.md](docs/phase15-qa-release.md), [docs/phase16-structure-recovery.md](docs/phase16-structure-recovery.md) e [docs/phase17-expansion-space.md](docs/phase17-expansion-space.md).
 
 ## 0.8.0 · 29/12/2026 · Candidata local

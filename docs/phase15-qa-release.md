@@ -73,6 +73,8 @@ O `AI Improvements` (`0.5.3`) é o primeiro mod exclusivamente `server-only` (`e
 2. Instale `0.9.0` em uma **nova pasta/instância** usando o mesmo perfil (`core`, `visual` ou `fallback`). No servidor, mantenha `eula.txt`, `server.properties`, `whitelist.json` e `ops.json`.
 3. Copie apenas o `world/` restaurado para a instância `0.9.0` e teste primeiro em cópia.
 4. Estruturas da Fase 12 aparecem em **chunks novos** (não há retrogeração). Quests preservam os IDs anteriores (`185 → 601` e `14` `quest_links`). Os `42` valores positivos de EMC permanecem iguais.
+5. **Variantes de madeira que deixaram de existir.** O Every Compat não cria mais peças do Chipped, Rechiseled, Handcrafted e Another Furniture nas madeiras de outros mods. As que já estiverem no mundo, em baús ou no inventário somem quando a versão nova abrir o mundo. O que estiver guardado dentro de um móvel desses se perde junto. Os quatro mods e as peças originais continuam.
+   Antes de atualizar, abra o mundo na versão antiga, esvazie esses móveis e troque as peças. O ID delas começa com `everycomp:af/`, `everycomp:ch/`, `everycomp:hc/` ou `everycomp:rcd/`. Para ver o ID na dica do item, use F3+H.
 
 ## Matriz de QA e verificações manuais pendentes
 

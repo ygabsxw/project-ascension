@@ -30,6 +30,12 @@ Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no
 - Teste em pasta inexistente com `python3 tools/backup.py restore ../recuperacao ../ascension-01.zip`. Copie para ela a pasta `tools` do ZIP da mesma versão e o `server-lock.json` original se ausente. Entre nessa pasta e repita a instalação. Confira o endereço privado e a whitelist antes de iniciar. Verifique inventário, equipe, era, veículo e dimensões. Preserve a instância anterior.
 - Para atualizar, instale a nova versão separadamente e copie apenas o mundo restaurado para ela antes do primeiro início. Revise regras locais e permissões, mantendo as receitas e configurações novas. Valide antes de migrar. Para voltar, use a cópia intacta e a versão anterior. Não abra um mundo atualizado em versão antiga.
 
+**Variantes de madeira que deixaram de existir.** O Every Compat não cria mais peças do Chipped, Rechiseled, Handcrafted e Another Furniture nas madeiras de outros mods. As que já estiverem no mundo, em baús ou no inventário somem quando a versão nova abrir o mundo. O que estiver guardado dentro de um móvel desses se perde junto. Os quatro mods e as peças originais continuam.
+
+Antes de atualizar, abra o mundo na versão antiga, esvazie esses móveis e troque as peças. O ID delas começa com `everycomp:af/`, `everycomp:ch/`, `everycomp:hc/` ou `everycomp:rcd/`. Para ver o ID na dica do item, use F3+H.
+
+O arquivo `config/everycomp-hazardous.toml` precisa ser igual no servidor e em todos os clientes.
+
 Se faltar memória, reduza distâncias e chunks ativos. No teste em Windows, com `-Xmx6G`, o processo chegou a 7,7 GB de RAM.
 
 Mantenha `no_mod_creative_tab = true` em `config/everycomp-common.toml`. Com `false`, montar as abas do criativo no boot passou de 60 s neste teste e o `max-tick-time` padrão derrubou o servidor logo após o `Done`. Os itens gerados continuam na aba do Every Compat e no JEI.
