@@ -199,6 +199,24 @@ Dois arquivos novos em `pack/client-overrides/common/config/`, nos perfis `core`
 - **Conferido sem abrir o jogo:** o leitor de config do próprio FancyMenu lê e preserva os três valores, e os dois arquivos entram só no pacote do cliente.
 - **Falta ver no jogo:** menu sem a barra e busca por nome no JEI, na verificação única do cliente.
 
+## 30/12/2026 — Duas equipes no servidor, com jogadores simulados
+
+**Não é teste multijogador real.** São quatro jogadores criados dentro do servidor descartável, pelo mecanismo de GameTest do NeoForge, sem cliente, conta ou login. O que depende de duas pessoas está em `docs/teste-duas-equipes.md`. O código fica em `tests/duas_equipes/` e nunca entra no pack.
+
+Rodada `equipes-20261230-083728` (servidor aberto, fechado e reaberto; saída normal nas duas vezes):
+
+| Item | Resultado |
+|---|---|
+| Equipes | Duas equipes de dois. Sem convite ninguém entra |
+| Quests | A Alfa conclui a Era I inteira com a picareta de um só membro. A Beta fica em 0% |
+| Era II | Liberada só para a equipe que concluiu |
+| Recompensa de equipe | Entregue uma vez, marcada para os dois membros e sem efeito na outra equipe |
+| Recompensa individual | Cada membro resgata a sua, uma vez só, também depois de reabrir e de sair da equipe |
+| Claims | Quem é de fora não quebra, não coloca, não abre baú, não despeja lava, não toma nem desfaz o claim. Colega e aliado conseguem. Quem sai da equipe perde o acesso |
+| Limites | 150 chunks protegidos por equipe e 12 ativos. Uma equipe não gasta o limite da outra |
+
+**Falta rodar de novo:** trava do Conjunto Mecânico, avanço para a Era III com um membro desconectado e loot do Lootr por jogador. Essas checagens falharam por erro do próprio teste, já corrigido: item lido antes do registro, espera curta demais e baú posto por comando, que o Lootr não converte.
+
 ## 30/12/2026 — Primeiro teste no jogo: cliente
 
 Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (369 mods), janela de 1040×900, mundo novo local. O heap foi de 9 GB na 1ª abertura, 7 GB na 2ª e 8,5 GB (`-Xmx8704M`) na 3ª e na 4ª, segundo o log do launcher. Prints e logs em `project-ascension-teste/registros/cliente/`.

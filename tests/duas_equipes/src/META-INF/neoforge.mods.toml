@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Teste interno"
+[[mods]]
+modId="ascension_equipes"
+version="1"
+displayName="Ascension: teste de duas equipes (so servidor descartavel)"
+[[dependencies.ascension_equipes]]
+modId="ftbquests"
+type="required"
+versionRange="*"
+ordering="AFTER"
+side="SERVER"
