@@ -136,12 +136,14 @@ def main():
     if not chosen:
         sys.exit("nenhum modelo corresponde ao filtro")
     done = []
-    for spec in chosen:
-        t = time.time()
-        export(spec)
-        done.append(spec.slug)
-        print(f"gerado {spec.slug} em {time.time() - t:.1f}s")
-    failed = [] if a.no_check else check.run([s for s in done])[0]
+    from structures_p19 import shots
+    with shots.generation():
+        for spec in chosen:
+            t = time.time()
+            export(spec)
+            done.append(spec.slug)
+            print(f"gerado {spec.slug} em {time.time() - t:.1f}s")
+        failed = [] if a.no_check else check.run([s for s in done])[0]
     if a.shots:
         from structures_p19 import shots
         shots.sheets(done, a.views)
