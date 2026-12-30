@@ -42,7 +42,7 @@ NEEDS_FLOOR = re.compile(r"(:rail|_rail|_carpet|:snow|_pressure_plate|:repeater|
 PLANTS = re.compile(r":(short_grass|fern|tall_grass|large_fern|poppy|dandelion|oxeye_daisy|cornflower|azure_bluet|allium|.*_sapling|.*_tulip)$")
 SOILS = re.compile(r"dirt|grass_block|podzol|moss_block|farmland|:mud$|mycelium|rooted")
 FALLS = re.compile(r":(sand|red_sand|gravel|suspicious_sand|suspicious_gravel|anvil|chipped_anvil|damaged_anvil|.*_concrete_powder)$")
-LAMP = re.compile(r"light|lamp|lantern|torch|glowstone|shroomlight|froglight|candle|chandelier|end_rod|campfire|sconce|illuminant")
+LAMP = re.compile(r"light(?!_|ning)|lamp|lantern|torch|glowstone|shroomlight|froglight|candle|chandelier|end_rod|campfire|sconce|bulb|illuminant")
 
 
 def load(m):
