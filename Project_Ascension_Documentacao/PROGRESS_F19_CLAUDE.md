@@ -14,12 +14,12 @@ Para corrigir uma peça: edite o módulo dela em `tools/structures_p19`, rode `m
 
 | Checagem | Resultado |
 |---|---|
-| `check.py` em todas as peças e subpeças | 235 de 235 aprovadas, 0 erro |
+| `check.py` em todos os modelos | 196 de 196 aprovados (69 naturais, 50 subpeças, 77 plantas), 0 erro |
 | `real.py` contra o registro exportado do servidor | 196 fichas, 0 divergência |
 | Referências de pool, loot e modelo | 0 sem arquivo |
 | Portas, camas e blocos de duas metades | 0 órfã |
 | `registration()` da integração | 74 naturais aceitas (69 desta frente e 5 `p19_link_*`), 0 diferença nas já registradas |
-| Fotos | vistas na versão gravada de cada peça principal |
+| Fotos | todas vistas; 119 modelos foram regravados depois da foto e estão sendo refotografados e comparados |
 
 ## 19.1 · Vistoria do acervo (30/12/2026)
 
