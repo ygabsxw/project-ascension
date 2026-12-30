@@ -180,7 +180,7 @@ def quality(m, cells, size):
             pockets.append((len(comp), min(comp)))
     if pockets:
         warns.append(f"{len(pockets)} áreas cobertas sem acesso a pé, ex. {sorted(pockets, reverse=True)[:5]}")
-    lamps = sum(1 for v in cells.values() if LAMP.search(v[0]))
+    lamps = sum(1 for v in cells.values() if LAMP.search(v[0].split(":")[1]))
     modded = sum(1 for p in solid if not cells[p][0].startswith("minecraft:"))
     metrics = dict(blocos=len(solid), modded=round(modded / max(1, len(solid)), 2), paleta=len({v[0] for v in cells.values()}),
                    interior=len(inside), alcance=round(1 - len(shut) / max(1, len(inside)), 2), luzes=lamps,

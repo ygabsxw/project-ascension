@@ -19,11 +19,16 @@
   "equipment": [],
   "decoration": [
     "regions_unexplored:daisy",
+    "farmersdelight:canvas_rug",
     "regions_unexplored:hyssop",
     "regions_unexplored:fireweed",
     "handcrafted:spruce_table",
+    "supplementaries:sack",
+    "farmersdelight:cutting_board",
+    "refurbished_furniture:spruce_crate",
     "regions_unexplored:blue_lupine",
-    "regions_unexplored:clover"
+    "regions_unexplored:clover",
+    "supplementaries:globe"
   ],
   "recoverable": [],
   "recovery": "Mesa de cartografia, barris e lampiões retirados à mão ou com machado.",
@@ -31,7 +36,7 @@
     "Peças de madeira e lona saem com ferramentas simples. Nenhuma máquina presente."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Acampamento",

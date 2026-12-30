@@ -72,3 +72,10 @@ def exemplo():
 9. Olhar as fotos: duas isométricas e um corte por andar. Corrigir antes de seguir.
 
 `validation` fica `visual` só depois de olhar as fotos e corrigir. `colocado` e `operado` exigem o jogo.
+
+## História (NARRATIVE.md, fase 18)
+
+As instalações foram **esvaziadas e arrumadas**, não atacadas: máquina desligada, estoque guardado, porta
+destrancada. O desgaste vem do tempo e do clima. Pistas mostram rotina interrompida e partida organizada.
+Nenhum modelo, título ou ficha revela o motivo. Sem sangue, corpo, batalha ou explosão de reator.
+Placas e estandartes com texto não entram pelo contrato; a identidade da fase 18 é aplicada na integração.

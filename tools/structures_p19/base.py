@@ -317,50 +317,64 @@ def rubble(c, x, y, z, r, rng, blocks, h=2):
 
 
 
-ASCENSION = k.INDUSTRIAL_STEEL
-GENESIS = k.TROPICAL_PARK
-ATLAS = Style(
-    wall="minecraft:white_concrete", accent="minecraft:blue_terracotta", pilaster="createdeco:industrial_iron_sheet_metal",
-    base="minecraft:polished_andesite", base_slab="minecraft:polished_andesite_slab", trim_slab="minecraft:smooth_quartz_slab",
-    cornice="minecraft:polished_andesite_stairs", parapet="minecraft:andesite_wall", floor="minecraft:light_gray_concrete",
-    ceiling="minecraft:smooth_quartz", roof="minecraft:light_gray_concrete", interior="minecraft:white_concrete",
-    door="mcwdoors:metal_windowed_door", glass="minecraft:light_blue_stained_glass_pane", light=k.CEILING_LIGHT_OFF,
-    lobby_floor="minecraft:polished_diorite", furniture_wood="birch", rug="blue")
+# Palettes follow NARRATIVE.md, section 1. Add the signal colour by hand (IND yellow, HEL orange and cyan,
+# ABY sea lantern on the way out, ATL white stripe and blue light, NEX yellow, ASC cyan, orange and yellow).
+ASCENSION = Style(
+    wall="immersiveengineering:concrete", accent="minecraft:bricks", pilaster="immersiveengineering:sheetmetal_iron",
+    base="minecraft:polished_tuff", base_slab="minecraft:polished_tuff_slab", trim_slab="minecraft:tuff_brick_slab",
+    cornice="minecraft:tuff_brick_stairs", parapet="minecraft:tuff_brick_wall", floor="immersiveengineering:concrete",
+    ceiling="immersiveengineering:sheetmetal_iron", roof="minecraft:gray_concrete", interior="minecraft:light_gray_concrete",
+    door="mcwdoors:metal_warning_door", glass="minecraft:glass_pane", window="mcwwindows:metal_window",
+    light=k.INDUSTRIAL_STEEL.light, furniture_wood="spruce", rug="yellow")
+HELIOS = Style(
+    wall="minecraft:white_concrete", accent="immersiveengineering:concrete", pilaster="immersiveengineering:concrete_leaded",
+    base="immersiveengineering:concrete_leaded", base_slab="immersiveengineering:slab_concrete",
+    trim_slab="minecraft:smooth_quartz_slab", cornice="minecraft:smooth_quartz_stairs", parapet="minecraft:diorite_wall",
+    floor="minecraft:light_gray_concrete", ceiling="minecraft:white_concrete", roof="minecraft:light_gray_concrete",
+    interior="minecraft:white_concrete", door="mcwdoors:metal_windowed_door", glass="minecraft:light_blue_stained_glass_pane",
+    light=k.CEILING_LIGHT_OFF, furniture_wood="birch", rug="orange")
 ABYSSAL = Style(
-    wall="minecraft:dark_prismarine", accent="minecraft:waxed_weathered_cut_copper", pilaster="minecraft:waxed_oxidized_copper",
+    wall="minecraft:dark_prismarine", accent="immersiveengineering:sheetmetal_steel", pilaster="minecraft:polished_deepslate",
     base="minecraft:polished_deepslate", base_slab="minecraft:polished_deepslate_slab", trim_slab="minecraft:dark_prismarine_slab",
     cornice="minecraft:dark_prismarine_stairs", parapet="minecraft:prismarine_wall", floor="minecraft:polished_deepslate",
     ceiling="minecraft:dark_prismarine", roof="minecraft:dark_prismarine", interior="minecraft:cyan_terracotta",
     door="mcwdoors:metal_reinforced_door", glass="minecraft:cyan_stained_glass_pane", light=S("minecraft:sea_lantern"),
     furniture_wood="dark_oak", rug="cyan")
-HELIOS = Style(
-    wall="minecraft:smooth_sandstone", accent="minecraft:orange_terracotta", pilaster="minecraft:waxed_cut_copper",
-    base="minecraft:polished_granite", base_slab="minecraft:polished_granite_slab", trim_slab="minecraft:smooth_sandstone_slab",
-    cornice="minecraft:waxed_cut_copper_stairs", parapet="minecraft:sandstone_wall", floor="minecraft:polished_granite",
-    ceiling="minecraft:smooth_sandstone", roof="minecraft:white_concrete", interior="minecraft:white_terracotta",
-    door="mcwdoors:metal_windowed_door", glass="minecraft:orange_stained_glass_pane", light=k.CEILING_LIGHT_OFF,
-    furniture_wood="acacia", rug="orange")
+GENESIS = Style(
+    wall="minecraft:smooth_sandstone", accent="minecraft:orange_terracotta", pilaster="jurassicreborn:araucaria_log",
+    base="minecraft:cut_sandstone", base_slab="minecraft:cut_sandstone_slab", trim_slab="minecraft:jungle_slab",
+    cornice="minecraft:jungle_stairs", parapet="minecraft:sandstone_wall", floor="jurassicreborn:araucaria_planks",
+    ceiling="jurassicreborn:araucaria_planks", roof="jurassicreborn:corrugated_steel", interior="minecraft:smooth_sandstone",
+    door="mcwdoors:jungle_tropical_door", glass="minecraft:glass_pane", window="mcwwindows:jungle_window",
+    light=S("mcwlights:jungle_ceiling_fan_light", lit=True), roof_pitch="mcwroofs:jungle", furniture_wood="jungle", rug="green")
+ATLAS = Style(
+    wall="minecraft:white_concrete", accent="minecraft:polished_andesite", pilaster="ad_astra:iron_plating",
+    base="minecraft:polished_andesite", base_slab="minecraft:polished_andesite_slab", trim_slab="minecraft:smooth_stone_slab",
+    cornice="minecraft:polished_andesite_stairs", parapet="minecraft:andesite_wall", floor="minecraft:polished_andesite",
+    ceiling="minecraft:white_concrete", roof="minecraft:light_gray_concrete", interior="minecraft:white_concrete",
+    door="mcwdoors:metal_windowed_door", glass="minecraft:light_blue_stained_glass_pane", light=k.CEILING_LIGHT_OFF,
+    lobby_floor="minecraft:polished_diorite", furniture_wood="birch", rug="blue")
 NEXUS = Style(
-    wall="minecraft:gray_concrete", accent="minecraft:cyan_concrete", pilaster="minecraft:black_concrete",
-    base="minecraft:polished_blackstone", base_slab="minecraft:polished_blackstone_slab", trim_slab="minecraft:polished_deepslate_slab",
-    cornice="minecraft:polished_blackstone_stairs", parapet="minecraft:polished_blackstone_wall", floor="minecraft:polished_deepslate",
+    wall="minecraft:gray_concrete", accent="minecraft:polished_andesite", pilaster="immersiveengineering:sheetmetal_steel",
+    base="minecraft:polished_andesite", base_slab="minecraft:polished_andesite_slab", trim_slab="minecraft:polished_andesite_slab",
+    cornice="minecraft:polished_andesite_stairs", parapet="minecraft:andesite_wall", floor="minecraft:polished_andesite",
     ceiling="minecraft:light_gray_concrete", roof="minecraft:gray_concrete", interior="minecraft:light_gray_concrete",
-    door="mcwdoors:metal_windowed_door", glass="minecraft:cyan_stained_glass_pane", light=k.CEILING_LIGHT_OFF,
-    furniture_wood="dark_oak", rug="cyan")
+    door="mcwdoors:metal_windowed_door", glass="minecraft:gray_stained_glass_pane", light=k.CEILING_LIGHT_OFF,
+    furniture_wood="dark_oak", rug="yellow")
 AETHER = Style(
-    wall="minecraft:calcite", accent="minecraft:amethyst_block",
-    pilaster="minecraft:quartz_pillar", base="minecraft:polished_tuff", base_slab="minecraft:polished_tuff_slab",
-    trim_slab="minecraft:waxed_cut_copper_slab", cornice="minecraft:waxed_cut_copper_stairs", parapet="minecraft:tuff_brick_wall",
-    floor="minecraft:tuff_bricks", ceiling="minecraft:calcite", roof="minecraft:waxed_weathered_cut_copper",
-    interior="minecraft:calcite", door="mcwdoors:dark_oak_classic_door", glass="minecraft:purple_stained_glass_pane",
-    light=S("minecraft:lantern", hanging=True, waterlogged=False), furniture_wood="dark_oak", rug="purple")
+    wall="supplementaries:daub", accent="minecraft:stone_bricks", pilaster="minecraft:stripped_spruce_log",
+    base="minecraft:stone_bricks", base_slab="minecraft:stone_brick_slab", trim_slab="minecraft:spruce_slab",
+    cornice="minecraft:spruce_stairs", parapet="minecraft:stone_brick_wall", floor="minecraft:spruce_planks",
+    ceiling="minecraft:spruce_planks", roof="minecraft:dark_prismarine", interior="supplementaries:daub",
+    door="mcwdoors:spruce_classic_door", glass="minecraft:glass_pane", window="mcwwindows:spruce_window",
+    light=k.lantern(True), roof_pitch="mcwroofs:spruce", furniture_wood="spruce", rug="cyan")
 DIRECTORATE = Style(
-    wall="immersiveengineering:concrete", accent="minecraft:black_concrete", pilaster="immersiveengineering:concrete_leaded",
-    base="minecraft:polished_deepslate", base_slab="minecraft:polished_deepslate_slab",
-    trim_slab="immersiveengineering:slab_concrete", cornice="minecraft:polished_deepslate_stairs",
-    parapet="minecraft:deepslate_tile_wall", floor="minecraft:deepslate_tiles", ceiling="immersiveengineering:concrete",
-    roof="immersiveengineering:concrete", interior="minecraft:light_gray_concrete", door="mcwdoors:metal_reinforced_door",
-    glass="minecraft:gray_stained_glass_pane", light=k.CEILING_LIGHT_OFF, furniture_wood="dark_oak", rug="black")
-ORGS = {"Ascension Industries": ASCENSION, "Genesis Corporation": GENESIS, "Atlas Aerospace": ATLAS,
-        "Abyssal Research": ABYSSAL, "Helios Energy": HELIOS, "Nexus Technologies": NEXUS,
+    wall="minecraft:deepslate_bricks", accent="minecraft:polished_andesite", pilaster="minecraft:polished_deepslate",
+    base="minecraft:polished_deepslate", base_slab="minecraft:polished_deepslate_slab", trim_slab="minecraft:polished_andesite_slab",
+    cornice="minecraft:deepslate_brick_stairs", parapet="minecraft:deepslate_brick_wall", floor="minecraft:polished_andesite",
+    ceiling="minecraft:deepslate_bricks", roof="minecraft:deepslate_tiles", interior="minecraft:light_gray_concrete",
+    door="mcwdoors:metal_reinforced_door", glass="minecraft:gray_stained_glass_pane", light=S("minecraft:sea_lantern"),
+    furniture_wood="dark_oak", rug="cyan")
+ORGS = {"Ascension Industries": ASCENSION, "Helios Energy": HELIOS, "Abyssal Research": ABYSSAL,
+        "Genesis Corporation": GENESIS, "Atlas Aerospace": ATLAS, "Nexus Technologies": NEXUS,
         "Aether Institute": AETHER, "Ascension Directorate": DIRECTORATE}

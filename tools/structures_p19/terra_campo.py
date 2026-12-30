@@ -32,7 +32,7 @@ def tent(c, x, y, z, length, cloth, stripe, rng):
          era=1, organization="Ascension Industries", biomes=BIOMES, placement=place("land", 3, 34, 1, 24),
          floors=[("Acampamento", 3, 6, 4)], loot=LOOT,
          manual=["Peças de madeira e lona saem com ferramentas simples. Nenhuma máquina presente."],
-         recovery="Mesa de cartografia, barris e lampiões retirados à mão ou com machado.")
+         validation="visual", recovery="Mesa de cartografia, barris e lampiões retirados à mão ou com machado.")
 def survey_camp():
     rng = random.Random(1901)
     c = canvas(25, 15, 23)
@@ -50,7 +50,11 @@ def survey_camp():
     k.put(c, 15, 4, 8, "minecraft:cartography_table")
     k.put(c, 16, 4, 8, st("handcrafted:spruce_table"))
     k.put(c, 16, 5, 8, "minecraft:flower_pot")
+    k.put(c, 16, 5, 7, st("supplementaries:globe", facing="south"))
+    k.put(c, 16, 4, 7, st("handcrafted:spruce_table"))
     k.put(c, 15, 4, 9, k.stair("minecraft:spruce_stairs", "south"))
+    k.put(c, 14, 4, 7, st("refurbished_furniture:spruce_crate", open="false"))
+    k.put(c, 17, 4, 7, st("supplementaries:sack", open="false"))
     k.put(c, 17, 4, 6, S("minecraft:barrel", facing="up", open=False))
     k.put(c, 14, 4, 6, S("minecraft:lectern", facing="south", has_book=False, powered=False))
     k.put(c, 15, 6, 8, k.lantern(True))
@@ -67,6 +71,11 @@ def survey_camp():
     k.put(c, 9, 4, 15, S("minecraft:campfire", facing="north", lit=False, signal_fire=False, waterlogged=False))
     for x, z, f in ((7, 15, "east"), (9, 17, "north"), (9, 13, "south")):
         k.put(c, x, 4, z, k.stair("minecraft:spruce_stairs", OPP[f]))
+    k.put(c, 7, 4, 13, st("farmersdelight:cutting_board", facing="south"))
+    k.put(c, 7, 3, 13, "minecraft:stripped_spruce_log")
+    k.put(c, 11, 4, 14, st("supplementaries:sack", open="false"))
+    for x, z in ((6, 8), (7, 8), (8, 8), (6, 9), (7, 9), (8, 9)):
+        k.put(c, x, 4, z, st("farmersdelight:canvas_rug"))
     for z in (13, 14):
         for y in (4, 5):
             k.put(c, 4, y, z, S("minecraft:spruce_log", axis="z"))

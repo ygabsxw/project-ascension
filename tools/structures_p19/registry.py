@@ -33,6 +33,8 @@ MODS = ROOT / "dist/0.9.0-core/client/mods"
 REPORTS = OUT / "vanilla/out/reports"
 H4 = ["north", "south", "east", "west"]
 TF = ["true", "false"]
+from registry_index import UNREGISTERED
+
 # Published by earlier phases as absent from the live registry in spite of having assets.
 ABSENT = {"dndecor:navy_display_board", "copycats:copycat_catwalk", "rocketnautics:fluid_hose",
           "jurassicreborn:bug_crate"}
@@ -159,7 +161,8 @@ def build():
             continue
         if b not in seen and not (b in named or b in found["drop"] or b in found["item"]):
             continue
-        props = {k: set(v) for k, v in props.items()}
+        props = {k: {str(x).lower() for x in v} for k, v in props.items()}  # multiparte usa booleano JSON
+        props = {k: v | {"true", "false"} if v & {"true", "false"} else v for k, v in props.items()}
         for k, v in list(props.items()):
             if v <= {"true"} or v <= {"false"}:
                 props[k] = set(TF)
@@ -179,7 +182,7 @@ def build():
             mapping[b] = b
             evidence[b] = "servidor"
     all_items = vitems | items | found["item"] | {b for b, i in mapping.items() if i != "minecraft:air"}
-    all_items = {i for i in all_items if "/" not in i} - ABSENT
+    all_items = {i for i in all_items if "/" not in i} - ABSENT - UNREGISTERED
     dims = found["dimension"] | {"minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"}
     for n in (2, 3):
         dims |= set(json.loads((ROOT / f"docs/phase{n}-registry-summary.json").read_text(encoding="utf-8"))["dimensions"])
