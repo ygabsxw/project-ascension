@@ -81,7 +81,7 @@
 					type: "item"
 				}
 			]
-			title: "Logística Create 6: Packagers & Frogports"
+			title: "Logística Create 6: Packagers \\& Frogports"
 			x: 2.0d
 			y: 0.0d
 		}
@@ -90,7 +90,7 @@
 			description: [
 				"Uma ferrovia básica pede trilhos, uma estação e controles. Com isso já dá para dirigir."
 				"Coloque a estação junto do trilho, crie o trem na tela dela e monte bogeys e vagões. Prenda tudo com Super Glue e deixe os controles voltados para a frente."
-				"O trem só desmonta em estação, então planeje uma perto da oficina. Horários, sinais e carga automática estão no capítulo Create · Trens, Ferrovias & Steam 'n' Rails."
+				"O trem só desmonta em estação, então planeje uma perto da oficina. Horários, sinais e carga automática estão no capítulo Create · Trens, Ferrovias \\& Steam 'n' Rails."
 			]
 			id: "49DE58ADD9364E36"
 			rewards: [
@@ -125,7 +125,7 @@
 					type: "item"
 				}
 			]
-			title: "Ferrovia Create & Steam 'n' Rails"
+			title: "Ferrovia Create \\& Steam 'n' Rails"
 			x: 4.0d
 			y: -1.5d
 		}
@@ -163,7 +163,7 @@
 					type: "item"
 				}
 			]
-			title: "Eletricidade Create (Crafts & Additions)"
+			title: "Eletricidade Create (Crafts \\& Additions)"
 			x: 4.0d
 			y: 1.5d
 		}
@@ -197,7 +197,7 @@
 					type: "item"
 				}
 			]
-			title: "Petróleo, Diesel & Indústria Pesada (Diesel Gen / TFMG)"
+			title: "Petróleo, Diesel \\& Indústria Pesada (Diesel Gen / TFMG)"
 			x: 6.0d
 			y: 1.5d
 		}
@@ -232,5 +232,5 @@
 		}
 	]
 	subtitle: ["Esteiras, Packagers, trens Steam 'n' Rails, Diesel/TFMG e Eletricidade"]
-	title: "Create · Logística, Trens, Petróleo & FE"
+	title: "Create · Logística, Trens, Petróleo \\& FE"
 }

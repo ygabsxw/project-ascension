@@ -94,7 +94,7 @@
 					type: "item"
 				}
 			]
-			title: "Minério de Desh & Processamento"
+			title: "Minério de Desh \\& Processamento"
 			x: 2.0d
 			y: 0.0d
 		}
@@ -368,7 +368,7 @@
 					type: "item"
 				}
 			]
-			title: "Tanques & Tubulações Espaciais"
+			title: "Tanques \\& Tubulações Espaciais"
 			x: 4.0d
 			y: 3.0d
 		}
@@ -398,7 +398,7 @@
 					type: "item"
 				}
 			]
-			title: "Capacitor Etriônico & Energia"
+			title: "Capacitor Etriônico \\& Energia"
 			x: 6.0d
 			y: 0.0d
 		}

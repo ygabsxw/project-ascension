@@ -34,7 +34,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Navegação & Mergulho"
+			title: "Guia: Navegação \\& Mergulho"
 			x: 0.0d
 			y: 0.0d
 		}
@@ -227,5 +227,5 @@
 		}
 	]
 	subtitle: ["Flutuabilidade, lastro, oxigênio subaquático, sonar e expedição oceânica"]
-	title: "Deep Seas & High Seas · Navios, Submarinos & Abismo"
+	title: "Deep Seas \\& High Seas · Navios, Submarinos \\& Abismo"
 }

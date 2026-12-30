@@ -70,7 +70,7 @@
 		{
 			dependencies: ["2C119A4AA7E8533F"]
 			description: [
-				"Monte um vagão de carga na estação e distribua os baús sobre os bogeys. Interiors e Bells & Whistles servem ao carro de passageiros."
+				"Monte um vagão de carga na estação e distribua os baús sobre os bogeys. Interiors e Bells \\& Whistles servem ao carro de passageiros."
 				"Ligue o carregador da mina ao descarregador da fábrica. No Schedule use condição de carga ou tempo limite."
 				"Teste as agulhas e a parada de retorno antes de acrescentar outro trem. Carregue apenas os chunks indispensáveis."
 			]

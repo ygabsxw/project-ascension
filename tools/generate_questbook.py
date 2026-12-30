@@ -24,7 +24,7 @@ from questbook_lib import (
     fid,
     render_chapter,
     render_reward_table,
-    snbt_str,
+    snbt_text,
 )
 from questbook_data.group_01_intro_eras import build_group_01_intro, build_group_02_eras
 from questbook_data.group_03_create import build_group_03_create
@@ -300,7 +300,7 @@ def generate_questbook():
     grp_blocks = []
     for gkey, gtitle, _ in groups:
         gid = fid(gkey)
-        grp_blocks.append(f'\t\t{{\n\t\t\tid: "{gid}"\n\t\t\ttitle: {snbt_str(gtitle)}\n\t\t}}')
+        grp_blocks.append(f'\t\t{{\n\t\t\tid: "{gid}"\n\t\t\ttitle: {snbt_text(gtitle)}\n\t\t}}')
     groups_snbt = "{\n\tchapter_groups: [\n" + "\n".join(grp_blocks) + "\n\t]\n}\n"
     (FTBQ / "chapter_groups.snbt").write_text(groups_snbt, encoding="utf-8", newline="\n")
 

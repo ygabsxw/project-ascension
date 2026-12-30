@@ -396,7 +396,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "Planetas Externos & Luas"
+			title: "Planetas Externos \\& Luas"
 			x: 8.0d
 			y: 1.5d
 		}

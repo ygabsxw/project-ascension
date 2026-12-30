@@ -73,7 +73,7 @@
 					type: "item"
 				}
 			]
-			title: "Ender IO · Alloy Smelter & SAG Mill"
+			title: "Ender IO · Alloy Smelter \\& SAG Mill"
 			x: 2.0d
 			y: 1.5d
 		}
@@ -230,7 +230,7 @@
 					type: "item"
 				}
 			]
-			title: "IF · Dissolution Chamber & Mob Crusher"
+			title: "IF · Dissolution Chamber \\& Mob Crusher"
 			x: 4.0d
 			y: 0.0d
 		}
@@ -318,5 +318,5 @@
 		}
 	]
 	subtitle: ["Ligas, conduítes, plástico, lasers de minério, almas e cristais"]
-	title: "Ender IO, Industrial Foregoing & Actually Additions"
+	title: "Ender IO, Industrial Foregoing \\& Actually Additions"
 }

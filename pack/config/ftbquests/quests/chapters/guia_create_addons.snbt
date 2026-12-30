@@ -499,7 +499,7 @@
 		}
 		{
 			description: [
-				"O Stuff & Additions cria equipamento movido a água e combustível. A Portable Drill quebra quase tudo e usa os dois."
+				"O Stuff \\& Additions cria equipamento movido a água e combustível. A Portable Drill quebra quase tudo e usa os dois."
 				"Para reabastecer, segure a ferramenta na outra mão e jogue carvão ou água. Um Filling Tank no inventário repõe a água sozinho; o de combustível é o Fueling Tank."
 				"Ferramenta sem força está seca. Leve um tanque de cada antes de descer para a mina."
 			]

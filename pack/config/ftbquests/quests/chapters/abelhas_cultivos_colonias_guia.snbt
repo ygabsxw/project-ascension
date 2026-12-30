@@ -33,7 +33,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Produção Biológica & Colônia Viva"
+			title: "Guia: Produção Biológica \\& Colônia Viva"
 			x: 0.0d
 			y: 0.0d
 		}
@@ -292,5 +292,5 @@
 		}
 	]
 	subtitle: ["Recursos que voltam a crescer, animais e uma vila que trabalha"]
-	title: "Abelhas, Mystical Agriculture, Fauna & MineColonies"
+	title: "Abelhas, Mystical Agriculture, Fauna \\& MineColonies"
 }

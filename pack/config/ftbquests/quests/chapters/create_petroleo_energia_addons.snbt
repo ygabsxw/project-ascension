@@ -10,7 +10,7 @@
 	quests: [
 		{
 			description: [
-				"Este capítulo tem ramos independentes. Petróleo com Diesel Generators, aço e cabos com TFMG, eletricidade com Crafts & Additions ou New Age, e plantas com o Schematicannon."
+				"Este capítulo tem ramos independentes. Petróleo com Diesel Generators, aço e cabos com TFMG, eletricidade com Crafts \\& Additions ou New Age, e plantas com o Schematicannon."
 				"Comece pelo que sua base precisa hoje. Quem quer combustível segue o Oil Scanner; quem quer metal vai ao Coke Oven; quem já tem rotação de sobra pode ir direto à eletricidade."
 				"Petróleo, diesel e gasolina de mods diferentes podem ter nomes parecidos. Antes de ligar um cano, confira no JEI qual líquido a máquina aceita."
 			]
@@ -313,7 +313,7 @@
 					type: "item"
 				}
 			]
-			title: "Rede Elétrica do Crafts & Additions"
+			title: "Rede Elétrica do Crafts \\& Additions"
 			x: 2.0d
 			y: 3.0d
 		}
@@ -436,5 +436,5 @@
 		}
 	]
 	subtitle: ["Petróleo, aço industrial, eletricidade rotativa e plantas, em ramos independentes"]
-	title: "Create Addons · TFMG, Diesel, New Age & Schematicannon"
+	title: "Create Addons · TFMG, Diesel, New Age \\& Schematicannon"
 }

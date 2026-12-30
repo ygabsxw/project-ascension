@@ -34,7 +34,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Cozinha, Estações & Lazer"
+			title: "Guia: Cozinha, Estações \\& Lazer"
 			x: 0.0d
 			y: 0.0d
 		}
@@ -117,8 +117,8 @@
 		{
 			dependencies: ["5C66E2EED3826CA5"]
 			description: [
-				"Farm & Charm é a base: traz fermento, farinha, panela e moedor. Bakery usa a farinha para pães, tortas e doces. Candlelight monta o jantar, com fogão, panela e mesa posta."
-				"Comece pelo Farm & Charm, porque os outros dois pedem os ingredientes dele. A panela pequena da Bakery serve para geleias e coberturas."
+				"Farm \\& Charm é a base: traz fermento, farinha, panela e moedor. Bakery usa a farinha para pães, tortas e doces. Candlelight monta o jantar, com fogão, panela e mesa posta."
+				"Comece pelo Farm \\& Charm, porque os outros dois pedem os ingredientes dele. A panela pequena da Bakery serve para geleias e coberturas."
 				"As panelas dessa coleção não são as do Farmer's Delight. Veja no JEI em qual delas a receita acontece."
 			]
 			icon: { id: "farm_and_charm:cooking_pot" }
@@ -220,5 +220,5 @@
 		}
 	]
 	subtitle: ["Estações do ano, panelas, padaria, vinho e acampamento"]
-	title: "Agricultura, Estações & Culinária (Guia Completo)"
+	title: "Agricultura, Estações \\& Culinária (Guia Completo)"
 }

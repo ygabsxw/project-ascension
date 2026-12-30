@@ -72,7 +72,7 @@
 			description: [
 				"Com latão e rotação prontos, já dá para sair da base por terra, água ou ar. Cada veículo resolve uma viagem diferente."
 				"Barco para arquipélagos, carro para rotas repetidas entre mina e base, dirigível para carregar baús e pousar em qualquer clareira. Comece pelo que combina com o terreno ao redor."
-				"Use só motores do Create nesta fase. Propulsores de foguete e motores de aço ficam para a Era VI. Veja os capítulos de Engenharia Create & Veículos."
+				"Use só motores do Create nesta fase. Propulsores de foguete e motores de aço ficam para a Era VI. Veja os capítulos de Engenharia Create \\& Veículos."
 			]
 			icon: { id: "aeronautics:andesite_propeller" }
 			id: "1B8B3F033942AD22"
