@@ -1,0 +1,67 @@
+{
+  "id": "p19_city_viaduct_station",
+  "title": "Estação Vale Fundo",
+  "kind": "piece",
+  "category": "ferrovia",
+  "function": "Embarque, bilheteria e moradia do chefe",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:windswept_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:stony_peaks",
+    "biomesoplenty:highland",
+    "biomesoplenty:coniferous_forest",
+    "biomesoplenty:seasonal_forest",
+    "bloomingnature:highland_woods",
+    "bloomingnature:larch_forest",
+    "regions_unexplored:mountains",
+    "regions_unexplored:pine_slopes"
+  ],
+  "equipment": [],
+  "decoration": [
+    "mcwpaths:andesite_flagstone",
+    "another_furniture:spruce_shelf",
+    "mcwdoors:dark_oak_classic_door",
+    "supplementaries:sack",
+    "supplementaries:clock_block",
+    "refurbished_furniture:dark_oak_chair",
+    "cluttered:cardboard_box_open",
+    "mcwdoors:dark_oak_cottage_door",
+    "mcwfurnitures:dark_oak_bookshelf",
+    "mcwfurnitures:dark_oak_modern_desk",
+    "another_furniture:green_sofa",
+    "another_furniture:white_lamp",
+    "mcwfurnitures:dark_oak_counter",
+    "refurbished_furniture:computer"
+  ],
+  "recoverable": [],
+  "recovery": "Trilhos à mão; semáforo e bancadas com picareta. A alvenaria é da estrutura.",
+  "manual": [],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Porão abobadado",
+      16,
+      23,
+      19
+    ],
+    [
+      "Plataforma e saguão",
+      33,
+      37,
+      35
+    ],
+    [
+      "Moradia do chefe",
+      38,
+      42,
+      40
+    ]
+  ]
+}

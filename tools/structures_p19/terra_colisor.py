@@ -13,7 +13,7 @@ LOOT = {
     "p19_helios_ring": table((3, [("copper_ingot", 4), ("iron_ingot", 3), ("redstone", 3), ("immersiveengineering:wirecoil_copper", 3)]),
                              (2, [("create:copper_sheet", 3), ("immersiveengineering:component_steel", 2), ("quartz", 3), ("glowstone_dust", 2)])),
     "p19_helios_source": table((2, [("copper_ingot", 3), ("gold_ingot", 2), ("glass_bottle", 2)]), (2, [("mekanism:alloy_infused", 2), ("immersiveengineering:component_electronic_adv", 1), ("amethyst_shard", 2)]))}
-COMMON = dict(category="ciencia", organization="Helios Energy", era=6, validation="pendente",
+COMMON = dict(category="ciencia", organization="Helios Energy", era=6, validation="visual",
               recovery="Bobinas, terminais e bombas saem com picareta ou martelo de engenharia. Ímãs e detector são cenário de concreto e cobre.")
 
 
@@ -381,6 +381,7 @@ def ring_piece():
                         k.put(c, x, y + 1, z, BARREL)
     x, z = round(rx + math.cos(math.radians(290)) * 25), round(rz + math.sin(math.radians(290)) * 25)
     chest(c, x, y + 1, z, "p19_helios_ring", "south")
+    seal(c, CONC, y, y + 6)
     socket(c, 4, y + 1, 33, "south", name=GATE + "south")
     socket(c, 47, y + 1, 0, "north", GATE + "injector", pool="ascension:p19_helios_injector")
     return c

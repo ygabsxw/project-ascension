@@ -2,7 +2,7 @@
   "id": "p19_helios_ring",
   "title": "Anel do colisor",
   "kind": "piece",
-  "category": "ciencia",
+  "category": "ciência",
   "function": "Arco do acelerador com linha de transferência",
   "organization": "Helios Energy",
   "era": 6,
@@ -25,7 +25,7 @@
     "O passeio fica do lado de fora da curva. A linha de transferência sai a leste, para o injetor."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Túnel do anel",

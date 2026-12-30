@@ -249,6 +249,11 @@ def castle(s, rng):
                     if x in (x1 - 1, x2 + 1) or z in (z1 - 1, z2 + 1):
                         k.put(s, x, v + h, z, RAIL) if noise(8, x, z, 3) < .7 else None
         v += h
+    for i, (x1, z1, x2, z2, h) in enumerate(tiers):  # piso interno de cada andar, diferente do convés
+        for x in range(x1 + 1, x2):
+            for z in range(z1 + 1, z2):
+                if k.is_air(s, x, y + i * 4, z):
+                    k.put(s, x, y - 1 + i * 4, z, ("minecraft:light_gray_terracotta", "minecraft:spruce_planks", "minecraft:spruce_planks", "minecraft:light_gray_concrete")[i])
     for i in range(3):  # escada interna em ziguezague e portas
         b_ = y + i * 4
         x = CX + 1 if i % 2 == 0 else CX + 2

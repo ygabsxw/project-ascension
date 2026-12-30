@@ -137,7 +137,7 @@ def cherry(c, x, y, z, h, rng, r=2.6):
 
 @natural(SLUG, title="Assentamento das cúpulas", category="cidade submersa", function="praça central, respiro e poço de mergulho", era=6,
          organization="Abyssal Research", biomes=OCEANS_, placement=place("seabed", G, 72, 3, 100),
-         floors=[("Praça e salas", F, F + 5, F + 3), ("Galeria alta", F + 6, F + 17, F + 8)], loot=LOOT, pools={},
+         floors=[("Praça e salas", F, F + 5, F + 3), ("Galeria alta", F + 5, F + 17, F + 8)], loot=LOOT, pools={},
          manual=[DRY, "A praça tem quatro túneis: casas ao norte e ao sul, fazenda a leste e mercado a oeste. Cada um tem duas portas estanques.",
                  "As quatro salas sob a galeria são clínica, escola, café e administração. Duas escadas sobem às hortas da galeria."],
          recovery=REC)
@@ -398,7 +398,7 @@ def house_(c, core, p, hx, hz, s, col, bedc, dz, rng):
 
 @piece(SLUG + "_farm", title="Assentamento das cúpulas · fazenda de algas", category="agricultura", function="Cultivo de kelp em tanques e secagem",
        era=6, organization="Abyssal Research", biomes=OCEANS_, pool=[(SLUG + "_farm", 1)],
-       floors=[("Tanques e beneficiamento", F, F + 12, F + 5)],
+       floors=[("Tanques e beneficiamento", F, F + 5, F + 2), ("Passarela de colheita", F + 5, F + 12, F + 7)],
        manual=[DRY, "Seis tanques de vidro cultivam kelp dentro da estufa. Do lado de fora há mais seis linhas no leito.",
                "O fundo da estufa lava, seca e enfarda. As máquinas estão paradas e sem ligação."], recovery=REC)
 def farm():
@@ -512,7 +512,7 @@ def farm():
 
 @piece(SLUG + "_market", title="Assentamento das cúpulas · mercado", category="comércio", function="Bancas, cozinha e poço de carga",
        era=6, organization="Abyssal Research", biomes=OCEANS_, pool=[(SLUG + "_market", 1)],
-       floors=[("Bancas e poço de carga", F, F + 14, F + 4)],
+       floors=[("Bancas e poço de carga", F, F + 14, F + 2)],
        manual=[DRY, "A cúpula do fundo é o poço de carga. O submersível parado nele é cenário: para navegar, monte o seu com as peças do Deep Seas.",
                "O quiosque central serve comida; as bancas são de peixe, tecido, plantas, ferragens, livros e louça."], recovery=REC)
 def market():

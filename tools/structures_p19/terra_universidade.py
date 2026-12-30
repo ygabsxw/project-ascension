@@ -244,7 +244,7 @@ def labs():
         k.fill(c, x0, g - 1, z0, X2, g - 1, Z2, CONC)
         for f in range(n):
             y = g + f * fh
-            k.fill(c, x0, y, z0, X2, y, Z2, CONC), k.fill(c, x0 + 1, y, z0 + 1, X2 - 1, y, Z2 - 1, WOOD if kinds[f] in ("classroom", "office") else "minecraft:white_concrete")
+            k.fill(c, x0, y, z0, X2, y, Z2, CONC), k.fill(c, x0 + 1, y, z0 + 1, X2 - 1, y, Z2 - 1, WOOD if kinds[f] in ("classroom", "office") else "minecraft:polished_diorite")
             for x in range(x0, X2 + 1):
                 for z in range(z0, Z2 + 1):
                     e = x in (x0, X2) or z in (z0, Z2)
@@ -294,8 +294,21 @@ def labs():
                 for a in range(-2, 3):
                     if k.is_air(c, tcx + a, y + 1, tcz):
                         k.put(c, tcx + a, y + 1, tcz, STEEL if abs(a) == 2 else k.slab(STONE_S, "top"))
+                        if a == 0 and k.is_air(c, tcx, y + 2, tcz):
+                            eq(c, tcx, y + 2, tcz, "computercraft:computer_normal", facing="south", state="off")
                         if a in (-1, 1) and k.is_air(c, tcx + a, y + 2, tcz):
                             k.put(c, tcx + a, y + 2, tcz, S("minecraft:brewing_stand", has_bottle_0=False, has_bottle_1=False, has_bottle_2=False) if kind == "lab" else st("create:cogwheel", axis="y"))
+            if kind == "lab":                    # second bench: terminal, glassware and stools
+                bz = tcz + 3
+                for a in range(-3, 4):
+                    if k.is_air(c, tcx + a, y + 1, bz):
+                        k.put(c, tcx + a, y + 1, bz, STEEL if abs(a) in (0, 3) else k.slab(STONE_S, "top"))
+                        if a == 0:
+                            eq(c, tcx, y + 2, bz, "computercraft:computer_normal", facing="north", state="off")
+                        elif a in (-2, 2):
+                            k.put(c, tcx + a, y + 2, bz, "minecraft:flower_pot" if a < 0 else S("minecraft:candle", candles=3, lit=False, waterlogged=False))
+                    if a % 2 and k.is_air(c, tcx + a, y + 1, bz - 1):
+                        k.put(c, tcx + a, y + 1, bz - 1, st("another_furniture:light_gray_stool", low=False, waterlogged=False))
     for y in range(g, top + 1):
         k.fill(c, cx - 1, y, cz - 1, cx + 1, y, cz + 1, AIR)
     spiral(c, cx, cz, g, top, "minecraft:polished_andesite_stairs", STEEL, PAVE)
@@ -425,6 +438,7 @@ def auditorium():
     for dx in (-3, -2, -1, 0, 1, 2, 3):          # bar on the back wall of the foyer
         k.put(c, cx + dx, g + 1, cz + 30, k.slab(STONE_S, "top") if dx % 2 else DARK)
     k.put(c, cx + 1, g + 2, cz + 30, "minecraft:potted_fern"), k.put(c, cx - 2, g + 2, cz + 30, S("minecraft:candle", candles=2, lit=False, waterlogged=False))
+    eq(c, cx - 1, g + 2, cz + 30, "actuallyadditions:coffee_machine", facing="south")
     for a in (-21, -14, 14, 21):
         x, z = round(cx + math.sin(math.radians(a)) * 31), round(cz + math.cos(math.radians(a)) * 31)
         if k.is_air(c, x, g + 1, z):
@@ -539,7 +553,7 @@ def housing():
             y = g + f * fh
             k.fill(c, x0 + 1, y + 1, z0 + 1, x0 + 7, y + fh - 1, z0 + 15, AIR)
             for z in (z0 + 6, z0 + 10):
-                k.fill(c, x0 + 1, y + 1, z, x0 + 7, y + fh - 1, z, STONE if f == 0 and i in (3, 4) else "minecraft:white_concrete")
+                k.fill(c, x0 + 1, y + 1, z, x0 + 7, y + fh - 1, z, STONE if f == 0 and i in (3, 4) else "minecraft:calcite")
             if i:                                # corridor through the shared wall, two wide at least
                 lo, hi = max(z0, bay(i - 1)[1]) + 7, min(z0, bay(i - 1)[1]) + 9
                 k.fill(c, x0, y + 1, lo, x0, y + 3, hi, AIR), k.fill(c, x0, y, lo, x0, y, hi, WOOD)

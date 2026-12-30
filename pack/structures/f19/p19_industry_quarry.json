@@ -2,7 +2,7 @@
   "id": "p19_industry_quarry",
   "title": "Pedreira escalonada",
   "kind": "natural",
-  "category": "mineracao",
+  "category": "mineração",
   "function": "Extração de pedra com britagem e pilhas de agregado",
   "organization": "Ascension Industries",
   "era": 3,
@@ -58,7 +58,7 @@
     "As paredes mostram as camadas do subsolo e podem ser mineradas. Não há minério escondido."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Fundo da cava",

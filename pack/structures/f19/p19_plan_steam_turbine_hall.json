@@ -55,7 +55,7 @@
     "Peça manual · 26,1,23 · create:blaze_burner · 9 · lugar dos queimadores vazios · trocar pelos ocupados por blaze · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Térreo e caldeira",

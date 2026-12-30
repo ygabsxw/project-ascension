@@ -50,7 +50,7 @@
     "Pendências · Sustentação, empuxo, estabilidade e pouso não foram testados no jogo. A empuxo real depende da rotação e do número de velas. Volume de ar quente e teto de voo dependem da leitura do Goggles no queimador."
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Gôndola",

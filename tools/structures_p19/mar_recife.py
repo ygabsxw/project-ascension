@@ -20,7 +20,7 @@ LOOT = {
                  "Não quebre os vidros da sala: não há bomba de esgoto ligada.",
                  "Os viveiros do lado oeste ficam na linha d'água, já com corais presos nas balsas."],
          recovery="Leve a bomba mecânica, os dois tanques e o computador. Os corais cultivados podem ser colhidos com toque suave.",
-         floors=[("Sala submersa", 4, 9, 7), ("Deque e laboratório", 15, 20, 18)], placement=place("coast", G, 48, 6, 30), loot=LOOT)
+         floors=[("Sala submersa", 4, 9, 7), ("Deque e laboratório", 15, 20, 18)], placement=place("coast", G, 48, 6, 30), loot=LOOT, validation="visual")
 def reef_station():
     """Cabana octogonal sobre pilares, tubo de descida, sala redonda de vidro no fundo e jardins de coral em volta."""
     rng, g = random.Random(808), G
@@ -115,6 +115,16 @@ def room(c, cx, cz, rng):
         k.put(c, cx + dx + (1 if dx < 0 else -1), y, cz + dz, "minecraft:cyan_carpet")
     k.put(c, cx, y, cz + 5, "minecraft:cartography_table")
     chest(c, cx + 2, y, cz + 5, SLUG + "_lab", "north")
+    # Mesa de identificação ao norte e tapete redondo em volta da escada
+    k.put(c, cx, y, cz - 3, S("refurbished_furniture:jungle_table", north=False, south=False, east=False, west=False))
+    k.put(c, cx, y + 1, cz - 3, S("supplementaries:globe", facing="north"))
+    for dx, f in ((-1, "east"), (1, "west")):
+        k.put(c, cx + dx, y, cz - 3, S("refurbished_furniture:jungle_chair", facing=f, tucked=False))
+    for dx in range(-3, 4):
+        for dz in range(-3, 4):
+            r = math.hypot(dx, dz)
+            if 1.2 < r <= 3.3:
+                k.put(c, cx + dx, y, cz + dz, "minecraft:white_carpet" if r > 2.5 else "minecraft:cyan_carpet", keep=True)
     for dx in (-3, 3):
         k.put(c, cx + dx, y + 4, cz, LANT)
 

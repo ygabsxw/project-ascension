@@ -1,0 +1,69 @@
+{
+  "id": "p19_city_steel_mill",
+  "title": "Siderúrgica Pedra Rubra",
+  "kind": "natural",
+  "category": "indústria",
+  "function": "Produção de gusa, coque e perfis laminados",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "biomesoplenty:lush_savanna",
+    "bloomingnature:baobab_savanna",
+    "regions_unexplored:baobab_savanna"
+  ],
+  "equipment": [
+    "computercraft:computer_normal"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:cokebrick",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:clinker_brick",
+    "immersiveengineering:steel_scaffolding_standard",
+    "factory_blocks:rust_plates",
+    "immersiveengineering:blastbrick",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "factory_blocks:rust",
+    "tfmg:asphalt",
+    "createdeco:industrial_iron_sheet_metal"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal"
+  ],
+  "recovery": "Computadores e bancadas com picareta; chapas e tijolos refratários com a ferramenta própria.",
+  "manual": [
+    "O alto-forno, a coqueria e os regeneradores são construção: nenhum multibloco está formado.",
+    "Computadores do púlpito saem com picareta. Religar exige energia própria."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio e galpões",
+      6,
+      11,
+      9
+    ],
+    [
+      "Escritório e púlpito",
+      10,
+      15,
+      13
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 6,
+    "spacing": 72,
+    "depth": 1,
+    "radius": 60
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "p19_vehicle_railcar",
+  "title": "Automotriz aerodinâmica",
+  "kind": "schematic",
+  "category": "ferrovia",
+  "function": "Ligação rápida entre cidades sem locomotiva, com posto de comando nas duas pontas",
+  "organization": "Aether Institute",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:contraption_controls",
+    "create:controls",
+    "create:steam_whistle"
+  ],
+  "decoration": [
+    "regions_unexplored:green_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "create:railway_casing",
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "create:industrial_iron_block",
+    "create:track",
+    "create:green_seat",
+    "regions_unexplored:yellow_painted_planks",
+    "createdeco:zinc_door",
+    "railways:locometal_vent",
+    "regions_unexplored:white_painted_stairs",
+    "regions_unexplored:green_painted_stairs",
+    "bellsandwhistles:andesite_bogie_steps"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×10×26. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um small_bogey em cada marcador, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. ",
+    "Massa/equilíbrio · Estimativa vazia de 399 unidades de massa pelas classes do Sable, com centro perto de x 3.5, y 4.3, z 13.0, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos.",
+    "Propulsão · Trem do Create de um carro só, com um condutor. Dispensa locomotiva e não precisa virar no fim da linha.",
+    "Controle · create:controls nas duas pontas. Usar o da frente no sentido da viagem. Aceita Schedule.",
+    "Combustível/energia · Combustível de fornalha em baú ou barril a bordo dá bônus de velocidade. Motor, radiador e escape são cenográficos.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. Leva doze passageiros sentados, contando os dois postos menos o condutor. Portas laterais pedem plataforma baixa.",
+    "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
+    "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
+    "Peça manual · 3,1,5 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,20 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Salão e postos",
+      3,
+      8,
+      5
+    ]
+  ]
+}

@@ -48,7 +48,7 @@
     "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×1, create_high_seas:wind_vane ×1, energymeter:meter ×2, mekanism:advanced_energy_cube ×5, mekanismgenerators:advanced_solar_generator ×12, minecraft:lectern ×1. Tudo vazio e desligado."
   ],
   "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Campo e casa de inversores",

@@ -32,8 +32,8 @@
     "create:industrial_iron_block",
     "tfmg:light_gray_concrete_slab",
     "mekanism:basic_universal_cable",
-    "tfmg:white_concrete_slab",
-    "createdeco:industrial_iron_catwalk"
+    "createdeco:industrial_iron_catwalk",
+    "tfmg:steel_ladder"
   ],
   "recoverable": [],
   "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
@@ -53,7 +53,7 @@
     "Peça manual · 48,4,15 · minecraft:water_bucket · 3 · linha de leste a oeste · fontes de água da fossa · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Fossa das rodas",

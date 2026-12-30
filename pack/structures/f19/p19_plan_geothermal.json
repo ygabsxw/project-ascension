@@ -58,7 +58,7 @@
     "Peça manual · 56,0,33 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Usina",

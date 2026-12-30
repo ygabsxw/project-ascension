@@ -2,7 +2,7 @@
   "id": "p19_sea_reef_station",
   "title": "Posto do recife",
   "kind": "natural",
-  "category": "Costa",
+  "category": "costa",
   "function": "observação de coral com sala submersa",
   "organization": "Aether Institute",
   "era": 3,
@@ -23,15 +23,15 @@
     "hybrid_aquatic:zigzag_coral_wall_fan",
     "mcwdoors:jungle_glass_door",
     "refurbished_furniture:jungle_kitchen_drawer",
+    "refurbished_furniture:jungle_chair",
     "supplementaries:jar",
     "upgrade_aquatic:acan_coral_wall_fan",
     "mcwfurnitures:jungle_wardrobe",
     "cluttered:assorted_glass_jars",
     "hybrid_aquatic:rose_coral_wall_fan",
-    "refurbished_furniture:jungle_chair",
+    "refurbished_furniture:jungle_table",
     "upgrade_aquatic:petal_coral_wall_fan",
-    "upgrade_aquatic:rock_coral_wall_fan",
-    "upgrade_aquatic:silk_coral_wall_fan"
+    "upgrade_aquatic:rock_coral_wall_fan"
   ],
   "recoverable": [
     "computercraft:computer_normal",
@@ -46,7 +46,7 @@
     "Os viveiros do lado oeste ficam na linha d'água, já com corais presos nas balsas."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Sala submersa",

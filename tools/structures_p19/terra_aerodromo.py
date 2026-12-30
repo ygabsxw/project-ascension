@@ -54,7 +54,7 @@ def plane(c, x, y, z, nose, body, trim, double=False, cowl=True):
 @natural("p19_terra_rural_airfield", title="Aeródromo rural", category="aviacao", function="Pista curta com torre, hangar, oficina e sede", era=4,
          biomes=["minecraft:plains", "minecraft:sunflower_plains", "minecraft:savanna", "biomesoplenty:pasture", "biomesoplenty:grassland", "biomesoplenty:shrubland",
                  "regions_unexplored:prairie", "regions_unexplored:barley_fields"],
-         placement=place("land", 4, 64, 1, 64), loot=LOOT, validation="pendente",
+         placement=place("land", 4, 64, 1, 64), loot=LOOT, validation="visual",
          floors=[("Pista, hangar e sede", 4, 9, 6), ("Meia altura da torre", 10, 19, 13), ("Cabine de controle", 20, 27, 21)],
          manual=["A pista tem 79 blocos, de borda a borda. Aplaine o terreno além das cabeceiras antes de pousar algo maior.",
                  "Os dois aviões são cenário e não voam. Hélices, prensa e serra da oficina são itens reais em bancada.",

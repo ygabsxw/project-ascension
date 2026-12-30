@@ -55,7 +55,7 @@
     "Peça manual · 41,2,18 · create:hand_crank · 1 · na engrenagem da bomba · ou motor elétrico createaddition:electric_motor · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Salão de motores",

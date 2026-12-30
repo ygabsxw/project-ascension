@@ -53,7 +53,7 @@
     "Peça manual · 28,9,45 · immersiveengineering:wirecoil_steel · 4 · entre os isoladores dos pórticos · acabamento da linha · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Salão, contêineres e controle",

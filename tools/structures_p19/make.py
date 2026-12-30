@@ -31,6 +31,18 @@ from structures_p12 import kit as k  # noqa: E402
 from structures_p19 import base, check  # noqa: E402
 
 
+# Uma grafia por categoria: o filtro do visualizador compara o texto exato.
+CATEGORY = {
+    "aviacao": "aviação", "ciencia": "ciência", "pesquisa": "ciência", "biologia": "ciência",
+    "educacao": "educação", "mineracao": "mineração", "fabrica": "indústria", "industria": "indústria",
+    "indústria naval": "indústria", "moradia": "habitação", "Costa": "costa", "Naufrágio": "naufrágio",
+}
+
+
+def category(name):
+    return CATEGORY.get(name, name)
+
+
 def save(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -82,7 +94,7 @@ def export(spec):
     recoverable = [] if plan else [b for b in equipment if b not in getattr(c, "fixed", set()) and items.get(b) != "minecraft:air"]
     placement = meta.pop("placement")
     floors = meta.pop("floors")
-    record = dict(id=spec.slug, title=meta.pop("title"), kind=spec.kind, category=meta.pop("category"),
+    record = dict(id=spec.slug, title=meta.pop("title"), kind=spec.kind, category=category(meta.pop("category")),
                   function=meta.pop("function"), organization=meta.pop("organization"), era=meta.pop("era"),
                   dimension=meta.pop("dimension"), biomes=meta.pop("biomes"), equipment=equipment, decoration=decoration,
                   recoverable=recoverable,

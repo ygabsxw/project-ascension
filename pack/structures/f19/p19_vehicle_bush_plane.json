@@ -52,7 +52,7 @@
     "Peça manual · 13,5,20 · simulated:swivel_bearing · 2 · eixo leste-oeste · opcional, no profundor, uma peça por lado · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Cabine",

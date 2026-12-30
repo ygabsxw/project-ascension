@@ -48,7 +48,7 @@
     "No posto de resgate, a escada leva ao mezanino com duas camas."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Praça, salão e resgate",

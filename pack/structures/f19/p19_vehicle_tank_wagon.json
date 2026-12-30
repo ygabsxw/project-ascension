@@ -46,7 +46,7 @@
     "Peça manual · 3,9,13 · create:portable_fluid_interface · 1 · face para cima · par no terminal, na mesma altura, para carga e descarga · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Corte dos tanques",

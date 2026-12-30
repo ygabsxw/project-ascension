@@ -15,7 +15,7 @@ OIL_LOOT = {
 
 
 @natural("p19_industry_oil_rail_terminal", title="Terminal ferroviário de combustíveis", category="ferrovia", function="Carga de vagões-tanque e estocagem de derivados",
-         era=4, organization="Ascension Industries", biomes=PLAINS, placement=place("land", 4, 60, 1, 60), loot=OIL_LOOT, validation="pendente",
+         era=4, organization="Ascension Industries", biomes=PLAINS, placement=place("land", 4, 60, 1, 60), loot=OIL_LOOT, validation="visual",
          floors=[("Pátio, oficina e bombas", 4, 10, 7), ("Passarela de carga e despacho", 11, 16, 13)],
          manual=["Os trilhos terminam na borda do terreno. Para usar, ligue a sua via e coloque estação e sinal.",
                  "Bombas, válvulas e coluna estão sem fluido e sem rotação. Os vagões são cenário: não montam trem.",

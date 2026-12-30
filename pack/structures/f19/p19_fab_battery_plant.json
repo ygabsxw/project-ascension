@@ -1,0 +1,65 @@
+{
+  "id": "p19_fab_battery_plant",
+  "title": "Montadora de baterias Célula",
+  "kind": "schematic",
+  "category": "indústria",
+  "function": "Eletrodo, montagem, formação e expedição de acumuladores",
+  "organization": "Nexus Technologies",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:basin",
+    "create:depot",
+    "create:mechanical_arm",
+    "create:mechanical_mixer",
+    "create:mechanical_press",
+    "createaddition:electric_motor",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:capacitor_mv",
+    "immersiveengineering:connector_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:slab_sheetmetal_aluminum",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "immersiveengineering:conveyor_basic",
+    "factory_blocks:circuit",
+    "mcwdoors:metal_windowed_door",
+    "refurbished_furniture:dark_ceiling_light",
+    "factory_blocks:bwireframe",
+    "factory_blocks:wireframe"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto branco, concreto cinza, chapas de aço e alumínio, vidro azul claro, quartzo. Lista exata na mesa do Schematicannon.",
+    "Orientação: recebimento a oeste, expedição a leste, fachada envidraçada ao sul. O telhado em dentes capta luz do norte.",
+    "Fluxo de oeste para leste: mistura do eletrodo, prensa, sala seca de montagem com três braços, estantes de formação, doca.",
+    "Equipamento: prensas create:mechanical_press em (14,4,10) e (17,4,10), braços em (22, 25 e 28, y=2, z=9), estantes de immersiveengineering:capacitor_lv e mv em x=33 a 37.",
+    "Energia: painel de entrada no conector LV em (4,2,16). As prensas pedem um eixo vindo do motor em (11,4,10).",
+    "Partida: girar as prensas vazias, programar os braços com o alvo na mão antes de imprimir, carregar as estantes por último.",
+    "Limitações: braços mecânicos perdem o alvo ao serem impressos e precisam ser reprogramados. A receita dos acumuladores segue o pacote, não a planta."
+  ],
+  "compatibility": "Create + Immersive Engineering + Create Crafts & Additions · operação pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Linha de produção",
+      1,
+      6,
+      4
+    ],
+    [
+      "Escritórios e visita",
+      6,
+      11,
+      9
+    ]
+  ]
+}

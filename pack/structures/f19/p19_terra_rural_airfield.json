@@ -2,7 +2,7 @@
   "id": "p19_terra_rural_airfield",
   "title": "Aeródromo rural",
   "kind": "natural",
-  "category": "aviacao",
+  "category": "aviação",
   "function": "Pista curta com torre, hangar, oficina e sede",
   "organization": "",
   "era": 4,
@@ -58,7 +58,7 @@
     "A biruta aponta para leste. As luzes de pista estão desligadas."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Pista, hangar e sede",

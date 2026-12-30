@@ -42,13 +42,13 @@
     "O pé-direito livre do jardim é cortado pela árvore e pelas passarelas: pense nisso ao escolher a espécie."
   ],
   "compatibility": "Core · impressão e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Jardim e berçário",
       2,
       10,
-      6
+      5
     ],
     [
       "Passarela de copa",

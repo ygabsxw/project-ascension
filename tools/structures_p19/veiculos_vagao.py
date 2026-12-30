@@ -18,7 +18,7 @@ def stripes(v, z, d, y=2):
         v.put(x, y, z, painted("yellow" if (x + d) % 2 else "black"), False)
 
 
-@vehicle("p19_vehicle_shunter", title="Locomotiva manobreira", category="ferrovia", era=5, organization="Ascension Industries",
+@vehicle("p19_vehicle_shunter", validation="visual", title="Locomotiva manobreira", category="ferrovia", era=5, organization="Ascension Industries",
          function="Manobra de vagões em pátio e porto, com visão para os dois lados")
 def shunter():
     v = base(2, 15, (5, 12), bogey="create:small_bogey")
@@ -60,7 +60,7 @@ def shunter():
     return v
 
 
-@vehicle("p19_vehicle_sleeper_car", title="Carro-leito", category="ferrovia", era=5,
+@vehicle("p19_vehicle_sleeper_car", validation="visual", title="Carro-leito", category="ferrovia", era=5,
          function="Viagem noturna com quatro cabines de duas camas, lavatório e corredor lateral")
 def sleeper_car():
     v = base(2, 27, (6, 23))
@@ -88,13 +88,14 @@ def sleeper_car():
     for i, z0 in enumerate(walls[:-1]):
         v.put(0, 4, z0 + 2, AIR, False), v.put(0, 5, z0 + 2, AIR, False)
         v.door(0, 4, z0 + 1, "minecraft:birch_door", "west"), v.put(0, 4, z0 + 2, crm, False), v.put(0, 5, z0 + 2, crm, False)
-        # beliche ao longo da janela
+        # beliche: cama de baixo azul, cama de cima branca
         v.put(1, 4, z0 + 3, k.S("minecraft:light_blue_bed", facing="south", part="foot", occupied=False), False)
         v.put(1, 4, z0 + 4, k.S("minecraft:light_blue_bed", facing="south", part="head", occupied=False), False)
-        v.put(1, 4, z0 + 2, "minecraft:barrel", False)
-        v.put(1, 5, z0 + 2, "minecraft:lantern", False)
+        v.put(1, 7, z0 + 2, "minecraft:barrel", False)            # bagageiro no alto
+        v.put(1, 7, z0 + 1, k.lantern(True), False)
         v.put(2, 5, z0 + 2, PANE, False), v.put(2, 5, z0 + 3, PANE, False), v.put(2, 6, z0 + 2, PANE, False), v.put(2, 6, z0 + 3, PANE, False)
-        v.put(1, 6, z0 + 3, k.slab("minecraft:birch_slab"), False), v.put(1, 6, z0 + 4, k.slab("minecraft:birch_slab"), False)
+        v.put(1, 6, z0 + 3, k.S("minecraft:white_bed", facing="south", part="foot", occupied=False), False)
+        v.put(1, 6, z0 + 4, k.S("minecraft:white_bed", facing="south", part="head", occupied=False), False)
         v.put(-1, 7, z0 + 2, st("minecraft:redstone_lamp", lit=False), False)
     for z in range(4, 26):
         if z % 4 != 0:
@@ -114,7 +115,7 @@ def sleeper_car():
     return v
 
 
-@vehicle("p19_vehicle_flat_wagon", title="Vagão prancha", category="ferrovia", era=4, organization="Ascension Industries",
+@vehicle("p19_vehicle_flat_wagon", validation="visual", title="Vagão prancha", category="ferrovia", era=4, organization="Ascension Industries",
          function="Transporte de vigas, tubos, veículos e módulos")
 def flat_wagon():
     v = base(2, 23, (5, 20))
@@ -143,7 +144,7 @@ def flat_wagon():
     return v
 
 
-@vehicle("p19_vehicle_hopper_wagon", title="Vagão tremonha", category="ferrovia", era=5, organization="Ascension Industries",
+@vehicle("p19_vehicle_hopper_wagon", validation="visual", title="Vagão tremonha", category="ferrovia", era=5, organization="Ascension Industries",
          function="Transporte de minério e carvão a granel com descarga inferior")
 def hopper_wagon():
     v = base(2, 21, (5, 18))

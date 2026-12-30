@@ -34,10 +34,10 @@
     "another_furniture:red_sofa",
     "mcwlights:classic_street_lamp",
     "another_furniture:red_stool",
-    "factory_blocks:rust_plates",
     "mcwdoors:metal_windowed_door",
     "refurbished_furniture:white_bath",
     "mcwroofs:red_striped_awning",
+    "factory_blocks:rust_plates",
     "mcwdoors:metal_reinforced_door"
   ],
   "recoverable": [

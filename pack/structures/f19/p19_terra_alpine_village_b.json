@@ -41,7 +41,7 @@
     "O lago congelado cobre um fundo de pedra. O gelo é comum e derrete perto de luz forte."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Lago, capela e resgate",

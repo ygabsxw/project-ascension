@@ -44,7 +44,7 @@
     "Peça manual · 3,5,7 · create:item_vault · 2 · eixo norte-sul · opcional, no lugar da carga de amostra, para inventário do trem · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Funis",

@@ -31,7 +31,7 @@ def unit(v, u, zc):
     v.eq(u + 2, 9, zc, "create:speedometer", facing="up", axis_along_first="false") if v.get(u + 2, 8, zc) != AIR else None
 
 
-@power("p19_plan_hydro_turbine", title="Hidrelétrica em arco", era=5, function="Barragem em arco com três condutos, casa de força do Create, vertedouro e galeria de inspeção")
+@power("p19_plan_hydro_turbine", validation="visual", title="Hidrelétrica em arco", era=5, function="Barragem em arco com três condutos, casa de força do Create, vertedouro e galeria de inspeção")
 def hydro_turbine():
     v = P(34, 40, 54)
     H, half = 22, 30
@@ -128,6 +128,11 @@ def hydro_turbine():
         v.put(29, y, z - 8, LGR)
     v.fill(28, 5, z - 9, 28, 5, z - 9, CATWALK), v.fill(28, H, z - 9, 30, H, z - 5, CATWALK), v.put(29, H, z - 9, st("tfmg:steel_ladder", facing="north")), v.fill(28, H + 1, z - 5, 30, H + 2, z - 3, AIR)
     v.fill(28, H, z - 5, 30, H, z - 2, GRY)
+    # passarela do pátio leste até a sala de comando e balcões das outras duas portas
+    v.door(24, 6, 11, "createdeco:industrial_iron_door", "east"), v.put(24, 8, 11, WHT), v.put(23, 6, 11, AIR)
+    v.fill(25, 5, 11, 26, 5, 11, CATWALK), v.fill(26, 5, 11, 26, 5, z - 9, CATWALK), v.fill(25, 6, 11, 26, 7, 11, AIR), v.fill(26, 6, 11, 26, 7, z - 9, AIR)
+    v.fill(19, 5, 6, 22, 5, 7, CATWALK), v.fill(19, 6, 6, 22, 6, 6, "minecraft:iron_bars")
+    v.fill(-10, 5, 12, -9, 5, 14, CATWALK), v.fill(-10, 6, 12, -10, 6, 14, "minecraft:iron_bars"), v.ladder(-9, 1, 5, 15, "west")
     for y in range(1, H, 5):
         v.fill(29, y, z - 7, 29, y, z - 3, LGR, keep=True)
     # pátio de saída
@@ -153,7 +158,7 @@ def hydro_turbine():
     return v
 
 
-@power("p19_plan_geothermal", title="Usina geotérmica", era=6, function="Poços, separadores e casa de geradores de calor com condensador a ar")
+@power("p19_plan_geothermal", validation="visual", title="Usina geotérmica", era=6, function="Poços, separadores e casa de geradores de calor com condensador a ar")
 def geothermal():
     v = P(36, 40, 60)
     rock = "minecraft:polished_basalt"

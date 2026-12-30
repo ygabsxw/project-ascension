@@ -227,7 +227,7 @@ def wing_e(c, y, rng):
               "Carne vai na câmara fria. As geladeiras e o congelador saem sem ligação elétrica.",
               "A estufa a oeste já vem plantada e tem porta para o celeiro."],
       recovery="Comedouros, funis, geladeiras, tanques e bomba saem com picareta. Retire a comida antes.",
-      floors=[("Preparo e silos", 2, 7, 5), ("Mezanino de fardos", 7, 12, 10)], loot={})
+      floors=[("Preparo e silos", 2, 7, 5), ("Mezanino de fardos", 7, 12, 10)], loot={}, validation="visual")
 def feeding():
     """Celeiro de madeira com mezanino, dois silos com faixa de vidro, estufa e frente de comedouros."""
     rng, g = random.Random(1915), 2

@@ -432,7 +432,7 @@ RECOVERY = "Computadores, caixa de falante e engrenagem saem com picareta. Cabin
 
 
 @natural("p19_terra_alpine_village", title="Vila alpina", category="vila", function="Pousada, resgate de montanha e estação de teleférico", era=3,
-         biomes=SNOWY, placement=place("land", 6, 64, 1, 64), loot=VILLAGE_LOOT, pool=[("p19_terra_alpine_village", 1), ("p19_terra_alpine_village_b", 1)], validation="pendente",
+         biomes=SNOWY, placement=place("land", 6, 64, 1, 64), loot=VILLAGE_LOOT, pool=[("p19_terra_alpine_village", 1), ("p19_terra_alpine_village_b", 1)], validation="visual",
          floors=[("Praça, salão e resgate", 6, 10, 7), ("Patamar alto e primeiro andar", 11, 15, 12), ("Quartos e roda motriz", 16, 20, 17), ("Sótão", 21, 28, 22)],
          manual=MANUAL, recovery=RECOVERY)
 def village_a():
@@ -498,7 +498,7 @@ def village_a():
 
 
 @piece("p19_terra_alpine_village_b", title="Vila alpina, planta B", category="vila", function="Pousada junto ao lago gelado, capela, resgate e teleférico", era=3, biomes=(), loot={},
-       floors=[("Lago, capela e resgate", 6, 10, 7), ("Patamar da pousada", 11, 15, 12), ("Quartos e campanário", 16, 20, 17), ("Sótão", 21, 28, 22)], validation="pendente",
+       floors=[("Lago, capela e resgate", 6, 10, 7), ("Patamar da pousada", 11, 15, 12), ("Quartos e campanário", 16, 20, 17), ("Sótão", 21, 28, 22)], validation="visual",
        manual=MANUAL + ["O lago congelado cobre um fundo de pedra. O gelo é comum e derrete perto de luz forte."], recovery=RECOVERY)
 def village_b():
     rng = random.Random(1788)

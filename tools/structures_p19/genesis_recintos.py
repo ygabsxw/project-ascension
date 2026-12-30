@@ -352,7 +352,7 @@ def filters(c, y, g, top, rng):
               "O lago aceita peixe. A cascata é só uma fonte: retire-a se quiser menos ruído.",
               "O pé-direito livre do jardim é cortado pela árvore e pelas passarelas: pense nisso ao escolher a espécie."],
       recovery="Incubadoras, comedouros, câmeras e computador saem com picareta.",
-      floors=[("Jardim e berçário", 2, 10, 6), ("Passarela de copa", 10, 16, 13)], loot={})
+      floors=[("Jardim e berçário", 2, 10, 5), ("Passarela de copa", 10, 16, 13)], loot={}, validation="visual")
 def hatchery():
     """Cúpula geodésica de 37 blocos com árvore emergente, cascata em rocha, berçário de vidro e três ninhos suspensos."""
     rng, g = random.Random(1919), 2
@@ -412,6 +412,20 @@ def hatchery():
     gn.flora(c, 0, 0, 44, 52, g, rng, .2, .2)
     for x, z in ((3, 46), (41, 47)):
         k.tree(c, x, y, z, "palm", rng)
+    # Postes baixos no caminho circular, lanternas sob os ninhos e musgo solto retirado
+    for i in range(12):
+        x, z = (round(q + 12.4 * f(i / 12 * math.tau + .2)) for q, f in ((cx, math.cos), (cz, math.sin)))
+        if k.get(c, x, g, z) in gn.SOILS + ("minecraft:moss_block",) and k.is_air(c, x, y + 1, z):
+            k.put(c, x, y, z, S("minecraft:jungle_fence"))
+            k.put(c, x, y + 1, z, k.lantern())
+    for px, pz in ((9, 27), (33, 17)):
+        for a, b_ in ((2, 2), (-2, 2), (2, -2), (-2, -2)):
+            k.put(c, px + a, y + 6, pz + b_, k.lantern(True), keep=True)
+    for x in range(45):
+        for z in range(53):
+            for v in range(1, 27):
+                if k.get(c, x, v, z) == "minecraft:moss_carpet" and k.is_air(c, x, v - 1, z):
+                    k.put(c, x, v, z, AIR)
     return done(c)
 
 

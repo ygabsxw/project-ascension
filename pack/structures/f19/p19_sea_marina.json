@@ -2,7 +2,7 @@
   "id": "p19_sea_marina",
   "title": "Marina do Clube Náutico",
   "kind": "natural",
-  "category": "Costa",
+  "category": "costa",
   "function": "clube, píeres, posto e oficina de barcos",
   "organization": "",
   "era": 3,
@@ -30,15 +30,15 @@
     "factory_blocks:large_pipes",
     "mcwfurnitures:spruce_wardrobe",
     "jurassicreborn:corrugated_steel_slab",
+    "refurbished_furniture:spruce_chair",
     "mcwdoors:spruce_glass_door",
     "mcwdoors:spruce_classic_door",
     "mcwfurnitures:spruce_counter",
-    "refurbished_furniture:spruce_chair",
+    "refurbished_furniture:spruce_table",
     "hybrid_aquatic:buoy",
     "another_furniture:blue_sofa",
     "another_furniture:brown_tall_stool",
-    "cluttered:assorted_glass_jars",
-    "mcwfurnitures:spruce_modern_desk"
+    "cluttered:assorted_glass_jars"
   ],
   "recoverable": [
     "computercraft:computer_normal",
@@ -57,7 +57,7 @@
     "Na oficina há um veleiro sem mastro no berço, na cabeceira da rampa."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Clube e píeres",

@@ -47,7 +47,7 @@
     "Peça manual · 10,6,17 · simulated:swivel_bearing · 1 · eixo vertical · opcional, para leme móvel · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Postos",

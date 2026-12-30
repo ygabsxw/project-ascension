@@ -60,7 +60,7 @@ def turbine(c, x, y, z, h, r, turn, blades=(0, 1, 2)):
 @natural("p19_helios_wind_ridge", title="Usina de crista Helios", category="energia", function="Geração eólica e solar com subestação",
          era=4, organization="Helios Energy", biomes=["minecraft:windswept_hills", "minecraft:windswept_gravelly_hills", "minecraft:meadow", "minecraft:savanna_plateau",
                                                       "biomesoplenty:highland", "biomesoplenty:moor", "regions_unexplored:highland_fields", "regions_unexplored:rocky_meadow"],
-         placement=place("land", 5, 60, 1, 60), loot=RIDGE_LOOT, validation="pendente",
+         placement=place("land", 5, 60, 1, 60), loot=RIDGE_LOOT, validation="visual",
          floors=[("Subestação e sopé", 5, 9, 7), ("Casa de comando", 10, 15, 11), ("Crista e torres", 15, 36, 18), ("Naceles", 37, 53, 38)],
          manual=["Cada torre tem escada interna até a nacele. As pás são cenário e não giram.",
                  "As mesas solares funcionam depois de ligadas a cabo. A subestação está sem fiação: use bobina de alta e média tensão.",

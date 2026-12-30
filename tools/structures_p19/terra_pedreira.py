@@ -68,7 +68,7 @@ def belt(c, a, b, legs=5, ground_at=None, roof=False):
 @natural("p19_industry_quarry", title="Pedreira escalonada", category="mineracao", function="Extração de pedra com britagem e pilhas de agregado", era=3, organization="Ascension Industries",
          biomes=["minecraft:stony_peaks", "minecraft:windswept_hills", "minecraft:windswept_gravelly_hills", "minecraft:savanna_plateau", "minecraft:plains",
                  "biomesoplenty:rocky_shrubland", "biomesoplenty:highland", "regions_unexplored:rocky_meadow"],
-         placement=place("land", 18, 64, 1, 64), loot=LOOT, validation="pendente",
+         placement=place("land", 18, 64, 1, 64), loot=LOOT, validation="visual",
          floors=[("Fundo da cava", 2, 7, 5), ("Segunda bancada", 8, 12, 10), ("Primeira bancada", 13, 17, 15), ("Pátio, britagem e escritório", 18, 23, 20), ("Peneiras e correias altas", 24, 39, 26)],
          manual=["A estrada desce as três bancadas por rampas de meio bloco. O fundo tem um poço de água: leve bomba para drenar.",
                  "Rodas de britagem, prensa e peneira são reais, sem rotação. As correias estão paradas e vazias.",

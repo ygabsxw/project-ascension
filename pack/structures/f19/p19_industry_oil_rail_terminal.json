@@ -63,7 +63,7 @@
     "A mesa de bombas segue a ordem coluna, tanque, bomba, coletor e braço."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Pátio, oficina e bombas",

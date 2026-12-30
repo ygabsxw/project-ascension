@@ -22,7 +22,7 @@ LOOT = {
                  "O posto fica no flutuante do norte. A tubulação sob o píer é cenário: para usar as bombas, ligue-as você mesmo ao tanque em terra.",
                  "Na oficina há um veleiro sem mastro no berço, na cabeceira da rampa."],
          recovery="Leve tanques, bombas mecânicas, polia de mangueira, fogão, geladeira e computador do clube.",
-         floors=[("Clube e píeres", 8, 13, 11)], placement=place("coast", G, 56, 3, 44), loot=LOOT)
+         floors=[("Clube e píeres", 8, 13, 11)], placement=place("coast", G, 56, 3, 44), loot=LOOT, validation="visual")
 def marina():
     """Clube em L com torre listrada em terra; espinha de píer com dedos e barcos sobre a água."""
     rng, g = random.Random(301), G
@@ -134,6 +134,14 @@ def club(c, y, rng):
     k.put(c, 34, y, 47, "minecraft:cartography_table")
     k.put(c, 35, y, 47, S("minecraft:spruce_slab", type="top", waterlogged=False))
     k.put(c, 35, y + 1, 47, S("supplementaries:globe", facing="north"))
+    for x, z in ((27, 47), (38, 46), (37, 51)):  # mesas do salão
+        k.put(c, x, y, z, S("refurbished_furniture:spruce_table", north=False, south=False, east=False, west=False))
+        k.put(c, x, y + 1, z, S("minecraft:candle", candles=2, lit=False, waterlogged=False))
+        for d in ("east", "west", "north"):
+            k.put(c, x + VEC[d][0], y, z + VEC[d][-1], S("refurbished_furniture:spruce_chair", facing=OPP[d], tucked=False))
+    for x in range(30, 34):  # tapete do estar
+        for z in (48, 49):
+            k.put(c, x - 2, y, z, "minecraft:white_carpet" if (x + z) % 2 else "minecraft:light_blue_carpet", keep=True)
     for x in (30, 36, 42):
         k.put(c, x, y + 3, 48, k.lantern(True))
     eq(c, 25, y, 45, "computercraft:computer_normal", facing="east")
