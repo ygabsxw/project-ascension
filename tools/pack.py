@@ -296,7 +296,8 @@ def inspect_instance(lock, side, prepare, profile, versioned=False):
             with destination.open("xb") as stream:
                 stream.write(source.read_bytes())
         require(destination.is_file(), f"Arquivo ausente: {destination}")
-        if rel.parts[0] in ("kubejs", "schematics"):
+        # O KubeJS completa os arquivos de kubejs/config ao abrir o jogo; o texto muda, a escolha do pack fica.
+        if rel.parts[0] in ("kubejs", "schematics") and rel.parts[:2] != ("kubejs", "config"):
             require(destination.read_bytes() == source.read_bytes(), f"Arquivo desatualizado: {rel}")
     if side == "server":
         installer = lock["platform"]["installer"]

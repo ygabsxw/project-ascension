@@ -1,5 +1,12 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Servidor web do KubeJS desligado
+
+`pack/kubejs/config/web_server.json` traz `"enabled": false`. O KubeJS abre no cliente um servidor web local para quem edita o pack. Nesta versão ele aceita conexões em laço, sem pausa. Na abertura da madrugada, a thread dele usou 96% de um núcleo. É um defeito aberto do mod ([#1132](https://github.com/kube-mods/kubejs/issues/1132)).
+
+- **Quem usa:** nenhum dos outros 368 mods do cliente `core` cita as classes desse servidor, e nenhum script, quest ou documento do pack usa o endereço dele.
+- **Conferência:** `tests/release.py` exige a opção nos dois pacotes. `tools/pack.py verify` só confere se os arquivos de `kubejs/config` existem, porque o KubeJS os completa ao abrir.
+
 ## 30/12/2026 — Every Compat sem Chipped, Rechiseled, Handcrafted e Another Furniture
 
 Decisão do Cauê, para o jogo abrir mais rápido e usar menos memória. O Every Compat cria peças desses quatro mods nas madeiras e folhas dos outros mods. Agora esses quatro módulos ficam desligados em `pack/config/everycomp-hazardous.toml`. Nenhum mod saiu, e as peças originais continuam.

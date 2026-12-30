@@ -62,6 +62,7 @@ def check_profiles():
                 assert (prefix + "config/ssrd-common.toml" in bundle.namelist()) == (profile != "fallback")
                 cfg = tomllib.loads(bundle.read(prefix + "config/everycomp-hazardous.toml").decode())
                 assert {"another_furniture", "chipped", "handcrafted", "rechiseled"} <= set(cfg["module"]["blacklist"])
+                assert json.loads(bundle.read(prefix + "kubejs/config/web_server.json"))["enabled"] is False
             props = dict(line.split("=", 1) for line in server.read("server.properties").decode().splitlines())
             assert props["online-mode"] == props["white-list"] == props["enforce-whitelist"] == "true"
             assert props["server-ip"] == "127.0.0.1" and props["pvp"] == "false"

@@ -39,15 +39,15 @@ O ModernFix carrega modelos sob demanda. O Every Compat guarda os recursos gerad
 
 **Não atualize mundo com monotrilhos (monobogeys) do Steam 'n' Rails anteriores ao Create 0.5.1. Eles seriam destruídos.** O pack usa `disableDatafixer = true` em `config/railways-common.toml`, e o próprio mod faz esse aviso. Mantenha esse mundo na instalação em que ele já funciona.
 
+**Variantes de madeira que deixaram de existir.** O Every Compat não cria mais peças do Chipped, Rechiseled, Handcrafted e Another Furniture nas madeiras de outros mods. As que já estiverem no mundo, em baús ou no inventário somem quando a versão nova abrir o mundo. O que estiver guardado dentro de um móvel desses se perde junto. Os quatro mods e as peças originais continuam.
+
+Antes de atualizar, abra o mundo na versão antiga, esvazie esses móveis e troque as peças. O ID delas começa com `everycomp:af/`, `everycomp:ch/`, `everycomp:hc/` ou `everycomp:rcd/`. Para ver o ID na dica do item, use F3+H.
+
 Em servidor dedicado, siga a seção de backup do [manual do servidor](SERVIDOR.md).
 
 ## Servidor e recuperação
 
 Extraia `dist/project-ascension-0.9.0-core-server.zip` em uma pasta nova e rode `python3 tools/install_server.py` dentro dela. Consulte o [manual do servidor](SERVIDOR.md) para Java, EULA, whitelist, rede privada e backup.
-
-**Variantes de madeira que deixaram de existir.** O Every Compat não cria mais peças do Chipped, Rechiseled, Handcrafted e Another Furniture nas madeiras de outros mods. As que já estiverem no mundo, em baús ou no inventário somem quando a versão nova abrir o mundo. O que estiver guardado dentro de um móvel desses se perde junto. Os quatro mods e as peças originais continuam.
-
-Antes de atualizar, abra o mundo na versão antiga, esvazie esses móveis e troque as peças. O ID delas começa com `everycomp:af/`, `everycomp:ch/`, `everycomp:hc/` ou `everycomp:rcd/`. Para ver o ID na dica do item, use F3+H.
 
 [Versões e limites de QA](docs/phase8-qa.md) · [Histórico](CHANGELOG.md)
 
