@@ -1,0 +1,53 @@
+{
+  "id": "p19_small_downed_aircraft_c",
+  "title": "Planador preso nas árvores",
+  "kind": "piece",
+  "category": "aviação",
+  "function": "Planador pousado sobre copas de abeto, com escada até o chão",
+  "organization": "Aether Institute",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:hand_crank",
+    "simulated:altitude_sensor",
+    "simulated:rope_winch",
+    "simulated:steering_wheel"
+  ],
+  "decoration": [
+    "simulated:white_symmetric_sail",
+    "regions_unexplored:white_painted_planks",
+    "simulated:red_symmetric_sail",
+    "regions_unexplored:white_painted_slab",
+    "regions_unexplored:red_painted_planks",
+    "create:red_seat",
+    "regions_unexplored:white_painted_stairs"
+  ],
+  "recoverable": [
+    "create:hand_crank",
+    "simulated:altitude_sensor",
+    "simulated:rope_winch",
+    "simulated:steering_wheel"
+  ],
+  "recovery": "Motor e instrumentos saem com picareta ou Wrench, vazios. O resto é madeira, vela e lona comum.",
+  "manual": [
+    "A tripulação saiu a pé e levou o que podia: não há ninguém no local.",
+    "A escada do tronco leva à cabine. O piloto desceu por ela e deixou a mochila junto ao pé da árvore."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Chão da mata",
+      1,
+      5,
+      4
+    ],
+    [
+      "Planador",
+      7,
+      11,
+      10
+    ]
+  ]
+}

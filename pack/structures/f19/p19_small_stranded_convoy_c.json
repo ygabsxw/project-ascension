@@ -1,0 +1,57 @@
+{
+  "id": "p19_small_stranded_convoy_c",
+  "title": "Carreta-tanque tombada",
+  "kind": "piece",
+  "category": "transporte",
+  "function": "Tanque de água deitado, usado como abrigo, e cavalo mecânico em L",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever",
+    "simulated:yellow_portable_engine"
+  ],
+  "decoration": [
+    "regions_unexplored:white_painted_planks",
+    "create:industrial_iron_block",
+    "regions_unexplored:black_painted_planks",
+    "regions_unexplored:yellow_painted_planks",
+    "regions_unexplored:yellow_painted_slab",
+    "regions_unexplored:light_blue_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:black_painted_slab",
+    "create:andesite_casing",
+    "create:andesite_ladder",
+    "createdeco:zinc_door",
+    "create:andesite_bars",
+    "bellsandwhistles:headlight",
+    "create:black_seat"
+  ],
+  "recoverable": [
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever",
+    "simulated:yellow_portable_engine"
+  ],
+  "recovery": "Motor, volante e peças de oficina saem com picareta ou Wrench, vazios. Carroceria é de tábua pintada.",
+  "manual": [
+    "O comboio parou por falta de combustível e a equipe seguiu em outro carro. Não há ninguém no local.",
+    "Os motores são reais e estão frios e vazios. Os pneus pretos são moldes de madeira.",
+    "O tanque levava água e está seco. A boca traseira aberta dá acesso ao abrigo com o baú."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Tanque e pátio",
+      1,
+      6,
+      4
+    ]
+  ]
+}
