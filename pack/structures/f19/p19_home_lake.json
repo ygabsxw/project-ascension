@@ -1,0 +1,61 @@
+{
+  "id": "p19_home_lake",
+  "title": "Palafita do lago",
+  "kind": "schematic",
+  "category": "habitação",
+  "function": "Moradia e base de pesca para três pessoas, sobre estacas, com cais para barco",
+  "organization": "Abyssal Research",
+  "era": 2,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [],
+  "decoration": [
+    "beachparty:thatch",
+    "mcwfurnitures:jungle_bookshelf",
+    "refurbished_furniture:jungle_chair",
+    "another_furniture:green_sofa",
+    "mcwfurnitures:jungle_wardrobe",
+    "another_furniture:white_sofa",
+    "refurbished_furniture:jungle_table",
+    "handcrafted:jungle_nightstand",
+    "mcwfurnitures:jungle_modern_desk",
+    "refurbished_furniture:jungle_kitchen_drawer",
+    "refurbished_furniture:white_bath",
+    "mcwfurnitures:jungle_coffee_table",
+    "refurbished_furniture:jungle_kitchen_sink",
+    "refurbished_furniture:light_freezer"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Esvaziar baús, geladeira e armários antes de desmontar.",
+  "manual": [
+    "Insumos principais: bambu, selva, mangue e palha do Beach Party. Lista exata na mesa do Schematicannon.",
+    "Implantação: a passarela norte encosta na margem com o piso em y=7. A lâmina d'água fica entre y=2 e y=3, logo abaixo do cais em y=4. As estacas vão até y=0: prolongar com tronco se o lago for fundo.",
+    "Impressão: usar o modo que não substitui água por ar. A planta não traz água.",
+    "Circulação: passarela, varanda central, cabana grande com sala e cozinha, cabana de dormir a leste e banho a oeste. Escada de três degraus desce ao cais.",
+    "Mezanino: a escada de mão junto à parede leva à cama de hóspede, sob o cone.",
+    "Segurança: a palha queima. O fogo central vem apagado e fica sobre pedra. Acender só com a base de pedra completa.",
+    "Limitações: barco, rede e vara de pesca não vêm na planta. Pôr o barco ao lado do cais, em água de um bloco ou mais."
+  ],
+  "compatibility": "Core · moradia sem energia obrigatória · montagem no servidor pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cais",
+      4,
+      7,
+      5
+    ],
+    [
+      "Cabanas e varanda",
+      7,
+      11,
+      9
+    ],
+    [
+      "Mezanino",
+      12,
+      16,
+      14
+    ]
+  ]
+}

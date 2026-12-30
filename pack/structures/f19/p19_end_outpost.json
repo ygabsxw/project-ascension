@@ -1,0 +1,81 @@
+{
+  "id": "p19_end_outpost",
+  "title": "Posto Avançado Haste Pálida",
+  "kind": "natural",
+  "category": "exploração",
+  "function": "Observação do vazio e coleta de amostras",
+  "organization": "Aether Institute",
+  "era": 8,
+  "dimension": "minecraft:the_end",
+  "biomes": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands",
+    "minecraft:end_barrens"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "another_furniture:magenta_sofa",
+    "immersiveengineering:sheetmetal_steel",
+    "simplylight:illuminant_panel",
+    "refurbished_furniture:birch_chair",
+    "candlelight:quartz_counter",
+    "mcwfurnitures:birch_modern_desk",
+    "supplementaries:globe"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Computadores, painéis solares e capacitor saem com picareta.",
+  "manual": [
+    "A escada da haste para em cada cápsula. O vão é aberto: use o guarda-corpo.",
+    "Não há camas: elas explodem no End.",
+    "As velas são painéis de cena; os painéis solares reais ficam no convés mais alto."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pés da haste e depósito",
+      7,
+      13,
+      9
+    ],
+    [
+      "Cápsula de estar",
+      15,
+      20,
+      17
+    ],
+    [
+      "Cápsula de laboratório",
+      23,
+      28,
+      25
+    ],
+    [
+      "Cápsula de observação",
+      31,
+      36,
+      33
+    ],
+    [
+      "Convés das velas",
+      39,
+      53,
+      40
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 7,
+    "spacing": 72,
+    "depth": 1,
+    "radius": 44
+  }
+}

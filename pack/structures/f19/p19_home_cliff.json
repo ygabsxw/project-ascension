@@ -1,0 +1,55 @@
+{
+  "id": "p19_home_cliff",
+  "title": "Casa em balanço na encosta",
+  "kind": "schematic",
+  "category": "habitação",
+  "function": "Moradia para duas pessoas com sala e piscina suspensas sobre o vale",
+  "organization": "Nexus Technologies",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "refurbished_furniture:spruce_chair",
+    "mcwfurnitures:spruce_bookshelf",
+    "another_furniture:dark_oak_shelf",
+    "mcwfurnitures:dark_oak_wardrobe",
+    "refurbished_furniture:spruce_table",
+    "another_furniture:white_lamp",
+    "createdeco:zinc_door",
+    "handcrafted:dark_oak_nightstand",
+    "mcwfurnitures:spruce_modern_desk",
+    "mcwfurnitures:spruce_wardrobe",
+    "another_furniture:brown_sofa",
+    "another_furniture:gray_sofa",
+    "another_furniture:light_gray_sofa"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Esvaziar baús, geladeira e armários antes de desmontar.",
+  "manual": [
+    "Insumos principais: concreto branco, chapa de aço do Immersive Engineering, carvalho-escuro, abeto, vidro. Lista exata na mesa do Schematicannon.",
+    "Implantação: a entrada fica ao norte, no topo da encosta. O vale fica ao sul e precisa de 12 blocos de queda. A planta já traz a cunha de rocha: imprimir sem substituir ar para casar com o relevo.",
+    "Circulação: porta dupla, hall, sala aberta e terraço. A escada ao lado da sala desce para os dois quartos, o banheiro e a adega.",
+    "Estrutura: as mãos-francesas de aço saem da rocha e apoiam os dois volumes. É desenho estático: no jogo os blocos não caem.",
+    "Água: a piscina leva doze blocos-fonte, já na planta. Se o Schematicannon não puser água, encher com balde depois das bordas.",
+    "Segurança: o guarda-corpo tem um bloco. Não retirar as barras em volta do vão da escada.",
+    "Limitações: a lareira vem apagada, e geladeira, fogão e computador são mobília sem energia."
+  ],
+  "compatibility": "Core · moradia sem energia obrigatória · montagem no servidor pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Quartos na rocha",
+      7,
+      11,
+      10
+    ],
+    [
+      "Sala, cozinha e terraço",
+      12,
+      18,
+      14
+    ]
+  ]
+}

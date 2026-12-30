@@ -1,0 +1,79 @@
+{
+  "id": "p19_desert_oasis",
+  "title": "Oásis de Pesquisa Hídrica",
+  "kind": "natural",
+  "category": "ciência",
+  "function": "Estudo de aquífero, jardim e parada de caravana",
+  "organization": "Genesis Corporation",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:desert",
+    "biomesoplenty:dryland",
+    "biomesoplenty:lush_desert",
+    "regions_unexplored:joshua_desert"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "extended_industrialization:lv_solar_panel"
+  ],
+  "decoration": [
+    "regions_unexplored:palm_leaves",
+    "mcwlights:classic_street_lamp",
+    "mcwfurnitures:acacia_wardrobe",
+    "simplylight:illuminant_panel",
+    "immersiveengineering:sheetmetal_steel",
+    "create:fluid_pipe",
+    "refurbished_furniture:acacia_chair",
+    "refurbished_furniture:spruce_kitchen_cabinetry",
+    "refurbished_furniture:spruce_kitchen_drawer",
+    "cluttered:book_open",
+    "refurbished_furniture:acacia_cutting_board",
+    "refurbished_furniture:acacia_table",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "extended_industrialization:lv_solar_panel"
+  ],
+  "recovery": "Bomba, tanques, computadores e painéis solares saem com picareta. As plantas rendem mudas.",
+  "manual": [
+    "A torre de vento leva ar à cisterna: é o jeito antigo de esfriar a água, sem energia.",
+    "O canal raso leva a água da cisterna à lagoa.",
+    "Bomba, tanque e painéis esperam ligação do jogador."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Jardim, laboratório e alojamento",
+      5,
+      10,
+      7
+    ],
+    [
+      "Terraços e domos",
+      11,
+      17,
+      13
+    ],
+    [
+      "Boca da torre de vento",
+      18,
+      29,
+      21
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 5,
+    "spacing": 56,
+    "depth": 1,
+    "radius": 52
+  }
+}
