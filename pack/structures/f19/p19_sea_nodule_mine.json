@@ -1,0 +1,92 @@
+{
+  "id": "p19_sea_nodule_mine",
+  "title": "Mina de nódulos",
+  "kind": "natural",
+  "category": "indústria",
+  "function": "coleta e içamento de nódulos polimetálicos",
+  "organization": "Abyssal Research",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:deep_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "hybrid_aquatic:trench",
+    "hybrid_aquatic:cold_trench",
+    "hybrid_aquatic:lukewarm_trench"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:basin",
+    "create:copper_backtank",
+    "create:depot",
+    "create:mechanical_pump",
+    "create:millstone",
+    "create_submarine:iron_pressurizer",
+    "create_submarine:oxygene_diffuser",
+    "create_submarine:sonar",
+    "create_submarine:water_thruster",
+    "createaddition:electric_motor",
+    "pneumaticcraft:air_compressor"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_colored_orange",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "factory_blocks:grate",
+    "factory_blocks:rust_plates",
+    "immersiveengineering:steel_scaffolding_standard",
+    "factory_blocks:large_pipes",
+    "createdeco:industrial_iron_catwalk_railing",
+    "create:industrial_iron_block",
+    "immersiveengineering:concrete_tile",
+    "immersiveengineering:deepslate_ore_nickel",
+    "mcwdoors:metal_reinforced_door",
+    "factory_blocks:pgcircuit",
+    "mcwfurnitures:dark_oak_wardrobe"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:basin",
+    "create:copper_backtank",
+    "create:depot",
+    "create:mechanical_pump",
+    "create:millstone",
+    "create_submarine:iron_pressurizer",
+    "create_submarine:oxygene_diffuser",
+    "create_submarine:sonar",
+    "create_submarine:water_thruster",
+    "createaddition:electric_motor",
+    "pneumaticcraft:air_compressor"
+  ],
+  "recovery": "Leve bombas, compressor, difusor, computador e sonar com chave ou picareta de ferro. O silo guarda minério de níquel no meio dos nódulos.",
+  "manual": [
+    "Entre por baixo da esfera maior, pelo poço sob as pernas. As três esferas são secas e ligadas por túneis.",
+    "O fluxo vai do coletor à tremonha pela mangueira, sobe pelo elevador de canecas até o silo e segue para o tubo de içamento.",
+    "Coletor, elevador e bombas são cenário parado. Para produzir, monte sua própria linha no lugar deles.",
+    "Não quebre vidro nem chapa das esferas: a água entra."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Poço e vestiário",
+      11,
+      15,
+      14
+    ],
+    [
+      "Controle",
+      16,
+      21,
+      18
+    ]
+  ],
+  "placement": {
+    "mode": "seabed",
+    "ground": 4,
+    "spacing": 56,
+    "depth": 2,
+    "radius": 92
+  }
+}

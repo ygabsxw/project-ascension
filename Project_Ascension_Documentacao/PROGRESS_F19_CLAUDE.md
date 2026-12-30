@@ -62,6 +62,7 @@ Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) fora
 | 5 | `p19_vehicle_cargo_plane` (Cargueiro quadrimotor, era 7); `p19_vehicle_heavy_helicopter` (Helicóptero pesado, era 7); `p19_plan_wind_farm` (Parque eólico de três torres, era 4); `p19_plan_nuclear_island` (Ilha nuclear, era 8) | check sem erro, registro real, foto revista | aeronaves e energia |
 | 6 | `p19_directorate_site_zero` (Sítio Zero, era 9); `p19_polar_seed_vault` (Silo polar de sementes, era 5) | check sem erro, registro real, foto revista | Sítio Zero e cofre polar |
 | 7 | `p19_aether_rift_observatory` (Observatório Arcano da Fenda, era 5); `p19_vehicle_fishing_trawler` (Traineira de pesca, era 4); `p19_vehicle_research_ship` (Navio de pesquisa oceânica, era 6); `p19_vehicle_sailboat` (Veleiro de cruzeiro, era 2) | check sem erro, registro real, foto revista | Observatório Arcano e barcos |
+| 8 | `p19_aether_sky_observatory` (Observatório das Ilhas, era 5); `p19_end_containment` (Santuário do Anel Aberto, era 8); `p19_nether_geothermal` (Posto geotérmico Fornalha Baixa, era 4); `p19_genesis_coast_labs` (Laboratórios costeiros Genesis, era 6); `p19_sea_nodule_mine` (Mina de nódulos, era 5) | check sem erro, registro real, foto revista | Nether, End, céu do Aether, nódulos e biologia marinha |
 
 ## Pendente em jogo
 
