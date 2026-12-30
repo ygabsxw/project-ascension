@@ -214,7 +214,7 @@
 				"Darkstone Pedestals em volta seguram os itens do ritual. Arcane Crystal Obelisks nos mesmos lugares geram Aureal sozinhos."
 				"A animação do Ponder mostra a planta completa. Deixe a área acima livre antes de transformar."
 			]
-			icon: { id: "forbidden_arcanus:hephaestus_forge" }
+			icon: { id: "forbidden_arcanus:hephaestus_forge_tier_1" }
 			id: "2F49678D4297D266"
 			optional: true
 			rewards: [
