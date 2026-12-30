@@ -4159,9 +4159,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 35956,
+      "blocks_non_air": 54657,
       "biomes": [
         "ad_astra:lunar_wastelands"
       ],
@@ -4171,71 +4171,103 @@
       "separation": 16,
       "loot_table": "ascension:chests/p12_lunar_colony",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:lunar_mining_colony_a",
+          "location": "ascension:lunar_mining_colony_f19a",
           "pool": "ascension:lunar_mining_colony",
           "weight": 3,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 12488,
-          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt"
+          "blocks_non_air": 19923,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19a.nbt"
         },
         {
-          "location": "ascension:lunar_mining_colony_b",
+          "location": "ascension:lunar_mining_colony_f19b",
           "pool": "ascension:lunar_mining_colony",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 12448,
-          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_b.nbt"
+          "blocks_non_air": 17495,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19b.nbt"
         },
         {
-          "location": "ascension:lunar_mining_colony_c",
+          "location": "ascension:lunar_mining_colony_f19c",
           "pool": "ascension:lunar_mining_colony",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 11020,
-          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
+          "blocks_non_air": 17239,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19c.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt",
+        "pack/kubejs/data/ascension/structure/lunar_mining_colony_b.nbt",
+        "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
-        "ad_astra:compressor",
-        "ad_astra:cryo_freezer",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
-        "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
+        "ad_astra:etrionic_blast_furnace",
         "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
+        "ad_astra:moon_cobblestone",
+        "ad_astra:moon_desh_ore",
+        "ad_astra:moon_ice_shard_ore",
+        "ad_astra:moon_sand",
+        "ad_astra:moon_stone",
+        "ad_astra:moon_stone_brick_slab",
+        "ad_astra:moon_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
-        "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
+        "ad_astra:polished_moon_stone",
+        "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_plating_slab",
+        "ad_astra:steel_plating_stairs",
+        "advancedperipherals:environment_detector",
+        "advancedperipherals:geo_scanner",
+        "computercraft:computer_advanced",
+        "computercraft:computer_normal",
+        "computercraft:monitor_advanced",
         "computercraft:monitor_normal",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:blastbrick",
+        "immersiveengineering:blastbrick_reinforced",
+        "immersiveengineering:capacitor_hv",
+        "immersiveengineering:capacitor_mv",
+        "immersiveengineering:concrete_leaded",
+        "immersiveengineering:furnace_heater",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
-        "immersiveengineering:wooden_barrel",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:stairs_steel_scaffolding_standard",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
         "mekanism:basic_chemical_tank",
         "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
         "mekanism:crusher",
+        "mekanism:electric_pump",
+        "mekanism:electrolytic_separator",
+        "mekanism:energized_smelter",
         "mekanism:enrichment_chamber",
-        "modern_industrialization:bronze_macerator"
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:accumulator",
+        "tfmg:electric_motor",
+        "tfmg:generator",
+        "tfmg:yellow_concrete_slab",
+        "tfmg:yellow_concrete_stairs"
       ],
       "license": "CC0-1.0"
     },

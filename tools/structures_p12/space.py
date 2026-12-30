@@ -330,10 +330,11 @@ ESPACO_SPECS: list[dict] = [
         "loot_table": "ascension:chests/p12_lunar_colony",
         "additional_loot_tables": [],
         "elements": [
-            ("lunar_mining_colony_a", 3, lambda: surface("lunar",0)),
-            ("lunar_mining_colony_b", 2, lambda: surface("lunar",1)),
-            ("lunar_mining_colony_c", 2, lambda: surface("lunar",2)),
+            ("lunar_mining_colony_f19a", 3, base("lunar_mining_colony_f19a")),
+            ("lunar_mining_colony_f19b", 2, base("lunar_mining_colony_f19b")),
+            ("lunar_mining_colony_f19c", 2, base("lunar_mining_colony_f19c")),
         ],
+        "legacy": ["lunar_mining_colony_a", "lunar_mining_colony_b", "lunar_mining_colony_c"],
     },
     {
         "id": "venus_atmospheric_lab",
