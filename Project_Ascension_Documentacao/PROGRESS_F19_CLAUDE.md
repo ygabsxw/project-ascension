@@ -59,10 +59,10 @@ Branch `bases-espaciais`, a partir de bb4c325. Mesmos IDs, conjuntos, salts, esp
 - Para corrigir: edite o módulo, rode `python tools/structures_p19/bases.py <nome> --shots`, depois `python tools/generate_structures.py --only <id>` e `python tools/structures_p19/bases.py <nome> --pack`.
 - Avisos aceitos: topos sem acesso a pé na roda e no pórtico da Lua e em copas de árvore de Marte (a).
 
-| Conferência (30/12, 14:20 a 14:50) | Resultado |
+| Conferência (30/12, refeita à tarde após a revisão) | Resultado |
 |---|---|
-| `bases.py --pack` | 13 de 13, 0 erro |
-| `check.py` | 196 de 196, 0 erro |
+| `bases.py --pack` | 13 de 13 com a lista de portas; sem ela, 4 de 32 baús acessíveis |
+| `check.py` | 196 de 196 com a lista de portas |
 | `real.py` (inclui os 13 `_f19`) | 209 modelos, 0 divergência |
 | `catalog.py` e `spacing.py` | aceitos, 621 registros sem mudança |
 | `audit_structures.py` completo (4 partes) | 0 erro |
@@ -71,6 +71,22 @@ Branch `bases-espaciais`, a partir de bb4c325. Mesmos IDs, conjuntos, salts, esp
 
 - `block_states.py` ganhou `SERVER_PROPS`: propriedades que o registro exportado do servidor tem e os JARs omitem. Só vale para os blocos listados.
 - `generate_structures.py` completo leva uns 7 minutos e deixa o espaçamento de construções da Terra num estado intermediário. Rode `python tools/f19/spacing.py --write` em seguida; com isso a árvore volta idêntica à gravada. Com `--only <id>` isso não acontece.
+
+### Correções após a revisão (30/12, tarde)
+
+- **Cargueiro:** os contêineres eram 3.109 `create:item_vault`. Agora são cascas ocas de `dndecor:<cor>_sheet_metal`, bloco estático, com 20 cofres no total (o modelo antigo tinha 570). As outras 12 bases novas não têm cofre. Silhueta igual.
+- **Portas de ferro:** `mcwdoors:metal_*`, `minecraft:iron_door` e `jurassicreborn:security_door` não abrem na mão. `structures_p12/portas.py` trata porta de ferro fechada e sem acionador como parede. A exceção é o ID que estiver em `pack/kubejs/config/ascension_portas.json`, lista que o script de KubeJS também lê. O dono do arquivo é o Dev Minecraft. `ASCENSION_PORTAS=<caminho>` testa outra lista. **Sem esse arquivo, `bases.py --pack` e `check.py` reprovam de propósito.** Nenhuma porta foi trocada.
+- **`real.py`:** divergência agora devolve código 1, e o registro anterior à poda é recusado. `--registro PASTA` lê os `f19_*.json` de outra pasta. Referência atual: 56.124 blocos.
+- **`structures_p12/percurso.py`:** percurso mais rígido até os baús (linha de visão, queda máxima de 12, terreno fora do molde, peças montadas em três sementes). `python tools/structures_p12/percurso.py [filtro]`; sem filtro, uns 10 minutos.
+
+Percurso rígido nas 13 bases e nas 74 `p19_` naturais, sem a lista: 314 baús, 111 fechados só por porta de ferro e 10 por outro motivo. Nas 13 bases, nenhum por outro motivo.
+
+Baús sem rota por motivo que não é porta, já presentes na main e **ainda não corrigidos**:
+
+| Construção | Baús (peça e posição no molde) | Causa |
+|---|---|---|
+| `p19_directorate_site_zero` | `site_zero` (21,4,12); `council` (2,3,6) (2,3,14) (2,3,22) (2,3,30) (39,3,4) (49,3,15) (49,3,27); `containment` (26,10,25) | O entulho da metade de trás enche o topo do poço da escada (x 13–14, z 16–17, y ≥ 29). Em `terra_directorate.py`, o laço usa `keep=True`, que também preenche ar. Todo o subsolo fica fechado até o jogador cavar |
+| `p19_city_steel_mill` | (59,7,44) | A escada passa rente à porta do vestiário e deixa 1 bloco de altura livre |
 
 ## Base comum
 
