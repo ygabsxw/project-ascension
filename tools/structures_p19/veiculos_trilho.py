@@ -202,7 +202,7 @@ def diesel_locomotive():
     return v
 
 
-@vehicle("p19_vehicle_passenger_car", title="Carro de passageiros", category="ferrovia", era=4,
+@vehicle("p19_vehicle_passenger_car", validation="visual", title="Carro de passageiros", category="ferrovia", era=4,
          function="Viagem diurna para dezesseis passageiros com varandas nas pontas")
 def passenger_car():
     v = base(2, 25, (6, 21))
@@ -254,7 +254,7 @@ def passenger_car():
     return v
 
 
-@vehicle("p19_vehicle_tank_wagon", title="Vagão-tanque", category="ferrovia", era=5, organization="Helios Energy",
+@vehicle("p19_vehicle_tank_wagon", validation="visual", title="Vagão-tanque", category="ferrovia", era=5, organization="Helios Energy",
          function="Transporte de combustível e água entre terminais")
 def tank_wagon():
     v = base(2, 21, (5, 18))

@@ -1,0 +1,77 @@
+{
+  "id": "p19_plan_hydro_turbine",
+  "title": "Hidrelétrica em arco",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Barragem em arco com três condutos, casa de força do Create, vertedouro e galeria de inspeção",
+  "organization": "Helios Energy",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:rotation_speed_controller",
+    "create:water_wheel",
+    "createaddition:alternator",
+    "createaddition:modular_accumulator",
+    "energymeter:meter",
+    "energymeter:monitor",
+    "mekanism:advanced_energy_cube"
+  ],
+  "decoration": [
+    "tfmg:light_gray_concrete",
+    "tfmg:gray_concrete",
+    "tfmg:cyan_concrete",
+    "tfmg:white_concrete",
+    "tfmg:cyan_concrete_slab",
+    "tfmg:concrete",
+    "tfmg:orange_concrete",
+    "tfmg:orange_concrete_slab",
+    "create:metal_girder",
+    "create:industrial_iron_block",
+    "tfmg:light_gray_concrete_slab",
+    "mekanism:basic_universal_cable",
+    "createdeco:industrial_iron_catwalk",
+    "tfmg:steel_ladder"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 61×29×42. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Encaixar em vale de 60 blocos, com as ombreiras enterradas na rocha. O reservatório fica ao sul e o rio sai ao norte. A crista está 22 blocos acima da base.",
+    "Insumos · Água corrente. A impressora não coloca água: encher à mão a linha de fontes no alto de cada fossa. Lubrificação e combustível não são usados.",
+    "Conexões · Conduto, fossa, três rodas por eixo, caixa de engrenagem, eixo vertical, rotation_speed_controller, engrenagem grande, alternador e cabo sob o piso até o cubo e o pátio leste.",
+    "Partida · 1) Secar as fossas e conferir se as rodas giram livres. 2) Pôr três baldes de água sob a boca de cada conduto. 3) Conferir o sentido e a tensão no Goggles. 4) Ajustar o rotation_speed_controller até a rotação mínima do alternador. 5) Ligar o cubo à rede.",
+    "Controle · Sala envidraçada a leste do salão, com medidor. Computador sem programa. Para parar uma unidade, tirar a água da fossa.",
+    "Segurança · A barragem impressa é estrutura estática e a água do Minecraft não empurra o muro. Fechar as três comportas laranja antes de esvaziar o vertedouro.",
+    "Manutenção · Galeria de inspeção iluminada dentro da barragem, na cota do salão. Vigas do teto servem de ponte rolante cenográfica.",
+    "Limitações · Três rodas por eixo geram pouco stress. Trocar por large_water_wheel dobra a escala, mas exige fossa maior. Condutos, comportas e vertedouro são arquitetura.",
+    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×1, create:rotation_speed_controller ×3, create:water_wheel ×9, createaddition:alternator ×3, createaddition:modular_accumulator ×4, energymeter:meter ×1, energymeter:monitor ×1, mekanism:advanced_energy_cube ×1. Tudo vazio e desligado.",
+    "Peça manual · 28,4,15 · minecraft:water_bucket · 3 · linha de leste a oeste · fontes de água da fossa · custo a conferir no JEI",
+    "Peça manual · 38,4,15 · minecraft:water_bucket · 3 · linha de leste a oeste · fontes de água da fossa · custo a conferir no JEI",
+    "Peça manual · 48,4,15 · minecraft:water_bucket · 3 · linha de leste a oeste · fontes de água da fossa · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "visual",
+  "floors": [
+    [
+      "Fossa das rodas",
+      0,
+      4,
+      2
+    ],
+    [
+      "Salão de máquinas",
+      5,
+      13,
+      7
+    ],
+    [
+      "Crista",
+      20,
+      26,
+      23
+    ]
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "p19_vehicle_passenger_car",
+  "title": "Carro de passageiros",
+  "kind": "schematic",
+  "category": "ferrovia",
+  "function": "Viagem diurna para dezesseis passageiros com varandas nas pontas",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:contraption_controls"
+  ],
+  "decoration": [
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:red_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "create:railway_casing",
+    "create:track",
+    "create:red_seat",
+    "create:industrial_iron_block",
+    "regions_unexplored:gray_painted_stairs",
+    "railways:buffer",
+    "railways:headstock"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×11×26. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um small_bogey em cada marcador, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. Usar porta comum para passagem entre carros. Em composição, o jogador atravessa só parado.",
+    "Massa/equilíbrio · Estimativa vazia de 382 unidades de massa pelas classes do Sable, com centro perto de x 3.5, y 4.8, z 13.0, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos. Distribuir passageiros não muda o comportamento do trem.",
+    "Propulsão · Rebocado por locomotiva do Create.",
+    "Controle · Rebocado. O carro obedece aos comandos da locomotiva.",
+    "Combustível/energia · Não usa energia. Iluminação decorativa.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. ",
+    "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
+    "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
+    "Peça manual · 3,1,5 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,20 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Salão",
+      3,
+      7,
+      5
+    ]
+  ]
+}

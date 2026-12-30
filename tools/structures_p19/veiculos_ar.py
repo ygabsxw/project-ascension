@@ -65,7 +65,7 @@ def cockpit(v, y, z, seats=(-1, 1), sight="wooden"):
         v.eq(0, y, z, "simulated:throttle_lever", face="floor", facing="north")
 
 
-@vehicle("p19_vehicle_bush_plane", title="Avião de mato", category="aviação", era=4, organization="Aether Institute",
+@vehicle("p19_vehicle_bush_plane", validation="visual", title="Avião de mato", category="aviação", era=4, organization="Aether Institute",
          function="Pouso curto em clareira com quatro lugares e carga leve")
 def bush_plane():
     v, yel, wht, dark = V(14, 14, 28), painted("yellow"), painted("white"), painted("black")
@@ -115,7 +115,7 @@ def bush_plane():
     return v
 
 
-@vehicle("p19_vehicle_biplane", title="Biplano de acrobacia", category="aviação", era=3,
+@vehicle("p19_vehicle_biplane", validation="visual", title="Biplano de acrobacia", category="aviação", era=3,
          function="Treino e correio leve, com dois postos abertos em linha")
 def biplane():
     v, red, wht, dark = V(12, 14, 24), painted("red"), painted("white"), painted("black")
@@ -168,7 +168,7 @@ def biplane():
     return v
 
 
-@vehicle("p19_vehicle_seaplane", title="Hidroavião bimotor", category="aviação", era=5, organization="Abyssal Research",
+@vehicle("p19_vehicle_seaplane", validation="visual", title="Hidroavião bimotor", category="aviação", era=5, organization="Abyssal Research",
          function="Patrulha costeira e resgate com pouso na água")
 def seaplane():
     v, blue, wht, dark = V(20, 18, 38), painted("blue"), painted("white"), painted("gray")
@@ -193,14 +193,14 @@ def seaplane():
     # bolhas laterais de observação
     v.fill(3, 4, 18, 3, 5, 20, GLASS), v.fill(4, 4, 18, 4, 5, 20, "minecraft:light_blue_stained_glass")
     v.fill(4, 3, 18, 4, 3, 20, blue.sl("top")), v.fill(4, 6, 18, 4, 6, 20, wht.sl()), v.fill(3, 6, 18, 3, 6, 20, wht)
-    v.fill(3, 4, 18, 3, 5, 20, AIR), v.fill(3, 3, 18, 3, 3, 20, wht)
+    v.fill(3, 4, 18, 3, 5, 20, AIR), v.fill(3, 3, 18, 3, 3, 20, wht), v.fill(3, 3, 21, 3, 6, 21, wht), v.fill(0, 2, 19, 2, 2, 20, blue)
     v.door(3, 3, 12, "createdeco:zinc_door", "east", sym=True), v.put(3, 5, 12, wht)
     v.put(4, 2, 12, "minecraft:spruce_slab")
     # pilone e asa parassol
     v.fill(0, 7, 11, 1, 8, 15, wht), v.fill(0, 7, 10, 0, 8, 10, wht), v.put(0, 8, 16, wht.st("north", "bottom"))
     wing(v, 9, 10, 6, 17, "white", tip="blue")
     v.fill(0, 9, 11, 2, 9, 15, wht.sl())
-    strut(v, 4, 6, 3, 13)
+    strut(v, 3, 6, 3, 13)
     # motores na asa
     for z in range(8, 14):
         v.put(6, 9, z, dark), v.put(6, 10, z, dark.sl() if z in (8, 13) else dark), v.put(5, 9, z, dark), v.put(7, 9, z, dark)

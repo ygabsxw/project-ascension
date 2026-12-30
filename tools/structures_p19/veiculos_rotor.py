@@ -38,7 +38,7 @@ def skin(v, inside, hw, y1, y2, z1, z2, mat):
 HELI = ("O gyroscopic_propeller_bearing gira só o cubo e as pás. As pás são velas coladas entre si e ao cubo, nunca à fuselagem.")
 
 
-@vehicle("p19_vehicle_utility_helicopter", title="Helicóptero utilitário", category="aviação", era=5, organization="Aether Institute",
+@vehicle("p19_vehicle_utility_helicopter", validation="visual", title="Helicóptero utilitário", category="aviação", era=5, organization="Aether Institute",
          function="Resgate, ligação entre bases e carga leve com quatro lugares")
 def utility_helicopter():
     v, red, wht, dark = V(12, 16, 32), painted("red"), painted("white"), painted("gray")
@@ -158,7 +158,7 @@ def heavy_helicopter():
     return v
 
 
-@vehicle("p19_vehicle_vtol_transport", title="Transporte VTOL", category="aviação", era=8, organization="Ascension Industries",
+@vehicle("p19_vehicle_vtol_transport", validation="visual", title="Transporte VTOL", category="aviação", era=8, organization="Ascension Industries",
          function="Ligação rápida entre torres, plataformas e bases sem pista")
 def vtol_transport():
     v, wht, dark, ora = V(18, 18, 44), plastic("white"), plastic("gray"), plastic("orange")
@@ -195,7 +195,7 @@ def vtol_transport():
     v.eq(1, 6, 38, "createpropulsion:thruster", True, facing="south", multi="false"), v.fill(0, 5, 36, 1, 7, 37, dark), v.put(0, 6, 38, dark)
     for i in range(6):
         for z in range(31 + i, 37 + i // 3):
-            v.put(2 + i // 2, 8 + i, z, (ora if i == 5 else wht).full)
+            v.fill(2 + (i - 1) // 2 if i > 1 else 2, 8 + i, z, 2 + i // 2, 8 + i, z, (ora if i == 5 else wht).full)
     v.fill(2, 7, 31, 2, 7, 36, wht)
     # tanques, trem retrátil baixado e luzes
     v.fill(0, 3, 28, 2, 6, 28, wht), v.fill(0, 7, 28, 2, 7, 28, wht)
@@ -224,7 +224,7 @@ def vtol_transport():
     return v
 
 
-@vehicle("p19_vehicle_scout_airship", title="Dirigível de reconhecimento", category="aviação", era=5, organization="Aether Institute",
+@vehicle("p19_vehicle_scout_airship", validation="visual", title="Dirigível de reconhecimento", category="aviação", era=5, organization="Aether Institute",
          function="Mapeamento lento, observação e apoio a expedições")
 def scout_airship():
     v, wood_, brass, dark = V(13, 34, 60), "minecraft:dark_oak_planks", "create:brass_casing", painted("brown")
