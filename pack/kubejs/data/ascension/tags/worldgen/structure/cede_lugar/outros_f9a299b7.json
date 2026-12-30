@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:ruined_portal_nether",
+      "required": false
+    }
+  ]
+}

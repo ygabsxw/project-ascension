@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecolonies:desertoasis_colony",
+      "required": false
+    },
+    {
+      "id": "minecolonies:ship",
+      "required": false
+    }
+  ]
+}

@@ -11,5 +11,6 @@
   "terrain_adaptation": "beard_thin",
   "max_distance_from_center": 96,
   "use_expansion_hack": false,
-  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "start_jigsaw_name": "ascension:centro"
 }

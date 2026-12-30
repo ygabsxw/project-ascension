@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "botania:exploration_broken_tree",
+      "required": false
+    },
+    {
+      "id": "botania:exploration_island",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cyclops_cave",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hydra_cave",
+      "required": false
+    },
+    {
+      "id": "iceandfire:lightning_dragon_roost",
+      "required": false
+    },
+    {
+      "id": "iceandfire:pixie_village",
+      "required": false
+    },
+    {
+      "id": "iceandfire:siren_island",
+      "required": false
+    },
+    {
+      "id": "repurposed_structures:temple_taiga",
+      "required": false
+    }
+  ]
+}

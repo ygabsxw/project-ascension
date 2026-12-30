@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hybrid_aquatic:whale_fall",
+      "required": false
+    }
+  ]
+}

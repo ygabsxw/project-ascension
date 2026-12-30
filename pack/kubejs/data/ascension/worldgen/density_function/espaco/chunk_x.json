@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:add",
+  "argument1": {
+    "type": "lithostitched:floor",
+    "argument": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "lithostitched:axis",
+        "axis": "x"
+      },
+      "argument2": 0.0625
+    }
+  },
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "lithostitched:axis",
+      "axis": "x"
+    },
+    "argument2": -1.0
+  }
+}

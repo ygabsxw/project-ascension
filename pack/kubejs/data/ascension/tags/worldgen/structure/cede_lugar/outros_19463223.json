@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "friendsandfoes:illusioner_training_grounds",
+      "required": false
+    },
+    {
+      "id": "underwater_village:cold_broken_house",
+      "required": false
+    }
+  ]
+}

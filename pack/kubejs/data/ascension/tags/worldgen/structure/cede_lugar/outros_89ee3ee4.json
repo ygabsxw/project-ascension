@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bettermineshafts:mineshaft_red_desert",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ad_astra:oil_well",
+      "required": false
+    },
+    {
+      "id": "botania:exploration_lake",
+      "required": false
+    },
+    {
+      "id": "dungeons_arise:wishing_well",
+      "required": false
+    }
+  ]
+}

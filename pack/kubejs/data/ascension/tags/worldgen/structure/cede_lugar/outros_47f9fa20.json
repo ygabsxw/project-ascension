@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "irons_spellbooks:mountain_tower",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portal",
+      "required": false
+    }
+  ]
+}

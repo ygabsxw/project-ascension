@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ars_nouveau:guardian_wilden_den",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:hunter_wilden_den",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:stalker_wilden_den",
+      "required": false
+    },
+    {
+      "id": "iceandfire:gorgon_temple",
+      "required": false
+    },
+    {
+      "id": "jurassicreborn:abandoned_paddock",
+      "required": false
+    }
+  ]
+}

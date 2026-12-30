@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloomingnature:little_house",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dungeons_arise:small_blimp",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:evoker_fort",
+      "required": false
+    },
+    {
+      "id": "minecolonies:amazon_camp",
+      "required": false
+    }
+  ]
+}

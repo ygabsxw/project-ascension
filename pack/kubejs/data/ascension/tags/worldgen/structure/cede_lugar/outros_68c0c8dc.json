@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:soul_black_smith",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ancient_battleground",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "botania:exploration_ruin",
+      "required": false
+    },
+    {
+      "id": "supplementaries:road_sign",
+      "required": false
+    }
+  ]
+}

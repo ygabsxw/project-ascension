@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloomingnature:cottage",
+      "required": false
+    },
+    {
+      "id": "botania:exploration_mushroom",
+      "required": false
+    }
+  ]
+}

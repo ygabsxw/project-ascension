@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexscaves:ocean_trench",
+      "required": false
+    }
+  ]
+}

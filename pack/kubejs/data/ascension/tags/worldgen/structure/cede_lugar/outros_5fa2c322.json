@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nova_structures:shrine_combat_tier_4",
+      "required": false
+    }
+  ]
+}

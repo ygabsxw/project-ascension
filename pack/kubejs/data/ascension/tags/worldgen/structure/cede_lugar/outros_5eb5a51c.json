@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "adastraplanets:europa/alien_ruin",
+      "required": false
+    },
+    {
+      "id": "adastraplanets:europa/meteorite_crater",
+      "required": false
+    }
+  ]
+}

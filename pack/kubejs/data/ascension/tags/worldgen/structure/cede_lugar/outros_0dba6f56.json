@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "underwater_village:warm_broken_house",
+      "required": false
+    },
+    {
+      "id": "underwater_village:warm_gate",
+      "required": false
+    }
+  ]
+}

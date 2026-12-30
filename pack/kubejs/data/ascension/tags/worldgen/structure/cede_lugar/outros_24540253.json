@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nova_structures:badlands_miner_outpost",
+      "required": false
+    }
+  ]
+}
