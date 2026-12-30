@@ -4159,9 +4159,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 35956,
+      "blocks_non_air": 54657,
       "biomes": [
         "ad_astra:lunar_wastelands"
       ],
@@ -4171,71 +4171,103 @@
       "separation": 16,
       "loot_table": "ascension:chests/p12_lunar_colony",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:lunar_mining_colony_a",
+          "location": "ascension:lunar_mining_colony_f19a",
           "pool": "ascension:lunar_mining_colony",
           "weight": 3,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 12488,
-          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt"
+          "blocks_non_air": 19923,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19a.nbt"
         },
         {
-          "location": "ascension:lunar_mining_colony_b",
+          "location": "ascension:lunar_mining_colony_f19b",
           "pool": "ascension:lunar_mining_colony",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 12448,
-          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_b.nbt"
+          "blocks_non_air": 17495,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19b.nbt"
         },
         {
-          "location": "ascension:lunar_mining_colony_c",
+          "location": "ascension:lunar_mining_colony_f19c",
           "pool": "ascension:lunar_mining_colony",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 11020,
-          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
+          "blocks_non_air": 17239,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19c.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt",
+        "pack/kubejs/data/ascension/structure/lunar_mining_colony_b.nbt",
+        "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
-        "ad_astra:compressor",
-        "ad_astra:cryo_freezer",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
-        "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
+        "ad_astra:etrionic_blast_furnace",
         "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
+        "ad_astra:moon_cobblestone",
+        "ad_astra:moon_desh_ore",
+        "ad_astra:moon_ice_shard_ore",
+        "ad_astra:moon_sand",
+        "ad_astra:moon_stone",
+        "ad_astra:moon_stone_brick_slab",
+        "ad_astra:moon_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
-        "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
+        "ad_astra:polished_moon_stone",
+        "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_plating_slab",
+        "ad_astra:steel_plating_stairs",
+        "advancedperipherals:environment_detector",
+        "advancedperipherals:geo_scanner",
+        "computercraft:computer_advanced",
+        "computercraft:computer_normal",
+        "computercraft:monitor_advanced",
         "computercraft:monitor_normal",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:blastbrick",
+        "immersiveengineering:blastbrick_reinforced",
+        "immersiveengineering:capacitor_hv",
+        "immersiveengineering:capacitor_mv",
+        "immersiveengineering:concrete_leaded",
+        "immersiveengineering:furnace_heater",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
-        "immersiveengineering:wooden_barrel",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:stairs_steel_scaffolding_standard",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
         "mekanism:basic_chemical_tank",
         "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
         "mekanism:crusher",
+        "mekanism:electric_pump",
+        "mekanism:electrolytic_separator",
+        "mekanism:energized_smelter",
         "mekanism:enrichment_chamber",
-        "modern_industrialization:bronze_macerator"
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:accumulator",
+        "tfmg:electric_motor",
+        "tfmg:generator",
+        "tfmg:yellow_concrete_slab",
+        "tfmg:yellow_concrete_stairs"
       ],
       "license": "CC0-1.0"
     },
@@ -4247,9 +4279,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 21946,
+      "blocks_non_air": 33910,
       "biomes": [
         "ad_astra:venus_wastelands",
         "ad_astra:infernal_venus_barrens"
@@ -4260,61 +4292,97 @@
       "separation": 16,
       "loot_table": "ascension:chests/p12_venus_lab",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:venus_atmospheric_lab_a",
+          "location": "ascension:venus_atmospheric_lab_f19a",
           "pool": "ascension:venus_atmospheric_lab",
           "weight": 3,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 10949,
-          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt"
+          "blocks_non_air": 18187,
+          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_f19a.nbt"
         },
         {
-          "location": "ascension:venus_atmospheric_lab_b",
+          "location": "ascension:venus_atmospheric_lab_f19b",
           "pool": "ascension:venus_atmospheric_lab",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 10997,
-          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_b.nbt"
+          "blocks_non_air": 15723,
+          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_f19b.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt",
+        "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_b.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
+        "ad_astra:calorite_plating",
+        "ad_astra:calorite_plating_stairs",
+        "ad_astra:chiseled_venus_stone_bricks",
         "ad_astra:compressor",
         "ad_astra:cryo_freezer",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
         "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:polished_venus_stone",
+        "ad_astra:radio",
+        "ad_astra:small_white_industrial_lamp",
+        "ad_astra:vent",
+        "ad_astra:venus_cobblestone",
+        "ad_astra:venus_sand",
+        "ad_astra:venus_sandstone",
+        "ad_astra:venus_sandstone_bricks",
+        "ad_astra:venus_stone",
+        "ad_astra:venus_stone_brick_stairs",
+        "ad_astra:venus_stone_bricks",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
-        "computercraft:monitor_normal",
-        "immersiveengineering:sheetmetal_iron",
+        "computercraft:computer_normal",
+        "computercraft:printer",
+        "create_submarine:barometer",
+        "create_submarine:copper_pressurizer",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:capacitor_lv",
+        "immersiveengineering:capacitor_mv",
+        "immersiveengineering:crate",
+        "immersiveengineering:sheetmetal_aluminum",
         "immersiveengineering:sheetmetal_steel",
-        "industrialforegoing:fluid_extractor",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
         "mekanism:basic_chemical_tank",
-        "pneumaticcraft:air_compressor",
-        "pneumaticcraft:pressure_chamber_wall",
-        "pneumaticcraft:refinery",
-        "pneumaticcraft:refinery_output",
-        "pneumaticcraft:small_tank",
-        "pneumaticcraft:thermopneumatic_processing_plant"
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:chemical_crystallizer",
+        "mekanism:chemical_dissolution_chamber",
+        "mekanism:chemical_infuser",
+        "mekanism:chemical_oxidizer",
+        "mekanism:chemical_washer",
+        "mekanism:electric_pump",
+        "mekanism:electrolytic_separator",
+        "mekanism:rotary_condensentrator",
+        "simplylight:illuminant_light_blue_block_on",
+        "simulated:altitude_sensor",
+        "simulated:laser_sensor",
+        "simulated:navigation_table",
+        "simulated:optical_sensor",
+        "simulated:steering_wheel",
+        "simulated:throttle_lever",
+        "tfmg:brass_pipe",
+        "tfmg:electric_motor",
+        "tfmg:generator",
+        "tfmg:regular_engine",
+        "tfmg:voltmeter"
       ],
       "license": "CC0-1.0"
     },
@@ -4326,9 +4394,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 26109,
+      "blocks_non_air": 25033,
       "biomes": [
         "ad_astra:mercury_deltas"
       ],
@@ -4338,63 +4406,66 @@
       "separation": 16,
       "loot_table": "ascension:chests/p12_mercury_obs",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:mercury_solar_observatory_a",
+          "location": "ascension:mercury_solar_observatory_f19a",
           "pool": "ascension:mercury_solar_observatory",
           "weight": 3,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13034,
-          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt"
+          "blocks_non_air": 12615,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19a.nbt"
         },
         {
-          "location": "ascension:mercury_solar_observatory_b",
+          "location": "ascension:mercury_solar_observatory_f19b",
           "pool": "ascension:mercury_solar_observatory",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13075,
-          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_b.nbt"
+          "blocks_non_air": 12418,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19b.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt",
+        "pack/kubejs/data/ascension/structure/mercury_solar_observatory_b.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
-        "ad_astra:compressor",
-        "ad_astra:cryo_freezer",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
-        "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
-        "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
+        "ad_astra:mercury_cobblestone",
+        "ad_astra:mercury_globe",
+        "ad_astra:mercury_stone",
+        "ad_astra:mercury_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
+        "ad_astra:oxygen_sensor",
+        "ad_astra:polished_mercury_stone",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:solar_panel",
+        "ad_astra:steel_trapdoor",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
-        "ae2:charger",
-        "ae2:crafting_monitor",
-        "ae2:crafting_unit",
-        "ae2:drive",
-        "ae2:energy_acceptor",
-        "ae2:inscriber",
-        "ae2:molecular_assembler",
         "computercraft:computer_normal",
+        "computercraft:disk_drive",
         "computercraft:monitor_normal",
-        "immersiveengineering:sheetmetal_iron",
+        "computercraft:printer",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:sheetmetal_lead",
         "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_aluminum",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_lead",
         "mekanism:basic_chemical_tank",
-        "refinedstorage:disk_drive"
+        "mekanism:basic_fluid_tank",
+        "mekanism:electrolytic_separator",
+        "mekanism:rotary_condensentrator",
+        "simplylight:illuminant_light_blue_block_on"
       ],
       "license": "CC0-1.0"
     },
@@ -4406,9 +4477,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 26326,
+      "blocks_non_air": 26584,
       "biomes": [
         "ad_astra:glacio_snowy_barrens",
         "ad_astra:glacio_ice_peaks"
@@ -4419,61 +4490,76 @@
       "separation": 16,
       "loot_table": "ascension:chests/p12_glacio_cryo",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:glacio_cryo_outpost_a",
+          "location": "ascension:glacio_cryo_outpost_f19a",
           "pool": "ascension:glacio_cryo_outpost",
           "weight": 3,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13159,
-          "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_a.nbt"
+          "blocks_non_air": 13932,
+          "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_f19a.nbt"
         },
         {
-          "location": "ascension:glacio_cryo_outpost_b",
+          "location": "ascension:glacio_cryo_outpost_f19b",
           "pool": "ascension:glacio_cryo_outpost",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13167,
-          "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_b.nbt"
+          "blocks_non_air": 12652,
+          "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_f19b.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_a.nbt",
+        "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_b.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
-        "ad_astra:compressor",
+        "ad_astra:calorite_plating",
         "ad_astra:cryo_freezer",
-        "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
-        "ad_astra:iron_panel",
+        "ad_astra:glacio_globe",
+        "ad_astra:glacio_stone",
         "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
-        "ad_astra:oxygen_distributor",
+        "ad_astra:iron_plating_stairs",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:oxygen_sensor",
+        "ad_astra:permafrost",
+        "ad_astra:permafrost_bricks",
+        "ad_astra:permafrost_tiles",
+        "ad_astra:radio",
+        "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_plating",
+        "ad_astra:steel_plating_slab",
+        "ad_astra:steel_plating_stairs",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
-        "advancedperipherals:environment_detector",
-        "ae2:charger",
-        "ae2:drive",
         "computercraft:computer_normal",
         "computercraft:monitor_normal",
-        "enderio:alloy_smelter",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:sheetmetal_aluminum",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
-        "mekanism:basic_chemical_tank",
-        "mekanism:energized_smelter",
-        "mekanism:enrichment_chamber"
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:chemical_crystallizer",
+        "mekanism:chemical_infuser",
+        "mekanism:electric_pump",
+        "mekanism:isotopic_centrifuge",
+        "mekanism:resistive_heater",
+        "pneumaticcraft:thermopneumatic_processing_plant",
+        "simplylight:illuminant_light_blue_block_on"
       ],
       "license": "CC0-1.0"
     },
@@ -4582,9 +4668,9 @@
       "size": [
         75,
         31,
-        55
+        75
       ],
-      "blocks_non_air": 13822,
+      "blocks_non_air": 24021,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4594,62 +4680,100 @@
       "separation": 36,
       "loot_table": "ascension:chests/p12_orbital",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station_f19.nbt",
       "templates": [
         {
-          "location": "ascension:orbital_derelict_station",
+          "location": "ascension:orbital_derelict_station_f19",
           "pool": "ascension:orbital_derelict",
           "weight": 3,
           "size": [
             75,
             31,
-            55
+            75
           ],
-          "blocks_non_air": 7025,
-          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt"
+          "blocks_non_air": 7011,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station_f19.nbt"
         },
         {
-          "location": "ascension:orbital_derelict_freighter",
+          "location": "ascension:orbital_derelict_freighter_f19",
           "pool": "ascension:orbital_derelict",
           "weight": 2,
           "size": [
             75,
             31,
-            55
+            49
           ],
-          "blocks_non_air": 6797,
-          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_freighter.nbt"
+          "blocks_non_air": 17010,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_freighter_f19.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt",
+        "pack/kubejs/data/ascension/structure/orbital_derelict_freighter.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
         "ad_astra:compressor",
         "ad_astra:cryo_freezer",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
+        "ad_astra:gravity_normalizer",
         "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:oxygen_sensor",
+        "ad_astra:radio",
+        "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_pillar",
+        "ad_astra:steel_plating",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
-        "ae2:charger",
-        "ae2:crafting_monitor",
-        "ae2:crafting_unit",
-        "ae2:drive",
-        "ae2:energy_acceptor",
-        "ae2:inscriber",
-        "ae2:molecular_assembler",
+        "computercraft:computer_advanced",
+        "computercraft:computer_normal",
+        "computercraft:disk_drive",
         "computercraft:monitor_normal",
+        "computercraft:printer",
+        "computercraft:speaker",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:capacitor_hv",
+        "immersiveengineering:capacitor_mv",
+        "immersiveengineering:crate",
+        "immersiveengineering:logic_unit",
+        "immersiveengineering:sheetmetal_aluminum",
+        "immersiveengineering:sheetmetal_colored_black",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_copper",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
-        "immersiveengineering:wooden_barrel",
-        "mekanism:basic_chemical_tank"
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_copper",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "immersiveengineering:toolbox_block",
+        "mekanism:basic_chemical_tank",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:chemical_oxidizer",
+        "mekanism:crusher",
+        "mekanism:electric_pump",
+        "mekanism:electrolytic_separator",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "mekanism:formulaic_assemblicator",
+        "mekanism:precision_sawmill",
+        "mekanism:rotary_condensentrator",
+        "simplylight:illuminant_light_blue_block_on",
+        "simulated:navigation_table",
+        "simulated:steering_wheel",
+        "simulated:throttle_lever",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },
@@ -4661,9 +4785,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 26455,
+      "blocks_non_air": 44326,
       "biomes": [
         "ad_astra:martian_wastelands"
       ],
@@ -4673,62 +4797,80 @@
       "separation": 34,
       "loot_table": "ascension:chests/p12_martian_garden",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:mars_biosphere_a",
+          "location": "ascension:mars_biosphere_f19a",
           "pool": "ascension:mars_biosphere",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13230,
-          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt"
+          "blocks_non_air": 18144,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19a.nbt"
         },
         {
-          "location": "ascension:mars_biosphere_b",
+          "location": "ascension:mars_biosphere_f19b",
           "pool": "ascension:mars_biosphere",
           "weight": 1,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13225,
-          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_b.nbt"
+          "blocks_non_air": 26182,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19b.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt",
+        "pack/kubejs/data/ascension/structure/mars_biosphere_b.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
-        "ad_astra:compressor",
-        "ad_astra:cryo_freezer",
+        "ad_astra:chiseled_mars_stone_bricks",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
         "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
-        "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
+        "ad_astra:mars_cobblestone",
+        "ad_astra:mars_pillar",
+        "ad_astra:mars_sand",
+        "ad_astra:mars_stone",
+        "ad_astra:mars_stone_brick_stairs",
+        "ad_astra:mars_stone_brick_wall",
+        "ad_astra:mars_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:oxygen_sensor",
+        "ad_astra:polished_mars_stone",
+        "ad_astra:radio",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
+        "computercraft:computer_normal",
         "computercraft:monitor_normal",
-        "farmersdelight:carrot_crate",
         "farmersdelight:cooking_pot",
         "farmersdelight:cutting_board",
-        "farmersdelight:oak_cabinet",
-        "farmersdelight:potato_crate",
+        "farmersdelight:skillet",
         "farmersdelight:stove",
-        "farmersdelight:tomato_crate",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:cloche",
+        "immersiveengineering:sheetmetal_aluminum",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
-        "immersiveengineering:wooden_barrel",
-        "mekanism:basic_chemical_tank"
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "mekanism:basic_chemical_tank",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:crusher",
+        "mekanism:electric_pump",
+        "mekanism:electrolytic_separator",
+        "mekanism:enrichment_chamber",
+        "simplylight:illuminant_light_blue_block_on",
+        "simplylight:illuminant_magenta_block_on",
+        "tfmg:industrial_pipe"
       ],
       "license": "CC0-1.0"
     },

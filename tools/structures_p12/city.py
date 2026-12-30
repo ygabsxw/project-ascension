@@ -1424,11 +1424,12 @@ def drop_unreachable(c):
     """Rede de segurança: baú de loot que o teste de caminhada não alcança vira barril decorativo
     (acontece quando o sorteio do mobiliário fecha a última passagem de uma sala)."""
     try:
+        from structures_p12 import portas
         from structures_p12.vistoria import normalize, walk_check
     except ImportError:
         return 0
     finish(c)
-    _, bad = walk_check(normalize(c.blocks), (c.sx, c.sy, c.sz))
+    _, bad = walk_check(normalize(c.blocks), (c.sx, c.sy, c.sz), livres=portas.FERRO)  # a cidade gravada não pode mudar
     for pos in bad:
         c.blocks[pos] = ("minecraft:barrel", (("facing", "up"), ("open", "true")), None)
     if bad:

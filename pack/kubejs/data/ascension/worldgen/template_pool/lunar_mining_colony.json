@@ -6,7 +6,7 @@
       "weight": 3,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:lunar_mining_colony_a",
+        "location": "ascension:lunar_mining_colony_f19a",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
@@ -15,7 +15,7 @@
       "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:lunar_mining_colony_b",
+        "location": "ascension:lunar_mining_colony_f19b",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
@@ -24,7 +24,7 @@
       "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:lunar_mining_colony_c",
+        "location": "ascension:lunar_mining_colony_f19c",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }

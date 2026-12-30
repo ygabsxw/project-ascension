@@ -3294,7 +3294,7 @@ def generate_phase12(manifest):
     """
     from structures_p12 import P12_LOOT_TABLES, P12_STRUCTURE_SPECS
     from structures_p12.loot_p16 import enhance_loot_tables
-    from structures_p12.tech_integration import integrate_structure
+    from structures_p12.tech_integration import RECOVERABLE_NS, integrate_structure
     import block_states
 
     states = block_states.load()
@@ -3315,7 +3315,10 @@ def generate_phase12(manifest):
         def emit(pool_name, elements):
             for loc, weight, builder in elements:
                 canvas = builder()
-                eq = integrate_structure(sid, loc, canvas, states)
+                if getattr(canvas, "phase19", False):  # equipamento já posto à mão pelo construtor
+                    eq = {b for b in canvas.material_counts() if b.split(":", 1)[0] in RECOVERABLE_NS}
+                else:
+                    eq = integrate_structure(sid, loc, canvas, states)
                 struct_recoverable.update(eq)
                 apply_identity(sid, loc, canvas)
                 path = DATA / "structure" / f"{loc}.nbt"
@@ -3385,6 +3388,8 @@ def generate_phase12(manifest):
             "additional_loot_tables": spec["additional_loot_tables"],
             "nbt_file": start["nbt_file"],
             "templates": templates,
+            **({"legacy_templates": [(DATA / "structure" / f"{loc}.nbt").relative_to(ROOT).as_posix()
+                                     for loc in spec["legacy"]]} if spec.get("legacy") else {}),
             "recoverable_equipment": sorted(struct_recoverable),
             "license": "CC0-1.0",
         })

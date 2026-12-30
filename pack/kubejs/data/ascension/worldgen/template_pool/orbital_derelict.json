@@ -6,7 +6,7 @@
       "weight": 3,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:orbital_derelict_station",
+        "location": "ascension:orbital_derelict_station_f19",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
@@ -15,7 +15,7 @@
       "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:orbital_derelict_freighter",
+        "location": "ascension:orbital_derelict_freighter_f19",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
