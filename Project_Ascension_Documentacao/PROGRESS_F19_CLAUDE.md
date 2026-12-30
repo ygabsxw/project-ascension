@@ -6,7 +6,7 @@ Branch `fase19-structures`, a partir de 18a4fb5, com `fase19-integracao` (6755e9
 
 Às 03:15 de 30/12 as metas da FASE_19.md estão na faixa e tudo que está no Git foi conferido (216 modelos, 0 erro). Branch já com `fase19-integracao` a8cfb7b.
 
-Em produção, corte às 04:35: `p19_industry_recycling_yard`, `p19_city_sports_ground`, `p19_nexus_archive_library` (`terra_final.py`), `p19_sea_abyssal_ruins`, `p19_sea_passenger_ferry` (`mar_final.py`) e `p19_helios_thermal_plant` (`energia_final.py`). Se alguma não ficar pronta, sai do lote e vira pendência.
+Entregues às 03:22: reciclagem, complexo esportivo, arquivo histórico, ruínas abissais, ferry e usina térmica. Em produção, corte às 04:20: plantas `p19_plan_data_center`, `p19_fab_chemical_plant` (`plantas_tecnicas.py`), `p19_plan_fusion_hall`, `p19_plan_airfield_module` (`megaprojetos.py`) e `p19_plan_container_quay` (`porto_plantas.py`). O que não ficar pronto vira pendência.
 
 Para retomar: `dist/p19/novos.sh` lista o que está pronto e sem commit; `dist/p19/prancha.py` monta a prancha; `dist/p19/lote.py "título" slugs` confere, registra e envia. O que não foi revisto fica só em `fase19-structures-wip`. Das 05:00 às 07:00: integração com a fase 18 e servidor, corrigindo as peças que falharem lá.
 
@@ -51,7 +51,7 @@ Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) fora
 4. Visualizador: `farmersdelight:canvas_rug` aparece como cubo cheio; no modelo do JAR ele é fino.
 5. Feito na integração (a8cfb7b): `coast` e `seabed` gravam `ignore_waterlogging`.
 6. Feito na integração (a8cfb7b): piso a 10 blocos ou mais da base sai com `terrain_adaptation: none`. Falta ver no terreno.
-7. Naturais ainda sem registro global (15): os doze `p19_small_*` e `p19_space_{venus_vault,mercury_crawler,glacio_shaft}`. `registration()` aceita todos; falta rodar `catalog.py --write` na integração.
+7. Naturais ainda sem registro global (21): os doze `p19_small_*`, `p19_space_{venus_vault,mercury_crawler,glacio_shaft}`, `p19_industry_recycling_yard`, `p19_city_sports_ground`, `p19_nexus_archive_library`, `p19_sea_abyssal_ruins`, `p19_sea_passenger_ferry` e `p19_helios_thermal_plant`. Falta rodar `catalog.py --write` na integração.
 8. Jurassic Reborn 1.4.2: `cleaning_station`, `dna_extractor`, `dna_sequencer`, `dna_synthesizer`, `embryonic_machine` e `embryo_calcification_machine` parecem só kits sem função (leitura do JAR). As peças novas usam a linha atual, de `fossil_cleaner` a `incubator`. Conferir quests e receitas que citem as antigas.
 
 9. Biomas: a planície já estava cheia. As naturais novas evitam `minecraft:plains`, `minecraft:savanna`, `biomesoplenty:grassland`, `biomesoplenty:pasture` e `regions_unexplored:prairie`. Ainda usam algum deles: `p19_terra_rural_airfield` e `p19_genesis_safari_lodge`.
