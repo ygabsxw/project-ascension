@@ -1,5 +1,23 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Every Compat sem Chipped, Rechiseled, Handcrafted e Another Furniture
+
+Decisão do Cauê, para o jogo abrir mais rápido e usar menos memória. O Every Compat cria peças desses quatro mods nas madeiras e folhas dos outros mods. Agora esses quatro módulos ficam desligados em `pack/config/everycomp-hazardous.toml`. Nenhum mod saiu, e as peças originais continuam.
+
+| Módulo | Variantes que saem | Blocos originais que ficam |
+|---|---|---|
+| Chipped | 13.757 | 6.981 |
+| Rechiseled | 10.434 | 4.047 |
+| Handcrafted | 1.399 | 267 |
+| Another Furniture | 646 | 174 |
+| **Total** | **26.236** | |
+
+- **Conta feita sobre o registro do servidor de 30/12 (04:06):** o pack deve passar de 82.360 para 56.124 blocos e de 3.390.698 para 1.960.338 estados (menos 42%). A redução ainda não foi confirmada com o jogo aberto.
+- **Cliente e servidor:** a config fica em `pack/config`, então entra nos dois pacotes. Ela precisa ser igual dos dois lados. `tests/release.py` agora confere isso nos três perfis.
+- **Citações:** nenhuma quest, script, receita, tag, tabela de loot, estrutura ou planta usa `everycomp:`. A busca leu também os 444 arquivos comprimidos do repositório, inclusive as peças da fase 19 e o trabalho em andamento do ajuste de espaçamento.
+- **Mundo existente:** as variantes já colocadas ou guardadas somem. O aviso está no `README.md`, no `SERVIDOR.md` e no guia de migração (`docs/phase15-qa-release.md`).
+- **Falta testar:** abrir servidor e cliente com a poda, e medir memória, tempo até o menu e FPS contra a base sem ela. Também não foi testado abrir um mundo antigo que tenha essas peças.
+
 ## 30/12/2026 — Quedas do servidor pelo Watchdog: causa e correção
 
 O servidor caiu quatro vezes com a fase 19 junta: 03:06:54, 03:23:46, 03:39:55 e 03:59:34. Todas aconteceram dentro de um `/forceload` do roteiro de teste.
@@ -65,7 +83,7 @@ No mundo da rodada completa, 12 pares se cruzam em 178 construções nossas, cer
 
 ## 30/12/2026 — Cliente com a fase 19 completa
 
-Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 9 GB, mundo novo criativo com a semente 19001918. Prints 30 a 40 em `project-ascension-teste/registros/cliente/prints/`.
+Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 8,5 GB (`-Xmx8704M`), mundo novo criativo com a semente 19001918. Prints 30 a 40 em `project-ascension-teste/registros/cliente/prints/`.
 
 | Verificação | Resultado |
 |---|---|
@@ -78,7 +96,7 @@ Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 9 GB, mundo novo cr
 | Pendurar um quadro | Funciona |
 | Livro de quests | Abre com textos, linhas e ícones certos; o índice mostra os títulos com `&` |
 | Salvar, fechar e reabrir | Aprovado, com o jogo fechado por inteiro. O quadro, o inventário, o mapa e o complexo esportivo voltaram iguais. Reabrir levou 8 min até o menu, mais 5 min até o mundo responder |
-| Memória | 13,8 GB usados pelo jogo e entre 2,7 e 4,3 GB livres no PC. O heap passou de 8 dos 9 GB |
+| Memória | 13,8 GB usados pelo jogo e entre 2,7 e 4,3 GB livres no PC. O heap passou de 8 dos 8,5 GB |
 
 **Travadas vistas:**
 
@@ -103,7 +121,7 @@ Dois arquivos novos em `pack/client-overrides/common/config/`, nos perfis `core`
 
 ## 30/12/2026 — Primeiro teste no jogo: cliente
 
-Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (369 mods), heap de 9 GB, janela de 1040×900, mundo novo local. Prints e logs em `project-ascension-teste/registros/cliente/`.
+Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (369 mods), janela de 1040×900, mundo novo local. O heap foi de 9 GB na 1ª abertura, 7 GB na 2ª e 8,5 GB (`-Xmx8704M`) na 3ª e na 4ª, segundo o log do launcher. Prints e logs em `project-ascension-teste/registros/cliente/`.
 
 | Verificação | Resultado |
 |---|---|
