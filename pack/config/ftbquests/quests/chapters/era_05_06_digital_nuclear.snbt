@@ -38,7 +38,7 @@
 			description: [
 				"Centralizar seus itens e preparar o autocrafting antes de entrar na Era Nuclear."
 				"Por quê: a partir da Era V, receitas combinam ligas, circuitos e fluidos de vários mods. Ter uma rede AE2 ou RS economiza horas de busca em baús."
-				"Dica: siga o tutorial completo passo a passo no capítulo 'Redes Digitais · AE2 & RS'."
+				"Dica: siga o tutorial completo passo a passo no capítulo 'Redes Digitais · AE2 \\& RS'."
 			]
 			icon: { id: "ae2:crafting_terminal" }
 			id: "5DFA24DA4DCF0A9A"

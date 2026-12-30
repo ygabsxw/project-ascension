@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:frozen_peaks",
+    "minecraft:badlands",
+    "minecraft:windswept_savanna",
+    "biomesoplenty:wasteland"
+  ]
+}

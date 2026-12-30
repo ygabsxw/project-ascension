@@ -27,6 +27,11 @@ def snbt_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
+def snbt_text(s: str) -> str:
+    """Texto visível: o FTB Quests lê & como código de cor, então o & literal sai escapado."""
+    return snbt_str(s.replace("&", "\\&"))
+
+
 def write_json(path: Path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -621,7 +626,7 @@ def generate_ftb_quests(spec):
             lines.append(f"\t\t\tdependencies: [{deps_str}]")
         lines.append("\t\t\tdescription: [")
         for dl in q["desc"]:
-            lines.append(f"\t\t\t\t{snbt_str(dl)}")
+            lines.append(f"\t\t\t\t{snbt_text(dl)}")
         lines.append("\t\t\t]")
         lines.append(f'\t\t\tid: "{qid(q["key"])}"')
         if q.get("optional"):
@@ -633,12 +638,12 @@ def generate_ftb_quests(spec):
         lines.append(f'\t\t\tshape: "{q["shape"]}"')
         if q.get("size"):
             lines.append(f'\t\t\tsize: {q["size"]}d')
-        lines.append(f'\t\t\tsubtitle: {snbt_str(q["subtitle"])}')
+        lines.append(f'\t\t\tsubtitle: {snbt_text(q["subtitle"])}')
         lines.append("\t\t\ttasks: [")
         for t in q["tasks"]:
             lines.append(render_task(t))
         lines.append("\t\t\t]")
-        lines.append(f'\t\t\ttitle: {snbt_str(q["title"])}')
+        lines.append(f'\t\t\ttitle: {snbt_text(q["title"])}')
         lines.append(f'\t\t\tx: {q["x"]}d')
         lines.append(f'\t\t\ty: {q["y"]}d')
         lines.append("\t\t}")

@@ -148,7 +148,7 @@
 			description: [
 				"Dominar as 4 teclas que resolvem 90% das dúvidas dentro do jogo."
 				"JEI: passe o mouse sobre qualquer item e aperte 'R' (receitas para fabricar), 'U' (onde o item é usado) ou 'A' (favoritar à esquerda). Digite '@create' ou '@mekanism' para filtrar por mod, ou '#c:ingots/steel' para pesquisar por tag."
-				"Jade & Polymorph: o Jade exibe no topo da tela o conteúdo/energia de blocos ao olhar para eles. Se duas receitas compartilharem a mesma grade, clique no botão do Polymorph acima do resultado na bancada para escolher qual item produzir."
+				"Jade \\& Polymorph: o Jade exibe no topo da tela o conteúdo/energia de blocos ao olhar para eles. Se duas receitas compartilharem a mesma grade, clique no botão do Polymorph acima do resultado na bancada para escolher qual item produzir."
 				"Nota: nossas quests mantêm os nomes pesquisáveis em inglês entre parênteses para facilitar a busca no JEI."
 			]
 			icon: { id: "minecraft:spyglass" }
@@ -169,7 +169,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "JEI, Jade & Polymorph · Seus Olhos no Modpack"
+			title: "JEI, Jade \\& Polymorph · Seus Olhos no Modpack"
 			x: 2.0d
 			y: 1.5d
 		}
@@ -313,7 +313,7 @@
 				"Conhecer a recuperação de itens após morte e opções de segurança."
 				"Corpse: ao morrer, seus itens ficam seguros no seu corpo sem desaparecer rapidamente. O mod também registra o histórico de mortes no menu do Corpse e marca o ponto no Xaero's Minimap/World Map (tecla 'M')."
 				"SecurityCraft: caso queira portas com senha, câmeras ou blocos reforçados na sua base ou parque, pesquise '@securitycraft' no JEI. O mod é liberado para construção sem travar eras."
-				"Próximo passo: abra o capítulo 'Glossário Técnico & Performance' ou siga direto para 'Mapa Geral das Dez Eras'!"
+				"Próximo passo: abra o capítulo 'Glossário Técnico \\& Performance' ou siga direto para 'Mapa Geral das Dez Eras'!"
 			]
 			icon: { id: "securitycraft:keypad_chest" }
 			id: "66A7E6C630D1CA93"
@@ -333,11 +333,11 @@
 					type: "checkmark"
 				}
 			]
-			title: "Corpse, Mapa Xaero & Segurança de Base"
+			title: "Corpse, Mapa Xaero \\& Segurança de Base"
 			x: 6.0d
 			y: -1.5d
 		}
 	]
 	subtitle: ["Controles essenciais, equipe, claims, JEI e mochilas"]
-	title: "Bem-vindo, FTB & Sobrevivência"
+	title: "Bem-vindo, FTB \\& Sobrevivência"
 }

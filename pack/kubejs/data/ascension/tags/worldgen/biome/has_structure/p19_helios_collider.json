@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:savanna_plateau",
+    "minecraft:desert",
+    "minecraft:meadow",
+    "biomesoplenty:dryland",
+    "regions_unexplored:steppe"
+  ]
+}

@@ -71,7 +71,7 @@
 					type: "item"
 				}
 			]
-			title: "Meteorito, Sky Stone & Certus"
+			title: "Meteorito, Sky Stone \\& Certus"
 			x: 2.0d
 			y: 0.0d
 		}
@@ -107,7 +107,7 @@
 					type: "item"
 				}
 			]
-			title: "Charger & cristal fluix"
+			title: "Charger \\& cristal fluix"
 			x: 4.0d
 			y: 0.0d
 		}
@@ -415,7 +415,7 @@
 					type: "item"
 				}
 			]
-			title: "ExtendedAE & AdvancedAE"
+			title: "ExtendedAE \\& AdvancedAE"
 			x: 12.0d
 			y: 1.5d
 		}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:p19_end_containment",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 84,
+    "separation": 42,
+    "salt": 454795702
+  }
+}

@@ -54,9 +54,11 @@ def registration(m):
     p = m['placement']
     mode,g,r,d,s = (p[k] for k in ('mode','ground','radius','depth','spacing'))
     orbit = mode=='orbit'
-    require(mode in ('land','coast','seabed','orbit') and m['biomes'],slug,mode)
+    fixed = mode=='fixed'  # Y absoluto dentro da rocha, como nas cavernas do Nether
+    require(mode in ('land','coast','seabed','orbit','fixed') and m['biomes'],slug,mode)
     require(all(type(v) is int for v in (g,r,d,s)) and 1<=d<=12 and 1<=r<=116
-            and (0<=g<m['size'][1] if not orbit else 32<=g<=220),slug,p)
+            and (32<=g<=220 if orbit else 5<=g<=100 if fixed else 0<=g<m['size'][1]),slug,p)
+    require(fixed == (m['dimension']=='minecraft:the_nether'),slug,'use mode fixed no Nether')
     require(s >= (72 if orbit or m['era']>=7 else 48 if max(m['size'])>=64 else 32)
             and s<=4096 and max(m['size'][::2])<=2*r+1,slug,'spacing/radius')
     if orbit:
@@ -66,11 +68,14 @@ def registration(m):
     if m['dimension']=='minecraft:overworld':
         require(not any(b.startswith(('ad_astra:','adastraplanets:')) for b in m['biomes']),slug,'bioma espacial')
     spec = dict(type='minecraft:jigsaw',biomes='#ascension:has_structure/'+slug,
-                step='surface_structures',spawn_overrides={},start_pool=name,size=d,
-                start_height={'absolute':g if orbit else -g-1},
-                terrain_adaptation='none' if orbit else 'beard_thin',
+                step='underground_decoration' if fixed else 'surface_structures',spawn_overrides={},start_pool=name,size=d,
+                start_height={'absolute':g if orbit or fixed else -g-1},
+                # Com subsolo ou palafita, o aterro partiria da base da caixa e abriria um fosso em volta.
+                terrain_adaptation='none' if orbit or fixed or g>=10 else 'beard_thin',
                 max_distance_from_center=r,use_expansion_hack=False)
-    if not orbit:
+    if mode in ('coast','seabed'):
+        spec['liquid_settings']='ignore_waterlogging'  # senão escadas e lajes do interior nascem alagadas
+    if not (orbit or fixed):
         spec['project_start_to_heightmap']='OCEAN_FLOOR_WG' if mode=='seabed' else 'WORLD_SURFACE_WG'
     placement = dict(type='minecraft:random_spread',spacing=s,separation=s//2,
                      salt=zlib.crc32(name.encode()) & 0x7fffffff)

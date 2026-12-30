@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "biomesoplenty:lush_savanna",
+    "regions_unexplored:baobab_savanna",
+    "bloomingnature:baobab_savanna"
+  ]
+}

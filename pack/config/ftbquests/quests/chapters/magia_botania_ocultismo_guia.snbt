@@ -11,7 +11,7 @@
 		{
 			description: [
 				"Botania cultiva flores que geram mana. Occultism chama espíritos com giz e velas. Nature's Aura usa a energia do próprio bioma."
-				"Forbidden & Arcanus forja relíquias, EvilCraft e Neo Vitae trabalham com sangue, Mahou Tsukai desenha círculos no chão e Reliquary junta talismãs úteis."
+				"Forbidden \\& Arcanus forja relíquias, EvilCraft e Neo Vitae trabalham com sangue, Mahou Tsukai desenha círculos no chão e Reliquary junta talismãs úteis."
 				"Cada uma tem um livro próprio dentro do jogo. Pegue uma escola por vez: elas competem pelo mesmo espaço na base."
 			]
 			icon: { id: "botania:lexicon" }
@@ -214,7 +214,7 @@
 				"Darkstone Pedestals em volta seguram os itens do ritual. Arcane Crystal Obelisks nos mesmos lugares geram Aureal sozinhos."
 				"A animação do Ponder mostra a planta completa. Deixe a área acima livre antes de transformar."
 			]
-			icon: { id: "forbidden_arcanus:hephaestus_forge" }
+			icon: { id: "forbidden_arcanus:hephaestus_forge_tier_1" }
 			id: "2F49678D4297D266"
 			optional: true
 			rewards: [
@@ -246,7 +246,7 @@
 					type: "item"
 				}
 			]
-			title: "Forbidden & Arcanus: a Forja de Hefesto"
+			title: "Forbidden \\& Arcanus: a Forja de Hefesto"
 			x: 2.0d
 			y: 4.5d
 		}

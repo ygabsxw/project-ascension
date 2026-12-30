@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:desert",
+    "biomesoplenty:dryland",
+    "biomesoplenty:lush_desert",
+    "regions_unexplored:joshua_desert"
+  ]
+}

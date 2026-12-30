@@ -237,7 +237,7 @@
 					type: "item"
 				}
 			]
-			title: "Era do Latão: Brass Casing & Deployer"
+			title: "Era do Latão: Brass Casing \\& Deployer"
 			x: 8.0d
 			y: 0.0d
 		}
@@ -338,11 +338,11 @@
 					type: "item"
 				}
 			]
-			title: "Schematicannon · Construção Automatizada & Blueprints"
+			title: "Schematicannon · Construção Automatizada \\& Blueprints"
 			x: 8.0d
 			y: 2.5d
 		}
 	]
 	subtitle: ["Domine SU, RPM, engrenagens, prensas, mistura de latão e Schematicannon"]
-	title: "Create · Cinética, Stress & Processamento"
+	title: "Create · Cinética, Stress \\& Processamento"
 }

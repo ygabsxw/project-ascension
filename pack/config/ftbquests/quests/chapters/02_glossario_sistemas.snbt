@@ -60,7 +60,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "SU & RPM · Força Cinética do Create"
+			title: "SU \\& RPM · Força Cinética do Create"
 			x: 0.0d
 			y: 1.5d
 		}
@@ -238,5 +238,5 @@
 		}
 	]
 	subtitle: ["FE, SU, RPM, Pressão, Canais, Unificação, LOD e Regras de Era"]
-	title: "Glossário Técnico & Performance"
+	title: "Glossário Técnico \\& Performance"
 }
