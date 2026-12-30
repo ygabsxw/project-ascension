@@ -582,14 +582,28 @@ def hull_cells(c, x1, x2, cz, bow=11):
     return H
 
 
-def box(c, x, y, z, color, n=10, h=4, w=4, hollow=False):
-    """Contêiner n × h × w com cantoneiras e testeiras de aço."""
-    s = S(f"createdeco:{color}_shipping_container", axis="x", large=False)
+def box(c, x, y, z, color, n=10, h=4, w=4, vault=False):
+    """Contêiner oco n × h × w de chapa ondulada estática, com cantoneiras de aço. Devolve o miolo. vault=True usa o cofre
+    do Create, que tem entidade, inventário e tick por bloco: só para as pilhas pequenas que valem o resgate."""
+    s = S(f"createdeco:{color}_shipping_container", axis="x", large=False) if vault else \
+        S(f"dndecor:{color}_sheet_metal", axis="y", north=False, south=False, east=False, west=False)
+    core = []
     for i in range(n):
         for v in range(h):
             for u in range(w):
                 edge = (i in (0, n - 1)) + (v in (0, h - 1)) + (u in (0, w - 1))
-                k.put(c, x + i, y + v, z + u, AIR if hollow and not edge else DARK if edge == 3 else s)
+                k.put(c, x + i, y + v, z + u, AIR if not edge else DARK if edge == 3 else s)
+                if not edge:
+                    core.append((x + i, y + v, z + u))
+    return core
+
+
+def corrugate(c):
+    """Emenda as chapas onduladas: o estado do pilar conectado precisa vir pronto no NBT."""
+    for (x, y, z), (name, _, nbt) in list(c.blocks.items()):
+        if name.startswith("dndecor:") and name.endswith("_sheet_metal"):
+            k.put(c, x, y, z, S(name, axis="y", **{d: k.get(c, x + a, y, z + b) == name for d, a, b in (
+                ("north", 0, -1), ("south", 0, 1), ("east", 1, 0), ("west", -1, 0))}), nbt)
 
 
 @template("orbital_derelict_freighter_f19", floors=[("Doca de proa e porões", 3, 9, 8), ("Convés e passarelas", 10, 15, 12), ("Superestrutura e pórtico", 15, 19, 18), ("Ponte", 20, 26, 22)])
@@ -705,14 +719,15 @@ def freighter():
         k.fill(c, 14, 10, z, 49, 10, z, STEELSCAF, keep=True)
     for z in (20, 28):
         k.fill(c, 14, 10, z, 49, 10, z, STEELSCAF, keep=True)
+    cores = []
     for x, y, z, col in ((14, 6, 15, "blue"), (14, 11, 15, "red"), (14, 6, 30, "orange"), (14, 11, 30, "cyan"),
-                         (27, 6, 15, "yellow"), (27, 6, 26, "red"), (27, 11, 30, "yellow"), (27, 6, 30, "blue"), (27, 11, 19, "gray"),
+                         (27, 6, 15, "yellow"), (27, 6, 26, "red"), (27, 11, 30, "yellow"), (27, 6, 30, "blue"),
                          (40, 6, 19, "orange"), (40, 11, 15, "green"), (40, 6, 30, "red"), (40, 6, 15, "blue"),
-                         (14, 15, 15, "blue"), (14, 15, 30, "orange"), (27, 15, 26, "red"), (27, 15, 30, "blue"), (40, 11, 30, "yellow"), (40, 15, 15, "orange")):
-        box(c, x, y, z, col)
+                         (14, 15, 15, "blue"), (14, 15, 30, "orange"), (27, 15, 26, "red"), (27, 15, 30, "blue"), (40, 15, 15, "orange")):
+        cores += box(c, x, y, z, col)
     # Três contêineres abertos: verde e cinza dão para a passarela, o amarelo para a terceira travessa.
     for x, z, col in ((27, 26, "green"), (27, 19, "gray"), (40, 30, "yellow")):
-        box(c, x, 11, z, col, hollow=True)
+        box(c, x, 11, z, col)
     for z in (22, 26):
         k.fill(c, 31, 12, z, 32, 13, z, AIR)
         k.fill(c, 31, 11, 24 + (z - 24) // 2, 32, 11, 24 + (z - 24) // 2, AIR)
@@ -747,7 +762,7 @@ def freighter():
             k.fill(c, x, 10, zb + 2, x, 10, zb + 4, AIR)
         k.put(c, x, 11, zb + 1, GUARD)
     for x, z, col, h in ((21, zb + 2, "yellow", 2), (25, zb + 2, "red", 3), (33, zb + 2, "blue", 3), (41, zb + 2, "orange", 2)):
-        box(c, x, 7, z, col, 3, h, 2)
+        box(c, x, 7, z, col, 3, h, 2, vault=h == 3)                     # cofres de verdade: 20 blocos
     for x, y, z in ((30, 9, 47), (36, 13, 47), (25, 6, 47)):            # chapas soltas ao lado do rasgo
         k.put(c, x, y, z, k.slab("immersiveengineering:slab_sheetmetal_steel"))
         k.put(c, x + 1, y, z, k.slab("immersiveengineering:slab_sheetmetal_steel"))
@@ -806,7 +821,7 @@ def freighter():
         k.fill(c, x, 21, z, x, 21, z, STEELSCAF)
     k.fill(c, 43, 21, 26, 48, 21, 27, STEELSCAF)
     k.fill(c, 43, 21, 25, 48, 21, 28, STEELSCAF)
-    box(c, 41, 17, 25, "red")
+    cores += box(c, 41, 17, 25, "red")
     # Cabine do operador, presa às pernas sul do pórtico; sobe-se do teto do casco por entre elas.
     for x in range(43, 49):
         for z in range(32, 37):
@@ -850,6 +865,9 @@ def freighter():
         ladder(c, x, 7, 10, z, "west")
 
     freighter_rooms(c, A, B, rng)
+    for p in cores:                                                     # contêiner fechado é oco: nada de escora por dentro
+        k.put(c, *p, AIR)
+    corrugate(c)
     return c
 
 

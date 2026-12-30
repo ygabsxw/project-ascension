@@ -4670,7 +4670,7 @@
         31,
         75
       ],
-      "blocks_non_air": 24597,
+      "blocks_non_air": 24021,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4703,7 +4703,7 @@
             31,
             49
           ],
-          "blocks_non_air": 17586,
+          "blocks_non_air": 17010,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_freighter_f19.nbt"
         }
       ],
