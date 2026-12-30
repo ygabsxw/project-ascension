@@ -17,6 +17,7 @@ import importlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -34,6 +35,7 @@ DIST = ROOT / "dist/bases/nbt"
 PACK = ROOT / "pack/kubejs/data/ascension/structure"
 MODULES = ("bases_lua", "bases_venus", "bases_mercurio", "bases_glacio", "bases_marte", "bases_orbita")
 CENTRO = "ascension:centro"
+FALLS = re.compile(r"(:|_)(sand|gravel|concrete_powder)$")  # areia da Lua, de Marte e de Vênus também cai
 
 # Tudo aqui repete o que a construção já tinha: camada do piso (-start_y-1), loot e número de arcas por modelo.
 # size é o teto; X fica fixo para o alcance medido por spacing.py continuar o mesmo, Z pode ser menor (ímpar).
@@ -140,11 +142,15 @@ def inspect(loc, path):
         errors.append(f"encaixe central {centres}, esperado {want}")
     if {t for _, t in tables} != {"ascension:chests/" + fam["loot"]} or len(tables) not in fam["chests"]:
         errors.append(f"loot {Counter(t for _, t in tables)}, esperado {fam['chests']} de {fam['loot']}")
-    errors += [f"tampa bloqueada {(x, y, z)}" for (x, y, z), _ in tables if seen.get((x, y + 1, z), k.AIR) not in policy.LID_SAFE]
+    lid = lambda b: b in policy.LID_SAFE or b.endswith(("_carpet", "_slab", "_stairs", "_wall_sign"))  # noqa: E731
+    errors += [f"tampa bloqueada {(x, y, z)}" for (x, y, z), _ in tables if not lid(seen.get((x, y + 1, z), k.AIR))]
     machines = sorted(b for b in counts if b.split(":")[0] in policy.RECOVERABLE_NAMESPACES and b in policy.POSITIVE_EMC_ITEMS)
     if machines:
         errors.append(f"recuperável com EMC: {machines}")
     model = dict(kind="natural", placement=dict(mode="orbit" if fam["orbit"] else "land"), equipment=[], nbt_file=path.relative_to(ROOT).as_posix())
+    loose = [p for p, b in seen.items() if p[1] and FALLS.search(b) and check.passable(seen.get((p[0], p[1] - 1, p[2]), k.AIR))]
+    if loose:
+        errors.append(f"areia ou cascalho sem apoio ×{len(loose)}, ex. {sorted(loose)[:4]}")
     cells, size = check.load(model)
     more, warns, metrics = check.quality(model, cells, size)
     metrics.pop("equip")
