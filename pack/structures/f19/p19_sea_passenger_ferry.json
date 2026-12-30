@@ -1,0 +1,106 @@
+{
+  "id": "p19_sea_passenger_ferry",
+  "title": "Ferry encalhado",
+  "kind": "natural",
+  "category": "costa",
+  "function": "ferry de passageiros e carros adernado na praia",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:beach",
+    "minecraft:stony_shore",
+    "biomesoplenty:dune_beach",
+    "biomesoplenty:gravel_beach",
+    "regions_unexplored:gravel_beach",
+    "minecraft:snowy_beach"
+  ],
+  "equipment": [
+    "create_submarine:sonar",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "minecraft:cartography_table",
+    "minecraft:lectern",
+    "minecraft:smithing_table",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
+  "decoration": [
+    "createdeco:industrial_iron_catwalk_railing",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "immersiveengineering:steel_post",
+    "another_furniture:cyan_sofa",
+    "createdeco:yellow_industrial_iron_lamp",
+    "factory_blocks:grate",
+    "mcwdoors:metal_windowed_door",
+    "factory_blocks:small_pipes",
+    "mcwdoors:oak_modern_door",
+    "factory_blocks:exhaust",
+    "refurbished_furniture:oak_chair",
+    "refurbished_furniture:oak_drawer",
+    "mcwdoors:metal_reinforced_door"
+  ],
+  "recoverable": [
+    "create_submarine:sonar",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "minecraft:cartography_table",
+    "minecraft:lectern",
+    "minecraft:smithing_table",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
+  "recovery": "Leve computadores, fogão, geladeira, tanques e bomba. Os motores são cenário.",
+  "manual": [
+    "Suba pela rampa da proa até o convés de carros.",
+    "A escada do bloco central leva ao salão. Cabines e ponte ficam nos dois andares de cima.",
+    "A casa de máquinas está alagada. Desça pela escada de mão atrás do bloco central.",
+    "Os veículos são cenário feito de blocos."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Casa de máquinas",
+      4,
+      7,
+      6
+    ],
+    [
+      "Convés de carros",
+      8,
+      12,
+      10
+    ],
+    [
+      "Salão",
+      13,
+      16,
+      15
+    ],
+    [
+      "Cabines",
+      17,
+      20,
+      19
+    ],
+    [
+      "Ponte",
+      21,
+      26,
+      23
+    ]
+  ],
+  "placement": {
+    "mode": "coast",
+    "ground": 7,
+    "spacing": 64,
+    "depth": 1,
+    "radius": 40
+  }
+}

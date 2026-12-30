@@ -265,8 +265,8 @@ SPORT_LOOT = {"p19_city_sports_ground": table((3, [("bread", 4), ("glass_bottle"
 
 @natural("p19_city_sports_ground", title="Praça de Esportes do Vale", category="lazer", function="Jogos de quadra, natação e vestiários", era=5,
          organization="Independente", biomes=["minecraft:meadow", "minecraft:flower_forest", "minecraft:birch_forest", "minecraft:old_growth_birch_forest", "regions_unexplored:deciduous_forest"],
-         placement=place("land", 5, 96, 1, 56), loot=SPORT_LOOT, validation="pendente",
-         floors=[("Quadra, piscina e vestiários", 1, 9, 8), ("Degraus e cabine", 10, 14, 11), ("Cobertura dobrada", 15, 23, 18)],
+         placement=place("land", 5, 96, 1, 56), loot=SPORT_LOOT, validation="visual",
+         floors=[("Quadra, piscina e vestiários", 1, 9, 8), ("Degraus e cabine", 10, 14, 13), ("Cobertura dobrada", 15, 23, 18)],
          manual=["Os vestiários ficam sob a arquibancada; o túnel central leva à quadra.", "A piscina está vazia e tem escada: cabe água nela.", "O placar é um painel sem texto. Os refletores estão apagados."],
          recovery="Computadores, capacitores e painéis solares saem com picareta.")
 def sports_ground():
@@ -434,4 +434,286 @@ def sports_ground():
                 k.put(c, x, g + 1, z, rng.choice(["minecraft:short_grass", "minecraft:short_grass", "minecraft:fern", "minecraft:oxeye_daisy", "minecraft:dandelion"]))
     k.bench(c, 36, g + 1, 26, "west", 2, "spruce") if k.is_air(c, 36, g + 1, 26) else None
     wash(c, rng, .1, (0, g + 1, 0, 58, 25, 46), .3), tidy(c)
+    return c
+
+
+# ---------------------------------------------------------------- 3. library and historical archive
+
+LIBRARY_LOOT = {"p19_nexus_archive_library": table((4, [("paper", 5), ("book", 4), ("ink_sac", 3), ("feather", 3), ("map", 2), ("candle", 3)]),
+                                                   (2, [("writable_book", 2), ("lapis_lazuli", 3), ("spyglass", 1), ("experience_bottle", 2), ("gold_ingot", 1), ("name_tag", 1)]))}
+
+
+@natural("p19_nexus_archive_library", title="Biblioteca e Arquivo da Rotunda", category="cultura", function="Leitura, mapas e guarda de documentos", era=5,
+         organization="Nexus", biomes=["minecraft:dark_forest", "minecraft:old_growth_birch_forest", "minecraft:cherry_grove", "minecraft:forest"],
+         placement=place("land", 12, 128, 1, 64), loot=LIBRARY_LOOT, validation="pendente",
+         floors=[("Depósito técnico", 5, 11, 7), ("Rotunda, leitura e mapas", 12, 17, 14), ("Primeira galeria", 18, 22, 20), ("Segunda galeria", 23, 29, 25), ("Tambor e cúpula", 30, 44, 38)],
+         manual=["A escada do bloco norte liga o depósito às duas galerias.", "O depósito tem estantes compactas, cofre de raros, digitalização e controle de umidade.",
+                 "Uma coluna do pórtico rachou e está escorada. Os livros das estantes são blocos comuns."],
+         recovery="Computadores, servidores, bomba, tanques e capacitores saem com picareta.")
+def archive_library():
+    rng = random.Random(1881)
+    c = canvas(53, 46, 55)
+    g, cx, cz = 12, 26, 26
+    ground(c, g, "minecraft:grass_block", "minecraft:dirt", seed=207, margin=6), hollow(c, g - 3)
+    WALL, BASE, PIL, TRIM = "minecraft:smooth_sandstone", "minecraft:stone_bricks", S("minecraft:quartz_pillar", axis="y"), "minecraft:smooth_quartz"
+    COP, COP2, COPS = "minecraft:waxed_oxidized_cut_copper", "minecraft:waxed_weathered_cut_copper", "minecraft:waxed_oxidized_cut_copper_slab"
+    OAK, SHELF, GLASS = "minecraft:dark_oak_planks", "minecraft:bookshelf", "minecraft:light_blue_stained_glass"
+    F0, F1, F2 = g, g + 6, g + 11
+
+    def lowroof(x1, z1, x2, z2, y, axis):
+        """Duas águas baixas em cobre, meio bloco por passo, com tímpano claro."""
+        for x in range(x1 - 1, x2 + 2):
+            for z in range(z1 - 1, z2 + 2):
+                a = min(x - x1 + 1, x2 + 1 - x) if axis == "z" else min(z - z1 + 1, z2 + 1 - z)
+                h = y + a // 2
+                k.put(c, x, h, z, COP if a % 2 else k.slab(COPS))
+                if x1 <= x <= x2 and z1 <= z <= z2:
+                    end = z in (z1, z2) if axis == "z" else x in (x1, x2)
+                    k.fill(c, x, y, z, x, h - 1, z, WALL if end else AIR) if h > y else None
+
+    def wing(x1, z1, x2, z2, top):
+        k.fill(c, x1, g, z1, x2, g, z2, BASE), k.fill(c, x1, g + 1, z1, x2, top, z2, AIR)
+        for x in range(x1, x2 + 1):
+            for z in range(z1, z2 + 1):
+                if x in (x1, x2) or z in (z1, z2):
+                    a = z - z1 if x in (x1, x2) else x - x1
+                    n = (z2 - z1) if x in (x1, x2) else (x2 - x1)
+                    pil = a % 4 == 0 or a == n
+                    for y in range(g + 1, top + 1):
+                        k.put(c, x, y, z, BASE if y == g + 1 else TRIM if y == top else PIL if pil else GLASS if a % 4 == 2 and (g + 3 <= y <= g + 5 or g + 7 <= y <= top - 2) else WALL)
+        for x in range(x1 - 1, x2 + 2):                  # cornice
+            for z in range(z1 - 1, z2 + 2):
+                if x in (x1 - 1, x2 + 1) or z in (z1 - 1, z2 + 1):
+                    k.put(c, x, top, z, k.slab("minecraft:smooth_quartz_slab", "top"))
+
+    wing(3, 17, 15, 35, g + 10), wing(37, 17, 49, 35, g + 10), wing(19, 4, 33, 16, g + 16), wing(18, 35, 34, 40, g + 10)
+    lowroof(3, 17, 15, 35, g + 11, "z"), lowroof(37, 17, 49, 35, g + 11, "z"), lowroof(19, 4, 33, 16, g + 17, "x")
+    # --- rotunda
+    for x in range(cx - 14, cx + 15):
+        for z in range(cz - 14, cz + 15):
+            d, ang = math.hypot(x - cx, z - cz), math.degrees(math.atan2(z - cz, x - cx)) % 360
+            axis = min(abs(x - cx), abs(z - cz)) <= 2
+            if d <= 10.4:
+                ray = abs((ang + 11.25) % 22.5 - 11.25) < 3.5
+                k.put(c, x, g, z, "minecraft:polished_deepslate" if 5.6 < d <= 6.5 or d < 1.5 or ray and 3.2 < d < 5.6 else "minecraft:polished_diorite" if d <= 6.5 else OAK)
+                k.fill(c, x, g + 1, z, x, g + 18, z, AIR)
+                if d > 6.6:
+                    for y in (F1, F2):
+                        k.put(c, x, y, z, S("minecraft:stripped_dark_oak_log", axis="y") if d <= 7.5 else OAK)
+                        k.put(c, x, y + 1, z, "minecraft:dark_oak_fence") if d <= 7.5 else None
+                    if d > 9.4 and not axis:
+                        for y, h in ((g, 5), (F1, 4), (F2, 3)):
+                            for v in range(1, h + 1):
+                                k.put(c, x, y + v, z, OAK if v == h or v == 1 and y == g else AIR if rng.random() < .03 else SHELF)
+            elif d <= 11.5:
+                k.put(c, x, g, z, BASE)
+                for y in range(g + 1, g + 19):
+                    win = abs((ang + 11.25) % 22.5 - 11.25) > 7 and g + 15 <= y <= g + 17
+                    k.put(c, x, y, z, BASE if y < g + 3 else TRIM if y in (g + 12, g + 18) else GLASS if win else WALL)
+            elif d <= 12.4:
+                if z > cz + 9 or z < cz - 9 or abs(x - cx) > 10:
+                    pass
+                for y in (g + 12, g + 18):
+                    k.put(c, x, y, z, k.slab("minecraft:smooth_quartz_slab", "top"), keep=True)
+    for i in range(16):                                  # outer pilasters, inner columns
+        a = math.radians(22.5 * i + 11.25)
+        x, z = round(cx + 11.9 * math.cos(a)), round(cz + 11.9 * math.sin(a))
+        for y in range(g, g + 18):
+            if k.is_air(c, x, y, z) or y == g:
+                k.put(c, x, y, z, BASE if y < g + 3 else PIL)
+        if i % 2:
+            a = math.radians(22.5 * i + 11.25 - 11.25)
+            k.fill(c, round(cx + 7.4 * math.cos(a)), g + 1, round(cz + 7.4 * math.sin(a)), round(cx + 7.4 * math.cos(a)), F2 + 3, round(cz + 7.4 * math.sin(a)), PIL)
+    dome(c, cx, g + 19, cz, 11, 9, COP, COP2, 8, AIR)
+    disc(c, cx, g + 28, cz, 3, TRIM, 1.6), disc(c, cx, g + 28, cz, 1.5, GLASS), disc(c, cx, g + 27, cz, 1.5, AIR)
+    for i in range(8):
+        a = math.radians(45 * i)
+        k.fill(c, round(cx + 2.2 * math.cos(a)), g + 29, round(cz + 2.2 * math.sin(a)), round(cx + 2.2 * math.cos(a)), g + 30, round(cz + 2.2 * math.sin(a)), PIL)
+    disc(c, cx, g + 31, cz, 2.6, COP), disc(c, cx, g + 32, cz, 1.2, COP), k.put(c, cx, g + 33, cz, S("minecraft:lightning_rod", facing="up", powered=False, waterlogged=False))
+    # Openings on the axes of the rotunda.
+    for y, h in ((g, 4), (F1, 3)):
+        for x in (15, 37):
+            for w in range(-2, 3):
+                for xx in range(x - 1, x + 2):
+                    k.fill(c, xx, y + 1, cz + w, xx, y + h, cz + w, AIR if abs(w) < 2 else PIL if xx == x else AIR)
+            k.fill(c, x, y + h + 1 if y == g else y + 4, cz - 1, x, y + h + 1 if y == g else y + 4, cz + 1, TRIM)
+    for y, h in ((g, 4), (F1, 3), (F2, 3)):
+        k.fill(c, cx - 1, y + 1, 14, cx + 1, y + h, 16, AIR), k.fill(c, cx - 1, y, 14, cx + 1, y, 17, OAK)
+    k.fill(c, cx - 1, g + 1, 35, cx + 1, g + 4, 38, AIR), k.fill(c, cx - 1, g, 35, cx + 1, g, 38, "minecraft:polished_diorite")
+    k.fill(c, 19, g + 1, 38, 33, g + 5, 39, AIR), k.fill(c, 19, g, 38, 33, g, 39, "minecraft:polished_diorite"), k.fill(c, 19, g + 6, 38, 33, g + 6, 39, WALL)
+    # --- vestibule and portico
+    for x in (25, 27):
+        opening(c, x, g + 1, 40, "minecraft:dark_oak_door", "north", "left" if x == 25 else "right")
+    k.fill(c, 26, g + 1, 40, 26, g + 3, 40, PIL), k.fill(c, 24, g + 3, 40, 28, g + 4, 40, GLASS), k.fill(c, 24, g + 5, 40, 28, g + 5, 40, TRIM)
+    for x, f in ((20, "east"), (32, "west")):
+        k.put(c, x, g + 1, 38, S("minecraft:lectern", facing=f, has_book=False, powered=False)), k.put(c, x, g + 1, 39, "minecraft:potted_fern")
+    k.put(c, 23, g + 5, 39, LAMP), k.put(c, 29, g + 5, 39, LAMP)
+    k.fill(c, 15, g, 41, 37, g, 46, "minecraft:polished_andesite"), k.fill(c, 15, g + 1, 41, 37, g + 1, 45, "minecraft:polished_andesite")
+    for x in range(16, 37, 4):
+        k.put(c, x, g + 2, 44, TRIM), k.fill(c, x, g + 3, 44, x, g + 9, 44, PIL), k.put(c, x, g + 10, 44, "minecraft:chiseled_quartz_block")
+    k.fill(c, 15, g + 2, 41, 37, g + 10, 43, AIR), k.fill(c, 14, g + 11, 40, 38, g + 11, 45, TRIM)
+    for x in range(14, 39):                              # pediment with a shallow field and a round light
+        a = min(x - 13, 39 - x)
+        for z in range(37, 46):
+            h = g + 12 + a // 2
+            k.put(c, x, h, z, COP if a % 2 else k.slab(COPS))
+            k.fill(c, x, g + 12, z, x, h - 1, z, TRIM if z == 45 and h - g - 12 < 2 else WALL if z == 44 else AIR if z == 45 else WALL) if h > g + 12 else None
+    k.fill(c, 25, g + 13, 44, 27, g + 15, 44, PIL), k.fill(c, 26, g + 13, 44, 26, g + 15, 44, GLASS), k.fill(c, 25, g + 14, 44, 27, g + 14, 44, GLASS)
+    for i in range(2):                                   # broad steps, door level brought down inside
+        for x in range(15, 38):
+            k.put(c, x, g + 1 - i, 46 + i, k.stair("minecraft:stone_brick_stairs", "north")) if (x, g, 46 + i) in c.blocks or i == 0 else None
+    for x in range(23, 30):
+        k.fill(c, x, g + 1, 41, x, g + 1, 42, AIR), k.put(c, x, g + 1, 42, k.stair("minecraft:stone_brick_stairs", "south"))
+    k.fill(c, 36, g + 6, 44, 36, g + 7, 44, "minecraft:cracked_stone_bricks"), k.fill(c, 36, g + 4, 44, 36, g + 4, 44, "minecraft:diorite")      # cracked column, shored
+    for z, y1 in ((45, 9), (43, 9)):
+        k.fill(c, 36, g + 2, z, 36, g + 10, z, S("minecraft:spruce_log", axis="y"))
+    k.fill(c, 35, g + 2, 44, 35, g + 10, 44, S("minecraft:spruce_log", axis="y")), k.fill(c, 34, g + 6, 43, 37, g + 6, 43, S("minecraft:stripped_spruce_log", axis="x"))
+    # --- rotunda furniture: ring desk, globe, catalogue
+    for x in range(cx - 4, cx + 5):
+        for z in range(cz - 4, cz + 5):
+            if 2.4 < math.hypot(x - cx, z - cz) <= 3.4 and not (x == cx and z > cz):
+                k.put(c, x, g + 1, z, k.slab("minecraft:dark_oak_slab", "top"))
+    k.put(c, cx, g + 1, cz, "minecraft:polished_deepslate"), k.put(c, cx, g + 2, cz, st("supplementaries:globe", facing="south"))
+    eq(c, cx - 3, g + 2, cz, PC, facing="east", state="off"), eq(c, cx + 3, g + 2, cz, PC, facing="west", state="off"), k.put(c, cx, g + 2, cz - 3, S("minecraft:candle", candles=3, lit=False, waterlogged=False))
+    k.fill(c, cx, g + 18, cz, cx, g + 26, cz, CHAIN), k.fill(c, cx - 2, g + 17, cz, cx + 2, g + 17, cz, "minecraft:dark_oak_fence"), k.fill(c, cx, g + 17, cz - 2, cx, g + 17, cz + 2, "minecraft:dark_oak_fence")
+    k.put(c, cx, g + 27, cz, CHAIN)
+    for dx, dz in ((2, 0), (-2, 0), (0, 2), (0, -2)):
+        k.put(c, cx + dx, g + 16, cz + dz, LAMP)
+    for i in range(8):                                   # lamps under both galleries, reading spots
+        a = math.radians(45 * i + 22.5)
+        x, z = round(cx + 8.4 * math.cos(a)), round(cz + 8.4 * math.sin(a))
+        k.put(c, x, F1 - 1, z, LAMP), k.put(c, x, F2 - 1, z, LAMP)
+        if i % 2:
+            k.put(c, x, F1 + 1, z, S("minecraft:lectern", facing="south" if z < cz else "north", has_book=False, powered=False))
+        else:
+            k.put(c, x, F2 + 1, z, k.stair("minecraft:dark_oak_stairs", "north" if z < cz else "south"))
+    chest(c, cx + 9, F2 + 1, cz + 2, "p19_nexus_archive_library", "west")
+    # --- west wing: double height reading room with a balcony
+    k.fill(c, 4, g, 18, 14, g, 34, OAK), k.fill(c, 5, g, 20, 12, g, 32, "minecraft:red_terracotta")
+    for z in (20, 23, 29, 32):
+        k.fill(c, 6, g + 1, z, 11, g + 1, z, k.slab("minecraft:dark_oak_slab", "top"))
+        for x in (6, 8, 10):
+            k.put(c, x, g + 1, z - 1, k.stair("minecraft:dark_oak_stairs", "north")) if rng.random() < .85 else None
+            k.put(c, x + 1, g + 1, z + 1, k.stair("minecraft:dark_oak_stairs", "south")) if z < 32 and rng.random() < .85 else None
+        k.put(c, 8, g + 2, z, S("minecraft:lantern", hanging=False, waterlogged=False)), k.put(c, 6 + z % 5, g + 2, z, S("cluttered:book_open", facing="north", waterlogged=False)) if z % 5 != 2 else None
+    for z in list(range(18, 24)) + list(range(29, 35)):
+        k.fill(c, 14, g + 1, z, 14, g + 4, z, SHELF)
+    k.fill(c, 11, F1, 18, 14, F1, 34, OAK), k.fill(c, 11, F1 + 1, 18, 11, F1 + 1, 34, "minecraft:dark_oak_fence")
+    for z in list(range(18, 24)) + list(range(29, 35)):
+        k.fill(c, 14, F1 + 1, z, 14, F1 + 3, z, SHELF)
+    for z in (19, 26, 33):
+        k.fill(c, 11, g + 1, z, 11, F1 - 1, z, S("minecraft:stripped_dark_oak_log", axis="y")), k.put(c, 12, F1 - 1, z, LAMP)
+        k.fill(c, 4, g + 10, z, 14, g + 10, z, S("minecraft:stripped_dark_oak_log", axis="x")), k.fill(c, 7, g + 8, z, 7, g + 9, z, CHAIN), k.put(c, 7, g + 7, z, LAMP)
+    k.put(c, 11, g + 1, 26, AIR), k.fill(c, 11, g + 1, 26, 11, F1 - 1, 26, AIR), k.put(c, 13, F1 + 1, 21, k.stair("minecraft:dark_oak_stairs", "east")), k.put(c, 13, F1 + 1, 31, k.stair("minecraft:dark_oak_stairs", "east"))
+    # --- east wing: map room below, conservation and curator above
+    k.fill(c, 38, g, 18, 48, g, 34, OAK), k.fill(c, 38, F1, 18, 48, F1, 34, OAK)
+    for z in (20, 22, 30, 32):
+        k.fill(c, 45, g + 1, z, 47, g + 1, z, S("minecraft:barrel", facing="south", open=False))
+        k.fill(c, 45, g + 2, z, 47, g + 2, z, S("minecraft:barrel", facing="south", open=False)) if z % 4 == 2 else k.put(c, 46, g + 2, z, "minecraft:potted_fern")
+    k.fill(c, 40, g + 1, 20, 42, g + 1, 23, k.slab("minecraft:dark_oak_slab", "top")), k.fill(c, 40, g + 2, 20, 42, g + 2, 22, "minecraft:white_carpet"), k.put(c, 41, g + 2, 23, S("minecraft:candle", candles=2, lit=False, waterlogged=False))
+    k.fill(c, 40, g + 1, 29, 42, g + 1, 32, k.slab("minecraft:dark_oak_slab", "top")), k.put(c, 41, g + 2, 30, st("supplementaries:globe", facing="north")), k.fill(c, 40, g + 2, 31, 42, g + 2, 32, "minecraft:light_gray_carpet")
+    k.put(c, 48, g + 1, 26, "minecraft:cartography_table"), k.put(c, 48, g + 1, 25, "minecraft:cartography_table"), k.put(c, 48, g + 1, 27, "minecraft:lodestone"), k.fill(c, 38, g + 1, 18, 38, g + 4, 23, SHELF), k.fill(c, 38, g + 1, 29, 38, g + 4, 34, SHELF)
+    for z in (21, 26, 31):
+        k.put(c, 43, F1 - 1, z, LAMP)
+    k.fill(c, 38, F1 + 1, 24, 48, F1 + 4, 24, OAK)
+    opening(c, 40, F1 + 1, 24, "minecraft:dark_oak_door", "north")
+    k.fill(c, 40, F1 + 1, 19, 45, F1 + 1, 19, k.slab("minecraft:birch_slab", "top")), k.fill(c, 41, F1 + 1, 22, 44, F1 + 1, 22, k.slab("minecraft:birch_slab", "top")), k.put(c, 42, F1 + 2, 22, S("cluttered:book_open", facing="north", waterlogged=False)), k.put(c, 44, F1 + 2, 22, "minecraft:white_carpet")
+    k.put(c, 46, F1 + 1, 19, S("minecraft:loom", facing="south")), k.put(c, 47, F1 + 1, 19, S("minecraft:grindstone", face="floor", facing="south")), k.put(c, 48, F1 + 1, 21, S("minecraft:water_cauldron", level=1)), k.put(c, 41, F1 + 2, 19, S("minecraft:brewing_stand", has_bottle_0=False, has_bottle_1=False, has_bottle_2=False)), k.put(c, 43, F1 + 1, 21, k.stair("minecraft:birch_stairs", "north"))
+    k.fill(c, 43, F1 + 1, 30, 46, F1 + 1, 30, k.slab("minecraft:dark_oak_slab", "top")), eq(c, 44, F1 + 2, 30, PC, facing="south", state="off"), k.put(c, 44, F1 + 1, 31, k.stair("minecraft:dark_oak_stairs", "south")), k.put(c, 46, F1 + 2, 30, "minecraft:potted_fern"), k.fill(c, 40, F1 + 1, 34, 47, F1 + 3, 34, SHELF), k.fill(c, 42, F1 + 1, 32, 46, F1 + 1, 33, "minecraft:red_carpet")
+    for x, f in ((43, "south"), (46, "south")):
+        k.put(c, x, F1 + 1, 28, k.stair("minecraft:dark_oak_stairs", "north"))
+    k.fill(c, 38, g + 11, 18, 48, g + 11, 34, AIR), chest(c, 48, F1 + 1, 33, "p19_nexus_archive_library", "west")
+    for z in (21, 30):
+        k.fill(c, 38, g + 10, z, 48, g + 10, z, S("minecraft:stripped_dark_oak_log", axis="x")), k.put(c, 43, g + 9, z, LAMP)
+    # --- north block: stair from depot to both galleries
+    k.fill(c, 20, g, 5, 32, g, 15, "minecraft:polished_andesite"), k.fill(c, 20, F1, 5, 32, F1, 15, OAK), k.fill(c, 20, F2, 5, 32, F2, 15, OAK)
+    flight(c, 22, g + 1, 6, "east", 6, "minecraft:stone_brick_stairs", 1, None, BASE), flight(c, 31, F1 + 1, 9, "west", 5, "minecraft:dark_oak_stairs", 1, None, OAK)
+    k.fill(c, 21, F1 + 1, 7, 26, F1 + 1, 7, "minecraft:dark_oak_fence"), k.put(c, 21, F1 + 1, 6, "minecraft:dark_oak_fence"), k.fill(c, 28, F2 + 1, 10, 32, F2 + 1, 10, "minecraft:dark_oak_fence"), k.fill(c, 28, F2 + 1, 8, 32, F2 + 1, 8, "minecraft:dark_oak_fence")
+    # --- depot: shell under rotunda and north block
+    X1, Z1, X2, Z2, B = 10, 4, 42, 37, g - 7
+    k.fill(c, X1, B, Z1, X2, g - 1, Z2, BASE), k.fill(c, X1 + 1, B + 1, Z1 + 1, X2 - 1, g - 2, Z2 - 1, AIR), k.fill(c, X1 + 1, B, Z1 + 1, X2 - 1, B, Z2 - 1, "minecraft:polished_andesite")
+    flight(c, 31, B + 1, 12, "west", 7, "minecraft:stone_brick_stairs", 1, None, BASE)
+    k.fill(c, 26, g + 1, 11, 32, g + 1, 11, "minecraft:dark_oak_fence"), k.fill(c, 26, g + 1, 13, 32, g + 1, 13, "minecraft:dark_oak_fence"), k.put(c, 32, g + 1, 12, "minecraft:dark_oak_fence")
+    for x in range(15, 40, 6):
+        for z in (15, 22, 29):
+            k.fill(c, x, B + 1, z, x, g - 2, z, "minecraft:light_gray_concrete") if x not in (27,) else None
+    k.fill(c, 26, B + 1, 15, 26, g - 2, 36, "minecraft:light_gray_concrete"), k.fill(c, 27, B + 1, 15, 41, g - 2, 15, "minecraft:light_gray_concrete")
+    opening(c, 26, B + 1, 18, "minecraft:dark_oak_door", "west"), opening(c, 34, B + 1, 15, "minecraft:dark_oak_door", "north")
+    for i, x in enumerate((12, 13, 16, 17, 20, 21, 24)):  # compact shelving on floor rails
+        for z in range(17, 36):
+            if z not in (25, 26):
+                k.fill(c, x, B + 1, z, x, B + 1, z, SHELF), k.fill(c, x, B + 2, z, x, B + 3, z, SHELF if rng.random() < .8 else S("minecraft:barrel", facing="west" if i % 2 == 0 else "east", open=False))
+        k.fill(c, x, B + 4, 17, x, B + 4, 35, k.slab("minecraft:smooth_stone_slab"))
+    for z in (17, 24, 27, 35):
+        k.fill(c, 11, B, z, 25, B, z, STEEL)
+    for x in (14, 18, 22):
+        for z in (19, 26, 33):
+            k.put(c, x, g - 2, z, STRIP)
+    # rare-book vault
+    k.fill(c, 28, B + 1, 27, 41, g - 2, 27, STEEL), k.fill(c, 34, B + 1, 28, 34, g - 2, 36, STEEL), k.fill(c, 30, B + 1, 27, 31, B + 3, 27, AIR), k.fill(c, 29, B + 1, 26, 29, B + 3, 26, "minecraft:gray_concrete"), k.fill(c, 29, B + 2, 25, 29, B + 2, 25, BARS)
+    for z in (30, 32, 34):
+        k.fill(c, 27, B + 1, z, 30, B + 2, z, SHELF) if z != 32 else k.fill(c, 28, B + 1, z, 30, B + 1, z, S("minecraft:chiseled_bookshelf", facing="north", slot_0_occupied=False, slot_1_occupied=False, slot_2_occupied=False, slot_3_occupied=False, slot_4_occupied=False, slot_5_occupied=False))
+    chest(c, 33, B + 1, 35, "p19_nexus_archive_library", "west"), k.put(c, 33, B + 1, 33, S("minecraft:lectern", facing="west", has_book=False, powered=False)), k.put(c, 31, g - 2, 32, STRIP)
+    # climate plant
+    opening(c, 38, B + 1, 27, "minecraft:dark_oak_door", "north"), vessel(c, 39, B + 1, 34, 2, 3), eq(c, 38, B + 1, 34, "create:mechanical_pump", facing="east"), pipe(c, [(37, B + 1, 34), (36, B + 1, 34), (36, B + 3, 34), (36, B + 3, 29)], "create:fluid_pipe"), eq(c, 41, B + 1, 29, CAP), eq(c, 41, B + 2, 29, CAP), eq(c, 41, B + 1, 30, CAP), k.put(c, 38, g - 2, 31, STRIP), crate(c, 35, B + 1, 28)
+    # digitising room
+    for x in (30, 33, 36, 39):
+        desk(c, x, B + 1, 24, "north", "birch")
+    eq(c, 31, B + 2, 24, MODEM, facing="down", on=False), k.put(c, 31, B + 1, 24, k.slab("minecraft:birch_slab", "top")), k.put(c, 34, B + 1, 24, k.slab("minecraft:birch_slab", "top")), k.put(c, 34, B + 2, 24, S("cluttered:book_open", facing="north", waterlogged=False))
+    for z in range(17, 22):
+        k.put(c, 41, B + 1, z, STEEL), k.put(c, 41, B + 2, z, "minecraft:gray_concrete" if z % 2 else STEEL)
+    eq(c, 41, B + 3, 18, PC, facing="west", state="off"), k.fill(c, 29, B + 1, 17, 32, B + 1, 17, S("minecraft:barrel", facing="south", open=False)), k.fill(c, 29, B + 2, 17, 30, B + 2, 17, S("minecraft:barrel", facing="south", open=False))
+    for x in (31, 37):
+        k.put(c, x, g - 2, 20, STRIP)
+    crate(c, 12, B + 1, 6), crate(c, 12, B + 1, 7), crate(c, 13, B + 1, 6), k.fill(c, 16, B + 1, 6, 19, B + 1, 6, k.slab("minecraft:spruce_slab", "top")), k.put(c, 17, B + 2, 6, "minecraft:white_carpet"), k.put(c, 18, g - 2, 9, STRIP), k.put(c, 36, g - 2, 9, STRIP), k.fill(c, 38, B + 1, 6, 40, B + 2, 6, SHELF)
+    for y in (F1, F2):                                   # periodicals and study carrels beside the stair
+        k.fill(c, 20, y + 1, 11, 20, y + 3, 15, SHELF), k.fill(c, 32, y + 1, 12, 32, y + 3, 15, SHELF)
+        k.fill(c, 22, y + 1, 13, 23, y + 1, 13, k.slab("minecraft:dark_oak_slab", "top")), k.fill(c, 29, y + 1, 13, 30, y + 1, 13, k.slab("minecraft:dark_oak_slab", "top"))
+        k.put(c, 22, y + 1, 14, k.stair("minecraft:dark_oak_stairs", "south")), k.put(c, 29, y + 1, 14, k.stair("minecraft:dark_oak_stairs", "south")), k.put(c, 23, y + 2, 13, S("cluttered:book_open", facing="north", waterlogged=False)), k.put(c, 30, y + 2, 13, S("minecraft:lantern", hanging=False, waterlogged=False))
+    k.fill(c, 20, F2 + 1, 5, 27, F2 + 2, 5, S("minecraft:barrel", facing="south", open=False)), k.put(c, 24, F2 + 1, 8, "minecraft:cartography_table"), k.put(c, 26, F2 - 1, 12, LAMP), k.put(c, 26, F1 - 1, 9, LAMP), k.put(c, 23, g + 1, 13, S("minecraft:decorated_pot", facing="south", cracked=False, waterlogged=False))
+    # receiving and sorting, north end of the depot
+    for x in range(12, 24):
+        k.put(c, x, B + 1, 10, OAK if x % 4 == 0 else SHELF), k.put(c, x, B + 2, 10, OAK if x % 4 == 0 else S("minecraft:barrel", facing="south", open=False) if rng.random() < .7 else AIR), k.put(c, x, B + 3, 10, k.slab("minecraft:dark_oak_slab"))
+        k.put(c, x, B + 1, 13, OAK if x % 4 == 0 else S("minecraft:barrel", facing="south", open=False)), k.put(c, x, B + 2, 13, OAK if x % 4 == 0 else SHELF if rng.random() < .7 else AIR), k.put(c, x, B + 3, 13, k.slab("minecraft:dark_oak_slab"))
+    for x, b in ((35, "minecraft:chiseled_quartz_block"), (37, "minecraft:chiseled_sandstone"), (39, "minecraft:chiseled_stone_bricks")):
+        k.put(c, x, B + 1, 10, "minecraft:spruce_planks"), k.put(c, x, B + 2, 10, b), k.put(c, x + 1, B + 1, 10, k.slab("minecraft:spruce_slab"))
+    k.fill(c, 38, B + 1, 13, 41, B + 1, 13, k.slab("minecraft:dark_oak_slab", "top")), k.put(c, 39, B + 2, 13, S("cluttered:book_open", facing="north", waterlogged=False)), k.put(c, 41, B + 2, 13, "minecraft:light_gray_carpet"), k.put(c, 39, B + 1, 12, k.stair("minecraft:dark_oak_stairs", "north"))
+    k.fill(c, 24, B + 1, 6, 28, B + 1, 6, k.slab("minecraft:spruce_slab", "top")), k.put(c, 25, B + 2, 6, "minecraft:brown_carpet"), k.put(c, 27, B + 2, 6, "minecraft:white_carpet"), crate(c, 32, B + 1, 6), crate(c, 33, B + 1, 6), crate(c, 33, B + 2, 6), k.put(c, 27, g - 2, 8, STRIP)
+    # --- marks of use and age
+    for x, y, z in ((22, g + 1, 20), (31, F1 + 1, 32), (20, F2 + 1, 24), (45, F1 + 1, 26), (9, g + 1, 26)):
+        k.put(c, x, y, z, SHELF) if k.is_air(c, x, y, z) else None
+    k.put(c, 30, g + 1, 22, "minecraft:cauldron"), k.put(c, 23, g + 1, 31, "minecraft:gray_carpet")
+    for x, z in ((40, 49), (41, 49), (43, 50)):          # drums of an older column on the lawn
+        k.put(c, x, g + 1, z, S("minecraft:quartz_pillar", axis="x")) if (x, g, z) in c.blocks else None
+    for x in range(53):
+        for z in range(55):
+            if (x, g, z) not in c.blocks or k.get(c, x, g, z) != "minecraft:grass_block" or not k.is_air(c, x, g + 1, z):
+                continue
+            if 23 <= x <= 29 and z > 47:
+                k.put(c, x, g, z, "minecraft:polished_andesite" if noise(189, x, z, 2) < .7 else "minecraft:mossy_cobblestone")
+                continue
+            near = any(k.get(c, x + a, g + 1, z + b) == BASE for a, b in VEC.values())
+            if near and noise(190, x, z, 3) > .5:        # ivy mounds climb the plinth
+                for v in range(1, 2 + int(noise(191, x, z, 2) * 5)):
+                    k.put(c, x, g + v, z, k.leaves("minecraft:azalea_leaves" if v % 2 else "minecraft:oak_leaves"))
+            elif rng.random() < .22:
+                k.put(c, x, g + 1, z, rng.choice(["minecraft:short_grass", "minecraft:fern", "minecraft:short_grass", "minecraft:lily_of_the_valley"]))
+    for x in (12, 40):
+        k.fill(c, x, g + 1, 38, x + 1, g + 1, 44, k.leaves("minecraft:oak_leaves"))
+    for x, z, h in ((6, 45, 9), (46, 45, 8), (9, 9, 9), (43, 9, 8)):
+        if k.get(c, x, g, z) == "minecraft:grass_block":
+            k.fill(c, x, g + 1, z, x, g + 2, z, AIR), k.tree(c, x, g + 1, z, "oak", rng, h)
+    for x in (21, 31):
+        k.street_lamp(c, x, g, 50, lit=False) if (x, g, 50) in c.blocks and k.is_air(c, x, g + 1, 50) else None
+    for x, f in ((22, "east"), (30, "west")):
+        k.bench(c, x, g + 1, 51, f, 2, "dark_oak") if (x, g, 52) in c.blocks and k.is_air(c, x, g + 1, 51) else None
+    for (x, y, z), v in list(c.blocks.items()):          # weather: stained stone, younger copper patches, moss at the foot
+        n = noise(192, x + y * .6, z - y * .3, 4)
+        if v[0] == WALL and (n > .66 or y < g + 5 and n > .52):
+            k.put(c, x, y, z, "minecraft:sandstone" if (x + y + z) % 3 else "minecraft:cut_sandstone")
+        elif v[0] == COP and n > .7:
+            k.put(c, x, y, z, COP2)
+        elif v[0] == BASE and y > g - 1 and n > .5:
+            k.put(c, x, y, z, "minecraft:mossy_stone_bricks" if n > .6 else "minecraft:cracked_stone_bricks")
+    wash(c, rng, .14, (0, g, 0, 52, 24, 54), .3), tidy(c)
     return c

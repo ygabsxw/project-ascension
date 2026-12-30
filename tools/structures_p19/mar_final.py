@@ -417,7 +417,7 @@ def passenger_ferry():
     cabin_deck(s, rng)
     bridge_deck(s)
     c = canvas(33, 40, 72)
-    bank(c, GF, lambda x, z: z / 27 + max(0, abs(x - 15) - 11) / 30, 2078, grass=.12)
+    bank(c, GF, lambda x, z: z / 27 + max(0, abs(x - 15) - 11) / 30, 2078, grass=.12, grass_top="minecraft:sand")
     shear(s, c, dy=GF - 4, roll=.25, cx=M, skip=())
     ramp(c)
     for p, v in list(c.blocks.items()):  # mar dentro do casco furado
@@ -520,7 +520,7 @@ def engine_room(s):
     eq(s, M, 2, Z0 + 44, "mekanism:basic_fluid_tank")
     eq(s, M, 3, Z0 + 44, "mekanism:basic_fluid_tank")
     for z in range(Z0 + 26, Z0 + 38):
-        k.put(s, M, 4, z, "factory_blocks:small_pipes") if z != Z0 + 38 else None
+        k.put(s, M, 4, z, "factory_blocks:small_pipes")
     for z in (Z0 + 24, Z0 + 46):
         k.put(s, M, 4, z, LANT)
 
@@ -567,7 +567,7 @@ def saloon(s, rng):
             k.put(s, M + sx, y + 2, z, lamp("down"))
     # Escada para as cabines, na meia-nau
     flight(s, M + 1, y, Z0 + 33, "north", 4, "minecraft:smooth_quartz_stairs", support=WHITE)
-    for z in range(Z0 + 28, Z0 + 33):
+    for z in range(Z0 + 31, Z0 + 34):
         k.put(s, M + 1, CAB, z, AIR)
     for sx in (-4, 0, 4):  # bancos da varanda
         for z in (z2 + 3,):
@@ -578,7 +578,7 @@ def cabin_deck(s, rng):
     """Corredor central com seis cabines, refeitório da tripulação à frente e botes laranja nos bordos."""
     z1, z2 = Z0 + 16, Z0 + 43
     pred, y = house_deck(s, z1, z2, 5, CAB, 3, 3, NAVY)
-    hole = {(M + 1, z) for z in range(Z0 + 28, Z0 + 33)}
+    hole = {(M + 1, z) for z in range(Z0 + 30, Z0 + 34)}
     for x in range(M - 7, M + 8):  # passadiço externo e piso
         for z in range(z1 - 1, z2 + 6):
             if (x, z) not in hole:
@@ -631,7 +631,7 @@ def bridge_deck(s):
         for z in range(z1, z2 + 1):
             if pred(x, y, z):
                 k.put(s, x, BRG, z, SMOOTH)
-    for z in range(z1 + 3, z1 + 7):  # vão da escada
+    for z in range(z1 + 5, z1 + 8):  # vão da escada
         k.put(s, M, BRG, z, AIR)
     for x in range(M - 7, M + 8):  # asas do passadiço
         for z in range(z1 + 3, z1 + 6):
@@ -648,9 +648,10 @@ def bridge_deck(s):
     eq(s, M + 3, y, z1 + 8, "minecraft:cartography_table")
     eq(s, M - 3, y, z1 + 8, "minecraft:lectern", facing="north", has_book=False)
     k.put(s, M + 3, y, z1 + 9, "minecraft:bookshelf")
-    for z in range(z1 + 3, z1 + 7):
+    for z in range(z1 + 4, z1 + 8):
         for sx in (-1, 1):
             k.put(s, M + sx, y, z, RAIL)
+    k.put(s, M, BRG, z1 + 4, k.stair("minecraft:smooth_quartz_stairs", "north"))
     k.door(s, M, y, z2, "mcwdoors:metal_windowed_door", "north")
     k.put(s, M - 2, y + 3, z1 + 6, k.lantern(True))
     k.put(s, M + 2, y + 3, z1 + 6, k.lantern(True))

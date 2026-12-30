@@ -109,6 +109,7 @@ Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git
 | 24 | `p19_small_downed_aircraft` (Aeronave pousada de emergência, era 3); `p19_small_downed_aircraft_b` (Helicóptero na clareira, era 3); `p19_small_downed_aircraft_c` (Planador preso nas árvores, era 3); `p19_small_stranded_convoy` (Comboio parado, era 4); `p19_small_stranded_convoy_b` (Jipes e acampamento, era 4); `p19_small_stranded_convoy_c` (Carreta-tanque tombada, era 4); `p19_small_rail_halt` (Parada de ramal, era 3); `p19_small_rail_halt_b` (Desvio com vagão abandonado, era 3); `p19_small_rail_halt_c` (Caixa-d'água de linha, era 3) | check sem erro, registro real, foto revista | achados com veículos em três versões |
 | 25 | `p19_industry_recycling_yard` (Pátio de Reciclagem Volta, era 4); `p19_sea_abyssal_ruins` (Ruínas do leito abissal, era 6) | check sem erro, registro real, foto revista | pátio de reciclagem e ruínas abissais |
 | 26 | `p19_helios_thermal_plant` (Termelétrica Helios, era 5) | check sem erro, registro real, foto revista | usina térmica Helios |
+| 27 | `p19_sea_passenger_ferry` (Ferry encalhado, era 4); `p19_city_sports_ground` (Praça de Esportes do Vale, era 5) | check sem erro, registro real, foto revista | ferry encalhado e complexo esportivo |
 
 ## Pendente em jogo
 
