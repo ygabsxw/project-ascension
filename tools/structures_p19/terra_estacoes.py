@@ -49,7 +49,7 @@ def capsule(c, x1, z1, x2, z2, F, color):
 
 
 @natural("p19_terra_weather_station", title="Posto meteorológico Vento Norte", category="ciência", function="Medição de vento, neve e radar meteorológico",
-         era=3, biomes=COLD, placement=place("land", G, 44, 1, 48), loot=WEATHER_LOOT, validation="pendente",
+         era=3, biomes=COLD, placement=place("land", G, 44, 1, 48), loot=WEATHER_LOOT, validation="visual",
          floors=[("Neve e abrigos", 4, 7, 5), ("Módulos sobre pernas", 8, 14, 9), ("Domo do radar", 17, 23, 18)],
          manual=["Os módulos ficam sobre pernas para a neve passar por baixo.", "A escada do módulo central sobe até o radar dentro do domo.",
                  "O balão está preso ao guincho e não voa. As antenas e o cata-vento são só de leitura visual."],
@@ -238,7 +238,7 @@ def weather_station():
 @natural("p19_terra_roadside_stop", title="Parada Quilômetro Zero", category="serviços", function="Posto, lanchonete e oficina de beira de estrada", era=3,
          biomes=["minecraft:plains", "minecraft:savanna", "minecraft:sunflower_plains", "minecraft:savanna_plateau", "biomesoplenty:grassland", "biomesoplenty:lush_savanna",
                  "biomesoplenty:scrubland", "regions_unexplored:prairie", "regions_unexplored:grassland"],
-         placement=place("land", G, 40, 1, 56), loot=STOP_LOOT, validation="pendente",
+         placement=place("land", G, 40, 1, 56), loot=STOP_LOOT, validation="visual",
          floors=[("Pátio, oficina e lanchonete", 4, 9, 6), ("Coberturas e letreiro", 10, 25, 14)],
          manual=["As bombas são peças de cena e não guardam combustível.", "A oficina tem um carro no elevador e uma vaga livre. A lanchonete abre pelo degrau do meio."],
          recovery="Bancada, máquina de café e eletrodomésticos saem com picareta. Os veículos são blocos comuns.")
