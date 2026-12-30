@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Teste interno"
+[[mods]]
+modId="ascension_portas_teste"
+version="1"
+displayName="Ascension: teste das portas (so servidor descartavel)"
+[[dependencies.ascension_portas_teste]]
+modId="ftbchunks"
+type="required"
+versionRange="*"
+ordering="AFTER"
+side="SERVER"
