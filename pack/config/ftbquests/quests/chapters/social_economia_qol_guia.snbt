@@ -33,7 +33,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Ferramentas Sociais & QoL"
+			title: "Guia: Ferramentas Sociais \\& QoL"
 			x: 0.0d
 			y: 0.0d
 		}
@@ -229,5 +229,5 @@
 		}
 	]
 	subtitle: ["Lojas, câmera, voz, organização do inventário, consultas e proteção do mundo"]
-	title: "Social, Economia, Fotografia, Voz & Qualidade de Vida"
+	title: "Social, Economia, Fotografia, Voz \\& Qualidade de Vida"
 }

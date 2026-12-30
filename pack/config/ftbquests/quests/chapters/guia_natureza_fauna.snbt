@@ -440,7 +440,7 @@
 		}
 		{
 			description: [
-				"O golem de cobre do Friends & Foes anda pela sala e aperta botões de cobre. Dá para usar isso em iluminação, porta e brinquedo de redstone. Com o tempo ele oxida, como o bloco."
+				"O golem de cobre do Friends \\& Foes anda pela sala e aperta botões de cobre. Dá para usar isso em iluminação, porta e brinquedo de redstone. Com o tempo ele oxida, como o bloco."
 				"O Glare vive em caverna exuberante e se irrita com lugar escuro. Dome com Glow Berries e leve-o para conferir a luz da mina."
 			]
 			icon: { id: "minecraft:carved_pumpkin" }
@@ -640,7 +640,7 @@
 			]
 			shape: "gear"
 			size: 1.25d
-			subtitle: "Critters & Companions na escalada"
+			subtitle: "Critters \\& Companions na escalada"
 			tasks: [
 				{
 					id: "400C923F01B175E2"

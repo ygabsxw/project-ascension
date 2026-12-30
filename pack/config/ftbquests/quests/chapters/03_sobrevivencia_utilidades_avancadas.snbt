@@ -34,7 +34,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Sobrevivência & Organização"
+			title: "Guia: Sobrevivência \\& Organização"
 			x: 0.0d
 			y: 7.5d
 		}
@@ -129,7 +129,7 @@
 					type: "item"
 				}
 			]
-			title: "Upgrade de Coleta & Ímã"
+			title: "Upgrade de Coleta \\& Ímã"
 			x: 6.0d
 			y: 0.0d
 		}
@@ -164,7 +164,7 @@
 					type: "item"
 				}
 			]
-			title: "Compactação & Alimentação"
+			title: "Compactação \\& Alimentação"
 			x: 6.0d
 			y: 1.5d
 		}
@@ -295,7 +295,7 @@
 					type: "item"
 				}
 			]
-			title: "Storage Controller & Linking Tool"
+			title: "Storage Controller \\& Linking Tool"
 			x: 4.0d
 			y: 6.0d
 		}
@@ -467,5 +467,5 @@
 		}
 	]
 	subtitle: ["Mochilas, drawers, Waystones, SecurityCraft, equipe e organização de base"]
-	title: "Sobrevivência, Armazenamento & Segurança (Guia Prático)"
+	title: "Sobrevivência, Armazenamento \\& Segurança (Guia Prático)"
 }

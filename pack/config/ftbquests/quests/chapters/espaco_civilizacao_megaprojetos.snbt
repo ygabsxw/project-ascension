@@ -278,7 +278,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "Megaprojeto 7 · Laboratório & Observatório"
+			title: "Megaprojeto 7 · Laboratório \\& Observatório"
 			x: 6.0d
 			y: 0.0d
 		}
@@ -570,5 +570,5 @@
 		}
 	]
 	subtitle: ["Os 14 megaprojetos orbitais opcionais para uma civilização multiplanetária"]
-	title: "Programa Espacial · 7. Civilização & Megaprojetos"
+	title: "Programa Espacial · 7. Civilização \\& Megaprojetos"
 }

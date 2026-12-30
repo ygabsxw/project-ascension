@@ -128,7 +128,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Farm & Charm: a base das outras cozinhas"
+			subtitle: "Farm \\& Charm: a base das outras cozinhas"
 			tasks: [
 				{
 					id: "254CA69576DE0A77"
@@ -148,9 +148,9 @@
 		{
 			dependencies: ["45EAD8C839E2B0ED"]
 			description: [
-				"A Baker Station é a bancada de massa e bolo. Leva tijolos, lajes de madeira e farinha. O pão e o bolo terminam no Stove do Farm & Charm."
+				"A Baker Station é a bancada de massa e bolo. Leva tijolos, lajes de madeira e farinha. O pão e o bolo terminam no Stove do Farm \\& Charm."
 				"A Cooking Pan do restaurante leva quatro barras de cobre e um graveto e faz os pratos rápidos. A cervejaria pede dois caldeirões, um forno, ferro e tábuas."
-				"Fermento serve para o pão e para a cerveja. A panela do Farm & Charm faz 12 por vez com açúcar, água e trigo: deixe um baú só para ele."
+				"Fermento serve para o pão e para a cerveja. A panela do Farm \\& Charm faz 12 por vez com açúcar, água e trigo: deixe um baú só para ele."
 			]
 			id: "50545E1A631A0454"
 			optional: true
@@ -257,7 +257,7 @@
 		}
 		{
 			description: [
-				"O Coconut Slice vem do coco das praias quentes do Ecologics. A pérola do Critters & Companions vem do marisco no fundo do mar."
+				"O Coconut Slice vem do coco das praias quentes do Ecologics. A pérola do Critters \\& Companions vem do marisco no fundo do mar."
 				"Nenhum dos dois é caro, mas ambos mostram que vale parar no litoral em vez de só passar de barco. Olhe também nas pedras, na areia e na água rasa."
 				"Antes de levar um bicho para casa, procure no JEI o que ele come. Vários só aceitam uma comida específica."
 			]
@@ -357,5 +357,5 @@
 		}
 	]
 	subtitle: ["MineColonies, Serene Seasons, Let's Do, Farmer's Delight e manejo animal (opcional)"]
-	title: "Colônias, Estações, Culinária & Fauna"
+	title: "Colônias, Estações, Culinária \\& Fauna"
 }

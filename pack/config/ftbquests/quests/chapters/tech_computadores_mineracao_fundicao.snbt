@@ -73,7 +73,7 @@
 					type: "item"
 				}
 			]
-			title: "CC: Tweaked & Advanced Peripherals"
+			title: "CC: Tweaked \\& Advanced Peripherals"
 			x: 2.0d
 			y: 0.0d
 		}
@@ -148,7 +148,7 @@
 					type: "item"
 				}
 			]
-			title: "QuarryPlus & dimensões de mineração"
+			title: "QuarryPlus \\& dimensões de mineração"
 			x: 2.0d
 			y: 3.0d
 		}
@@ -399,5 +399,5 @@
 		}
 	]
 	subtitle: ["Programas, pedreiras, metal derretido, campos de força e drops simulados"]
-	title: "Computadores, Mineração, Fundição, HNN & Replication"
+	title: "Computadores, Mineração, Fundição, HNN \\& Replication"
 }

@@ -343,7 +343,7 @@
 			dependencies: ["30D55EB8D535D737"]
 			description: [
 				"Em uma receita sequencial, o JEI mostra a peça inicial, as etapas e o número de voltas. Monte um Deployer ou prensa para cada etapa, na ordem exibida."
-				"Treine com o Steam Engine portátil do Stuff & Additions: chapa de latão, Cogwheel, Large Cogwheel, Propeller e Andesite Alloy, em 3 voltas."
+				"Treine com o Steam Engine portátil do Stuff \\& Additions: chapa de latão, Cogwheel, Large Cogwheel, Propeller e Andesite Alloy, em 3 voltas."
 				"Etapa pulada significa Deployer sem item. Um baú com funil para cada máquina evita que uma falta estrague o circuito inteiro."
 			]
 			icon: { id: "create_sa:steam_engine" }

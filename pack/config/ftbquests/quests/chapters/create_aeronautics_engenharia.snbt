@@ -195,7 +195,7 @@
 					type: "checkmark"
 				}
 			]
-			title: "Controle, Claims & Segurança"
+			title: "Controle, Claims \\& Segurança"
 			x: 4.0d
 			y: 2.25d
 		}
@@ -236,5 +236,5 @@
 		}
 	]
 	subtitle: ["Centro de massa, propulsão, controle de voo, pneus Offroad, claims e resgate"]
-	title: "Aeronautics & Offroad · Aviação, Carros & Física Sable"
+	title: "Aeronautics \\& Offroad · Aviação, Carros \\& Física Sable"
 }
