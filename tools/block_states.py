@@ -59,6 +59,37 @@ BUILTIN = {
     "wall_skull": {"facing": H4},
 }
 
+# Properties the server registry has but the blockstate files omit (values copied from tests/phase19/registry.js,
+# exported by a real server on 2026-12-30). Exact blocks only: any other unknown property is still an error.
+SERVER_PROPS = {}
+for _prop, _values, _blocks in (
+    ("multiblockslave", ["true", "false"],
+     "immersiveengineering:cloche"),
+    ("active", ["true", "false"],
+     "mekanism:chemical_crystallizer mekanism:chemical_dissolution_chamber "
+     "mekanism:chemical_infuser mekanism:chemical_oxidizer mekanism:chemical_washer "
+     "mekanism:electric_pump mekanism:electrolytic_separator mekanism:formulaic_assemblicator "
+     "mekanism:isotopic_centrifuge mekanism:rotary_condensentrator"),
+    ("level", [str(i) for i in range(9)],
+     "minecraft:composter"),
+    ("age", [str(i) for i in range(16)],
+     "minecraft:sugar_cane"),
+    ("books", ["1", "2", "3", "4"],
+     "supplementaries:book_pile"),
+    ("hour", [str(i) for i in range(24)],
+     "supplementaries:clock_block"),
+    ("rotation", [str(i) for i in range(5)],
+     "supplementaries:globe supplementaries:globe_sepia"),
+    ("light_level", [str(i) for i in range(16)],
+     "supplementaries:hourglass supplementaries:jar"),
+    ("facing", H4,
+     "supplementaries:jar"),
+    ("wind_strength", [str(i) for i in range(5)],
+     "supplementaries:wind_vane"),
+):
+    for _block in _blocks.split():
+        SERVER_PROPS.setdefault(_block, {})[_prop] = _values
+
 
 def builtin_props(block: str):
     short = block.split(":", 1)[1]
@@ -168,6 +199,8 @@ def check(block: str, props: dict[str, str], states: dict | None = None) -> list
     errors = []
     if block.startswith("minecraft:") and not known:
         known = builtin_props(block) or known
+    if block in SERVER_PROPS:
+        known = {**known, **SERVER_PROPS[block]}
     for prop, value in props.items():
         if prop in known:
             # Multipart files only list the value that adds a model part ("true").
