@@ -190,21 +190,35 @@ Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git
 | 29 | `p19_plan_fusion_hall` (Salão de fusão, era 8) | check sem erro, registro real, foto revista | salão de fusão |
 | 30 | `p19_plan_data_center` (Data center Duas Naves, era 6); `p19_fab_chemical_plant` (Planta química Coluna Leste, era 6); `p19_plan_airfield_module` (Módulo de aeródromo, era 5); `p19_plan_container_quay` (Cais de contêineres, era 6) | check sem erro, registro real, foto revista | data center, planta química, aeródromo e cais modulares |
 
-## Baú de Vênus e percurso com gravidade (WIP, branch `entradas-antigas`)
+## Lava em Vênus e Mercúrio, e percurso com gravidade (branch `entradas-antigas`)
 
-Parado em 30/12 às 18:40, a pedido do Líder, com a auditoria completa pela metade. Não integrar antes de concluir o que falta abaixo.
-
-- **Causa:** no bioma infernal, `minecraft:delta` troca por lava o piso fechado por baixo e pelos lados, e `ad_astra:infernal_spire_column` ergue colunas dentro da base. Os dois rodam depois da construção.
-- **Vênus a e b:** o caminho até os baús virou tijolo do Nether, que os dois deixam em paz (`TRILHAS` e `DEGRAUS` em `structures_p12/entradas.py`). São 17 blocos trocados em `_f19a` e 66 em `_f19b`, onde a escada também sobe dois blocos além do terraço. Nenhum baú mudou de lugar; a ideia anterior, de mover o baú de cima de `_f19a`, foi abandonada.
+- **Causa:** `minecraft:delta` roda depois da construção e troca por lava o piso fechado por baixo e pelos lados, com ar só em cima. Existe no bioma infernal de Vênus e em `ad_astra:mercury_deltas`. Em Vênus, `ad_astra:infernal_spire_column` também ergue colunas dentro da base.
+- **Vênus a e b:** o caminho até os baús virou tijolo do Nether, que os dois deixam em paz (`TRILHAS` e `DEGRAUS` em `structures_p12/entradas.py`). São 17 blocos trocados em `_f19a` e 66 em `_f19b`, onde a escada também sobe dois blocos além do terraço. Nenhum baú mudou de lugar.
+- **Mercúrio, `p19_space_mercury_crawler`:** mesma trilha em 4 pisos do habitáculo, (14, 17, 31), (15, 17, 31), (16, 17, 31) e (18, 17, 31), em `structures_p19/espaco_interno.py`. O resto do corredor tem vão embaixo e o delta não age. Os outros 96.749 blocos do molde são idênticos. No pior caso, antes 1 de 2 baús tinha rota; agora, 2 de 2.
 - **`percurso.py`:** o pulo segue a gravidade do planeta (tabela `GRAVIDADE`), aceita vão de até três blocos e, nos planetas, parte do chão 2 blocos abaixo do piso. `--delta` testa o pior caso de lava e colunas nos andares de cima.
 
-Conferido às 18:41, só nestas duas peças: trilhas e degraus presentes nos moldes, nenhum baú ou bloco com dados alterado, contagem igual à do manifesto, 4 de 4 baús com rota no percurso normal e no `--delta`.
+| Conferência (30/12, 20:16 a 20:45, moldes finais) | Resultado |
+|---|---|
+| `percurso.py --delta` | 4 construções, 12 de 12 baús com rota |
+| `percurso.py --todas` | 123 construções, 762 baús; sem rota só os 6 já conhecidos: 3 por porta de ferro (`genesis_wing_bunker` 2, `metro_station_ruin_b` 1) e 3 em `abandoned_nuclear_plant` |
+| `structures_p19/check.py` | 196 de 196 |
+| `real.py`, `catalog.py`, `spacing.py` | 209 modelos sem divergência; 695 e 621 registros sem mudança |
+| `audit_structures.py` completo e `structures_p19/bases.py --pack` | 0 erro; 13 de 13 |
+| As 7 bases sem entrada, com a gravidade (`lunar_mining_colony` a/b/c, `mercury_solar_observatory` a/b, `mars_biosphere` a/b) | pulo de 1 bloco: 0 de 17 baús; pulo do planeta: 17 de 17 |
+| Terra em mundo salvo (39 construções de 19 tipos, com a volta inteira gerada) | 162 de 168 baús com rota |
 
-Falta:
-1. `percurso.py --todas` e `structures_p19/check.py`: interrompidos, sem resultado com o código atual. Só rodar com o aviso do Líder.
-2. `percurso.py --delta` nas outras bases. Numa versão anterior reprovava `p19_space_mercury_crawler` (47, 18, 31), que não foi mexido.
-3. Refazer, com o código atual, a conta das 7 bases sem entrada que passam com a gravidade (17 baús) e a das construções da Terra em mundos salvos. As duas são de antes da última mudança do `percurso.py`.
-4. Rever a foto das duas peças e testar em jogo, em mundo novo, com lava e colunas de verdade.
+Os 6 baús da Terra sem rota no mundo salvo corrigem a conta anterior, que dava todos com rota. Nenhum vem do molde:
+
+| Construção e mundo | Baús | Causa |
+|---|---|---|
+| `p19_helios_collider`, `teste/server/world`, x 1670 z -10750 | 2 | pedra natural dentro do corredor, ao lado de um lago de petróleo do Oritech; sem ela, 2 de 2 |
+| `p19_sea_abyssal_ruins`, mesmo mundo, x -2798 z 2530 | 1 | relevo: a encosta soterrou metade da ruína |
+| `ocean_platform`, mesmo mundo, x 5579 z 1971 | 2 | o teste pôs uma `p19_city_steel_mill` em cima com `/place` às 11:37; um dos baús é dela |
+| `p19_aether_rift_observatory`, mundo `20261230-050034`, x 3888 z 2100 | 1 | cruzou com `p19_genesis_valley_reserve`, em mundo gerado antes do ajuste de espaçamento |
+
+Os três primeiros baús podem acontecer num mundo de verdade; dá para abrir caminho quebrando pedra. Nada foi mudado por isso.
+
+Falta: ver em jogo, em mundo novo, as trilhas de Vênus e Mercúrio com lava e colunas de verdade.
 
 ## Pendente em jogo
 
