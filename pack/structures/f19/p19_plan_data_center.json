@@ -1,0 +1,102 @@
+{
+  "id": "p19_plan_data_center",
+  "title": "Data center Duas Naves",
+  "kind": "schematic",
+  "category": "tecnologia",
+  "function": "Armazenamento em rede AE2 e Refined Storage com energia, refrigeração e operação",
+  "organization": "Nexus Technologies",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "ae2:16k_crafting_storage",
+    "ae2:cell_workbench",
+    "ae2:charger",
+    "ae2:chest",
+    "ae2:controller",
+    "ae2:crafting_monitor",
+    "ae2:crafting_unit",
+    "ae2:dense_energy_cell",
+    "ae2:energy_acceptor",
+    "ae2:inscriber",
+    "ae2:io_port",
+    "ae2:molecular_assembler",
+    "ae2:pattern_provider",
+    "computercraft:computer_normal",
+    "computercraft:printer",
+    "computercraft:redstone_relay",
+    "computercraft:speaker",
+    "computercraft:wireless_modem_advanced",
+    "immersiveengineering:connector_lv",
+    "mekanism:advanced_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "refinedstorage:16k_storage_block",
+    "refinedstorage:64k_storage_block",
+    "refinedstorage:autocrafter_manager",
+    "refinedstorage:autocrafting_monitor",
+    "refinedstorage:controller",
+    "refinedstorage:crafting_grid",
+    "refinedstorage:grid",
+    "refinedstorage:pattern_grid"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "mekanism:advanced_universal_cable",
+    "refinedstorage:cable",
+    "simplylight:illuminant_panel",
+    "computercraft:monitor_advanced",
+    "immersiveengineering:radiator",
+    "refinedstorage:disk_drive",
+    "ae2:drive",
+    "mekanism:basic_mechanical_pipe",
+    "immersiveengineering:capacitor_hv",
+    "computercraft:computer_advanced",
+    "ae2:energy_cell",
+    "refinedstorage:autocrafter",
+    "ae2:crafting_accelerator"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto, chapa de aço, vidro, cabo universal avançado, cubos de energia, controladores, drives, células de energia e unidades de crafting. Lista exata na mesa do Schematicannon.",
+    "Orientação: frente ao sul, tambor de operação no centro. Nave AE2 a oeste, nave Refined Storage a leste. Deixe 4 blocos livres ao norte para as torres.",
+    "Energia: a entrada é o conector LV em (4,4,30). O cabo de y=4 alimenta por cima quatro cubos, que têm a saída virada para baixo. O tronco sob o piso (y=1) sobe no aceitador AE2 em (14,3,10) e no controlador RS em (42,3,11). Confira no cubo: saída embaixo, entrada em cima.",
+    "AE2: coluna de controlador em (14,3 a 5,11), com três fileiras de até seis aparelhos por lado, abaixo do limite de oito canais por face. A ponte de células de energia no teto leva a rede à CPU de crafting e aos seis pattern providers: sete canais previstos.",
+    "Terminais AE2 são peças de cabo e não acompanham a planta. Ponha cabo fluix e terminal na face norte da célula (14,4,16).",
+    "Refined Storage: cabo contínuo atrás dos drives (z=10), por cima do corredor (y=6) e atrás dos grids (z=17).",
+    "Partida: ligue a energia, espere os cubos encherem, confira os dois controladores e só então ponha discos e células nos drives, que vêm vazios.",
+    "Os capacitores HV da sala de energia são reserva e não estão ligados.",
+    "Operação: computadores avançados e monitores estão encostados, sem programa. Se o painel não virar uma tela só, quebre e recoloque os monitores.",
+    "Expansão: a baia leste tem trilhas no piso e duas esperas de cabo em (42,2,30) e (47,2,30).",
+    "Limitações: a refrigeração é cena e não altera o jogo. Consumo, canais e a passagem de rede pelas células de energia não foram medidos; se a ponte não passar canal, troque-a por cabo denso."
+  ],
+  "compatibility": "Applied Energistics 2 + Refined Storage + Mekanism + CC:Tweaked + Immersive Engineering · operação pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabos sob o piso elevado",
+      0,
+      2,
+      1
+    ],
+    [
+      "Naves, energia e operação",
+      2,
+      7,
+      5
+    ],
+    [
+      "Galeria da operação e vigas",
+      8,
+      12,
+      9
+    ],
+    [
+      "Abóbadas e torres de exaustão",
+      13,
+      22,
+      15
+    ]
+  ]
+}

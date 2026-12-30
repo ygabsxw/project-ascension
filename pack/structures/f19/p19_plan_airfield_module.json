@@ -1,0 +1,71 @@
+{
+  "id": "p19_plan_airfield_module",
+  "title": "Módulo de aeródromo",
+  "kind": "schematic",
+  "category": "aviação",
+  "function": "Pista com cabeceira e luzes, taxiway, hangar de duas baias, torre de controle e abastecimento, com pontas que casam para repetir",
+  "organization": "Aether Institute",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:cogwheel",
+    "create:depot",
+    "create:fluid_tank",
+    "create:fluid_valve",
+    "create:hand_crank",
+    "create:mechanical_pump",
+    "create:portable_fluid_interface",
+    "minecraft:cartography_table",
+    "minecraft:lectern",
+    "simulated:navigation_table"
+  ],
+  "decoration": [
+    "tfmg:white_concrete",
+    "tfmg:concrete",
+    "tfmg:asphalt",
+    "tfmg:gray_concrete",
+    "tfmg:blue_concrete",
+    "tfmg:orange_concrete",
+    "mcwfences:mesh_metal_fence",
+    "tfmg:blue_concrete_slab",
+    "create:industrial_iron_block",
+    "tfmg:orange_concrete_slab",
+    "create:metal_girder",
+    "tfmg:yellow_concrete",
+    "tfmg:steel_ladder",
+    "createdeco:blue_zinc_lamp"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 112×35×80. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Terreno plano de 112×80, com a camada de baixo no nível do chão. A pista corre de oeste a leste, ao norte; a cabeceira 09 fica na ponta oeste. Para alongar a oeste, colocar outra cópia deslocada exatos 96 blocos para oeste, na mesma altura e com substituição de blocos ligada: as 16 colunas de leste da cópia nova cobrem a cabeceira antiga e a pista segue inteira. Para fechar a ponta leste, espelhar a planta no eixo x e colocar 105 blocos a leste da última: as 7 colunas comuns casam, e a cabeceira nova fica na outra ponta.",
+    "Insumos · Combustível líquido compatível com o motor usado nas aeronaves. Asfalto e concreto do TFMG, lanternas e lâmpadas para a sinalização. Aeronaves não fazem parte da planta.",
+    "Conexões · As luzes não precisam de cabo: as lâmpadas saem invertidas e acesas. O tanque 3×3×3 liga na bomba, no tubo, na válvula e na interface portátil do pátio. O tubo passa pela abertura da mureta.",
+    "Partida · 1) Conferir se o tanque virou um só bloco e encher por cima. 2) Encostar a aeronave com a interface dela diante da interface do pátio. 3) Abrir a válvula girando o eixo e tocar a manivela da bomba. Se o fluxo for ao contrário, inverter a bomba com a Wrench. 4) Fechar a válvula antes de afastar a aeronave.",
+    "Controle · A torre enxerga a pista inteira pela face norte. O computador sai sem programa. Aeronave espera na barra amarela antes de entrar na pista. Luz branca e vermelha ao lado da pista indicam só o ponto de toque: não medem ângulo.",
+    "Segurança · Pista de 17 de largura; asa maior passa sobre a grama, sem obstáculo alto até a biruta. Cada baia tem 27 de vão, 9 de altura na porta e 24 de fundo. Nada de fogo perto do tanque, que fica dentro da mureta amarela.",
+    "Manutenção · Manter as 16 colunas de cada ponta sem construção, senão a repetição apaga o que estiver ali. Repor lâmpada queimada pelo mesmo bloco, com a opção invertida.",
+    "Limitações · Um módulo sozinho tem 112 blocos de pista e pode ser curto para avião rápido: medir antes. Na cópia espelhada o número sai invertido e deve ser repintado como 27. Cada módulo repete torre, hangar e tanque; nas cópias do meio é possível tirar esses prédios. Nada foi montado nem operado no jogo. As folhas do hangar são fixas, recolhidas aos lados.",
+    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×2, create:cogwheel ×1, create:depot ×2, create:fluid_tank ×27, create:fluid_valve ×1, create:hand_crank ×3, create:mechanical_pump ×1, create:portable_fluid_interface ×1, minecraft:cartography_table ×1, minecraft:lectern ×1, simulated:navigation_table ×1. Tudo vazio e desligado."
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio e hangar",
+      1,
+      6,
+      4
+    ],
+    [
+      "Cabine da torre",
+      22,
+      26,
+      25
+    ]
+  ]
+}

@@ -112,6 +112,7 @@ Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git
 | 27 | `p19_sea_passenger_ferry` (Ferry encalhado, era 4); `p19_city_sports_ground` (Praça de Esportes do Vale, era 5) | check sem erro, registro real, foto revista | ferry encalhado e complexo esportivo |
 | 28 | `p19_nexus_archive_library` (Biblioteca e Arquivo da Rotunda, era 5) | check sem erro, registro real, foto revista | arquivo histórico Nexus |
 | 29 | `p19_plan_fusion_hall` (Salão de fusão, era 8) | check sem erro, registro real, foto revista | salão de fusão |
+| 30 | `p19_plan_data_center` (Data center Duas Naves, era 6); `p19_fab_chemical_plant` (Planta química Coluna Leste, era 6); `p19_plan_airfield_module` (Módulo de aeródromo, era 5); `p19_plan_container_quay` (Cais de contêineres, era 6) | check sem erro, registro real, foto revista | data center, planta química, aeródromo e cais modulares |
 
 ## Pendente em jogo
 
