@@ -112,3 +112,17 @@ ServerEvents.recipes((event) => {
     Q: "ascension:quantum_core",
   }).keepIngredient("ascension:quantum_core").id("ascension:p14_automate_calorite_from_core");
 });
+
+// Jurassic Reborn 1.4.2 lists seven paintings it never registers. One missing entry makes the game drop the
+// whole placeable list, vanilla paintings included, so only those seven names leave the tag.
+ServerEvents.tags("painting_variant", (event) => {
+  event.remove("minecraft:placeable", [
+    "jurassicreborn:alvarezsaurus",
+    "jurassicreborn:crassigyrinus",
+    "jurassicreborn:hadrosaurus",
+    "jurassicreborn:iguanodon",
+    "jurassicreborn:ouranosaurus",
+    "jurassicreborn:pleuroceras",
+    "jurassicreborn:segisaurus",
+  ]);
+});
