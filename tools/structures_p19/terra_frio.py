@@ -182,8 +182,9 @@ def seed_vault():
         k.put(c, x, f + 5, z, "factory_blocks:small_pipes")
     disc(c, cx, f, zc, 2.4, "minecraft:orange_terracotta")
     for dx in (-1, 0, 1):
-        eq(c, cx + dx, f + 1, zc, "jurassicreborn:dna_storage")
-    k.put(c, cx, f + 2, zc, st("jurassicreborn:display_block"))
+        eq(c, cx + dx, f + 1, zc, "jurassicreborn:dna_storage", facing="south", half="lower")
+        k.put(c, cx + dx, f + 2, zc, st("jurassicreborn:dna_storage", facing="south", half="upper"))
+    k.put(c, cx, f + 3, zc, st("jurassicreborn:display_block"))
     chest(c, cx - 5, f + 1, 15, "p19_polar_dna_bank", "east")
     k.put(c, cx + 5, f + 1, 15, BARREL)
 

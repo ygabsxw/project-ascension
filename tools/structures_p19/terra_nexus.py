@@ -54,8 +54,8 @@ def pad(c, cx, y, cz, r, base, park=True, port=True):
 
 
 @natural("p19_nexus_automation_foundry", title="Fundição de automação Nexus", category="fabrica", function="Montagem de drones em linha automática, com almoxarifado digital",
-         era=5, organization="Nexus Technologies", biomes=["minecraft:plains", "minecraft:meadow", "minecraft:forest", "minecraft:sunflower_plains", "biomesoplenty:grassland",
-                                                           "biomesoplenty:pasture", "regions_unexplored:prairie", "regions_unexplored:grassland"],
+         era=5, organization="Nexus Technologies", biomes=["minecraft:meadow", "minecraft:forest", "minecraft:sunflower_plains",
+                                                           "regions_unexplored:grassland"],
          placement=place("land", 4, 60, 1, 60), loot=NEXUS_LOOT, validation="visual",
          floors=[("Linhas de montagem e recepção", 4, 11, 8), ("Almoxarifado digital", 12, 19, 16), ("Controle de voo", 20, 27, 24), ("Pouso da cobertura", 28, 33, 30)],
          manual=["As duas linhas correm de oeste para leste. Ligue energia e rotação máquina por máquina, da prensa ao braço.",

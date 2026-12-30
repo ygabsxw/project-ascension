@@ -34,8 +34,8 @@ def band_floor(c, x1, z1, x2, z2, y, floor=WOOD):
 # ---------------------------------------------------------------- root: library, tower and square
 
 @natural("p19_terra_university", title="Campus universitário", function="Biblioteca, laboratórios, auditório e moradia",
-         biomes=["minecraft:plains", "minecraft:meadow", "minecraft:forest", "minecraft:birch_forest", "minecraft:sunflower_plains", "biomesoplenty:grassland",
-                 "biomesoplenty:pasture", "regions_unexplored:prairie", "regions_unexplored:grassland"],
+         biomes=["minecraft:meadow", "minecraft:forest", "minecraft:birch_forest", "minecraft:sunflower_plains",
+                 "regions_unexplored:grassland"],
          placement=place("land", G, 80, 3, 112), loot=LOOT,
          pools={"p19_university_labs": [("p19_university_labs", 1)], "p19_university_hall": [("p19_university_hall", 1)], "p19_university_housing": [("p19_university_housing", 1)]},
          floors=[("Salão de leitura e praça", 4, 9, 6), ("Primeira galeria", 10, 15, 11), ("Segunda galeria", 16, 21, 17), ("Cúpula e campanário", 22, 40, 28)],

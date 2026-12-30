@@ -284,7 +284,7 @@ def feeding():
         eqf(c, x1 + 1, y, z, b_)
     k.put(c, x1 + 1, y, 15, S("minecraft:composter", level=3))
     k.put(c, x1 + 1, y, 18, "minecraft:cauldron")
-    for i, n in enumerate(("carnivore", "herbivore", "omnivore", "sauropod", "insectivore", "aquatic")):
+    for i, n in enumerate(("carnivore", "herbivore", "omnivore", "herbivore", "insectivore", "aquatic")):
         k.put(c, x2 - 1, y + i % 2, 10 + i // 2 * 2, JR + "food_crate_" + n)
     # Pilhas, sacaria, carrinho e faixa de circulação no piso
     for z in range(z1 + 1, z2):
@@ -300,7 +300,7 @@ def feeding():
     for x in (20, 21):  # carrinho de trato
         for z in (19, 20):
             k.put(c, x, y, z, S("minecraft:jungle_trapdoor", facing="north", half="top", open=False, powered=False, waterlogged=False))
-            k.put(c, x, y + 1, z, JR + "food_crate_" + ("herbivore", "sauropod", "omnivore", "carnivore")[(x + z) % 4])
+            k.put(c, x, y + 1, z, JR + "food_crate_" + ("herbivore", "insectivore", "omnivore", "carnivore")[(x + z) % 4])
     k.put(c, 22, y, 19, S("minecraft:grindstone", face="floor", facing="west"))
     for x in (17, 20, 23, 26):
         k.put(c, x, y, z2 - 1, BARREL)

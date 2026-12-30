@@ -15,16 +15,16 @@ GEO_LOOT = {"p19_nether_geothermal": table((3, [("iron_ingot", 3), ("coal", 3), 
 # Y absoluto pretendido: piso do convés (índice 13) em Y=44. O índice 0 cai em Y=31, a última camada do mar de lava,
 # e as estacas entram na lava. Registro proposto: start_height {"absolute": 31}, sem project_start_to_heightmap,
 # terrain_adaptation "none", step "underground_decoration", spacing 48. O volume de ar próprio abre a caverna.
-@piece("p19_nether_geothermal", title="Posto geotérmico Fornalha Baixa", category="energia", function="Captação de calor da lava e geração a vapor",
+@natural("p19_nether_geothermal", title="Posto geotérmico Fornalha Baixa", category="energia", function="Captação de calor da lava e geração a vapor",
        era=4, organization="Helios Energy", dimension="minecraft:the_nether",
        biomes=["minecraft:nether_wastes", "minecraft:basalt_deltas", "minecraft:crimson_forest", "minecraft:warped_forest"],
-       pool=[("p19_nether_geothermal", 1)], loot=GEO_LOOT, validation="visual",
+       placement=place("fixed", 31, 48, 1, 40), pool=[("p19_nether_geothermal", 1)], loot=GEO_LOOT, validation="visual",
        floors=[("Estacas e subida de lava", 0, 12, 8), ("Convés e casa de máquinas", 13, 19, 17), ("Controle elevado", 20, 27, 23)],
        manual=["Altura fixa: piso em Y=44, com o índice 0 da peça em Y=31, sobre o mar de lava.",
                "Caldeira, motores a vapor e geradores térmicos estão vazios e desligados. Água, lava e transmissão são ligadas pelo jogador.",
                "Leve proteção contra fogo: a grade do convés deixa ver a lava."],
        recovery="Motores a vapor, alternador, geradores térmicos e bombas saem com picareta ou chave do Create, sempre vazios.",
-       compatibility="Core · sem alimentação · registro de altura fixa a propor ao integrador")
+       compatibility="Core · sem alimentação · altura fixa pelo modo fixed do catálogo")
 def geothermal():
     rng = random.Random(1940)
     c = canvas(51, 38, 45)
