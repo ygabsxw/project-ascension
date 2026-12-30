@@ -1,0 +1,92 @@
+{
+  "id": "p19_vehicle_container_ship",
+  "title": "Porta-contêineres",
+  "kind": "schematic",
+  "category": "embarcação",
+  "function": "Frete marítimo entre portos com porão, contêineres e passadiço alto",
+  "organization": "Ascension Industries",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:portable_storage_interface",
+    "create:steam_whistle",
+    "create_high_seas:anchor",
+    "create_high_seas:boat_engine",
+    "create_high_seas:rudder",
+    "minecraft:cartography_table",
+    "minecraft:smoker",
+    "simulated:blue_portable_engine",
+    "simulated:navigation_table",
+    "simulated:physics_assembler",
+    "simulated:rope_winch",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever",
+    "simulated:velocity_sensor"
+  ],
+  "decoration": [
+    "regions_unexplored:red_painted_planks",
+    "create:industrial_iron_block",
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:blue_painted_planks",
+    "regions_unexplored:red_painted_slab",
+    "regions_unexplored:purple_painted_planks",
+    "regions_unexplored:cyan_painted_planks",
+    "regions_unexplored:light_blue_painted_planks",
+    "regions_unexplored:yellow_painted_planks",
+    "regions_unexplored:lime_painted_planks",
+    "regions_unexplored:orange_painted_planks",
+    "regions_unexplored:blue_painted_stairs",
+    "regions_unexplored:blue_painted_slab"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 15×31×68. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em dique seco ou sobre a água rasa, com o casco livre dos lados. 2) Trocar os marcadores pelas peças reais. 3) Colar casco, convés, casas e mastros com Super Glue numa seleção só, sem o cais. 4) Acionar o physics_assembler com o casco já apoiado na água. Ferramentas: Super Glue, Wrench, Engineer's Goggles e balde para secar o porão. Os contêineres são caixas de tábua pintada, só casca visual. Trocar por item_vault quando precisar de inventário.",
+    "Massa/equilíbrio · Estimativa vazia de 3608 unidades de massa pelas classes do Sable, com centro perto de x 7.5, y 7.9, z 35.5, sem os marcadores e as peças manuais. Casco comprido, com bulbo e fundo chato. Marcar a linha d'água vazio e carregar aos poucos, sempre pelo centro. Empilhar dos bordos para o centro, sempre em pares, e deixar os mais pesados embaixo. O porão leva a carga densa.",
+    "Propulsão · Quatro boat_engine na popa para navio vazio. Com carga, acrescentar hélices do Deep Seas movidas pelos quatro portable_engine da praça de máquinas.",
+    "Controle · steering_wheel e throttle_lever no passadiço, com asas laterais para atracar. Leme triplo no eixo.",
+    "Combustível/energia · Motores vazios. Abastecer com combustível de fornalha e levar o dobro da ida.",
+    "Segurança · Navio alto: conferir estabilidade vazio antes da carga. Não entrar em canal com menos de 12 blocos de largura livre por bordo.",
+    "Desmontagem · Atracar em água rasa, parar o motor, recolher a âncora e acionar o physics_assembler. Esvaziar baús antes.",
+    "Pendências · Flutuação, estanqueidade, velocidade e governo não foram testados no jogo. Casco grande pode custar desempenho no Sable. Medir TPS antes de usar em rota.",
+    "Peça manual · 7,4,67 · simulated:swivel_bearing · 1 · face para baixo, sobre o leme · no lugar do bloco azul acima do rudder · custo a conferir no JEI",
+    "Peça manual · 9,1,56 · create_submarine:submarine_propeller · 8 · face sul, dois grupos 2×2 · opcional, na popa submersa, para navio carregado · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Porão e máquinas",
+      1,
+      6,
+      4
+    ],
+    [
+      "Refeitório",
+      7,
+      10,
+      9
+    ],
+    [
+      "Cabines",
+      11,
+      14,
+      13
+    ],
+    [
+      "Oficiais",
+      15,
+      18,
+      17
+    ],
+    [
+      "Passadiço",
+      19,
+      22,
+      21
+    ]
+  ]
+}
