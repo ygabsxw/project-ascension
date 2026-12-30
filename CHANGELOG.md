@@ -36,6 +36,11 @@
   - **Menu:** a barra de edição e o aviso do FancyMenu não aparecem mais para o jogador.
   - **Servidor:** gerar terreno podia travar o jogo por mais de 60 s e derrubar o servidor. O conversor de mundos antigos do Steam 'n' Rails agora fica desligado (`pack/config/railways-common.toml`). Não use esta versão em mundo com monobogeys anteriores ao Create 0.5.1.
   - **Teste no jogo:** servidor e cliente do perfil `core` abertos em 30/12. O que falta está em `docs/phase18-petroleum-science-legacy.md`.
+- **Bases espaciais e portas (30/12):**
+  - Desenho novo das bases da Lua, Vênus, Mercúrio, Glacio, Marte e órbita. Em mundos existentes, elas aparecem só em áreas ainda não visitadas.
+  - As portas de metal das construções abrem com um clique, também em mundos já criados. A proteção do FTB Chunks continua valendo.
+  - A escada do Sítio Zero e a porta do vestiário da siderúrgica foram desobstruídas.
+  - Testado no servidor; falta abrir esta versão no cliente. Pendências e problemas conhecidos: `Project_Ascension_Documentacao/PROGRESS.md`.
 - **Construções afastadas umas das outras:**
   - A construção menor cede lugar à maior. Os 12 pares que se cruzavam no mundo de teste sumiram, e a quantidade das nossas por área ficou igual. Ainda há cruzamentos com estruturas de outros mods, menos que antes, e raramente entre as nossas.
   - Algumas estruturas de outros mods ficam um pouco mais raras perto das nossas: de 4% a 9% menos no total medido.
