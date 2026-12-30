@@ -1,0 +1,38 @@
+{
+  "id": "p19_link_science",
+  "title": "Campus da Serra",
+  "kind": "natural",
+  "category": "região científica",
+  "function": "Campus da Serra",
+  "organization": "Aether Institute",
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:meadow",
+    "regions_unexplored:highland_fields",
+    "biomesoplenty:field",
+    "bloomingnature:cold_grassland"
+  ],
+  "era": 5,
+  "equipment": [
+    "create:depot"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Via de vagonetes. Prolongar nas duas pontas, mantendo a bitola e a altura."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente",
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 86,
+    "depth": 2,
+    "radius": 64
+  }
+}

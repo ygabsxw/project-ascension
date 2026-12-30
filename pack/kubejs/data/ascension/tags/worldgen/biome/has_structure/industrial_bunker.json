@@ -34,6 +34,18 @@
     {
       "id": "biomesoplenty:dryland",
       "required": false
+    },
+    {
+      "id": "biomesoplenty:redwood_forest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:sparse_redwoods",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:highland_woods",
+      "required": false
     }
   ]
 }

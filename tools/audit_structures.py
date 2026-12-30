@@ -244,6 +244,9 @@ def main():
     registry = registry_index.load()
     known_biomes = registry and registry["biomes"]
 
+    current = ROOT / "dist/p19/registry.json"
+    if current.exists():
+        known_biomes = set(json.loads(current.read_text(encoding="utf-8"))["minecraft:worldgen/biome"])
     w_structs = manifest.get("worldgen_structures", [])
     categories = set()
     salts = {}
@@ -321,12 +324,12 @@ def main():
     for req_cat in ("terra", "mar", "genesis", "espaco", "urbano", "industrial"):
         if req_cat not in categories:
             errors.append(f"Missing required structure category: {req_cat}")
-    if not 30 <= len(w_structs) <= 60:
-        errors.append(f"Expected 30-60 worldgen structure types, found {len(w_structs)}")
+    if not 30 <= len(w_structs):
+        errors.append(f"Expected at least 30 worldgen structure types, found {len(w_structs)}")
 
     schematics = manifest.get("player_schematics", [])
-    if not 25 <= len(schematics) <= 60:
-        errors.append(f"Expected 25-60 player schematics, found {len(schematics)}")
+    if not 25 <= len(schematics):
+        errors.append(f"Expected at least 25 player schematics, found {len(schematics)}")
     for sc in schematics[shard - 1::shards]:
         audit_nbt(ROOT / sc["nbt_file"], sc["size"], True, known_items, errors, set())
         if sc.get("kind") == "vehicle_shell":

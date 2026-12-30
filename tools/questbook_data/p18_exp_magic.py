@@ -424,11 +424,11 @@ def _genesis_park() -> list[dict]:
           Marque cada baú com uma placa. Trocar caixas por engano é o erro mais comum de quem cuida de dois recintos.
           Uma fazenda comum de bois e trigo sustenta um parque médio.""",
           "jurassicreborn:food_crate_carnivore*2;jurassicreborn:food_crate_omnivore*2", "p11gp_01", "100;minecraft:beef*32"),
-        N("p18mg_gp8", "Criação de insetos", "Bug Farming Crate",
-          """Insetívoros comem grilos, baratas e besouros. A Bug Farming Crate cria os bichos a partir de alguns exemplares.
-          Deixe a criação longe da cozinha e perto do recinto.
-          O excedente vira Food Crate de insetívoros e dura muito mais.""",
-          "jurassicreborn:bug_crate", "p11gp_01", "80;minecraft:wheat*32"),
+        N("p18mg_gp8", "Cardápio de insetívoro", "Grilos, baratas e besouros",
+          """Insetívoros comem insetos, e eles aparecem de vez em quando ao quebrar mato, folhas de carvalho, trigo, batata, abóbora ou fardo de feno.
+          Junte quatro e faça uma Insectivore Food Crate com um baú e tábuas. A caixa vai no comedouro, como as outras.
+          Uma fazenda automática de trigo ou batata rende insetos sem esforço: ponha um filtro para separá-los da colheita.""",
+          "jurassicreborn:food_crate_insectivore", "p11gp_01", "80;minecraft:wheat*32"),
         N("p18mg_gp9", "Prontuário", "Guia de campo, teste e soro",
           """O Field Guide mostra o estado do animal que você examina. Consulte antes de decidir se ele está doente ou só com fome.
           O Pregnancy Test responde na hora e só funciona em fêmeas. O Growth Serum adianta o crescimento.

@@ -33,6 +33,18 @@
     {
       "id": "biomesoplenty:field",
       "required": false
+    },
+    {
+      "id": "biomesoplenty:origin_valley",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:orchard",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:orchard",
+      "required": false
     }
   ]
 }

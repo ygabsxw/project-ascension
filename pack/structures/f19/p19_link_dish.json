@@ -1,0 +1,28 @@
+{
+  "id": "p19_link_dish",
+  "title": "Posto de radioastronomia",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Posto de radioastronomia",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 5,
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:depot"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:depot"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

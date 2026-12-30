@@ -32,6 +32,15 @@
     {
       "id": "biomesoplenty:fir_clearing",
       "required": false
-    }
+    },
+    {
+      "id": "biomesoplenty:volcanic_plains",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:mountains",
+      "required": false
+    },
+    "minecraft:eroded_badlands"
   ]
 }

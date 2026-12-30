@@ -1,5 +1,48 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Integração da fase 18 com a base da fase 19
+
+Branch `fase19-integracao`: `fase-18` (`5dfe64c`) mais a `main` (`18a4fb5`), por merge. A `main` não foi alterada. O jogo não foi aberto.
+
+### Conflitos
+
+- **Dez tags de bioma:** união dos dois lados, sem repetição. Conferidas as 54 tags: nenhum bioma se perdeu. Bioma de mod externo entra como opcional (`"required": false`), como na fase 18.
+- **`audit_structures.py`:** mantém a divisão por partes, a leitura dos JARs e o registro do servidor em `dist/p19`, quando existir. O limite máximo de estruturas e plantas saiu.
+- **`block_states.py`:** aceita os caminhos de JAR das duas máquinas.
+- **`generate_structures.py`:** gera a lista de plantas e depois aplica os habitats da fase 19. As estruturas foram geradas de novo na base unida.
+- **Windows:** as ferramentas da fase 19 agora leem e gravam UTF-8 e usam `/` nos caminhos do catálogo.
+
+### Achados do PROJECT_AUDIT.md
+
+| Achado | Situação |
+|---|---|
+| Ícone `jurassicreborn:cultivator_bottom` | Resolvido na revisão das quests; o livro usa `cultivator_white` |
+| Nove seletores `@p` | Todos são `@s`. Falta testar com duas equipes |
+| 26 receitas de `cataclysm_spellbooks` | Integração obsoleta: citam itens que a versão 1.1.11 não registra. A lista foi reproduzida pelas classes do JAR |
+| `avaritia:botania_creative_pool` e `avaritia:botania_mana_tablet` | Integração obsoleta: usam nomes que o Botania Revived não tem. A primeira é item criativo e deve continuar desligada |
+| `farmersdelight:integration/silentgear/cutting/netherwood` | Integração opcional: só tira a casca de um tronco do Silent Gear. A causa exata não foi confirmada |
+| `jurassicreborn:bug_crate` | O item não é registrado. Uma quest nova da fase 18 pedia essa caixa; agora pede a Insectivore Food Crate, com o mesmo ID |
+| Avisos de `mastic_resin` do Garnished | Não revisados: precisam do log do servidor |
+
+Nenhuma das 30 receitas é necessária. O único resultado pedido no pack é o Mana Tablet, em uma quest de magia, e o próprio Botania tem duas receitas para ele. Os auditores agora recusam os itens não registrados (`UNREGISTERED` em `tools/registry_index.py`).
+
+### Validação
+
+| Verificação | Resultado |
+|---|---|
+| `audit_progression.py` | Aprovada: 121 capítulos, 1.336 quests, 0 erros |
+| `audit_structures.py` (4 partes) | Aprovada: 0 erros |
+| `pack.py check` | 4 perfis válidos |
+| `tests/release.py` | Aprovado |
+| `tests/phase19/check.py` | Aprovado com registro montado a partir dos JARs: 5 regiões, 14 peças, 3 plantas, vias e kits |
+| `tests/phase19/audit.py` | Aprovado em itens, biomas e distribuição. Fluidos e receitas em execução: não verificados |
+| `tests/phase19/save.py` | Não executado: precisa de um mundo salvo |
+| Visualizador | Gerado com 251 construções |
+
+O registro real do servidor (`dist/p19/*.json`) está só no Mac do Viana. Os dois testes acima devem ser repetidos com um registro novo do pacote unido.
+
+**Próximo passo:** abrir servidor e cliente com esta branch, exportar o registro com `tests/phase19/registry.js` e repetir os testes. Depois, receber as construções de `fase19-structures`.
+
 ## 29/12/2026 — Fase 18 · Petroquímica, ciência, narrativa e revisão das quests · 0.9.0
 
 **Concluída na parte estática e publicada na branch `fase-18`.** O jogo não foi aberto nesta fase. Base: `0b51650`. Especificação: [FASE_18.md](FASE_18.md). Estado de cada parte e roteiro de testes: [docs/phase18-petroleum-science-legacy.md](../docs/phase18-petroleum-science-legacy.md).

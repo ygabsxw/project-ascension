@@ -1,5 +1,11 @@
 # Fase 12 — guia dos construtores procedurais
 
+> **Atualização da fase 19.** As proibições gerais de máquinas abaixo são históricas.
+> Para modelos novos, siga o [contrato atual](../../Project_Ascension_Documentacao/FASE19_CONTRACT.md).
+> Use máquinas reais registradas, desenergizadas e vazias, com recuperação seletiva desde a fase 16.
+> A vistoria por filtros regrava os NBT selecionados. Para inspecionar arquivos existentes sem alterações,
+> use `python3 tools/visualizador/build.py --only <slug> --out dist/p19/view.html`.
+
 Este guia vale para todo código em `tools/structures_p12/`. Ele define o padrão de qualidade,
 as ferramentas e as regras técnicas das estruturas naturais (mundo) e dos schematics (jogador).
 

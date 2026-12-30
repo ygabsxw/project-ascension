@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:meadow",
+    "regions_unexplored:highland_fields",
+    "biomesoplenty:field",
+    "bloomingnature:cold_grassland"
+  ]
+}

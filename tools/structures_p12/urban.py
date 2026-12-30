@@ -2721,8 +2721,8 @@ def build_metro_station_ruin_a() -> StructureCanvas:
     # sinalização nas paredes de via: painéis com o nome da estação, cartazes, faixa azul
     for x0 in (12, 30, 40):
         for x in range(x0, x0 + 3):
-            put(c, x, 9, 26, S("dndecor:navy_display_board", facing="north", up=True, down=False, waterlogged=False))
-            put(c, x, 10, 26, S("dndecor:navy_display_board", facing="north", up=False, down=True, waterlogged=False))
+            put(c, x, 9, 26, S("dndecor:blue_display_board", facing="north", up=True, down=False, waterlogged=False))
+            put(c, x, 10, 26, S("dndecor:blue_display_board", facing="north", up=False, down=True, waterlogged=False))
     for x in (20, 26, 35, 45):
         put(c, x, 9, 26, S("cluttered:cauldron_poster", face="wall", facing="north"))
     # --- teto do salão sob o mezanino e luzes
@@ -2802,8 +2802,8 @@ def build_metro_station_ruin_a() -> StructureCanvas:
         crate_stack(c, 14, MY, z, rng, 2)
     # área paga: mapa da linha, bancos, máquina de chiclete, lixo
     for x in range(19, 26):
-        put(c, x, MY + 1, 5, S("dndecor:navy_display_board", facing="south", up=True, down=False, waterlogged=False))
-        put(c, x, MY + 2, 5, S("dndecor:navy_display_board", facing="south", up=False, down=True, waterlogged=False))
+        put(c, x, MY + 1, 5, S("dndecor:blue_display_board", facing="south", up=True, down=False, waterlogged=False))
+        put(c, x, MY + 2, 5, S("dndecor:blue_display_board", facing="south", up=False, down=True, waterlogged=False))
     bench(c, 18, MY, 9, "east", 3, "spruce")
     bench(c, 18, MY, 21, "east", 3, "spruce")
     put(c, 27, MY, 6, S("cluttered:gumball_machine_red", facing="west", part="1"))
@@ -2974,7 +2974,7 @@ def build_metro_station_ruin_a() -> StructureCanvas:
     for x in (4, 9):
         put(c, x, g + 3, 13, CEIL)
     for x in (4, 5, 6):
-        put(c, x, g + 2, 18, S("dndecor:navy_display_board", facing="north", up=False, down=False, waterlogged=False))
+        put(c, x, g + 2, 18, S("dndecor:blue_display_board", facing="north", up=False, down=False, waterlogged=False))
     _totem(c, 15, g + 1, 22)
     _newsstand(c, rng, 20, 12, g, "south", "green")
     for x, z in ((18, 9), (28, 20), (31, 10)):
@@ -3142,7 +3142,7 @@ def build_metro_station_ruin_b() -> StructureCanvas:
     for x0 in (14, 36):
         for x in range(x0, x0 + 3):
             for z, fc in ((6, "south"), (25, "north")):
-                put(c, x, 12, z, S("dndecor:navy_display_board", facing=fc, up=False, down=False, waterlogged=False))
+                put(c, x, 12, z, S("dndecor:blue_display_board", facing=fc, up=False, down=False, waterlogged=False))
     # --- passarela de ferro sobre as vias (deck y 15, x 21..25) com escadas para as duas plataformas
     fill(c, 21, 15, 11, 25, 15, 20, "minecraft:spruce_planks")
     for x in (21, 25):
@@ -3309,8 +3309,8 @@ def build_metro_station_ruin_b() -> StructureCanvas:
         put(c, 6, 16, z, slab("minecraft:spruce_slab", "top"))
         put(c, 6, 17, z, S("minecraft:lever", face="floor", facing="east", powered=z % 2 == 0))
     for z in range(13, 19):
-        put(c, 4, 17, z, S("dndecor:navy_display_board", facing="east", up=True, down=False, waterlogged=False))
-        put(c, 4, 18, z, S("dndecor:navy_display_board", facing="east", up=False, down=True, waterlogged=False))
+        put(c, 4, 17, z, S("dndecor:blue_display_board", facing="east", up=True, down=False, waterlogged=False))
+        put(c, 4, 18, z, S("dndecor:blue_display_board", facing="east", up=False, down=True, waterlogged=False))
     put(c, 4, 16, 14, S("refurbished_furniture:spruce_chair", facing="east", tucked=False))
     put(c, 4, 16, 16, "supplementaries:book_pile")
     put(c, 4, 16, 15, lantern(False))

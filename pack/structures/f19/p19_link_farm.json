@@ -1,0 +1,26 @@
+{
+  "id": "p19_link_farm",
+  "title": "Horta e empacotamento",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Horta e empacotamento",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 3,
+  "equipment": [
+    "create:depot"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

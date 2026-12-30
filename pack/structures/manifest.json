@@ -21,7 +21,10 @@
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:hot_springs",
+        "biomesoplenty:volcanic_plains",
+        "regions_unexplored:frozen_tundra"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_field_lab",
@@ -86,7 +89,10 @@
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:redwood_forest",
+        "regions_unexplored:sparse_redwoods",
+        "bloomingnature:highland_woods"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_industrial_bunker",
@@ -152,7 +158,11 @@
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:field",
+        "biomesoplenty:grassland",
+        "biomesoplenty:prairie",
+        "bloomingnature:cold_grassland"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_aeronautics_hangar",
@@ -199,7 +209,11 @@
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:field",
+        "biomesoplenty:grassland",
+        "biomesoplenty:prairie",
+        "bloomingnature:cold_grassland"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_rail_depot",
@@ -466,7 +480,10 @@
         "minecraft:savanna",
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:tropics",
+        "biomesoplenty:rainforest",
+        "regions_unexplored:sparse_rainforest"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "loot_table": "ascension:chests/structure_genesis_paddock",
@@ -1507,7 +1524,11 @@
         "regions_unexplored:clover_plains",
         "regions_unexplored:prairie",
         "regions_unexplored:grassland",
-        "regions_unexplored:barley_fields"
+        "regions_unexplored:barley_fields",
+        "biomesoplenty:field",
+        "biomesoplenty:grassland",
+        "biomesoplenty:prairie",
+        "bloomingnature:cold_grassland"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -1853,7 +1874,11 @@
         "regions_unexplored:autumnal_maple_forest",
         "regions_unexplored:deciduous_forest",
         "regions_unexplored:maple_forest",
-        "regions_unexplored:boreal_taiga"
+        "regions_unexplored:boreal_taiga",
+        "biomesoplenty:origin_valley",
+        "biomesoplenty:pasture",
+        "biomesoplenty:orchard",
+        "regions_unexplored:orchard"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -1946,7 +1971,11 @@
         "regions_unexplored:autumnal_maple_forest",
         "regions_unexplored:deciduous_forest",
         "regions_unexplored:maple_forest",
-        "regions_unexplored:boreal_taiga"
+        "regions_unexplored:boreal_taiga",
+        "biomesoplenty:origin_valley",
+        "biomesoplenty:pasture",
+        "biomesoplenty:orchard",
+        "regions_unexplored:orchard"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -2369,7 +2398,12 @@
         "minecraft:savanna_plateau",
         "minecraft:taiga",
         "regions_unexplored:arid_mountains",
-        "regions_unexplored:highland_fields"
+        "regions_unexplored:highland_fields",
+        "biomesoplenty:highland",
+        "biomesoplenty:volcanic_plains",
+        "biomesoplenty:crag",
+        "regions_unexplored:mountains",
+        "minecraft:eroded_badlands"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -2469,7 +2503,11 @@
         "minecraft:river",
         "regions_unexplored:cold_river",
         "regions_unexplored:ancient_delta",
-        "minecraft:stony_shore"
+        "minecraft:stony_shore",
+        "bloomingnature:cold_river",
+        "bloomingnature:desert_river",
+        "regions_unexplored:muddy_river",
+        "regions_unexplored:tropical_river"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -3149,7 +3187,9 @@
         "minecraft:beach",
         "minecraft:stony_shore",
         "regions_unexplored:grassy_beach",
-        "regions_unexplored:gravel_beach"
+        "regions_unexplored:gravel_beach",
+        "biomesoplenty:gravel_beach",
+        "biomesoplenty:dune_beach"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
@@ -3519,7 +3559,10 @@
         "regions_unexplored:bayou",
         "regions_unexplored:eucalyptus_forest",
         "regions_unexplored:bamboo_forest",
-        "regions_unexplored:baobab_savanna"
+        "regions_unexplored:baobab_savanna",
+        "biomesoplenty:tropics",
+        "biomesoplenty:rainforest",
+        "regions_unexplored:sparse_rainforest"
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,

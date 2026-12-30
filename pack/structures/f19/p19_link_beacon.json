@@ -1,0 +1,28 @@
+{
+  "id": "p19_link_beacon",
+  "title": "Farolete de aproximação",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Farolete de aproximação",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 4,
+  "equipment": [
+    "create:depot",
+    "create:gearbox"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot",
+    "create:gearbox"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

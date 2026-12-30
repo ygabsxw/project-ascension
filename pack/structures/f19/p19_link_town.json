@@ -1,0 +1,26 @@
+{
+  "id": "p19_link_town",
+  "title": "Casa do chefe da linha",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Casa do chefe da linha",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 4,
+  "equipment": [
+    "create:depot"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

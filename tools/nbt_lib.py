@@ -255,6 +255,12 @@ class StructureCanvas:
 
         for (x, y, z) in sorted(self.blocks.keys()):
             block, pt, block_nbt = self.blocks[(x, y, z)]
+            # These 1.21.1 families have no waterlogged property in the Core registry.
+            if (block in ("minecraft:sea_lantern", "cluttered:card_index")
+                    or (block.startswith("mcwwindows:") and block.endswith("_window"))
+                    or (block.startswith("mcwroofs:") and block.endswith("_roof"))
+                    or (block.startswith("handcrafted:") and block.endswith("_fancy_bed"))):
+                pt = tuple(pair for pair in pt if pair[0] != "waterlogged")
             key = (block, pt)
             if key not in palette_index:
                 palette_index[key] = len(palette_list)

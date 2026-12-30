@@ -146,11 +146,11 @@ def walk_check(blocks, size):
 
 
 def state_check(blocks, states, natural=True):
-    from audit_structures import FORBIDDEN_BLOCKS, MACHINE_NAMESPACES, MACHINE_PATTERN
+    from f19.catalog import unsafe, policy
     problems = {}
     for name, props, _ in blocks.values():
-        if name in FORBIDDEN_BLOCKS or (natural and (name.split(":")[0] in MACHINE_NAMESPACES or MACHINE_PATTERN.match(name))):
-            key = f"bloco proibido/máquina funcional {name}"
+        if unsafe(name) or (natural and name in policy.LATE_GATED_ITEMS):
+            key = f"bloco restrito {name}"
             problems[key] = problems.get(key, 0) + 1
         for p in block_states.check(name, props, states):
             problems[p] = problems.get(p, 0) + 1

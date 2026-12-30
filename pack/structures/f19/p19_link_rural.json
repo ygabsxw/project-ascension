@@ -1,0 +1,41 @@
+{
+  "id": "p19_link_rural",
+  "title": "Linha dos Celeiros",
+  "kind": "natural",
+  "category": "região rural",
+  "function": "Linha dos Celeiros",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "regions_unexplored:prairie",
+    "regions_unexplored:barley_fields",
+    "biomesoplenty:pasture",
+    "biomesoplenty:prairie",
+    "bloomingnature:cypress_fields"
+  ],
+  "era": 3,
+  "equipment": [
+    "create:depot"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Via de vagonetes. Prolongar nas duas pontas, mantendo a bitola e a altura."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "colocado",
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 60,
+    "depth": 2,
+    "radius": 64
+  }
+}

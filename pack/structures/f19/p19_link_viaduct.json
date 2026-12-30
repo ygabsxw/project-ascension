@@ -1,0 +1,27 @@
+{
+  "id": "p19_link_viaduct",
+  "title": "Viaduto rodoferroviário",
+  "kind": "schematic",
+  "category": "infraestrutura",
+  "function": "Viaduto rodoferroviário",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 3,
+  "equipment": [
+    "create:track"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Alinhar em X, piso Y=4. Repetir a cada 17 blocos e apoiar as bases em solo firme.",
+    "Escavar e drenar antes de imprimir. Liberar o vão de Y=5 a 10.",
+    "Confirmar 17 create:track em Z=3, Y=5. Reassentar com Create no eixo X se a rede não conectar.",
+    "Linha de trem independente. Para integrar ao ramal de vagonetes, trocar a via inteira e ampliar os portais conforme o veículo."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

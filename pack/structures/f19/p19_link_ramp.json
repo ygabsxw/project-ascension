@@ -1,0 +1,26 @@
+{
+  "id": "p19_link_ramp",
+  "title": "Rampa de acesso ao ramal",
+  "kind": "schematic",
+  "category": "infraestrutura",
+  "function": "Rampa de acesso ao ramal",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 3,
+  "equipment": [
+    "minecraft:rail"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Alinhar o primeiro piso Y=2 com a estrada existente. A saída em X=16 fica dois blocos acima.",
+    "Liberar cinco blocos de altura e apoiar toda a base. Via de vagonetes em Z=3.",
+    "Subidas voltadas para leste em X=4 e X=12. Reassentar trilhos após imprimir se necessário."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

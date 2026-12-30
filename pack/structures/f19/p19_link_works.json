@@ -1,0 +1,30 @@
+{
+  "id": "p19_link_works",
+  "title": "Oficina de britagem",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Oficina de britagem",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 4,
+  "equipment": [
+    "create:depot",
+    "create:shaft",
+    "mekanism:crusher"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot",
+    "create:shaft",
+    "mekanism:crusher"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

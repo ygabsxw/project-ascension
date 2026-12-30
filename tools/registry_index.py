@@ -68,13 +68,34 @@ def pack_items():
     return {i for f in scripts for i in re.findall(r'"(ascension:[a-z0-9_]+)"', f.read_text(encoding="utf-8"))}
 
 
+# Têm modelo e nome no JAR, mas o mod não registra o item: sem a classe, receita e drop falham ao carregar.
+# Conferido nas classes dos JARs e nas 30 falhas do servidor (PROJECT_AUDIT.md, achados 1 e 3).
+UNREGISTERED = {
+    "jurassicreborn:bug_crate", "jurassicreborn:cultivator_bottom", "jurassicreborn:cultivator_top",
+    *(f"cataclysm_spellbooks:{name}" for name in (
+        "burning_knowledge_fragment burning_manuscript frozen_knowledge_fragment frozen_tablet strange_disc disc_driver "
+        "technomancy_rune engineers_power_glove excel_upgrade_cooldown excel_upgrade_mana excel_upgrade_resistence "
+        "mechanical_scrap mechanical_weapon_parts mechanical_brace murasama_blade gauntlet_of_power gauntlet_of_gattling "
+        "the_berserker the_combuster the_nightstalker").split()),
+}
+# Registro real exportado pelo servidor de teste (FASE19_CONTRACT.md). Quando existe, vale mais que o índice.
+RUNTIME = ROOT / "dist/p19/registry.json"
+
+
 def load():
     """Devolve conjuntos por tipo, ou None quando os JARs não estão disponíveis."""
     if CACHE.is_file():
-        return {k: set(v) for k, v in json.loads(CACHE.read_text(encoding="utf-8")).items()}
-    if not VANILLA.is_file() or not any(MODS.glob("*.jar")):
+        out = {k: set(v) for k, v in json.loads(CACHE.read_text(encoding="utf-8")).items()}
+    elif VANILLA.is_file() and any(MODS.glob("*.jar")):
+        out = build()
+    else:
         return None
-    return build()
+    runtime = json.loads(RUNTIME.read_text(encoding="utf-8")).get("minecraft:item") if RUNTIME.is_file() else None
+    for kind in ("items", "models"):
+        out[kind] -= UNREGISTERED
+        if runtime:
+            out[kind] &= set(runtime)
+    return out
 
 
 if __name__ == "__main__":

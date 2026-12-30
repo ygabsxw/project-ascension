@@ -43,7 +43,8 @@ def load_template(location: str) -> dict:
                                     final=data.get("final_state", "minecraft:air")))
                 continue
             blocks.append((x, y, z, name, props))
-        _cache[location] = dict(size=tuple(nbt["size"]), blocks=blocks, jigsaws=jigsaws)
+        _cache[location] = dict(size=tuple(nbt["size"]), blocks=blocks, jigsaws=jigsaws,
+                                loot={b["nbt"]["LootTable"] for b in nbt["blocks"] if "LootTable" in b.get("nbt", {})})
     return _cache[location]
 
 
@@ -51,7 +52,7 @@ def load_pool(pool: str) -> dict | None:
     if pool == "minecraft:empty":
         return None
     path = DATA / "worldgen/template_pool" / f"{pool.split(':', 1)[1]}.json"
-    return json.loads(path.read_text()) if path.is_file() else None
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
 def rot_dir(d: str, r: int) -> str:
@@ -80,6 +81,14 @@ def rot_props(props: dict, r: int) -> dict:
     if len(sides) == 4:
         for s in sides:
             out[rot_dir(s, r)] = props[s]
+    shape = props.get("shape")
+    if shape in ("east_west", "north_south", "xo", "zo") and r % 2:
+        out["shape"] = {"east_west":"north_south", "north_south":"east_west", "xo":"zo", "zo":"xo"}[shape]
+    elif shape and shape.startswith("ascending_"):
+        out["shape"] = "ascending_" + rot_dir(shape[10:], r)
+    elif shape in ("north_east", "north_west", "south_east", "south_west"):
+        pair = [rot_dir(v, r) for v in shape.split("_")]
+        out["shape"] = "_".join(sorted(pair, key=lambda v:v in ("east","west")))
     if "rotation" in out:
         out["rotation"] = str((int(out["rotation"]) + 4 * r) % 16)
     return out
@@ -120,9 +129,9 @@ def weighted_elements(pool_data: dict, rng: random.Random) -> list[str]:
     return items
 
 
-def assemble(structure_id: str, seed: int = 1) -> dict:
+def assemble(structure_id: str, seed: int = 1, spec=None) -> dict:
     sid = structure_id.split(":", 1)[1]
-    sdef = json.loads((DATA / "worldgen/structure" / f"{sid}.json").read_text())
+    sdef = spec or json.loads((DATA / "worldgen/structure" / f"{sid}.json").read_text(encoding="utf-8"))
     rng = random.Random(seed)
     start_pool = load_pool(sdef["start_pool"])
     start_loc = weighted_elements(start_pool, rng)[0]

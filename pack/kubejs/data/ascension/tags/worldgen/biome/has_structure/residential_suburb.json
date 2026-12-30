@@ -23,6 +23,10 @@
     {
       "id": "biomesoplenty:field",
       "required": false
+    },
+    {
+      "id": "bloomingnature:cold_grassland",
+      "required": false
     }
   ]
 }

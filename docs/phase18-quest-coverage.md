@@ -156,7 +156,7 @@ Conta as quests cujas tarefas pedem um item, estrutura, dimensão ou criatura do
 |---|---|---:|---:|
 | Create | `create` | 740 | 73 |
 | Mekanism | `mekanism` | 370 | 64 |
-| Jurassic Reborn | `jurassicreborn` | 773 | 52 |
+| Jurassic Reborn | `jurassicreborn` | 770 | 52 |
 | Ad Astra | `ad_astra` | 416 | 43 |
 | Modern Industrialization | `modern_industrialization` | 920 | 42 |
 | Oritech | `oritech` | 331 | 39 |
@@ -295,7 +295,7 @@ Conta as quests cujas tarefas pedem um item, estrutura, dimensão ou criatura do
 | Ars Additions | `ars_additions` | 65 | 1 |
 | Ars Elemental | `ars_elemental` | 135 | 1 |
 | Beautify! | `beautify` | 53 | 1 |
-| Cataclysm: Spellbooks | `cataclysm_spellbooks` | 77 | 1 |
+| Cataclysm: Spellbooks | `cataclysm_spellbooks` | 57 | 1 |
 | Cluttered | `cluttered` | 1003 | 1 |
 | Create Jetpack | `create_jetpack` | 4 | 1 |
 | Create: Bells & Whistles | `bellsandwhistles` | 36 | 1 |

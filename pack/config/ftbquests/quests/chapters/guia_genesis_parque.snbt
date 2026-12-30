@@ -310,11 +310,11 @@
 		{
 			dependencies: ["6DB3FDBA9B8D03C6"]
 			description: [
-				"Insetívoros comem grilos, baratas e besouros. A Bug Farming Crate cria os bichos a partir de alguns exemplares."
-				"Deixe a criação longe da cozinha e perto do recinto."
-				"O excedente vira Food Crate de insetívoros e dura muito mais."
+				"Insetívoros comem insetos, e eles aparecem de vez em quando ao quebrar mato, folhas de carvalho, trigo, batata, abóbora ou fardo de feno."
+				"Junte quatro e faça uma Insectivore Food Crate com um baú e tábuas. A caixa vai no comedouro, como as outras."
+				"Uma fazenda automática de trigo ou batata rende insetos sem esforço: ponha um filtro para separá-los da colheita."
 			]
-			icon: { id: "jurassicreborn:bug_crate" }
+			icon: { id: "jurassicreborn:food_crate_insectivore" }
 			id: "12D3317B51BF9B59"
 			optional: true
 			rewards: [
@@ -331,15 +331,15 @@
 			]
 			shape: "gear"
 			size: 1.25d
-			subtitle: "Bug Farming Crate"
+			subtitle: "Grilos, baratas e besouros"
 			tasks: [
 				{
 					id: "470705BE323ED23B"
-					item: { count: 1, id: "jurassicreborn:bug_crate" }
+					item: { count: 1, id: "jurassicreborn:food_crate_insectivore" }
 					type: "item"
 				}
 			]
-			title: "Criação de insetos"
+			title: "Cardápio de insetívoro"
 			x: 0.0d
 			y: 9.0d
 		}
