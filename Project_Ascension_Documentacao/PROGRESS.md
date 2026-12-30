@@ -1,5 +1,46 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Portas metálicas que abrem na mão (`portas-abrem`)
+
+**Provado no servidor com jogadores simulados:** 47 de 47 checagens. **Falta ver no cliente real.**
+
+**Causa.** O mcw-doors cria as cinco portas `metal_*` com o tipo de porta de ferro do jogo, que só abre com redstone. Em mais de 100 peças de construção da `main` há alguma porta desse tipo sem botão, alavanca ou placa por perto. O jogador só entrava quebrando.
+
+**Correção.** `pack/kubejs/server_scripts/07_ascension_portas.js` abre e fecha com o clique. Nenhum `.nbt`, mod ou receita mudou, então vale também para mundos já criados.
+
+- **Lista única:** `pack/kubejs/config/ascension_portas.json`, campo `abrem_na_mao`. O script e o conferidor de estruturas leem esse arquivo. Só entram IDs completos que o JAR mostra como trancados: `metal_door`, `metal_hospital_door`, `metal_reinforced_door`, `metal_warning_door` e `metal_windowed_door`.
+- **Proteção:** o FTB Chunks cancela o clique antes, e o script não recebe clique cancelado.
+- **Bloco na mão:** coloca o bloco e a porta não mexe. Nas portas de madeira é diferente: elas abrem. Agachado com item também segue o jogo normal.
+- **Mesmo clique, duas ações:** o cliente não sabe que a porta abriu e ainda manda o uso do item e a outra mão. O script barra cada resto uma vez, em até dois ticks. Um segundo uso do item logo depois funciona.
+- **Porta dupla:** uma folha por clique, porque o jogo faz assim nas de madeira e não há mod de porta dupla no pack.
+- **Limite:** com um item em recarga na mão (pérola recém-usada, por exemplo), o KubeJS não avisa o script e a porta não abre naquele instante.
+
+**Ficam trancadas, por decisão do Líder.** Pôr estes IDs na lista destrancaria também as portas que os jogadores construírem.
+
+- `jurassicreborn:security_door`. Em `genesis_wing_bunker` ela não tem acionador e fecha o arsenal, com os baús `p12_genesis_armory` e `p12_genesis_fossil`. Dá para entrar quebrando, e os documentos de quest dos dois também saem em outros baús.
+- `minecraft:iron_door`. Só a de `metro_station_ruin_b` não tem acionador, e há outro caminho para o outro lado.
+
+**Fora da lista porque o código já deixa abrir na mão:** `createdeco:industrial_iron_door` e `railways:white_sliding_locometal_door`.
+
+**Teste no servidor.** Cópia de um mundo que já existia, jogadores simulados, `max-tick-time=-1` só no servidor de teste.
+
+| ID | Onde foi testada | Clique, duas metades e som | Redstone | Proteção |
+|---|---|---|---|---|
+| `metal_windowed_door` | mundo antigo: Overworld, Nether e Lua | passou | passou | passou |
+| `metal_reinforced_door` | mundo antigo: Overworld | passou | passou | passou |
+| `metal_door` | mundo antigo: Overworld | passou | passou | passou |
+| `metal_warning_door` | mundo antigo: Overworld e Nether | passou | passou | passou |
+| `metal_hospital_door` | `abandoned_hospital` gerado no teste, no mesmo mundo | passou | passou | passou |
+
+- **Proteção:** outra equipe e não aliado barrados; dono, membro e aliado abrem; aliança desfeita barra de novo. Redstone e proteção foram testadas em portas colocadas pelo teste, não dentro das construções.
+- **Itens:** bloco na mão e agachado com bloco colocam o bloco. Escudo, pérola, balde e bloco na outra mão não disparam junto.
+- **Sinal constante:** o clique fecha a porta, como na de madeira, e o próximo sinal abre de novo.
+- **`/reload`:** um clique continua abrindo uma vez.
+- **Não testado:** cliente real (animação e bloco fantasma), dois jogadores de verdade e cada construção do pack uma a uma.
+- **Observação à parte:** gerar terreno novo perto de (-3000, -3000) travou o servidor de teste por mais de 60 s em duas rodadas, e o limite padrão o derrubou. O teste forçava vários chunks de uma vez. A causa não foi investigada.
+
+**Verificado sem abrir o jogo:** `tests/release.py`, `tests/phase19/audit.py`, `tests/phase19/check.py`, `tools/audit_structures.py` (4 partes) e `tools/audit_progression.py`, que pulou a conferência com o registro. O mod do teste, `tests/portas/src/Portas.java`, compila.
+
 ## 30/12/2026 — `integracao-final`: servidor e cliente
 
 Junta `ajustes-cliente`, `poda-everycompat`, o servidor web do KubeJS desligado, o espaçamento das construções e o ícone do Smart Filter. O servidor rodou em `b57bd08` e o cliente em `8c0fcba`. Entre os dois só mudaram o ícone de uma quest, o gerador dela e este arquivo.
