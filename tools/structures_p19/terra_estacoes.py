@@ -44,7 +44,7 @@ def capsule(c, x1, z1, x2, z2, F, color):
                 k.put(c, x, F - 1, z, STEEL if min(x - x1, x2 - x) in (2, 3) or min(z - z1, z2 - z) == 2 else GRATE)
     for x in (x1 + 2, x2 - 2):
         for z in (z1 + 2, z2 - 2):
-            k.fill(c, x, G + 1, z, x, F - 2, z, "create:metal_girder" if False else STEEL)
+            k.fill(c, x, G + 1, z, x, F - 2, z, STEEL)
             disc(c, x, G + 1, z, 1, k.slab("minecraft:smooth_stone_slab"), keep=True), k.put(c, x, G + 1, z, STEEL)
 
 
@@ -99,11 +99,10 @@ def weather_station():
                 d = math.dist((x, y, z), (cx, ry, cz))
                 if d > R + .3 or y < F + 9:
                     continue
-                lon = math.degrees(math.atan2(z - cz, x - cx)) / 36 + ((y - ry + 6) // 3 % 2) * .5
-                seam = (y - ry) % 3 == 0 or lon % 1 < .2
+                lon = (math.degrees(math.atan2(z - cz, x - cx)) / 45 + .5) % 1
+                seam = y == ry or abs(lon - .5) < .11 and y < ry + 5
                 k.put(c, x, y, z, ("minecraft:light_gray_concrete" if seam else WHITE) if d > R - .75 else "minecraft:birch_planks" if y == F + 9 else AIR)
     k.fill(c, cx - 2, F + 6, cz - 2, cx + 2, F + 6, cz + 2, WHITE)
-    k.fill(c, cx, F + 1, cz - 4, cx, F + 10, cz - 4, AIR) if False else None
     k.fill(c, cx, F + 1, cz - 3, cx, F + 9, cz - 3, STEEL)
     ladder(c, cx, F + 1, F + 9, cz - 2, "south")
     k.put(c, cx + 1, F + 9, cz - 3, STEEL)
@@ -131,8 +130,8 @@ def weather_station():
         k.put(c, x, F + 1, cz - 5, st("refurbished_furniture:birch_chair", facing="north", tucked=False))
     for x, z, f in ((cx - 5, cz + 3, "east"), (cx - 5, cz + 4, "east")):
         k.put(c, x, F + 1, z, st("candlelight:quartz_counter", facing=f)) if k.is_air(c, x, F + 1, z) else None
-    k.put(c, cx + 5, F + 1, cz + 3, "minecraft:potted_spruce_sapling")
-    k.put(c, cx - 5, F + 1, cz - 3, st("handcrafted:birch_shelf", facing="east")) if False else k.put(c, cx - 5, F + 1, cz - 3, "minecraft:bookshelf")
+    k.put(c, cx + 5, F + 1, cz + 3, "minecraft:potted_fern")
+    k.put(c, cx - 5, F + 1, cz - 3, "minecraft:bookshelf")
     k.put(c, cx + 5, F + 1, cz - 3, S("minecraft:cartography_table"))
     for x, z in ((cx - 4, cz - 3), (cx + 4, cz - 3), (cx - 3, cz + 4), (cx + 3, cz + 4)):
         k.put(c, x, F + 5, z, STRIP)
@@ -178,7 +177,7 @@ def weather_station():
         tip = mx + 1 + s * 5
         k.put(c, tip, y + 1, mz + 1, BARS)
         for dx, dz in VEC.values():
-            k.put(c, tip + dx, y + 1, mz + 1 + dz, k.slab("minecraft:red_nether_brick_slab") if False else S("minecraft:iron_trapdoor", facing="north", half="top", open=False, powered=False, waterlogged=False))
+            k.put(c, tip + dx, y + 1, mz + 1 + dz, S("minecraft:iron_trapdoor", facing="north", half="top", open=False, powered=False, waterlogged=False))
     for dx, dz in ((-5, -5), (7, -4), (6, 7)):
         line(c, (mx + 1 + dx, g + 1, mz + 1 + dz), (mx + 1 + (dx > 0) - (dx < 0), g + 17, mz + 1 + (dz > 0) - (dz < 0)), BARS, keep=True)
         k.put(c, mx + 1 + dx, g + 1, mz + 1 + dz, GRAY)
@@ -205,7 +204,6 @@ def weather_station():
     for i, (x, z) in enumerate(((bx - 3, bz - 2), (bx - 2, bz - 3), (bx, bz - 4), (bx + 2, bz - 3), (bx + 3, bz - 2))):
         tube(c, (x, g + 1, z), (x, g + 3, z), .4, S("minecraft:oxidized_copper") if i % 2 else ALU)
     k.put(c, bx - 3, g + 1, bz + 1, S("minecraft:barrel", facing="up", open=False)), chest(c, bx + 3, g + 1, bz + 1, "p19_terra_weather_station", "west")
-    k.put(c, bx, g + 1, bz, st("create:cogwheel", axis="y")) if False else None
     k.put(c, bx, g + 5, bz - 1, STRIP) if k.get(c, bx, g + 6, bz - 1) != AIR else None
     wx, wz = 28, 40
     disc(c, wx, g, wz, 2, GRAY), k.put(c, wx, g + 1, wz, STEEL), k.put(c, wx, g + 2, wz, st("create:shaft", axis="x"))
@@ -222,7 +220,7 @@ def weather_station():
     for i, (x, z) in enumerate(((25, 34), (22, 37), (31, 34), (34, 41), (13, 41), (45, 41), (44, 26), (15, 29))):
         if k.get(c, x, g, z) in ("minecraft:snow_block", "minecraft:packed_ice"):
             k.fill(c, x, g + 1, z, x, g + 2, z, "minecraft:birch_fence"), k.put(c, x, g + 3, z, RED if i % 2 else "minecraft:orange_wool")
-    wash(c, rng, .06)
+    wash(c, rng, .06, (0, 0, 0, 50, F + 7, 48))
     tidy(c)
     k.finish(c)
     snow(c, 8, depth=3, chance=.85)
@@ -292,6 +290,7 @@ def roadside_stop():
     for x in (6, 10):
         k.fill(c, x, g + 1, 13, x, g + 5, 13, "minecraft:yellow_concrete"), k.put(c, x, g + 1, 12, k.slab("minecraft:smooth_stone_slab"))
         k.put(c, x + (1 if x == 6 else -1), g + 1, 13, STEEL)
+    k.fill(c, 12, g + 6, 9, 20, g + 6, 9, STEEL)
     room(c, 13, z1 + 1, 19, 11, g + 1, 5, "workshop", STRIP, [(12, 9), (15, 12), (16, 12), (17, 12), (14, 12)], 5, "oak", "red")
     for x, z in ((5, 7), (6, 7), (7, 7)):
         eq(c, x, g + 1, z, "create:red_toolbox", facing="south") if x == 6 else k.put(c, x, g + 1, z, S("minecraft:barrel", facing="up", open=False))
@@ -334,7 +333,7 @@ def roadside_stop():
             k.put(c, x, g, z, "minecraft:stone"), k.put(c, x, f0, z, STEEL if e else "minecraft:white_concrete" if (x + z) % 2 else "minecraft:black_concrete")
             for v in range(1, 5):
                 k.put(c, x, f0 + v, z, AIR if not e else RED if v == 1 else ALU if v == 4 or (x - dx1) % 6 == 0 and e2 == 0 else "minecraft:light_blue_stained_glass")
-            k.put(c, x, f0 + 5, z, k.slab("minecraft:smooth_quartz_slab") if e else ALU if e2 < 3 or e1 < 3 else AIR if False else ALU)
+            k.put(c, x, f0 + 5, z, k.slab("minecraft:smooth_quartz_slab") if e else ALU if e2 < 3 or e1 < 3 else ALU)
             if e1 > 1 and e2 > 2:
                 k.put(c, x, f0 + 6, z, RED if z in (dz1 + 3, dz2 - 3) or e1 == 2 else ALU)
     k.fill(c, 52, f0 + 1, dz1 + 1, 52, f0 + 4, dz2 - 1, ALU)
@@ -403,12 +402,12 @@ def roadside_stop():
     for x, z in ((5, 27), (5, 33)):
         k.fill(c, x, g + 1, z, x + 1, g + 1, z, k.slab("minecraft:oak_slab", "top"))
         k.bench(c, x, g + 1, z - 1, "south", 2, "oak"), k.bench(c, x, g + 1, z + 1, "north", 2, "oak")
-    k.tree(c, 4, g + 1, 30, "acacia" if False else "oak", rng), k.tree(c, 58, g + 1, 5, "oak", rng)
+    k.tree(c, 4, g + 1, 30, "oak", rng), k.tree(c, 58, g + 1, 5, "oak", rng)
     for x in (8, 30, 52):
         if (x, g, 49) in c.blocks:
             k.fill(c, x, g + 1, 49, x, g + 10, 49, S("minecraft:stripped_spruce_log", axis="y")), k.fill(c, x, g + 9, 47, x, g + 9, 51, "minecraft:spruce_fence")
     k.street_lamp(c, 12, g, 36, lit=False), k.street_lamp(c, 56, g, 36, lit=False)
     k.scatter_plants(c, 1, 1, 61, 51, rng, .12, ["minecraft:short_grass", "minecraft:short_grass", "minecraft:dead_bush", "minecraft:dandelion"], g + 1)
-    wash(c, rng, .16)
+    wash(c, rng, .16, metal_amount=.4)
     tidy(c)
     return c

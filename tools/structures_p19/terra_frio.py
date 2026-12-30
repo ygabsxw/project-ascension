@@ -114,7 +114,7 @@ def seed_vault():
                 k.put(c, x, f + 1, z, k.stair("immersiveengineering:stairs_concrete", "south"))
                 k.protect(c, *[(x, f + 1 + v, z) for v in range(4)])
             for x in (cx - 2, cx + 2):
-                k.put(c, x, f + 1, z, "immersiveengineering:slab_concrete" if False else k.stair("immersiveengineering:stairs_concrete", "south"))
+                k.put(c, x, f + 1, z, k.stair("immersiveengineering:stairs_concrete", "south"))
         else:
             k.fill(c, cx - 2, f, z, cx + 2, f, z, "jurassicreborn:refined_gypsum_panel")
         if z % 3 == 0:
@@ -159,7 +159,7 @@ def seed_vault():
                 for z in range(zz + 1, 14):
                     if z in (9,) or x == mid:
                         continue
-                    k.put(c, x, f + 1, z, st("functionalstorage:birch_4", facing="west", subfacing="west", locked=False) if False else "jurassicreborn:araucaria_planks")
+                    k.put(c, x, f + 1, z, "jurassicreborn:araucaria_planks")
                     if z % 4 == 2:
                         k.put(c, x, f + 1, z, BARREL)
                     k.put(c, x, f + 2, z, pick(rng, (S("refurbished_furniture:birch_crate", open=False), 4), (S("minecraft:chiseled_bookshelf", facing="west"), 2), ("supplementaries:jar", 1)))
@@ -228,7 +228,6 @@ def seed_vault():
     eq(c, 41, f + 1, 27, "immersiveengineering:capacitor_lv")
     eq(c, 41, f + 1, 28, "immersiveengineering:capacitor_lv")
     k.fill(c, 41, f + 1, 25, 41, f + 3, 25, "factory_blocks:metalbox")
-    k.put(c, 40, f + 2, 25, S("immersiveengineering:warning_sign_electric", facing="west")) if False else None
     k.fill(c, 29, f + 1, 26, 29, f + 1, 29, "minecraft:spruce_planks")
     k.put(c, 29, f + 2, 27, S("minecraft:lantern", hanging=False, waterlogged=False))
     k.put(c, 29, f + 1, 30, BARREL)
@@ -288,7 +287,7 @@ def paraboloid(c, v, n, R, f, face, rib, back):
 @natural("p19_terra_deep_dish", title="Radiotelescópio Cume Branco", category="ciência", function="Escuta de céu profundo e enlace de longa distância",
          era=5, organization="Atlas Aerospace", biomes=["minecraft:snowy_slopes", "minecraft:grove", "minecraft:frozen_peaks", "minecraft:jagged_peaks", "biomesoplenty:crag",
                                                          "biomesoplenty:snowy_fir_clearing", "regions_unexplored:icy_heights", "regions_unexplored:mountains"],
-         placement=place("land", 6, 60, 1, 52), loot=DISH_LOOT, validation="pendente",
+         placement=place("land", 6, 60, 1, 52), loot=DISH_LOOT, validation="visual",
          floors=[("Controle e alojamento", 6, 11, 9), ("Mirante de operação", 12, 17, 15), ("Trilho de azimute", 6, 20, 13)],
          manual=["A antena é cenário e está travada. Sinal, rede e programa são montagem do jogador nos computadores recuperados.",
                  "O gerador do anexo está sem combustível e desligado do quadro."],

@@ -1,0 +1,133 @@
+{
+  "id": "p19_nexus_automation_foundry",
+  "title": "Fundição de automação Nexus",
+  "kind": "natural",
+  "category": "fabrica",
+  "function": "Montagem de drones em linha automática, com almoxarifado digital",
+  "organization": "Nexus Technologies",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:sunflower_plains",
+    "biomesoplenty:grassland",
+    "biomesoplenty:pasture",
+    "regions_unexplored:prairie",
+    "regions_unexplored:grassland"
+  ],
+  "equipment": [
+    "ae2:controller",
+    "ae2:crafting_unit",
+    "ae2:drive",
+    "ae2:energy_acceptor",
+    "ae2:inscriber",
+    "ae2:molecular_assembler",
+    "ae2:pattern_provider",
+    "ae2:wireless_access_point",
+    "computercraft:computer_advanced",
+    "computercraft:computer_normal",
+    "computercraft:monitor_advanced",
+    "computercraft:turtle_normal",
+    "create:deployer",
+    "create:mechanical_arm",
+    "create:mechanical_crafter",
+    "create:mechanical_press",
+    "oritech:assembler_block",
+    "oritech:charger_block",
+    "oritech:drone_port_block",
+    "oritech:foundry_block",
+    "oritech:laser_arm_block",
+    "oritech:pulverizer_block",
+    "refinedstorage:controller",
+    "refinedstorage:crafting_grid",
+    "refinedstorage:disk_drive",
+    "refinedstorage:grid"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:concrete",
+    "immersiveengineering:concrete_reinforced",
+    "createdeco:gray_shipping_container",
+    "immersiveengineering:concrete_brick_cracked",
+    "industrialforegoing:conveyor",
+    "immersiveengineering:slab_sheetmetal_colored_yellow",
+    "create:brass_casing",
+    "simplylight:illuminant_panel",
+    "createdeco:yellow_shipping_container",
+    "factory_blocks:metalbox",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "tfmg:yellow_caution_block"
+  ],
+  "recoverable": [
+    "ae2:controller",
+    "ae2:crafting_unit",
+    "ae2:drive",
+    "ae2:energy_acceptor",
+    "ae2:inscriber",
+    "ae2:molecular_assembler",
+    "ae2:pattern_provider",
+    "ae2:wireless_access_point",
+    "computercraft:computer_advanced",
+    "computercraft:computer_normal",
+    "computercraft:monitor_advanced",
+    "computercraft:turtle_normal",
+    "create:deployer",
+    "create:mechanical_arm",
+    "create:mechanical_crafter",
+    "create:mechanical_press",
+    "oritech:assembler_block",
+    "oritech:charger_block",
+    "oritech:drone_port_block",
+    "oritech:foundry_block",
+    "oritech:laser_arm_block",
+    "oritech:pulverizer_block",
+    "refinedstorage:controller",
+    "refinedstorage:crafting_grid",
+    "refinedstorage:disk_drive",
+    "refinedstorage:grid"
+  ],
+  "recovery": "Máquinas, unidades de disco, portos e computadores saem com picareta ou chave, vazios. A estrutura amarela é só aço.",
+  "manual": [
+    "As duas linhas correm de oeste para leste. Ligue energia e rotação máquina por máquina, da prensa ao braço.",
+    "O almoxarifado tem uma rede AE2 e uma Refined Storage separadas, sem discos e sem energia.",
+    "O porto de drones exige a montagem do multibloco do Oritech. Os drones parados são cenário."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Linhas de montagem e recepção",
+      4,
+      11,
+      8
+    ],
+    [
+      "Almoxarifado digital",
+      12,
+      19,
+      16
+    ],
+    [
+      "Controle de voo",
+      20,
+      27,
+      24
+    ],
+    [
+      "Pouso da cobertura",
+      28,
+      33,
+      30
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 60,
+    "depth": 1,
+    "radius": 60
+  }
+}

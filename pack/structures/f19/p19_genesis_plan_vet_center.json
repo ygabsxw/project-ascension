@@ -1,0 +1,62 @@
+{
+  "id": "p19_genesis_plan_vet_center",
+  "title": "Centro veterinário Genesis",
+  "kind": "schematic",
+  "category": "Genesis",
+  "function": "triagem, cirurgia e internação de animais grandes",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:connector_lv",
+    "jurassicreborn:dna_digitizer",
+    "jurassicreborn:dna_storage",
+    "jurassicreborn:feeder",
+    "jurassicreborn:fossil_cleaner",
+    "jurassicreborn:white_security_camera",
+    "mekanism:basic_fluid_tank",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge"
+  ],
+  "decoration": [
+    "jurassicreborn:corrugated_steel_slab",
+    "jurassicreborn:corrugated_steel_stairs",
+    "jurassicreborn:gypsum_tiles",
+    "jurassicreborn:reinforced_stone",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:clear_glass_pane",
+    "jurassicreborn:reinforced_stone_tiles",
+    "jurassicreborn:steel_bars",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:araucaria_log",
+    "jurassicreborn:araucaria_leaves",
+    "jurassicreborn:clear_glass",
+    "jurassicreborn:ginkgo_leaves"
+  ],
+  "recoverable": [],
+  "recovery": "Máquinas, geladeiras, tanque, capacitor e comedouros saem com picareta, vazios.",
+  "manual": [
+    "Traga o animal pelo portão norte de 5 por 5 até a nave central. O piso escuro marca o corredor de manejo.",
+    "A mesa cirúrgica fica sob a clarabóia. Guinchos e arcos são cenário e não prendem o animal.",
+    "As duas baias ao sul fecham com grade de aço. Ponha feno ou carne no jurassicreborn:feeder de cada uma.",
+    "A ala oeste tem recepção, farmácia e escritório. A ala leste tem laboratório, frio e quarentena.",
+    "O laboratório tem dna_digitizer, dna_storage e fossil_cleaner. As máquinas não têm entrada de energia.",
+    "O capacitor da ala leste está vazio e sem cabo: a ligação à rede LV é sua.",
+    "O plantão tem duas camas para marcar o ponto de reaparecimento."
+  ],
+  "compatibility": "Core · impressão e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Atendimento e alas",
+      2,
+      9,
+      5
+    ]
+  ]
+}
