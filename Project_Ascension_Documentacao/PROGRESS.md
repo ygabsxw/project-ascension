@@ -83,7 +83,7 @@ No mundo da rodada completa, 12 pares se cruzam em 178 construções nossas, cer
 
 ## 30/12/2026 — Cliente com a fase 19 completa
 
-Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 9 GB, mundo novo criativo com a semente 19001918. Prints 30 a 40 em `project-ascension-teste/registros/cliente/prints/`.
+Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 8,5 GB (`-Xmx8704M`), mundo novo criativo com a semente 19001918. Prints 30 a 40 em `project-ascension-teste/registros/cliente/prints/`.
 
 | Verificação | Resultado |
 |---|---|
@@ -96,7 +96,7 @@ Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 9 GB, mundo novo cr
 | Pendurar um quadro | Funciona |
 | Livro de quests | Abre com textos, linhas e ícones certos; o índice mostra os títulos com `&` |
 | Salvar, fechar e reabrir | Aprovado, com o jogo fechado por inteiro. O quadro, o inventário, o mapa e o complexo esportivo voltaram iguais. Reabrir levou 8 min até o menu, mais 5 min até o mundo responder |
-| Memória | 13,8 GB usados pelo jogo e entre 2,7 e 4,3 GB livres no PC. O heap passou de 8 dos 9 GB |
+| Memória | 13,8 GB usados pelo jogo e entre 2,7 e 4,3 GB livres no PC. O heap passou de 8 dos 8,5 GB |
 
 **Travadas vistas:**
 
@@ -107,7 +107,7 @@ Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 9 GB, mundo novo cr
 
 ## 30/12/2026 — Primeiro teste no jogo: cliente
 
-Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (369 mods), heap de 9 GB, janela de 1040×900, mundo novo local. Prints e logs em `project-ascension-teste/registros/cliente/`.
+Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (369 mods), janela de 1040×900, mundo novo local. O heap foi de 9 GB na 1ª abertura, 7 GB na 2ª e 8,5 GB (`-Xmx8704M`) na 3ª e na 4ª, segundo o log do launcher. Prints e logs em `project-ascension-teste/registros/cliente/`.
 
 | Verificação | Resultado |
 |---|---|
