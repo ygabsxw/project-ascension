@@ -1,5 +1,13 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Ícone da quest Um Filtro no Lugar de Dez
+
+A quest opcional `1405AD068785265F` usa o próprio Smart Filter como ícone. O dado vem de `tools/questbook_data/group_05_06_space_world_magic.py`. A tarefa, o XP e os IDs continuam iguais.
+
+- **Motivo.** A pilha `pilha-f19.txt`, linhas 107–124, liga o aviso de conclusão à reconstrução das abas criativas. Sem ícone explícito, o FTB Quests consulta os itens aceitos pelo filtro. Essa é a única tarefa de Smart Filter do livro. Os quatro jogadores simulados concluíram a quest na entrada.
+- **Limite.** Um Smart Filter sem expressão aceita qualquer item. A conclusão automática já ocorria e foi preservada. O ícone evita a busca no aviso. Abrir a tarefa ou o JEI ainda pode montar as abas.
+- **Verificado.** Ao gerar o livro, só o ícone mudou no SNBT. A auditoria de progressão passou com 1.336 quests e 10 eras. Falta medir a primeira entrada com equipe nova, a abertura da tarefa e o tempo total até o JEI responder.
+
 ## 30/12/2026 — Servidor web do KubeJS desligado
 
 `pack/kubejs/config/web_server.json` traz `"enabled": false`. O KubeJS abre no cliente um servidor web local para quem edita o pack. Nesta versão ele aceita conexões em laço, sem pausa. Na abertura da madrugada, a thread dele usou 96% de um núcleo. É um defeito aberto do mod ([#1132](https://github.com/kube-mods/kubejs/issues/1132)).

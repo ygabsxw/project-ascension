@@ -257,6 +257,7 @@
 				"Coloque-o no filtro do cano ou da máquina que aceitar o FTB Filter System. Teste com poucos itens antes de ligar na linha principal."
 				"O mundo tem cópia automática a cada 2 horas, com até 3 arquivos guardados. Ainda assim, faça uma cópia sua antes de uma obra grande ou de atualizar mods."
 			]
+			icon: { id: "ftbfiltersystem:smart_filter" }
 			id: "1405AD068785265F"
 			optional: true
 			rewards: [

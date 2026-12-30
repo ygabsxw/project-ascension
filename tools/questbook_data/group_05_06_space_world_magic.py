@@ -1306,7 +1306,7 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
                 ],
                 [make_item_task("p10d_flt", "ftbfiltersystem:smart_filter")],
                 rewards=[make_xp_reward("p10d_ftb_admin", 60)],
-                optional=True,
+                icon="ftbfiltersystem:smart_filter", optional=True,
             ),
         ],
     }
