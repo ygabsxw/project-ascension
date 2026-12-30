@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from nbt_lib import StructureCanvas, write_gzip_nbt
+from structures_p12.entradas import acertar
 from structures_p12.identity_p18 import apply_identity
 
 PACK = ROOT / "pack"
@@ -3321,6 +3322,7 @@ def generate_phase12(manifest):
                     eq = integrate_structure(sid, loc, canvas, states)
                 struct_recoverable.update(eq)
                 apply_identity(sid, loc, canvas)
+                acertar(loc, canvas)
                 path = DATA / "structure" / f"{loc}.nbt"
                 write_gzip_nbt(path, canvas.to_nbt())
                 templates.append({
@@ -3693,6 +3695,7 @@ def generate_phase17_space(manifest):
                 if blk.split(":", 1)[0] in RECOVERABLE_NAMESPACES:
                     struct_recoverable.add(blk)
             apply_identity(sid, loc, canvas)
+            acertar(loc, canvas)
             path = DATA / "structure" / f"{loc}.nbt"
             write_gzip_nbt(path, canvas.to_nbt())
             templates.append({

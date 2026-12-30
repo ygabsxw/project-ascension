@@ -659,7 +659,7 @@
         24,
         45
       ],
-      "blocks_non_air": 122719,
+      "blocks_non_air": 122718,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1093,7 +1093,7 @@
             14,
             29
           ],
-          "blocks_non_air": 3656,
+          "blocks_non_air": 3655,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_gallery.nbt"
         },
         {
@@ -3182,7 +3182,7 @@
         48,
         48
       ],
-      "blocks_non_air": 64810,
+      "blocks_non_air": 64809,
       "biomes": [
         "minecraft:beach",
         "minecraft:stony_shore",
@@ -3220,7 +3220,7 @@
             46,
             50
           ],
-          "blocks_non_air": 35387,
+          "blocks_non_air": 35386,
           "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_b.nbt"
         }
       ],
@@ -4884,7 +4884,7 @@
         13,
         19
       ],
-      "blocks_non_air": 314,
+      "blocks_non_air": 323,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4907,7 +4907,7 @@
             13,
             19
           ],
-          "blocks_non_air": 314,
+          "blocks_non_air": 323,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_relay_satellite.nbt"
         }
       ],
@@ -5056,7 +5056,7 @@
         19,
         25
       ],
-      "blocks_non_air": 1136,
+      "blocks_non_air": 1145,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -5079,7 +5079,7 @@
             19,
             25
           ],
-          "blocks_non_air": 1136,
+          "blocks_non_air": 1145,
           "nbt_file": "pack/kubejs/data/ascension/structure/asteroid_mining_rig.nbt"
         }
       ],
@@ -5112,7 +5112,7 @@
         16,
         27
       ],
-      "blocks_non_air": 1039,
+      "blocks_non_air": 1048,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -5135,7 +5135,7 @@
             16,
             27
           ],
-          "blocks_non_air": 1039,
+          "blocks_non_air": 1048,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_space_observatory.nbt"
         }
       ],
