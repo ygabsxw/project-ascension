@@ -2,7 +2,7 @@
   "id": "p19_helios_injector",
   "title": "Injetor linear",
   "kind": "piece",
-  "category": "ciencia",
+  "category": "ciência",
   "function": "Fonte e acelerador linear do colisor",
   "organization": "Helios Energy",
   "era": 6,

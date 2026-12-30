@@ -247,7 +247,7 @@ def roadside_stop():
     c = canvas(63, 27, 53)
     g = G
     ground(c, g, "minecraft:grass_block", seed=55, margin=6, patch=("minecraft:coarse_dirt", .72))
-    QUARTZ, BRICK = "minecraft:smooth_quartz", "minecraft:white_terracotta"
+    QUARTZ, BRICK = "minecraft:smooth_quartz", "minecraft:calcite"
     for x in range(63):                          # road and lot
         for z in range(53):
             if (x, g, z) not in c.blocks:
@@ -408,6 +408,6 @@ def roadside_stop():
             k.fill(c, x, g + 1, 49, x, g + 10, 49, S("minecraft:stripped_spruce_log", axis="y")), k.fill(c, x, g + 9, 47, x, g + 9, 51, "minecraft:spruce_fence")
     k.street_lamp(c, 12, g, 36, lit=False), k.street_lamp(c, 56, g, 36, lit=False)
     k.scatter_plants(c, 1, 1, 61, 51, rng, .12, ["minecraft:short_grass", "minecraft:short_grass", "minecraft:dead_bush", "minecraft:dandelion"], g + 1)
-    wash(c, rng, .16, metal_amount=.4)
+    wash(c, rng, .07, metal_amount=.4)
     tidy(c)
     return c
