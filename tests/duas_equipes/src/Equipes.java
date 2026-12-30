@@ -15,6 +15,7 @@ import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import dev.ftb.mods.ftbteams.api.Team;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.*;
+import java.util.function.BooleanSupplier;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -56,7 +57,7 @@ public class Equipes {
    static Item conjunto() { return BuiltInRegistries.ITEM.get(ResourceLocation.parse("ascension:mechanical_assembly")); }
 
    record Sim(ServerPlayer p, Connection c, EmbeddedChannel canal) {}
-   record Passo(int espera, String nome, Runnable acao) {}
+   record Passo(int espera, String nome, int limite, BooleanSupplier pronto, Runnable acao) {}
 
    final Map<String, Sim> sims = new LinkedHashMap<>();
    final ArrayDeque<Passo> fila = new ArrayDeque<>();
@@ -106,13 +107,21 @@ public class Equipes {
       }
       // a detecção de itens do FTB Quests usa o relógio; espera os ticks e o tempo real
       if (fila.isEmpty() || --espera > 0 || System.currentTimeMillis() < desde) return;
-      Passo p = fila.poll();
+      Passo p = fila.peek();
+      // passo com condição: espera até ela valer ou até o limite, e a checagem do passo decide
+      if (p.pronto != null && System.currentTimeMillis() < desde + p.limite * 1000L) {
+         try { if (!p.pronto.getAsBoolean()) return; } catch (RuntimeException e) { return; }
+      }
+      fila.poll();
       try { p.acao.run(); } catch (Throwable t) { vale(false, p.nome, "erro: " + t); t.printStackTrace(); }
       espera = fila.isEmpty() ? 0 : fila.peek().espera; desde = System.currentTimeMillis() + espera * 50L;
       if (fila.isEmpty()) System.out.println("EQUIPES TERMINOU " + total + " checagens, " + falhas + " falhas");
    }
 
-   void passo(int espera, String nome, Runnable r) { fila.add(new Passo(espera, nome, r)); }
+   void passo(int espera, String nome, Runnable r) { fila.add(new Passo(espera, nome, 0, null, r)); }
+   void ate(int espera, int limite, String nome, BooleanSupplier pronto, Runnable r) { fila.add(new Passo(espera, nome, limite, pronto, r)); }
+   /** O inventário só é lido quando o chunk do jogador está ativo. */
+   boolean ativos() { return sims.values().stream().allMatch(s -> mundo.isPositionEntityTicking(s.p.blockPosition())); }
    void vale(boolean ok, String nome, Object detalhe) {
       total++; if (!ok) falhas++;
       System.out.println("EQUIPES " + (ok ? "OK" : "FALHA") + " | " + nome + " | " + String.valueOf(detalhe).replace('\n', ' '));
@@ -168,17 +177,22 @@ public class Equipes {
    }
    /** Baú do Lootr com loot do pack, de estrutura gerada de forma natural, o mais perto do ponto do /locate. */
    void achaBau() {
+      int comuns = procura();
+      vale(bau != null && comuns == 0, "baús naturais do pack viram baús do Lootr", bau == null ? "nenhum achado; sem converter: " + comuns
+         : BuiltInRegistries.BLOCK.getKey(mundo.getBlockState(bau).getBlock()) + " em " + bau.toShortString() + "; sem converter: " + comuns);
+   }
+   /** Só até 3 chunks: o Lootr converte quando os vizinhos até 2 chunks estão carregados, e a área carregada tem 5. Devolve os não convertidos. */
+   int procura() {
       BlockPos alvo = new BlockPos(bx, 80, bz); int comuns = 0; bau = null;
-      for (int a = -5; a <= 5; a++) for (int b = -5; b <= 5; b++)
+      for (int a = -3; a <= 3; a++) for (int b = -3; b <= 3; b++)
          for (BlockEntity e : mundo.getChunk((bx >> 4) + a, (bz >> 4) + b).getBlockEntities().values()) {
             if (!e.saveWithoutMetadata(mundo.registryAccess()).toString().contains("ascension:chests/")) continue;
             String id = BuiltInRegistries.BLOCK.getKey(mundo.getBlockState(e.getBlockPos()).getBlock()).toString();
             if (!id.startsWith("lootr:")) comuns++;
-            else if ((id.contains("chest") || id.contains("barrel")) && mundo.getBlockState(e.getBlockPos().above()).isAir()
+            else if ((id.contains("chest") || id.contains("barrel")) && !mundo.getBlockState(e.getBlockPos().above()).isRedstoneConductor(mundo, e.getBlockPos().above())
                && (bau == null || e.getBlockPos().distSqr(alvo) < bau.distSqr(alvo))) bau = e.getBlockPos();
          }
-      vale(bau != null && comuns == 0, "baús naturais do pack viram baús do Lootr", bau == null ? "nenhum achado; sem converter: " + comuns
-         : BuiltInRegistries.BLOCK.getKey(mundo.getBlockState(bau).getBlock()) + " em " + bau.toShortString() + "; sem converter: " + comuns);
+      return comuns;
    }
    void plataforma(BlockPos c) {
       for (BlockPos p : BlockPos.betweenClosed(c.offset(-6, 0, -6), c.offset(6, 0, 6))) mundo.setBlockAndUpdate(p, Blocks.STONE.defaultBlockState());
@@ -191,6 +205,8 @@ public class Equipes {
       BlockPos o = mundo.getSharedSpawnPos();
       BlockPos base = new BlockPos((o.getX() >> 4 << 4) + 8, 220, (o.getZ() >> 4 << 4) + 8);
       alfa = base; beta = base.offset(160, 0, 0); livre = base.offset(80, 0, 0); bau = null;
+      // jogador simulado não puxa chunk como um cliente de verdade: sem isto o inventário da Beta só é lido quando a área acorda
+      for (BlockPos q : List.of(alfa, beta, livre)) mundo.setChunkForced(q.getX() >> 4, q.getZ() >> 4, true);
       if (primeira) primeira(); else reaberto();
       espera = 1;
       return 1;
@@ -203,7 +219,7 @@ public class Equipes {
          vai("Sim-A1", alfa); vai("Sim-A2", alfa.offset(1, 0, 0)); vai("Sim-B1", beta); vai("Sim-B2", beta.offset(1, 0, 0)); });
 
       // equipes
-      passo(60, "criar equipes", () -> { cmd("Sim-A1", "ftbteams party create Alfa"); cmd("Sim-B1", "ftbteams party create Beta"); });
+      ate(60, 180, "criar equipes", this::ativos, () -> { vale(ativos(), "área dos quatro jogadores ativa", ""); cmd("Sim-A1", "ftbteams party create Alfa"); cmd("Sim-B1", "ftbteams party create Beta"); });
       passo(5, "entrar sem convite", () -> { cmd("Sim-B2", "ftbteams party join " + equipe("Sim-A1").getShortName());
          vale(!equipe("Sim-B2").getId().equals(equipe("Sim-A1").getId()), "sem convite não entra na equipe", equipe("Sim-B2").getShortName()); });
       passo(5, "convites", () -> { cmd("Sim-A1", "ftbteams party invite Sim-A2"); cmd("Sim-B1", "ftbteams party invite Sim-B2"); });
@@ -217,7 +233,7 @@ public class Equipes {
       // quests
       passo(5, "ponto de partida", () -> vale(!fez("Sim-A1", ERA1) && !fez("Sim-B1", ERA1) && !era("Sim-A1", E2) && !era("Sim-B1", E2), "começo sem progresso e sem Era II", ""));
       passo(5, "picareta", () -> j("Sim-A1").getInventory().add(new ItemStack(Items.IRON_PICKAXE)));
-      passo(80, "progresso separado", () -> {
+      ate(80, 20, "progresso separado", () -> fez("Sim-A2", ERA1) && era("Sim-A1", E2) && era("Sim-A2", E2), () -> {
          vale(fez("Sim-A1", ERA1) && fez("Sim-A2", ERA1), "Era I concluída para a Alfa inteira quando o A1 consegue a picareta", "");
          vale(!fez("Sim-B1", ERA1) && dados("Sim-B1").getRelativeProgress(quest(ERA1)) == 0, "a Beta continua com 0% na mesma quest", dados("Sim-B1").getRelativeProgress(quest(ERA1)) + "%");
          vale(era("Sim-A1", E2) && era("Sim-A2", E2), "Era II liberada para os dois da Alfa", "");
@@ -234,13 +250,13 @@ public class Equipes {
          resgata("Sim-B1", TOCHAS); vale(conta("Sim-B1", Items.TORCH) == 0, "a Beta não resgata quest que não fez", conta("Sim-B1", Items.TORCH) + " tochas"); });
       passo(5, "A2 sai", () -> sai("Sim-A2"));
       passo(20, "conjunto", () -> j("Sim-A1").getInventory().add(new ItemStack(conjunto())));
-      passo(80, "A2 volta", () -> { vale(fez("Sim-A1", ERA2) && era("Sim-A1", E3), "Era II concluída com o A2 desconectado", ""); entra("Sim-A2"); });
-      passo(40, "A2 voltou", () -> {
+      ate(80, 20, "A2 volta", () -> fez("Sim-A1", ERA2) && era("Sim-A1", E3), () -> { vale(fez("Sim-A1", ERA2) && era("Sim-A1", E3), "Era II concluída com o A2 desconectado", ""); entra("Sim-A2"); });
+      ate(40, 20, "A2 voltou", () -> fez("Sim-A2", ERA2) && era("Sim-A2", E3), () -> {
          vale(fez("Sim-A2", ERA2) && era("Sim-A2", E3), "o A2 volta e já está na Era III", "");
          vale(!fez("Sim-B1", ERA2) && !era("Sim-B1", E2) && !era("Sim-B1", E3), "a Beta segue na Era I", "");
          vai("Sim-A2", alfa.offset(1, 0, 0)); });
       passo(5, "Beta faz a sua", () -> j("Sim-B2").getInventory().add(new ItemStack(Items.IRON_PICKAXE)));
-      passo(80, "Beta fez", () -> vale(fez("Sim-B1", ERA1) && era("Sim-B1", E2) && !era("Sim-B1", E3), "a Beta conclui a Era I sozinha e vai só para a Era II", "Era I " + fez("Sim-B1", ERA1) + ", Era II " + era("Sim-B1", E2) + ", Era III " + era("Sim-B1", E3)));
+      ate(80, 20, "Beta fez", () -> fez("Sim-B1", ERA1) && era("Sim-B1", E2), () -> vale(fez("Sim-B1", ERA1) && era("Sim-B1", E2) && !era("Sim-B1", E3), "a Beta conclui a Era I sozinha e vai só para a Era II", "Era I " + fez("Sim-B1", ERA1) + ", Era II " + era("Sim-B1", E2) + ", Era III " + era("Sim-B1", E3)));
 
       // claims
       passo(5, "claims", () -> { cmd("Sim-A1", "ftbchunks claim"); cmd("Sim-B1", "ftbchunks claim"); });
@@ -280,7 +296,7 @@ public class Equipes {
          cmd("Sim-A1", "ftbchunks unload_all"); });
 
       // Lootr
-      passo(10, "baú de loot", () -> { achaBau(); for (String n : sims.keySet()) vai(n, bau); });
+      ate(10, 60, "baú de loot", () -> procura() == 0 && bau != null, () -> { achaBau(); for (String n : sims.keySet()) vai(n, bau); });
       passo(40, "loot", () -> {
          boolean a = abre("Sim-A1", bau); String ca = conteudo("Sim-A1"); esvazia("Sim-A1"); String depois = conteudo("Sim-A1"); j("Sim-A1").closeContainer();
          vale(a && !ca.isEmpty() && depois.isEmpty(), "A1 abre e leva tudo", ca);
@@ -296,10 +312,11 @@ public class Equipes {
 
    void reaberto() {
       passo(1, "entrada", () -> { for (String n : List.of("Sim-A1", "Sim-A2", "Sim-B1", "Sim-B2")) entra(n); });
-      passo(60, "depois de reabrir", () -> {
+      ate(60, 60, "depois de reabrir", () -> procura() == 0 && bau != null && era("Sim-A2", E3) && era("Sim-B2", E2), () -> {
          Team a = equipe("Sim-A1"), b = equipe("Sim-B1");
          vale(a.getMembers().size() == 2 && b.getMembers().size() == 2 && !a.getId().equals(b.getId()) && a.getId().equals(equipe("Sim-A2").getId()), "reabertura: equipes iguais", a.getShortName() + " e " + b.getShortName());
-         vale(fez("Sim-A1", ERA2) && era("Sim-A2", E3) && fez("Sim-B1", ERA1) && !fez("Sim-B1", ERA2) && era("Sim-B2", E2) && !era("Sim-B2", E3), "reabertura: progresso e eras separados", "");
+         vale(fez("Sim-A1", ERA2) && era("Sim-A2", E3) && fez("Sim-B1", ERA1) && !fez("Sim-B1", ERA2) && era("Sim-B2", E2) && !era("Sim-B2", E3), "reabertura: progresso e eras separados",
+            "Alfa: Era II feita " + fez("Sim-A1", ERA2) + ", na Era III " + era("Sim-A2", E3) + "; Beta: Era I feita " + fez("Sim-B1", ERA1) + ", na Era II " + era("Sim-B2", E2) + ", na Era III " + era("Sim-B2", E3));
          int antes = conta("Sim-A1", Items.TORCH); resgata("Sim-A1", TOCHAS); vale(conta("Sim-A1", Items.TORCH) == antes, "reabertura: recompensa já resgatada não volta", antes + " tochas");
          achaBau();
          vale(dono(alfa).equals("Alfa") && dono(beta).equals("Beta"), "reabertura: claims mantidos", dono(alfa) + ", " + dono(beta));

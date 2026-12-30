@@ -1,5 +1,46 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — `integracao-final`: servidor e cliente
+
+Junta `ajustes-cliente`, `poda-everycompat`, o servidor web do KubeJS desligado, o espaçamento das construções e o ícone do Smart Filter. O servidor rodou em `b57bd08` e o cliente em `8c0fcba`. Entre os dois só mudaram o ícone de uma quest, o gerador dela e este arquivo.
+
+### Servidor
+
+Rodada completa, semente 19001918: Done em 77,8 s, KubeJS sem erro, 1.336 quests, 123 de 123 `/locate`, TPS 20, saída normal e reabertura sem falha. O registro confirma a conta da poda: 56.124 blocos e 1.960.338 estados. Houve 3 falhas, todas do teste:
+
+- **`/place` do `p19_aether_sky_observatory`.** A regra dele exige chão, igual na `main`, e os seis pontos tentados caíram no vazio. O `/locate` acha a construção.
+- **Área dos quatro jogadores e Era I da Beta.** O jogador simulado só tem o inventário lido com a área ativa, e ela ainda não estava. A Beta concluiu a Era I segundos depois da checagem, e a reabertura mostra isso. `tests/duas_equipes/src/Equipes.java` agora força as três áreas. **A correção compila, mas ainda não rodou.**
+
+Gerar as mesmas 13 áreas levou 498 s, contra 437 s na madrugada (+14%). É uma medição só, com o PC mais ocupado.
+
+### Cliente
+
+Uma medição só, sem cache do Every Compat, mundo novo, mesma semente e mesmo heap da madrugada (`-Xmx8704M`), visão de 4 chunks. A janela foi menor: 854×480, contra 1060×900. Fora do jogo, nenhum processo passou de 4% da CPU.
+
+| Medida | Madrugada | Hoje |
+|---|---|---|
+| Até o menu (ModernFix) | 477 s | 319 s |
+| Do menu ao mundo novo (ModernFix) | 327 s | 203 s |
+| JEI pronto | 2 min | 1 min 16 s |
+| Do JEI pronto até o jogador andar | cerca de 86 s | 32 s |
+| Maior memória do processo | 13,8 GB | 12,9 GB |
+| FPS parado no ponto de entrada | não medido | 59, no teto de 60 |
+
+- **A espera mudou de lugar.** A tela para por 110 s ainda no carregamento, com o JEI e as abas criativas. Depois que o mundo aparece, a maior travada é de 1,9 s e o jogador anda em 1,3 s.
+- **Primeira abertura do inventário:** 11,8 s parado, no modo criativo.
+- **FPS sem limite não medido.** A sincronização vertical segurou em 60.
+- **JEI:** `diamante` dá 141 itens, `@create` dá 5.195 e `C418`, que só existe na descrição dos discos, dá zero.
+- **Menu** igual ao da madrugada e sem a barra do FancyMenu.
+- **Livro:** 121 capítulos. A quest do Smart Filter mostra o ícone, abre e continua concluindo sozinha na entrada.
+- **Poda:** nenhuma variante restante e 55 peças de amostra sem textura faltando.
+- **Construções:** o `p19_nexus_archive_library` aparece inteiro. As fotos de `abandoned_nuclear_plant` e `p19_link_rural` saíram cortadas pela distância da câmera e **não valem como conferência**.
+- **Folhas brancas.** Numa das duas fotos do Nexus as folhas aparecem brancas; na outra, do lado oposto, estão verdes. Causa não encontrada.
+
+### Limites conhecidos
+
+- **Construções nossas do Nether podem ceder a uma fortaleza que não vai nascer.** `tools/f19/spacing.py` não considera a exclusão de 10 chunks da fortaleza do YUNG. Elas ficam um pouco mais raras do que precisariam. Fica para depois.
+- **Falta testar:** a correção das equipes, a segunda semente com terreno, as duas construções acima, reabrir o mundo no cliente, dois jogadores de verdade e a importação do ZIP no CurseForge.
+
 ## 30/12/2026 — Ícone da quest Um Filtro no Lugar de Dez
 
 A quest opcional `1405AD068785265F` usa o próprio Smart Filter como ícone. O dado vem de `tools/questbook_data/group_05_06_space_world_magic.py`. A tarefa, o XP e os IDs continuam iguais.
@@ -27,11 +68,11 @@ Decisão do Cauê, para o jogo abrir mais rápido e usar menos memória. O Every
 | Another Furniture | 646 | 174 |
 | **Total** | **26.236** | |
 
-- **Conta feita sobre o registro do servidor de 30/12 (04:06):** o pack deve passar de 82.360 para 56.124 blocos e de 3.390.698 para 1.960.338 estados (menos 42%). A redução ainda não foi confirmada com o jogo aberto.
+- **Conta feita sobre o registro do servidor de 30/12 (04:06):** o pack deve passar de 82.360 para 56.124 blocos e de 3.390.698 para 1.960.338 estados (menos 42%). O servidor e o cliente abertos confirmaram os dois números.
 - **Cliente e servidor:** a config fica em `pack/config`, então entra nos dois pacotes. Ela precisa ser igual dos dois lados. `tests/release.py` agora confere isso nos três perfis.
 - **Citações:** nenhuma quest, script, receita, tag, tabela de loot, estrutura ou planta usa `everycomp:`. A busca leu também os 444 arquivos comprimidos do repositório, inclusive as peças da fase 19 e o trabalho em andamento do ajuste de espaçamento.
 - **Mundo existente:** as variantes já colocadas ou guardadas somem. O aviso está no `README.md`, no `SERVIDOR.md` e no guia de migração (`docs/phase15-qa-release.md`).
-- **Falta testar:** abrir servidor e cliente com a poda, e medir memória, tempo até o menu e FPS contra a base sem ela. Também não foi testado abrir um mundo antigo que tenha essas peças.
+- **Falta testar:** abrir um mundo antigo que tenha essas peças.
 
 ## 30/12/2026 — Construções afastadas umas das outras (`ajuste-espacamento`)
 
