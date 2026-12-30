@@ -88,6 +88,21 @@ Dois defeitos da fase 19 corrigidos em seguida (molde gerado por `make.py` e dep
 | `p19_directorate_site_zero` | O entulho fechava o topo da escada. Vão livre em x 13–14, y 29–31, z 13–17; o resto do entulho ficou. 10 de 10 baús com rota | 30 viraram ar |
 | `p19_city_steel_mill` | A escada cobria a porta do vestiário em (65,7,46). A mesma porta passou para (65,7,48), no lugar de um armário. 4 de 4 baús com rota | 6 |
 
+### Entradas das construções antigas (branch `entradas-antigas`, para a atualização seguinte)
+
+`tools/structures_p12/entradas.py` acerta o molde já pronto, no fim do gerador. Mexer nos construtores reembaralha os sorteios (testado: 96 blocos mudaram na doca por causa de uma corrente). Depois de `generate_structures.py --only`, restaure `pack/structures/spacing.json`: o modo parcial regrava só a métrica `perda`.
+
+| Molde | Entrada ou acerto | Blocos |
+|---|---|---|
+| `asteroid_mining_rig` | porta em (8,11,10), lado oeste, patamar x 5–7, z 9–11 | 16 |
+| `deep_space_observatory` | porta em (9,5,19), lado sul, patamar x 8–10, z 20–22 | 16 |
+| `orbital_relay_satellite` | porta em (11,4,6), lado norte, patamar x 10–12, z 3–5 | 16 |
+| `orbital_shipyard_berth` | porta em (9,6,12), no fim da passarela | 7 |
+| `coastal_lighthouse_drydock_b` | sai a corrente de (9,12,23) | 1 |
+| `city_dt_gallery` | sai a lixeira de (10,5,5) | 1 |
+
+Degrau de 1 bloco para baixo na borda do terreno (assentamento do `JigsawPlacement`, sem adaptação de terreno), **nada mudado**: `deep_mining_shaft`, `industrial_bunker`, `p19_aether_rift_observatory`, `p19_directorate_site_zero`, `p19_end_containment`, `p19_genesis_secret_bunker`, `p19_helios_collider`, `p19_industry_quarry`, `p19_nexus_archive_library`, `p19_polar_seed_vault`, `p19_space_europa_drill`, `p19_space_glacio_shaft`, `p19_space_lunar_farside`, `p19_space_mars_ice_mine`, `p19_space_venus_vault`. Nenhum baú perde a rota por isso. Com `beard_thin` o desnível depende do relevo e não sai do molde.
+
 ## Base comum
 
 - `registry.py`: índice local de 40.834 blocos, 56.276 itens, 394 biomas e 78 dimensões, com o nível de evidência de cada bloco (servidor, vanilla ou jar). Fora do índice: IDs que o servidor já negou e os `UNREGISTERED` de `tools/registry_index.py`.
