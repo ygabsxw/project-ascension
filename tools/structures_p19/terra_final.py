@@ -445,7 +445,7 @@ LIBRARY_LOOT = {"p19_nexus_archive_library": table((4, [("paper", 5), ("book", 4
 
 @natural("p19_nexus_archive_library", title="Biblioteca e Arquivo da Rotunda", category="cultura", function="Leitura, mapas e guarda de documentos", era=5,
          organization="Nexus", biomes=["minecraft:dark_forest", "minecraft:old_growth_birch_forest", "minecraft:cherry_grove", "minecraft:forest"],
-         placement=place("land", 12, 128, 1, 64), loot=LIBRARY_LOOT, validation="pendente",
+         placement=place("land", 12, 128, 1, 64), loot=LIBRARY_LOOT, validation="visual",
          floors=[("Depósito técnico", 5, 11, 7), ("Rotunda, leitura e mapas", 12, 17, 14), ("Primeira galeria", 18, 22, 20), ("Segunda galeria", 23, 29, 25), ("Tambor e cúpula", 30, 44, 38)],
          manual=["A escada do bloco norte liga o depósito às duas galerias.", "O depósito tem estantes compactas, cofre de raros, digitalização e controle de umidade.",
                  "Uma coluna do pórtico rachou e está escorada. Os livros das estantes são blocos comuns."],

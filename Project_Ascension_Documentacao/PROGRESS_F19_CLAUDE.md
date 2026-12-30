@@ -110,6 +110,7 @@ Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git
 | 25 | `p19_industry_recycling_yard` (Pátio de Reciclagem Volta, era 4); `p19_sea_abyssal_ruins` (Ruínas do leito abissal, era 6) | check sem erro, registro real, foto revista | pátio de reciclagem e ruínas abissais |
 | 26 | `p19_helios_thermal_plant` (Termelétrica Helios, era 5) | check sem erro, registro real, foto revista | usina térmica Helios |
 | 27 | `p19_sea_passenger_ferry` (Ferry encalhado, era 4); `p19_city_sports_ground` (Praça de Esportes do Vale, era 5) | check sem erro, registro real, foto revista | ferry encalhado e complexo esportivo |
+| 28 | `p19_nexus_archive_library` (Biblioteca e Arquivo da Rotunda, era 5) | check sem erro, registro real, foto revista | arquivo histórico Nexus |
 
 ## Pendente em jogo
 
