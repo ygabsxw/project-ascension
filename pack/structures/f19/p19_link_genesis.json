@@ -1,0 +1,38 @@
+{
+  "id": "p19_link_genesis",
+  "title": "Ramal da Reserva",
+  "kind": "natural",
+  "category": "região Genesis",
+  "function": "Ramal da Reserva",
+  "organization": "Genesis Corporation",
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:sparse_jungle",
+    "regions_unexplored:sparse_rainforest",
+    "biomesoplenty:tropics",
+    "biomesoplenty:lush_savanna"
+  ],
+  "era": 5,
+  "equipment": [
+    "create:depot"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Via de vagonetes. Prolongar nas duas pontas, mantendo a bitola e a altura."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente",
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 96,
+    "depth": 2,
+    "radius": 64
+  }
+}

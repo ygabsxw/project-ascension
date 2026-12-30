@@ -1,0 +1,28 @@
+{
+  "id": "p19_link_dock",
+  "title": "Terminal de barcaças",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Terminal de barcaças",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 5,
+  "equipment": [
+    "create:depot",
+    "create:mechanical_pump"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot",
+    "create:mechanical_pump"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

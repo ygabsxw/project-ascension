@@ -8,6 +8,11 @@
     "minecraft:savanna_plateau",
     "minecraft:taiga",
     "regions_unexplored:arid_mountains",
-    "regions_unexplored:highland_fields"
+    "regions_unexplored:highland_fields",
+    "biomesoplenty:highland",
+    "biomesoplenty:volcanic_plains",
+    "biomesoplenty:crag",
+    "regions_unexplored:mountains",
+    "minecraft:eroded_badlands"
   ]
 }

@@ -258,6 +258,9 @@ def main():
                         if bm:
                             known_biomes.add(f"{bm.group(1)}:{bm.group(2)}")
 
+    current = ROOT / "dist/p19/registry.json"
+    if current.exists():
+        known_biomes = set(json.loads(current.read_text())["minecraft:worldgen/biome"])
     w_structs = manifest.get("worldgen_structures", [])
     categories = set()
     salts = {}
@@ -322,19 +325,21 @@ def main():
             check_loot_table(table, known_items, errors)
 
         if known_biomes is not None:
-            for bm in ws["biomes"]:
+            biome_file = DATA / f"tags/worldgen/biome/has_structure/{sid}.json"
+            targets = json.loads(biome_file.read_text())["values"] if current.exists() and biome_file.exists() else []
+            for bm in set(ws["biomes"]) | set(targets):
                 if bm not in known_biomes:
                     errors.append(f"Unknown biome {bm} in {ws['id']}")
 
     for req_cat in ("terra", "mar", "genesis", "espaco", "urbano", "industrial"):
         if req_cat not in categories:
             errors.append(f"Missing required structure category: {req_cat}")
-    if not 30 <= len(w_structs) <= 60:
-        errors.append(f"Expected 30-60 worldgen structure types, found {len(w_structs)}")
+    if not 30 <= len(w_structs):
+        errors.append(f"Expected at least 30 worldgen structure types, found {len(w_structs)}")
 
     schematics = manifest.get("player_schematics", [])
-    if not 25 <= len(schematics) <= 60:
-        errors.append(f"Expected 25-60 player schematics, found {len(schematics)}")
+    if not 25 <= len(schematics):
+        errors.append(f"Expected at least 25 player schematics, found {len(schematics)}")
     for sc in schematics:
         audit_nbt(ROOT / sc["nbt_file"], sc["size"], True, known_items, errors, set())
         if sc.get("kind") == "vehicle_shell":

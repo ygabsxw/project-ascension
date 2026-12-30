@@ -3591,6 +3591,9 @@ def main():
 
     generate_phase12(manifest)
     generate_phase17_space(manifest)
+    from f19.landscapes import extend, expand
+    extend()
+    expand(manifest)
     write_json(PACK / "structures" / "manifest.json", manifest)
     print(
         f"Phase 12: {len(manifest['worldgen_structures'])} worldgen structure types, "

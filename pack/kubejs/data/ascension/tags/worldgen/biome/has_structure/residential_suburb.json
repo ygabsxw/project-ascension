@@ -7,6 +7,10 @@
     "regions_unexplored:clover_plains",
     "regions_unexplored:prairie",
     "regions_unexplored:grassland",
-    "regions_unexplored:barley_fields"
+    "regions_unexplored:barley_fields",
+    "biomesoplenty:field",
+    "biomesoplenty:grassland",
+    "biomesoplenty:prairie",
+    "bloomingnature:cold_grassland"
   ]
 }

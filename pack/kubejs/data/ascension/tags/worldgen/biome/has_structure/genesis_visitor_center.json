@@ -9,6 +9,9 @@
     "regions_unexplored:bayou",
     "regions_unexplored:eucalyptus_forest",
     "regions_unexplored:bamboo_forest",
-    "regions_unexplored:baobab_savanna"
+    "regions_unexplored:baobab_savanna",
+    "biomesoplenty:tropics",
+    "biomesoplenty:rainforest",
+    "regions_unexplored:sparse_rainforest"
   ]
 }

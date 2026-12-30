@@ -9,6 +9,10 @@
     "regions_unexplored:autumnal_maple_forest",
     "regions_unexplored:deciduous_forest",
     "regions_unexplored:maple_forest",
-    "regions_unexplored:boreal_taiga"
+    "regions_unexplored:boreal_taiga",
+    "biomesoplenty:origin_valley",
+    "biomesoplenty:pasture",
+    "biomesoplenty:orchard",
+    "regions_unexplored:orchard"
   ]
 }

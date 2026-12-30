@@ -1,4 +1,6 @@
 """Resolve block textures from the local CurseForge installation."""
+from functools import lru_cache
+from io import BytesIO
 import base64
 import json
 from pathlib import Path
@@ -10,19 +12,34 @@ def load_textures(block_ids):
     root = Path.home() / "Documents/curseforge/minecraft"
     vanilla = root / "Install/versions/1.21.1/1.21.1.jar"
     current = Path(__file__).resolve().parents[2] / "dist/0.9.0-core/client/mods"
-    mods = current if current.is_dir() else root / "Instances/Project Ascension 0.8.0 Core/mods"
+    core = Path(__file__).resolve().parents[2] / "dist/p17/final/client/mods"
+    mods = core if core.is_dir() else current if current.is_dir() else root / "Instances/Project Ascension 0.8.0 Core/mods"
     assets = {}
+    namespaces = {b.partition(":")[0] for b in block_ids}
+
+    def index(archive,source):
+        for name in archive.namelist():
+            if name.startswith("assets/") and name.split("/")[1] in namespaces:
+                assets[name] = source
+            elif isinstance(source,Path) and name.startswith("META-INF/jarjar/") and name.endswith(".jar"):
+                with ZipFile(BytesIO(archive.read(name))) as inner:
+                    index(inner,(source,name))
+
     for jar in (vanilla, *sorted(mods.glob("*.jar"))):
         if jar.is_file():
             with ZipFile(jar) as archive:
-                for name in archive.namelist():
-                    if name.startswith("assets/"):
-                        assets[name] = jar
+                index(archive,jar)
 
+    @lru_cache(maxsize=8)
+    def opened(jar):
+        if isinstance(jar,tuple):
+            return ZipFile(BytesIO(opened(jar[0]).read(jar[1])))
+        return ZipFile(jar)
+
+    @lru_cache(maxsize=4096)
     def read(path):
         if path in assets:
-            with ZipFile(assets[path]) as archive:
-                return archive.read(path)
+            return opened(assets[path]).read(path)
         return None
 
     def asset(identifier, directory, extension, namespace):
@@ -44,6 +61,19 @@ def load_textures(block_ids):
             textures[key] = value if ":" in value or value.startswith("#") else f"{namespace}:{value}"
         return textures
 
+    # Custom loaders and block entity renderers have no ordinary model JSON.
+    # Use their own local surfaces as an approximation, never bundled assets.
+    special = {
+        "ae2:drive": "drive/drive_front",
+        "ae2:quartz_glass": "glass/quartz_glass_a",
+        "aeronautics:andesite_propeller": "propeller",
+        "aeronautics:white_envelope": "envelope_block/envelope_white",
+        "offroad:wheel_mount": "suspension_0",
+        "simulated:docking_connector": "dock",
+        "simulated:altitude_sensor": "altitude_sensor/altitude_sensor_base_unpowered",
+        "minecraft:cauldron": "cauldron_side",
+        "minecraft:water_cauldron": "cauldron_side",
+    }
     faces, images = {}, {}
     for block in sorted(block_ids):
         namespace, name = block.split(":")
@@ -56,8 +86,23 @@ def load_textures(block_ids):
             "front": ("front", "south", "north"),
         }.items():
             values = [textures.get(key) for key in keys]
+            prefix=f"{namespace}:block/"
             if face != "front":
-                values += [f"{namespace}:block/{name}", *textures.values()]
+                values += [prefix+name,*textures.values(),prefix+name+"/"+name,prefix+name+"_"+face,
+                           prefix+name+"_sides",prefix+name+"/"+face,prefix+name+"/right"]
+                if block in special:
+                    values.append(prefix+special[block])
+            if namespace=="immersiveengineering":
+                surface="up_none" if face=="top" else "side"
+                if name in ("metal_barrel","wooden_barrel"):
+                    values.append(prefix+name.split("_")[0]+"_device/barrel_"+surface)
+                if name.startswith("capacitor_"):
+                    values.append(prefix+"metal_device/"+name+"_"+("up" if face=="top" else "side")+"_none")
+            if namespace=="modern_industrialization" and "_" in name:
+                metal,kind=name.split("_",1)
+                if face!="front" and metal in ("steel","bronze"):
+                    values.append(prefix+"casings/bricked_"+metal)
+                values.append(prefix+"machines/"+kind+"/overlay_front")
             for value in values:
                 seen = set()
                 while value and value.startswith("#") and value not in seen:
@@ -73,4 +118,5 @@ def load_textures(block_ids):
                     images[path] = "data:image/png;base64," + base64.b64encode(png).decode()
                 faces.setdefault(block, {})[face] = path
                 break
+    opened.cache_clear()
     return {"faces": faces, "images": images}

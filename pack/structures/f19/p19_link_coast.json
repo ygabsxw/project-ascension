@@ -1,0 +1,38 @@
+{
+  "id": "p19_link_coast",
+  "title": "Cais do Canal",
+  "kind": "natural",
+  "category": "região costeira",
+  "function": "Cais do Canal",
+  "organization": "Abyssal Research",
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:beach",
+    "regions_unexplored:grassy_beach",
+    "regions_unexplored:gravel_beach",
+    "biomesoplenty:gravel_beach"
+  ],
+  "era": 4,
+  "equipment": [
+    "create:depot"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Via de vagonetes. Prolongar nas duas pontas, mantendo a bitola e a altura."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente",
+  "placement": {
+    "mode": "coast",
+    "ground": 4,
+    "spacing": 76,
+    "depth": 2,
+    "radius": 64
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "p19_link_reserve",
+  "title": "Posto de manejo",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Posto de manejo",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 5,
+  "equipment": [
+    "create:depot",
+    "jurassicreborn:feeder"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot",
+    "jurassicreborn:feeder"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

@@ -6,6 +6,9 @@
     "minecraft:savanna",
     "regions_unexplored:clover_plains",
     "regions_unexplored:prairie",
-    "regions_unexplored:barley_fields"
+    "regions_unexplored:barley_fields",
+    "biomesoplenty:redwood_forest",
+    "regions_unexplored:sparse_redwoods",
+    "bloomingnature:highland_woods"
   ]
 }

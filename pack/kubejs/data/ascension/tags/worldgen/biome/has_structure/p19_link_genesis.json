@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sparse_jungle",
+    "regions_unexplored:sparse_rainforest",
+    "biomesoplenty:tropics",
+    "biomesoplenty:lush_savanna"
+  ]
+}

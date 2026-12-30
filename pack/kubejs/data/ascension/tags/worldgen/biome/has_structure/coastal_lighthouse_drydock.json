@@ -4,6 +4,8 @@
     "minecraft:beach",
     "minecraft:stony_shore",
     "regions_unexplored:grassy_beach",
-    "regions_unexplored:gravel_beach"
+    "regions_unexplored:gravel_beach",
+    "biomesoplenty:gravel_beach",
+    "biomesoplenty:dune_beach"
   ]
 }

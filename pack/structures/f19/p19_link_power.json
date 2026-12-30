@@ -1,0 +1,28 @@
+{
+  "id": "p19_link_power",
+  "title": "Subestação térmica",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Subestação térmica",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 4,
+  "equipment": [
+    "create:depot",
+    "mekanismgenerators:heat_generator"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "create:depot",
+    "mekanismgenerators:heat_generator"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}

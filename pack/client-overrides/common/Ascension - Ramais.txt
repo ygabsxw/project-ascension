@@ -1,0 +1,13 @@
+Project Ascension · Ramais e transporte local
+
+As paradas dos cinco ramais possuem uma via comum de vagonetes. Leve vagonetes com baú e reserve espaço para frear. Os depósitos do Create não movimentam carga sem uma ligação.
+
+No Schematicannon, confira a lista de materiais antes de fornecer blocos. As coordenadas abaixo são locais, antes da rotação. Libere a passagem e apoie os pilares em solo firme. Construa uma seção e confira a saída antes de repetir.
+
+ascension_p19_link_ramp.nbt · Via de vagonetes
+Módulo de 17 × 10 × 25. Alinhe o piso inicial Y=2 à estrada. A pista em Z=9 a 17 sobe dois blocos ao longo de X. São 17 trilhos comuns em Z=3. Confira as rampas para leste em X=4 e X=12, depois faça um percurso sem carga.
+
+ascension_p19_link_viaduct.nbt e ascension_p19_link_gallery.nbt · Rede Create
+Módulos de 17 × 13 × 17. Piso Y=4, linha em X com 17 create:track em Y=5 e Z=3. Repita a cada 17 blocos. Drene o túnel e desobstrua o vão de Y=5 a 10. Não há escavação automática garantida. Se o trem não detectar a linha, reassente os trilhos no sentido X e confira a continuidade com o Create. Amplie os portais para o seu veículo antes de circular.
+
+As duas bitolas são independentes. Para converter o ramal existente, substitua toda a via e confira o espaço lateral do trem. Nenhuma planta inclui combustível, inventário ou trem pronto. A impressão e a operação ainda precisam de confirmação em jogo.

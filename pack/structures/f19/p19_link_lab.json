@@ -1,0 +1,34 @@
+{
+  "id": "p19_link_lab",
+  "title": "Triagem de fósseis",
+  "kind": "piece",
+  "category": "infraestrutura",
+  "function": "Triagem de fósseis",
+  "organization": "",
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "era": 5,
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:depot",
+    "jurassicreborn:cleaning_station",
+    "jurassicreborn:fossil_cleaner"
+  ],
+  "decoration": [
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:depot",
+    "jurassicreborn:cleaning_station",
+    "jurassicreborn:fossil_cleaner"
+  ],
+  "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
+  "manual": [
+    "Verificar a alimentação e a frente da bancada."
+  ],
+  "compatibility": "Core · operação e Schematicannon pendentes",
+  "validation": "pendente"
+}
