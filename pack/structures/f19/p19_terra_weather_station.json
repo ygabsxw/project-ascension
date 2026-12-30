@@ -21,7 +21,13 @@
   "equipment": [
     "computercraft:computer_normal",
     "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "immersiveengineering:capacitor_lv",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -36,13 +42,18 @@
     "handcrafted:kitchen_hood",
     "factory_blocks:exhaust",
     "mcwfurnitures:birch_bookshelf",
-    "refurbished_furniture:white_kitchen_drawer",
-    "refurbished_furniture:white_kitchen_sink"
+    "refurbished_furniture:white_kitchen_drawer"
   ],
   "recoverable": [
     "computercraft:computer_normal",
     "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "immersiveengineering:capacitor_lv",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "recovery": "Computadores, painéis solares e baterias saem com picareta. O balão rende lã branca.",
   "manual": [

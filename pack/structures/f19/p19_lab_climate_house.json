@@ -10,7 +10,10 @@
   "biomes": [],
   "equipment": [
     "immersiveengineering:cloche",
-    "immersiveengineering:connector_lv"
+    "immersiveengineering:connector_lv",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "create:waxed_oxidized_copper_tiles",
@@ -24,7 +27,6 @@
     "mcwfurnitures:spruce_counter",
     "cluttered:card_index",
     "handcrafted:kitchen_hood",
-    "refurbished_furniture:computer",
     "mcwfurnitures:spruce_bookshelf",
     "mcwfurnitures:spruce_modern_desk"
   ],

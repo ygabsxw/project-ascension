@@ -15,7 +15,8 @@
     "biomesoplenty:origin_valley"
   ],
   "equipment": [
-    "jurassicreborn:feeder"
+    "jurassicreborn:feeder",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "jurassicreborn:reinforced_stone",
@@ -34,7 +35,8 @@
     "jurassicreborn:umaltolepis"
   ],
   "recoverable": [
-    "jurassicreborn:feeder"
+    "jurassicreborn:feeder",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Leve comedouros, câmeras, computador, tanque e gerador com picareta. Corte a passarela só depois de esvaziar os recintos.",
   "manual": [

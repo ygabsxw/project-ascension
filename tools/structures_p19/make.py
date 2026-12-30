@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import re
 import os
 from pathlib import Path
 import subprocess
@@ -72,6 +73,20 @@ def pool_json(slug, elements):
                                     projection="rigid", processors=base.EMPTY)) for s, w in elements])
 
 
+APPLIANCE = re.compile(r"refurbished_furniture:(computer|\w+_(freezer|fridge|stove|microwave|kitchen_sink|electricity_generator))")
+
+
+def with_appliances(equipment, counts):
+    """Eletrodomésticos do modelo entram na ficha, até o teto de 64 unidades do catálogo."""
+    out = set(equipment)
+    total = sum(counts[b] for b in out)
+    for b in sorted(b for b in counts if APPLIANCE.fullmatch(b) and b not in out):
+        if total + counts[b] <= 64:
+            out.add(b)
+            total += counts[b]
+    return sorted(out)
+
+
 def export(spec):
     c = spec.build()
     plan = spec.kind == "schematic"
@@ -89,7 +104,7 @@ def export(spec):
     meta = dict(spec.meta)
     counts = c.material_counts()
     items = json.loads((base.OUT / "items.json").read_text(encoding="utf-8"))
-    equipment = sorted(getattr(c, "equipment", set()) & counts.keys())
+    equipment = with_appliances(getattr(c, "equipment", set()) & counts.keys(), counts)
     decoration = meta.pop("decoration") or [b for b in counts if not b.startswith("minecraft:") and b not in equipment][:14]
     recoverable = [] if plan else [b for b in equipment if b not in getattr(c, "fixed", set()) and items.get(b) != "minecraft:air"]
     placement = meta.pop("placement")

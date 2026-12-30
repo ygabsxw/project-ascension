@@ -20,7 +20,11 @@
     "immersiveengineering:furnace_heater",
     "mekanism:basic_energy_cube",
     "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump"
+    "mekanism:electric_pump",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "ad_astra:permafrost_bricks",
@@ -47,7 +51,11 @@
     "immersiveengineering:furnace_heater",
     "mekanism:basic_energy_cube",
     "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump"
+    "mekanism:electric_pump",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "recovery": "Máquinas vazias com picareta. O veio azul da câmara pode ser minerado.",
   "manual": [

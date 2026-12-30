@@ -16,7 +16,8 @@
   "equipment": [
     "create:copper_backtank",
     "create:rope_pulley",
-    "create_submarine:submarine_propeller"
+    "create_submarine:submarine_propeller",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -37,7 +38,8 @@
   "recoverable": [
     "create:copper_backtank",
     "create:rope_pulley",
-    "create_submarine:submarine_propeller"
+    "create_submarine:submarine_propeller",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Bombas, tanques e compressores saem com chave do Create; o resto, com picareta de ferro. Antes de tirar vidro, feche a porta estanque da ala.",
   "manual": [

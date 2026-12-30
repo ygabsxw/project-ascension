@@ -13,24 +13,29 @@
     "minecraft:lukewarm_ocean",
     "minecraft:deep_cold_ocean"
   ],
-  "equipment": [],
+  "equipment": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
   "decoration": [
     "immersiveengineering:steel_scaffolding_standard",
     "immersiveengineering:sheetmetal_steel",
     "mcwdoors:cherry_glass_door",
     "refurbished_furniture:cherry_chair",
-    "refurbished_furniture:light_stove",
     "supplementaries:jar",
     "factory_blocks:rust_plates",
     "refurbished_furniture:cherry_drawer",
     "refurbished_furniture:cherry_table",
-    "refurbished_furniture:computer",
-    "refurbished_furniture:light_fridge",
     "another_furniture:cyan_sofa",
     "another_furniture:orange_sofa",
     "another_furniture:pink_sofa"
   ],
-  "recoverable": [],
+  "recoverable": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
   "recovery": "Bombas, tanques e compressores saem com chave do Create; o resto, com picareta de ferro. Antes de tirar vidro, feche a porta estanque da ala.",
   "manual": [
     "O interior fica seco enquanto a casca estiver inteira. Entre pelo poço da praça ou pelo poço de carga do mercado, subindo por baixo.",

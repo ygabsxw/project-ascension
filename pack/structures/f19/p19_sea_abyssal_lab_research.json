@@ -23,7 +23,8 @@
     "jurassicreborn:fossil_cleaner",
     "mekanism:chemical_crystallizer",
     "mekanism:chemical_dissolution_chamber",
-    "mekanism:chemical_infuser"
+    "mekanism:chemical_infuser",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -37,7 +38,6 @@
     "hybrid_aquatic:glass_sponge",
     "hybrid_aquatic:tube_worm",
     "mcwfurnitures:dark_oak_modern_desk",
-    "refurbished_furniture:computer",
     "cluttered:assorted_glass_jars",
     "hybrid_aquatic:tube_sponge"
   ],
@@ -49,7 +49,8 @@
     "jurassicreborn:fossil_cleaner",
     "mekanism:chemical_crystallizer",
     "mekanism:chemical_dissolution_chamber",
-    "mekanism:chemical_infuser"
+    "mekanism:chemical_infuser",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
   "manual": [

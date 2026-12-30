@@ -11,7 +11,11 @@
   "equipment": [
     "ad_astra:energizer",
     "ad_astra:oxygen_distributor",
-    "ad_astra:oxygen_loader"
+    "ad_astra:oxygen_loader",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "ad_astra:iron_plating",

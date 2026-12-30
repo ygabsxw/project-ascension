@@ -13,7 +13,8 @@
     "create:item_vault",
     "create:mechanical_saw",
     "createaddition:electric_motor",
-    "immersiveengineering:connector_lv"
+    "immersiveengineering:connector_lv",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_iron",
@@ -27,7 +28,6 @@
     "mcwdoors:spruce_classic_door",
     "mcwfurnitures:spruce_bookshelf",
     "mcwfurnitures:spruce_modern_desk",
-    "refurbished_furniture:computer",
     "refurbished_furniture:spruce_chair",
     "cluttered:card_index"
   ],

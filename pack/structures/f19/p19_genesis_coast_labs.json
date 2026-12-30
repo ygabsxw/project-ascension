@@ -25,7 +25,8 @@
     "jurassicreborn:incubator",
     "jurassicreborn:white_security_camera",
     "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump"
+    "mekanism:electric_pump",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -54,7 +55,8 @@
     "jurassicreborn:incubator",
     "jurassicreborn:white_security_camera",
     "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump"
+    "mekanism:electric_pump",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Leve incubadoras, processador de ovos, arquivo de frascos, bomba, tanques e capacitor. As máquinas biológicas não usam energia.",
   "manual": [

@@ -11,7 +11,12 @@
   "equipment": [
     "computercraft:computer_normal",
     "computercraft:speaker",
-    "create:gearbox"
+    "create:gearbox",
+    "refurbished_furniture:gray_kitchen_sink",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -32,7 +37,12 @@
   "recoverable": [
     "computercraft:computer_normal",
     "computercraft:speaker",
-    "create:gearbox"
+    "create:gearbox",
+    "refurbished_furniture:gray_kitchen_sink",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Computadores, caixa de falante e engrenagem saem com picareta. Cabine, cabos e torres são de material comum.",
   "manual": [

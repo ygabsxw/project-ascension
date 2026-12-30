@@ -20,7 +20,8 @@
     "create:mechanical_press",
     "create:millstone",
     "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump"
+    "mekanism:electric_pump",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "factory_blocks:grate",
@@ -45,7 +46,8 @@
     "create:mechanical_press",
     "create:millstone",
     "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump"
+    "mekanism:electric_pump",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Bombas, tanques e compressores saem com chave do Create; o resto, com picareta de ferro. Antes de tirar vidro, feche a porta estanque da ala.",
   "manual": [

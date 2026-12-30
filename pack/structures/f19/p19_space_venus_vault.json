@@ -19,7 +19,8 @@
     "ad_astra:water_pump",
     "mekanism:basic_fluid_tank",
     "mekanism:electric_pump",
-    "mekanism:electrolytic_separator"
+    "mekanism:electrolytic_separator",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "ad_astra:venus_stone",
@@ -45,7 +46,8 @@
     "ad_astra:water_pump",
     "mekanism:basic_fluid_tank",
     "mekanism:electric_pump",
-    "mekanism:electrolytic_separator"
+    "mekanism:electrolytic_separator",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Máquinas vazias com picareta. Funis e nervuras são da estrutura.",
   "manual": [
