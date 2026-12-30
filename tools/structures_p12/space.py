@@ -395,9 +395,10 @@ ESPACO_SPECS: list[dict] = [
         "loot_table": "ascension:chests/p12_glacio_cryo",
         "additional_loot_tables": [],
         "elements": [
-            ("glacio_cryo_outpost_a", 3, lambda: surface("glacio",0)),
-            ("glacio_cryo_outpost_b", 2, lambda: surface("glacio",1)),
+            ("glacio_cryo_outpost_f19a", 3, base("glacio_cryo_outpost_f19a")),
+            ("glacio_cryo_outpost_f19b", 2, base("glacio_cryo_outpost_f19b")),
         ],
+        "legacy": ["glacio_cryo_outpost_a", "glacio_cryo_outpost_b"],
     },
     {
         "id": "outer_planets_sanctuary",
