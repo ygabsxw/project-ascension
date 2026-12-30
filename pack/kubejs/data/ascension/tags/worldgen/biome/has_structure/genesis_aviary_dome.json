@@ -9,6 +9,18 @@
     "regions_unexplored:bayou",
     "regions_unexplored:eucalyptus_forest",
     "regions_unexplored:bamboo_forest",
-    "regions_unexplored:baobab_savanna"
+    "regions_unexplored:baobab_savanna",
+    {
+      "id": "biomesoplenty:lush_savanna",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:scrubland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:dryland",
+      "required": false
+    }
   ]
 }

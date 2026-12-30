@@ -21,9 +21,9 @@ def build_group_03_create() -> list[dict]:
                 "Liga de Andesito e Ferramentas",
                 "Sua chave-inglesa (Wrench) e Óculos de Engenheiro",
                 [
-                    "Objetivo: fabricar uma Wrench (create:wrench) e os Engineer's Goggles (create:goggles).",
-                    "Por quê: a Wrench gira, desmonta instantaneamente (Shift + clique direito) e ajusta máquinas do Create sem quebrá-las. Os Óculos de Engenheiro revelam SU, RPM e nível de fluidos ao olhar para qualquer máquina!",
-                    "Dica Ponder: segure 'W' sobre quase qualquer bloco do Create no inventário ou JEI para assistir à animação interativa (Ponder) direto dentro do jogo!"
+                    "Andesite Alloy é a matéria-prima de quase todo o começo do Create. Com ela você faz a Wrench e as primeiras engrenagens.",
+                    "A Wrench gira peças e recolhe blocos inteiros com Shift + clique direito. Os Engineer's Goggles mostram RPM, uso de SU e nível de líquidos quando você olha para uma máquina.",
+                    "Segure W sobre um bloco do Create, no inventário ou no JEI, para ver a montagem animada. Isso resolve a maior parte das dúvidas de posição.",
                 ],
                 [
                     make_item_task("cr_wrench", "create:wrench"),
@@ -37,9 +37,9 @@ def build_group_03_create() -> list[dict]:
                 "Energia Cinética: Roda d'Água (Water Wheel)",
                 "Sua primeira fonte constante de SU e RPM",
                 [
-                    "Objetivo: fabricar uma Water Wheel ou Large Water Wheel (create:large_water_wheel).",
-                    "Como instalar: posicione a roda e faça água corrente fluir ao redor das pás na mesma direção para gerar rotação contínua. A Large Water Wheel gera o dobro de capacidade de SU (512 SU) a metade do RPM (4 RPM).",
-                    "Diagnóstico: use Shafts e Gearboxes para transmitir a rotação. Se a roda parar, confira se a água realmente está fluindo (não apenas blocos parados sem correnteza)."
+                    "A Large Water Wheel dá mais capacidade de SU que a roda comum, girando na metade da velocidade. É uma boa base para a primeira oficina.",
+                    "Faça a água correr por um dos lados, sempre no mesmo sentido, e leve a rotação com Shafts. Cobrir mais lados com água não aumenta o rendimento.",
+                    "Roda parada é água sem correnteza ou dois fluxos opostos. Se as máquinas ficarem lentas, use uma engrenagem grande tocando uma pequena para dobrar o RPM.",
                 ],
                 [make_item_task("cr_waterwheel", "create:large_water_wheel")],
                 deps=["cr_andesite"],
@@ -50,9 +50,9 @@ def build_group_03_create() -> list[dict]:
                 "Engrenagens, RPM e Medição de Stress",
                 "Acelere ou reduza a velocidade sem travar a rede",
                 [
-                    "Objetivo: fabricar Cogwheel, Large Cogwheel, Gearbox e um Stressometer (create:stressometer).",
-                    "Regra de transmissão: ligar uma Large Cogwheel (engrenagem grande) a uma Small Cogwheel (engrenagem pequena) DOBRA o RPM — mas também DOBRA o consumo de SU das máquinas ligadas depois dela!",
-                    "Diagnóstico: olhe para o Stressometer com Engineer's Goggles para ver a barra de uso (ex.: 192 / 512 SU). Se passar de 100%, a linha entra em 'Overstressed' — adicione mais fontes de energia ou reduza a marcha."
+                    "Engrenagens mudam a velocidade, e o Stressometer mostra quanto do esforço disponível está em uso.",
+                    "De engrenagem grande para pequena, o RPM dobra, e o consumo de SU das máquinas depois dela também. No sentido contrário, os dois caem pela metade.",
+                    "Olhe para o Stressometer com os óculos antes de ligar cada máquina nova. Passou do limite, tudo para: acrescente uma roda ou reduza a velocidade de um trecho.",
                 ],
                 [
                     make_item_task("cr_cog", "create:cogwheel", 4),
@@ -65,11 +65,11 @@ def build_group_03_create() -> list[dict]:
             quest(
                 "cr_press", 6, -1.5,
                 "Prensa Mecânica (Mechanical Press)",
-                "Produza chapas metálicas com rendimento 1:1",
+                "Um lingote, uma chapa",
                 [
-                    "Objetivo: fabricar a Mechanical Press (create:mechanical_press).",
-                    "Como montar: coloque a prensa 2 blocos acima de um Depot (ou esteira) ou 2 blocos acima de um Basin (para compactação). Conecte um Shaft lateralmente e jogue lingotes de ferro, cobre ou ouro embaixo para obter chapas (Sheets/Plates).",
-                    "Próximo passo: combine a prensa com um Mechanical Mixer para criar ligas como Latão."
+                    "A Mechanical Press transforma um lingote em uma chapa. Chapas entram em tubos, máquinas e no marco da Era II.",
+                    "Deixe um bloco vazio entre a prensa e o Depot, a esteira ou o Basin. Ligue o Shaft pela lateral e ponha os lingotes embaixo. Sobre um Basin, ela compacta em vez de achatar.",
+                    "Se a prensa não desce, falta rotação ou o item não tem receita. Próximo passo: o Mixer, que usa a mesma distância e abre o caminho do latão.",
                 ],
                 [make_item_task("cr_press", "create:mechanical_press")],
                 deps=["cr_cogs_su"],
@@ -80,9 +80,9 @@ def build_group_03_create() -> list[dict]:
                 "Misturador Mecânico, Bacia e Blaze Burner",
                 "Fundição de Latão (Brass) e receitas aquecidas",
                 [
-                    "Objetivo: montar Mechanical Mixer (create:mechanical_mixer), Basin (create:basin) e Blaze Burner (create:blaze_burner).",
-                    "Como capturar um Blaze: leve um Empty Blaze Burner ao Nether e clique com o botão direito em um Blaze (ou em um spawner de Blaze). Coloque o Blaze Burner logo abaixo do Basin e alimente-o com carvão/madeira.",
-                    "Atenção ao RPM: o Mechanical Mixer exige no mínimo 30 RPM para girar! Use uma redução inversa (Large → Small Cogwheel) para acelerar sua Water Wheel."
+                    "O Mechanical Mixer mistura o que está no Basin. Com um Blaze Burner aceso embaixo, cobre e zinco viram latão.",
+                    "Leve um Empty Blaze Burner ao Nether e clique em um Blaze ou em seu gerador. Monte Burner, Basin, um bloco vazio e Mixer, nessa ordem de baixo para cima. Alimente com carvão ou madeira.",
+                    "O Mixer só trabalha a partir de 30 RPM. Se ele gira e nada acontece, o fogo apagou ou o Basin guarda sobras de outra receita.",
                 ],
                 [
                     make_item_task("cr_mixer", "create:mechanical_mixer"),
@@ -97,9 +97,9 @@ def build_group_03_create() -> list[dict]:
                 "Era do Latão: Brass Casing & Deployer",
                 "Desbloqueie automação precisa e montagem sequencial",
                 [
-                    "Objetivo: fabricar Brass Casing (create:brass_casing) e um Deployer (create:deployer).",
-                    "Por quê: o Latão libera máquinas inteligentes do Create — filtros exatos no Brass Funnel, o braço mecânico (Mechanical Arm) e o Deployer, que simula cliques de jogador para montar Precision Mechanisms e circuitos complexos.",
-                    "Dica: o Brass Casing também é ingrediente da Rota A do Conjunto Mecânico (Era II)."
+                    "O latão separa a oficina manual da fábrica que decide sozinha. Dele saem funis com filtro, o Mechanical Arm e o Deployer.",
+                    "Aplique um Brass Ingot em tronco descascado para fazer Brass Casing. O Deployer age dois blocos à frente e usa o item que segura, como um jogador faria.",
+                    "Quatro Brass Casings cobrem este passo e servem à Rota A do Conjunto Mecânico, na Era II. Depois escolha: britagem, vapor ou construção automática.",
                 ],
                 [
                     make_item_task("cr_bcasing", "create:brass_casing", 4),
@@ -113,9 +113,9 @@ def build_group_03_create() -> list[dict]:
                 "Rodas de Britagem (Crushing Wheels)",
                 "Processamento avançado de minérios e subprodutos",
                 [
-                    "Objetivo: fabricar um par de Crushing Wheels (create:crushing_wheel) usando Mechanical Crafters (21 blocos em formato circular).",
-                    "Como instalar: posicione as duas rodas com 1 bloco de espaço entre elas, girando EM DIREÇÕES OPOSTAS para dentro (a seta do meio puxa os itens para baixo). Jogue minérios brutos por cima para gerar Crushed Ore + XP nuggets!",
-                    "Dica: lave Crushed Ore atrás de um Encased Fan com água (Bulk Washing) para extrair pepitas extras e subprodutos raros."
+                    "Um par de Crushing Wheels tritura minério em volume. Rende Crushed Ore, sobras úteis e um pouco de experiência.",
+                    "Faça as rodas em Mechanical Crafters. Coloque-as com um bloco de vão, girando uma contra a outra, e jogue o minério por cima. Um funil ou esteira recolhe embaixo.",
+                    "Passe o Crushed Ore pela água de um Encased Fan para obter pepitas e um subproduto. Se os itens não entram, uma das rodas gira ao contrário.",
                 ],
                 [make_item_task("cr_crushing", "create:crushing_wheel", 2)],
                 deps=["cr_brass_age"],
@@ -123,12 +123,12 @@ def build_group_03_create() -> list[dict]:
             ),
             quest(
                 "cr_steam", 10, 1.5,
-                "Turbina a Vapor (Steam Engine)",
-                "Milhares de SU compactos para megafábricas",
+                "Motor a Vapor (Steam Engine)",
+                "Água, calor e tamanho em equilíbrio",
                 [
-                    "Objetivo: fabricar um Steam Engine (create:steam_engine).",
-                    "Como montar: construa um tanque de Fluid Tanks (ex.: 2x2x3 ou 3x3x4) sobre Blaze Burners, bombeie água continuamente com Mechanical Pumps e encaixe Steam Engines + Shafts nas laterais da caldeira.",
-                    "Diagnóstico: use os Óculos de Engenheiro para verificar o nível de água, calor e tamanho da caldeira. Um boiler nível 9 gera mais de 147.000 SU!"
+                    "O Steam Engine entrega muito mais SU que a água e cresce com a caldeira. É o motor das fábricas grandes do Create.",
+                    "Empilhe pelo menos 4 Fluid Tanks sobre calor, mantenha água entrando por bomba e encaixe o motor na lateral. Um Shaft no motor cria a saída.",
+                    "Olhe a caldeira com os óculos: o nível é limitado pelo menor valor entre água, calor e tamanho. Suba só o que estiver baixo. Cada nível a mais sustenta outro motor a plena carga.",
                 ],
                 [make_item_task("cr_steam", "create:steam_engine")],
                 deps=["cr_brass_age"],
@@ -137,11 +137,11 @@ def build_group_03_create() -> list[dict]:
             quest(
                 "cr_schematicannon", 8, 2.5,
                 "Schematicannon · Construção Automatizada & Blueprints",
-                "Salve ou use os 5 schematics prontos do Project Ascension!",
+                "Use as plantas prontas do pack ou grave as suas",
                 [
-                    "Objetivo: fabricar uma Schematicannon (create:schematicannon) e uma Schematic Table (create:schematic_table).",
-                    "Como usar: capture uma construção com Schematic And Quill ou selecione um dos 5 blueprints originais já incluídos na pasta schematics/ (Casa Starter, Galpão Industrial, Hangar de Aeronaves, Doca Costeira e Laboratório Científico) na Schematic Table!",
-                    "Posicione o holograma no mundo, coloque a Schematicannon ao lado com pólvora e um baú com os blocos necessários — o canhão constrói tudo bloco por bloco."
+                    "O Schematicannon lê uma planta e a constrói bloco por bloco. A Schematic Table grava o arquivo em um Empty Schematic.",
+                    "O pack já traz plantas próprias na pasta schematics, de casas e galpões a cascos de veículos. O arquivo Ascension - Plantas.txt lista cada uma, com materiais e cuidados.",
+                    "Posicione o holograma, encoste no canhão baús com os blocos e abasteça de pólvora. Se ele parar, a tela diz qual bloco está faltando. Confira o terreno antes de disparar.",
                 ],
                 [
                     make_item_task("cr_cannon", "create:schematicannon"),
@@ -165,8 +165,9 @@ def build_group_03_create() -> list[dict]:
                 "Esteiras, Funis e Calhas",
                 "Movimente itens entre máquinas sem usar tubos externos",
                 [
-                    "Objetivo: fabricar Belt Connector (create:belt_connector), Andesite Funnel (create:andesite_funnel) e Chute (create:chute).",
-                    "Como montar: clique com o Belt Connector em dois Shafts paralelos e alinhados (na horizontal ou a 45°). Encaixe Funnels em baús/máquinas para puxar ou empurrar itens na direção da seta (inverta com Wrench)."
+                    "Esteiras transportam itens à vista de todos, e funis fazem a ponte com baús e máquinas. É a logística mais barata do Create.",
+                    "Clique com o Belt Connector em dois Shafts alinhados e dê rotação a um deles. O Andesite Funnel puxa ou empurra conforme o lado; inverta com a Wrench.",
+                    "Item parado na ponta quer um destino. Para descer, use Chutes; para separar por tipo, espere pelos funis de latão.",
                 ],
                 [
                     make_item_task("crl_belt", "create:belt_connector", 2),
@@ -179,9 +180,9 @@ def build_group_03_create() -> list[dict]:
                 "Logística Create 6: Packagers & Frogports",
                 "Envie caixas endereçadas por correntes aéreas",
                 [
-                    "Objetivo: experimentar o sistema nativo de logística do Create 6 — Packager (create:packager), Chain Conveyor (create:chain_conveyor) e Package Frogport (create:package_frogport).",
-                    "Por quê: em vez de cruzar dezenas de esteiras, o Packager embala itens com endereço e o Frogport despacha e recebe pacotes por correntes suspensas entre salas inteiras da fábrica!",
-                    "Dica: segure 'W' sobre o Packager e o Frogport para ver o Ponder animado."
+                    "Em vez de uma esteira para cada produto, o Create 6 põe tudo em caixas com endereço. O Packager embala, e o Package Frogport despacha e recebe.",
+                    "Encoste o Packager em um baú, dê redstone e veja a caixa sair. O Frogport trabalha perto de um Chain Conveyor e entrega no inventário abaixo dele.",
+                    "Dê nomes curtos e únicos aos destinos. Caixa rodando sem parar na corrente não encontrou ninguém com o endereço escrito nela.",
                 ],
                 [
                     make_item_task("crl_pkg", "create:packager"),
@@ -195,9 +196,9 @@ def build_group_03_create() -> list[dict]:
                 "Ferrovia Create & Steam 'n' Rails",
                 "Transporte grandes volumes entre biomas e dimensões",
                 [
-                    "Objetivo: montar uma ferrovia básica com Train Track (create:track), Train Station (create:track_station) e Train Controls (create:controls).",
-                    "Como funciona: coloque a Train Station ao lado do trilho, clique em 'Create New Train', monte bogeys, vagões com baús/tanques e um Train Controls virado para frente, e clique em 'Assemble Train'.",
-                    "Bônus Steam 'n' Rails: pesquise '@railways' no JEI para trilhos largos/estreitos, acopladores (Track Coupler), chaminés e chapéus de maquinista (Conductor Cap) que automatizam horários!"
+                    "Uma ferrovia básica pede trilhos, uma estação e controles. Com isso já dá para dirigir.",
+                    "Coloque a estação junto do trilho, crie o trem na tela dela e monte bogeys e vagões. Prenda tudo com Super Glue e deixe os controles voltados para a frente.",
+                    "O trem só desmonta em estação, então planeje uma perto da oficina. Horários, sinais e carga automática estão no capítulo Create · Trens, Ferrovias & Steam 'n' Rails.",
                 ],
                 [
                     make_item_task("crl_track", "create:track", 16),
@@ -212,9 +213,9 @@ def build_group_03_create() -> list[dict]:
                 "Eletricidade Create (Crafts & Additions)",
                 "Converta SU ↔ FE com Alternator e Electric Motor",
                 [
-                    "Objetivo: fabricar o Alternator (createaddition:alternator) e o Electric Motor (createaddition:electric_motor).",
-                    "Uso duplo: o Alternator transforma força cinética (SU) em energia elétrica (FE); o Electric Motor faz o oposto — consome FE da sua rede elétrica para girar linhas do Create exatamente no RPM que você ajustar!",
-                    "Dica: use Modular Accumulator e Connectors para distribuir energia por cabos aéreos."
+                    "O Alternator transforma rotação em FE. O Electric Motor faz a volta: gasta FE e gira no RPM escolhido.",
+                    "O Alternator começa a gerar com 32 RPM e rende mais quanto mais rápido. No motor, ajuste a velocidade no painel de trás e confira o consumo antes de aumentar.",
+                    "O Alternator também vale como Rota A da Era III. Não ligue um ao outro esperando energia grátis: a conversão perde. Use o motor onde não há água nem vapor, e o Alternator onde sobra rotação.",
                 ],
                 [
                     make_item_task("crl_alt", "createaddition:alternator"),
@@ -228,9 +229,9 @@ def build_group_03_create() -> list[dict]:
                 "Petróleo, Diesel & Indústria Pesada (Diesel Gen / TFMG)",
                 "Perfure petróleo, destile combustível e rode motores a combustão",
                 [
-                    "Objetivo: iniciar extração/refino de petróleo com Create: Diesel Generators (createdieselgenerators:pumpjack_head / diesel_engine) ou TFMG (tfmg:pumpjack_base / steel_distillation_controller).",
-                    "Por quê: oferece motores compactos de alto torque (SU), combustíveis refinados (diesel/gasolina/biodiesel) e concreto industrial para fábricas e pistas de pouso.",
-                    "Dica JEI: pesquise '@createdieselgenerators' para biodiesel vegetal rápido ou '@tfmg' para refinaria petroquímica completa."
+                    "Motores a combustão levam muita força a lugares sem água. O caminho mais curto é o Diesel Engine, abastecido por cano.",
+                    "Sem petróleo por perto? Biodiesel e etanol saem de plantas e também movem o motor. Com petróleo, Diesel Generators resolve o refino simples e TFMG abre a petroquímica pesada.",
+                    "Um sinal de redstone desliga o motor. O capítulo de petróleo explica como achar o chunk certo, montar o Pumpjack e destilar.",
                 ],
                 [make_item_task("crl_diesel", "createdieselgenerators:diesel_engine")],
                 deps=["crl_electric"],
@@ -242,9 +243,9 @@ def build_group_03_create() -> list[dict]:
                 "Jetpack a Ar e Power Loader",
                 "Mobilidade na fábrica e carregamento cinético de chunks",
                 [
-                    "Objetivo: conhecer o Create Jetpack (create_jetpack:jetpack) e o Create Power Loader (create_power_loader:andesite_chunk_loader).",
-                    "Jetpack: usa ar pressurizado (carregado em Backtank no Create) — ótimo para construir fábricas altas e hangares!",
-                    "Power Loader: um carregador de chunk que exige rotação constante (SU) para manter uma área ativa (lembre-se de moderar o número de chunk loaders em servidores)."
+                    "O jetpack do Create voa com ar comprimido, abastecido em rotação como um Backtank. É ótimo para erguer fábricas altas.",
+                    "Pule para subir e agache para descer. G liga ou desliga o motor e H ativa o modo de pairar. Fique de olho no ar antes de sair da borda.",
+                    "O Power Loader mantém chunks carregados enquanto recebe rotação e avisa por comparador quando está ativo. Use poucos: cada um pesa no servidor.",
                 ],
                 [make_item_task("crl_jetpack", "create_jetpack:jetpack")],
                 deps=["crl_trains"],
@@ -265,10 +266,9 @@ def build_group_03_create() -> list[dict]:
                 "Física Real com Sable & AeroClaims",
                 "Como funcionam veículos montados no Project Ascension",
                 [
-                    "Objetivo: entender as regras de construção e proteção de veículos físicos.",
-                    "Como funciona: Create Aeronautics, Offroad e Deep Seas montam estruturas reais de blocos em sublevels físicos (motor Rapier/Sable) — ou seja, seu avião, carro ou barco tem massa, centro de gravidade e empuxo de verdade!",
-                    "Proteção em equipe: o mod AeroClaims está configurado para respeitar os claims do FTB Chunks e equipes do FTB Teams.",
-                    "Atenção importante: veículos físicos (Sable) operam na dimensão onde foram construídos — NÃO tente atravessar portais dimensionais com um veículo montado; construa ou use foguetes Ad Astra para trocar de planeta."
+                    "Aeronautics, Offroad e Deep Seas transformam blocos em veículos com física: massa, centro de gravidade, empuxo e atrito. O motor por trás disso é o Sable.",
+                    "Por isso, um carro alto capota e um avião pesado de um lado gira. O AeroClaims estende aos veículos a proteção de terreno da sua equipe.",
+                    "Não leve um veículo montado por um portal comum: essa travessia não foi testada no pack. Para trocar de planeta, use os foguetes do Ad Astra e monte o veículo no destino.",
                 ],
                 [make_checkmark_task("aero_intro", "Entendi a física Sable e o AeroClaims")],
                 rewards=[make_xp_reward("aero_intro", 50)],
@@ -279,9 +279,9 @@ def build_group_03_create() -> list[dict]:
                 "Óculos de Aviador e Hélices (Propellers)",
                 "Empuxo aéreo acionado pela sua rotação Create",
                 [
-                    "Objetivo: fabricar Aviator's Goggles (aeronautics:aviators_goggles) e uma Andesite Propeller (aeronautics:andesite_propeller).",
-                    "Como funciona: a hélice conectada a uma fonte de rotação (ex.: motor a vapor, Electric Motor ou motor a diesel embarcado) gera empuxo proporcional à velocidade e ao tamanho das pás.",
-                    "Dica Ponder: segure 'W' sobre os blocos do Aeronautics para visualizar a orientação do empuxo e o posicionamento correto dos controles!"
+                    "Aviator's Goggles mostram os mesmos dados dos óculos de engenheiro, em um visual de piloto. A Andesite Propeller é a hélice pronta mais simples.",
+                    "Ligue a hélice a um motor embarcado, como Electric Motor, diesel ou Portable Engine. Mais RPM dá mais empuxo; inverter a rotação empurra para o outro lado.",
+                    "Olhe a hélice com os óculos para ler empuxo e fluxo de ar. A força diminui com a altitude, então deixe margem de potência.",
                 ],
                 [
                     make_item_task("aero_goggles", "aeronautics:aviators_goggles"),
@@ -293,11 +293,11 @@ def build_group_03_create() -> list[dict]:
             quest(
                 "aero_airship", 4, -1.5,
                 "Primeiro Dirigível: Envelope e Queimador",
-                "Sustentação segura com balão de ar quente (Envelope + Burner)",
+                "Sustentação com balão de ar quente",
                 [
-                    "Objetivo: fabricar envelopes de dirigível (aeronautics:white_envelope) e um Adjustable Burner (aeronautics:adjustable_burner).",
-                    "Por quê: um dirigível (airship) é a aeronave mais fácil e segura para começar! O envelope fornece sustentação para cima conforme o queimador aquece o ar, permitindo pairar, pousar em qualquer clareira e carregar baús de expedição.",
-                    "Dica de equilíbrio: mantenha o centro de massa simétrico (mesmo peso à esquerda e à direita) e teste o primeiro voo em um terreno aberto ou sobre água."
+                    "O dirigível é o melhor primeiro veículo voador: sobe com ar quente, paira e pousa em qualquer clareira.",
+                    "Feche um volume com blocos de Envelope, sem frestas, e ponha o Adjustable Burner embaixo. O sinal de redstone controla o ar quente.",
+                    "O balão enche de cima para baixo, e o tamanho dele limita a sustentação. Se não sobe, aumente o volume ou tire peso. Teste sobre água ou campo aberto.",
                 ],
                 [
                     make_item_task("aero_env", "aeronautics:white_envelope", 8),
@@ -311,9 +311,9 @@ def build_group_03_create() -> list[dict]:
                 "Voo Ágil: Gyroscopic Propeller Bearing & Levitite",
                 "Avance para helicópteros, aviões rápidos e naves avançadas",
                 [
-                    "Objetivo: fabricar o Gyroscopic Propeller Bearing (aeronautics:gyroscopic_propeller_bearing).",
-                    "Por quê: permite inclinação controlada e manobras responsivas para helicópteros (excelentes para cavernas grandes, ilhas e o Projeto Genesis) e aeronaves de alta velocidade.",
-                    "Dica de save/reopen: sempre estacione ou pouse em local plano e desligue o empuxo antes de desconectar do servidor."
+                    "O Gyroscopic Propeller Bearing inclina a própria hélice para mantê-la apontada para cima. É a peça que faz um helicóptero parar de rodopiar.",
+                    "Monte-o sobre o centro de massa. Redstone zera a inclinação quando você não quer a correção. Virado para baixo, ele estabiliza estruturas pesadas no topo.",
+                    "Levitite é outra opção de sustentação: segura o peso, mas não faz subir sozinho. Antes de sair do servidor, pouse em terreno plano e corte o empuxo.",
                 ],
                 [make_item_task("aero_gyro", "aeronautics:gyroscopic_propeller_bearing")],
                 deps=["aero_airship"],
@@ -323,11 +323,11 @@ def build_group_03_create() -> list[dict]:
             quest(
                 "offroad_wheels", 2, 1.5,
                 "Offroad · Rodas, Suspensão e Veículos 4x4",
-                "Caminhões de carga, jipes de safári e escavadeiras móveis",
+                "Suspensão, tração e carga por terra",
                 [
-                    "Objetivo: fabricar pneus (offroad:tire) e suportes de roda (offroad:wheel_mount).",
-                    "Como montar: conecte os Wheel Mounts ao chassi com transmissão de rotação (Shafts/Gearboxes ligados a um motor embarcado) e instale um assento/controle de direção. Pneus maiores (Large Tire / Monstrous Tire) sobem terrenos acidentados com facilidade!",
-                    "Uso recomendado: expedições por estradas entre bases, transporte de carga pesada e safári no seu parque do Projeto Genesis."
+                    "Rodas do Offroad têm suspensão e atrito reais. Cada Wheel Mount recebe um pneu e a rotação que move o carro.",
+                    "Monte quatro suportes em pares, leve a rotação do motor até eles e clique com o pneu. Motor e carga devem ficar baixos, entre os eixos.",
+                    "Redstone por cima do suporte freia; pela lateral, vira a roda para aquele lado. Se patinar em subida, reduza a carga antes de trocar o motor.",
                 ],
                 [
                     make_item_task("off_tire", "offroad:tire", 4),
@@ -341,9 +341,9 @@ def build_group_03_create() -> list[dict]:
                 "Máquina Tuneladora Offroad",
                 "Combine pneus pesados com Borehead Bearing e Rockcutting Wheel",
                 [
-                    "Objetivo: conhecer o Borehead Bearing (offroad:borehead_bearing) e a Rockcutting Wheel (offroad:rockcutting_wheel).",
-                    "Por quê: permite montar uma tuneladora sobre rodas para abrir túneis ferroviários ou rodovias inteiras através de montanhas!",
-                    "Dica: instale baús ou vaults no chassi com funis para coletar automaticamente toda a pedra escavada."
+                    "O Borehead Bearing gira uma cabeça de Rockcutting Wheels e abre túneis largos. Combina com ferrovias e estradas em montanha.",
+                    "As rodas de corte grudam umas nas outras sem cola. Inclua um baú ou vault na cabeça: é nele que os blocos quebrados vão parar.",
+                    "Quanto mais blocos ao mesmo tempo, mais devagar ela avança. Divida a área em dois bearings ou aumente a rotação. Sem armazenamento, ela não perfura.",
                 ],
                 [make_item_task("off_bore", "offroad:borehead_bearing")],
                 deps=["offroad_wheels"],
@@ -355,8 +355,9 @@ def build_group_03_create() -> list[dict]:
                 "Checklist de Pilotagem e Primeira Expedição",
                 "Valide decolagem, curva, pouso e retorno à base",
                 [
-                    "Objetivo (confirmação manual honesta): após montar seu primeiro carro, barco ou aeronave, realize uma volta completa saindo da base, pousando/estacionando e retornando inteiro.",
-                    "Dica de segurança: leve sempre uma Waystone ou coordenadas anotadas no Xaero's Map e combustível/carvão reserva para a viagem de volta!"
+                    "Faça uma volta completa com o seu primeiro veículo: sair da base, cumprir um trajeto, parar e retornar inteiro. Vale carro, barco ou aeronave.",
+                    "Leve combustível para o dobro da distância e anote as coordenadas do ponto de parada. Uma Waystone portátil evita a caminhada se algo quebrar.",
+                    "Depois, liste o que incomodou: curva larga, freio fraco, subida lenta. Corrija uma coisa por vez e repita o mesmo trajeto.",
                 ],
                 [make_checkmark_task("aero_flight_check", "Realizei meu primeiro teste de pilotagem com sucesso")],
                 deps=["aero_intro"],
@@ -374,12 +375,12 @@ def build_group_03_create() -> list[dict]:
         "quests": [
             quest(
                 "sea_highseas", 0, -1.5,
-                "High Seas · Seu Primeiro Barco a Vela ou Motor",
-                "Cruze oceanos, ilhas e navios piratas do Seven Seas",
+                "High Seas · Leme e Âncora",
+                "As duas peças que fazem um barco obedecer",
                 [
-                    "Objetivo: fabricar uma vela (create_high_seas:white_sail) ou motor naval (create_high_seas:boat_engine) e um leme (create_high_seas:rudder).",
-                    "Por quê: antes dos submarinos da Era IV–V, barcos de superfície são ideais para explorar arquipélagos, naufrágios, vilas costeiras e navios do When Dungeons Arise: Seven Seas.",
-                    "Dica: leve uma Âncora (create_high_seas:anchor) para fundear o navio sem que ele derive enquanto você mergulha."
+                    "Um barco começa por leme e âncora. O Rudder diz onde fica a popa e guia a curva; a Anchor segura o casco no lugar.",
+                    "Monte um casco leve, com o leme atrás e abaixo da linha da água. A recompensa traz quatro velas para a primeira viagem.",
+                    "Ligue a âncora a um Rope Winch com cabo de aço e baixe-a até tocar o fundo. Sem isso, o barco pode derivar enquanto você mergulha.",
                 ],
                 [
                     make_item_task("sea_rudder", "create_high_seas:rudder"),
@@ -389,12 +390,12 @@ def build_group_03_create() -> list[dict]:
             ),
             quest(
                 "sea_diving_gear", 0, 1.5,
-                "Equipamento de Mergulho (Deep Seas vs Ad Astra)",
-                "Proteção individual para reparos externos e exploração",
+                "Equipamento de Mergulho",
+                "Proteja o corpo e enxergue a pressão no casco",
                 [
-                    "Objetivo: fabricar o Diving Chestplate (create_submarine:diving_chestplate) e Pressure Goggles (create_submarine:pressure_goggles).",
-                    "Atenção fundamental: o oxigênio e a proteção contra pressão do Create Deep Seas são EXCLUSIVOS deste mod — não confunda com o Space Suit do Ad Astra, que serve apenas para o espaço!",
-                    "Próximo passo: prepare o casco, tanques de lastro e o posto de comando do seu submarino."
+                    "O Diving Chestplate protege da pressão e as Pressure Goggles mostram onde o casco sofre mais.",
+                    "O peitoral é uma parte do traje. Sem capacete, calças e botas, a pressão começa a ferir depois de 120 m. O Space Suit do Ad Astra não substitui nenhuma dessas peças.",
+                    "Use os óculos na superfície: eles mostram em vermelho os blocos que vão rachar primeiro. Reforce-os antes do mergulho.",
                 ],
                 [
                     make_item_task("sea_dive_chest", "create_submarine:diving_chestplate"),
@@ -407,12 +408,10 @@ def build_group_03_create() -> list[dict]:
                 "Coração do Submarino: Comando, Hélice e Lastro",
                 "Os três subsistemas para submergir, navegar e voltar à superfície",
                 [
-                    "Objetivo: fabricar Command Sub (create_submarine:command_sub), Ballast Tank (create_submarine:ballast_tank) e Submarine Propeller (create_submarine:submarine_propeller).",
-                    "Como funciona cada peça:",
-                    "- Command Sub: painel de controle central do submarino.",
-                    "- Ballast Tank + Ballast Vent: enchem de água para afundar e expulsam água para subir.",
-                    "- Submarine Propeller: conectada à sua fonte de rotação (SU) embarcada, impulsiona o submarino sob a água.",
-                    "Dica de casco: mantenha o interior totalmente vedado com blocos sólidos/janelas resistentes e uma câmara de acesso."
+                    "Um submarino precisa de comando, lastro e propulsão. Com essas três partes ele desce, anda e volta.",
+                    "O Command Sub é o computador de bordo: nele você marca profundidade e velocidade. Os Ballast Tanks enchem de água para descer e esvaziam para subir.",
+                    "A Submarine Propeller recebe rotação de um motor a bordo. Ligue tanques, bomba e Ballast Vent antes do teste, porque sem a válvula a água não entra nem sai.",
+                    "Feche a cabine por completo e faça a entrada por uma câmara dupla. Um bloco fraco no casco decide a profundidade máxima.",
                 ],
                 [
                     make_item_task("sea_cmd", "create_submarine:command_sub"),
@@ -429,9 +428,10 @@ def build_group_03_create() -> list[dict]:
                 "Suporte de Vida: Oxigênio, Sonar e Barômetro",
                 "Respire no abismo e enxergue o relevo submarino",
                 [
-                    "Objetivo: fabricar o Oxygene Diffuser (create_submarine:oxygene_diffuser), Sonar (create_submarine:sonar) e Barometer (create_submarine:barometer).",
-                    "Por quê: o Oxygene Diffuser mantém a cabine respirável durante mergulhos longos (e também serve na receita craftável de fallback do ascension:abyssal_catalyst!). O Sonar e o Barometer ajudam a evitar colisões no fundo escuro e monitorar a profundidade.",
-                    "Diagnóstico: teste imersão, flutuação neutra e retorno à superfície em águas rasas antes de descer para fossas profundas do Deeper Oceans."
+                    "Três instrumentos separam um passeio de uma expedição: ar para respirar, sonar para enxergar e barômetro para saber quando parar.",
+                    "O Oxygene Diffuser espalha oxigênio feito por um Electrolyzer e só liga com redstone. O Sonar desenha o fundo, rochas e outras naves.",
+                    "O Barometer compara a pressão atual com o limite do bloco mais fraco. Suba quando os dois se aproximarem, sem esperar o alarme.",
+                    "O Diffuser também entra na receita do Catalisador Abissal. Guarde dois se você não encontrar o item em tesouros do mar.",
                 ],
                 [
                     make_item_task("sea_oxy", "create_submarine:oxygene_diffuser"),
@@ -446,9 +446,10 @@ def build_group_03_create() -> list[dict]:
                 "Teste de Profundidade e Expedição Abissal",
                 "Mergulhe, localize uma ruína submersa e retorne à superfície",
                 [
-                    "Objetivo (confirmação manual): realize um mergulho real com seu submarino (ou equipamento de mergulho), verifique vedação/oxigênio, visite uma estrutura oceânica e retorne com segurança.",
-                    "Dica de retorno: marque sua doca ou base costeira no Xaero's Map antes de submergir e leve uma Decompression Chamber (create_submarine:decompression_chamber) para expedições extremas.",
-                    "Próximo passo: confira o capítulo 'Oceanos · Profundezas, Recifes & Ruínas Submersas' para obter o Catalisador Abissal e a Liga de Pressão."
+                    "Desça com submarino ou traje, visite uma estrutura submersa e volte à superfície com tudo o que levou.",
+                    "Marque a doca no mapa e deixe luz ou boia no ponto de saída. Uma Decompression Chamber permite sair e entrar debaixo d'água sem inundar a cabine.",
+                    "Em pane, esvazie o lastro primeiro e procure o defeito na superfície.",
+                    "Próximo passo: o capítulo de oceanos, onde o Catalisador Abissal vira Liga de Pressão.",
                 ],
                 [make_checkmark_task("sea_expedition_check", "Completei um mergulho de teste e retorno com sucesso")],
                 deps=["sea_oxygen_sonar"],

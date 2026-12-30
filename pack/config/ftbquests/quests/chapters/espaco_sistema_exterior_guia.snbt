@@ -5,14 +5,14 @@
 	group: "5A31534C146836A1"
 	icon: { id: "adastraplanets:tier_10_rocket" }
 	id: "4403E7B86111B787"
-	order_index: 6
+	order_index: 9
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional/Era VIII+] Objetivo: explorar todos os mundos externos adicionados por Ad Astra e Ad Astra: Planets."
-				"Preparação: use Jet Suit, Cryo Fuel, Quantum Entangloporter/Tesseract e Waystones em cada base!"
-				"Nota: cada planeta possui gravidade, oxigênio e temperatura próprios — sempre cheque com o TI-69."
+				"O Ad Astra: Planets acrescenta 22 mundos. O caminho é uma escada: os metais de um grupo de luas formam o próximo foguete."
+				"Tier 5 usa Mercúrio, Fobos e Deimos. Tier 6 usa as luas de Júpiter. Tier 7 usa Saturno. Tier 8 usa Urano. Tier 9 usa Netuno e Tritão. Tier 10 usa Plutão e Caronte."
+				"Nada disso é obrigatório para as dez eras. Pare onde a viagem deixar de ser divertida."
 			]
 			icon: { id: "ad_astra:glacio_globe" }
 			id: "10E474E9B68DE617"
@@ -26,24 +26,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Ad Astra + Ad Astra: Planets (Tiers 4–10)"
+			subtitle: "Cada foguete leva o metal do mundo anterior"
 			tasks: [
 				{
 					id: "5C3FD278E5E1EDC8"
-					title: "[Checklist manual] Preparei Jet Suit, Cryo Fuel e Waystones para o espaço profundo."
+					title: "Entendi a ordem dos foguetes."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Sistema Solar Exterior"
+			title: "O Sistema Solar Exterior"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["10E474E9B68DE617"]
 			description: [
-				"Riscos: frio severo e terreno acidentado. Vantagem: atmosfera respirável! Excelente para grande colônia industrial espacial."
-				"Dica: Glacio oferece ótima geração de minérios básicos e gelo para Cryo Fuel."
-				"Próximo passo: fabrique foguetes Tiers 5–10 (Ad Astra: Planets) para chegar aos gigantes gasosos."
+				"O foguete Tier 4 chega a Glacio. É o único planeta fora da Terra com oxigênio, e o frio de -20 °C não machuca."
+				"Boa escolha para uma colônia: nada precisa ser selado. O gelo do lugar abastece o Cryo Freezer."
+				"O sol é fraco. Planeje outra fonte de energia para a base."
 			]
 			icon: { id: "ad_astra:glacio_globe" }
 			id: "227A316A7F067DBC"
@@ -56,25 +56,29 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Frio extremo e bons recursos"
+			subtitle: "Ar para respirar, a outro sistema de distância"
 			tasks: [
 				{
 					id: "57B66B7BE464B5E0"
 					dimension: "ad_astra:glacio"
-					title: "Pousar em Glacio"
+					title: "Pise em Glacio"
 					type: "dimension"
 				}
 			]
-			title: "Glacio · Mundo Gelado (Tier 4)"
-			x: 2.4d
-			y: 0.0d
+			title: "Glacio"
+			x: 2.0d
+			y: 6.75d
 		}
 		{
-			dependencies: ["227A316A7F067DBC"]
+			dependencies: [
+				"33C3E4716B6A8240"
+				"4EBDB348C6A7C163"
+				"59BDDCE2E18CA5D1"
+			]
 			description: [
-				"Como montar: construa na NASA Workbench usando ligas avançadas e Cryo Fuel."
-				"Verificação: abasteça completamente antes de decolar e leve um Launch Pad extra!"
-				"Dica: use FTB Chunks para proteger sua base de pouso."
+				"O Tier 5 leva seis blocos de helionite, tanques e aletas de umbrite e a ponta de pallorite. Ele é montado na Advanced NASA Workbench."
+				"A bancada precisa de um núcleo de luz do geodo de âmbar escuro, encontrado em Fobos e Deimos. O Tier 6 repete a ideia com metais de Júpiter."
+				"Era VIII. Abra a receita no JEI e monte uma lista de lingotes antes de viajar: voltar por um bloco faltando custa caro."
 			]
 			icon: { id: "adastraplanets:tier_5_rocket" }
 			id: "5DB8CABB1738F1E1"
@@ -87,29 +91,29 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Rumo a Júpiter e suas luas"
+			subtitle: "Bancada avançada e peças novas"
 			tasks: [
 				{
 					id: "3A9A52D3F0F7E963"
-					item: { count: 1, id: "adastraplanets:tier_5_rocket" }
+					item: { count: 1, id: "adastraplanets:advanced_nasa_workbench" }
 					type: "item"
 				}
 				{
 					id: "21C0410E7DAD7BB9"
-					item: { count: 1, id: "adastraplanets:tier_6_rocket" }
+					item: { count: 1, id: "adastraplanets:helionite_engine" }
 					type: "item"
 				}
 			]
-			title: "Foguetes Tiers 5–6 (Ad Astra: Planets)"
-			x: 4.8d
+			title: "Foguetes Tier 5 e 6"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["5DB8CABB1738F1E1"]
+			dependencies: ["10E474E9B68DE617"]
 			description: [
-				"Riscos: gravidade quase nula — cuidado ao pular sem Jet Suit!"
-				"Uso: ótimos pontos intermediários para antenas, estações de energia ou depósitos orbitais."
-				"Dica: marque sempre com Waystone para não perder a coordenada."
+				"A maior lua de Marte já é acessível com o Tier 2. Ela tem umbrite, usado nos tanques e aletas do Tier 5."
+				"A gravidade é de 0,6, menos da metade da Lua. Um pulo leva longe: caminhe perto de paredes."
+				"Aproveite a viagem a Marte para passar aqui. O combustível gasto é o mesmo."
 			]
 			icon: { id: "ad_astra:ostrum_ingot" }
 			id: "33C3E4716B6A8240"
@@ -122,7 +126,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Postos avançados de baixa gravidade"
+			subtitle: "Umbrite, com um foguete Tier 2"
 			tasks: [
 				{
 					id: "180ACD3CFCEA3558"
@@ -131,16 +135,16 @@
 					type: "dimension"
 				}
 			]
-			title: "Fobos & Deimos (Luas de Marte)"
-			x: 7.2d
+			title: "Fobos"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["33C3E4716B6A8240"]
+			dependencies: ["10E474E9B68DE617"]
 			description: [
-				"Riscos: ausência de atmosfera e superfície esburacada."
-				"Dica: ótimo cenário para uma base secreta ou depósito de combustíveis."
-				"Próximo passo: siga para o sistema de Júpiter!"
+				"Deimos é menor e mais lisa que Fobos. O metal daqui é o pallorite, da ponta do foguete Tier 5."
+				"Procure também os geodos: os cristais viram o núcleo de luz da Advanced NASA Workbench."
+				"Gravidade de 0,4. Leve blocos para fazer um teto baixo sobre a área de mineração."
 			]
 			icon: { id: "ad_astra:ostrum_ingot" }
 			id: "4EBDB348C6A7C163"
@@ -153,7 +157,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Segunda lua marciana"
+			subtitle: "Pallorite e geodos"
 			tasks: [
 				{
 					id: "3798E65EE26A078F"
@@ -162,16 +166,16 @@
 					type: "dimension"
 				}
 			]
-			title: "Deimos · Satélite de Marte"
-			x: 9.6d
-			y: 0.0d
+			title: "Deimos"
+			x: 2.0d
+			y: 9.0d
 		}
 		{
-			dependencies: ["4EBDB348C6A7C163"]
+			dependencies: ["5DB8CABB1738F1E1"]
 			description: [
-				"Riscos: calor/lava em Io e tempestades atmosféricas em Júpiter — mantenha Jet Suit carregado!"
-				"Dica: leve escadas/blocos resistentes e evite parar sobre lagos de magma."
-				"Próximo passo: explore as luas geladas Europa, Ganimedes e Calisto."
+				"Io é coberta de enxofre e fontes vulcânicas. O igneum daqui forma as aletas do Tier 6."
+				"Apesar da lava, o ar está a -163 °C. O perigo é o contato com o magma e com as fontes, não o clima."
+				"Construa a rota alguns blocos acima do chão."
 			]
 			icon: { id: "ad_astra:calorite_ingot" }
 			id: "12A5177C13747B62"
@@ -184,7 +188,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Mundo vulcânico e alta gravidade"
+			subtitle: "Enxofre, lava e igneum"
 			tasks: [
 				{
 					id: "28DCA7706D461461"
@@ -193,16 +197,16 @@
 					type: "dimension"
 				}
 			]
-			title: "Júpiter & Io"
-			x: 9.6d
-			y: 1.9d
+			title: "Io"
+			x: 6.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["12A5177C13747B62"]
+			dependencies: ["5DB8CABB1738F1E1"]
 			description: [
-				"Riscos: frio extremo e escuridão — leve boa iluminação (Simply Light / lanternas)."
-				"Uso: excelente local para colônia científica e extração de gelo."
-				"Dica: construa cabines seladas logo após pousar."
+				"A crosta de gelo esconde um mar. No fundo, chaminés hidrotermais têm abyssium, usado nos tanques do Tier 6."
+				"Leve preparo de mergulho além do traje: Night Vision, blocos para vedar e uma saída marcada."
+				"Fure o gelo longe da base. Um buraco mal feito inunda o que está embaixo."
 			]
 			icon: { id: "minecraft:blue_ice" }
 			id: "2B6570C7F18A9570"
@@ -215,7 +219,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Gelo e mistério abissal"
+			subtitle: "Um oceano debaixo do gelo"
 			tasks: [
 				{
 					id: "1D5E31C995C361E6"
@@ -224,16 +228,16 @@
 					type: "dimension"
 				}
 			]
-			title: "Europa (Lua Gelada de Júpiter)"
-			x: 7.2d
-			y: 1.9d
+			title: "Europa"
+			x: 6.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["2B6570C7F18A9570"]
+			dependencies: ["5DB8CABB1738F1E1"]
 			description: [
-				"Riscos: frio, vácuo e longas planícies — use Rover ou Jet Suit."
-				"Objetivo: completar sua cartografia do sistema joviano."
-				"Próximo passo: suba para Saturno e suas famosas luas!"
+				"A maior lua do sistema tem aurorium, que forma os seis blocos do corpo do Tier 6. É o metal de maior quantidade desta etapa."
+				"O terreno alterna planície escura e sulcos claros. O Rover funciona bem nos dois."
+				"Leve uma perfuratriz ou quarry: 54 lingotes à mão cansam."
 			]
 			icon: { id: "minecraft:packed_ice" }
 			id: "653CEE96518AF98C"
@@ -246,7 +250,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "As maiores luas jovianas"
+			subtitle: "Aurorium para o casco"
 			tasks: [
 				{
 					id: "60461E32587775FE"
@@ -255,16 +259,16 @@
 					type: "dimension"
 				}
 			]
-			title: "Ganimedes & Calisto"
-			x: 4.8d
-			y: 1.9d
+			title: "Ganimedes"
+			x: 6.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["653CEE96518AF98C"]
+			dependencies: ["5DB8CABB1738F1E1"]
 			description: [
-				"Dica: leve sempre peças de reposição e comida na mochila com Feeding Upgrade."
-				"Verificação: confira no TI-69 se há oxigênio antes de tirar o capacete."
-				"Próximo passo: fabrique foguete Tier 7–8 para Saturno."
+				"Calisto guarda ruínas alienígenas entre as crateras. O eonyx da lua forma a ponta do foguete Tier 6."
+				"Procure a ruína com o Explorer's Compass. Os baús podem trazer um chip de telemetria antigo."
+				"O stormium, última peça do Tier 6, vem do próprio Júpiter, onde a gravidade é duas vezes e meia a da Terra."
 			]
 			icon: { id: "minecraft:cobblestone" }
 			id: "2F0ACD3D714DC5D5"
@@ -277,25 +281,30 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Fronteira rochosa de Júpiter"
+			subtitle: "Quem esteve aqui antes?"
 			tasks: [
 				{
 					id: "3AD2B22EBC1BE182"
-					dimension: "adastraplanets:callisto"
-					title: "Pousar em Calisto"
-					type: "dimension"
+					structure: "adastraplanets:callisto/alien_ruin"
+					title: "Encontre uma ruína em Calisto"
+					type: "structure"
 				}
 			]
-			title: "Calisto"
-			x: 2.4d
-			y: 1.9d
+			title: "Ruína de Calisto"
+			x: 6.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["2F0ACD3D714DC5D5"]
+			dependencies: [
+				"12A5177C13747B62"
+				"2B6570C7F18A9570"
+				"653CEE96518AF98C"
+				"2F0ACD3D714DC5D5"
+			]
 			description: [
-				"Riscos: temperatura negativa intensa e neblina espessa em Titã."
-				"Uso: uma das localizações mais fotogênicas do pack — leve sua câmera do Exposure!"
-				"Próximo passo: visite Encélado, Reia e Jápeto."
+				"Titã tem dunas, lagos e o tholinar do motor Tier 7. Há também uma biblioteca antiga em algum ponto da lua."
+				"A visão é curta por causa da neblina. Marque o pouso com uma luz forte ou uma bandeira."
+				"A Exposure faz fotos bonitas aqui: use filtro claro e tempo de exposição maior."
 			]
 			icon: { id: "exposure:camera" }
 			id: "266906DED2619067"
@@ -308,7 +317,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Expedição ao gigante dos anéis"
+			subtitle: "Neblina e lagos de hidrocarboneto"
 			tasks: [
 				{
 					id: "5E57F16525BC4BDE"
@@ -317,16 +326,21 @@
 					type: "dimension"
 				}
 			]
-			title: "Saturno & Titã"
-			x: 0.0d
-			y: 1.9d
+			title: "Titã"
+			x: 8.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["266906DED2619067"]
+			dependencies: [
+				"12A5177C13747B62"
+				"2B6570C7F18A9570"
+				"653CEE96518AF98C"
+				"2F0ACD3D714DC5D5"
+			]
 			description: [
-				"Objetivo: mapear os satélites gelados do sistema de Saturno."
-				"Dica: deixe uma foto de cada lua no seu álbum da base!"
-				"Próximo passo: siga para Urano (Miranda, Titânia, Oberon)."
+				"Jatos de vapor sobem de fendas no gelo. O nivalum dos arredores forma os tanques do Tier 7."
+				"Reia tem ferrolith e Jápeto tem vesperine. As duas completam as peças que faltam, e Saturno fornece o cassinium do corpo."
+				"A gravidade é de 0,113. Não corra perto dos gêiseres."
 			]
 			icon: { id: "minecraft:snow_block" }
 			id: "304D8EA17CA82E0E"
@@ -339,7 +353,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Luas geladas de Saturno"
+			subtitle: "Gêiseres e nivalum"
 			tasks: [
 				{
 					id: "70A1156782782B50"
@@ -348,16 +362,19 @@
 					type: "dimension"
 				}
 			]
-			title: "Encélado, Reia & Jápeto"
-			x: 0.0d
-			y: 3.8d
+			title: "Encélado"
+			x: 8.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["304D8EA17CA82E0E"]
+			dependencies: [
+				"266906DED2619067"
+				"304D8EA17CA82E0E"
+			]
 			description: [
-				"Riscos: escuridão e frio extremo. Mantenha energia do traje acima de 50%."
-				"Dica: leve um módulo de recarga portátil ou Flux Point + bateria!"
-				"Próximo passo: Netuno e Tritão."
+				"Miranda parece uma colcha de retalhos. O mosaicon daqui forma a ponta do foguete Tier 8."
+				"Urano dá o azurane do corpo, Oberon o obscurex das aletas e Titânia o chasmal dos tanques."
+				"Com gravidade 0,079, uma queda demora, mas ainda termina no chão. Leve o Jet Suit carregado."
 			]
 			icon: { id: "adastraplanets:tier_8_rocket" }
 			id: "330071D8EAA250CC"
@@ -370,7 +387,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Gelo distante (Tier 8–9)"
+			subtitle: "Penhascos gigantes, gravidade mínima"
 			tasks: [
 				{
 					id: "7490882C5E0712B1"
@@ -379,16 +396,16 @@
 					type: "dimension"
 				}
 			]
-			title: "Urano · Miranda, Titânia & Oberon"
-			x: 2.4d
-			y: 3.8d
+			title: "Miranda"
+			x: 10.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["330071D8EAA250CC"]
 			description: [
-				"Riscos: tempestades criogênicas e gravidade reduzida em Tritão."
-				"Uso: excelente desafio de engenharia para postos avançados remotos."
-				"Próximo passo: Plutão/Caronte e Éris/Disnomia!"
+				"Tritão tem nitralis para a ponta e as aletas do Tier 9. O resto do foguete usa tempestine, de Netuno."
+				"O Tier 8 é da Era IX e sai da Stellar NASA Workbench, feita com metais de Urano."
+				"Faz -235 °C. O traje aguenta, mas a energia do Jet Suit acaba rápido se você só voar."
 			]
 			icon: { id: "adastraplanets:tier_9_rocket" }
 			id: "6B95E943E6B96C7F"
@@ -401,7 +418,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Beira do sistema solar"
+			subtitle: "A lua que gira ao contrário"
 			tasks: [
 				{
 					id: "11A197C38E8C3FE6"
@@ -410,16 +427,16 @@
 					type: "dimension"
 				}
 			]
-			title: "Netuno & Tritão"
-			x: 4.8d
-			y: 3.8d
+			title: "Tritão"
+			x: 12.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["6B95E943E6B96C7F"]
 			description: [
-				"Objetivo supremo espacial: pousar na fronteira congelada mais distante do pack!"
-				"Equipamento: use o Tier 10 Rocket (adastraplanets:tier_10_rocket) e traje completo recarregado."
-				"Parabéns ao explorar o sistema solar inteiro!"
+				"Plutão tem o cordium do corpo do Tier 10. Caronte, a lua ao lado, tem o mordrine da ponta e das aletas."
+				"O foguete Tier 9 chega aos dois. Vá a Caronte na mesma viagem para economizar combustível."
+				"Quase não há sol. Uma bateria grande vale mais que dez painéis."
 			]
 			icon: { id: "adastraplanets:tier_10_rocket" }
 			id: "173F8730064BA7DA"
@@ -432,7 +449,7 @@
 				}
 			]
 			shape: "octagon"
-			subtitle: "Os confins do cosmos (Tier 10)"
+			subtitle: "Planícies de gelo claro"
 			tasks: [
 				{
 					id: "1D0338548E5E6180"
@@ -441,16 +458,16 @@
 					type: "dimension"
 				}
 			]
-			title: "Plutão, Caronte, Éris & Disnomia"
-			x: 7.2d
-			y: 3.8d
+			title: "Plutão"
+			x: 14.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["173F8730064BA7DA"]
 			description: [
-				"Riscos: frio máximo e distância recorde."
-				"Dica: plante uma bandeira ou marco com placa e tire uma foto com Exposure!"
-				"Lembrete: 100% opcional — você não precisa disso para concluir a Era X."
+				"O foguete Tier 10 alcança Éris e Disnomia, os mundos mais distantes do pack. Aqui está o shardex."
+				"Não há outro foguete depois deste. Plante uma bandeira, tire uma foto e registre a data."
+				"A campanha principal não passa por aqui. Quem chega veio por vontade própria."
 			]
 			icon: { id: "adastraplanets:tier_10_rocket" }
 			id: "7074CC1D59863AFE"
@@ -463,20 +480,20 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Último posto fora do cinturão"
+			subtitle: "A pequena lua de Éris"
 			tasks: [
 				{
 					id: "4CB287DD8789C447"
-					dimension: "adastraplanets:eris"
-					title: "Pousar em Éris"
+					dimension: "adastraplanets:dysnomia"
+					title: "Pise em Disnomia"
 					type: "dimension"
 				}
 			]
-			title: "Fronteira Final: Éris & Disnomia"
-			x: 9.6d
-			y: 3.8d
+			title: "Disnomia"
+			x: 16.0d
+			y: 0.0d
 		}
 	]
-	subtitle: ["Júpiter, Saturno, Urano, Netuno, Plutão, Éris e suas luas (IDs reais verificados)"]
-	title: "Espaço · Glacio & Sistema Solar Exterior (Planets)"
+	subtitle: ["De Glacio a Disnomia: a ordem dos foguetes e o metal de cada mundo"]
+	title: "Espaço · Sistema Solar Exterior"
 }

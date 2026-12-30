@@ -318,6 +318,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Mina profunda, frente 7"
+                  },
+                  "author": "Chefe de Frente",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-038 · Dia 12, Ano 49\\n\\nO veio roxo aparece sem rocha em volta, como se tivesse sido posto ali. As brocas param a um palmo dele. Não é dureza. Elas perdem força.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Helios comprou tudo. Pagam dez vezes o preço do ouro e pedem segredo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para outra frente como esta, procure deep_mining_shaft em serras e picos rochosos.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-038"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

@@ -5,14 +5,14 @@
 	group: "113CF6BCDD285672"
 	icon: { id: "mekanism:pellet_antimatter" }
 	id: "7CCD7DBDE49C8EA9"
-	order_index: 10
+	order_index: 4
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional/Rota Era VI–VIII] Objetivo: gerar vapor/energia imensa, produzir Polônio/Plutônio e sintetizar Antimatéria com segurança."
-				"Regra de ouro: construa o reator LONGE da sua base principal, sempre com 1 chunk protegido e circuito automático de desligamento (SCRAM)!"
-				"Dica: use o JEI ('Just Enough Mekanism Multiblocks') para revisar cada camada antes de ligar."
+				"O reator de fissão pode derreter. Quando isso acontece, ele explode e espalha radiação pelo lugar. Construa longe da casa, do estoque e dos animais."
+				"Água é a refrigeração. Calcule a demanda no JEI e tenha uma fonte que não dependa do próprio reator para funcionar."
+				"Tenha roupa de proteção e um contador Geiger na base antes de abastecer. Se a ideia não agrada, há rotas sem radiação para todas as eras."
 			]
 			icon: { id: "mekanismgenerators:fission_reactor_casing" }
 			id: "486540D68F3BC4C1"
@@ -26,26 +26,26 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "NUNCA ligue Fissão sem água e SCRAM!"
+			subtitle: "Local, água e plano de parada"
 			tasks: [
 				{
 					id: "1160FE70EBFA5964"
-					title: "[Checklist manual] Escolhi local seguro e preparei abastecimento contínuo de água/sódio."
+					title: "Escolhi um lugar afastado e tenho água sobrando."
 					type: "checkmark"
 				}
 			]
-			title: "Aviso de Segurança Nuclear"
+			title: "Antes do Primeiro Reator"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["486540D68F3BC4C1"]
 			description: [
-				"Componentes: Fission Reactor Casing, Glass, Fuel Assembly, Control Rod Assembly e pelo menos 4 Reactor Ports."
-				"Portas: 1 entrada Fissile Fuel, 1 entrada Coolant (Água), 1 saída Vapor/Coolant quente e 1 saída Nuclear Waste!"
-				"Erro comum: esquecer a saída de Nuclear Waste — quando enche, a temperatura dispara!"
+				"A caixa vai de 3×4×3 até 18×18×18. As arestas são de Fission Reactor Casing; o vidro só entra nas faces. Dentro ficam as torres de combustível, cada uma com sua barra no topo."
+				"São quatro portas no mínimo: combustível, água, vapor e resíduo. Clique com o Configurator para mudar o modo de cada uma."
+				"Se a estrutura não fecha, clique nela e leia o aviso com a posição do bloco errado. Barra sem torre embaixo é o caso mais comum."
 			]
-			icon: { id: "mekanismgenerators:fission_reactor_casing" }
+			icon: { id: "mekanismgenerators:fission_reactor_port" }
 			id: "256E96D36EFD467D"
 			optional: true
 			rewards: [
@@ -56,30 +56,31 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Estrutura mínima 3×4×3 até 18×18×18"
+			subtitle: "A caixa do reator de fissão"
 			tasks: [
 				{
 					id: "26A58B33C9711582"
-					item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
-					count: 8L
+					item: { count: 1, id: "mekanismgenerators:fission_reactor_port" }
+					count: 4L
 					type: "item"
 				}
 				{
 					id: "11143F3A50267EE5"
-					item: { count: 1, id: "mekanismgenerators:fission_fuel_assembly" }
+					item: { count: 1, id: "mekanismgenerators:reactor_glass" }
+					count: 8L
 					type: "item"
 				}
 			]
-			title: "Carcaça & Combustível (Fission Reactor)"
-			x: 2.4d
+			title: "Paredes, Vidro e Portas"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["256E96D36EFD467D"]
 			description: [
-				"Como montar: coloque 2 Fission Reactor Logic Adapters: um em modo 'High Temperature' / 'Damage Critical' emitindo redstone e outro em modo 'Activation'!"
-				"Por quê: se acabar água ou sobrar lixo, o reator desliga SOZINHO em vez de explodir e irradiar o chunk."
-				"Verificação: simule corte de redstone com taxa mínima (0.1 mB/t) antes de subir a potência."
+				"O Fission Reactor Logic Adapter troca informação por redstone. Um deles avisa sobre temperatura alta, dano ou resíduo crítico; outro liga e desliga o reator."
+				"Monte assim: o adaptador de ativação recebe sinal constante, e o aviso corta esse sinal. Falhou alguma coisa, o reator para sem você."
+				"O botão SCRAM da tela faz o mesmo na mão. Teste o corte com o reator quase parado, nunca com ele no máximo."
 			]
 			icon: { id: "mekanismgenerators:fission_reactor_logic_adapter" }
 			id: "76B424115ECE3BBB"
@@ -92,7 +93,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Desligamento automático se esquentar"
+			subtitle: "O adaptador lógico"
 			tasks: [
 				{
 					id: "436655B86ECE50F0"
@@ -100,16 +101,16 @@
 					type: "item"
 				}
 			]
-			title: "Circuito SCRAM (Logic Adapter)"
-			x: 4.8d
-			y: 0.0d
+			title: "Desligamento de Emergência"
+			x: 4.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["76B424115ECE3BBB"]
+			dependencies: ["256E96D36EFD467D"]
 			description: [
-				"Como montar: monte Turbine Casing com Turbine Rotor + Blades, Rotational Complex, Pressure Dispersers, Saturating Condensers e Electromagnetic Coils."
-				"Dica: quanto mais condensadores, mais água retorna direto para o reator em circuito fechado!"
-				"Check: confira se o fluxo de vapor da turbina supera a saída máxima do reator."
+				"A base da turbina recebe o vapor. O eixo sobe pelo centro com as pás, e em cima dele vai o Rotational Complex, cercado por uma camada completa de Pressure Dispersers."
+				"Acima ficam as bobinas, encostadas umas nas outras, os condensadores e as saídas de vapor. Largura e comprimento precisam ser ímpares."
+				"A tela diz o que está limitando: pás, bobinas, dispersores ou saídas. Sem condensador suficiente, a água se perde e o reator fica com sede."
 			]
 			icon: { id: "mekanismgenerators:turbine_casing" }
 			id: "1256B66274362375"
@@ -122,7 +123,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Transforme vapor em milhões de FE/t"
+			subtitle: "Do vapor para a energia"
 			tasks: [
 				{
 					id: "25654D7ADE15F253"
@@ -138,15 +139,15 @@
 				}
 			]
 			title: "Turbina Industrial"
-			x: 7.2d
-			y: 0.0d
+			x: 4.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["1256B66274362375"]
+			dependencies: ["256E96D36EFD467D"]
 			description: [
-				"Segurança: armazene Nuclear Waste SOMENTE em Radioactive Waste Barrels. NUNCA quebre um barril cheio!"
-				"Polônio: bombeie Nuclear Waste para um Solar Neutron Activator sob o céu aberto (ou em dimensão de dia perpétuo) → Polonium Gas → PRC → Polonium Pellet."
-				"Plutônio: envie Nuclear Waste ao Isotopic Centrifuge → Plutonium Gas → PRC → Plutonium Pellet."
+				"O resíduo nuclear pode ir para três lugares. O barril guarda e deixa sumir muito devagar. O ativador solar faz polônio. A centrífuga faz plutônio."
+				"Quebrar um tubo, tanque ou barril cheio espalha radiação. Esvazie sempre antes de mexer. Tanque cheio também é perigoso, porque o reator começa a tomar dano."
+				"Tenha barris de reserva mesmo se vai usar tudo: de noite o ativador para, e o reator não."
 			]
 			icon: { id: "mekanism:radioactive_waste_barrel" }
 			id: "14FBA5CC1C3B151A"
@@ -159,7 +160,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Transforme Nuclear Waste em Polônio"
+			subtitle: "Barril, sol ou centrífuga"
 			tasks: [
 				{
 					id: "5DEF6706F3C6BF13"
@@ -178,18 +179,18 @@
 					type: "item"
 				}
 			]
-			title: "Lixo Nuclear & Solar Neutron Activator"
-			x: 9.6d
+			title: "Para Onde Vai o Resíduo"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["14FBA5CC1C3B151A"]
 			description: [
-				"Uso: Polônio alimenta o SPS (Antimatéria), QIO e MekaSuit. Plutônio entra em receitas de reator e matriz cósmica."
-				"Lembrete: ambos os pellets não possuem EMC no ProjectE — automatize a linha nuclear!"
-				"Dica: verifique se o Solar Neutron Activator está protegido contra chuva/mobs apenas com vidro acima."
+				"O gás de plutônio vai para a Pressurized Reaction Chamber com água e pó de fluorita. São 1.000 mB por pastilha, como no polônio."
+				"Com ela você faz o Reprocessed Fissile Fragment, que volta a ser combustível. A carcaça do SPS também pede as duas pastilhas."
+				"Divida o resíduo entre as duas rotas desde o começo. Quem manda tudo para o polônio fica sem plutônio na hora do SPS."
 			]
-			icon: { id: "mekanism:pellet_polonium" }
+			icon: { id: "mekanism:reprocessed_fissile_fragment" }
 			id: "130E6A9710A630B2"
 			optional: true
 			rewards: [
@@ -200,11 +201,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Insumos da Era VIII"
+			subtitle: "A segunda metade do resíduo"
 			tasks: [
 				{
 					id: "71CF1BE7FF127198"
-					item: { count: 1, id: "mekanism:pellet_polonium" }
+					item: { count: 1, id: "mekanism:reprocessed_fissile_fragment" }
 					type: "item"
 				}
 				{
@@ -213,18 +214,18 @@
 					type: "item"
 				}
 			]
-			title: "Pellets de Polônio & Plutônio"
-			x: 9.6d
-			y: 1.9d
+			title: "Pastilha de Plutônio"
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["130E6A9710A630B2"]
 			description: [
-				"Como montar: esfera oca de SPS Casing + SPS Port + Supercharged Coils recebendo energia imensa (FE) e Polonium Gas."
-				"Consumo: cada mB de Antimatéria exige milhões de FE — use Turbina, Extreme Reactors ou Fusão para alimentar!"
-				"Saída: leve o gás de Antimatéria ao Chemical Crystallizer para obter Antimatter Pellets."
+				"A Supercharged Coil pede um laser, circuitos Ultimate e polônio. Ela fica dentro do SPS, encostada em uma porta. O cabo de energia chega nessa porta pelo lado de fora."
+				"O Antiprotonic Nucleosynthesizer usa um pouco de antimatéria para trocar um item por outro: carvão vira diamante, maçã dourada vira encantada."
+				"A campanha usa uma pastilha. Separe essa primeiro e só depois brinque de trocar matéria."
 			]
-			icon: { id: "mekanism:sps_casing" }
+			icon: { id: "mekanism:laser" }
 			id: "21A23D525AD76DB8"
 			optional: true
 			rewards: [
@@ -235,12 +236,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Síntese de Antimatéria"
+			subtitle: "Fazer antimatéria e gastar bem"
 			tasks: [
 				{
 					id: "42FD4A189C14D35C"
-					item: { count: 1, id: "mekanism:sps_casing" }
-					count: 8L
+					item: { count: 1, id: "mekanism:laser" }
 					type: "item"
 				}
 				{
@@ -250,20 +250,20 @@
 				}
 				{
 					id: "2E3F1D2707B3DF39"
-					item: { count: 1, id: "mekanism:pellet_antimatter" }
+					item: { count: 1, id: "mekanism:antiprotonic_nucleosynthesizer" }
 					type: "item"
 				}
 			]
-			title: "SPS · Supercritical Phase Shifter"
-			x: 7.2d
-			y: 1.9d
+			title: "Bobina e Nucleosynthesizer"
+			x: 8.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["21A23D525AD76DB8"]
+			dependencies: ["14FBA5CC1C3B151A"]
 			description: [
-				"Combustível: Deuterium (Heavy Water) + Tritium (Lithium → Solar Neutron Activator) dentro de um Hohlraum."
-				"Ignição: dispare um feixe de Laser Amplifier carregado contra a Laser Focus Matrix com o Hohlraum carregado no Controller."
-				"Resultado: gera dezenas de milhões de FE/t sem risco de explosão radioativa!"
+				"A fusão queima deutério e trítio. O deutério sai da água pesada; o trítio vem do lítio no ativador solar. O Hohlraum leva a mistura inicial."
+				"Para acender, um laser carregado acerta a Laser Focus Matrix com o Hohlraum dentro do controlador. Falta de energia no laser é o motivo de quase toda ignição que não vem."
+				"Ligado, ele não explode. Se o combustível acaba, apaga, e você precisa do laser outra vez. Ele não depende da antimatéria: dá para fazer antes."
 			]
 			icon: { id: "mekanismgenerators:fusion_reactor_controller" }
 			id: "66DAB08C4F71F32B"
@@ -276,7 +276,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Energia praticamente infinita"
+			subtitle: "Muita energia, nenhuma radiação"
 			tasks: [
 				{
 					id: "2EF7E7F1DE8BF4F7"
@@ -300,16 +300,16 @@
 					type: "item"
 				}
 			]
-			title: "Fusão D-T · Reator Supremo"
-			x: 4.8d
-			y: 1.9d
+			title: "Fusão"
+			x: 6.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["66DAB08C4F71F32B"]
+			dependencies: ["130E6A9710A630B2"]
 			description: [
-				"Por quê: absorve radiação, dano letal, permite voo, visão noturna, respiração aquática e mineração instantânea (com módulos instalados)."
-				"Como carregar: use Wireless Chargers, Chargepad ou Flux Networks (slot armadura)."
-				"Atenção: o MekaSuit é gateado conforme Era VIII e não tem EMC."
+				"O capacete recebe visão noturna, respiração e outros módulos. Cada peça tem espaço próprio, então planeje o que vai onde."
+				"A Meka-Tool cava, corta e ataca. Módulos de área e de busca de veio mudam o jeito de minerar; Fortuna e Toque de Seda também são módulos."
+				"As duas chegam na Era VIII e gastam bastante. Mantenha um ponto de recarga na base e outro na nave."
 			]
 			icon: { id: "mekanism:mekasuit_helmet" }
 			id: "1C5EF78E9091D4BB"
@@ -322,7 +322,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Armadura e ferramenta modulares de elite"
+			subtitle: "Módulos para trabalhar"
 			tasks: [
 				{
 					id: "7D719D73155EDF78"
@@ -335,16 +335,20 @@
 					type: "item"
 				}
 			]
-			title: "MekaSuit & Meka-Tool"
-			x: 2.4d
-			y: 1.9d
+			title: "Capacete e Meka-Tool"
+			x: 8.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["1C5EF78E9091D4BB"]
+			dependencies: [
+				"76B424115ECE3BBB"
+				"1256B66274362375"
+				"14FBA5CC1C3B151A"
+			]
 			description: [
-				"Verificação: ligue em taxa baixa, confirme água/vapor/lixo estáveis e teste o corte automático do SCRAM."
-				"Dica: se for usar turbina, confirme que o fluxo de vapor e retorno de água estão equilibrados."
-				"Próximo passo: siga para a Matriz Cósmica (Era IX) ou explore Modern Industrialization / Oritech!"
+				"Encha a água, confira as portas e comece na taxa mínima. Observe por alguns minutos: temperatura parada, vapor saindo e resíduo com destino."
+				"Derrube a condição de propósito. Tire o sinal, por exemplo, e veja o reator apagar. Só aumente a taxa depois disso."
+				"Suba em passos pequenos. Quando a temperatura demora mais para assentar, você está perto do limite da sua água."
 			]
 			icon: { id: "mekanismgenerators:fusion_reactor_controller" }
 			id: "2AE7E21E7AC5E17A"
@@ -357,19 +361,19 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Operação estável comprovada"
+			subtitle: "Um teste curto antes de confiar"
 			tasks: [
 				{
 					id: "7179F5FA6F0231E1"
-					title: "[Checklist manual] Testei Fissão/Turbina (com SCRAM) ou Fusão em operação estável."
+					title: "O reator rodou estável e o corte automático funcionou."
 					type: "checkmark"
 				}
 			]
-			title: "Check: Reator + SCRAM Testados"
-			x: 0.0d
-			y: 1.9d
+			title: "Primeira Partida"
+			x: 6.0d
+			y: 4.5d
 		}
 	]
-	subtitle: ["Reator de Fissão com SCRAM, Turbina, lixo radioativo, Polônio, Fusão D-T e MekaSuit"]
-	title: "Mekanism · Fissão Segura, SPS, Antimatéria & Fusão"
+	subtitle: ["Como montar, testar e desligar um reator sem perder a base"]
+	title: "Mekanism: reator, resíduo e antimatéria"
 }

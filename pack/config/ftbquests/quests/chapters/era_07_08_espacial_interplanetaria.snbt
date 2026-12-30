@@ -5,7 +5,7 @@
 	group: "29384ABE8DDDA347"
 	icon: { id: "ascension:orbital_beacon" }
 	id: "476D8A375527DA40"
-	order_index: 4
+	order_index: 5
 	quest_links: [
 		{
 			id: "575CDB861C5CAE3E"
@@ -36,8 +36,9 @@
 		{
 			dependencies: ["16D58037F5FAF927"]
 			description: [
-				"Objetivo: coletar Desh na Lua e obter uma Amostra Lunar (ascension:lunar_sample) — seja fabricando com Moon Stone + Desh + Aço ou encontrando em baús de vilas/dungeons lunares."
-				"Automação pós-descoberta: com a Amostra Lunar em mãos, pesquise 'ad_astra:desh_ingot' no JEI — a receita 'automate_desh_from_sample' produz 4x Desh usando aço e ouro SEM consumir a amostra!"
+				"A amostra aparece em baús lunares. Também dá para fazer uma com pedra lunar, desh e aço."
+				"Na base, uma receita usa a amostra com aço e ouro para produzir quatro lingotes de desh. A amostra volta para você."
+				"Procure por desh no JEI e veja a receita que mostra a amostra. É ela que permite automatizar sem viajar."
 			]
 			id: "72AFDC3969945501"
 			rewards: [
@@ -48,7 +49,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Conquiste a Lua e desbloqueie automação na base"
+			subtitle: "Traga a Lua para a oficina"
 			tasks: [
 				{
 					id: "23026A813F545447"
@@ -56,14 +57,14 @@
 					type: "item"
 				}
 			]
-			title: "Amostra Lunar e Desh"
+			title: "Amostra Lunar"
 			x: 2.5d
 			y: -1.5d
 		}
 		{
 			dependencies: ["16D58037F5FAF927"]
 			description: [
-				"Objetivo: explorar Marte (Foguete Tier 2), minerar Ostrum e obter uma Amostra Marciana (ascension:martian_sample) via craft ou baús do Templo de Marte."
+				"Explorar Marte (Foguete Tier 2), minerar Ostrum e obter uma Amostra Marciana via craft ou baús do Templo de Marte."
 				"Automação pós-descoberta: assim como a Amostra Lunar, a Amostra Marciana libera a síntese automatizada de 4x Ostrum na sua base mantendo a amostra intacta."
 			]
 			id: "342CFAA212945BB5"
@@ -91,8 +92,9 @@
 		{
 			dependencies: ["4E52762D6C3A5A5B"]
 			description: [
-				"Objetivo: obter Calorite Ingot (ad_astra:calorite_ingot) em Vênus ou Mercúrio (Foguete Tier 3 + Netherite Space Suit contra calor extremo)."
-				"Dica: o Calorite é essencial para o Núcleo Quântico (Era VIII) e para os foguetes Tier 4+ rumo a Glacio e ao Sistema Solar Exterior."
+				"O calorite entra no Núcleo Quântico da Era VIII e no foguete Tier 4. Ele nasce no subsolo de Vênus."
+				"Vá com o Tier 3 e o traje de netherite. Um abrigo cavado no chão protege da chuva ácida."
+				"Quatro lingotes bastam para o marco. O foguete pede bem mais, então encha a carga."
 			]
 			id: "3D7BCFF233FE2F59"
 			rewards: [
@@ -103,7 +105,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "O metal térmico da Era Interplanetária"
+			subtitle: "O metal que só Vênus tem"
 			tasks: [
 				{
 					id: "2633CAE8B21E2BE1"
@@ -112,16 +114,16 @@
 					type: "item"
 				}
 			]
-			title: "Calorite · Vênus e Mercúrio"
+			title: "Calorite"
 			x: 7.5d
 			y: -1.5d
 		}
 		{
 			dependencies: ["4E52762D6C3A5A5B"]
 			description: [
-				"Objetivo: fabricar um Wyvern Core (draconicevolution:wyvern_core)."
-				"Como fazer: minere Draconium no End (ou em planetas/dimensões compatíveis), monte o Fusion Crafting Core cercado por Crafting Injectors alimentados por FE e siga a receita no JEI."
-				"Tutorial detalhado no capítulo 'Endgame · Draconic Evolution & Re:Avaritia'."
+				"O draconium aparece no End e, em menor quantidade, no fundo do mundo e no Nether. Funda e faça o núcleo básico primeiro."
+				"O Wyvern Core é a peça que transforma injetores e equipamentos do Draconic no segundo nível."
+				"O capítulo do Draconic mostra a montagem da bancada de fusão com injetores em volta."
 			]
 			id: "2EE2923428B79D94"
 			rewards: [
@@ -132,7 +134,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Primeiros passos em Fusion Crafting"
+			subtitle: "A primeira fusão do Draconic"
 			tasks: [
 				{
 					id: "32CDF41FBE9D9074"
@@ -140,7 +142,7 @@
 					type: "item"
 				}
 			]
-			title: "Despertar do Draconic: Wyvern Core"
+			title: "Wyvern Core"
 			x: 7.5d
 			y: 1.5d
 		}

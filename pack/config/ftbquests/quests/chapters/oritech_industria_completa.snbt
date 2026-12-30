@@ -5,14 +5,15 @@
 	group: "113CF6BCDD285672"
 	icon: { id: "oritech:assembler_block" }
 	id: "2A1AEEA439730645"
-	order_index: 13
+	order_index: 12
 	quest_links: []
 	quests: [
 		{
+			dependencies: ["14459E3C3D0B7B06"]
 			description: [
-				"[Opcional/Rota Alternativa] Objetivo: dominar o sistema modular de Machine Cores e Addons do Oritech."
-				"Por quê: Oritech substitui Mekanism na rota alternativa da Cosmic Matrix (Era IX) e tem integração com veículos Sable!"
-				"Dica: quase toda máquina Oritech cresce colocando Machine Cores e Addon Extenders em volta do bloco principal."
+				"Máquinas grandes do Oritech ocupam mais de um bloco. Em volta do bloco principal ficam os Machine Cores, e o núcleo usado decide quantas camadas de acessório a máquina aceita."
+				"O núcleo não aumenta a velocidade sozinho. Quem faz isso são os acessórios encostados nela."
+				"Clique na máquina para ver o contorno do que falta. Com um núcleo na mão, ele vai sozinho para o próximo lugar. Deixe espaço livre dos lados; quase todo mundo encosta as primeiras máquinas demais."
 			]
 			icon: { id: "oritech:assembler_block" }
 			id: "19A494A2B9256B1D"
@@ -26,24 +27,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Tecnologia moderna com addons físicos"
+			subtitle: "Como as máquinas do Oritech crescem"
 			tasks: [
 				{
 					id: "2CEE0F305ED29332"
-					title: "[Checklist manual] Entendi o conceito de Machine Cores + Addons físicos do Oritech."
+					title: "Completei os núcleos de uma máquina do Oritech."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Oritech (Rota B da Matriz Cósmica!)"
+			title: "Núcleos e Paredes Vivas"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["19A494A2B9256B1D"]
+			dependencies: ["1D193D909C991066"]
 			description: [
-				"O que são: machine_core_1..4 formam a estrutura multibloco; Speed, Efficiency e Yield Addons melhoram tempo, gasto e rendimento!"
-				"Como usar: encoste os addons nas faces compatíveis (ou via Extenders) e abra a GUI para confirmar se foram detectados."
-				"Erro comum: colocar o addon fora de alcance sem um Machine Extender."
+				"O acessório de velocidade dá 50% a mais de ritmo e 20% a mais de gasto. O de eficiência tira 20% do gasto. Um de cada é um bom começo."
+				"Eles encostam na máquina ou em outro acessório que tenha passagem. A tela mostra quantos foram encontrados."
+				"As receitas pedem plástico. Se você ainda não tem, termine a refinaria primeiro."
 			]
 			icon: { id: "oritech:machine_core_1" }
 			id: "24951415B2C163FA"
@@ -56,7 +57,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Acelere e otimize qualquer máquina"
+			subtitle: "Um acelera, outro economiza"
 			tasks: [
 				{
 					id: "6E48BC676B848EC5"
@@ -75,16 +76,16 @@
 					type: "item"
 				}
 			]
-			title: "Machine Cores & Addons"
-			x: 2.4d
+			title: "Velocidade e Eficiência"
+			x: 6.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["24951415B2C163FA"]
+			dependencies: ["19A494A2B9256B1D"]
 			description: [
-				"Fluxo: Pulverizer → Fragment Forge (mais rendimento!) → Foundry (ligas como Biosteel, Adamant e Duratium)."
-				"Dica: adicione Yield Addon para extrair subprodutos raros extras dos minérios."
-				"Próximo passo: use o Assembler para montar circuitos, silicon e plásticos automaticamente."
+				"O Pulverizer dobra o minério. O Powered Furnace assa o pó com energia. A Foundry junta ouro e pó de redstone em Electrum."
+				"Níquel é o metal que falta primeiro: ele aparece entre as camadas -65 e 40. Pedras diferentes na superfície marcam um nó de recurso lá embaixo."
+				"O Basic Generator entrega 32 por tick e não aceita acessórios. Use dois ou três antes de pensar em outro gerador."
 			]
 			icon: { id: "oritech:pulverizer_block" }
 			id: "3FE923FBC5252B73"
@@ -97,7 +98,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Processamento de minérios e ligas"
+			subtitle: "A base do Oritech"
 			tasks: [
 				{
 					id: "1827FD1EA32A3584"
@@ -106,27 +107,28 @@
 				}
 				{
 					id: "5CFA696920126500"
-					item: { count: 1, id: "oritech:fragment_forge_block" }
+					item: { count: 1, id: "oritech:powered_furnace_block" }
 					type: "item"
 				}
 				{
 					id: "5C988F3A46A41E46"
-					item: { count: 1, id: "oritech:foundry_block" }
+					item: { count: 1, id: "oritech:electrum_ingot" }
+					count: 4L
 					type: "item"
 				}
 			]
-			title: "Pulverizer, Fragment Forge & Foundry"
-			x: 4.8d
+			title: "Pó, Forno e Electrum"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3FE923FBC5252B73"]
 			description: [
-				"O que fazem: Assembler combina 4 ingredientes em componentes; Centrifuge separa misturas; Refinery produz combustíveis e plásticos."
-				"Dica: use os tubos emoldurados (framed_*_pipe) para ocultar conexões na estética da fábrica."
-				"Próximo passo: conecte energia via Big Solar Panel ou Steam Engine."
+				"O motor leva níquel, aço e duas bobinas na montadora. Quase toda máquina pede dois, então deixe um lote pronto."
+				"A centrífuga separa. Pó de carvão vira fibra de carbono nela. Existe uma receita sem Processing Unit, feita para a primeira vez."
+				"A refinaria empilha módulos: sem nenhum, a primeira saída dobra; com eles, você ganha as outras saídas. Decida pelo produto que quer."
 			]
-			icon: { id: "oritech:assembler_block" }
+			icon: { id: "oritech:motor" }
 			id: "1D193D909C991066"
 			optional: true
 			rewards: [
@@ -137,11 +139,12 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Automação industrial e polímeros"
+			subtitle: "Peças que alimentam peças"
 			tasks: [
 				{
 					id: "35893DFD85B0EDBE"
-					item: { count: 1, id: "oritech:assembler_block" }
+					item: { count: 1, id: "oritech:motor" }
+					count: 4L
 					type: "item"
 				}
 				{
@@ -155,16 +158,16 @@
 					type: "item"
 				}
 			]
-			title: "Assembler, Centrifuge & Refinery"
-			x: 7.2d
+			title: "Motor, Centrífuga e Refinaria"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["1D193D909C991066"]
+			dependencies: ["3FE923FBC5252B73"]
 			description: [
-				"Por quê: alimentam o Laser Arm, Atomic Forge, Drone Port e a rota Oritech da Matriz Cósmica."
-				"Dica: confira no JEI receitas de plástico e silício do Oritech antes de escalar."
-				"Verificação: configure entrada/saída com Energy/Item/Fluid Pipes do próprio Oritech ou LaserIO/XNet."
+				"Biosteel junta ferro e biopolímero. Adamant junta diamante e níquel. Duratium junta platina e netherita."
+				"A platina fica entre as camadas -60 e -20 e é comum no End. Ela também aparece como sobra do processamento de níquel."
+				"Não gaste Duratium em armadura no começo. A forja atômica e o acelerador pedem vários."
 			]
 			icon: { id: "oritech:biosteel_ingot" }
 			id: "4FDFCDBEB6D038A0"
@@ -177,7 +180,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Materiais chave para o late-game"
+			subtitle: "Biosteel, Adamant e Duratium"
 			tasks: [
 				{
 					id: "4A2896070AE1331F"
@@ -197,18 +200,18 @@
 					type: "item"
 				}
 			]
-			title: "Ligas Oritech (Biosteel, Adamant, Duratium)"
-			x: 9.6d
-			y: 0.0d
+			title: "Três Ligas"
+			x: 4.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["4FDFCDBEB6D038A0"]
+			dependencies: ["3FE923FBC5252B73"]
 			description: [
-				"O que são: big_solar_panel_block e steam_engine_block geram FE; drone_port_block transporta itens pelo ar entre portas linkadas!"
-				"Como usar: ligue duas Drone Ports e abasteça uma delas com FE — drones voam automaticamente!"
-				"Dica: ótimo para interligar módulos distantes sem cruzar cabos."
+				"O Steam Engine usa vapor de uma caldeira e rende mais perto de sete vezes a velocidade base. Até dez motores podem ficar em fila."
+				"Parte da água se perde no caminho, cerca de um quinto. Deixe uma fonte repondo."
+				"O bloco de bateria segura os picos. Ponha entre o gerador e as máquinas; sem ele, uma receita grande derruba todas ao mesmo tempo."
 			]
-			icon: { id: "oritech:big_solar_panel_block" }
+			icon: { id: "oritech:steam_engine_block" }
 			id: "75C939C96EBE9258"
 			optional: true
 			rewards: [
@@ -219,29 +222,32 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Logística aérea dentro da fábrica"
+			subtitle: "Energia depois do primeiro gerador"
 			tasks: [
 				{
 					id: "776D842F9F623DD4"
-					item: { count: 1, id: "oritech:big_solar_panel_block" }
+					item: { count: 1, id: "oritech:steam_engine_block" }
 					type: "item"
 				}
 				{
 					id: "5CA183F940F9A60A"
-					item: { count: 1, id: "oritech:drone_port_block" }
+					item: { count: 1, id: "oritech:small_storage_block" }
 					type: "item"
 				}
 			]
-			title: "Energia & Drone Port"
-			x: 9.6d
-			y: 1.9d
+			title: "Vapor e Bateria"
+			x: 4.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["75C939C96EBE9258"]
+			dependencies: [
+				"4FDFCDBEB6D038A0"
+				"1D193D909C991066"
+			]
 			description: [
-				"Como montar: aponte o Laser Arm diretamente contra o Atomic Forge (ou contra blocos/crystals alvo) com bastante FE!"
-				"Por quê: permite receitas de alta energia e coleta de recursos específicos (ex.: Fluxite/Prometheum)."
-				"Erro comum: obstáculo sólido no caminho do feixe — mantenha linha de visão livre."
+				"O Laser Arm acerta alvos a até 128 blocos. Mire um cristal de ametista crescido para colher Fluxite, ou uma máquina que recebe energia por feixe."
+				"A forja atômica só aceita energia do laser; cabo não funciona. Ela monta pastilhas de silício e o motor de computação."
+				"O feixe passa por vidro, e não por parede. O que ele quebra vai para dentro do laser: se estiver cheio, o item se perde."
 			]
 			icon: { id: "oritech:laser_arm_block" }
 			id: "2185F437027B9BB9"
@@ -254,7 +260,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Processamento por feixe energético"
+			subtitle: "Energia por feixe"
 			tasks: [
 				{
 					id: "445B1FB4FE46DCC7"
@@ -267,16 +273,16 @@
 					type: "item"
 				}
 			]
-			title: "Laser Arm & Atomic Forge"
-			x: 7.2d
-			y: 1.9d
+			title: "Laser e Forja Atômica"
+			x: 6.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["2185F437027B9BB9"]
 			description: [
-				"Como montar: anel fechado de trilhos aceleradores conectado ao accelerator_controller com energia contínua."
-				"Resultado: gera colisões de alta velocidade para materiais exóticos do endgame Oritech."
-				"Verificação: teste curvas suaves e acompanhe a velocidade de partícula na tela do controlador."
+				"Monte um caminho de anéis guia com motores. Cada motor soma velocidade, e clicar em um anel muda a curva em 45 graus. O controlador lança os itens."
+				"A colisão precisa de energia mínima. Dois pós de carvão a 500 viram diamante; pérola e ametista a 1.000 viram fragmento de eco."
+				"Curva fechada com partícula rápida faz ela escapar. Se perdeu, abra a curva em vez de tirar motor."
 			]
 			icon: { id: "oritech:accelerator_controller" }
 			id: "51C510E011307B49"
@@ -289,7 +295,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Física de partículas no Oritech"
+			subtitle: "Duas partículas, uma batida"
 			tasks: [
 				{
 					id: "21BF4BB1003BAC43"
@@ -297,16 +303,19 @@
 					type: "item"
 				}
 			]
-			title: "Particle Accelerator"
-			x: 4.8d
-			y: 1.9d
+			title: "Acelerador de Partículas"
+			x: 8.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["51C510E011307B49"]
+			dependencies: [
+				"24951415B2C163FA"
+				"2185F437027B9BB9"
+			]
 			description: [
-				"Objetivo: operar ao menos Foundry + Assembler + Atomic Forge alimentados e com addons instalados."
-				"Compat: 'Oritech Sable Compat' já vem instalado para manter interações estáveis com veículos físicos."
-				"Próximo passo: use seus materiais no capítulo Endgame ou AE2/RS!"
+				"Agora as peças se alimentam: pó, liga, motor, unidade e chip. Ligue as saídas com o tubo do mod e deixe um estoque no meio."
+				"O Heisenberg Compensator é a peça que troca de lugar com a antimatéria na Matriz Cósmica. Ele pede chip de inteligência e Adamant."
+				"Se faltar um item sempre, ponha o acessório de rendimento na máquina que o produz antes de construir outra igual."
 			]
 			icon: { id: "oritech:prometheum_ingot" }
 			id: "655141AC4667EAB3"
@@ -319,19 +328,19 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Rota alternativa pronta para a Era IX"
+			subtitle: "Oritech pronto para a Era IX"
 			tasks: [
 				{
 					id: "2A55B45F0D5A563C"
-					title: "[Checklist manual] Operei máquinas Oritech com addons e ligas (Biosteel/Adamant/Duratium)."
+					title: "Fundição, montadora e forja atômica trabalham com acessórios."
 					type: "checkmark"
 				}
 			]
-			title: "Check: Fábrica Oritech Operando"
-			x: 2.4d
-			y: 1.9d
+			title: "Fábrica Completa"
+			x: 8.0d
+			y: 0.0d
 		}
 	]
-	subtitle: ["Rota alternativa completa: Machine Cores, processamento, lasers, drones e partículas"]
-	title: "Oritech · Máquinas, Addons, Drones & Acelerador"
+	subtitle: ["Núcleos, acessórios, ligas, laser e partículas"]
+	title: "Oritech: máquinas que crescem"
 }

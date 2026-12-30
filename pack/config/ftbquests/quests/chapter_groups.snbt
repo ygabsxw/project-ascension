@@ -2,39 +2,63 @@
 	chapter_groups: [
 		{
 			id: "45BE7723ABCB00D9"
-			title: "Guia & Primeiros Passos"
+			title: "Comece Aqui"
 		}
 		{
 			id: "29384ABE8DDDA347"
-			title: "Campanha Principal — Dez Eras"
+			title: "Progressão Principal"
 		}
 		{
 			id: "591025DFA36F34D9"
-			title: "Engenharia Create & Veículos"
+			title: "Engenharia Mecânica & Veículos"
 		}
 		{
 			id: "113CF6BCDD285672"
-			title: "Tecnologia, Indústria & Endgame"
+			title: "Indústria & Energia"
 		}
 		{
 			id: "59C8B28EB9BEA3D6"
-			title: "AE2, RS2, Logística & Computação"
+			title: "Computação & Logística"
 		}
 		{
-			id: "5A31534C146836A1"
-			title: "Espaço & Exploração"
+			id: "292D530A162DABE7"
+			title: "Natureza & Agricultura"
+		}
+		{
+			id: "7D959BB4AA9FF2D9"
+			title: "Genesis"
 		}
 		{
 			id: "4810E88036EA4D54"
 			title: "Magia & Dimensões"
 		}
 		{
-			id: "292D530A162DABE7"
-			title: "Genesis, Fazenda & Colônias"
+			id: "711A4C0807097491"
+			title: "Atlas & Exploração"
+		}
+		{
+			id: "5A31534C146836A1"
+			title: "Programa Espacial"
+		}
+		{
+			id: "13542239B7A252E7"
+			title: "Descobertas Científicas"
+		}
+		{
+			id: "222A9A0B6A2AAF6B"
+			title: "O Legado Perdido"
 		}
 		{
 			id: "65ED7D6F58850F04"
-			title: "Construção, Economia & QoL"
+			title: "Construção & Convívio"
+		}
+		{
+			id: "20CBE1C6DCC704B4"
+			title: "Megaprojetos"
+		}
+		{
+			id: "2E09145D8032F66F"
+			title: "Ascensão"
 		}
 	]
 }

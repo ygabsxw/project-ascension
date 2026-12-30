@@ -1,0 +1,377 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_create_ferrovia"
+	group: "591025DFA36F34D9"
+	icon: { id: "railways:track_coupler" }
+	id: "2B01CF9873220666"
+	order_index: 7
+	quest_links: [
+		{
+			id: "77904019A2C6AC5F"
+			linked_quest: "773F9AB5AB51470D"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 8.1d
+		}
+		{
+			id: "2C80D1E74B5FBC12"
+			linked_quest: "54998B957AFFAA0C"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 8.1d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["773F9AB5AB51470D"]
+			description: [
+				"O Track Switch marca o trilho em que uma linha se divide e decide para onde vai o trem que passa. Prenda-o logo antes da bifurcação."
+				"Clique para virar à direita e agache para virar à esquerda. Um comparador lê a posição: 1 à esquerda, 0 reto, 2 à direita."
+				"Trens com horário escolhem a própria rota. Use o desvio para manobra manual e pátios."
+			]
+			icon: { id: "railways:track_switch_andesite" }
+			id: "4AB814409A334DAA"
+			optional: true
+			rewards: [
+				{
+					id: "634509C0B8EF03A6"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "41B11C36FBF3D64B"
+					item: { count: 16, id: "create:track" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Um trilho, vários destinos"
+			tasks: [
+				{
+					id: "3E1488FF06F1E0A3"
+					item: { count: 1, id: "railways:track_switch_andesite" }
+					type: "item"
+				}
+			]
+			title: "Desvio com Memória"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4AB814409A334DAA"]
+			description: [
+				"O Track Coupler solta e prende vagões com o trem montado. Ele permite que uma locomotiva sirva a várias minas."
+				"Prenda-o ao trilho e ajuste com a Wrench o vão entre as marcas e o modo: engatar, soltar ou os dois."
+				"Vagão que não solta parou fora das marcas. Use uma estação para acertar sempre o mesmo ponto."
+			]
+			icon: { id: "railways:track_coupler" }
+			id: "4B1F32F4ADCEEA21"
+			optional: true
+			rewards: [
+				{
+					id: "192FBEC05EF69E67"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "6E5BF6ABBA12D355"
+					item: { count: 1, id: "create:railway_casing" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Deixe vagões e siga viagem"
+			tasks: [
+				{
+					id: "6992F06D00B8B7AD"
+					item: { count: 1, id: "railways:track_coupler" }
+					type: "item"
+				}
+			]
+			title: "Engate sem Desmontar"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["773F9AB5AB51470D"]
+			description: [
+				"O Conductor Whistle liga você a um condutor e ao trem dele. Depois, basta apontar um trilho ou estação e o trem parte para lá."
+				"Clique primeiro no condutor já a bordo. A chamada substitui o horário automático até você dispensá-la."
+				"O trem precisa de caminho livre até o ponto. Sinal fechado e linha sem ligação travam a chamada."
+			]
+			icon: { id: "railways:conductor_whistle" }
+			id: "22B383A73D1D92D8"
+			optional: true
+			rewards: [
+				{
+					id: "43600409BF9CA174"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3567F65A43D30969"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O trem vem até você"
+			tasks: [
+				{
+					id: "52CD351FC4C90E38"
+					item: { count: 1, id: "railways:conductor_whistle" }
+					type: "item"
+				}
+			]
+			title: "Apito de Chamada"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["773F9AB5AB51470D"]
+			description: [
+				"O Handcar é um carrinho de mão para trilhos do Create. Serve para vistoriar obras, alcançar um sinal com defeito e fugir da caminhada."
+				"Coloque-o na via, conduza e recolha com a Wrench quando terminar. Ele não carrega frota, só você."
+				"Confira a posição dos trens com horário antes de entrar na linha."
+			]
+			icon: { id: "railways:handcar" }
+			id: "361A81AAB83E1010"
+			optional: true
+			rewards: [
+				{
+					id: "19EFF2CF75F6CF49"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "77BB5268133739A5"
+					item: { count: 16, id: "create:track" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Percorra a via sem chamar o trem"
+			tasks: [
+				{
+					id: "24DBDEA4AF7FEE25"
+					item: { count: 1, id: "railways:handcar" }
+					type: "item"
+				}
+			]
+			title: "Handcar de Inspeção"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["54998B957AFFAA0C"]
+			description: [
+				"O Postbox fica ao lado de uma estação e troca pacotes com os trens que param nela. Ele continua atendendo mesmo em chunk descarregado."
+				"Dê um endereço à caixa. Pacote com outro destino entra no próximo trem e sai na estação certa."
+				"Pacote preso no Postbox tem endereço que nenhuma outra caixa usa. Confira espaço extra e letra trocada."
+			]
+			icon: { id: "create:white_postbox" }
+			id: "7B5020B20F2D334F"
+			optional: true
+			rewards: [
+				{
+					id: "761F67919F4A1A32"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "6FCE6AA4D5E9D184"
+					item: { count: 16, id: "create:cardboard" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Pacotes que pegam o trem"
+			tasks: [
+				{
+					id: "52FEBC3A8810476A"
+					item: { count: 1, id: "create:white_postbox" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Correio na Estação"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["7B5020B20F2D334F"]
+			description: [
+				"O Brass Chunk Loader encostado em uma estação ativa uma área de 3x3 chunks quando o trem para ali. Na partida, a área volta a dormir."
+				"O carregador vazio precisa capturar um Ghast com um clique. Ao lado da estação ele não pede rotação; fora dela, sim."
+				"Prefira isso a manter a mina carregada o dia todo. O servidor agradece."
+			]
+			icon: { id: "create_power_loader:brass_chunk_loader" }
+			id: "6DFA724E441562EF"
+			optional: true
+			rewards: [
+				{
+					id: "71B67093CABF4D09"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "70E7A790CD4FA48C"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Carregue o chunk só quando o trem chega"
+			tasks: [
+				{
+					id: "525BDD7981B0C163"
+					item: { count: 1, id: "create_power_loader:brass_chunk_loader" }
+					type: "item"
+				}
+			]
+			title: "Estação que Acorda a Base"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["361A81AAB83E1010"]
+			description: [
+				"O Mechanical Roller limpa o terreno e troca a camada de baixo pelo material escolhido. Preso a um trem, prepara a faixa ao longo da via."
+				"Escolha o material com o veículo desmontado e coloque um baú com pedra no conjunto. O modo de preenchimento fecha buracos até o chão."
+				"O bloco quebrado nem sempre cai como item. Não passe o rolo sobre algo que você queira guardar."
+			]
+			icon: { id: "create:mechanical_roller" }
+			id: "13FB66F80249C6DC"
+			optional: true
+			rewards: [
+				{
+					id: "79AEC299177ED6E2"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "74FE8710848D82E8"
+					item: { count: 64, id: "minecraft:gravel" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Estrada e lastro em uma passada"
+			tasks: [
+				{
+					id: "36A377E1CE65EE6B"
+					item: { count: 1, id: "create:mechanical_roller" }
+					count: 3L
+					type: "item"
+				}
+			]
+			title: "Rolo Compactador"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["603C7661167E842F"]
+			description: [
+				"Bells & Whistles cuida do acabamento do trem: degraus, corrimãos, faróis e plataformas. Interiors traz cadeiras que prendem o passageiro durante a viagem."
+				"Use Station Platform na altura da porta. Com a Wrench, troque os braços da cadeira e, agachado, o encosto."
+				"Deixe um corredor livre e confira, com o trem parado, se a porta alcança a plataforma."
+			]
+			icon: { id: "bellsandwhistles:station_platform" }
+			id: "471DD2B64610F327"
+			optional: true
+			rewards: [
+				{
+					id: "27F4FE739CB494F7"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1689748E67AA95B0"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Porta, corrimão e poltrona"
+			tasks: [
+				{
+					id: "197FDDE65B9B7B27"
+					item: { count: 1, id: "bellsandwhistles:station_platform" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "7D09023C9A0805C1"
+					item: { count: 1, id: "bellsandwhistles:headlight" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "3FAC1DF8C597D580"
+					item: { count: 1, id: "interiors:red_chair" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Vagão de Passageiros"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"4B1F32F4ADCEEA21"
+				"22B383A73D1D92D8"
+				"7B5020B20F2D334F"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Trem parado fora da estação tem três causas comuns: sinal fechado, horário que aponta para um nome antigo ou falta de motorista."
+				"Vá até ele, assuma os controles e leve-o à estação mais próxima. Só ali ele desmonta com segurança. A Wrench também recoloca um trem em trilho próximo."
+				"Depois de consertar, faça uma volta vazia. Um registro simples das paradas ajuda a achar o próximo defeito."
+			]
+			icon: { id: "create:track_signal" }
+			id: "7E00F8AE8DF8F15D"
+			optional: true
+			rewards: [
+				{
+					id: "6AB4D2AAD2F70AAB"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "6107A131B18141ED"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Recupere um trem sem perder a carga"
+			tasks: [
+				{
+					id: "1D178C2D0079C3BC"
+					title: "[Confirmação manual] Levei um trem parado até a estação e corrigi a causa"
+					type: "checkmark"
+				}
+				{
+					id: "2C025F34BBF5B3E3"
+					item: { count: 1, id: "create:track_signal" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Pane na Linha"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Desvios, engates, correio, passageiros e panes."]
+	title: "Create · Ferrovia Avançada"
+}

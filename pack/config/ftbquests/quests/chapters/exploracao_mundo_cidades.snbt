@@ -2,16 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "exploracao_mundo_cidades"
-	group: "5A31534C146836A1"
+	group: "711A4C0807097491"
 	icon: { id: "explorerscompass:explorerscompass" }
 	id: "3F44ED118168B836"
-	order_index: 3
+	order_index: 2
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: usar a Nature's Compass (naturescompass:naturescompass) para explorar biomas do Regions Unexplored e, quando estiver pronto, visitar o The End transformado pelo Nullscape."
-				"Dica: o Overworld mantém geração natural limpa (sem ser coberto por prédios do Lost Cities), preservando montanhas, florestas de bordo, pântanos e oceanos profundos."
+				"Regions Unexplored acrescenta dezenas de biomas. A Nature's Compass mostra a direção e a distância de qualquer um deles."
+				"Abra a bússola, filtre pelo nome e siga a seta. Ela também mostra clima e se o bioma existe no mundo atual."
+				"Procure por recurso, não só por beleza: madeira, flor e animal mudam de um bioma para outro."
 			]
 			id: "66BAC7EAE8FB2468"
 			rewards: [
@@ -22,7 +23,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "78 novos biomas no Overworld e um The End épico"
+			subtitle: "Encontre o bioma antes de andar"
 			tasks: [
 				{
 					id: "1A867C6BD14D64EF"
@@ -30,20 +31,16 @@
 					type: "item"
 				}
 			]
-			title: "Regions Unexplored & Nullscape"
+			title: "Bússola da Natureza"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["66BAC7EAE8FB2468"]
 			description: [
-				"Objetivo: viajar até a dimensão The Lost Cities (lostcities:lostcity)."
-				"COMO ABRIR O PORTAL (regra oficial do mod):"
-				"1. Coloque 2 blocos de Diamante (minecraft:diamond_block) lado a lado no chão."
-				"2. Coloque uma Cama em cima dos 2 blocos de Diamante."
-				"3. Posicione 6 crânios de esqueleto (Skeleton Skull) ao redor da cama (nos 6 blocos adjacentes em volta)."
-				"4. Durma nessa cama — você acordará no meio das cidades abandonadas! (Leve uma cama, blocos de diamante/crânios ou uma Waystone para voltar facilmente!)"
-				"Por quê ir: prédios inteiros, metrôs, arranha-céus, loot abundante e um cenário incrível para montar bases urbanas ou extrair recursos."
+				"Ponha dois blocos de diamante lado a lado e uma cama sobre eles. Cerque a cama com seis crânios de esqueleto e durma."
+				"Você acorda em uma cidade vazia que ocupa o mundo inteiro. Há metrô, prédios e estradas, todos com saque."
+				"Leve o material de outro portal ou uma Waystone. A cama da cidade é a sua saída."
 			]
 			icon: { id: "minecraft:diamond_block" }
 			id: "5BF929CC731C7369"
@@ -61,24 +58,25 @@
 			]
 			shape: "diamond"
 			size: 1.15d
-			subtitle: "Metrópoles abandonadas em dimensão dedicada sem poluir o Overworld"
+			subtitle: "Durma aqui e acorde na cidade"
 			tasks: [
 				{
 					id: "26ADCC8892AF28A2"
 					dimension: "lostcities:lostcity"
-					title: "Entrar em The Lost Cities (lostcities:lostcity)"
+					title: "Entre nas Lost Cities"
 					type: "dimension"
 				}
 			]
-			title: "The Lost Cities · Como Entrar na Dimensão Urbana"
+			title: "Lost Cities"
 			x: 2.5d
 			y: -1.5d
 		}
 		{
 			dependencies: ["66BAC7EAE8FB2468"]
 			description: [
-				"Objetivo: fabricar a Explorer's Compass (explorerscompass:explorerscompass) e visitar uma grande dungeon como o Templo Abandonado (dungeons_arise:abandoned_temple)."
-				"Co-op justo (Lootr): quase todos os baús de estruturas são gerenciados pelo Lootr — cada jogador da equipe vê e coleta seu próprio loot individual sem esvaziar o baú dos amigos!"
+				"A Explorer's Compass lista as estruturas do mundo onde você está. Escolha uma e siga a seta."
+				"O Templo Abandonado é um bom primeiro alvo: cabe em uma tarde e o saque aparece logo."
+				"Baús de ruína são individuais. O que você tira não some para os amigos."
 			]
 			id: "4DF5ABB79F06F28F"
 			optional: true
@@ -95,7 +93,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "When Dungeons Arise, Dungeon Crawl, Dungeons and Taverns e YUNG's"
+			subtitle: "Da lista de ruínas ao portão"
 			tasks: [
 				{
 					id: "77D739427A2ABF7B"
@@ -105,19 +103,20 @@
 				{
 					id: "2C39534A62A74ECD"
 					structure: "dungeons_arise:abandoned_temple"
-					title: "Localizar Abandoned Temple (Dungeons Arise)"
+					title: "Encontre o Templo Abandonado"
 					type: "structure"
 				}
 			]
-			title: "Dungeons, Lootr & Bússola de Estruturas"
+			title: "Bússola do Explorador"
 			x: 2.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["66BAC7EAE8FB2468"]
 			description: [
-				"Objetivo: encontrar um Chip de Telemetria Antigo (ascension:ancient_telemetry_chip) explorando ruínas terrestres (Dungeons Arise, Laboratórios de Campo e Bunkers Industriais do Project Ascension), estruturas oceânicas, laboratórios Genesis ou ruínas espaciais."
-				"Utilidade real: além de registrar os vestígios da civilização antiga do Project Ascension, o chip libera uma receita de atalho no JEI que transforma 1 Núcleo Elétrico + aço em 2x Processador Digital!"
+				"O chip aparece em ruínas do pack, na terra, no mar e no espaço. Ninguém sabe ao certo quem o fabricou."
+				"Ele tem uso prático: uma receita do JEI transforma um chip, um Núcleo Elétrico e aço em dois Processadores Digitais, metade do trabalho da Era IV."
+				"Quer saber de onde veio? O capítulo O Legado Perdido começa por aqui."
 			]
 			id: "70B0D4E1AE5ABE0A"
 			optional: true
@@ -129,7 +128,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Recompensa de exploração que acelera sua Era IV"
+			subtitle: "Um pedaço de memória de outra civilização"
 			tasks: [
 				{
 					id: "1867D2B09533B22D"
@@ -137,17 +136,18 @@
 					type: "item"
 				}
 			]
-			title: "Pistas da Civilização Antiga (Telemetry Chip)"
+			title: "Chip de Telemetria"
 			x: 5.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["66BAC7EAE8FB2468"]
 			description: [
-				"Objetivo (opcional): localizar um Laboratório de Campo (ascension:field_lab) — ou procure também o Bunker Industrial (ascension:industrial_bunker), Hangar de Aeronaves (ascension:aeronautics_hangar) e Estação Ferroviária (ascension:rail_depot) na Explorer's Compass!"
-				"Por quê ir: estruturas próprias originais com interiores seguros, suprimentos industriais e pistas tecnológicas."
+				"O Dungeons and Taverns espalha acampamentos pequenos, com poucos inimigos e um ou dois baús."
+				"Chegue de noite pela mata ou suba em uma árvore e use o arco. Derrote o capitão por último se não quiser uma invasão na sua vila."
+				"Se deu certo sem gastar toda a comida, você está pronto para um bunker ou um campo de pesquisa."
 			]
-			icon: { id: "create:andesite_casing" }
+			icon: { id: "minecraft:crossbow" }
 			id: "6D7BDCD28ED0905C"
 			optional: true
 			rewards: [
@@ -163,16 +163,16 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Laboratório de Campo, Bunker, Hangar e Estação Ferroviária"
+			subtitle: "Treino antes das grandes ruínas"
 			tasks: [
 				{
 					id: "5BAA0254ABC4E6C5"
-					structure: "ascension:field_lab"
-					title: "Encontrar um Laboratório de Campo (ascension:field_lab)"
+					structure: "nova_structures:illager_camp"
+					title: "Encontre um acampamento de illagers"
 					type: "structure"
 				}
 			]
-			title: "Instalações do Project Ascension no Overworld"
+			title: "Acampamento de Illagers"
 			x: 5.5d
 			y: 2.0d
 		}

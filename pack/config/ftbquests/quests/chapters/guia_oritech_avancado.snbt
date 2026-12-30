@@ -1,0 +1,882 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_oritech_avancado"
+	group: "113CF6BCDD285672"
+	icon: { id: "oritech:flux_gate" }
+	id: "44783138CCBF0E37"
+	order_index: 13
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"O níquel nasce entre as camadas -65 e 40 e entra em bobina, motor, gerador e Adamant. Traga pelo menos duas pilhas do bruto."
+				"Pedras de minério espalhadas na superfície marcam um nó de recurso no fundo, perto da rocha-mãe. Marque no mapa: no fim do jogo um extrator trabalha ali."
+				"Outros mods também têm níquel, e as receitas aceitam os dois."
+			]
+			icon: { id: "oritech:raw_nickel" }
+			id: "56CD16C5B0F07809"
+			optional: true
+			rewards: [
+				{
+					id: "5478DCFB728273BD"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "2B676BEC4F16A7A5"
+					item: { count: 32, id: "minecraft:torch" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O metal que abre o Oritech"
+			tasks: [
+				{
+					id: "3DF455AD4C6C6530"
+					item: { count: 1, id: "oritech:raw_nickel" }
+					count: 32L
+					type: "item"
+				}
+			]
+			title: "Níquel"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56CD16C5B0F07809"]
+			description: [
+				"A bobina magnética junta aço e níquel; na montadora ela gasta menos. A placa de máquina leva aço, cobre e pedra na bancada e rende duas; na montadora, com plástico, rende oito. Ela é o corpo de quase todos os acessórios."
+				"Faça dezesseis de cada antes de começar uma máquina grande. Parar no meio para fazer uma bobina é o que torna o mod cansativo."
+				"Assim que a montadora ligar, a primeira linha automática deve ser esta."
+			]
+			icon: { id: "oritech:magnetic_coil" }
+			id: "45DC2D2C2B7DDF66"
+			optional: true
+			rewards: [
+				{
+					id: "6B9A7372359925AB"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "78F6D8B4F4F25A65"
+					item: { count: 16, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "As duas peças que mais somem"
+			tasks: [
+				{
+					id: "62689F8DCDDEF0C7"
+					item: { count: 1, id: "oritech:magnetic_coil" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "670513C085FE9DB5"
+					item: { count: 1, id: "oritech:machine_plating_block" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Bobinas e Placas"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45DC2D2C2B7DDF66"]
+			description: [
+				"O Treefeller corta a árvore da frente e guarda a madeira. Ele não planta; um Placer ou outra máquina repõe a muda."
+				"Madeira vira biomassa para o gerador e para o plástico verde. Coloque longe de casa de madeira, porque ele não distingue."
+				"Uma árvore grande gasta mais energia. Uma fila de árvores comuns rende mais por minuto."
+			]
+			icon: { id: "oritech:treefeller_block" }
+			id: "7E388567D94C628E"
+			optional: true
+			rewards: [
+				{
+					id: "1290D0599C850B32"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "37004CE341F412D9"
+					item: { count: 8, id: "minecraft:spruce_sapling" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Árvore inteira de uma vez"
+			tasks: [
+				{
+					id: "6CBA34AE5DCEA092"
+					item: { count: 1, id: "oritech:treefeller_block" }
+					type: "item"
+				}
+			]
+			title: "Lenhador"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3FE923FBC5252B73"]
+			description: [
+				"O gerador de lava parte de um Basic Generator com Electrum e placas. Ele queima lava em vez de sólido, e uma bomba no Nether o mantém ligado."
+				"Existem outros: o de combustível queima nafta, diesel e óleo, e o a bio queima biomassa. O a bio pede um Flux Gate, então vem mais tarde."
+				"Escolha pelo que já sobra. Trocar de gerador é mais barato que forçar um combustível raro."
+			]
+			icon: { id: "oritech:lava_generator_block" }
+			id: "218CFC7B89477A6E"
+			optional: true
+			rewards: [
+				{
+					id: "3D2E4882C4A85FED"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "4568A55DECB4D256"
+					item: { count: 1, id: "minecraft:lava_bucket" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Um passo além do carvão"
+			tasks: [
+				{
+					id: "3F9BFABE60068B37"
+					item: { count: 1, id: "oritech:lava_generator_block" }
+					type: "item"
+				}
+			]
+			title: "Gerador de Lava"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1D193D909C991066"]
+			description: [
+				"Trigo compactado passa duas vezes pela centrífuga com água e vira biopolímero. É a rota de plástico para quem tem fazenda e não tem poço."
+				"O mesmo biopolímero com ferro, na fundição, faz Biosteel. Divida a produção entre os dois."
+				"A rota do petróleo usa nafta com areia. Se você já refina, ela dá mais por minuto."
+			]
+			icon: { id: "oritech:packed_wheat" }
+			id: "4274DA5745F86FF4"
+			optional: true
+			rewards: [
+				{
+					id: "235B3F0C13186962"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "1D8BEA85D1E1735F"
+					item: { count: 32, id: "minecraft:wheat" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Trigo na refinaria, sem petróleo"
+			tasks: [
+				{
+					id: "71229E41EB859D25"
+					item: { count: 1, id: "oritech:packed_wheat" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Plástico Verde"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3FE923FBC5252B73"]
+			description: [
+				"Aponte um Laser Arm para um cristal de ametista crescido e colha Fluxite. O Energizing Orb do Powah também faz, a partir de ametista, com 12.000 FE."
+				"Fluxite com níquel, na fundição, vira Energite. Ela entra em baterias, supercondutores e barras de reator."
+				"Plante a ametista em volta do bloco que brota e nunca quebre esse bloco. Assim a colheita se repete no mesmo lugar."
+			]
+			icon: { id: "oritech:fluxite" }
+			id: "287D38A1D5BBB737"
+			optional: true
+			rewards: [
+				{
+					id: "607CF927CF8AC3B2"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "47CA106E9BAD0B6B"
+					item: { count: 16, id: "minecraft:amethyst_shard" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Cristal carregado"
+			tasks: [
+				{
+					id: "536D20885F919F0C"
+					item: { count: 1, id: "oritech:fluxite" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "5D301F073851BDB0"
+					item: { count: 1, id: "oritech:energite_ingot" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Fluxite e Energite"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"287D38A1D5BBB737"
+				"28CA17E987DAFC9B"
+			]
+			description: [
+				"O Flux Gate leva uma Processing Unit, duas Fluxites e uma platina na montadora. Ele abre a forja atômica, o painel grande, o fragmentador e o supercondutor."
+				"Conte quantos vai precisar antes: só a forja atômica usa dois. Uma linha pequena, sempre ligada, resolve."
+				"Se falta platina, procure no End ou use a sobra do níquel."
+			]
+			icon: { id: "oritech:flux_gate" }
+			id: "3818197BCED53192"
+			optional: true
+			rewards: [
+				{
+					id: "1E519497217944C2"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "59B53351D49A6C0F"
+					item: { count: 8, id: "minecraft:gold_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "A peça da segunda metade"
+			tasks: [
+				{
+					id: "38D9620630864AB1"
+					item: { count: 1, id: "oritech:flux_gate" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Flux Gate"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["3818197BCED53192"]
+			description: [
+				"O Fragment Forge transforma o torrão de minério em gema. Seco, rende uma; com água, duas; com ácido sulfúrico, três. Duas gemas viram três lingotes na fundição."
+				"O ácido sai da refinaria, junto com nafta. O acessório de rendimento cabe aqui, mas só um."
+				"Compare antes: o Pulverizer sozinho já dobra. Esta linha vale para platina e níquel, que você sempre quer."
+			]
+			icon: { id: "oritech:fragment_forge_block" }
+			id: "772F058F175ADB3C"
+			optional: true
+			rewards: [
+				{
+					id: "6FD260E13DEA8579"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "11F55DD7FCBC113E"
+					item: { count: 32, id: "minecraft:raw_iron" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mais metal com ácido"
+			tasks: [
+				{
+					id: "725F00F59CF3D296"
+					item: { count: 1, id: "oritech:fragment_forge_block" }
+					type: "item"
+				}
+			]
+			title: "Fragment Forge"
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"24951415B2C163FA"
+				"287D38A1D5BBB737"
+			]
+			description: [
+				"O acessório de rendimento aumenta o que sai em máquinas que aceitam. O laser e o destruidor aceitam até três; o fragmentador, um só."
+				"O de capacidade soma dois milhões de reserva. Ele segura uma máquina com vários acessórios de velocidade quando a rede oscila."
+				"Cada extensor abre mais lugares, e o núcleo limita quantas camadas cabem. Um núcleo fraco deixa os de fora desligados."
+			]
+			icon: { id: "oritech:machine_yield_addon" }
+			id: "542839BC75B9CEA1"
+			optional: true
+			rewards: [
+				{
+					id: "1CF867EC38D1C566"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "286D78679EFB50D2"
+					item: { count: 4, id: "oritech:plastic_sheet" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Acessórios depois da velocidade"
+			tasks: [
+				{
+					id: "221E126F27C38A62"
+					item: { count: 1, id: "oritech:machine_yield_addon" }
+					type: "item"
+				}
+				{
+					id: "3A3B4B323C90B98D"
+					item: { count: 1, id: "oritech:machine_capacitor_addon" }
+					type: "item"
+				}
+				{
+					id: "1DB16FF5124F2D2F"
+					item: { count: 1, id: "oritech:machine_extender" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Rendimento e Reserva"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["28CA17E987DAFC9B"]
+			description: [
+				"Um retângulo de Machine Frame, vazio por dentro, vira um pórtico. Encoste nele um Placer, um Destroyer ou um fertilizador, e eles andam sobre a área."
+				"Vários podem dividir a mesma moldura. O Placer confere se o lugar serve, então muda e semente não se perdem."
+				"O trabalho acontece no nível logo abaixo. Para cavar, o Destroyer recebe o acessório de pedreira, que desce até 512 blocos."
+			]
+			icon: { id: "oritech:machine_frame_block" }
+			id: "280EF87DC4E0FAFA"
+			optional: true
+			rewards: [
+				{
+					id: "6E438018C5FE02F1"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "33B24B4BF695FBF6"
+					item: { count: 16, id: "minecraft:iron_bars" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Colocar e quebrar por área"
+			tasks: [
+				{
+					id: "64F9243E47F9416C"
+					item: { count: 1, id: "oritech:machine_frame_block" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "3A47369C41DE47A0"
+					item: { count: 1, id: "oritech:placer_block" }
+					type: "item"
+				}
+			]
+			title: "Pórtico de Obra"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["280EF87DC4E0FAFA"]
+			description: [
+				"O fertilizador rega e acelera a plantação embaixo da moldura. Com água ele já ajuda; com Mineral Slurry, muito mais. Farinha de osso soma."
+				"O acessório de filtro de colheita faz o Destroyer pegar só planta madura. Sem ele, a lavoura inteira é arrancada na primeira passada."
+				"Um Placer com sementes completa o ciclo. Três máquinas, uma moldura, nenhuma visita."
+			]
+			icon: { id: "oritech:fertilizer_block" }
+			id: "71BC711C26FB9ABB"
+			optional: true
+			rewards: [
+				{
+					id: "3DC36A2B9D7936F9"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "23D53BA443466A38"
+					item: { count: 32, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Água, lama mineral e filtro"
+			tasks: [
+				{
+					id: "45F8AF72F8FFE10F"
+					item: { count: 1, id: "oritech:fertilizer_block" }
+					type: "item"
+				}
+				{
+					id: "4C5CF48F9ADCD75E"
+					item: { count: 1, id: "oritech:crop_filter_addon" }
+					type: "item"
+				}
+			]
+			title: "Lavoura no Pórtico"
+			x: 2.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["4FDFCDBEB6D038A0"]
+			description: [
+				"A furadeira faz o papel de picareta e pá; a motosserra derruba a árvore toda se você agachar. As duas usam energia e nunca quebram."
+				"Sem carga elas ficam bem lentas. O Charger recarrega na base, e o peitoral do traje Exo recarrega no caminho."
+				"Inquebrável reduz o gasto por bloco. Eficiência e Fortuna também funcionam."
+			]
+			icon: { id: "oritech:hand_drill" }
+			id: "344885FBE8A41CE2"
+			optional: true
+			rewards: [
+				{
+					id: "1F89A3FEEA776E19"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "71BEB4DC0F56FAA1"
+					item: { count: 8, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Ferramentas que não quebram"
+			tasks: [
+				{
+					id: "1991BF7EF3A918D4"
+					item: { count: 1, id: "oritech:hand_drill" }
+					type: "item"
+				}
+				{
+					id: "44BEB04D354D1397"
+					item: { count: 1, id: "oritech:charger_block" }
+					type: "item"
+				}
+				{
+					id: "3A2AC4544D547BF4"
+					item: { count: 1, id: "oritech:chainsaw" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Furadeira e Motosserra"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["4FDFCDBEB6D038A0"]
+			description: [
+				"O capacete dá visão noturna. O peitoral recarrega ferramentas no inventário. A calça aumenta a corrida, e a bota acaba com o dano de queda."
+				"Placas de máquina e uma bateria avançada fazem o conjunto. Comece pela bota e pelo capacete se você explora."
+				"Há uma versão do peitoral com jetpack. Todas aceitam encantamentos comuns."
+			]
+			icon: { id: "oritech:exo_helmet" }
+			id: "1702C736CABDA627"
+			optional: true
+			rewards: [
+				{
+					id: "6C17EFFD8905C811"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "532444C5EA8938D6"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Quatro peças, quatro ajudas"
+			tasks: [
+				{
+					id: "695CF04B6FCA8E39"
+					item: { count: 1, id: "oritech:exo_helmet" }
+					type: "item"
+				}
+				{
+					id: "7EE6EEC45BCC4208"
+					item: { count: 1, id: "oritech:exo_boots" }
+					type: "item"
+				}
+				{
+					id: "51290D7CEF78C2B3"
+					item: { count: 1, id: "oritech:exo_chestplate" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Traje Exo"
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["1D193D909C991066"]
+			description: [
+				"Clique na ponta de um tubo de item para ligar a extração. O Item Filter é um bloco: entra por cinco lados e sai só pela frente, com o que está na lista."
+				"O reforço aumenta o tubo para uma pilha por tick. O tubo de energia leva até 10.000 por tick, então divida linhas muito carregadas."
+				"Olhe para onde aponta a saída do filtro antes de culpar a lista. Ele não puxa nada sozinho."
+			]
+			icon: { id: "oritech:item_filter_block" }
+			id: "58FA9B0B6A8174C4"
+			optional: true
+			rewards: [
+				{
+					id: "37A99018A76229C7"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "7238C0EC6FD7E3F8"
+					item: { count: 16, id: "oritech:item_pipe" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Filtro e reforço"
+			tasks: [
+				{
+					id: "6BFEC44E2217E2CF"
+					item: { count: 1, id: "oritech:item_filter_block" }
+					type: "item"
+				}
+				{
+					id: "52CCEA4D7A221254"
+					item: { count: 1, id: "oritech:pipe_booster_block" }
+					type: "item"
+				}
+			]
+			title: "Tubos com Critério"
+			x: 0.0d
+			y: 21.0d
+		}
+		{
+			dependencies: [
+				"2185F437027B9BB9"
+				"3818197BCED53192"
+			]
+			description: [
+				"A forja atômica faz a pastilha de silício com fibra e silício. Uma Processing Unit e duas pastilhas viram o motor de computação avançado."
+				"Duratium e dois motores fazem o chip de inteligência. Ele abre drones, câmara extra e o Heisenberg Compensator."
+				"Todas dependem de laser bem alimentado. Aponte dois lasers para a mesma forja se ela demora demais."
+			]
+			icon: { id: "oritech:advanced_computing_engine" }
+			id: "7416E802B129C548"
+			optional: true
+			rewards: [
+				{
+					id: "3AC4267243B12A6C"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "32033389DE665757"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Pastilha, motor e inteligência"
+			tasks: [
+				{
+					id: "6F1B4806878367A0"
+					item: { count: 1, id: "oritech:advanced_computing_engine" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "2CBB57878F8685F7"
+					item: { count: 1, id: "oritech:super_ai_chip" }
+					type: "item"
+				}
+			]
+			title: "Peças de Computação"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"287D38A1D5BBB737"
+				"28CA17E987DAFC9B"
+			]
+			description: [
+				"A caixa usa paredes próprias, com o controlador na face. Dentro ficam barras com a porta de combustível em cima e respiros para tirar calor."
+				"Tubos de calor espalham, refletores aumentam o rendimento e absorvedores com gelo seguram o pico. Cada porta de energia entrega até 25.000 por tick."
+				"Este reator pode derreter. Comece com uma barra e muitos respiros, e observe a temperatura por alguns minutos antes de crescer."
+			]
+			icon: { id: "oritech:reactor_controller" }
+			id: "2440C75135C25A3D"
+			optional: true
+			rewards: [
+				{
+					id: "2DB652FB20EE9BE2"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "5BFADEE69817F505"
+					item: { count: 8, id: "oritech:reactor_wall" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Barras, respiros e absorvedores"
+			tasks: [
+				{
+					id: "56BC4ED9EC24C0CE"
+					item: { count: 1, id: "oritech:reactor_controller" }
+					type: "item"
+				}
+				{
+					id: "3A9F26FF7F383B44"
+					item: { count: 1, id: "oritech:reactor_rod" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "201D880217DC3736"
+					item: { count: 1, id: "oritech:reactor_vent" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "44EEA281425C8481"
+					item: { count: 1, id: "oritech:reactor_energy_port" }
+					type: "item"
+				}
+			]
+			title: "Reator do Oritech"
+			x: 2.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["3818197BCED53192"]
+			description: [
+				"O supercondutor junta Flux Gate, Electrum, recipiente duvidoso e Energite. Ele leva muito mais que o tubo comum e é peça do acelerador e dos drones."
+				"O Big Solar Panel é uma estrutura de 3×3 que abre de dia. Ele rende de 32 a 224 por tick, conforme os núcleos."
+				"O painel precisa de céu limpo. Não espere que substitua um reator; ele cobre a base enquanto você viaja."
+			]
+			icon: { id: "oritech:superconductor" }
+			id: "7DBE18FDE01B9114"
+			optional: true
+			rewards: [
+				{
+					id: "39FA8DAB06A162F8"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "639437982C173A50"
+					item: { count: 32, id: "minecraft:glass" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Energia do fim do Oritech"
+			tasks: [
+				{
+					id: "5B64257FD710C266"
+					item: { count: 1, id: "oritech:superconductor" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "5B31F72C5F98BBD1"
+					item: { count: 1, id: "oritech:big_solar_panel_block" }
+					type: "item"
+				}
+			]
+			title: "Supercondutor e Painel Grande"
+			x: 4.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["7416E802B129C548"]
+			description: [
+				"Cada Drone Port tem um drone que leva itens até outra porta. Use o Target Designator para marcar o destino e instalar na origem."
+				"As portas precisam estar a pelo menos 50 blocos uma da outra. Um acessório de fluido permite levar líquido."
+				"É caro: supercondutor, motores de computação e chip. Entre dois prédios, um tubo é melhor. Entre duas ilhas, o drone ganha."
+			]
+			icon: { id: "oritech:drone_port_block" }
+			id: "2D3230037062F6D8"
+			optional: true
+			rewards: [
+				{
+					id: "281F9DF1BE6A59C7"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "351E967CA28904F8"
+					item: { count: 4, id: "minecraft:chest" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Duas portas e um designador"
+			tasks: [
+				{
+					id: "5142E6FEB5A697BC"
+					item: { count: 1, id: "oritech:drone_port_block" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "52D3642125FAD78E"
+					item: { count: 1, id: "oritech:target_designator" }
+					type: "item"
+				}
+			]
+			title: "Entrega por Drones"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"4FDFCDBEB6D038A0"
+				"3818197BCED53192"
+			]
+			description: [
+				"O Augmentation Center pesquisa melhorias para o seu corpo: vida, corrida, alcance, respiração. Ele aceita até três estações, e cada uma pesquisa um item por vez."
+				"Todo pedaço pede núcleos: três por estação. Pesquisar e instalar têm custos separados, e o que você instala não volta."
+				"Segure G para ligar e desligar um efeito. Se quebrar o centro, a pesquisa que ainda não foi aplicada se perde."
+			]
+			icon: { id: "oritech:augment_application_block" }
+			id: "1CA447BF45E80C5B"
+			optional: true
+			rewards: [
+				{
+					id: "151AE6609E4A7FC2"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "1589F6F5386CD73D"
+					item: { count: 2, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Centro de aumento"
+			tasks: [
+				{
+					id: "36E6CE00B5FD2033"
+					item: { count: 1, id: "oritech:augment_application_block" }
+					type: "item"
+				}
+				{
+					id: "45679327597CDC5F"
+					item: { count: 1, id: "oritech:simple_augment_station" }
+					type: "item"
+				}
+			]
+			title: "Corpo Melhorado"
+			x: 4.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["7416E802B129C548"]
+			description: [
+				"O Stabilized Enchanter deixa você escolher o encantamento. Ele gasta energia e almas de catalisadores a até 16 blocos."
+				"O catalisador recolhe almas de quem morre perto e guarda 50. Com energia ele guarda mais; se a energia cai com ele cheio, explode em três segundos."
+				"Um nível alto pede mais catalisadores. Construa longe do estoque e mantenha uma bateria só para eles."
+			]
+			icon: { id: "oritech:enchanter_block" }
+			id: "3DC1A63D42B368B0"
+			optional: true
+			rewards: [
+				{
+					id: "22D88DB7EE319493"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "316C0785FF86BECD"
+					item: { count: 32, id: "minecraft:lapis_lazuli" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escolha o encantamento"
+			tasks: [
+				{
+					id: "4B6E1B20FDD9987A"
+					item: { count: 1, id: "oritech:enchanter_block" }
+					type: "item"
+				}
+				{
+					id: "157D17AF6DE2562A"
+					item: { count: 1, id: "oritech:enchantment_catalyst_block" }
+					type: "item"
+				}
+			]
+			title: "Encantar com Almas"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7416E802B129C548"]
+			description: [
+				"O extrator trabalha em cima de um nó de recurso, aquele marcado pelas pedras da superfície. O nó não se esgota e entrega o minério do seu tipo."
+				"Ele pede Heisenberg Compensator, Duratium e um cristal sobrecarregado, então chega junto com a Era IX."
+				"Escolha bem o primeiro: platina e diamante valem mais a viagem que ferro. Leve energia, porque o lugar costuma ser fundo e isolado."
+			]
+			icon: { id: "oritech:deep_drill_block" }
+			id: "397A1918F562997D"
+			optional: true
+			rewards: [
+				{
+					id: "4ACDF6C8AFB2E78C"
+					xp: 160
+					type: "xp"
+				}
+				{
+					id: "21B386A3581A6C53"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Minério que não acaba"
+			tasks: [
+				{
+					id: "74727868991B4BD7"
+					item: { count: 1, id: "oritech:deep_drill_block" }
+					type: "item"
+				}
+			]
+			title: "Extrator de Nó"
+			x: 6.0d
+			y: 7.5d
+		}
+	]
+	subtitle: ["Materiais, pórticos, ferramentas, computação e energia"]
+	title: "Oritech: do níquel aos drones"
+}

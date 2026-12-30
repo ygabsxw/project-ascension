@@ -5,13 +5,14 @@
 	group: "113CF6BCDD285672"
 	icon: { id: "productivemetalworks:black_foundry_controller" }
 	id: "21A0C8B20A0A8B6E"
-	order_index: 8
+	order_index: 16
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: montar uma fundição básica com Foundry Controller (productivemetalworks:black_foundry_controller ou qualquer cor), Foundry Tap (productivemetalworks:foundry_tap) e Casting Table."
-				"Por quê usar: excelente alternativa visual e eficiente para criar ligas e fundir minérios em paralelo ao Create, Mekanism e IE!"
+				"A fundição é uma caixa de tijolos refratários com o controlador na parede e o combustível em um tanque. As bobinas de aquecimento ficam na base."
+				"Minério bruto derretido rende o dobro. Metais líquidos dentro da mesma caixa podem se misturar em uma liga, então derreta um por vez quando não quiser isso."
+				"O Foundry Tap despeja na mesa ou na bacia. Um molde na mesa decide a forma; molde errado gasta metal na peça errada. Confira antes de abrir."
 			]
 			id: "2D386DE1687169F5"
 			rewards: [
@@ -22,7 +23,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Derreta minérios, faça ligas e molhe peças em moldes"
+			subtitle: "Metal líquido, molde e liga"
 			tasks: [
 				{
 					id: "79FB4057500FC1AC"
@@ -40,14 +41,15 @@
 					type: "item"
 				}
 			]
-			title: "Productive Metalworks · Fundição Multibloco"
+			title: "Fundição do Productive Metalworks"
 			x: 0.0d
 			y: -2.0d
 		}
 		{
 			description: [
-				"Objetivo: conhecer as turbinas multibloco do Advanced Generators Reforged — Gas Turbine (advgenerators:fuel_turbine_controller) ou Steam Turbine (advgenerators:steam_turbine_controller)."
-				"Dica: escale a potência adicionando blocos Turbine Tier 1–5 conforme sua produção de combustível/vapor crescer!"
+				"O controlador é o centro. Em volta entram turbinas, entradas de fluido, saída de energia e capacitores. A tela mostra o que cada peça acrescenta."
+				"A turbina a combustível queima líquidos refinados; a turbina a vapor usa o vapor de caldeiras e reatores. Decida pelo que você já produz."
+				"Suba o nível das turbinas aos poucos. Uma turbina grande com pouco combustível só liga e desliga."
 			]
 			id: "1EAF3BF705751ABA"
 			optional: true
@@ -59,7 +61,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Geração industrial com combustíveis líquidos, vapor e Syngas"
+			subtitle: "Turbinas que crescem com você"
 			tasks: [
 				{
 					id: "2D1713E057EBA7A0"
@@ -72,14 +74,15 @@
 					type: "item"
 				}
 			]
-			title: "Advanced Generators Reforged · Turbinas Modulares"
+			title: "Advanced Generators"
 			x: 2.5d
 			y: -2.0d
 		}
 		{
 			description: [
-				"Objetivo: iniciar o Just Dire Things com Primogel Goo (justdirethings:gooblock_tier1) para transformar ferro em Ferricore Ingot (justdirethings:ferricore_ingot)."
-				"Equilíbrio: as máquinas têm velocidade mínima ajustada em 4 ticks para preservar o TPS. Celestigem libera na Era V; Eclipse Alloy e Time Wand liberam na Era VIII."
+				"A gosma transforma o bloco encostado. Com a primeira, um bloco de ferro vira Ferricore depois de algum tempo. A gosma para e precisa ser alimentada de novo."
+				"Ferricore faz ferramentas que ganham habilidades. Blazegold, Celestigem e Eclipse Alloy vêm em seguida; Celestigem chega na Era V e Eclipse na VIII."
+				"As máquinas do mod trabalham no mínimo a cada 4 ticks no pack. Elas clicam, quebram e colocam blocos, e isso cobre muitas automações pequenas."
 			]
 			id: "6732EFA20CCEB52B"
 			rewards: [
@@ -90,7 +93,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ferricore → Blazegold → Celestigem (Era V) → Eclipse Alloy (Era VIII)"
+			subtitle: "Gosma que evolui metal"
 			tasks: [
 				{
 					id: "50C02FF49AD51044"
@@ -104,14 +107,15 @@
 					type: "item"
 				}
 			]
-			title: "Just Dire Things · Goo, Ligas & Automação"
+			title: "Just Dire Things"
 			x: 5.0d
 			y: -2.0d
 		}
 		{
 			description: [
-				"Objetivo: experimentar as novas máquinas do Mekanism: More Machine (mekmm:recycler, mekmm:planting_station, mekmm:ambient_gas_collector)."
-				"Bônus: o More Mekanism Processing estende automaticamente as cadeias de processamento do Mekanism para minérios de outros mods (como alumínio e outros metais compatíveis)."
+				"O Recycler destrói blocos comuns e às vezes devolve sucata: terra e pedra em cerca de 17% das vezes. A sucata vai para caixas e receitas do mesmo mod."
+				"A Planting Station cultiva dentro da máquina com uma solução nutritiva. Uma semente de trigo rende cinco trigos e quase sempre devolve a semente."
+				"Ela pede circuitos Elite, então fica para o meio do jogo. Antes disso, uma fazenda do Create ou a colheita comum resolvem mais barato."
 			]
 			id: "3D389AF872C02D16"
 			optional: true
@@ -123,7 +127,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Reciclador, Estação de Plantio, Coletor Ambiente e mais minérios"
+			subtitle: "Mekanism: More Machine"
 			tasks: [
 				{
 					id: "37D9A277F12574DF"
@@ -136,18 +140,15 @@
 					type: "item"
 				}
 			]
-			title: "Mekanism: More Machine & More Mekanism Processing"
+			title: "Reciclador e Plantio"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: levar sua rede AE2 ao nível de megafábrica com os novos addons:"
-				"- Applied Mekanistics (appmek:chemical_storage_cell_4k): armazena gases e químicos do Mekanism direto no ME Drive!"
-				"- AE2 Wireless Terminals (ae2wtlib:wireless_universal_terminal): junta Crafting/Pattern/Access em 1 terminal."
-				"- ME Requester (merequester:requester): mantém estoque automático de peças via autocrafting."
-				"- AE2 Network Analyser (ae2netanalyser:network_analyser) e AE2 Import Export Card (ae2importexportcard:import_card)."
-				"- MEGA Cells (megacells:item_storage_cell_1m) e AE2 Things (ae2things:disk_drive_1k) para armazenamento massivo (256M na Era VIII)."
+				"A célula de químicos do Applied Mekanistics guarda gases do Mekanism no mesmo ME Drive. O terminal passa a mostrar oxigênio ao lado de pedra."
+				"O ME Requester mantém um estoque: você diz “64 circuitos” e ele pede de novo quando baixa. É o que faz a fábrica parecer viva."
+				"O Network Analyser pinta os canais no mundo e mostra onde falta. Células MEGA guardam muito mais; a maior delas chega na Era VIII."
 			]
 			id: "11A190BF395E9728"
 			rewards: [
@@ -158,7 +159,7 @@
 				}
 			]
 			shape: "gear"
-			subtitle: "Applied Mekanistics, ae2wtlib, ME Requester, Import/Export Card e Analyser"
+			subtitle: "Gases, estoque mínimo e diagnóstico"
 			tasks: [
 				{
 					id: "6655D165DC01EBBA"
@@ -176,16 +177,15 @@
 					type: "item"
 				}
 			]
-			title: "AE2 Expandido · Químicos, Wireless, Requester & MEGA"
+			title: "AE2 com Acessórios"
 			x: 2.5d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: equipar seu Refined Storage 2 com o mesmo nível de conforto do AE2:"
-				"- Universal Grid (universalgrid:wireless_universal_grid): grade sem fio compatível com slot Curios."
-				"- Cable Tiers (cabletiers:black_elite_exporter): exportadores, importadores e autocrafters ultrarrápidos."
-				"- Refined Types (refinedtypes:64k_energy_storage_disk): armazenamento digital de energia e almas."
+				"A grade universal reúne várias telas em um item sem fio. Ela cabe no espaço de acessório e abre a rede de longe."
+				"Cable Tiers traz exportadores e importadores mais rápidos, em níveis. Troque só o que tem fila; o gasto de energia sobe junto."
+				"Refined Types guarda energia dentro da rede, em disco. Ajuda quem quer uma reserva única em vez de baterias espalhadas."
 			]
 			id: "7038B1DB6494D442"
 			optional: true
@@ -197,7 +197,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Universal Grid, Cable Tiers, Refined Types, Curios e JEI Integration"
+			subtitle: "Alcance e velocidade"
 			tasks: [
 				{
 					id: "200C09F3EA0F2C7C"
@@ -210,14 +210,15 @@
 					type: "item"
 				}
 			]
-			title: "Refined Storage 2 Expandido · Paridade com AE2"
+			title: "Refined Storage com Acessórios"
 			x: 5.0d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: conhecer a QuarryPlus (quarryplus:quarry — Era V, adv_quarry na Era VI) e o Soul Laser Base / Soul Surge do Industrial Foregoing: Souls (industrialforegoingsouls:soul_laser_base — Era VI)."
-				"Equilíbrio: o Soul Surge está calibrado para +2 ticks extras, acelerando máquinas sem comprometer o TPS do servidor!"
+				"Três marcadores desenham a área e a quarry escava tudo dentro dela. Ela chega na Era V e aceita encantamentos: Eficiência, Fortuna ou Toque de Seda."
+				"Ligue a saída a um estoque com lixeira para pedra. Quem esquece isso acorda com a máquina parada e um baú de pedregulho."
+				"O Soul Laser, na Era VI, tira almas do Warden e alimenta o Soul Surge, que acelera a máquina encostada. No pack a aceleração é moderada para não travar o servidor."
 			]
 			id: "1DCDAB24C4381D67"
 			optional: true
@@ -229,7 +230,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Mineração pesada (Era V/VI) e aceleração por almas (Era VI)"
+			subtitle: "QuarryPlus e Soul Laser"
 			tasks: [
 				{
 					id: "747E7EE463F68578"
@@ -238,19 +239,19 @@
 				}
 				{
 					id: "747D95C0710F8404"
-					item: { count: 1, id: "industrialforegoingsouls:soul_laser_base" }
+					item: { count: 1, id: "industrialforegoingsouls:soul_surge" }
 					type: "item"
 				}
 			]
-			title: "QuarryPlus & Industrial Foregoing: Souls"
+			title: "Mineração Pesada"
 			x: 0.0d
 			y: 2.0d
 		}
 		{
 			description: [
-				"Objetivo: conhecer duas plataformas multibloco de alta escala:"
-				"- Modular Bees (modularbees:modular_beehive_core + modular_centrifuge_core): substitui dezenas de colmeias por um único multibloco otimizado para TPS!"
-				"- Modular Machinery Reborn (modular_machinery_reborn:controller + blueprint): estrutura base para multiblocos industriais e expansões de endgame."
+				"A colmeia modular reúne várias colmeias em uma estrutura, e a centrífuga modular processa os favos. Compensa depois que você já tem abelhas boas."
+				"Modular Machinery Reborn é uma base para máquinas criadas sob medida. O pack não define nenhuma máquina dele por enquanto; as carcaças servem como parede de fábrica."
+				"Uma colmeia avançada comum atende bem até a metade da campanha."
 			]
 			id: "313283FA9C5792A4"
 			optional: true
@@ -262,20 +263,21 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Colmeias multibloco e máquinas customizáveis para megafábricas"
+			subtitle: "Estruturas grandes e opcionais"
 			tasks: [
 				{
 					id: "5A55D88592638774"
-					item: { count: 1, id: "modularbees:modular_beehive_core" }
+					item: { count: 1, id: "modularbees:modular_centrifuge_core" }
 					type: "item"
 				}
 				{
 					id: "16891E9003519328"
-					item: { count: 1, id: "modular_machinery_reborn:controller" }
+					item: { count: 1, id: "modular_machinery_reborn:casing_plain" }
+					count: 4L
 					type: "item"
 				}
 			]
-			title: "Modular Bees & Modular Machinery Reborn"
+			title: "Colmeia Modular e Paredes Industriais"
 			x: 2.5d
 			y: 2.0d
 		}

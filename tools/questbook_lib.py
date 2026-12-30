@@ -47,6 +47,24 @@ def make_item_task(key: str, item: str, count: int = 1, title: str | None = None
     return t
 
 
+def make_component_task(key: str, item: str, components: str, title: str) -> dict:
+    """Item task that also compares the listed data components (FTB "fuzzy" match).
+
+    ``components`` is raw SNBT. FTB Quests 2101.1.42 compares every component of the
+    filter stack with the carried stack, so list only the components that identify it.
+    """
+    return {"id": fid(f"t.{key}"), "type": "item", "item": item, "count": 1,
+            "components": components, "title": title}
+
+
+def make_simple_task(key: str, ttype: str, value: str, title: str | None = None, amount: int = 1) -> dict:
+    """biome / advancement / fluid / forge_energy / stat tasks (native FTB types)."""
+    t = {"id": fid(f"t.{key}"), "type": ttype, "value": value, "amount": amount}
+    if title:
+        t["title"] = title
+    return t
+
+
 def make_checkmark_task(key: str, title: str) -> dict:
     return {"id": fid(f"t.{key}"), "type": "checkmark", "title": title}
 
@@ -104,7 +122,7 @@ def make_stage_rewards(key: str, stage: str) -> list[dict]:
         {
             "id": fid(f"r.{key}.stage.chapters"),
             "type": "command",
-            "command": f"/chapters add @p {stage}",
+            "command": f"/chapters add @s {stage}",
             "auto": "invisible",
         },
     ]
@@ -163,7 +181,11 @@ def render_task(t: dict) -> str:
     lines.append(f'\t\t\t\t\tid: "{t["id"]}"')
     ttype = t["type"]
     if ttype == "item":
-        lines.append("\t\t\t\t\titem: { count: 1, id: " + snbt_str(t["item"]) + " }")
+        if t.get("components"):
+            lines.append(f'\t\t\t\t\titem: {{ components: {t["components"]}, count: 1, id: {snbt_str(t["item"])} }}')
+            lines.append('\t\t\t\t\tmatch_components: "fuzzy"')
+        else:
+            lines.append("\t\t\t\t\titem: { count: 1, id: " + snbt_str(t["item"]) + " }")
         if t.get("count", 1) > 1:
             lines.append(f'\t\t\t\t\tcount: {int(t["count"])}L')
     elif ttype == "dimension":
@@ -178,9 +200,18 @@ def render_task(t: dict) -> str:
         lines.append("\t\t\t\t\tteam_stage: true")
     elif ttype == "checkmark":
         pass
+    elif ttype == "biome":
+        lines.append(f'\t\t\t\t\tbiome: {snbt_str(t["value"])}')
+    elif ttype == "advancement":
+        lines.append(f'\t\t\t\t\tadvancement: {snbt_str(t["value"])}')
+        lines.append('\t\t\t\t\tcriterion: ""')
+    elif ttype == "fluid":
+        lines.append(f'\t\t\t\t\tfluid: {{ amount: {int(t["amount"])}, id: {snbt_str(t["value"])} }}')
     else:
         raise ValueError(f"Unsupported task type: {ttype}")
 
+    if t.get("optional"):
+        lines.append("\t\t\t\t\toptional_task: true")
     if t.get("title"):
         lines.append(f'\t\t\t\t\ttitle: {snbt_str(t["title"])}')
     lines.append(f'\t\t\t\t\ttype: "{ttype}"')
@@ -199,7 +230,7 @@ def render_reward(r: dict) -> str:
         lines.append("\t\t\t\t\tteam_reward: true")
     elif rtype == "command":
         lines.append(f'\t\t\t\t\tcommand: {snbt_str(r["command"])}')
-        lines.append("\t\t\t\t\televate_perms: true")
+        lines.append("\t\t\t\t\tpermission_level: 2")
         lines.append("\t\t\t\t\tsilent: true")
         lines.append("\t\t\t\t\tteam_reward: true")
     elif rtype == "item":
@@ -246,11 +277,16 @@ def render_chapter(ch: dict, group_id: str, order_index: int) -> str:
                 lines.append("\t\t\t]")
         if q.get("min_required_dependencies", 0) > 0:
             lines.append(f'\t\t\tmin_required_dependencies: {int(q["min_required_dependencies"])}')
+        if q.get("any_dep"):
+            lines.append('\t\t\tdependency_requirement: "one_completed"')
         if q.get("desc"):
             lines.append("\t\t\tdescription: [")
             for p in q["desc"]:
                 lines.append(f"\t\t\t\t{snbt_str(p)}")
             lines.append("\t\t\t]")
+        for flag in ("hide_text_until_complete", "hide_until_deps_complete", "hide_details_until_startable"):
+            if q.get(flag):
+                lines.append(f"\t\t\t{flag}: true")
         if q.get("icon"):
             lines.append("\t\t\ticon: { id: " + snbt_str(q["icon"]) + " }")
         lines.append(f'\t\t\tid: "{q["id"]}"')
@@ -286,6 +322,7 @@ def render_chapter(ch: dict, group_id: str, order_index: int) -> str:
 
     return (
         "{\n"
+        + ("\talways_invisible: true\n" if ch.get("always_invisible") else "") +
         "\tdefault_hide_dependency_lines: false\n"
         '\tdefault_quest_shape: "circle"\n'
         f'\tfilename: "{ch["filename"]}"\n'

@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "endgame_draconic_avaritia_guia"
-	group: "113CF6BCDD285672"
+	group: "2E09145D8032F66F"
 	icon: { id: "draconicevolution:chaotic_core" }
 	id: "3C72D2624F498399"
-	order_index: 18
+	order_index: 3
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Rota Final Era IX–X] Objetivo: forjar o Núcleo da Ascensão (ascension:ascension_core) e opcionalmente dominar os equipamentos supremos."
-				"Rota A: Chaos Guardian (Draconic Evolution). Rota B: Extreme Crafting Table + Infinity Catalyst (Re:Avaritia)."
-				"Bônus: o Núcleo da Ascensão é REUTILIZÁVEL nas receitas de Infinity Ingots!"
+				"O Núcleo da Ascensão tem duas receitas. Pela rota Draconic, você enfrenta o Chaos Guardian e usa um núcleo caótico. Pela rota Avaritia, você monta a bancada extrema e usa nêutrons e um catalisador do infinito."
+				"As duas pedem também liga pressurizada, uma matriz cósmica e um farol orbital. Reserve esse farol: ele é gasto, e o da sua estação não deveria ser o único."
+				"O núcleo não se gasta ao fazer Infinity Ingots. Uma rota basta. A outra vira projeto para depois."
 			]
 			icon: { id: "ascension:ascension_core" }
 			id: "74F20008CB108EF8"
@@ -26,24 +26,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Escolha Draconic ou Re:Avaritia!"
+			subtitle: "Combate ou bancada"
 			tasks: [
 				{
 					id: "1D53F76369B0B53F"
-					title: "[Checklist manual] Entendi as duas rotas finais e guardei um segundo Farol Orbital."
+					title: "Escolhi minha rota final e guardei um farol orbital extra."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: As Duas Rotas para o Núcleo da Ascensão"
+			title: "Guia: As Duas Rotas do Núcleo da Ascensão"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["74F20008CB108EF8"]
 			description: [
-				"Como montar: Crafting Core no centro + até 8 Crafting Injectors alinhados a pelo menos 1 bloco de distância nas laterais, TODOS recebendo FE!"
-				"Tiers: Basic → Wyvern → Awakened → Chaotic Injector (o tier precisa igualar ou superar a receita!)."
-				"Verificação: clique direito no Core para conferir a receita detectada e pressione 'Start'!"
+				"O Crafting Core fica no centro e segura o item principal. Os injetores ficam em volta, virados para ele, com um item cada. Todos recebem energia, e a fusão só começa quando há carga para a receita."
+				"Deixe pelo menos um bloco de ar entre o núcleo e cada injetor. Perto demais, a tela avisa. O nível do injetor precisa ser igual ou maior que o da receita."
+				"Quem dá o minério é o End, onde ele é bem mais comum. No mundo normal ele só aparece perto da rocha-mãe."
 			]
 			icon: { id: "draconicevolution:crafting_core" }
 			id: "37B539DBE6254317"
@@ -56,7 +56,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "A montagem de núcleos mais icônica"
+			subtitle: "Um núcleo no meio, injetores em volta"
 			tasks: [
 				{
 					id: "5265ABCFE88BAD3B"
@@ -76,18 +76,18 @@
 					type: "item"
 				}
 			]
-			title: "Draconic · Fusion Crafting (8 Injetores)"
-			x: 2.4d
+			title: "Draconic · A primeira fusão"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["37B539DBE6254317"]
 			description: [
-				"Como montar: construa Energy Core + Energy Core Stabilizers alinhados (use o holograma 'Show Guide'!) + Energy Pylons para entrada/saída."
-				"Dica: ideal para acumular a energia necessária para fusões Awakened/Chaotic e Reator Draconic!"
-				"Erro comum: desalinhamento dos Stabilizers em 1 bloco — siga sempre a guia visual!"
+				"O núcleo cresce por níveis, e cada nível pede uma casca maior de blocos. Na tela dele há um botão que mostra o desenho no mundo. Outro monta sozinho com o que você tiver no inventário."
+				"Os estabilizadores ficam alinhados ao centro, um em cada lado, à mesma distância. Os pilares de energia são a porta: um para entrar, outro para sair."
+				"Comece no nível menor. Uma fusão grande gasta dezenas de milhões, e é para ela que essa reserva existe."
 			]
-			icon: { id: "draconicevolution:energy_core" }
+			icon: { id: "draconicevolution:particle_generator" }
 			id: "1199CADC220F1FF9"
 			optional: true
 			rewards: [
@@ -98,17 +98,17 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Trilhões de FE em uma esfera!"
+			subtitle: "Uma bateria do tamanho de uma casa"
 			tasks: [
 				{
 					id: "3F7021D2D81951B7"
-					item: { count: 1, id: "draconicevolution:energy_core" }
+					item: { count: 1, id: "draconicevolution:particle_generator" }
 					type: "item"
 				}
 				{
 					id: "13FCEDA8F68AFFA3"
 					item: { count: 1, id: "draconicevolution:energy_core_stabilizer" }
-					count: 2L
+					count: 4L
 					type: "item"
 				}
 				{
@@ -117,16 +117,16 @@
 					type: "item"
 				}
 			]
-			title: "Draconic · Energy Core Multibloco"
-			x: 4.8d
-			y: 0.0d
+			title: "Draconic · Núcleo de energia"
+			x: 4.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["1199CADC220F1FF9"]
+			dependencies: ["6AFC91753A75248E"]
 			description: [
-				"Regra crítica: construa LONGE da base principal (ou em dimensão separada protegida) com Flux Gates + controle redstone/computador CC: Tweaked!"
-				"Como funciona: equilibre energia injetada (campo de contenção) vs energia extraída. Se a contenção cair a 0%, o reator EXPLODE em escala nuclear!"
-				"Dica: 100% opcional — só ligue depois de testar seu script de segurança."
+				"O reator depende de um campo de contenção, que você alimenta com energia. O que sobra é seu. Se o campo chega a zero, tudo em volta desaparece. Construa longe da base e fora de áreas de amigos."
+				"As peças usam fragmentos e núcleos caóticos. Ou seja, ele vem depois do Chaos Guardian. Use um Flux Gate na entrada do campo e outro na saída, para controlar cada fluxo em separado."
+				"A parada automática só age com a temperatura abaixo de 2.500 °C e a saturação em 99%. Teste seu programa de segurança com pouco combustível."
 			]
 			icon: { id: "draconicevolution:reactor_core" }
 			id: "6F638E3CBDD8AB2E"
@@ -139,7 +139,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Energia colossal com risco real!"
+			subtitle: "Muita energia, com explosão no final"
 			tasks: [
 				{
 					id: "4C693323160B4C3E"
@@ -158,18 +158,18 @@
 					type: "item"
 				}
 			]
-			title: "Draconic · Reator Draconic (Cuidado!)"
-			x: 7.2d
-			y: 0.0d
+			title: "Draconic · Reator"
+			x: 0.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["6F638E3CBDD8AB2E"]
+			dependencies: ["37B539DBE6254317"]
 			description: [
-				"Como evoluir: equipe Wyvern → Draconic → Chaotic Chestpiece e preencha a grade de módulos (escudo, voo, energia, velocidade!)."
-				"Chaos Guardian: fica a cada 10.000 blocos no End (X/Z múltiplos de 10000). Quebre os cristais com cuidado e traga muita energia no escudo!"
-				"Recompensa: Chaos Shards → Chaotic Core → Rota A do Núcleo da Ascensão!"
+				"O Ender Dragon deixa um coração. Com ele, quatro blocos de draconium e seis núcleos, a fusão entrega quatro blocos despertos por 50 milhões de energia. Essa leva dá para as primeiras peças."
+				"O núcleo desperto usa uma estrela do Nether, quatro núcleos Wyvern e lingotes despertos. Ele é a base dos injetores do próximo nível e do equipamento com que se enfrenta o Guardian."
+				"Você pode invocar o dragão de novo com quatro cristais do End. Faça isso sempre que precisar de outra leva."
 			]
-			icon: { id: "draconicevolution:wyvern_core" }
+			icon: { id: "draconicevolution:dragon_heart" }
 			id: "75A40F7837DF9649"
 			optional: true
 			rewards: [
@@ -180,11 +180,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Preparo para o Chaos Guardian"
+			subtitle: "Do Wyvern ao Awakened"
 			tasks: [
 				{
 					id: "32B916504DBFCF8D"
-					item: { count: 1, id: "draconicevolution:wyvern_core" }
+					item: { count: 1, id: "draconicevolution:dragon_heart" }
 					type: "item"
 				}
 				{
@@ -193,18 +193,18 @@
 					type: "item"
 				}
 			]
-			title: "Draconic · Wyvern, Draconic & Chaotic Gear"
-			x: 7.2d
-			y: 1.9d
+			title: "Draconic · O coração do dragão"
+			x: 4.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["75A40F7837DF9649"]
+			dependencies: ["4580E35AE0251784"]
 			description: [
-				"Como funciona: coloque Neutron Collectors alimentados passivamente — evoluindo para Dense/Denser/Densest para velocidade máxima!"
-				"Fluxo: Neutron Pile → Neutron Nugget → Neutron Ingot (usado na Extreme Crafting Table e Infinity Catalyst)."
-				"Dica: use aceleradores permitidos ou vários coletores em paralelo."
+				"O coletor junta nêutrons do nada, sem energia, um montinho por vez. Nove montinhos fazem uma pepita e nove pepitas um lingote. É lento de propósito, então o segredo é ter vários e começar cedo."
+				"O coletor denso reúne coletores comuns e trabalha mais rápido. Acima dele há mais dois níveis. A receita ocupa a bancada extrema."
+				"O pack oferece um atalho: quatro lingotes de nêutron com draconium, calorita e só dois montinhos. Compare no JEI antes de esperar."
 			]
-			icon: { id: "avaritia:neutron_collector" }
+			icon: { id: "avaritia:neutron_pile" }
 			id: "135C3CAEB4B69C8D"
 			optional: true
 			rewards: [
@@ -215,29 +215,30 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Automação de Neutronium"
+			subtitle: "Nêutrons em paralelo"
 			tasks: [
 				{
 					id: "550C055D7ECDC8ED"
-					item: { count: 1, id: "avaritia:neutron_collector" }
+					item: { count: 1, id: "avaritia:neutron_pile" }
+					count: 9L
 					type: "item"
 				}
 				{
 					id: "2B6A64AA38A0BD6E"
-					item: { count: 1, id: "avaritia:neutron_ingot" }
+					item: { count: 1, id: "avaritia:dense_neutron_collector" }
 					type: "item"
 				}
 			]
-			title: "Re:Avaritia · Neutron Collector & Ingots"
-			x: 4.8d
-			y: 1.9d
+			title: "Re:Avaritia · Coletor denso"
+			x: 4.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["135C3CAEB4B69C8D"]
+			dependencies: ["74F20008CB108EF8"]
 			description: [
-				"Como montar: Compressed → Double Compressed → Extreme Crafting Table!"
-				"Uso: receitas épicas 9×9 incluindo Infinity Catalyst, ferramentas Infinity e Rota B do Núcleo da Ascensão."
-				"Dica: use JEI '+' para visualizar onde cada ingrediente entra na grade 9×9!"
+				"O jeito original sobe por bancadas: a comprimida dupla vira a de sculk, depois a do Nether, a do End e, por fim, a extrema. A última pede ovo de dragão, farol e muita matriz de cristal."
+				"O pack tem um atalho na bancada comum: quatro lingotes de matriz de cristal, um fabricador mecânico, duas bancadas, um núcleo quântico e um mecanismo de precisão."
+				"Na bancada extrema, use o botão de mais do JEI. Ele põe cada ingrediente no lugar, e você não precisa copiar o desenho."
 			]
 			icon: { id: "avaritia:double_compressed_crafting_table" }
 			id: "4580E35AE0251784"
@@ -250,7 +251,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Grade lendária do endgame"
+			subtitle: "81 espaços e dois jeitos de chegar"
 			tasks: [
 				{
 					id: "6BC7B81440C0F9AB"
@@ -263,16 +264,20 @@
 					type: "item"
 				}
 			]
-			title: "Re:Avaritia · Extreme Crafting Table (9×9)"
-			x: 2.4d
-			y: 1.9d
+			title: "Re:Avaritia · Bancada extrema"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["4580E35AE0251784"]
+			dependencies: [
+				"75A40F7837DF9649"
+				"4580E35AE0251784"
+			]
+			min_required_dependencies: 1
 			description: [
-				"Objetivo opcional: forjar Infinity Catalyst, Infinity Ingots (reutilizando seu Núcleo da Ascensão!) e armadura/ferramentas Infinity."
-				"Lembrete: você não precisa completar TODAS as armaduras nem todas as farms — aproveite a recompensa pelo seu império construído!"
-				"Parabéns por concluir o guia de endgame do Project Ascension!"
+				"Com o Núcleo da Ascensão pronto, a campanha está vencida. O que vem agora é escolha: equipamento caótico, armadura do infinito, um núcleo de energia gigante ou aquela cidade que ficou pela metade."
+				"Uma receita de Infinity rende oito lingotes e devolve o Núcleo. Não é preciso completar as duas rotas nem todas as armaduras."
+				"Escolha um projeto que os outros jogadores possam visitar. Ele dura mais que qualquer espada."
 			]
 			icon: { id: "avaritia:infinity_ingot" }
 			id: "7A6DB18746ACFA2B"
@@ -286,19 +291,19 @@
 			]
 			shape: "octagon"
 			size: 1.15d
-			subtitle: "Poder máximo para megaprojetos"
+			subtitle: "O que fazer com poder demais"
 			tasks: [
 				{
 					id: "138CEEFCFF6E9439"
-					title: "[Checklist manual] Celebrei minha rota final (Draconic ou Avaritia) e planejei meus megaprojetos finais!"
+					title: "Concluí uma rota final e escolhi meu próximo megaprojeto."
 					type: "checkmark"
 				}
 			]
-			title: "Infinity Catalyst & Infinity Gear"
-			x: 0.0d
-			y: 1.9d
+			title: "Depois do Núcleo"
+			x: 6.0d
+			y: 0.0d
 		}
 	]
-	subtitle: ["Fusion Crafting, Energy Core, Reator Draconic, Chaos Guardian, Extreme Crafting e Infinity"]
+	subtitle: ["Fusão, núcleo de energia, dragão do Caos e a bancada de 81 espaços"]
 	title: "Endgame · Draconic Evolution, Re:Avaritia & Ascensão"
 }

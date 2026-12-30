@@ -1,56 +1,120 @@
-"""Optional, independent structure visits. Stable ids even as the atlas grows."""
+"""Atlas: uma visita opcional e independente por ruína. IDs estáveis mesmo com novas ruínas."""
 from structures_p12 import P12_STRUCTURE_SPECS
 from .p11_common import make_track_chapter, step
 
-CLUES = {
-    "abandoned_modern_city":"Comece na praça. Procure tampas de manutenção nas avenidas e acessos sob os edifícios.",
-    "residential_suburb":"Procure sinais de evacuação nas garagens. Explore o andar superior antes de sair.",
-    "abandoned_hospital":"Faça o trajeto da triagem à farmácia. Marque a escada para conseguir voltar.",
-    "shopping_arcade":"Passe das vitrines para os fundos das lojas e procure os depósitos de mercadorias.",
-    "metro_station_ruin":"Siga as placas até os trilhos. A maleta está além das áreas públicas. Leve luz e respiração aquática.",
-    "medieval_hamlet":"O mercado é uma boa referência. Visite as casas de enxaimel e procure os aposentos no alto.",
-    "industrial_village":"Siga a tubulação dos tanques até a rua de serviço. Compare oficinas e alojamentos.",
-    "abandoned_nuclear_plant":"Explore primeiro o comando e depois a área de contenção. Há componentes reais incompletos de reator/turbina (Mekanism/Extreme Reactors) recuperáveis.",
-    "oil_refinery_complex":"Use os tubos como guia entre os tanques. Inspecione as passarelas antes de descer.",
-    "automotive_factory":"Acompanhe a linha de montagem e procure peças no setor de expedição.",
-    "deep_mining_shaft":"Leve blocos, luz e uma rota de subida. Investigue as galerias laterais e o laboratório.",
-    "hydroelectric_dam":"Siga o conduto da casa de força até a tomada de água. Cuidado com a queda.",
-    "abandoned_data_center":"Os corredores de servidores escondem racks AE2, Refined Storage, CC: Tweaked e Advanced Peripherals recuperáveis. Confira também o caminhão no pátio.",
-    "submerged_atlantis_district":"Use o edifício central como referência e percorra uma ala por mergulho.",
-    "cargo_shipwreck":"Investigue os porões e o passadiço. Reserve ar para sair pelo mesmo caminho.",
-    "research_vessel_wreck":"Localize a ponte e procure suprimentos no laboratório marinho.",
-    "crashed_submarine":"Inspecione o casco antes de entrar. Procure uma segunda saída para o mar.",
-    "coastal_lighthouse_drydock":"Use a luz do farol para orientar a volta. Explore a doca e a oficina.",
-    "genesis_island_complex":"Escolha uma estrada no centro de operações. Procure os rastros junto às cercas e as alas de pesquisa.",
-    "genesis_visitor_center":"Use o esqueleto em exposição como referência e procure a ala técnica com equipamentos genéticos Jurassic Reborn recuperáveis.",
-    "genesis_aviary_dome":"Circule a cobertura e depois suba até as áreas de observação. Evite cair entre os ninhos.",
-    "genesis_aquatic_lagoon":"Procure o guindaste da jaula e investigue a galeria de vidro ou as arquibancadas.",
-    "genesis_monorail_quarantine":"Compare as marcas de fuga na pista com o último trem. Ainda há bagagem a bordo.",
-    "genesis_predator_isles":"Chegue de barco pelo cais. Siga as pegadas e suba a torre para reconhecer o cercado rompido.",
-    "terrestrial_launch_center":"Investigue o comando e a torre de serviço. O foguete de exposição não decola.",
-    "lunar_mining_colony":"Na Lua, siga o guincho até a cava. O módulo de apoio pode guardar amostras.",
-    "venus_atmospheric_lab":"Em Vênus, verifique a proteção térmica e siga os tubos entre os coletores.",
-    "mercury_solar_observatory":"Em Mercúrio, procure o refletor parabólico e a sala de dados no prédio de apoio.",
-    "glacio_cryo_outpost":"Em Glacio, use o campo de gelo como referência. Investigue a enfermaria e a cúpula.",
-    "outer_planets_sanctuary":"Nas luas exteriores, como Europa e Titã, compare as ruínas com os registros do acampamento. Há equipamentos espaciais e relíquias mágicas recuperáveis.",
-    "orbital_derelict":"Em órbita, procure a passagem entre os painéis perto de Y 148. Tenha propulsão e retorno próprios.",
-    "mars_biosphere":"Em Marte, inspecione os canteiros da estufa. Procure sementes e alimentos junto às bancadas.",
+CITY = "Fica em planície ou campina."
+FOREST = "Fica em floresta, bosque de bétulas ou taiga."
+DRY = "Fica em planície, savana, deserto ou badlands."
+DEEP = "Fica em oceano profundo, frio ou morno."
+JUNGLE = "Fica em selva ou savana."
+
+# id: (título, subtítulo, o que procurar, dica + onde fica)
+ROUTES = {
+    "abandoned_modern_city": ("Cidade Moderna", "Ruas inteiras sem ninguém",
+        "Comece na praça. Procure tampas de manutenção nas avenidas e acessos sob os edifícios.",
+        "Suba em um prédio alto para planejar a rota antes de saquear. " + CITY),
+    "residential_suburb": ("Bairro Residencial", "Casas deixadas às pressas",
+        "As garagens mostram quem saiu primeiro. Explore o andar de cima antes de ir embora.",
+        "Cozinhas e quartos rendem móveis para a sua casa. " + CITY),
+    "abandoned_hospital": ("Hospital Regional", "Da triagem à farmácia",
+        "Siga o caminho de um paciente: entrada, triagem, enfermaria e farmácia.",
+        "Marque a escada na descida. Os corredores se parecem no escuro. " + CITY),
+    "shopping_arcade": ("Centro Comercial", "O melhor está atrás da vitrine",
+        "Passe das lojas para os corredores de serviço e procure os depósitos.",
+        "Leve espaço na mochila: decoração ocupa muito inventário. " + CITY),
+    "metro_station_ruin": ("Estação de Metrô", "Plataformas debaixo da rua",
+        "Siga as placas até os trilhos. A maleta está além das áreas públicas.",
+        "Parte da linha está alagada, então leve luz e ar. Os semáforos podem ser recolhidos. " + CITY),
+    "medieval_hamlet": ("Vila Medieval", "Muralha gasta, mercado vazio",
+        "O mercado é uma boa referência. Visite as casas de madeira e procure os aposentos no alto.",
+        "Os telhados e vigas são bons modelos para a sua própria vila. " + FOREST),
+    "industrial_village": ("Vila Operária", "Quem trabalhava na fábrica morava aqui",
+        "Siga a tubulação dos tanques até a rua de serviço. Compare oficinas e alojamentos.",
+        "Procure ferramentas nas oficinas e comida nos alojamentos. " + FOREST),
+    "abandoned_nuclear_plant": ("Usina Nuclear", "Contenção aberta e fria",
+        "Explore o comando antes da contenção. Reatores e turbinas estão incompletos e podem ser desmontados.",
+        "Nada ali solta radiação. Leve picareta e o Configurator do Mekanism. " + DRY),
+    "oil_refinery_complex": ("Refinaria", "Torres, tanques e muita tubulação",
+        "Use os tubos como guia entre os tanques. Olhe as passarelas por baixo antes de subir.",
+        "As máquinas do TFMG e do Diesel Generators servem para começar a sua linha de petróleo. " + DRY),
+    "automotive_factory": ("Fábrica de Automóveis", "A linha parou com um carro no meio",
+        "Ande no sentido da montagem, da chapa ao carro pronto, e termine na expedição.",
+        "A ordem das máquinas é uma aula de automação. Tire uma foto antes de desmontar. " + DRY),
+    "deep_mining_shaft": ("Mina Profunda", "Um poço, várias galerias",
+        "Desça o poço principal e escolha uma galeria por vez. O laboratório fica fora da rota de extração.",
+        "Leve blocos e escadas próprias para subir. Fica em morros altos, picos de pedra ou badlands."),
+    "hydroelectric_dam": ("Hidrelétrica", "A água ainda passa",
+        "Siga o conduto da casa de força até a tomada de água.",
+        "A queda é longa: use Slow Falling ou elytra. As turbinas são recuperáveis. Fica à beira de rio."),
+    "abandoned_data_center": ("Centro de Dados", "Fileiras de servidores mudos",
+        "Ande pelos corredores de gabinetes e confira o caminhão parado no pátio.",
+        "Há peças de AE2, Refined Storage e CC: Tweaked. Os discos estão vazios. " + DRY),
+    "submerged_atlantis_district": ("Atlântida", "Uma cidade que o mar engoliu",
+        "Use o edifício central como referência e percorra uma ala por mergulho.",
+        "Combine um ponto de encontro seco com o grupo. " + DEEP),
+    "cargo_shipwreck": ("Cargueiro Naufragado", "Porões ainda carregados",
+        "Entre pelo casco rompido e suba dos porões ao passadiço.",
+        "Guarde metade do ar para sair pelo mesmo caminho. " + DEEP),
+    "research_vessel_wreck": ("Navio de Pesquisa", "A última amostra não chegou ao porto",
+        "Localize a ponte primeiro. O laboratório fica abaixo dela.",
+        "Leve frascos e espaço para amostras. " + DEEP),
+    "crashed_submarine": ("Submarino Acidentado", "Casco partido na planície abissal",
+        "Dê a volta por fora antes de entrar e escolha uma segunda saída.",
+        "Sonar, lastro e hélice podem ir para o seu submarino. " + DEEP),
+    "coastal_lighthouse_drydock": ("Farol e Doca Seca", "A luz que ainda guia barcos",
+        "Suba o farol para ver a costa e depois explore a doca e a oficina.",
+        "Boa base para quem está começando com barcos. Fica em praia ou costa de pedra."),
+    "genesis_island_complex": ("Complexo Gênese", "Estradas, cercas e pegadas",
+        "Escolha uma estrada no centro de operações. Os rastros aparecem junto às cercas.",
+        "É a maior ruína do pack: divida as alas entre os amigos. " + JUNGLE),
+    "genesis_visitor_center": ("Centro de Visitantes", "O salão que recebia famílias",
+        "Use o esqueleto em exposição como referência e procure a ala técnica atrás dele.",
+        "Os equipamentos de genética podem ser levados inteiros. " + JUNGLE),
+    "genesis_aviary_dome": ("Viveiro", "Uma cúpula para quem voa",
+        "Circule por baixo da cobertura e depois suba às áreas de observação.",
+        "Cuidado com os vãos entre os ninhos. " + JUNGLE),
+    "genesis_aquatic_lagoon": ("Lagoa Aquática", "Arquibancada de frente para o vidro",
+        "Procure o guindaste da jaula e depois a galeria de vidro sob a água.",
+        "A lagoa mostra o tamanho de tanque que um réptil marinho pede. Fica em praia, selva ou pântano."),
+    "genesis_monorail_quarantine": ("Monotrilho e Quarentena", "O último trem não partiu",
+        "Compare as marcas na pista com os vagões. Ainda há bagagem a bordo.",
+        "Trilho e semáforo podem ser recolhidos. " + JUNGLE),
+    "genesis_predator_isles": ("Ilhas dos Predadores", "A cerca cedeu do lado de dentro",
+        "Chegue de barco pelo cais. Siga as pegadas e suba a torre para ver o cercado rompido.",
+        "Não há animais vivos, mas o desenho do recinto ensina o que falhou. Fica em oceano quente ou morno."),
+    "terrestrial_launch_center": ("Centro de Lançamento", "Contagem interrompida",
+        "Visite o comando e a torre de serviço. O foguete de exposição não decola.",
+        "Boa inspiração para a sua plataforma, com hangar e abastecimento. " + DRY),
+    "lunar_mining_colony": ("Colônia Lunar", "O guincho parou no meio da subida",
+        "Siga o guincho até a cava. O módulo de apoio pode guardar amostras.",
+        "Leve traje, oxigênio reserva e combustível de volta. Fica na Lua do Ad Astra."),
+    "venus_atmospheric_lab": ("Laboratório de Vênus", "Coletores que mediam a chuva ácida",
+        "Siga os tubos entre os coletores até a sala de análise.",
+        "O calor exige traje de netherite. Fica na superfície de Vênus."),
+    "mercury_solar_observatory": ("Observatório de Mercúrio", "O espelho aponta para o vazio",
+        "Procure o refletor parabólico e depois a sala de dados no prédio de apoio.",
+        "Há painéis e suporte de vida para recuperar. Vá com traje de netherite. Fica em Mercúrio."),
+    "glacio_cryo_outpost": ("Posto Criogênico", "Camas de gelo e uma enfermaria",
+        "Use o campo de gelo como referência. Investigue a enfermaria e a cúpula.",
+        "O ar de Glacio é respirável, então dá para explorar com calma."),
+    "outer_planets_sanctuary": ("Santuário Exterior", "Mais antigo que qualquer foguete",
+        "Compare as ruínas com os registros do acampamento montado ao lado.",
+        "Há tecnologia e relíquias mágicas no mesmo lugar. Fica em Europa, Titã ou Encélado."),
+    "orbital_derelict": ("Estação à Deriva", "Uma silhueta contra as estrelas",
+        "Procure a passagem entre os painéis, perto da altura 148.",
+        "Leve propulsão própria e blocos. Fica em órbita e nada no livro depende dela."),
+    "mars_biosphere": ("Biosfera Marciana", "Uma horta sob o vidro",
+        "Inspecione os canteiros da estufa. Procure sementes e alimentos junto às bancadas.",
+        "A estufa mostra como plantar fora da Terra: vidro, luz e ar. Fica em Marte."),
 }
 
 
 def expeditions():
-    routes = []
+    steps = []
     for spec in P12_STRUCTURE_SPECS:
         key = spec["id"]
-        sid = "ascension:"+key
-        title = spec["title"].split(" (")[0]
-        hint = "Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-        if spec["category"] == "mar":
-            hint += " Confira o oxigênio e a proteção para profundidade."
-        elif spec["category"] == "espaco" and key != "terrestrial_launch_center":
-            hint += " Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
-        routes.append(step("p12_"+key,title,sid,CLUES[key],hint,
-            "Biomas de referência — "+" ou ".join(spec["biomes"][:2])+". A visita é opcional.",
-            struct=(sid,"Visitar "+title),deps=[],xp=35))
-    return make_track_chapter("atlas_expedicoes","Atlas de expedições","Descobertas independentes em áreas novas",
-                              "minecraft:compass",routes,cols=6)
+        title, sub, clue, tip = ROUTES[key]
+        steps.append(step("p12_" + key, title, sub, clue, tip, "",
+                          struct=("ascension:" + key, "Visite: " + title), deps=[], xp=35))
+    return make_track_chapter("atlas_expedicoes", "Atlas de Expedições", "Cada ruína é uma viagem independente",
+                              "minecraft:compass", steps, cols=6)

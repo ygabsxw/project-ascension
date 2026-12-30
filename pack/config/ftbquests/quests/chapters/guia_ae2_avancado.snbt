@@ -1,0 +1,967 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_ae2_avancado"
+	group: "59C8B28EB9BEA3D6"
+	icon: { id: "ae2:singularity" }
+	id: "47BED29CDFA6A3EC"
+	order_index: 2
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["1DE02C7DC09B7D63"]
+			description: [
+				"Sua rede liga, guarda e mostra tudo num terminal. Daqui em diante, cada melhoria resolve um incômodo diferente. Não existe ordem certa."
+				"Falta matéria-prima? Vá ao jardim de certus. A tela pisca quando você guarda muita coisa? Reforce a energia. Um pedido trava os outros? Monte outra CPU. Vive longe da base? Siga o ramo sem fio."
+				"Anote o incômodo de hoje e siga só o ramo dele."
+			]
+			icon: { id: "ae2:terminal" }
+			id: "3CE7B62A7F26402B"
+			optional: true
+			rewards: [
+				{
+					id: "20FD46D19F53D322"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Um problema de cada vez"
+			tasks: [
+				{
+					id: "1200F6DA615BD715"
+					title: "[Confirmação manual] Escolhi qual problema da minha rede resolver primeiro."
+					type: "checkmark"
+				}
+			]
+			title: "O que a sua rede precisa agora?"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3CE7B62A7F26402B"
+				"3D53CCFCEFED3CA7"
+			]
+			description: [
+				"O bloco brotante só cresce nas faces livres. O Growth Accelerator encostado nele acelera muito, e cada um a mais soma. Ele recebe energia por cima ou por baixo."
+				"Existem quatro qualidades de bloco brotante. Só o impecável não se desgasta. Os outros pioram a cada broto, até virar bloco comum. Para recuperar, jogue o bloco na água com certus carregado."
+				"Colha apenas o cacho maduro. Um quebrador automático que não distingue o tamanho estraga a colheita e devolve pó."
+			]
+			icon: { id: "ae2:growth_accelerator" }
+			id: "3144DA2FFF36C78D"
+			optional: true
+			rewards: [
+				{
+					id: "75B0C6B853DDF9BD"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "25423F193D4C0622"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cristal crescendo enquanto você trabalha"
+			tasks: [
+				{
+					id: "547DC08CE3BE3EBE"
+					item: { count: 1, id: "ae2:growth_accelerator" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "47135409E4B67CFB"
+					item: { count: 1, id: "ae2:quartz_cluster" }
+					type: "item"
+				}
+			]
+			title: "Jardim de certus"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3144DA2FFF36C78D"]
+			description: [
+				"Use uma Entro Seed num bloco de fluix. Ele vira um bloco brotante de entro e passa a soltar cristais como o de certus. Diferente do certus, este sempre se gasta: cada bloco rende uma leva limitada."
+				"A semente mistura areia, pó de pérola do End, redstone, glowstone e pó de Sky Stone, e rende duas por vez."
+				"Depois do primeiro cristal, há um atalho: pó de entro e um fluix jogados juntos na água viram outro cristal."
+			]
+			icon: { id: "extendedae:entro_seed" }
+			id: "2874B65D0353B119"
+			optional: true
+			rewards: [
+				{
+					id: "303442CA908E86F4"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "1637F9E03D7CEA4C"
+					item: { count: 2, id: "ae2:fluix_block" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cristais entro, a base do ExtendedAE"
+			tasks: [
+				{
+					id: "5910F9A21816E466"
+					item: { count: 1, id: "extendedae:entro_seed" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "25073AAFE9D3748F"
+					item: { count: 1, id: "extendedae:entro_crystal" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "A semente que infecta fluix"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2874B65D0353B119"
+				"199B3558BBF75809"
+			]
+			description: [
+				"O Circuit Slicer trabalha bem mais rápido que um Inscriber e grava os circuitos sem trocar de molde. Ele é feito no Crystal Assembler e consome os moldes na fabricação."
+				"Por isso, faça antes uma cópia de cada molde: no Inscriber, molde e bloco de ferro dão um molde igual."
+				"Depois do fatiador, só falta juntar circuito, silício e redstone. O Crystal Assembler faz essa parte em lotes de quatro."
+			]
+			icon: { id: "extendedae:machine_frame" }
+			id: "6D3E397EAD2EFC5A"
+			optional: true
+			rewards: [
+				{
+					id: "6FCF4E836503B921"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "5BEF4AB901E03908"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um fatiador no lugar da fila de prensas"
+			tasks: [
+				{
+					id: "789B7D75B8BF9047"
+					item: { count: 1, id: "extendedae:machine_frame" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "79FFC3C03364E9B6"
+					item: { count: 1, id: "extendedae:circuit_cutter" }
+					type: "item"
+				}
+			]
+			title: "Fábrica de circuitos"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3144DA2FFF36C78D"
+				"1FEA1A92111F4810"
+			]
+			description: [
+				"Jogue na lava um certus carregado, um ferro e uma Sky Stone. Saem dois lingotes de Sky Steel. Os itens não queimam, porque a receita acontece ali dentro."
+				"O MEGA também usa um processador próprio, o de acumulação. Ele segue a mesma regra dos outros: circuito impresso, silício e, no meio, pó de fluix em vez de redstone."
+				"Faça a lava num buraco de um bloco. Fica fácil recolher e nada se espalha."
+			]
+			icon: { id: "megacells:sky_steel_ingot" }
+			id: "33289D1910CA240D"
+			optional: true
+			rewards: [
+				{
+					id: "290A4858AB3F1751"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "22EC4C0149AE5BB0"
+					item: { count: 1, id: "minecraft:lava_bucket" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "O metal das células gigantes"
+			tasks: [
+				{
+					id: "71DA4852A0F6D7E6"
+					item: { count: 1, id: "megacells:sky_steel_ingot" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "772AB825361276B2"
+					item: { count: 1, id: "megacells:accumulation_processor" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Sky Steel na lava"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3CE7B62A7F26402B"]
+			description: [
+				"Mover itens gasta energia na hora. Quando você despeja um inventário inteiro na rede, o gasto sobe de repente. Se não houver reserva, tudo pisca, mesmo com gerador de sobra."
+				"O controlador guarda 8 mil AE. Uma célula de energia comum guarda 200 mil, e a densa guarda 1,6 milhão. Basta encostá-la em qualquer cabo da rede."
+				"A célula densa leva oito comuns e um processador de cálculo. Uma já resolve a maioria das bases."
+			]
+			icon: { id: "ae2:dense_energy_cell" }
+			id: "48098E26517CC814"
+			optional: true
+			rewards: [
+				{
+					id: "38E6C6DC52A57CF3"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "56BF42EEA85F132C"
+					item: { count: 8, id: "ae2:certus_quartz_crystal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Reserva para os picos"
+			tasks: [
+				{
+					id: "52719CD8BF77C0AA"
+					item: { count: 1, id: "ae2:dense_energy_cell" }
+					type: "item"
+				}
+			]
+			title: "A tela que apaga por um segundo"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["3CE7B62A7F26402B"]
+			description: [
+				"Ponha a célula na bancada de células e marque os itens que ela aceita. O que não estiver na lista vai para outra. Minério numa, comida em outra: nada mais se mistura."
+				"Uma célula tem 63 vagas de tipo, mas usar todas corta a capacidade pela metade. Células grandes rendem melhor com poucos tipos em grande quantidade."
+				"A célula de visão usa a mesma bancada, mas filtra a tela. Coloque-a no terminal e ele mostra só o que você marcou."
+			]
+			icon: { id: "ae2:cell_workbench" }
+			id: "363B41DAC0E2E768"
+			optional: true
+			rewards: [
+				{
+					id: "5BD79138D489A5F8"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "7013BFF2F8CBE6EB"
+					item: { count: 2, id: "ae2:item_cell_housing" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Partição, filtro e prioridade"
+			tasks: [
+				{
+					id: "6995F7565021F7C2"
+					item: { count: 1, id: "ae2:cell_workbench" }
+					type: "item"
+				}
+				{
+					id: "68D17A7C61620870"
+					item: { count: 1, id: "ae2:view_cell" }
+					type: "item"
+				}
+				{
+					id: "25AAE6CDD9E53C91"
+					title: "[Confirmação manual] Separei uma célula para um grupo de itens."
+					type: "checkmark"
+				}
+			]
+			title: "Uma célula para cada coisa"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"363B41DAC0E2E768"
+				"33289D1910CA240D"
+			]
+			description: [
+				"A Bulk Cell guarda um único tipo de item, sem limite prático. É o lugar do pedregulho da pedreira, da areia ou do ferro da fundição."
+				"Marque o item na bancada antes de usar. Sem partição, ela não aceita nada. Dê a ela prioridade maior que a das outras células, ou o pedregulho continua indo para o lugar errado."
+				"Ela não pode ser desmontada depois. Decida com calma o item."
+			]
+			icon: { id: "megacells:bulk_item_cell" }
+			id: "4484E7D67B3C9A1E"
+			optional: true
+			rewards: [
+				{
+					id: "58B0B5442324333A"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma célula para um item só"
+			tasks: [
+				{
+					id: "3A5CF9FF6ADD3653"
+					item: { count: 1, id: "megacells:bulk_item_cell" }
+					type: "item"
+				}
+			]
+			title: "Pedregulho sem fim"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["363B41DAC0E2E768"]
+			description: [
+				"O condensador apaga o que entra e transforma a sobra em bola de matéria ou em singularidade. É o destino certo para o excesso da fazenda de mobs."
+				"Ponha dentro dele um componente de armazenamento, que serve de medidor. Uma bola de matéria consome 256 itens. Uma singularidade consome 256 mil e só cabe no componente de 64k ou maior."
+				"Alimente o condensador com um barramento de exportação filtrado, marcado só com o que sobra. Sem filtro, ele apaga o que você queria guardar."
+			]
+			icon: { id: "ae2:condenser" }
+			id: "3990918CCD8B80C8"
+			optional: true
+			rewards: [
+				{
+					id: "4B3D891FB07C7AB4"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "24DBA77CB65DC5D7"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "O condensador de matéria"
+			tasks: [
+				{
+					id: "6ACB7A8CBF4A8F1F"
+					item: { count: 1, id: "ae2:condenser" }
+					type: "item"
+				}
+				{
+					id: "4868C049FBC9E048"
+					item: { count: 1, id: "ae2:cell_component_64k" }
+					type: "item"
+				}
+				{
+					id: "2BCB8B89E0BF6414"
+					item: { count: 1, id: "ae2:singularity" }
+					type: "item"
+				}
+			]
+			title: "Lixo que vira singularidade"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["39A34122783F926E"]
+			description: [
+				"Barramentos ligados à rede principal gastam canais e enxergam tudo. Uma sub-rede separa isso: um punhado de aparelhos com cabo de outra cor, que faz uma tarefa só."
+				"A fibra de quartzo passa energia de uma rede para outra sem juntar as duas. Assim, a sub-rede funciona sem controlador, até 8 aparelhos, e não ocupa canais da principal."
+				"Exemplo útil: importar de vinte fornalhas numa sub-rede e devolver tudo por uma única Interface."
+			]
+			icon: { id: "ae2:quartz_fiber" }
+			id: "73594BEDC44E835A"
+			optional: true
+			rewards: [
+				{
+					id: "70EDF0A01CFABBBF"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Sub-rede com fibra de quartzo"
+			tasks: [
+				{
+					id: "1B7C3185D9AA3568"
+					item: { count: 1, id: "ae2:quartz_fiber" }
+					count: 3L
+					type: "item"
+				}
+				{
+					id: "16793E247773510C"
+					item: { count: 1, id: "ae2:interface" }
+					type: "item"
+				}
+				{
+					id: "765AE2AA51772DE0"
+					title: "[Confirmação manual] Montei uma sub-rede que faz uma única tarefa."
+					type: "checkmark"
+				}
+			]
+			title: "Uma rede dentro da outra"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["39A34122783F926E"]
+			description: [
+				"O emissor de nível olha a quantidade de um item na rede e solta redstone quando ela passa ou cai do valor escolhido. Ele não gasta canal."
+				"Use para desligar a pedreira quando houver pedra demais, ou para acender um alarme quando a comida acabar. O sinal sai para o bloco em que ele está preso."
+				"Com uma placa de fabricação, ele muda de função e avisa quando a rede está fabricando aquele item."
+			]
+			icon: { id: "ae2:level_emitter" }
+			id: "28330075948CBC24"
+			optional: true
+			rewards: [
+				{
+					id: "7D2148ABA10C539D"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "46D984EA18222111"
+					item: { count: 16, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Emissor de nível"
+			tasks: [
+				{
+					id: "704F3067365FB867"
+					item: { count: 1, id: "ae2:level_emitter" }
+					type: "item"
+				}
+				{
+					id: "28DEA70A238FDA9D"
+					item: { count: 1, id: "ae2:redstone_card" }
+					type: "item"
+				}
+			]
+			title: "Pare no número certo"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"28330075948CBC24"
+				"7C04CE2BBEBCEBD8"
+			]
+			description: [
+				"O barramento de exportação empurra um item para a máquina enquanto houver estoque. Com a placa de fabricação, ele pede à rede o que faltou, sem você abrir o terminal."
+				"Placas de velocidade aumentam a quantidade por vez. A placa de redstone deixa você ligar e desligar o fluxo com uma alavanca."
+				"Cuidado com receitas em círculo: se a máquina gasta ferro para fazer ferro melhor, ela pode esvaziar o estoque. Combine com um emissor de nível."
+			]
+			icon: { id: "ae2:crafting_card" }
+			id: "309791234AE6C8FE"
+			optional: true
+			rewards: [
+				{
+					id: "1E4F70FC904BF716"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Exportar e, se faltar, fabricar"
+			tasks: [
+				{
+					id: "2C8CAF043B554046"
+					item: { count: 1, id: "ae2:crafting_card" }
+					type: "item"
+				}
+				{
+					id: "34EBF6746F089AD1"
+					item: { count: 1, id: "ae2:speed_card" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Estoque na boca da máquina"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["3CE7B62A7F26402B"]
+			description: [
+				"O ponto de acesso cria uma área em que o terminal sem fio funciona. Amplificadores dentro dele aumentam o raio e o gasto de energia."
+				"Para vincular o terminal, abra o ponto de acesso e coloque o aparelho no espaço de ligação. Quando a carga acabar, use o Charger."
+				"Um ponto alto e central cobre mais que três escondidos no porão."
+			]
+			icon: { id: "ae2:wireless_access_point" }
+			id: "430305C20EBFD3EE"
+			optional: true
+			rewards: [
+				{
+					id: "3F4F5068E7BF7260"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3AF3C7DE13DB14AB"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ponto de acesso e alcance"
+			tasks: [
+				{
+					id: "1D1747E48AA18618"
+					item: { count: 1, id: "ae2:wireless_access_point" }
+					type: "item"
+				}
+				{
+					id: "7B80F5A834BD98B9"
+					item: { count: 1, id: "ae2:wireless_booster" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "531431B87B3F80F1"
+					item: { count: 1, id: "ae2:wireless_crafting_terminal" }
+					type: "item"
+				}
+			]
+			title: "Terminal no bolso"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"430305C20EBFD3EE"
+				"126CEB831CEB39DC"
+			]
+			description: [
+				"A placa magnética faz o terminal puxar os itens do chão em volta, num raio de 16 blocos no ajuste padrão. Eles podem ir para a sua mochila ou direto para as células."
+				"Filtre o que não quer guardar. Terra e semente entram na rede tão rápido quanto diamante."
+				"Dentro do terminal universal, a mesma placa vale para todos os modos."
+			]
+			icon: { id: "ae2wtlib:magnet_card" }
+			id: "447E409D2974BBC9"
+			optional: true
+			rewards: [
+				{
+					id: "29667211945B2740"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Placa magnética no terminal"
+			tasks: [
+				{
+					id: "2BAD6FCDEECA838C"
+					item: { count: 1, id: "ae2wtlib:magnet_card" }
+					type: "item"
+				}
+			]
+			title: "Ímã direto para a rede"
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"3990918CCD8B80C8"
+				"447E409D2974BBC9"
+			]
+			description: [
+				"Exploda uma singularidade junto com pó de pérola do End. Surge um par de singularidades entrelaçadas. As duas metades só funcionam uma com a outra: guarde o par junto e não misture com outro."
+				"Uma metade fica na ponte quântica da base. A outra vai para o terminal, com a placa de ponte. A partir daí ele abre da Lua ou do Nether."
+				"A base precisa estar carregada. Se ninguém está perto, proteja e mantenha carregado o chunk da ponte."
+			]
+			icon: { id: "ae2:quantum_entangled_singularity" }
+			id: "7B63C667DB525695"
+			optional: true
+			rewards: [
+				{
+					id: "61E400F5792167E9"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "28D98F498ABE13AB"
+					table_id: 2295478896320405159L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ponte quântica no terminal"
+			tasks: [
+				{
+					id: "17A2518CB0695FCC"
+					item: { count: 1, id: "ae2:quantum_entangled_singularity" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "646BB19240C1E3C8"
+					item: { count: 1, id: "ae2wtlib:quantum_bridge_card" }
+					type: "item"
+				}
+			]
+			title: "Sua base em qualquer dimensão"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"6D3E397EAD2EFC5A"
+				"63538D2C3622782B"
+			]
+			description: [
+				"Um par de conectores liga dois pontos da rede como se houvesse um cabo denso entre eles. Serve para atravessar um rio ou uma praça sem estragar a vista."
+				"Use a ferramenta do mod: clique em um conector, depois no outro. Cada um só tem um par, e os dois precisam estar na mesma dimensão."
+				"O gasto cresce com a distância. Placas de energia diminuem esse custo."
+			]
+			icon: { id: "extendedae:wireless_connect" }
+			id: "2F640F6AB54CBF73"
+			optional: true
+			rewards: [
+				{
+					id: "1C17B9DA2780D702"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Conector sem fio do ExtendedAE"
+			tasks: [
+				{
+					id: "47F816D61502F606"
+					item: { count: 1, id: "extendedae:wireless_connect" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "1C04B83453B23829"
+					item: { count: 1, id: "extendedae:wireless_tool" }
+					type: "item"
+				}
+			]
+			title: "Dois pontos, nenhum cabo"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C04CE2BBEBCEBD8"]
+			description: [
+				"Cada CPU cuida de um pedido. Se uma encomenda enorme ocupa a única que existe, ninguém fabrica mais nada. Construa outra, menor, longe da primeira para que não se encostem."
+				"Coprocessadores fazem a CPU despachar mais passos por vez. Só ajudam se houver máquinas livres para recebê-los."
+				"Na tela da CPU dá para reservá-la: só pedidos seus, só da automação ou de qualquer um."
+			]
+			icon: { id: "ae2:crafting_accelerator" }
+			id: "28ECE63269B3CD45"
+			optional: true
+			rewards: [
+				{
+					id: "69CD8C6D22091D54"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "342C047EC4F2AC30"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Dois pedidos ao mesmo tempo"
+			tasks: [
+				{
+					id: "4B6FAE6669C991DE"
+					item: { count: 1, id: "ae2:crafting_accelerator" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "52A70E49C6FE6410"
+					item: { count: 1, id: "ae2:16k_crafting_storage" }
+					type: "item"
+				}
+				{
+					id: "42CD53DA6E7C5033"
+					title: "[Confirmação manual] Tenho duas CPUs separadas na mesma rede."
+					type: "checkmark"
+				}
+			]
+			title: "A segunda CPU"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["7C04CE2BBEBCEBD8"]
+			description: [
+				"O Pattern Modifier multiplica ou divide todos os padrões que você põe dentro dele. Uma receita de 1 vira uma de 64, e a rede manda um lote grande em vez de 64 viagens."
+				"Ele também apaga padrões usados e copia um padrão para vários vazios. Isso economiza muito vidro e tempo."
+				"Não multiplique além do que a máquina aguenta receber de uma vez. Lote maior que o espaço de entrada trava o provedor."
+			]
+			icon: { id: "extendedae:pattern_modifier" }
+			id: "324A8C262579B206"
+			optional: true
+			rewards: [
+				{
+					id: "52BE4470B4062BE5"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Pare de gravar receita por receita"
+			tasks: [
+				{
+					id: "17C6AE0BBA2D091E"
+					item: { count: 1, id: "extendedae:pattern_modifier" }
+					type: "item"
+				}
+				{
+					id: "1084BAD58D0E7D3B"
+					item: { count: 1, id: "ae2:blank_pattern" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Padrões em lote"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"199B3558BBF75809"
+				"668271A8583C283E"
+			]
+			description: [
+				"Algumas máquinas querem um ingrediente em cada face. O provedor avançado permite escolher por qual lado cada item do padrão entra, sem canos extras."
+				"Grave o padrão como sempre e abra-o no codificador avançado. Lá você clica no ingrediente e aponta a face da máquina."
+				"Só vale para padrões de processamento. Para receitas de bancada, o Molecular Assembler comum continua melhor."
+			]
+			icon: { id: "advanced_ae:adv_pattern_provider" }
+			id: "42933CF13D750136"
+			optional: true
+			rewards: [
+				{
+					id: "1B2A909653013C1D"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Provedor avançado"
+			tasks: [
+				{
+					id: "1DAFAD37DFB88455"
+					item: { count: 1, id: "advanced_ae:adv_pattern_provider" }
+					type: "item"
+				}
+				{
+					id: "3E95F4A4A7454930"
+					item: { count: 1, id: "advanced_ae:adv_pattern_encoder" }
+					type: "item"
+				}
+			]
+			title: "Cada item pela porta certa"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			dependencies: [
+				"324A8C262579B206"
+				"6D3E397EAD2EFC5A"
+			]
+			description: [
+				"A Assembler Matrix é uma caixa cheia, de 3 a 7 blocos por lado. Molduras nas arestas, parede ou vidro nas faces e núcleos por dentro. Não pode sobrar buraco."
+				"O núcleo de padrões guarda 36 receitas. O de fabricação faz 8 trabalhos juntos. O de velocidade acelera, até cinco. É preciso ao menos um dos dois primeiros."
+				"Ela substitui uma sala inteira de montadores. A caixa de 3×3×3 só tem lugar para um núcleo, então a menor que funciona mede 3×3×4."
+			]
+			icon: { id: "extendedae:assembler_matrix_frame" }
+			id: "77EEC7F4D000CB61"
+			optional: true
+			rewards: [
+				{
+					id: "70FFB1755E82E6A6"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "72A71292A5EC9BA6"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma parede que fabrica"
+			tasks: [
+				{
+					id: "3BF5E954388376C0"
+					item: { count: 1, id: "extendedae:assembler_matrix_frame" }
+					count: 24L
+					type: "item"
+				}
+				{
+					id: "3ECF7B5F92ED8BF5"
+					item: { count: 1, id: "extendedae:assembler_matrix_pattern" }
+					type: "item"
+				}
+				{
+					id: "547FDEA606CA9B41"
+					item: { count: 1, id: "extendedae:assembler_matrix_crafter" }
+					type: "item"
+				}
+			]
+			title: "Matriz de montagem"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"3990918CCD8B80C8"
+				"28ECE63269B3CD45"
+				"199B3558BBF75809"
+			]
+			description: [
+				"O núcleo quântico é uma CPU completa num bloco: 256 milhões de armazenamento de fabricação e 8 coprocessadores. Ele aceita vários pedidos ao mesmo tempo, enquanto couberem."
+				"Para crescer, monte uma estrutura de até 7×7×7 com ele dentro. Um entrelaçador multiplica o espaço por quatro, e um multiprocessador faz o mesmo com os coprocessadores. Só cabe um de cada."
+				"O núcleo pede singularidades normais e estilhaçadas. Deixe o condensador trabalhando antes."
+			]
+			icon: { id: "advanced_ae:shattered_singularity" }
+			id: "49921C677930837D"
+			optional: true
+			rewards: [
+				{
+					id: "322E7B8045E80C5F"
+					xp: 160
+					type: "xp"
+				}
+				{
+					id: "687D344903C61356"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "Pedidos sem fila"
+			tasks: [
+				{
+					id: "6C32D8720BDE1B08"
+					item: { count: 1, id: "advanced_ae:shattered_singularity" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "5B151C3FAF4E5B74"
+					item: { count: 1, id: "advanced_ae:quantum_core" }
+					type: "item"
+				}
+			]
+			title: "Computador quântico"
+			x: 6.0d
+			y: 11.25d
+		}
+		{
+			dependencies: [
+				"48098E26517CC814"
+				"63538D2C3622782B"
+			]
+			description: [
+				"Pilares espaciais marcam as arestas de uma caixa. Ligue uma porta espacial com uma célula própria, dê um pulso de redstone e tudo dentro da caixa troca de lugar com o conteúdo da célula."
+				"O interior mínimo é de um bloco, dentro de uma moldura de 3×3×3. A troca gasta muita energia de uma vez: tenha células densas. O tamanho usado na primeira vez fica gravado na célula."
+				"Quem estiver dentro vai junto. É também o único jeito de mudar de lugar um bloco brotante impecável."
+			]
+			icon: { id: "ae2:spatial_io_port" }
+			id: "583F5E1657552EE9"
+			optional: true
+			rewards: [
+				{
+					id: "28F10D5C74804ACB"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "67FF9E58FADC86DC"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Armazenamento espacial"
+			tasks: [
+				{
+					id: "40603E52A212658B"
+					item: { count: 1, id: "ae2:spatial_io_port" }
+					type: "item"
+				}
+				{
+					id: "4D1B3A6B4EF3D8F0"
+					item: { count: 1, id: "ae2:spatial_pylon" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "7A67BA1F9A61B6B4"
+					item: { count: 1, id: "ae2:spatial_storage_cell_2" }
+					type: "item"
+				}
+				{
+					id: "6F7E8CE1BD11BA1B"
+					advancement: "ae2:main/spatial_explorer"
+					criterion: ""
+					optional_task: true
+					title: "Viagem para dentro da célula"
+					type: "advancement"
+				}
+			]
+			title: "Uma sala dentro de um disco"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["583F5E1657552EE9"]
+			description: [
+				"Chunks sem jogador param. Com eles param as máquinas, os barramentos e a ponte quântica. A âncora mantém carregados os chunks por onde a rede passa."
+				"Ela só alcança a própria dimensão. Uma estação em outro planeta precisa da sua. O gasto cresce com o número de chunks, por isso prefira redes compactas."
+				"Em servidor, combine com quem administra. Muitas áreas carregadas pesam para todos."
+			]
+			icon: { id: "ae2:spatial_anchor" }
+			id: "740322522B44FFC3"
+			optional: true
+			rewards: [
+				{
+					id: "281B31FF8907F102"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Âncora espacial"
+			tasks: [
+				{
+					id: "12A48738B8C83BC4"
+					item: { count: 1, id: "ae2:spatial_anchor" }
+					type: "item"
+				}
+			]
+			title: "A rede que não dorme"
+			x: 6.0d
+			y: 4.5d
+		}
+	]
+	subtitle: ["Jardim de certus, sub-redes, CPUs, matriz de montagem, acesso remoto e espaço"]
+	title: "AE2 Avançado: Estoque, Automação e Quântica"
+}

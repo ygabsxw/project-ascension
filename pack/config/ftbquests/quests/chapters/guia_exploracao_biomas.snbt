@@ -1,0 +1,354 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_exploracao_biomas"
+	group: "711A4C0807097491"
+	icon: { id: "minecraft:filled_map" }
+	id: "768CDA8D2684F512"
+	order_index: 6
+	quest_links: [
+		{
+			id: "2AE64FDC8B184B66"
+			linked_quest: "66BAC7EAE8FB2468"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 11.1d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"As fontes termais ficam em região fria, com calcita, basalto e saídas de vapor. É um bom ponto para casa de inverno."
+				"O vulcão é pedra escura, magma e lava na superfície. Leve água, bloco e botas inteiras. Pise olhando para o chão."
+				"Procure os dois pelo nome na bússola de biomas e marque uma parada no caminho."
+			]
+			icon: { id: "minecraft:magma_block" }
+			id: "21838F8A3CFCE4B0"
+			optional: true
+			rewards: [
+				{
+					id: "2BDACCD7CABE8E17"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "583B6A2D638AE406"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Fontes termais e vulcão"
+			tasks: [
+				{
+					id: "452C062CD8582EB6"
+					biome: "biomesoplenty:hot_springs"
+					title: "Fontes termais"
+					type: "biome"
+				}
+				{
+					id: "15D499614F878EB4"
+					biome: "biomesoplenty:volcano"
+					title: "Vulcão"
+					type: "biome"
+				}
+			]
+			title: "Vapor e Cinza"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"O campo de lavanda e a Flower Glade são abertos e cheios de flor. Servem para corante, chá e apiário, já que várias abelhas pedem uma flor específica."
+				"O Mystic Grove é claro, com hortênsias, trevos e cogumelos grandes. A Ominous Woods é o contrário: fechada e seca. Nela, acenda o caminho de volta conforme avança."
+				"Leve mudas e flores para casa em vez de limpar o lugar. As duas madeiras juntas dão bom contraste numa casa de magia."
+			]
+			icon: { id: "minecraft:allium" }
+			id: "421CED4AEC48E0D9"
+			optional: true
+			rewards: [
+				{
+					id: "68D0E9D9E09B163B"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "43CB6F813FB7ABFC"
+					item: { count: 16, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Lavanda, bosque místico e mata sinistra"
+			tasks: [
+				{
+					id: "57E4E979FC47CE65"
+					biome: "biomesoplenty:lavender_field"
+					title: "Campo de lavanda"
+					type: "biome"
+				}
+				{
+					id: "405ECE395FE482BA"
+					biome: "biomesoplenty:mystic_grove"
+					title: "Bosque místico"
+					type: "biome"
+				}
+				{
+					id: "7E49D5F52A4BF50E"
+					biome: "bloomingnature:flower_glade"
+					optional_task: true
+					title: "Clareira de flores"
+					type: "biome"
+				}
+				{
+					id: "1931376BAC8AC654"
+					biome: "biomesoplenty:ominous_woods"
+					optional_task: true
+					title: "Mata sinistra"
+					type: "biome"
+				}
+			]
+			title: "Cor, Luz e Sombra"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Uma sequoia rende madeira para uma casa inteira. Suba por dentro ou com corda e corte de cima para baixo, para não deixar copa flutuando."
+				"O Alpha Grove imita a aparência dos mundos antigos, com flores que não existem em outro lugar. É pequeno e fácil de passar sem ver."
+				"Uma casa na árvore entre troncos largos fica protegida e quase não ocupa chão."
+			]
+			icon: { id: "minecraft:spruce_log" }
+			id: "63B8ACB6C15B1EEC"
+			optional: true
+			rewards: [
+				{
+					id: "2DF032C05F40668B"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "7E097C604E5F83FA"
+					item: { count: 4, id: "minecraft:oak_sapling" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Sequoias e a floresta antiga"
+			tasks: [
+				{
+					id: "195C2642DA3AB8D0"
+					biome: "biomesoplenty:redwood_forest"
+					title: "Floresta de sequoias"
+					type: "biome"
+				}
+				{
+					id: "229250B658B7CF8E"
+					biome: "regions_unexplored:alpha_grove"
+					optional_task: true
+					title: "Bosque dos mundos antigos"
+					type: "biome"
+				}
+			]
+			title: "Árvores que Fazem Torre"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			description: [
+				"O deserto de saguaros é denso em cacto. Ande devagar e abra caminho com ferramenta em vez de correr."
+				"O oásis tem lago, árvores e capim no meio do seco. É a melhor parada para montar abrigo e reabastecer antes de seguir para ruínas."
+				"Guarde a posição do oásis. Achar outro pode custar muitos chunks."
+			]
+			icon: { id: "minecraft:cactus" }
+			id: "4EF21E9CF5F766BC"
+			optional: true
+			rewards: [
+				{
+					id: "750C1B6509737B18"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "41C13BE0F6AC4A16"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Saguaros e oásis"
+			tasks: [
+				{
+					id: "14EF30B05BCBA6D6"
+					biome: "regions_unexplored:saguaro_desert"
+					title: "Deserto de saguaros"
+					type: "biome"
+				}
+				{
+					id: "687A490FB49707F5"
+					biome: "bloomingnature:desert_oasis"
+					title: "Oásis"
+					type: "biome"
+				}
+			]
+			title: "Onde Há Água no Deserto"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			description: [
+				"A gruta brilhante tem cogumelos gigantes e fios luminosos. O Prismachasm é forrado de cristais coloridos. As Redstone Caves têm veios grandes e pontas de redstone no teto."
+				"O Spider Nest é cheio de teia e ovos. Leve tesoura ou espada, leite e saída livre atrás de você."
+				"Procure um por viagem. Encontrar dois já completa esta quest; os outros são bônus."
+			]
+			icon: { id: "minecraft:glow_lichen" }
+			id: "167D32F489B94BCC"
+			optional: true
+			rewards: [
+				{
+					id: "5EDE0B969D2A2CFB"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "5412CEBB62D97A77"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Quatro lugares embaixo da terra"
+			tasks: [
+				{
+					id: "5D9DFBE037BCD174"
+					biome: "biomesoplenty:glowing_grotto"
+					title: "Gruta brilhante"
+					type: "biome"
+				}
+				{
+					id: "63FB30179622F4E1"
+					biome: "regions_unexplored:prismachasm"
+					title: "Abismo de prismarita"
+					type: "biome"
+				}
+				{
+					id: "2C7CA23C61094732"
+					biome: "regions_unexplored:redstone_caves"
+					optional_task: true
+					title: "Cavernas de redstone"
+					type: "biome"
+				}
+				{
+					id: "79727A4EB6E6DB09"
+					biome: "biomesoplenty:spider_nest"
+					optional_task: true
+					title: "Ninho de aranhas"
+					type: "biome"
+				}
+			]
+			title: "Cavernas com Cor"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			description: [
+				"O Crystalline Chasm tem quartzo rosa do tamanho de pilares. O Undergrowth é uma mata fechada no Nether, com espinhos que prendem quem corre."
+				"No End, o End Reef parece um fundo de mar sem água: coral morto, poças e cracas."
+				"Leve um bloco que não exista no lugar para marcar a trilha. Nessas regiões tudo tem a mesma cor."
+			]
+			icon: { id: "minecraft:amethyst_cluster" }
+			id: "1ABC9D2A6417AA38"
+			optional: true
+			rewards: [
+				{
+					id: "61D73293CEED0A51"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "6CB98B19EEEF923C"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			subtitle: "Cristal no Nether, recife no End"
+			tasks: [
+				{
+					id: "6A00B16E7B6DBEA1"
+					biome: "biomesoplenty:crystalline_chasm"
+					title: "Abismo cristalino"
+					type: "biome"
+				}
+				{
+					id: "753BCCE653FC4F29"
+					biome: "biomesoplenty:end_reef"
+					title: "Recife do End"
+					type: "biome"
+				}
+				{
+					id: "2F9450287A7E3AE2"
+					biome: "biomesoplenty:undergrowth"
+					optional_task: true
+					title: "Mata do Nether"
+					type: "biome"
+				}
+			]
+			title: "Além do Portal"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			description: [
+				"Neste pack a neve acumula em camadas e também cobre laje, escada, cerca e muro. Seu telhado muda no inverno sem você construir nada."
+				"Isso pode tampar caminho e trilho. Deixe cobertura ou luz forte sobre a passagem que você usa todo dia."
+				"Visite a Snowblossom Grove, uma mata de flor em plena neve, e as Spires, com colunas de gelo."
+			]
+			icon: { id: "minecraft:snow_block" }
+			id: "49F9D0EF5348B4A8"
+			optional: true
+			rewards: [
+				{
+					id: "4AEE710F4B325E92"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "28D0930494A35CB7"
+					item: { count: 4, id: "minecraft:lantern" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Telhado branco e floresta gelada"
+			tasks: [
+				{
+					id: "2F575AC74C1B94D9"
+					biome: "biomesoplenty:snowblossom_grove"
+					title: "Mata de flor na neve"
+					type: "biome"
+				}
+				{
+					id: "5970A3A6E6753ADB"
+					biome: "regions_unexplored:spires"
+					optional_task: true
+					title: "Colunas de gelo"
+					type: "biome"
+				}
+			]
+			title: "Neve de Verdade"
+			x: 0.0d
+			y: 9.0d
+		}
+	]
+	subtitle: ["Lugares que valem a viagem. Use a bússola de biomas."]
+	title: "Exploração · Biomas para visitar"
+}

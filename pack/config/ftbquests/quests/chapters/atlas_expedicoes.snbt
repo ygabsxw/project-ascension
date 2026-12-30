@@ -2,17 +2,16 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "atlas_expedicoes"
-	group: "5A31534C146836A1"
+	group: "711A4C0807097491"
 	icon: { id: "minecraft:compass" }
 	id: "21523C4217E9372E"
-	order_index: 9
+	order_index: 0
 	quest_links: []
 	quests: [
 		{
 			description: [
 				"Comece na praça. Procure tampas de manutenção nas avenidas e acessos sob os edifícios."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:sunflower_plains. A visita é opcional."
+				"Suba em um prédio alto para planejar a rota antes de saquear. Fica em planície ou campina."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "1B766D65263EE146"
@@ -25,24 +24,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:abandoned_modern_city"
+			subtitle: "Ruas inteiras sem ninguém"
 			tasks: [
 				{
 					id: "7FEC4EF826B934C5"
 					structure: "ascension:abandoned_modern_city"
-					title: "Visitar Cidade Moderna Abandonada"
+					title: "Visite: Cidade Moderna"
 					type: "structure"
 				}
 			]
-			title: "Cidade Moderna Abandonada"
+			title: "Cidade Moderna"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Procure sinais de evacuação nas garagens. Explore o andar superior antes de sair."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:sunflower_plains. A visita é opcional."
+				"As garagens mostram quem saiu primeiro. Explore o andar de cima antes de ir embora."
+				"Cozinhas e quartos rendem móveis para a sua casa. Fica em planície ou campina."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "5EE93976A95B5041"
@@ -55,24 +53,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:residential_suburb"
+			subtitle: "Casas deixadas às pressas"
 			tasks: [
 				{
 					id: "4F61616AE51E07D6"
 					structure: "ascension:residential_suburb"
-					title: "Visitar Bairro Residencial Abandonado"
+					title: "Visite: Bairro Residencial"
 					type: "structure"
 				}
 			]
-			title: "Bairro Residencial Abandonado"
+			title: "Bairro Residencial"
 			x: 2.4d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Faça o trajeto da triagem à farmácia. Marque a escada para conseguir voltar."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:sunflower_plains. A visita é opcional."
+				"Siga o caminho de um paciente: entrada, triagem, enfermaria e farmácia."
+				"Marque a escada na descida. Os corredores se parecem no escuro. Fica em planície ou campina."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "45498CBA1D6ACFE7"
@@ -85,24 +82,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:abandoned_hospital"
+			subtitle: "Da triagem à farmácia"
 			tasks: [
 				{
 					id: "19AF2BEE04AF55D2"
 					structure: "ascension:abandoned_hospital"
-					title: "Visitar Hospital Regional Abandonado"
+					title: "Visite: Hospital Regional"
 					type: "structure"
 				}
 			]
-			title: "Hospital Regional Abandonado"
+			title: "Hospital Regional"
 			x: 4.8d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Passe das vitrines para os fundos das lojas e procure os depósitos de mercadorias."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:sunflower_plains. A visita é opcional."
+				"Passe das lojas para os corredores de serviço e procure os depósitos."
+				"Leve espaço na mochila: decoração ocupa muito inventário. Fica em planície ou campina."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "1052DDEED23FD126"
@@ -115,24 +111,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:shopping_arcade"
+			subtitle: "O melhor está atrás da vitrine"
 			tasks: [
 				{
 					id: "3FEE6935AC34EEEF"
 					structure: "ascension:shopping_arcade"
-					title: "Visitar Shopping e Centro Comercial Abandonado"
+					title: "Visite: Centro Comercial"
 					type: "structure"
 				}
 			]
-			title: "Shopping e Centro Comercial Abandonado"
+			title: "Centro Comercial"
 			x: 7.2d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Siga as placas até os trilhos. A maleta está além das áreas públicas. Leve luz e respiração aquática."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:sunflower_plains. A visita é opcional."
+				"Siga as placas até os trilhos. A maleta está além das áreas públicas."
+				"Parte da linha está alagada, então leve luz e ar. Os semáforos podem ser recolhidos. Fica em planície ou campina."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "2F87F0A182839E0D"
@@ -145,24 +140,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:metro_station_ruin"
+			subtitle: "Plataformas debaixo da rua"
 			tasks: [
 				{
 					id: "6F92F5E0AD1CAF22"
 					structure: "ascension:metro_station_ruin"
-					title: "Visitar Estação de Metrô Subterrânea"
+					title: "Visite: Estação de Metrô"
 					type: "structure"
 				}
 			]
-			title: "Estação de Metrô Subterrânea"
+			title: "Estação de Metrô"
 			x: 9.6d
 			y: 0.0d
 		}
 		{
 			description: [
-				"O mercado é uma boa referência. Visite as casas de enxaimel e procure os aposentos no alto."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:forest ou minecraft:birch_forest. A visita é opcional."
+				"O mercado é uma boa referência. Visite as casas de madeira e procure os aposentos no alto."
+				"Os telhados e vigas são bons modelos para a sua própria vila. Fica em floresta, bosque de bétulas ou taiga."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "27E2D6732B5968C0"
@@ -175,24 +169,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:medieval_hamlet"
+			subtitle: "Muralha gasta, mercado vazio"
 			tasks: [
 				{
 					id: "43F4C428BF750F92"
 					structure: "ascension:medieval_hamlet"
-					title: "Visitar Vila Medieval em Ruínas"
+					title: "Visite: Vila Medieval"
 					type: "structure"
 				}
 			]
-			title: "Vila Medieval em Ruínas"
+			title: "Vila Medieval"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			description: [
 				"Siga a tubulação dos tanques até a rua de serviço. Compare oficinas e alojamentos."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:forest ou minecraft:birch_forest. A visita é opcional."
+				"Procure ferramentas nas oficinas e comida nos alojamentos. Fica em floresta, bosque de bétulas ou taiga."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "269EDF34AA68E267"
@@ -205,24 +198,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:industrial_village"
+			subtitle: "Quem trabalhava na fábrica morava aqui"
 			tasks: [
 				{
 					id: "14ED8A6FA46C633E"
 					structure: "ascension:industrial_village"
-					title: "Visitar Vila Operária Industrial"
+					title: "Visite: Vila Operária"
 					type: "structure"
 				}
 			]
-			title: "Vila Operária Industrial"
+			title: "Vila Operária"
 			x: 12.0d
 			y: 1.9d
 		}
 		{
 			description: [
-				"Explore primeiro o comando e depois a área de contenção. Há componentes reais incompletos de reator/turbina (Mekanism/Extreme Reactors) recuperáveis."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:savanna. A visita é opcional."
+				"Explore o comando antes da contenção. Reatores e turbinas estão incompletos e podem ser desmontados."
+				"Nada ali solta radiação. Leve picareta e o Configurator do Mekanism. Fica em planície, savana, deserto ou badlands."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "39F30E6230BB7FD1"
@@ -235,24 +227,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:abandoned_nuclear_plant"
+			subtitle: "Contenção aberta e fria"
 			tasks: [
 				{
 					id: "5D2391BA0BD2E207"
 					structure: "ascension:abandoned_nuclear_plant"
-					title: "Visitar Usina Nuclear Cenográfica Abandonada"
+					title: "Visite: Usina Nuclear"
 					type: "structure"
 				}
 			]
-			title: "Usina Nuclear Cenográfica Abandonada"
+			title: "Usina Nuclear"
 			x: 9.6d
 			y: 1.9d
 		}
 		{
 			description: [
-				"Use os tubos como guia entre os tanques. Inspecione as passarelas antes de descer."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:savanna. A visita é opcional."
+				"Use os tubos como guia entre os tanques. Olhe as passarelas por baixo antes de subir."
+				"As máquinas do TFMG e do Diesel Generators servem para começar a sua linha de petróleo. Fica em planície, savana, deserto ou badlands."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "74BFFB22A99467D1"
@@ -265,24 +256,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:oil_refinery_complex"
+			subtitle: "Torres, tanques e muita tubulação"
 			tasks: [
 				{
 					id: "101965D7A3F501E7"
 					structure: "ascension:oil_refinery_complex"
-					title: "Visitar Refinaria Petroquímica Abandonada"
+					title: "Visite: Refinaria"
 					type: "structure"
 				}
 			]
-			title: "Refinaria Petroquímica Abandonada"
+			title: "Refinaria"
 			x: 7.2d
 			y: 1.9d
 		}
 		{
 			description: [
-				"Acompanhe a linha de montagem e procure peças no setor de expedição."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:savanna. A visita é opcional."
+				"Ande no sentido da montagem, da chapa ao carro pronto, e termine na expedição."
+				"A ordem das máquinas é uma aula de automação. Tire uma foto antes de desmontar. Fica em planície, savana, deserto ou badlands."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "550F001502EC2401"
@@ -295,24 +285,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:automotive_factory"
+			subtitle: "A linha parou com um carro no meio"
 			tasks: [
 				{
 					id: "59156F38FBC3FB52"
 					structure: "ascension:automotive_factory"
-					title: "Visitar Fábrica de Automóveis e Eletrônicos"
+					title: "Visite: Fábrica de Automóveis"
 					type: "structure"
 				}
 			]
-			title: "Fábrica de Automóveis e Eletrônicos"
+			title: "Fábrica de Automóveis"
 			x: 4.8d
 			y: 1.9d
 		}
 		{
 			description: [
-				"Leve blocos, luz e uma rota de subida. Investigue as galerias laterais e o laboratório."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:windswept_hills ou minecraft:windswept_gravelly_hills. A visita é opcional."
+				"Desça o poço principal e escolha uma galeria por vez. O laboratório fica fora da rota de extração."
+				"Leve blocos e escadas próprias para subir. Fica em morros altos, picos de pedra ou badlands."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "6E2343CBB1D72D66"
@@ -325,24 +314,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:deep_mining_shaft"
+			subtitle: "Um poço, várias galerias"
 			tasks: [
 				{
 					id: "79C3EA7C0FC8DA48"
 					structure: "ascension:deep_mining_shaft"
-					title: "Visitar Mina Profunda e Laboratório de Materiais"
+					title: "Visite: Mina Profunda"
 					type: "structure"
 				}
 			]
-			title: "Mina Profunda e Laboratório de Materiais"
+			title: "Mina Profunda"
 			x: 2.4d
 			y: 1.9d
 		}
 		{
 			description: [
-				"Siga o conduto da casa de força até a tomada de água. Cuidado com a queda."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:river ou regions_unexplored:cold_river. A visita é opcional."
+				"Siga o conduto da casa de força até a tomada de água."
+				"A queda é longa: use Slow Falling ou elytra. As turbinas são recuperáveis. Fica à beira de rio."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "1B7A7A2F1EFBEE54"
@@ -355,24 +343,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:hydroelectric_dam"
+			subtitle: "A água ainda passa"
 			tasks: [
 				{
 					id: "544E1C258B747384"
 					structure: "ascension:hydroelectric_dam"
-					title: "Visitar Complexo Hidrelétrico Abandonado"
+					title: "Visite: Hidrelétrica"
 					type: "structure"
 				}
 			]
-			title: "Complexo Hidrelétrico Abandonado"
+			title: "Hidrelétrica"
 			x: 0.0d
 			y: 1.9d
 		}
 		{
 			description: [
-				"Os corredores de servidores escondem racks AE2, Refined Storage, CC: Tweaked e Advanced Peripherals recuperáveis. Confira também o caminhão no pátio."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:plains ou minecraft:savanna. A visita é opcional."
+				"Ande pelos corredores de gabinetes e confira o caminhão parado no pátio."
+				"Há peças de AE2, Refined Storage e CC: Tweaked. Os discos estão vazios. Fica em planície, savana, deserto ou badlands."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "7BA92A3FD3A14F9B"
@@ -385,24 +372,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:abandoned_data_center"
+			subtitle: "Fileiras de servidores mudos"
 			tasks: [
 				{
 					id: "36520014121499F9"
 					structure: "ascension:abandoned_data_center"
-					title: "Visitar Centro de Dados e Depósito Logístico"
+					title: "Visite: Centro de Dados"
 					type: "structure"
 				}
 			]
-			title: "Centro de Dados e Depósito Logístico"
+			title: "Centro de Dados"
 			x: 0.0d
 			y: 3.8d
 		}
 		{
 			description: [
 				"Use o edifício central como referência e percorra uma ala por mergulho."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Confira o oxigênio e a proteção para profundidade."
-				"Biomas de referência — minecraft:deep_ocean ou minecraft:deep_cold_ocean. A visita é opcional."
+				"Combine um ponto de encontro seco com o grupo. Fica em oceano profundo, frio ou morno."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "4FB8EDC1A4CCE378"
@@ -415,24 +401,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:submerged_atlantis_district"
+			subtitle: "Uma cidade que o mar engoliu"
 			tasks: [
 				{
 					id: "501788F59F684C4F"
 					structure: "ascension:submerged_atlantis_district"
-					title: "Visitar Cidade Submersa Modular / Atlântida"
+					title: "Visite: Atlântida"
 					type: "structure"
 				}
 			]
-			title: "Cidade Submersa Modular / Atlântida"
+			title: "Atlântida"
 			x: 2.4d
 			y: 3.8d
 		}
 		{
 			description: [
-				"Investigue os porões e o passadiço. Reserve ar para sair pelo mesmo caminho."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Confira o oxigênio e a proteção para profundidade."
-				"Biomas de referência — minecraft:deep_ocean ou minecraft:deep_cold_ocean. A visita é opcional."
+				"Entre pelo casco rompido e suba dos porões ao passadiço."
+				"Guarde metade do ar para sair pelo mesmo caminho. Fica em oceano profundo, frio ou morno."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "40929DCDF64F7577"
@@ -445,24 +430,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:cargo_shipwreck"
+			subtitle: "Porões ainda carregados"
 			tasks: [
 				{
 					id: "1D13E2E382A8A8B6"
 					structure: "ascension:cargo_shipwreck"
-					title: "Visitar Grande Naufrágio Cargueiro"
+					title: "Visite: Cargueiro Naufragado"
 					type: "structure"
 				}
 			]
-			title: "Grande Naufrágio Cargueiro"
+			title: "Cargueiro Naufragado"
 			x: 4.8d
 			y: 3.8d
 		}
 		{
 			description: [
-				"Localize a ponte e procure suprimentos no laboratório marinho."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Confira o oxigênio e a proteção para profundidade."
-				"Biomas de referência — minecraft:deep_ocean ou minecraft:deep_cold_ocean. A visita é opcional."
+				"Localize a ponte primeiro. O laboratório fica abaixo dela."
+				"Leve frascos e espaço para amostras. Fica em oceano profundo, frio ou morno."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "1E3D61EB709CD07D"
@@ -475,24 +459,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:research_vessel_wreck"
+			subtitle: "A última amostra não chegou ao porto"
 			tasks: [
 				{
 					id: "176FAFCC8963E564"
 					structure: "ascension:research_vessel_wreck"
-					title: "Visitar Navio de Pesquisa Naufragado e Lab Marinho"
+					title: "Visite: Navio de Pesquisa"
 					type: "structure"
 				}
 			]
-			title: "Navio de Pesquisa Naufragado e Lab Marinho"
+			title: "Navio de Pesquisa"
 			x: 7.2d
 			y: 3.8d
 		}
 		{
 			description: [
-				"Inspecione o casco antes de entrar. Procure uma segunda saída para o mar."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Confira o oxigênio e a proteção para profundidade."
-				"Biomas de referência — minecraft:deep_ocean ou minecraft:deep_cold_ocean. A visita é opcional."
+				"Dê a volta por fora antes de entrar e escolha uma segunda saída."
+				"Sonar, lastro e hélice podem ir para o seu submarino. Fica em oceano profundo, frio ou morno."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "10B319A65F0BE3DB"
@@ -505,24 +488,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:crashed_submarine"
+			subtitle: "Casco partido na planície abissal"
 			tasks: [
 				{
 					id: "724F6B0F3EDBBF7C"
 					structure: "ascension:crashed_submarine"
-					title: "Visitar Submarino Acidentado e Estação Abissal Avançada"
+					title: "Visite: Submarino Acidentado"
 					type: "structure"
 				}
 			]
-			title: "Submarino Acidentado e Estação Abissal Avançada"
+			title: "Submarino Acidentado"
 			x: 9.6d
 			y: 3.8d
 		}
 		{
 			description: [
-				"Use a luz do farol para orientar a volta. Explore a doca e a oficina."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Confira o oxigênio e a proteção para profundidade."
-				"Biomas de referência — minecraft:beach ou minecraft:stony_shore. A visita é opcional."
+				"Suba o farol para ver a costa e depois explore a doca e a oficina."
+				"Boa base para quem está começando com barcos. Fica em praia ou costa de pedra."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "59A7582914E678F3"
@@ -535,24 +517,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:coastal_lighthouse_drydock"
+			subtitle: "A luz que ainda guia barcos"
 			tasks: [
 				{
 					id: "2786D16DE37B1B22"
 					structure: "ascension:coastal_lighthouse_drydock"
-					title: "Visitar Farol Costeiro e Doca Seca de Submarinos"
+					title: "Visite: Farol e Doca Seca"
 					type: "structure"
 				}
 			]
-			title: "Farol Costeiro e Doca Seca de Submarinos"
+			title: "Farol e Doca Seca"
 			x: 12.0d
 			y: 3.8d
 		}
 		{
 			description: [
-				"Escolha uma estrada no centro de operações. Procure os rastros junto às cercas e as alas de pesquisa."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:jungle ou minecraft:sparse_jungle. A visita é opcional."
+				"Escolha uma estrada no centro de operações. Os rastros aparecem junto às cercas."
+				"É a maior ruína do pack: divida as alas entre os amigos. Fica em selva ou savana."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "3A9D61E531FAF90E"
@@ -565,24 +546,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:genesis_island_complex"
+			subtitle: "Estradas, cercas e pegadas"
 			tasks: [
 				{
 					id: "30652CE59235BAEA"
 					structure: "ascension:genesis_island_complex"
-					title: "Visitar Complexo Insular Gênese"
+					title: "Visite: Complexo Gênese"
 					type: "structure"
 				}
 			]
-			title: "Complexo Insular Gênese"
+			title: "Complexo Gênese"
 			x: 12.0d
 			y: 5.7d
 		}
 		{
 			description: [
-				"Use o esqueleto em exposição como referência e procure a ala técnica com equipamentos genéticos Jurassic Reborn recuperáveis."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:jungle ou minecraft:sparse_jungle. A visita é opcional."
+				"Use o esqueleto em exposição como referência e procure a ala técnica atrás dele."
+				"Os equipamentos de genética podem ser levados inteiros. Fica em selva ou savana."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "440FD8EDC9D3C251"
@@ -595,24 +575,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:genesis_visitor_center"
+			subtitle: "O salão que recebia famílias"
 			tasks: [
 				{
 					id: "5DADC335DB648527"
 					structure: "ascension:genesis_visitor_center"
-					title: "Visitar Centro de Visitantes Gênese"
+					title: "Visite: Centro de Visitantes"
 					type: "structure"
 				}
 			]
-			title: "Centro de Visitantes Gênese"
+			title: "Centro de Visitantes"
 			x: 9.6d
 			y: 5.7d
 		}
 		{
 			description: [
-				"Circule a cobertura e depois suba até as áreas de observação. Evite cair entre os ninhos."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:jungle ou minecraft:sparse_jungle. A visita é opcional."
+				"Circule por baixo da cobertura e depois suba às áreas de observação."
+				"Cuidado com os vãos entre os ninhos. Fica em selva ou savana."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "605997AF57A87AC5"
@@ -625,24 +604,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:genesis_aviary_dome"
+			subtitle: "Uma cúpula para quem voa"
 			tasks: [
 				{
 					id: "5499BA0D00C9DD41"
 					structure: "ascension:genesis_aviary_dome"
-					title: "Visitar Viveiro Gênese"
+					title: "Visite: Viveiro"
 					type: "structure"
 				}
 			]
-			title: "Viveiro Gênese"
+			title: "Viveiro"
 			x: 7.2d
 			y: 5.7d
 		}
 		{
 			description: [
-				"Procure o guindaste da jaula e investigue a galeria de vidro ou as arquibancadas."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:beach ou minecraft:jungle. A visita é opcional."
+				"Procure o guindaste da jaula e depois a galeria de vidro sob a água."
+				"A lagoa mostra o tamanho de tanque que um réptil marinho pede. Fica em praia, selva ou pântano."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "3A55922595ACE00C"
@@ -655,24 +633,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:genesis_aquatic_lagoon"
+			subtitle: "Arquibancada de frente para o vidro"
 			tasks: [
 				{
 					id: "68DC9A71E3DF22AF"
 					structure: "ascension:genesis_aquatic_lagoon"
-					title: "Visitar Lagoa de répteis aquáticos"
+					title: "Visite: Lagoa Aquática"
 					type: "structure"
 				}
 			]
-			title: "Lagoa de répteis aquáticos"
+			title: "Lagoa Aquática"
 			x: 4.8d
 			y: 5.7d
 		}
 		{
 			description: [
-				"Compare as marcas de fuga na pista com o último trem. Ainda há bagagem a bordo."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:jungle ou minecraft:sparse_jungle. A visita é opcional."
+				"Compare as marcas na pista com os vagões. Ainda há bagagem a bordo."
+				"Trilho e semáforo podem ser recolhidos. Fica em selva ou savana."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "77D9E07426F99C5B"
@@ -685,24 +662,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:genesis_monorail_quarantine"
+			subtitle: "O último trem não partiu"
 			tasks: [
 				{
 					id: "57135B2C6FA980BA"
 					structure: "ascension:genesis_monorail_quarantine"
-					title: "Visitar Monotrilho e quarentena"
+					title: "Visite: Monotrilho e Quarentena"
 					type: "structure"
 				}
 			]
-			title: "Monotrilho e quarentena"
+			title: "Monotrilho e Quarentena"
 			x: 2.4d
 			y: 5.7d
 		}
 		{
 			description: [
-				"Chegue de barco pelo cais. Siga as pegadas e suba a torre para reconhecer o cercado rompido."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:warm_ocean ou minecraft:lukewarm_ocean. A visita é opcional."
+				"Chegue de barco pelo cais. Siga as pegadas e suba a torre para ver o cercado rompido."
+				"Não há animais vivos, mas o desenho do recinto ensina o que falhou. Fica em oceano quente ou morno."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "571664C9C865A47B"
@@ -715,24 +691,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:genesis_predator_isles"
+			subtitle: "A cerca cedeu do lado de dentro"
 			tasks: [
 				{
 					id: "1CEC0A036E886B94"
 					structure: "ascension:genesis_predator_isles"
-					title: "Visitar Ilhas Gênese · Rochedo da Vigia e Atol da Quarentena"
+					title: "Visite: Ilhas dos Predadores"
 					type: "structure"
 				}
 			]
-			title: "Ilhas Gênese · Rochedo da Vigia e Atol da Quarentena"
+			title: "Ilhas dos Predadores"
 			x: 0.0d
 			y: 5.7d
 		}
 		{
 			description: [
-				"Investigue o comando e a torre de serviço. O foguete de exposição não decola."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
-				"Biomas de referência — minecraft:desert ou minecraft:savanna. A visita é opcional."
+				"Visite o comando e a torre de serviço. O foguete de exposição não decola."
+				"Boa inspiração para a sua plataforma, com hangar e abastecimento. Fica em planície, savana, deserto ou badlands."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "750D88711761977B"
@@ -745,24 +720,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:terrestrial_launch_center"
+			subtitle: "Contagem interrompida"
 			tasks: [
 				{
 					id: "48987D406D9040D7"
 					structure: "ascension:terrestrial_launch_center"
-					title: "Visitar Centro de Lançamento Terrestre"
+					title: "Visite: Centro de Lançamento"
 					type: "structure"
 				}
 			]
-			title: "Centro de Lançamento Terrestre"
+			title: "Centro de Lançamento"
 			x: 0.0d
 			y: 7.6d
 		}
 		{
 			description: [
-				"Na Lua, siga o guincho até a cava. O módulo de apoio pode guardar amostras."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
-				"Biomas de referência — ad_astra:lunar_wastelands. A visita é opcional."
+				"Siga o guincho até a cava. O módulo de apoio pode guardar amostras."
+				"Leve traje, oxigênio reserva e combustível de volta. Fica na Lua do Ad Astra."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "21D5CEAF52E47291"
@@ -775,24 +749,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:lunar_mining_colony"
+			subtitle: "O guincho parou no meio da subida"
 			tasks: [
 				{
 					id: "7CD5DE6590ACF426"
 					structure: "ascension:lunar_mining_colony"
-					title: "Visitar Colônia e mina lunar"
+					title: "Visite: Colônia Lunar"
 					type: "structure"
 				}
 			]
-			title: "Colônia e mina lunar"
+			title: "Colônia Lunar"
 			x: 2.4d
 			y: 7.6d
 		}
 		{
 			description: [
-				"Em Vênus, verifique a proteção térmica e siga os tubos entre os coletores."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
-				"Biomas de referência — ad_astra:venus_wastelands ou ad_astra:infernal_venus_barrens. A visita é opcional."
+				"Siga os tubos entre os coletores até a sala de análise."
+				"O calor exige traje de netherite. Fica na superfície de Vênus."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "2E3D5D82B9B4F74A"
@@ -805,24 +778,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:venus_atmospheric_lab"
+			subtitle: "Coletores que mediam a chuva ácida"
 			tasks: [
 				{
 					id: "21662AA6117FF990"
 					structure: "ascension:venus_atmospheric_lab"
-					title: "Visitar Laboratório Atmosférico de Vênus"
+					title: "Visite: Laboratório de Vênus"
 					type: "structure"
 				}
 			]
-			title: "Laboratório Atmosférico de Vênus"
+			title: "Laboratório de Vênus"
 			x: 4.8d
 			y: 7.6d
 		}
 		{
 			description: [
-				"Em Mercúrio, procure o refletor parabólico e a sala de dados no prédio de apoio."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
-				"Biomas de referência — ad_astra:mercury_deltas. A visita é opcional."
+				"Procure o refletor parabólico e depois a sala de dados no prédio de apoio."
+				"Há painéis e suporte de vida para recuperar. Vá com traje de netherite. Fica em Mercúrio."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "5B75BB31E89A3CCE"
@@ -835,24 +807,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:mercury_solar_observatory"
+			subtitle: "O espelho aponta para o vazio"
 			tasks: [
 				{
 					id: "2BDB4AEA25492504"
 					structure: "ascension:mercury_solar_observatory"
-					title: "Visitar Base e Observatório Solar de Mercúrio"
+					title: "Visite: Observatório de Mercúrio"
 					type: "structure"
 				}
 			]
-			title: "Base e Observatório Solar de Mercúrio"
+			title: "Observatório de Mercúrio"
 			x: 7.2d
 			y: 7.6d
 		}
 		{
 			description: [
-				"Em Glacio, use o campo de gelo como referência. Investigue a enfermaria e a cúpula."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
-				"Biomas de referência — ad_astra:glacio_snowy_barrens ou ad_astra:glacio_ice_peaks. A visita é opcional."
+				"Use o campo de gelo como referência. Investigue a enfermaria e a cúpula."
+				"O ar de Glacio é respirável, então dá para explorar com calma."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "67AB62793C9B0327"
@@ -865,24 +836,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:glacio_cryo_outpost"
+			subtitle: "Camas de gelo e uma enfermaria"
 			tasks: [
 				{
 					id: "7F8B395CA757988D"
 					structure: "ascension:glacio_cryo_outpost"
-					title: "Visitar Estação criogênica de Glacio"
+					title: "Visite: Posto Criogênico"
 					type: "structure"
 				}
 			]
-			title: "Estação criogênica de Glacio"
+			title: "Posto Criogênico"
 			x: 9.6d
 			y: 7.6d
 		}
 		{
 			description: [
-				"Nas luas exteriores, como Europa e Titã, compare as ruínas com os registros do acampamento. Há equipamentos espaciais e relíquias mágicas recuperáveis."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
-				"Biomas de referência — adastraplanets:europa_ice_shell ou adastraplanets:titan_highlands. A visita é opcional."
+				"Compare as ruínas com os registros do acampamento montado ao lado."
+				"Há tecnologia e relíquias mágicas no mesmo lugar. Fica em Europa, Titã ou Encélado."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "4FE7C25E1C6B9FED"
@@ -895,24 +865,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:outer_planets_sanctuary"
+			subtitle: "Mais antigo que qualquer foguete"
 			tasks: [
 				{
 					id: "581E423A42C88F8D"
 					structure: "ascension:outer_planets_sanctuary"
-					title: "Visitar Ruínas Alienígenas, Antimatéria e Santuário Cósmico"
+					title: "Visite: Santuário Exterior"
 					type: "structure"
 				}
 			]
-			title: "Ruínas Alienígenas, Antimatéria e Santuário Cósmico"
+			title: "Santuário Exterior"
 			x: 12.0d
 			y: 7.6d
 		}
 		{
 			description: [
-				"Em órbita, procure a passagem entre os painéis perto de Y 148. Tenha propulsão e retorno próprios."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
-				"Biomas de referência — ad_astra:orbit. A visita é opcional."
+				"Procure a passagem entre os painéis, perto da altura 148."
+				"Leve propulsão própria e blocos. Fica em órbita e nada no livro depende dela."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "70A9A2874BF4EA1D"
@@ -925,24 +894,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:orbital_derelict"
+			subtitle: "Uma silhueta contra as estrelas"
 			tasks: [
 				{
 					id: "57404FEAA4AF0E9B"
 					structure: "ascension:orbital_derelict"
-					title: "Visitar Estação orbital e cargueiro à deriva"
+					title: "Visite: Estação à Deriva"
 					type: "structure"
 				}
 			]
-			title: "Estação orbital e cargueiro à deriva"
+			title: "Estação à Deriva"
 			x: 12.0d
 			y: 9.5d
 		}
 		{
 			description: [
-				"Em Marte, inspecione os canteiros da estufa. Procure sementes e alimentos junto às bancadas."
-				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
-				"Biomas de referência — ad_astra:martian_wastelands. A visita é opcional."
+				"Inspecione os canteiros da estufa. Procure sementes e alimentos junto às bancadas."
+				"A estufa mostra como plantar fora da Terra: vidro, luz e ar. Fica em Marte."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "2402E90117AA64F2"
@@ -955,20 +923,20 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:mars_biosphere"
+			subtitle: "Uma horta sob o vidro"
 			tasks: [
 				{
 					id: "11537DBF3F3A9692"
 					structure: "ascension:mars_biosphere"
-					title: "Visitar Biosfera marciana"
+					title: "Visite: Biosfera Marciana"
 					type: "structure"
 				}
 			]
-			title: "Biosfera marciana"
+			title: "Biosfera Marciana"
 			x: 9.6d
 			y: 9.5d
 		}
 	]
-	subtitle: ["Descobertas independentes em áreas novas"]
-	title: "Atlas de expedições"
+	subtitle: ["Cada ruína é uma viagem independente"]
+	title: "Atlas de Expedições"
 }

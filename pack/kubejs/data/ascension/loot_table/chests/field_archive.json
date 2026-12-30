@@ -211,6 +211,117 @@
           "weight": 45
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Aviso aos turnos"
+                  },
+                  "author": "Caio Brandt",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-004 · Dia 188, Ano 61\\n\\nTodas as máquinas devem ser esvaziadas antes do fim do turno. Sem material dentro, sem carga, sem combustível. Quem abrir isto depois não pode se machucar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não levem as peças. Deixem tudo no lugar e as portas destrancadas. As plantas das linhas ficam no arquivo do complexo subterrâneo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para achar o complexo: na Explorer's Compass, procure por industrial_bunker. Ele fica sob planícies e savanas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-004"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Tradução dos selos, parte 1"
+                  },
+                  "author": "Bento Salgueiro",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-018 · Dia 220, Ano 60\\n\\nOs selos não são orações. São instruções. A figura que chamávamos de ponte é um fio. As figuras nas pontas não estão atravessando. Estão puxando.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Contei as mãos: sete de um lado. Do outro, a pedra quebrou.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Quem construiu isto já não estava aqui quando os peixes chegaram.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-018"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Carta de abertura"
+                  },
+                  "author": "Irene Valadão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-001 · Dia 1, Ano 52\\n\\nSete casas, uma mesa. O projeto tem um objetivo simples de dizer: que a nossa história não caiba num planeta só.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Cada casa mantém seus segredos. Peço apenas que não os guardem de mim.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os registros da Directorate ficam no complexo subterrâneo e no centro de dados. Cópias saem com quem viaja.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-001"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 16
+        }
+      ]
     }
   ]
 }

@@ -5,14 +5,14 @@
 	group: "5A31534C146836A1"
 	icon: { id: "rocketnautics:sputnik" }
 	id: "6BCB3B87F00DF742"
-	order_index: 14
+	order_index: 5
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"O bloco rocketnautics:sputnik integra editor Lua interno (WLuaEditorScreen) e um periférico real do CC: Tweaked (SputnikPeripheral)."
-				"Ele lê bioma, posição global, física do sublevel e dados do espaço profundo em tempo real."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Sputnik tem um editor Lua próprio e também funciona como periférico do CC: Tweaked."
+				"Ele informa bioma, posição, movimento da nave e dados do espaço profundo."
+				"Atenção: o Sputnik mantém o chunk dele carregado para sempre. Use poucos e quebre os que não estiver usando. Em servidor, combine um limite."
 			]
 			icon: { id: "rocketnautics:sputnik" }
 			id: "223614334D5287E2"
@@ -26,7 +26,7 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Lua nativo + CC: Tweaked"
+			subtitle: "Sensores e programa no mesmo bloco"
 			tasks: [
 				{
 					id: "68AE7C6DC4509EE7"
@@ -41,11 +41,11 @@
 		{
 			dependencies: ["223614334D5287E2"]
 			description: [
-				"Conecte um computercraft:computer_advanced ao lado do Sputnik ou via cabos/modems."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Encostar tudo no computador não funciona em uma nave de verdade. Cabo de rede e modem com fio levam os dados para onde você quiser."
+				"Ligue o Sputnik ao computador por modem com fio e cabo: ponha um modem em cada um e clique nos dois até acender. Assim um computador só atende vários aparelhos."
+				"O comando peripherals lista tudo que está ligado. Lista vazia costuma ser modem apagado."
 			]
-			icon: { id: "computercraft:computer_advanced" }
+			icon: { id: "computercraft:wired_modem_full" }
 			id: "1A297638C02075B1"
 			optional: true
 			rewards: [
@@ -56,24 +56,25 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Programe missões e telas"
+			subtitle: "Um computador, vários aparelhos"
 			tasks: [
 				{
 					id: "32695E638A4B1C44"
-					item: { count: 1, id: "computercraft:computer_advanced" }
+					item: { count: 1, id: "computercraft:wired_modem_full" }
+					count: 2L
 					type: "item"
 				}
 			]
-			title: "Computador Avançado (CC: Tweaked)"
-			x: 2.4d
+			title: "Fios e Modems"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1A297638C02075B1"]
 			description: [
-				"Use wireless_modem_advanced para transmitir telemetria, coordenadas GPS e alertas de combustível."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Ender Modem manda mensagens entre a base e o satélite sem fio."
+				"O modem avançado alcança outras dimensões. Abra com rednet.open e identifique cada máquina com os.setComputerLabel."
+				"Use um protocolo com nome próprio em cada mensagem, para não misturar com os computadores dos vizinhos."
 			]
 			icon: { id: "computercraft:wireless_modem_advanced" }
 			id: "5DD8518430652D74"
@@ -95,15 +96,15 @@
 				}
 			]
 			title: "Comunicação Sem Fio (Rednet)"
-			x: 4.8d
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1A297638C02075B1"]
 			description: [
-				"Exiba altitude, velocidade, bioma orbital e status dos propulsores em um monitor_advanced."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Um bom painel mostra altitude, velocidade e combustível de longe."
+				"Monitores encostados viram uma tela só. O avançado tem cor e toque: o clique chega como evento monitor_touch."
+				"Atualize a tela uma vez por segundo. Desenhar a cada tick pesa e pisca."
 			]
 			icon: { id: "computercraft:monitor_advanced" }
 			id: "40F702710B675B86"
@@ -125,8 +126,8 @@
 				}
 			]
 			title: "Monitores de Controle"
-			x: 7.2d
-			y: 0.0d
+			x: 4.0d
+			y: 4.5d
 		}
 		{
 			dependencies: [
@@ -135,8 +136,8 @@
 			]
 			description: [
 				"No CC: Tweaked, use peripheral.find('sputnik') e chame: getBiomeInfo(), getBiomeName(), getGlobalPos(), getGlobalBiomeName(), getPhysics() e getDeepSpaceData()."
-				"Dica: salve as leituras periódicas em arquivo ou transmita via rednet.broadcast() para sua base na Terra."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Grave uma leitura por linha com fs.open e envie um resumo pela rednet. Um intervalo de alguns segundos basta."
+				"Teste cada método no prompt lua antes de escrever o programa. O pack já traz exemplos na pasta ascension do computador."
 			]
 			icon: { id: "computercraft:computer_advanced" }
 			id: "1C692C304A6B0606"
@@ -154,24 +155,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Métodos disponíveis em Lua"
+			subtitle: "Seis leituras em Lua"
 			tasks: [
 				{
 					id: "6FD1162B6351D8F1"
-					title: "[Checklist manual] Executei um script Lua lendo getPhysics() ou getDeepSpaceData() do Sputnik."
+					title: "Li uma posição do Sputnik em Lua."
 					type: "checkmark"
 				}
 			]
-			title: "API Real: SputnikPeripheral"
-			x: 9.6d
-			y: 0.0d
+			title: "Lendo o Sputnik"
+			x: 4.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["1C692C304A6B0606"]
 			description: [
-				"Propulsores Cosmonautics expõem os métodos reais: isActive(), setActive(bool), getThrust(), setThrust(int), getData(), getFuelThrottle(), getGimbal() e setGimbal(x,y,z)."
-				"Isso permite piloto automático de decolagem, hover e frenagem de acoplamento escrito 100% em Lua!"
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Os propulsores do Cosmonautics aceitam isActive(), setActive(bool), getThrust(), setThrust(int), getData(), getFuelThrottle(), getGimbal() e setGimbal(x,y,z)."
+				"Com elas você escreve decolagem automática, pairar e frear antes do encaixe."
+				"Comece com empuxo baixo e um botão de parada. Se o programa travar, Ctrl+T encerra e a redstone deve cortar a bomba."
 			]
 			icon: { id: "rocketnautics:rocket_thruster" }
 			id: "3AC691109A724C9B"
@@ -189,24 +190,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ThrusterMethods no CC: Tweaked"
+			subtitle: "Ligar, regular e apontar por Lua"
 			tasks: [
 				{
 					id: "21B6E8D1BBF6D61A"
-					title: "[Checklist manual] Controlei um propulsor Cosmonautics usando setActive/setThrust em Lua."
+					title: "Liguei e desliguei um propulsor por Lua."
 					type: "checkmark"
 				}
 			]
-			title: "API Real: Controle de Propulsores"
-			x: 12.0d
-			y: 0.0d
+			title: "Controlando Propulsores"
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["223614334D5287E2"]
 			description: [
-				"O rocketnautics:hologram_block projeta os planetas e órbitas em escala ajustável dentro da sala de controle."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O bloco projeta planetas e órbitas em volta dele."
+				"Clique nos pontos de configuração do bloco para aumentar ou diminuir a projeção."
+				"Ponha no centro da sala, com três blocos livres em volta, para enxergar as órbitas de todos os lados."
 			]
 			icon: { id: "rocketnautics:hologram_block" }
 			id: "3EFAE8BA66B7071D"
@@ -219,7 +220,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Mapa 3D do sistema solar"
+			subtitle: "O universo no meio da sala"
 			tasks: [
 				{
 					id: "3B987FD199FF982E"
@@ -228,15 +229,15 @@
 				}
 			]
 			title: "Mesa Holográfica"
-			x: 12.0d
-			y: 1.9d
+			x: 2.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["1A297638C02075B1"]
 			description: [
-				"O geo_scanner do Advanced Peripherals complementa satélites e sondas identificando concentrações de minérios."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Geo Scanner do Advanced Peripherals lista os minérios próximos."
+				"O Geo Scanner informa os blocos em volta por Lua e consome energia conforme o raio. Comece com raio pequeno."
+				"Filtre pela tag de minérios antes de imprimir. A lista crua tem centenas de linhas."
 			]
 			icon: { id: "advancedperipherals:geo_scanner" }
 			id: "1CDB9060FF0E95A7"
@@ -249,7 +250,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Mapeamento de minérios em órbita/superfície"
+			subtitle: "Minério sem cavar às cegas"
 			tasks: [
 				{
 					id: "5486930530C280E1"
@@ -258,15 +259,15 @@
 				}
 			]
 			title: "Geo Scanner Planetário"
-			x: 9.6d
-			y: 1.9d
+			x: 4.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["223614334D5287E2"]
 			description: [
 				"Monte ascension_space_probe_sputnik como plataforma leve de sensores e telemetria."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"A sonda leva Sputnik, painel e um RCS embaixo. É pequena de propósito: serve para aprender a controlar por Lua."
+				"Lembre do carregamento permanente de chunk. Recolha a sonda quando terminar o teste."
 			]
 			icon: { id: "rocketnautics:sputnik" }
 			id: "22E71565C260D8B8"
@@ -288,13 +289,13 @@
 			tasks: [
 				{
 					id: "6031843E727DF03C"
-					title: "[Checklist manual] Montei uma sonda Sputnik com painel solar e RCS."
+					title: "A sonda está montada e responde ao computador."
 					type: "checkmark"
 				}
 			]
 			title: "Schematic: Sonda Sputnik Compacta"
-			x: 7.2d
-			y: 1.9d
+			x: 2.0d
+			y: 4.5d
 		}
 		{
 			dependencies: [
@@ -303,8 +304,8 @@
 			]
 			description: [
 				"Use ascension_space_comm_satellite para expandir o alcance de comunicação e navegação."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O modem avançado fica no casco, ao lado do computador. Rode um programa de repetição para passar as mensagens adiante."
+				"O modem comum perde alcance no chão. Em altura ele vai muito mais longe."
 			]
 			icon: { id: "computercraft:wireless_modem_advanced" }
 			id: "28BEC518DCFCBBD1"
@@ -326,20 +327,20 @@
 			tasks: [
 				{
 					id: "2D8B8E0AD560823D"
-					title: "[Checklist manual] Implantei um satélite de comunicação orbital."
+					title: "O satélite repassa mensagens da base."
 					type: "checkmark"
 				}
 			]
 			title: "Schematic: Satélite de Comunicação"
-			x: 4.8d
-			y: 1.9d
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["5DD8518430652D74"]
 			description: [
 				"Posicione 4 computadores CC: Tweaked com modem sem fio formando um tetraedro e execute 'gps host <x> <y> <z>' — qualquer nave ou base poderá se localizar automaticamente."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Informe em cada máquina as coordenadas exatas dela. Um erro de um bloco estraga a posição de todo mundo."
+				"As quatro não podem ficar no mesmo plano. Confira com gps locate em um quinto computador."
 			]
 			icon: { id: "computercraft:computer_normal" }
 			id: "25565EA7CF67278C"
@@ -361,20 +362,20 @@
 			tasks: [
 				{
 					id: "1AFB8BDB4564CCF7"
-					title: "[Checklist manual] Configurei pelo menos um nó de GPS/telemetria orbital."
+					title: "gps locate devolveu a posição correta."
 					type: "checkmark"
 				}
 			]
 			title: "Rede GPS Orbital"
-			x: 2.4d
-			y: 1.9d
+			x: 6.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["28BEC518DCFCBBD1"]
 			description: [
-				"A nova estrutura natural orbital_relay_satellite gera com Sputnik, modem, AE2 Drive e cofre de telemetria prontos para recuperação."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Um relé antigo ainda orbita a Terra com Sputnik, modem e um cofre de telemetria."
+				"Ele aparece na órbita. Use a Explorer's Compass quando já estiver na órbita da Terra e leve blocos para ponte."
+				"Não achou? Nada no livro depende dele. As mesmas peças saem da oficina, e as pistas têm outra fonte."
 			]
 			icon: { id: "ascension:ancient_telemetry_chip" }
 			id: "75E4FBFAC41121EE"
@@ -396,13 +397,14 @@
 			tasks: [
 				{
 					id: "19772FBE9AC4A729"
-					title: "[Checklist manual] Encontrei ou recuperei peças de um orbital_relay_satellite."
-					type: "checkmark"
+					structure: "ascension:orbital_relay_satellite"
+					title: "Encontre o relé abandonado"
+					type: "structure"
 				}
 			]
 			title: "Satélite de Relé Abandonado"
-			x: 0.0d
-			y: 1.9d
+			x: 8.0d
+			y: 0.0d
 		}
 	]
 	subtitle: ["Sputnik, programação Lua, CC: Tweaked, telemetria e constelações"]

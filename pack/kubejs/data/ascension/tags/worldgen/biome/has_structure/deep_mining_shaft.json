@@ -8,6 +8,30 @@
     "minecraft:savanna_plateau",
     "minecraft:taiga",
     "regions_unexplored:arid_mountains",
-    "regions_unexplored:highland_fields"
+    "regions_unexplored:highland_fields",
+    {
+      "id": "biomesoplenty:highland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:crag",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:wasteland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:wasteland_steppe",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:coniferous_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:fir_clearing",
+      "required": false
+    }
   ]
 }

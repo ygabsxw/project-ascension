@@ -262,6 +262,117 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Aviso aos turnos"
+                  },
+                  "author": "Caio Brandt",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-004 · Dia 188, Ano 61\\n\\nTodas as máquinas devem ser esvaziadas antes do fim do turno. Sem material dentro, sem carga, sem combustível. Quem abrir isto depois não pode se machucar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não levem as peças. Deixem tudo no lugar e as portas destrancadas. As plantas das linhas ficam no arquivo do complexo subterrâneo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para achar o complexo: na Explorer's Compass, procure por industrial_bunker. Ele fica sob planícies e savanas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-004"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Barragem: turno da noite"
+                  },
+                  "author": "Operador 3",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-026 · Dia 142, Ano 60\\n\\nTurbina 2 girou sozinha por quatro minutos com a comporta fechada. O gerador registrou carga. Desliguei e desci para olhar. Água parada, eixo quente.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O pessoal do Aether esteve aqui e só fez uma pergunta: se alguém ouviu um som grave. Ouvi. Achei que era o eixo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A barragem aparece na bússola como hydroelectric_dam, sempre em rios.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-026"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Terminais da colônia"
+                  },
+                  "author": "Suporte de Campo",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-032 · Dia 140, Ano 61\\n\\nTodas as unidades passam a guardar cópia local do arquivo. Nada depende da central. O programa se chama legado e abre sem senha.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para ler um documento, digite legado arquivo e o código dele. Sem código, o programa mostra só os que já foram lidos.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Se a tela pedir uma frase de sete palavras, ainda não é para você. Volte depois.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-032"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 16
+        }
+      ]
     }
   ]
 }

@@ -9,6 +9,30 @@
     "regions_unexplored:autumnal_maple_forest",
     "regions_unexplored:deciduous_forest",
     "regions_unexplored:maple_forest",
-    "regions_unexplored:boreal_taiga"
+    "regions_unexplored:boreal_taiga",
+    {
+      "id": "biomesoplenty:coniferous_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:fir_clearing",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:grassland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:prairie",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:pasture",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:field",
+      "required": false
+    }
   ]
 }

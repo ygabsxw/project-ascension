@@ -346,6 +346,9 @@ def _classify_table(key: str) -> tuple[str, str]:
 
 def enhance_loot_tables(loot_tables: dict[str, dict]) -> dict[str, int]:
     """Append stratified Phase 16 thematic pools to every chest loot table (preserving all original pools)."""
+    from structures_p12.loot_p18 import oil_pools
+    from structures_p12.loot_p18_docs import doc_pools
+
     stats = {"tables": 0, "common": 0, "tech": 0, "vault": 0}
     for key, table in loot_tables.items():
         if not isinstance(table, dict) or table.get("type") != "minecraft:chest":
@@ -358,6 +361,8 @@ def enhance_loot_tables(loot_tables: dict[str, dict]) -> dict[str, int]:
             pools.append(copy.deepcopy(fpool["tech"]))
         if tier == "vault":
             pools.append(copy.deepcopy(fpool["vault"]))
+        pools.extend(copy.deepcopy(oil_pools(key)))
+        pools.extend(doc_pools(key))
         stats["tables"] += 1
         stats[tier] += 1
     return stats

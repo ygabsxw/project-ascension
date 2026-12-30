@@ -5,14 +5,14 @@
 	group: "591025DFA36F34D9"
 	icon: { id: "create_submarine:sonar" }
 	id: "162A8D692BC98640"
-	order_index: 8
+	order_index: 12
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: construir barcos (High Seas) e submarinos selados (Deep Seas) para explorar o abismo."
-				"Atenção crítica: o oxigênio e a pressão do Deep Seas são independentes do Space Suit do Ad Astra!"
-				"Dica: teste sempre em águas rasas antes de descer para oceanos profundos ou bases abissais."
+				"High Seas cuida de barcos à vela e a motor. Deep Seas cuida de submarinos, pressão e ar. Você pode seguir só um dos caminhos."
+				"O ar do submarino vem de Electrolyzer e Oxygene Diffuser. Traje espacial e tanques do Ad Astra pertencem a outro sistema e não protegem um casco do mar."
+				"Faça os primeiros testes em água rasa, com saída livre para a superfície. Um casco reprovado a dez metros não melhora a cem."
 			]
 			icon: { id: "create_submarine:sonar" }
 			id: "77F9ABC36FAD07D4"
@@ -26,26 +26,26 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "NÃO confunda oxigênio Deep Seas vs Ad Astra!"
+			subtitle: "O oxigênio do mar não é o do espaço"
 			tasks: [
 				{
 					id: "2E6997EDD741E17D"
-					title: "[Checklist manual] Entendi a diferença entre oxigênio marinho (Deep Seas) e espacial (Ad Astra)."
+					title: "Entendi a diferença entre oxigênio marinho (Deep Seas) e espacial (Ad Astra)."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Navegação & Mergulho Real"
+			title: "Guia: Navegação & Mergulho"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["77F9ABC36FAD07D4"]
 			description: [
-				"Como montar: construa casco fechado com madeira leve, posicione sails, rudder (leme) e anchor (âncora)."
-				"Operação: baixe a âncora ao estacionar no porto para a correnteza não levar o barco embora!"
-				"Verificação: navegue em linha reta, faça curva completa com o leme e ancore com segurança."
+				"Com leme e âncora prontos, dê ao barco força própria. A Wind Vane aponta o vento; o Boat Engine queima combustível e resolve as manobras no porto."
+				"Velas atravessadas rendem com vento por trás. Velas ao longo do convés rendem com vento de lado. O barco sempre anda para longe do leme, que precisa ficar na popa e dentro da água."
+				"Barco parado com vela aberta está contra o vento: gire até a seta da Wind Vane ajudar. O motor deve ficar na popa, com a hélice submersa."
 			]
-			icon: { id: "create_high_seas:rudder" }
+			icon: { id: "create_high_seas:wind_vane" }
 			id: "4D26BDB06C23168D"
 			optional: true
 			rewards: [
@@ -56,35 +56,35 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Seu primeiro barco funcional"
+			subtitle: "Vela para viajar, motor para atracar"
 			tasks: [
 				{
 					id: "18B18DA588F2A767"
-					item: { count: 1, id: "create_high_seas:rudder" }
+					item: { count: 1, id: "create_high_seas:wind_vane" }
 					type: "item"
 				}
 				{
 					id: "2762800E5AB0532A"
-					item: { count: 1, id: "create_high_seas:anchor" }
+					item: { count: 1, id: "create_high_seas:boat_engine" }
 					type: "item"
 				}
 				{
 					id: "597B11F408DEC419"
 					item: { count: 1, id: "create_high_seas:white_sail" }
-					count: 2L
+					count: 8L
 					type: "item"
 				}
 			]
-			title: "High Seas · Velas, Leme e Âncora"
-			x: 2.4d
-			y: 0.0d
+			title: "High Seas · Vento e Motor"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["4D26BDB06C23168D"]
+			dependencies: ["77F9ABC36FAD07D4"]
 			description: [
-				"O que são: ballast_tank e ballast_vent regulam quanta água entra/sai para subir ou descer."
-				"Como montar: distribua tanques de lastro igualmente entre proa e popa para o casco não inclinar!"
-				"Erro comum: lastro desequilibrado faz o submarino afundar de bico."
+				"Tanques de lastro mudam o peso do submarino. A Ballast Vent é a boca para o mar: por ela a água entra e sai, sem precisar de rotação nem redstone."
+				"Encoste a válvula na água e ligue-a aos tanques com uma bomba. Bomba puxando do mar, o submarino desce; invertida, ele sobe. Divida os tanques entre a frente e a traseira."
+				"Cada tanque move uma parte limitada da massa. Se o submarino não desce ou não sobe, acrescente tanques antes de trocar a bomba."
 			]
 			icon: { id: "create_submarine:ballast_tank" }
 			id: "77EC88F0A751B88C"
@@ -97,12 +97,12 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Submersão e emersão controladas"
+			subtitle: "Encha para descer, esvazie para subir"
 			tasks: [
 				{
 					id: "2070E14745C6698A"
 					item: { count: 1, id: "create_submarine:ballast_tank" }
-					count: 2L
+					count: 4L
 					type: "item"
 				}
 				{
@@ -112,18 +112,18 @@
 					type: "item"
 				}
 			]
-			title: "Submarino · Lastro & Válvulas"
-			x: 4.8d
+			title: "Submarino · Lastro e Válvula"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["77EC88F0A751B88C"]
 			description: [
-				"O que montar: submarine_propeller na popa, oxygene_diffuser no interior selado e sonar na cabine."
-				"Segurança: leve sempre diving_chestplate, diving_leggings e oxygen_bucket extras para emergências!"
-				"Verificação: verifique a vedação da escotilha antes de mergulhar além de Y=20."
+				"O Electrolyzer tira oxigênio da água usando FE ou, com um Shaft no encaixe de módulo, usando rotação. O Oxygene Diffuser espalha esse ar pela cabine."
+				"Leve água ao Electrolyzer, o oxigênio ao Diffuser e um sinal de redstone para ligá-lo. O Pump Controller, entre a válvula e os lastros, obedece à profundidade marcada no Command Sub, o computador de bordo."
+				"Quanto maior a cabine, mais oxigênio ela gasta. Se o ar acabar, suba primeiro e procure o vazamento na superfície."
 			]
-			icon: { id: "create_submarine:submarine_propeller" }
+			icon: { id: "create_submarine:electrolyzer" }
 			id: "152D110756A7057B"
 			optional: true
 			rewards: [
@@ -134,11 +134,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Equipamentos de expedição abissal"
+			subtitle: "Respire e controle o mergulho"
 			tasks: [
 				{
 					id: "74606F3900238716"
-					item: { count: 1, id: "create_submarine:submarine_propeller" }
+					item: { count: 1, id: "create_submarine:electrolyzer" }
 					type: "item"
 				}
 				{
@@ -148,22 +148,22 @@
 				}
 				{
 					id: "6805F70BD0E6C601"
-					item: { count: 1, id: "create_submarine:sonar" }
+					item: { count: 1, id: "create_submarine:pump_controller" }
 					type: "item"
 				}
 			]
-			title: "Propulsão, Sonar & Oxigênio"
-			x: 4.8d
-			y: 1.9d
+			title: "Ar a Bordo e Pump Controller"
+			x: 4.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["152D110756A7057B"]
+			dependencies: ["77F9ABC36FAD07D4"]
 			description: [
-				"Como usar: vista diving_chestplate e diving_leggings para explorar ruínas e coletar loot fora da cabine."
-				"Dica: deixe iluminação e Waystone na base abissal para facilitar o retorno."
-				"Próximo passo: localize a Estação Abissal Abandonada (ascension:abyssal_research_station)!"
+				"O Copper Diving Suit soma capacete, peitoral, calças e botas. Completo, aguenta até 280 m. Incompleto, a pressão machuca depois de 120 m e mata aos 180 m."
+				"Leve um Copper Backtank carregado: com o traje, o capacete respira dele mesmo dentro do inventário, começando pelo tanque mais vazio."
+				"Confira as quatro peças antes de abrir a escotilha. O destino natural é a Base de Pesquisa Abissal, no fundo do oceano."
 			]
-			icon: { id: "create_submarine:diving_chestplate" }
+			icon: { id: "create:copper_diving_helmet" }
 			id: "337C8AE94B5F10DB"
 			optional: true
 			rewards: [
@@ -174,11 +174,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Saia do submarino com segurança"
+			subtitle: "A pressão não perdoa peça faltando"
 			tasks: [
 				{
 					id: "377CB0DC0655B721"
-					item: { count: 1, id: "create_submarine:diving_chestplate" }
+					item: { count: 1, id: "create:copper_diving_helmet" }
 					type: "item"
 				}
 				{
@@ -187,16 +187,20 @@
 					type: "item"
 				}
 			]
-			title: "Traje de Mergulho de Emergência"
-			x: 2.4d
-			y: 1.9d
+			title: "Traje de Mergulho Completo"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["337C8AE94B5F10DB"]
+			dependencies: [
+				"152D110756A7057B"
+				"337C8AE94B5F10DB"
+			]
+			dependency_requirement: "one_completed"
 			description: [
-				"Roteiro: sele a cabine, imerja lentamente, verifique ar e pressão, navegue com o sonar e retorne à superfície."
-				"Dica: salve e reabra o mundo com o submarino ancorado para confirmar persistência."
-				"Próximo passo: explore os oceanos no capítulo Exploração Oceânica."
+				"Faça um mergulho com o submarino ou com o traje completo. Desça em etapas, pare em cada uma e olhe o barômetro, o ar e as paredes."
+				"As Pressure Goggles pintam de vermelho o bloco perto do limite. Troque os pontos fracos do casco antes de ir mais fundo."
+				"Volte à superfície, salve e reabra o mundo com o submarino ancorado. As expedições pedem isso funcionando sem surpresa."
 			]
 			icon: { id: "create_submarine:diving_chestplate" }
 			id: "1223F07CF978C29D"
@@ -209,17 +213,17 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Validação completa da embarcação"
+			subtitle: "Descer é fácil, voltar é o teste"
 			tasks: [
 				{
 					id: "2668E96A636EF55E"
-					title: "[Checklist manual] Realizei mergulho de teste, retorno à superfície e conferi vedação/oxigênio."
+					title: "Realizei mergulho de teste, retorno à superfície e conferi vedação/oxigênio."
 					type: "checkmark"
 				}
 			]
-			title: "Check: Mergulho & Retorno Seguro"
-			x: 0.0d
-			y: 1.9d
+			title: "Check: Mergulho e Retorno"
+			x: 6.0d
+			y: 0.0d
 		}
 	]
 	subtitle: ["Flutuabilidade, lastro, oxigênio subaquático, sonar e expedição oceânica"]

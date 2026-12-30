@@ -5,13 +5,15 @@
 	group: "4810E88036EA4D54"
 	icon: { id: "botania:terra_plate" }
 	id: "2E0920A4262C247C"
-	order_index: 5
+	order_index: 3
 	quest_links: []
 	quests: [
 		{
+			dependencies: ["62945DB693F68101"]
 			description: [
-				"Objetivo: fabricar a Starbuncle Wheel (ars_creo:starbuncle_wheel), o ME Source Jar (arseng:me_source_jar) e o Advanced Dominion Wand (ars_additions:advanced_dominion_wand)."
-				"Integração: converta energia mágica Source em rotação Create (Ars Creo), armazene Source diretamente na rede AE2 (Ars Énergistique) e desbloqueie focos elementais com Ars Elemental."
+				"O Source Acceptor, do Ars Énergistique, liga a Source à rede do AE2. Células próprias guardam o que sobra."
+				"A receita do ME Source Jar aceita um jarro comum e uma ME Interface. Ele se comporta como jarro, mas usa o estoque da rede."
+				"A Advanced Dominion Wand, do Ars Additions, facilita ligar muitos pontos em sequência."
 			]
 			id: "15DFCBEB9577C81A"
 			optional: true
@@ -23,16 +25,16 @@
 				}
 			]
 			shape: "gear"
-			subtitle: "Ars Creo, Ars Énergistique, Ars Elemental e Ars Additions"
+			subtitle: "Complementos que poupam caminhada"
 			tasks: [
 				{
 					id: "2ACC4BE6DB232193"
-					item: { count: 1, id: "ars_creo:starbuncle_wheel" }
+					item: { count: 1, id: "arseng:source_storage_cell_1k" }
 					type: "item"
 				}
 				{
 					id: "482C231BBC028890"
-					item: { count: 1, id: "arseng:me_source_jar" }
+					item: { count: 1, id: "arseng:source_acceptor" }
 					type: "item"
 				}
 				{
@@ -41,15 +43,16 @@
 					type: "item"
 				}
 			]
-			title: "Ars Nouveau × Create × AE2"
+			title: "Ars com AE2 e varinha avançada"
 			x: 0.0d
-			y: -1.5d
+			y: 0.0d
 		}
 		{
-			dependencies: ["15DFCBEB9577C81A"]
+			dependencies: ["62945DB693F68101"]
 			description: [
-				"Objetivo: fabricar o Spell Horn (ars_elemental:spell_horn) ou conquistar o Abyss Spell Book (cataclysm_spellbooks:abyss_spell_book) em desafios do Cataclysm."
-				"Atenção de Era: Mark of Mastery (Era IV) e os Spell Books de Cataclysm (Era VI) são opcionais e excluídos do ProjectE."
+				"O complemento cria focos, roupas e torretas de Fogo, Água, Ar e Terra. Cada foco fortalece a escola dele."
+				"O Spell Horn lança o feitiço gravado em todos ao redor quando você sopra. O Advanced Spell Prism redireciona feitiços e aceita lentes."
+				"A Mark of Mastery, que abre os focos maiores, pertence à Era IV."
 			]
 			id: "761FF21932BD0902"
 			optional: true
@@ -61,7 +64,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Focos elementais e grimórios temáticos de bosses"
+			subtitle: "Quatro elementos, quatro especialidades"
 			tasks: [
 				{
 					id: "31F5A5B6B0F0B75C"
@@ -70,18 +73,20 @@
 				}
 				{
 					id: "1BC6EC7E92BDC2DE"
-					item: { count: 1, id: "cataclysm_spellbooks:abyss_spell_book" }
+					item: { count: 1, id: "ars_elemental:advanced_prism" }
 					type: "item"
 				}
 			]
-			title: "Ars Elemental & Cataclysm: Spellbooks"
-			x: 2.5d
-			y: -1.5d
+			title: "Ars Elemental"
+			x: 0.0d
+			y: 1.5d
 		}
 		{
+			dependencies: ["1C80D785B65FA4A5"]
 			description: [
-				"Objetivo: fabricar o Lexica Botania (botania:lexicon), uma Pure Daisy (botania:pure_daisy) e uma Mana Pool (botania:mana_pool)."
-				"Como começar: coloque pedra ou madeira ao redor da Pure Daisy para obter Livingrock/Livingwood. Depois gere mana com Endoflames para encher sua Mana Pool."
+				"A Endoflame queima combustível que cai no chão perto dela e produz mana. Carvão jogado aos poucos rende melhor que uma pilha de uma vez."
+				"O Mana Spreader recebe a mana da flor e dispara para a piscina. Ligue os dois com a Wand of the Forest."
+				"Se a piscina não enche, confira a mira do spreader e se há algum bloco no caminho do disparo."
 			]
 			id: "43757A8C1E1FF03A"
 			optional: true
@@ -93,33 +98,34 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Automação elegante com flores geradoras (100% opcional)"
+			subtitle: "Endoflame, spreader e varinha"
 			tasks: [
 				{
 					id: "7C9FB0FD3F387C37"
-					item: { count: 1, id: "botania:lexicon" }
+					item: { count: 1, id: "botania:mana_spreader" }
 					type: "item"
 				}
 				{
 					id: "5EEEA675E4237F3B"
-					item: { count: 1, id: "botania:pure_daisy" }
+					item: { count: 1, id: "botania:endoflame" }
 					type: "item"
 				}
 				{
 					id: "6FACD61B93249A6F"
-					item: { count: 1, id: "botania:mana_pool" }
+					item: { count: 1, id: "botania:twig_wand" }
 					type: "item"
 				}
 			]
-			title: "Botania Revived · Mana & Natureza"
+			title: "Botania: gerar e levar mana"
 			x: 0.0d
-			y: 1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["43757A8C1E1FF03A"]
 			description: [
-				"Objetivo: fabricar a Terrestrial Agglomeration Plate (botania:terra_plate) — receita integrada com aço e Electrical Core — e avançar rumo a Terrasteel (Era V) e Gaia Ingot (Era VIII)."
-				"Dica: o portal de Alfheim (botania:alfheim_portal) exige mana contínua e abre trocas avançadas. Itens de endgame do Botania não possuem EMC."
+				"Jogue ferro em uma piscina com mana e ele vira Manasteel. É a base de ferramentas que se consertam com mana, anéis e máquinas."
+				"Oito lingotes cobrem um conjunto básico de ferramentas. Um Mana Tablet na mochila mantém todas inteiras."
+				"Guarde parte do estoque: a Terra Plate e o Terrasteel pedem mais."
 			]
 			id: "1C9F03235E46C39E"
 			optional: true
@@ -131,22 +137,25 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ponte opcional com aço e Electrical Core na Fase 10"
+			subtitle: "Ferro que passou pela piscina"
 			tasks: [
 				{
 					id: "56E7B5EB82A48F47"
-					item: { count: 1, id: "botania:terra_plate" }
+					item: { count: 1, id: "botania:manasteel_ingot" }
+					count: 8L
 					type: "item"
 				}
 			]
-			title: "Botania: Terra Plate & Terrasteel"
-			x: 2.5d
-			y: 1.5d
+			title: "Botania: Manasteel"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
+			dependencies: ["4B5B400EF4A2971D"]
 			description: [
-				"Objetivo: fabricar Gold Fiber (naturesaura:gold_fiber), um Nature Altar (naturesaura:nature_altar) e Infused Iron (naturesaura:infused_iron)."
-				"Dica: não esgote a aura do mesmo chunk sem replantar ou usar geradores de aura — fique atento aos efeitos ambientais!"
+				"O ritual acontece em volta de uma muda. Desenhe com Gold Powder, ponha os ingredientes nos Wooden Stands e faça a árvore crescer: ela consome tudo e entrega o item."
+				"Infused Stone sai do Natural Altar e gasta metade da aura do ferro infundido."
+				"Faça o ritual longe da casa. A árvore cresce de verdade antes de sumir."
 			]
 			id: "186EABF56F7F51A8"
 			optional: true
@@ -158,33 +167,37 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Use a aura viva ao redor da sua base sem destruí-la"
+			subtitle: "Suportes, folhas e pedra infundida"
 			tasks: [
 				{
 					id: "371626111D53165D"
-					item: { count: 1, id: "naturesaura:gold_fiber" }
+					item: { count: 1, id: "naturesaura:gold_leaf" }
 					count: 4L
 					type: "item"
 				}
 				{
 					id: "4D024D5DE661C66E"
-					item: { count: 1, id: "naturesaura:nature_altar" }
+					item: { count: 1, id: "naturesaura:wood_stand" }
+					count: 4L
 					type: "item"
 				}
 				{
 					id: "13433B0811314CFD"
-					item: { count: 1, id: "naturesaura:infused_iron" }
+					item: { count: 1, id: "naturesaura:infused_stone" }
+					count: 4L
 					type: "item"
 				}
 			]
-			title: "Nature's Aura · Alquimia Ambiental"
-			x: 5.0d
-			y: -1.5d
+			title: "Nature's Aura: Ritual da Floresta"
+			x: 0.0d
+			y: 4.5d
 		}
 		{
+			dependencies: ["1747BA744BACD4DE"]
 			description: [
-				"Objetivo: fabricar o Hero's Medallion (reliquary:hero_medallion) para armazenar XP ou o Sojourner's Staff (reliquary:sojourner_staff) para iluminação em expedições."
-				"Rota alternativa Fase 10: o Alkahestry Tome possui receita adicional com Digital Processor. Phoenix Down e Angelic Feather ficam em Era VI."
+				"A Void Tear guarda grande quantidade de um único item, e várias relíquias usam uma vazia na receita."
+				"O Apothecary Mortar mói ingredientes em essência. A essência vira poção no caldeirão do boticário, com efeitos combinados."
+				"Os materiais vêm de monstros: Nebulous Heart de Enderman e Catalyzing Gland de creeper ou ghast."
 			]
 			id: "77ACC334078C191A"
 			optional: true
@@ -196,28 +209,28 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Tochas infinitas, XP portátil e Alkahestry Tome (Era V)"
+			subtitle: "Uma lágrima que guarda baús"
 			tasks: [
 				{
 					id: "46E52F0CC63731FD"
-					item: { count: 1, id: "reliquary:hero_medallion" }
+					item: { count: 1, id: "reliquary:void_tear" }
 					type: "item"
 				}
 				{
 					id: "29B0B5DE121359C6"
-					item: { count: 1, id: "reliquary:sojourner_staff" }
+					item: { count: 1, id: "reliquary:apothecary_mortar" }
 					type: "item"
 				}
 			]
-			title: "Reliquary Reincarnations · Relíquias Úteis"
-			x: 5.0d
-			y: 1.5d
+			title: "Reliquary: Void Tear e pilão"
+			x: 0.0d
+			y: 6.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar o Bestiary (iceandfire:bestiary) e preparar equipamentos contra dragões e serpentes marinhas."
-				"Proteção da base: no Project Ascension, griefing de dragões, ciclopes e serpentes marinhas está DESLIGADO (griefing=false) e a distância segura do spawn é 1.500 blocos!"
-				"Endgame opcional: lingotes Dragonsteel (Fogo, Gelo e Raio) ficam em Era VIII e fora do ProjectE."
+				"Três manuscritos formam o Bestiary. Eles aparecem em baús de masmorra."
+				"O Tide Trident usa presas e escamas de serpente marinha, um diamante e osso de dragão. Vá ao mar com barco reserva e poção de respiração."
+				"Neste pack as criaturas não quebram blocos, e as grandes só surgem longe do ponto inicial do mundo."
 			]
 			id: "1E5C7BAC8E417436"
 			optional: true
@@ -229,7 +242,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Dragões, bestiário e Tide Trident em segurança"
+			subtitle: "Estude antes de cutucar"
 			tasks: [
 				{
 					id: "3837DC1B291D6BDC"
@@ -242,14 +255,15 @@
 					type: "item"
 				}
 			]
-			title: "Ice and Fire CE · Dragões (Sem Griefing!)"
-			x: 7.5d
-			y: -1.5d
+			title: "Ice and Fire: o bestiário"
+			x: 0.0d
+			y: 7.5d
 		}
 		{
 			description: [
-				"Objetivo: obter uma Honey Compass (the_bumblezone:honey_compass) e explorar a dimensão opcional the_bumblezone:the_bumblezone."
-				"Como sair: desça abaixo de Y=0 ou suba acima de Y=256 dentro da colmeia para retornar ao Overworld. Excelente sinergia com Productive Bees!"
+				"Arremesse uma Ender Pearl em uma colmeia ou ninho de abelhas para entrar."
+				"A Honey Compass leva uma bússola, mel, cristais de mel e pólen, tudo colhido lá dentro. Ela aponta estruturas da dimensão."
+				"Não pegue mel perto das abelhas sem preparo: a colmeia inteira reage. Para sair, suba ou desça até o limite do mundo."
 			]
 			id: "3CD2F1C284E35337"
 			optional: true
@@ -261,7 +275,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Jogue uma Ender Pearl em uma colmeia para entrar!"
+			subtitle: "Entre pela colmeia"
 			tasks: [
 				{
 					id: "23A9787D6D8E182B"
@@ -269,14 +283,15 @@
 					type: "item"
 				}
 			]
-			title: "The Bumblezone · Dimensão das Abelhas"
-			x: 7.5d
-			y: 1.5d
+			title: "The Bumblezone"
+			x: 0.0d
+			y: 9.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar o Catalyst (undergarden:catalyst) e minerar Cloggrum Ingot (undergarden:cloggrum_ingot) na dimensão undergarden:undergarden."
-				"Como entrar: construa uma moldura igual ao portal do Nether usando Stone Bricks e clique com o Catalyst. Forgotten Ingot fica em Era V."
+				"O Catalyst leva cobre, pedra e uma Ender Pearl. Use-o em uma moldura de Stone Bricks no formato do portal do Nether."
+				"Cloggrum é o primeiro metal útil dali. A armadura protege bem e é barata."
+				"Os Rotspawn passam a infecção uthérica. Trate cedo, porque ela piora com o tempo. O Forgotten Ingot pertence à Era V."
 			]
 			id: "7F115673E7906D92"
 			optional: true
@@ -288,7 +303,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Portal de Stone Bricks aceso com Catalyst"
+			subtitle: "Um jardim que não vê sol"
 			tasks: [
 				{
 					id: "3CEA87377F798DA9"
@@ -302,14 +317,16 @@
 					type: "item"
 				}
 			]
-			title: "The Undergarden · Mundo Subterrâneo"
-			x: 10.0d
-			y: -1.5d
+			title: "The Undergarden"
+			x: 0.0d
+			y: 10.5d
 		}
 		{
+			dependencies: ["68C7C8F25ED7D59D"]
 			description: [
-				"Objetivo: coletar Skyjade (deep_aether:skyjade) e experimentar o Aercloud Necklace (deep_aether:aercloud_necklace) explorando os novos biomas de The Aether."
-				"Dica: o portal do Aether usa Glowstone + Balde d'Água. Stratus Ingot fica em Era V como metal avançado opcional."
+				"O complemento traz florestas de Skyroot diferentes, nuvens e novos minérios para o Aether. Skyjade se funde na fornalha."
+				"Ferramentas de Skyjade usam gravetos de Skyroot, como as outras do Aether."
+				"O Aercloud Necklace é achado, não fabricado. O Stratus Ingot pertence à Era V."
 			]
 			id: "4488DBF1ABB6B2BB"
 			optional: true
@@ -321,7 +338,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Novos biomas, Skyjade e Stratus no Aether"
+			subtitle: "Mais andares no céu"
 			tasks: [
 				{
 					id: "33C87D4B52B7A38E"
@@ -335,11 +352,11 @@
 					type: "item"
 				}
 			]
-			title: "Deep Aether · Expansão Celeste"
-			x: 10.0d
-			y: 1.5d
+			title: "Deep Aether"
+			x: 0.0d
+			y: 12.0d
 		}
 	]
-	subtitle: ["Botania Revived, Ice and Fire CE, Ars Addons, Nature's Aura, Reliquary e dimensões"]
-	title: "Magia Expandida & Novas Dimensões"
+	subtitle: ["O segundo passo de cada escola e três dimensões opcionais"]
+	title: "Magia avançada e novas dimensões"
 }

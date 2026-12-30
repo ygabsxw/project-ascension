@@ -147,6 +147,83 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Abrigo lunar: rotina"
+                  },
+                  "author": "Yara Sobral",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-048 · Dia 230, Ano 61\\n\\nTrinta dias de rádio vazio. O distribuidor de oxigênio só segura o ar em sala fechada; duas portas, sempre uma fechada.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Dividimos a comida por dois anos. Marte responde às terças. Vênus parou.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Escrevo para não perder a conta. E porque alguém vai chegar, um dia, e vai querer saber se fomos bem. Fomos.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-048"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Terminais da colônia"
+                  },
+                  "author": "Suporte de Campo",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-032 · Dia 140, Ano 61\\n\\nTodas as unidades passam a guardar cópia local do arquivo. Nada depende da central. O programa se chama legado e abre sem senha.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para ler um documento, digite legado arquivo e o código dele. Sem código, o programa mostra só os que já foram lidos.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Se a tela pedir uma frase de sete palavras, ainda não é para você. Volte depois.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-032"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

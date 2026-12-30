@@ -5,14 +5,14 @@
 	group: "4810E88036EA4D54"
 	icon: { id: "botania:terrasteel_ingot" }
 	id: "6736D856B3DD935F"
-	order_index: 8
+	order_index: 2
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Cada mod traz uma fantasia única: mana natural (Botania), espíritos (Occultism), aura ambiental (Nature's Aura) e alquimia."
-				"Dica: todas as escolas coexistem sem travar a rota tecnológica principal!"
-				"Use Lexica Botania, Dictionary of Spirits e Patchouli como manuais dentro do jogo."
+				"Botania cultiva flores que geram mana. Occultism chama espíritos com giz e velas. Nature's Aura usa a energia do próprio bioma."
+				"Forbidden & Arcanus forja relíquias, EvilCraft e Neo Vitae trabalham com sangue, Mahou Tsukai desenha círculos no chão e Reliquary junta talismãs úteis."
+				"Cada uma tem um livro próprio dentro do jogo. Pegue uma escola por vez: elas competem pelo mesmo espaço na base."
 			]
 			icon: { id: "botania:lexicon" }
 			id: "1747BA744BACD4DE"
@@ -26,24 +26,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Escolha sua favorita sem obrigação"
+			subtitle: "Escolha pela fantasia que mais agrada"
 			tasks: [
 				{
 					id: "268E0283F8544784"
-					title: "[Checklist manual] Escolhi ao menos uma escola mágica opcional para explorar."
+					title: "Escolhi uma escola de magia para começar."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Escolas Místicas Diversas"
+			title: "Escolas de magia"
 			x: 0.0d
-			y: 0.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["1747BA744BACD4DE"]
 			description: [
-				"Fluxo: cerque a Pure Daisy com Stone/Wood → Livingrock/Livingwood → Mana Spreader + Endoflame → Mana Pool!"
-				"Dica: uma boa linha de Endoflames com bloco de carvão gera mana estável enquanto você cuida da base."
-				"Erro comum: esquecer de vincular o Mana Spreader à Pool com a Wand of the Forest."
+				"A Pure Daisy transforma o que está em volta dela. Cerque a flor com pedra para obter Livingrock e com troncos para obter Livingwood."
+				"A Mana Pool guarda a mana e também é uma bancada: jogue itens nela para infundir. Pérolas do End viram Mana Pearls ali."
+				"A Lexica Botania explica cada flor com desenhos. Ela é feita só com um livro e uma muda."
 			]
 			icon: { id: "botania:lexicon" }
 			id: "1C80D785B65FA4A5"
@@ -56,7 +56,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Livingrock, Livingwood e primeira mana"
+			subtitle: "Lexica, Pure Daisy e Mana Pool"
 			tasks: [
 				{
 					id: "3279683437008622"
@@ -74,16 +74,16 @@
 					type: "item"
 				}
 			]
-			title: "Botania · Pure Daisy & Mana Pool"
-			x: 2.4d
+			title: "Botania: pedra viva e a primeira piscina"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1C80D785B65FA4A5"]
 			description: [
-				"Como usar: Runic Altar cria runas elementais; Terra Plate (receita integrada na Fase 10!) forja Terrasteel Ingots!"
-				"Atenção: mantenha bastante mana fluindo na Terra Plate (Sparks aceleram muito!)."
-				"Endgame opcional: abra o Alfheim Portal (Era V) e enfrente o Gaia Guardian para Gaia Ingot (Era VIII)."
+				"O Runic Altar cria runas com mana. Elas entram em anéis, flores e máquinas melhores."
+				"A Terra Plate junta Manasteel, Mana Diamond e Mana Pearl em Terrasteel. Neste pack a placa também tem uma receita com aço e um Electrical Core."
+				"A placa consome muita mana de uma vez. Ligue Sparks entre ela e as piscinas antes de jogar os itens. Terrasteel pertence à Era V."
 			]
 			icon: { id: "botania:runic_altar" }
 			id: "327D50B69561385C"
@@ -96,7 +96,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Evolua para Era V"
+			subtitle: "O metal verde · Era V"
 			tasks: [
 				{
 					id: "7167D5DA80D33A46"
@@ -114,18 +114,21 @@
 					type: "item"
 				}
 			]
-			title: "Botania · Runic Altar, Terra Plate & Terrasteel"
-			x: 4.8d
+			title: "Botania: runas e Terrasteel"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["327D50B69561385C"]
-			description: [
-				"Início: queime Demon's Dream para criar Spirit Fire → jogue pedra/ferro/diamante → Otherstone e Spirit Attuned Gems!"
-				"Armazenamento: Dimensional Matrix + Storage Controller + Stable Wormhole formam uma rede mágica de itens!"
-				"Dica: consulte o Dictionary of Spirits para desenhar corretamente cada círculo de giz."
+			dependencies: [
+				"1747BA744BACD4DE"
+				"27571E3DA8EAC306"
 			]
-			icon: { id: "occultism:dictionary_of_spirits" }
+			description: [
+				"Queime a fruta do Demon's Dream para acender o fogo espiritual. Ele transforma o que cai dentro: andesito vira Otherstone e diamante vira Spirit Attuned Gem."
+				"A Golden Sacrificial Bowl fica no centro de todo ritual. As tigelas comuns, em volta, recebem os ingredientes."
+				"O Dictionary of Spirits projeta o desenho do pentagrama no chão. Siga a prévia bloco a bloco e quase não há erro."
+			]
+			icon: { id: "occultism:golden_sacrificial_bowl" }
 			id: "6814A45929C2BA30"
 			optional: true
 			rewards: [
@@ -136,11 +139,12 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Mineração e armazenamento demoníaco"
+			subtitle: "Gema sintonizada e tigela dourada"
 			tasks: [
 				{
 					id: "389BC6929C6C170D"
-					item: { count: 1, id: "occultism:dictionary_of_spirits" }
+					item: { count: 1, id: "occultism:spirit_attuned_gem" }
+					count: 2L
 					type: "item"
 				}
 				{
@@ -154,16 +158,16 @@
 					type: "item"
 				}
 			]
-			title: "Occultism · Rituais, Espíritos & Iesnium"
-			x: 7.2d
-			y: 0.0d
+			title: "Occultism: fogo espiritual"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["6814A45929C2BA30"]
+			dependencies: ["1747BA744BACD4DE"]
 			description: [
-				"Fluxo: Gold Fiber → Natural Altar → Infused Iron → Sky Ingot (Era IV) → Depth Ingot (Era VI)."
-				"Cuidado: consumir muita aura do mesmo local gera efeitos negativos — use plantas/geradores para reabastecer!"
-				"Dica: excelente estética naturalista e ferramentas úteis de cultivo e transporte."
+				"Use Gold Fiber em uma árvore para que as folhas virem douradas. Elas são a base do Ritual da Floresta, que cria o Natural Altar."
+				"O altar infunde ferro com a aura do lugar. O gasto sai do chunk, não de você."
+				"Aura não é infinita. Se o ambiente começar a adoecer, pare os altares, plante árvores e espere."
 			]
 			icon: { id: "naturesaura:gold_fiber" }
 			id: "4B5B400EF4A2971D"
@@ -176,7 +180,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Equilíbrio de aura viva no chunk"
+			subtitle: "Ouro nas folhas, ferro na aura"
 			tasks: [
 				{
 					id: "129EF31EDDEBF37E"
@@ -196,18 +200,21 @@
 					type: "item"
 				}
 			]
-			title: "Nature's Aura · Alquimia Ambiental"
-			x: 9.6d
-			y: 0.0d
+			title: "Nature's Aura: o Altar Natural"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["4B5B400EF4A2971D"]
-			description: [
-				"Início: colete Arcane Crystal, Mundabitur Dust e Stellarite; monte a Hephaestus Forge sobre Smithing Table com pedestais."
-				"Destaque: Eternal Stella torna qualquer ferramenta/armadura compatível praticamente indestrutível!"
-				"Dica: use Aureal Bottles para carregar os rituais da forja."
+			dependencies: [
+				"1747BA744BACD4DE"
+				"29FB6988814C5666"
 			]
-			icon: { id: "forbidden_arcanus:arcane_crystal" }
+			description: [
+				"A forja nasce de uma base de Darkstone: 45 blocos polidos, 9 dourados e 4 Chiseled Arcane Polished Darkstone. No centro vai uma Smithing Table, e o Mundabitur Dust completa a transformação."
+				"Darkstone Pedestals em volta seguram os itens do ritual. Arcane Crystal Obelisks nos mesmos lugares geram Aureal sozinhos."
+				"A animação do Ponder mostra a planta completa. Deixe a área acima livre antes de transformar."
+			]
+			icon: { id: "forbidden_arcanus:hephaestus_forge" }
 			id: "2F49678D4297D266"
 			optional: true
 			rewards: [
@@ -218,38 +225,42 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Itens eternos (Eternal Stella!)"
+			subtitle: "Uma construção, não uma receita"
 			tasks: [
 				{
 					id: "3926B85203A04164"
-					item: { count: 1, id: "forbidden_arcanus:arcane_crystal" }
-					count: 4L
-					type: "item"
-				}
-				{
-					id: "63297734EB37476A"
-					item: { count: 1, id: "forbidden_arcanus:mundabitur_dust" }
+					item: { count: 1, id: "forbidden_arcanus:deorum_ingot" }
 					count: 2L
 					type: "item"
 				}
 				{
+					id: "63297734EB37476A"
+					item: { count: 1, id: "forbidden_arcanus:darkstone_pedestal" }
+					count: 4L
+					type: "item"
+				}
+				{
 					id: "1E952BA2EB043DDD"
-					item: { count: 1, id: "forbidden_arcanus:hephaestus_forge_tier_1" }
+					item: { count: 1, id: "forbidden_arcanus:chiseled_arcane_polished_darkstone" }
+					count: 4L
 					type: "item"
 				}
 			]
-			title: "Forbidden & Arcanus · Hephaestus Forge"
-			x: 9.6d
-			y: 1.9d
+			title: "Forbidden & Arcanus: a Forja de Hefesto"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["2F49678D4297D266"]
-			description: [
-				"Destaques: Blood Extractor + Blood Infuser, Broom (voo rápido!), Blood Chest (reparo automático) e Environmental Accumulator (muda clima!)."
-				"Dica: ótimo mod utilitário mesmo para quem foca em tecnologia."
-				"Verificação: confira receitas de Dark Gem Crushed no JEI."
+			dependencies: [
+				"1747BA744BACD4DE"
+				"13A1323DB13921CF"
 			]
-			icon: { id: "evilcraft:dark_gem" }
+			description: [
+				"O Blood Extractor recolhe o sangue das criaturas que você derrota com ele no inventário."
+				"O Dark Tank guarda dezesseis baldes e funciona até dentro da mochila. Junte vários na bancada para aumentar a capacidade sem perder o conteúdo."
+				"Dark Gem moída entra na vassoura e em outros itens. Guarde as primeiras em vez de gastar tudo em tanques."
+			]
+			icon: { id: "evilcraft:dark_gem_crushed" }
 			id: "660365410E9EC365"
 			optional: true
 			rewards: [
@@ -260,11 +271,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ferramentas sombrias e utilidades"
+			subtitle: "Extractor e Dark Tank"
 			tasks: [
 				{
 					id: "2DB204BD7C87BB34"
-					item: { count: 1, id: "evilcraft:dark_gem" }
+					item: { count: 1, id: "evilcraft:dark_gem_crushed" }
 					count: 4L
 					type: "item"
 				}
@@ -275,20 +286,20 @@
 				}
 				{
 					id: "76D1D0AF1BCAB327"
-					item: { count: 1, id: "evilcraft:blood_infuser" }
+					item: { count: 1, id: "evilcraft:dark_tank" }
 					type: "item"
 				}
 			]
-			title: "EvilCraft · Vassoura, Sangue & Clima"
-			x: 7.2d
-			y: 1.9d
+			title: "EvilCraft: extrair e guardar sangue"
+			x: 2.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["660365410E9EC365"]
+			dependencies: ["1747BA744BACD4DE"]
 			description: [
-				"Como funciona: use Incense Altar e Hellfire Forge para rituais, Throwing Daggers e Blood Orbs (Weak → Transcendent)."
-				"Dica: não exagere no auto-sacrifício — tenha sempre regeneração ou comida à mão!"
-				"Nota: Blood Magic clássico não possui release oficial 1.21.1 NeoForge; Neo Vitae é o substituto oficial do pack."
+				"O Ara Vitae transforma vida em Essentia Vitae. Coloque um diamante nele para criar o primeiro Orb of Vitae, que liga você à sua rede."
+				"O Incense Altar aumenta o rendimento do sacrifício, e o Hellfire Forge usa Spiritus para fabricar ferramentas."
+				"Encha o altar aos poucos e com comida na mão. Morrer na própria base é a forma mais comum de perder itens aqui."
 			]
 			icon: { id: "neovitae:incense_altar" }
 			id: "4130514668C66D63"
@@ -301,7 +312,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Alternativa 1.21.1 ao Blood Magic"
+			subtitle: "Sangue vira energia"
 			tasks: [
 				{
 					id: "2C1AA928C3754C2C"
@@ -319,16 +330,16 @@
 					type: "item"
 				}
 			]
-			title: "Neo Vitae · Sangue & Hellfire Forge"
-			x: 4.8d
-			y: 1.9d
+			title: "Neo Vitae: altar, incenso e forja"
+			x: 2.0d
+			y: 7.5d
 		}
 		{
-			dependencies: ["4130514668C66D63"]
+			dependencies: ["1747BA744BACD4DE"]
 			description: [
-				"Mahou Tsukai: use Dagger + Mortar & Pestle para desenhar círculos e forjar armas lendárias (Caliburn/Morgan)."
-				"Reliquary: Hero's Medallion (armazena XP), Sojourner's Staff (tochas infinitas), Alkahestry Tome (Era V) e Phoenix Down (Era VI)."
-				"Dica: todas as relíquias poderosas são excluídas do ProjectE."
+				"No Mahou Tsukai, o pilão rende dois pós por material, e o martelo só um. Cada pó decide a família do círculo que você desenha."
+				"No Reliquary, o Hero's Medallion guarda experiência para usar depois, e o Sojourner's Staff carrega e coloca tochas."
+				"As peças do Reliquary vêm de partes de monstros. Uma noite de caça variada resolve quase todas."
 			]
 			icon: { id: "mahoutsukai:mortar_and_pestle" }
 			id: "292F49D0993D562B"
@@ -341,7 +352,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Círculos mágicos e relíquias utilitárias"
+			subtitle: "Mahou Tsukai e Reliquary"
 			tasks: [
 				{
 					id: "654A68E2A91A55D1"
@@ -359,11 +370,11 @@
 					type: "item"
 				}
 			]
-			title: "Mahou Tsukai & Reliquary"
-			x: 2.4d
-			y: 1.9d
+			title: "Pilão, medalhão e cajado"
+			x: 2.0d
+			y: 9.0d
 		}
 	]
-	subtitle: ["Botania completo, Occultism, Nature's Aura, Forbidden & Arcanus, EvilCraft, Neo Vitae e Mahou"]
-	title: "Magia · Botania Revived, Occultism, Aura & Alquimia"
+	subtitle: ["Primeiros passos em oito escolas de magia"]
+	title: "Magia · Flores, espíritos, aura e sangue"
 }

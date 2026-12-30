@@ -5,16 +5,16 @@
 	group: "591025DFA36F34D9"
 	icon: { id: "create:track_station" }
 	id: "6DB1FCD0E8206575"
-	order_index: 5
+	order_index: 3
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: construir trens automatizados para levar minérios, petróleo e pacotes entre bases."
-				"Por quê: trens do Create atravessam chunks descarregados automaticamente sem lag de chunkloaders!"
-				"Dica: combine Create Trains com Steam 'n' Rails para estilos Locometal, switches e semáforos."
+				"Trens levam cargas grandes e continuam viajando por chunks descarregados, porque o jogo acompanha a posição deles na linha. Brocas e outras máquinas a bordo só trabalham perto de alguém."
+				"Comece pela Sturdy Sheet: pó de obsidiana recebe lava em um Spout e passa pela prensa. Ela entra no Train Casing, base das peças de estação."
+				"Falta pó? Triture obsidiana nas Crushing Wheels. Vale automatizar essa peça antes de projetar uma linha com várias paradas."
 			]
-			icon: { id: "create:track_station" }
+			icon: { id: "create:sturdy_sheet" }
 			id: "2286FC5A57E3B927"
 			optional: true
 			rewards: [
@@ -26,24 +26,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Transporte pesado em longa distância"
+			subtitle: "A chapa por trás de cada estação"
 			tasks: [
 				{
 					id: "5D297CABED82FE1A"
-					item: { count: 1, id: "create:track_station" }
+					item: { count: 1, id: "create:sturdy_sheet" }
 					type: "item"
 				}
 			]
-			title: "Guia: Rede Ferroviária"
+			title: "Material de Ferrovia: Sturdy Sheet"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2286FC5A57E3B927"]
 			description: [
-				"Como usar: clique em um ponto inicial e estenda até o destino (até 32 blocos por trecho, ou mais em reta)."
-				"Erro comum: curvas muito fechadas em declive — mantenha raios amplos para trens compridos."
-				"Dica: coloque blocos decorativos embaixo usando o modo de preenchimento do próprio trilho."
+				"Prepare 64 trilhos e construa um trecho de prova antes da linha definitiva. Ele mostra se o relevo e as curvas combinam com o tamanho do trem."
+				"Clique em um trilho existente e depois no ponto final para preencher o caminho. Segure a tecla de correr para obter a curva mais longa possível. Blocos na outra mão viram a base da via."
+				"Quando o encaixe é recusado, quase sempre a curva ficou fechada demais ou a rampa está íngreme. Recue o ponto inicial e tente de novo."
 			]
 			icon: { id: "create:track" }
 			id: "57705D3E0F66767B"
@@ -56,27 +56,27 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Curvas suaves e rampas"
+			subtitle: "64 trilhos, uma curva e uma rampa"
 			tasks: [
 				{
 					id: "35FED26BA9559A44"
 					item: { count: 1, id: "create:track" }
-					count: 16L
+					count: 64L
 					type: "item"
 				}
 			]
-			title: "Trilhos (Train Track)"
-			x: 2.4d
+			title: "Linha de Teste (Train Track)"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["57705D3E0F66767B"]
 			description: [
-				"Como montar: clique no trilho com o bloco Track Station e posicione a estação ao lado da linha."
-				"Uso: clique direito na estação, clique em 'Create New Train', coloque os Bogeys e monte o vagão com cola (Super Glue)."
-				"Dica: dê nomes claros às estações (ex.: 'Mina_Norte', 'Porto_Central') para facilitar horários."
+				"O Train Casing vira bogey quando colocado sobre o trilho durante a montagem. É o bogey que define onde cada vagão começa e como ele faz curva."
+				"Abra a estação, crie o trem e entre no modo de montagem. Ponha os bogeys, construa o vagão em cima e cole tudo com Super Glue. Todo trem precisa de Train Controls."
+				"Se a montagem falhar, leia o aviso da estação: costuma ser bloco sem cola, bogey faltando ou controles virados para o lado errado."
 			]
-			icon: { id: "create:track_station" }
+			icon: { id: "create:railway_casing" }
 			id: "603C7661167E842F"
 			optional: true
 			rewards: [
@@ -87,26 +87,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Crie, monte e pare trens"
+			subtitle: "O chassi que toca o trilho"
 			tasks: [
 				{
 					id: "67D1A676A1E99DA1"
-					item: { count: 1, id: "create:track_station" }
+					item: { count: 1, id: "create:railway_casing" }
 					type: "item"
 				}
 			]
-			title: "Estação (Track Station)"
-			x: 4.8d
+			title: "Train Casing e Bogeys"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["603C7661167E842F"]
 			description: [
-				"Como montar: posicione Train Controls voltados para a frente (use 2 em sentidos opostos para trens ida-e-volta!)."
-				"Operação: clique direito para dirigir com WASD; espaço apita. Para automação, coloque um Blaze/mob/Conductor num assento atrás."
-				"Erro comum: esquecer o assento atrás dos controles ao tentar usar um Schedule automático."
+				"Alguém precisa ocupar o assento em frente aos Train Controls para o trem seguir horários. Serve um Blaze Burner, uma criatura sentada ou um Conductor do Steam 'n' Rails."
+				"Coloque o assento encostado nos controles e traga a criatura com uma guia. Para sair de ré sem dar a volta, instale um segundo conjunto de controles na outra ponta."
+				"Trem que ignora o horário está sem motorista válido ou com o assento do lado errado. Na condução manual, segure espaço para se aproximar da estação."
 			]
-			icon: { id: "create:controls" }
+			icon: { id: "create:red_seat" }
 			id: "22A9B3A510DD0EB2"
 			optional: true
 			rewards: [
@@ -117,24 +117,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Pilote ou entregue para o maquinista"
+			subtitle: "Assento certo, motorista certo"
 			tasks: [
 				{
 					id: "48400A0ABAF5D145"
-					item: { count: 1, id: "create:controls" }
+					item: { count: 1, id: "create:red_seat" }
 					type: "item"
 				}
 			]
-			title: "Train Controls & Assento"
-			x: 7.2d
+			title: "Cabine e Maquinista"
+			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["22A9B3A510DD0EB2"]
 			description: [
-				"Como usar: clique direito no ar para editar paradas (Travel to Station) e condições (esperar 10s, cheio/vazio)."
-				"Ativação: clique com o Schedule no motorista do trem (Conductor/mob)."
-				"Verificação: confira se o trem sai da estação, para corretamente na próxima e retorna sem avisos vermelhos."
+				"O Train Schedule é a lista de paradas e das condições para partir: tempo, carga, inatividade e outras. Quem o segue é o motorista, não a estação."
+				"Clique com ele na mão para editar, acrescente cada estação pelo nome e escolha a condição de saída. Depois clique no motorista para entregar o horário."
+				"Avise a equipe antes de renomear estações: um nome que não existe mais deixa o trem parado. Você pode pegar o horário de volta a qualquer momento."
 			]
 			icon: { id: "create:schedule" }
 			id: "773F9AB5AB51470D"
@@ -147,7 +147,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Automação 100% sem jogador"
+			subtitle: "O trem trabalha sem você"
 			tasks: [
 				{
 					id: "1032461E647A0DF4"
@@ -156,15 +156,15 @@
 				}
 			]
 			title: "Train Schedule · Horários"
-			x: 9.6d
+			x: 8.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["773F9AB5AB51470D"]
 			description: [
-				"Como usar: coloque Track Signals dividindo a linha em blocos exclusivos (um trem por bloco)."
-				"Dica: em cruzamentos, use Chain Signal na entrada para nenhum trem bloquear a intersecção."
-				"Erro comum: sentido da seta invertido — use sempre a mesma direção de mão nos trilhos duplos."
+				"Sinais dividem a ferrovia em trechos, e cada trecho aceita um trem por vez. Só os trens com horário obedecem; quem dirige à mão precisa olhar a luz."
+				"Clique no trilho e coloque o Track Signal ao lado. Com a Wrench, o mesmo sinal muda para o modo de latão, que só libera a entrada se o trem puder sair do trecho. Use-o antes de cruzamentos."
+				"Trem parado diante de linha vazia? O sinal aponta para o outro lado, ou falta um segundo sinal no sentido oposto. O Track Observer avisa por redstone quando algo passa."
 			]
 			icon: { id: "create:track_signal" }
 			id: "7C130690A428CB5A"
@@ -177,7 +177,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Evite colisões em linhas compartilhadas"
+			subtitle: "Dois trens, uma linha, nenhuma batida"
 			tasks: [
 				{
 					id: "71CE90769A8E361F"
@@ -191,18 +191,18 @@
 					type: "item"
 				}
 			]
-			title: "Track Signals · Sinais de Via"
-			x: 9.6d
-			y: 1.9d
+			title: "Track Signals · Trechos Exclusivos"
+			x: 10.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["7C130690A428CB5A"]
+			dependencies: ["773F9AB5AB51470D"]
 			description: [
-				"Como montar: alinhe uma Portable Storage Interface no vagão e outra fixa a 1–2 blocos na estação."
-				"Por quê: ao parar, elas se conectam sozinhas e transferem itens ou fluidos para Vaults/Tanks."
-				"Dica: no Schedule, adicione a condição 'Inactivity' (5s) para o trem sair assim que terminar de carregar."
+				"Itens usam a Portable Storage Interface. Para petróleo, água ou lava, a peça é a Portable Fluid Interface, uma no vagão e outra na plataforma."
+				"Deixe 1 ou 2 blocos de vão entre as duas quando o trem parar. Conectada, a peça fixa enxerga todos os tanques do trem de uma vez, então canos e bombas trabalham normalmente."
+				"No horário, escolha partir quando a carga atingir o volume ou ficar inativa. Se nada flui, corte o redstone da interface fixa e confira o alinhamento."
 			]
-			icon: { id: "create:portable_storage_interface" }
+			icon: { id: "create:portable_fluid_interface" }
 			id: "2A06461448C56625"
 			optional: true
 			rewards: [
@@ -213,24 +213,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Portable Storage Interface em estações"
+			subtitle: "Portable Fluid Interface na estação"
 			tasks: [
 				{
 					id: "533EB6B59AB79D43"
-					item: { count: 1, id: "create:portable_storage_interface" }
+					item: { count: 1, id: "create:portable_fluid_interface" }
 					type: "item"
 				}
 			]
-			title: "Carga e Descarga Automática"
-			x: 7.2d
-			y: 1.9d
+			title: "Vagão-Tanque e Carga Líquida"
+			x: 10.0d
+			y: -0.75d
 		}
 		{
-			dependencies: ["2A06461448C56625"]
+			dependencies: ["603C7661167E842F"]
 			description: [
-				"O que adiciona: blocos Locometal, Track Switches (agulhas de desvio), Big Buffer e chapéus de maquinista."
-				"Como usar: dê um Conductor Cap a um golem/boneco ou use nos controles para operação temática."
-				"Próximo passo: conecte a estação ao seu porto ou aeroporto com Packager/Frogport!"
+				"O Steam 'n' Rails acrescenta condutores, desvios, engates, amortecedores e a família Locometal para locomotivas com visual próprio."
+				"Um Conductor nasce de um Andesite Casing que recebe o quepe. Ele dirige, aperta botões e carrega uma Toolbox. O Big Buffer marca o fim da linha."
+				"Segure Alt com peças da família Locometal para trocar a variante. Quem usa quepe de outra cor não consegue comandar o Conductor à distância."
 			]
 			icon: { id: "railways:big_buffer" }
 			id: "16776A1FC2296E6D"
@@ -243,7 +243,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Locometal, Buffer e Conductor"
+			subtitle: "Equipe e acabamento da linha"
 			tasks: [
 				{
 					id: "5F2FAD6639BC6E9E"
@@ -256,16 +256,19 @@
 					type: "item"
 				}
 			]
-			title: "Steam 'n' Rails · Estética e Switches"
-			x: 4.8d
-			y: 1.9d
+			title: "Steam 'n' Rails · Conductor e Buffers"
+			x: 6.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["16776A1FC2296E6D"]
+			dependencies: [
+				"773F9AB5AB51470D"
+				"2A06461448C56625"
+			]
 			description: [
-				"Objetivo: operar um trem real indo de A para B, transferindo carga e voltando em horário automático."
-				"Verificação: cheque se atravessa curvas, túneis e sinais sem descarrilar ou travar."
-				"Próximo passo: conecte mais estações ou explore petróleo TFMG e aviação."
+				"Escolha duas paradas de verdade, como a mina e a fundição. O trem deve carregar, viajar, descarregar e voltar sem ninguém a bordo."
+				"Acompanhe duas voltas completas. Depois afaste-se até o trem sair da área carregada e espere: ele precisa reaparecer no lado certo e no horário."
+				"Vagão que volta cheio indica destino lotado. Corrija isso antes de colocar o segundo trem, quando sinais e desvios entram em cena."
 			]
 			icon: { id: "create:track_station" }
 			id: "54998B957AFFAA0C"
@@ -278,17 +281,17 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Rota ida-e-volta validada"
+			subtitle: "Ida, descarga e volta"
 			tasks: [
 				{
 					id: "7341E04BC214C240"
-					title: "[Checklist manual] Operei um trem com Schedule e descarga automática entre duas estações."
+					title: "Operei um trem com Schedule e descarga automática entre duas estações."
 					type: "checkmark"
 				}
 			]
 			title: "Check: Primeiro Trem Automático"
-			x: 2.4d
-			y: 1.9d
+			x: 12.0d
+			y: 0.0d
 		}
 	]
 	subtitle: ["Trilhos, bogeys, estações, horários, sinais, carga/descarga e rede ferroviária"]

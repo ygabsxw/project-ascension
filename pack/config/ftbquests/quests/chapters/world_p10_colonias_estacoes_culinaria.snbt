@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "world_p10_colonias_estacoes_culinaria"
-	group: "4810E88036EA4D54"
+	group: "292D530A162DABE7"
 	icon: { id: "minecolonies:blockhuttownhall" }
 	id: "6698DAE81A9E29CA"
-	order_index: 4
+	order_index: 3
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: posicionar um Supply Camp (minecolonies:supplycampdeployer) e depois construir o Town Hall (minecolonies:blockhuttownhall) para fundar sua colônia."
-				"Por quê: aldeões construtores, fazendeiros, lenhadores e guardas coletam recursos e constroem edifícios reais automaticamente com blueprints do Structurize."
-				"Dica: escolha terreno plano fora do spawn principal e longe de áreas onde sua base Create/Sable precisa de espaço."
+				"O acampamento de suprimentos leva cinco baús e entrega o material do começo. Use-o antes da prefeitura: ele só pode ser colocado uma vez por pessoa. Há também uma versão de navio, para quem começa na água."
+				"Procure uma área plana, com espaço para crescer e longe das suas máquinas. A colônia ocupa muitos chunks e o construtor não desvia de trilho nem de cano."
+				"A prefeitura marca o centro. Quase todos os blocos da colônia usam uma Build Tool na receita, então faça várias: é só uma pedra e dois gravetos."
 			]
 			id: "2A271B7E739D0BE4"
 			optional: true
@@ -29,7 +29,7 @@
 				}
 			]
 			shape: "gear"
-			subtitle: "Comece com Supply Camp e Town Hall (100% opcional)"
+			subtitle: "Acampamento, terreno e prefeitura"
 			tasks: [
 				{
 					id: "697B0EAFDE76E759"
@@ -42,15 +42,15 @@
 					type: "item"
 				}
 			]
-			title: "MineColonies · Sua Própria Vila Viva"
+			title: "Fundar a Colônia"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["2A271B7E739D0BE4"]
 			description: [
-				"Objetivo: fabricar o Architect's Cutter (domum_ornamentum:architectscutter) e um Multi-Piston (multipiston:multipistonblock)."
-				"Como usar: combine dois blocos no Architect's Cutter para gerar paredes, telhados, portas e molduras em centenas de combinações — usado por obras do MineColonies e livre para qualquer base."
+				"O Architect's Cutter junta dois blocos em uma peça só: moldura de um, preenchimento de outro. Serve para parede, telhado, porta e painel, em qualquer base."
+				"As plantas do MineColonies pedem essas peças. Se o construtor parar por falta de um painel, olhe no pedido quais são os dois materiais e faça a combinação exata."
+				"O Multi-Piston empurra uma coluna de blocos por uma distância escolhida. É uma forma simples de fazer porta de garagem ou ponte levadiça."
 			]
 			id: "372351DC92937BA4"
 			optional: true
@@ -62,7 +62,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Materiais customizáveis exigidos pela colônia e ótimos para decoração"
+			subtitle: "Architect's Cutter e Multi-Piston"
 			tasks: [
 				{
 					id: "6515D0D18D0A6E27"
@@ -75,15 +75,15 @@
 					type: "item"
 				}
 			]
-			title: "Domum Ornamentum & Multi-Piston"
-			x: 2.2d
-			y: -1.5d
+			title: "Dois Materiais, uma Peça"
+			x: 0.0d
+			y: 1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar um Calendar (sereneseasons:calendar) e, opcionalmente, um Season Sensor (sereneseasons:season_sensor)."
-				"Configuração do pack: out_of_season_crop_behavior = 0 (crescem mais devagar, sem morrer!) e underground_fertility_level = 64 para estufas e bases subterrâneas."
-				"Dica: passe o mouse sobre sementes para ver em quais estações elas são férteis."
+				"Cultivo fora da estação cresce mais devagar neste pack. Ele não morre e não quebra, então a fazenda antiga continua viva no inverno."
+				"Passe o mouse sobre a semente para ver em que estações ela cresce normalmente. Abaixo da altura 64 o cultivo é sempre fértil, o que resolve com uma horta subterrânea bem iluminada."
+				"O Calendar mostra a estação e o Season Sensor transforma isso em sinal de redstone. Use o sinal para trocar a plantação ou acender um aviso."
 			]
 			id: "7BF3F456ECB70886"
 			optional: true
@@ -95,7 +95,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cultivos fora de estação crescem mais devagar, mas nunca quebram!"
+			subtitle: "Fora da estação cresce mais devagar"
 			tasks: [
 				{
 					id: "28C7338E7E148260"
@@ -108,14 +108,15 @@
 					type: "item"
 				}
 			]
-			title: "Serene Seasons · Estações sem Frustração"
-			x: 2.2d
-			y: 1.5d
+			title: "Plantar na Estação Certa"
+			x: 0.0d
+			y: 3.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar o Cooking Pot (farm_and_charm:cooking_pot) e o Stove (farm_and_charm:stove) do Farm & Charm."
-				"Por quê: este mod alimenta as receitas da padaria, do jantar elegante e da cervejaria da coleção Let's Do."
+				"O Silo seca colheitas: cevada, milho e aveia viram ingredientes de cerveja, e carne podre ou farinha de osso viram fertilizante. Nove tábuas rendem dois blocos de silo."
+				"O Stove assa pães, tortas e bolos. A massa sai da Crafting Bowl com farinha, e o fermento sai da panela com açúcar, água e trigo."
+				"Bakery, Candlelight e Brewery usam essas peças. Monte este canto antes e as outras três cozinhas ficam simples."
 			]
 			id: "45EAD8C839E2B0ED"
 			optional: true
@@ -127,11 +128,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Base compartilhada de Bakery, Candlelight e Brewery"
+			subtitle: "Farm & Charm: a base das outras cozinhas"
 			tasks: [
 				{
 					id: "254CA69576DE0A77"
-					item: { count: 1, id: "farm_and_charm:cooking_pot" }
+					item: { count: 1, id: "farm_and_charm:silo_wood" }
 					type: "item"
 				}
 				{
@@ -140,15 +141,16 @@
 					type: "item"
 				}
 			]
-			title: "Let's Do: Farm & Charm · Cozinha Completa"
-			x: 4.6d
-			y: -1.5d
+			title: "Secar, Moer e Assar"
+			x: 0.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["45EAD8C839E2B0ED"]
 			description: [
-				"Objetivo: montar uma Baker Station (bakery:baker_station), uma Cooking Pan (candlelight:cooking_pan) ou uma Wooden Brewing Station (brewery:wooden_brewingstation)."
-				"Dica: use o JEI filtrando '@bakery', '@candlelight' e '@brewery' para explorar pratos com ótimos bônus de saturação e decoração acolhedora."
+				"A Baker Station é a bancada de massa e bolo. Leva tijolos, lajes de madeira e farinha. O pão e o bolo terminam no Stove do Farm & Charm."
+				"A Cooking Pan do restaurante leva quatro barras de cobre e um graveto e faz os pratos rápidos. A cervejaria pede dois caldeirões, um forno, ferro e tábuas."
+				"Fermento serve para o pão e para a cerveja. A panela do Farm & Charm faz 12 por vez com açúcar, água e trigo: deixe um baú só para ele."
 			]
 			id: "50545E1A631A0454"
 			optional: true
@@ -160,7 +162,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Bakery, Candlelight e Brewery integrados ao Farm & Charm"
+			subtitle: "Padaria, restaurante e cervejaria"
 			tasks: [
 				{
 					id: "2B75A9552F47EDDE"
@@ -178,14 +180,15 @@
 					type: "item"
 				}
 			]
-			title: "Padaria, Restaurante & Cervejaria"
-			x: 7.0d
-			y: -1.5d
+			title: "As Três Estações de Trabalho"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar uma Grill (camping:grill) ou uma Beach Chair (beachparty:beach_chair)."
-				"Uso: acampamentos com sacos de dormir coloridos facilitam longas explorações; itens de Beachparty decoram ilhas, portos e praias."
+				"A grelha usa ferro e uma fogueira e prepara carne no meio da viagem. Junte uma barraca de lã e gravetos e você tem uma parada completa."
+				"Ilumine em volta antes de escurecer. A barraca não impede monstros de nascerem."
+				"Na praia, duas cadeiras saem de lã, gravetos e tábuas de palmeira. Um bom lugar de descanso também serve de ponto de encontro do grupo."
 			]
 			id: "1E9990737469F4F4"
 			optional: true
@@ -197,7 +200,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Barracas, mochilas e mobília costeira para expedições"
+			subtitle: "Grelha na trilha, cadeira na areia"
 			tasks: [
 				{
 					id: "40D52FA298C6C6FA"
@@ -210,14 +213,15 @@
 					type: "item"
 				}
 			]
-			title: "Acampamento & Praia (Camping / Beachparty)"
-			x: 4.6d
-			y: 1.5d
+			title: "Uma Noite Fora de Casa"
+			x: 0.0d
+			y: 6.0d
 		}
 		{
 			description: [
-				"Objetivo: experimentar pratos do Nether (mynethersdelight:blazier), do End (ends_delight:chorus_cookie) ou dos oceanos (oceansdelight:bowl_of_guardian_soup)."
-				"Por quê: transforma drops de exploração em refeições nutritivas que recompensam viagens além do Overworld."
+				"O Blazier é um fogão do Nether feito com oito varas de blaze e um tijolo do Nether. Algumas receitas ligam para a força do fogo: ele avisa quando está fraco ou forte demais."
+				"No End, triture fruta do coro e junte com dois trigos. Cada receita rende oito biscoitos, uma comida leve para levar entre as ilhas."
+				"No mar, a sopa de guardião sai em uma panela grande e é servida em tigelas. Leve algumas prontas para o monumento."
 			]
 			id: "4D3B5377A2E69141"
 			optional: true
@@ -229,7 +233,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "My Nether's Delight, End's Delight e Ocean's Delight"
+			subtitle: "Nether, End e oceano na panela"
 			tasks: [
 				{
 					id: "29E59C1D725F9AF6"
@@ -247,14 +251,15 @@
 					type: "item"
 				}
 			]
-			title: "Culinária de Dimensões (Farmer's Delight Addons)"
-			x: 7.0d
-			y: 1.5d
+			title: "Cozinhar Longe de Casa"
+			x: 0.0d
+			y: 7.5d
 		}
 		{
 			description: [
-				"Objetivo: coletar um Coconut Slice (ecologics:coconut_slice) ou uma Pearl (crittersandcompanions:pearl) durante sua exploração."
-				"Nota: Friends&Foes adiciona golems e mobs votados com habitats e cabanas compatíveis com Repurposed Structures. Use o JEBr no JEI para ver comidas de domesticação!"
+				"O Coconut Slice vem do coco das praias quentes do Ecologics. A pérola do Critters & Companions vem do marisco no fundo do mar."
+				"Nenhum dos dois é caro, mas ambos mostram que vale parar no litoral em vez de só passar de barco. Olhe também nas pedras, na areia e na água rasa."
+				"Antes de levar um bicho para casa, procure no JEI o que ele come. Vários só aceitam uma comida específica."
 			]
 			id: "322950982ACD5F19"
 			optional: true
@@ -266,7 +271,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Mais vida em praias, desertos, pântanos e cavernas"
+			subtitle: "Coco, pérola e quem mora por perto"
 			tasks: [
 				{
 					id: "1B6F6394983BF2A2"
@@ -279,14 +284,15 @@
 					type: "item"
 				}
 			]
-			title: "Ecossistemas Vivos: Ecologics, Friends&Foes & Critters"
-			x: 9.4d
-			y: -1.5d
+			title: "Coisas Achadas na Praia"
+			x: 0.0d
+			y: 9.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar um Feeding Trough (animal_feeding_trough:feeding_trough), uma Collar Tag (redomesticate:collar_tag) ou um Deed of Ownership (redomesticate:deed_of_ownership)."
-				"Como funciona: abasteça o cocho com trigo, cenoura ou sementes — os animais próximos se reproduzem sozinhos até o limite natural sem lag!"
+				"O cocho leva cinco lajes de madeira. Abasteça com a comida da espécie e os animais por perto comem e se reproduzem sozinhos. Limite o espaço para o rebanho não crescer sem controle."
+				"A Collar Tag usa corrente e cobre e recebe encantamentos para pets: imunidade a fogo, mais vida ou acompanhar você até em outra dimensão."
+				"A Deed of Ownership passa um animal para outro jogador. Um aldeão que adota uma cama de pet vira Animal Tamer e, no segundo nível, vende a escritura por 3 esmeraldas."
 			]
 			id: "199BAAD3D16F2644"
 			optional: true
@@ -298,7 +304,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Animal Feeding Trough e Redomesticate (substituto de Domestication Innovation)"
+			subtitle: "Rebanho alimentado e pet com nome"
 			tasks: [
 				{
 					id: "5AAA285EE938B56D"
@@ -316,14 +322,15 @@
 					type: "item"
 				}
 			]
-			title: "Cocho Automático & Manejo de Pets"
-			x: 9.4d
-			y: 1.5d
+			title: "Cocho, Coleira e Escritura"
+			x: 0.0d
+			y: 10.5d
 		}
 		{
 			description: [
-				"Sem obrigação: YUNG's Bridges gera pontes naturais sobre rios e cânions, enquanto YUNG's Extras adiciona poços, obeliscos e detalhes de pântano/deserto."
-				"Dica: marque esta quest ao encontrar sua primeira ponte natural ou detalhe YUNG's pelo Overworld!"
+				"O mundo já nasce com pontes sobre rios e com poços, obeliscos e pequenas ruínas em deserto e pântano. São bons pontos de referência no mapa."
+				"Quando achar uma ponte bem colocada, ligue sua estrada nela em vez de construir outra. Reforce a iluminação e deixe uma placa."
+				"Marque aqui quando um desses lugares passar a fazer parte da sua rota."
 			]
 			icon: { id: "minecraft:oak_planks" }
 			id: "5F42152286520434"
@@ -336,17 +343,17 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Exploração terrestre mais variada e fotogênica"
+			subtitle: "Pontes e construções que já existem"
 			tasks: [
 				{
 					id: "3756B53A07BC830D"
-					title: "Explorei pontes e estruturas extras no Overworld!"
+					title: "Usei uma ponte ou ruína do mundo como marco da minha rota."
 					type: "checkmark"
 				}
 			]
-			title: "Pontes e Detalhes (YUNG's Bridges & Extras)"
-			x: 11.6d
-			y: 0.0d
+			title: "Marcos do Caminho"
+			x: 0.0d
+			y: 12.0d
 		}
 	]
 	subtitle: ["MineColonies, Serene Seasons, Let's Do, Farmer's Delight e manejo animal (opcional)"]

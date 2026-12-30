@@ -1,0 +1,519 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_mekanism_quimica"
+	group: "113CF6BCDD285672"
+	icon: { id: "mekanism:chemical_infuser" }
+	id: "1765A9BC0E0E4F4A"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["3B02C9AB0888DF9A"]
+			description: [
+				"A Thermal Evaporation Plant é uma torre oca com um controlador e válvulas. Água entra, e o calor a transforma em salmoura: 10 de água para 1 de salmoura."
+				"Uma segunda torre repete o processo e tira lítio da salmoura, na mesma proporção. Sol, clima quente e aquecedores aceleram."
+				"Só pode haver um controlador por torre. Uma torre alta guarda mais e aquece melhor que uma larga e baixa."
+			]
+			icon: { id: "mekanism:thermal_evaporation_controller" }
+			id: "12FC9AB724C2B29A"
+			optional: true
+			rewards: [
+				{
+					id: "2202860E30B9D633"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "175E3CBD36FFA5BB"
+					item: { count: 16, id: "minecraft:copper_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Sal e lítio com o calor do sol"
+			tasks: [
+				{
+					id: "3D07AE23F6AEE2EF"
+					item: { count: 1, id: "mekanism:thermal_evaporation_controller" }
+					type: "item"
+				}
+				{
+					id: "35857228433F63DF"
+					item: { count: 1, id: "mekanism:thermal_evaporation_block" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "3EA8D3199A63A437"
+					item: { count: 1, id: "mekanism:thermal_evaporation_valve" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Torre de Evaporação"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"12FC9AB724C2B29A"
+				"2DE2BC4E407E58F9"
+			]
+			description: [
+				"Passe salmoura no separador: 10 de salmoura dão 1 de sódio e 1 de cloro. No Chemical Infuser, cloro e hidrogênio formam cloreto de hidrogênio."
+				"Esse gás alimenta a Chemical Injection Chamber, que tira quatro fragmentos de cada bloco de minério. O caminho continua pela purificação."
+				"Para testar, coloque sal no espaço de químico: cada um rende 2 mB. Quem opera pouco pode ficar só com isso."
+			]
+			icon: { id: "mekanism:chemical_infuser" }
+			id: "545EC26ED408F1DC"
+			optional: true
+			rewards: [
+				{
+					id: "23948D2DF0BF33B6"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "66B2A25D240B36F7"
+					item: { count: 32, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "O gás das quatro partes"
+			tasks: [
+				{
+					id: "7A7D01B771E1F6AA"
+					item: { count: 1, id: "mekanism:chemical_infuser" }
+					type: "item"
+				}
+				{
+					id: "7ED449100266A2D8"
+					item: { count: 1, id: "mekanism:chemical_injection_chamber" }
+					type: "item"
+				}
+			]
+			title: "Cloro e Ácido"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["51C3F3DE2A9C2DE7"]
+			description: [
+				"O Chemical Oxidizer queima enxofre e gera dióxido. O Chemical Infuser junta oxigênio e faz trióxido, depois junta vapor de água e faz ácido sulfúrico."
+				"O vapor de água sai do Rotary Condensentrator, que vira líquido em gás e gás em líquido. É ele também que liquefaz hidrogênio e etileno."
+				"O ácido serve à cadeia de cinco vezes e ao urânio. Enxofre cru no espaço de químico rende 2 mB, bom só para um teste."
+			]
+			icon: { id: "mekanism:chemical_oxidizer" }
+			id: "1F94FCDEF9F9D9AC"
+			optional: true
+			rewards: [
+				{
+					id: "2DC20A88F10A5CB4"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "256D1F0D6D9643F6"
+					item: { count: 8, id: "minecraft:gunpowder" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Três passos e bastante enxofre"
+			tasks: [
+				{
+					id: "38EBAB7DB514F574"
+					item: { count: 1, id: "mekanism:chemical_oxidizer" }
+					type: "item"
+				}
+				{
+					id: "2C81F5A9A009BE76"
+					item: { count: 1, id: "mekanism:rotary_condensentrator" }
+					type: "item"
+				}
+				{
+					id: "61B0C6EBA6FD32A0"
+					item: { count: 1, id: "mekanism:dust_sulfur" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Ácido Sulfúrico"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"391F1502A955F7B4"
+				"1F94FCDEF9F9D9AC"
+			]
+			description: [
+				"Um Substrate com 50 mB de etileno líquido e 10 mB de oxigênio vira uma pastilha de HDPE. A pastilha vira chapa e vareta."
+				"HDPE entra nos módulos, no ativador solar, no SPS e nas asas resistentes. O etileno precisa estar líquido, e isso é trabalho do Rotary Condensentrator."
+				"Erro comum: ligar o tubo de gás na câmara e não entender a parada. Este passo pede fluido."
+			]
+			icon: { id: "mekanism:hdpe_sheet" }
+			id: "5FFCBC6E09C68A70"
+			optional: true
+			rewards: [
+				{
+					id: "751BD71793A225E4"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "3F16599BE668B52C"
+					item: { count: 4, id: "mekanism:substrate" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Plástico duro, peça de armadura"
+			tasks: [
+				{
+					id: "27C655A0A2D69D12"
+					item: { count: 1, id: "mekanism:hdpe_sheet" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Chapa de HDPE"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"12FC9AB724C2B29A"
+				"7AC42D93432B3286"
+			]
+			description: [
+				"A Induction Matrix é uma caixa que vira bateria. As células guardam energia; os provedores definem quanto entra e sai por tick."
+				"Muita célula com um só provedor vira um lago com torneira pequena. Comece com uma caixa pequena, uma célula e dois provedores."
+				"As duas peças pedem pó de lítio. Clique na porta com o Configurator para escolher entrada ou saída."
+			]
+			icon: { id: "mekanism:induction_casing" }
+			id: "5F77A27886E74955"
+			optional: true
+			rewards: [
+				{
+					id: "6F2A803D21BA8D55"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "529CA201F5E24E4E"
+					item: { count: 2, id: "mekanism:energy_tablet" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Capacidade e vazão são coisas separadas"
+			tasks: [
+				{
+					id: "37C6145CBEDFE724"
+					item: { count: 1, id: "mekanism:induction_casing" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "18D9CA14188D7E7A"
+					item: { count: 1, id: "mekanism:structural_glass" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Matriz de Indução"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"411AE6FFA7EE029E"
+				"38C6222F3D0100F3"
+			]
+			description: [
+				"O Dynamic Tank é uma caixa fechada de blocos próprios, com válvulas na parede. Ele guarda um líquido ou um gás, e cresce junto com o volume."
+				"Vidro estrutural pode substituir as faces, então dá para ver o nível. As arestas precisam ser do tanque."
+				"Use perto de reatores e refinarias. Antes de desmontar, esvazie: o conteúdo não cabe no seu bolso."
+			]
+			icon: { id: "mekanism:dynamic_tank" }
+			id: "2680828678C82F33"
+			optional: true
+			rewards: [
+				{
+					id: "5AFA1EB410694C7A"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1A034878CF2F2831"
+					item: { count: 16, id: "minecraft:glass" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Um tanque do tamanho que você quiser"
+			tasks: [
+				{
+					id: "5CA28EA8A58AC0F7"
+					item: { count: 1, id: "mekanism:dynamic_tank" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "3CEB10A521A4EABA"
+					item: { count: 1, id: "mekanism:dynamic_valve" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Tanque Dinâmico"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1F94FCDEF9F9D9AC"]
+			description: [
+				"Enriqueça o lingote de urânio para obter Yellow Cake e leve ao Chemical Oxidizer para virar óxido. Fluorita com ácido sulfúrico vira ácido fluorídrico. Os dois juntos formam hexafluoreto."
+				"A Isotopic Centrifuge transforma esse gás em combustível físsil. Guarde em um tanque longe do reator e ligue só quando for testar."
+				"A linha não irradia, mas o resíduo do reator, sim. Monte a parte do resíduo antes de entregar a primeira gota."
+			]
+			icon: { id: "mekanism:yellow_cake_uranium" }
+			id: "61A268CC70A0224F"
+			optional: true
+			rewards: [
+				{
+					id: "7C7DFE42B98B6693"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "6A4FF9A9A9600FFA"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "A linha antes do reator"
+			tasks: [
+				{
+					id: "36DDA7A804F2174A"
+					item: { count: 1, id: "mekanism:yellow_cake_uranium" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "630873803FD36D84"
+					advancement: "mekanism:yellow_cake"
+					criterion: ""
+					optional_task: true
+					title: "Produza Yellow Cake"
+					type: "advancement"
+				}
+			]
+			title: "Urânio até o Combustível"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["44ACE00F3F1B3BE4"]
+			description: [
+				"O traje Hazmat bloqueia a radiação quando as quatro peças estão no corpo. Falta uma, a proteção cai. É feito de chumbo e corante laranja, bem barato."
+				"O contador Geiger mede o lugar; o dosímetro mede você. Clique com cada um antes e depois de trabalhar."
+				"Guarde um traje ao lado do reator e outro na saída. No susto ninguém lembra em qual baú ficou."
+			]
+			icon: { id: "mekanism:hazmat_mask" }
+			id: "45A7A07420DFF2D0"
+			optional: true
+			rewards: [
+				{
+					id: "204ADC5588AA551A"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "298B465C5FA36713"
+					item: { count: 8, id: "mekanism:ingot_lead" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Antes de qualquer resíduo"
+			tasks: [
+				{
+					id: "7A6779FD5B5702A5"
+					item: { count: 1, id: "mekanism:hazmat_mask" }
+					type: "item"
+				}
+				{
+					id: "442FBBAC44605421"
+					item: { count: 1, id: "mekanism:hazmat_gown" }
+					type: "item"
+				}
+				{
+					id: "24DB90A1D15D2946"
+					item: { count: 1, id: "mekanism:hazmat_pants" }
+					type: "item"
+				}
+				{
+					id: "3EC9C72FFAC5D86C"
+					item: { count: 1, id: "mekanism:hazmat_boots" }
+					type: "item"
+				}
+			]
+			title: "Roupa de Proteção"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"256E96D36EFD467D"
+				"545EC26ED408F1DC"
+			]
+			description: [
+				"O sódio carrega mais calor que a água. O reator devolve sódio superaquecido, e a Thermoelectric Boiler usa esse calor para ferver água."
+				"A caldeira tem uma parte de água embaixo, com aquecedores, e uma de vapor em cima, separadas por dispersores. O sódio frio volta para o reator."
+				"Fica maior e mais cara que água direta. Vale quando você quer subir a taxa de queima com margem de segurança."
+			]
+			icon: { id: "mekanism:boiler_casing" }
+			id: "5DFA4CA4D8865D68"
+			optional: true
+			rewards: [
+				{
+					id: "1BF782B97D41A453"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "19B8F6D5F5E2CEE9"
+					item: { count: 16, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Para reatores que esquentam demais"
+			tasks: [
+				{
+					id: "205DAF851A6058C2"
+					item: { count: 1, id: "mekanism:boiler_casing" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "7FB82BBB05650BC2"
+					item: { count: 1, id: "mekanism:boiler_valve" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "6E42C70E0F35FA36"
+					item: { count: 1, id: "mekanism:superheating_element" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Caldeira e Sódio"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5FFCBC6E09C68A70"
+				"35714F333F7FF5B1"
+			]
+			description: [
+				"A Modification Station põe e tira módulos da MekaSuit e da Meka-Tool. Sem ela, a armadura é só uma casca com bateria."
+				"Todo módulo parte de uma Module Base, feita de HDPE, estanho e bronze. Faça várias e decida depois."
+				"Um módulo pode ter níveis: colocar mais de um igual aumenta o efeito e o gasto. Comece por energia e recarga, e só depois velocidade."
+			]
+			icon: { id: "mekanism:modification_station" }
+			id: "3A20ADA7BC3F3928"
+			optional: true
+			rewards: [
+				{
+					id: "46C3CD9DE85E5C00"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "1E63BA6F401A13FB"
+					item: { count: 2, id: "mekanism:hdpe_sheet" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Onde a armadura ganha funções"
+			tasks: [
+				{
+					id: "458ED392213D0D52"
+					item: { count: 1, id: "mekanism:modification_station" }
+					type: "item"
+				}
+				{
+					id: "180E1A9A480443D2"
+					item: { count: 1, id: "mekanism:module_base" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Bancada de Módulos"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1F4D1203BA9C1173"]
+			description: [
+				"O QIO Importer coloca no estoque o que está no bloco encostado. O Exporter tira, com filtro. Os dois precisam estar na mesma frequência do Drive Array."
+				"O adaptador de redstone acende quando um item passa da quantidade escolhida. Com ele você liga a mina quando o ferro baixa."
+				"Não ponha importador em uma máquina com ingredientes ainda dentro. Encoste na saída ou use filtro."
+			]
+			icon: { id: "mekanism:qio_importer" }
+			id: "75406E8D2B218500"
+			optional: true
+			rewards: [
+				{
+					id: "6A67132F2F920032"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "30ED6BBADD0E8450"
+					item: { count: 4, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Importar, exportar e reagir"
+			tasks: [
+				{
+					id: "2B09F2413B099D8A"
+					item: { count: 1, id: "mekanism:qio_importer" }
+					type: "item"
+				}
+				{
+					id: "602603484C3CE886"
+					item: { count: 1, id: "mekanism:qio_exporter" }
+					type: "item"
+				}
+				{
+					id: "5EB5A3600BA8092E"
+					item: { count: 1, id: "mekanism:qio_redstone_adapter" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "QIO Ligado às Máquinas"
+			x: 0.0d
+			y: 9.0d
+		}
+	]
+	subtitle: ["Ácidos, plástico, urânio, baterias e proteção"]
+	title: "Mekanism: química e grandes estruturas"
+}

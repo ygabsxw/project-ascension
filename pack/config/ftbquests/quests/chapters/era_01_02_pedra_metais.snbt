@@ -5,7 +5,7 @@
 	group: "29384ABE8DDDA347"
 	icon: { id: "ascension:mechanical_assembly" }
 	id: "4789F970E241460C"
-	order_index: 1
+	order_index: 2
 	quest_links: [
 		{
 			id: "1721C8DD2F58BDBE"
@@ -27,9 +27,10 @@
 	quests: [
 		{
 			description: [
-				"Objetivo: montar sua primeira bancada, fornalha e cama."
-				"Dica: o Overworld usa Regions Unexplored (78 biomas). Assim que escolher um vale ou litoral agradável, faça claim dos chunks iniciais no FTB Chunks."
-				"Próximo passo: mine ferro com FTB Ultimine e conclua o marco da Era I ao lado."
+				"Bancada, fornalha, cama e luz: com isso você passa a primeira noite e começa a fundir ferro."
+				"Escolha um lugar com água corrente, pedra e espaço para crescer. A água move as primeiras rodas do Create, e o espaço evita mudar a fábrica depois."
+				"Reivindique os chunks da base no FTB Chunks antes de sair para longe. Coloque a cama perto da saída da mina."
+				"Próximo passo: minere ferro com o FTB Ultimine e faça a picareta que encerra a Era I."
 			]
 			id: "61DE6A29B2626EB2"
 			rewards: [
@@ -60,9 +61,9 @@
 		{
 			dependencies: ["4227D9E3711D1A0B"]
 			description: [
-				"Objetivo: reunir Andesite Alloy (create:andesite_alloy) — a base de quase toda engrenagem e máquina inicial do Create."
-				"Como fazer: combine pepitas de ferro ou zinco com andesito na bancada (ou depois com 2x mais rendimento no Mechanical Mixer!)."
-				"Dica JEI: pesquise 'create:andesite_alloy' e aperte U para ver os blocos mecânicos iniciais."
+				"Andesito com pepita de ferro ou de zinco vira Andesite Alloy na bancada comum. É o ingrediente de eixos, engrenagens e carcaças."
+				"Depois do misturador, a mesma quantidade rende o dobro. Faça só o necessário no começo."
+				"Zinco aparece perto do cobre, em profundidade média. Guarde: você vai precisar dele para o latão."
 			]
 			id: "3C473B5BDDE6A85C"
 			rewards: [
@@ -78,7 +79,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Matéria-prima da engenharia Create"
+			subtitle: "A base de quase toda peça do Create"
 			tasks: [
 				{
 					id: "4A0CBE539697DED2"
@@ -87,16 +88,17 @@
 					type: "item"
 				}
 			]
-			title: "Cobre, Zinco e Liga de Andesito"
+			title: "Liga de Andesito"
 			x: 4.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["3C473B5BDDE6A85C"]
 			description: [
-				"Objetivo: obter chapas de ferro (#c:plates/iron ou create:iron_sheet) e Brass Ingot."
-				"Por quê: a Mechanical Press dobra o rendimento de chapas e o Mechanical Mixer + Blaze Burner produz Brass Ingot (Cobre + Zinco) para o Brass Casing da Rota A."
-				"Dica: se preferir não usar Create agora, siga pela Rota B abaixo (Immersive Engineering / Bronze & Aço)."
+				"A Rota A precisa de chapas de ferro e de Brass Ingots. As chapas saem da Mechanical Press, uma para cada lingote; o latão sai do Mixer sobre um Blaze Burner aceso."
+				"Misture cobre e zinco no Basin aquecido. Depois use um Brass Ingot em tronco descascado para fazer Brass Casing."
+				"Se o Mixer não gira, confira o RPM: ele precisa de pelo menos 30. Se gira e não mistura, falta calor."
+				"Prefere outra indústria? A rota logo abaixo usa Immersive Engineering, aço e bronze, e chega ao mesmo marco."
 			]
 			id: "701A139E887672E6"
 			rewards: [
@@ -128,9 +130,9 @@
 		{
 			dependencies: ["4227D9E3711D1A0B"]
 			description: [
-				"Objetivo: fabricar o Engineer's Hammer (immersiveengineering:hammer)."
-				"Por quê: além de montar estruturas multibloco do IE (Coke Oven, Blast Furnace) clicando com o botão direito, o martelo permite bater chapas metálicas manualmente na bancada desde cedo."
-				"Dica JEI: pesquise 'immersiveengineering:cokebrick' e 'immersiveengineering:blastbrick' para produzir aço."
+				"Monte os blocos na forma certa e clique com o martelo: eles viram uma máquina só. É assim que nascem o Coke Oven e o Blast Furnace."
+				"Na bancada, ele bate lingotes em chapas. Serve até você ter uma prensa."
+				"O Engineer's Manual mostra cada estrutura em 3D, camada por camada. Faça o livro junto com o martelo."
 			]
 			id: "4E77F3BFF1D30A07"
 			rewards: [
@@ -146,7 +148,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Início da Rota B (Immersive Engineering)"
+			subtitle: "Ferramenta que constrói máquinas grandes"
 			tasks: [
 				{
 					id: "1F38F0F19623A6FA"
@@ -154,16 +156,16 @@
 					type: "item"
 				}
 			]
-			title: "Martelo do Engenheiro e Forno de Coque"
+			title: "Martelo do Engenheiro"
 			x: 4.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["4E77F3BFF1D30A07"]
 			description: [
-				"Objetivo: produzir seus primeiros lingotes de Aço (mekanism:ingot_steel ou equivalente unificado)."
-				"Como conseguir: pelo Crude Blast Furnace do IE, pelo Metallurgic Infuser (Mekanism), pelo Steam Blast Furnace (MI) ou pelo Blast Furnace do TFMG — o Almost Unified unifica tudo na mesma tag #c:ingots/steel!"
-				"Próximo passo: fabrique o Conjunto Mecânico (ascension:mechanical_assembly) no marco da Era II à direita."
+				"Aço de um mod vale nas receitas dos outros. Escolha o caminho mais perto: Crude Blast Furnace do Immersive Engineering, Infuser do Mekanism, forno a vapor do Modern Industrialization ou TFMG."
+				"O primeiro lote sai mais barato no Immersive Engineering, que não usa eletricidade."
+				"Se o JEI mostrar vários lingotes iguais, use o que a máquina entregar. As receitas aceitam a família inteira."
 			]
 			id: "4FEB0BE44A3AD32B"
 			rewards: [
@@ -179,7 +181,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ligas metálicas aceitas em toda a indústria"
+			subtitle: "Qualquer mod serve"
 			tasks: [
 				{
 					id: "152E07AE5100BDAF"
@@ -188,7 +190,7 @@
 					type: "item"
 				}
 			]
-			title: "Aço e Bronze Unificados"
+			title: "Aço"
 			x: 6.0d
 			y: 1.5d
 		}

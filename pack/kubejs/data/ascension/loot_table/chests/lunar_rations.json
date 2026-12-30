@@ -85,6 +85,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Abrigo lunar: rotina"
+                  },
+                  "author": "Yara Sobral",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-048 · Dia 230, Ano 61\\n\\nTrinta dias de rádio vazio. O distribuidor de oxigênio só segura o ar em sala fechada; duas portas, sempre uma fechada.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Dividimos a comida por dois anos. Marte responde às terças. Vênus parou.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Escrevo para não perder a conta. E porque alguém vai chegar, um dia, e vai querer saber se fomos bem. Fomos.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-048"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

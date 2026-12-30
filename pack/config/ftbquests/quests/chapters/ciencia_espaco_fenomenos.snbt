@@ -1,0 +1,715 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ciencia_espaco_fenomenos"
+	group: "13542239B7A252E7"
+	icon: { id: "minecraft:spyglass" }
+	id: "178C0EB60FBA8F6B"
+	order_index: 3
+	quest_links: [
+		{
+			id: "3399559BCDE8CA74"
+			linked_quest: "2DEDFD498B14DA8D"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 15.6d
+		}
+		{
+			id: "59DD7400BB4566B8"
+			linked_quest: "2BF36CBF4B3016E5"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 15.6d
+		}
+		{
+			id: "4F4B25A5D06A5FAA"
+			linked_quest: "2D22A486C0D7D754"
+			shape: "hexagon"
+			size: 1.25d
+			x: 4.0d
+			y: 15.6d
+		}
+		{
+			id: "3C99760172D8ACA6"
+			linked_quest: "27571E3DA8EAC306"
+			shape: "hexagon"
+			size: 1.25d
+			x: 6.0d
+			y: 15.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"A hélice empurra o ar para trás e o ar empurra a hélice para a frente. Todo veículo que voa ou navega depende dessa troca."
+				"Prenda uma hélice a um eixo com rotação e observe o vento que ela produz. Mais velocidade dá mais empuxo e pede mais esforço."
+				"Teste no chão, com a estrutura presa. Descubra o sentido antes de subir."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "28410D45E4A210D1"
+			optional: true
+			rewards: [
+				{
+					id: "11653690E29B5190"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "4FAD3AC1ABEE4B9E"
+					item: { count: 8, id: "create:shaft" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Empuxo"
+			tasks: [
+				{
+					id: "39AB1F9BFFDADA35"
+					advancement: "aeronautics:for_every_action"
+					criterion: ""
+					title: "Gere empuxo com uma hélice"
+					type: "advancement"
+				}
+			]
+			title: "Ação e Reação"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28410D45E4A210D1"]
+			description: [
+				"Ar quente é menos denso e sobe. Um envelope fechado cheio dele levanta a estrutura presa embaixo."
+				"Feche todas as falhas do envelope antes de acender o queimador. Regule o calor para subir devagar e pairar."
+				"Benefício: ascension_airship_hangar cabe a montagem, e ascension_vehicle_freight_airship mostra um casco possível."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "2ABC4223F858F95C"
+			optional: true
+			rewards: [
+				{
+					id: "2791BF932DDB8383"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "4A667E235719F719"
+					item: { count: 16, id: "minecraft:string" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Flutuação"
+			tasks: [
+				{
+					id: "2CB64E435F725859"
+					advancement: "aeronautics:head_in_the_clouds"
+					criterion: ""
+					title: "Encha um envelope com ar quente"
+					type: "advancement"
+				}
+			]
+			title: "Mais Leve que o Ar"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28410D45E4A210D1"]
+			description: [
+				"De noite ou na nuvem, o olho engana. O Altitude Sensor transforma altura em sinal de redstone; a Navigation Table mantém o rumo."
+				"Use o sensor para cortar potência numa altura máxima e a mesa para voltar à pista. Teste cada um separado."
+				"Benefício: ascension_vehicle_prop_plane traz um casco com lugar para o painel."
+			]
+			icon: { id: "simulated:altitude_sensor" }
+			id: "555AFC716AAB8F9D"
+			optional: true
+			rewards: [
+				{
+					id: "4E1AF0F73BE4D4C1"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "1E878F4821C5B014"
+					item: { count: 1, id: "minecraft:compass" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Altitude e rumo"
+			tasks: [
+				{
+					id: "77F79E8C3915F4DB"
+					item: { count: 1, id: "simulated:altitude_sensor" }
+					type: "item"
+				}
+				{
+					id: "52B7871280C58DFE"
+					item: { count: 1, id: "simulated:navigation_table" }
+					type: "item"
+				}
+			]
+			title: "Voar por Instrumentos"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"54B98E9E4146CC6D"
+				"152D110756A7057B"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Cada metro de descida soma água em cima do casco. O submarino aguenta até certa profundidade; depois, amassa."
+				"Compare o barômetro em duas profundidades e anote. Suba pelo lastro, não pela hélice: assim você volta mesmo sem energia."
+				"Benefício: ascension_vehicle_exploration_submarine e ascension_submarine_drydock formam casco e oficina."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "6C15EB844EBB1DF1"
+			optional: true
+			rewards: [
+				{
+					id: "4610B1BC08088491"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "32A505F00336092A"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Pressão submarina"
+			tasks: [
+				{
+					id: "1C5BDC34CE2F9402"
+					title: "[Confirmação manual] Comparei a pressão em duas profundidades e voltei"
+					type: "checkmark"
+				}
+			]
+			title: "O Peso da Água"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			description: [
+				"A Lua muda de fase, e o jogo responde a isso: criaturas, rituais e alguns mods olham o céu antes de agir."
+				"O Environment Detector informa hora, clima e fase da Lua a um computador. A luneta mostra o resto."
+				"Anote uma semana e você passa a prever a noite de lua cheia. Um telhado aberto já serve de observatório."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "5D1E4B89B0C3E044"
+			optional: true
+			rewards: [
+				{
+					id: "48B9557D1EF3FCD4"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "4A756D9A6A41DE6F"
+					item: { count: 8, id: "minecraft:amethyst_shard" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Astronomia de solo"
+			tasks: [
+				{
+					id: "3E54F1F8B683AED1"
+					item: { count: 1, id: "minecraft:spyglass" }
+					type: "item"
+				}
+				{
+					id: "7C5E99A825511040"
+					item: { count: 1, id: "advancedperipherals:environment_detector" }
+					type: "item"
+				}
+			]
+			title: "Caderno do Céu"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"5757C6D7103FCF35"
+				"17B4D0B27F8AC647"
+				"6F6F1AB400CBC6D3"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Sem chão não há atrito para parar. Em órbita, qualquer empurrão continua até outro empurrão contrário."
+				"A Zip Gun solta gás e leva você no sentido oposto. Dê toques curtos e comece a frear antes de chegar."
+				"Leve oxigênio de sobra e um ponto de retorno. Treine perto da estação, nunca solto."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "48FCE8C5295D8DF4"
+			optional: true
+			rewards: [
+				{
+					id: "5683C28925C2BC44"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "601B4E79680500DD"
+					table_id: 2295478896320405159L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Microgravidade"
+			tasks: [
+				{
+					id: "65AF2C0AE2259430"
+					advancement: "ad_astra:zip_gun"
+					criterion: ""
+					title: "Mova-se com a Zip Gun"
+					type: "advancement"
+				}
+			]
+			title: "Mover-se sem Chão"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["223614334D5287E2"]
+			description: [
+				"Órbita é queda que nunca encontra o chão: a velocidade de lado compensa a gravidade. O Sputnik mede posição, velocidade e, em espaço profundo, os dados da órbita."
+				"Encoste um computador nele e digite telemetria. As páginas se alternam sozinhas e mostram só números reais do mod."
+				"O Sputnik mantém o chunk carregado. Use um por estação, não um por ideia."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "20E2A72B261FA366"
+			optional: true
+			rewards: [
+				{
+					id: "561F9628A85FF698"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "5D5C903424B24A29"
+					item: { count: 4, id: "minecraft:map" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Telemetria do Sputnik"
+			tasks: [
+				{
+					id: "5F74B85C78523351"
+					title: "[Confirmação manual] Li a telemetria de um Sputnik"
+					type: "checkmark"
+				}
+			]
+			title: "Medir uma Órbita"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"7810F71BC56E4D43"
+				"479027E1946A002F"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Mesmo sistema, destinos diferentes: Vênus prende calor sob nuvens ácidas; Mercúrio quase não tem ar e recebe luz direta."
+				"Visite os dois com o traje certo e compare gravidade, clima e minério. Leve painéis solares para Mercúrio."
+				"Benefício: ascension_space_module_research serve de laboratório para guardar as amostras."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "46A9C872E5B9FCA7"
+			optional: true
+			rewards: [
+				{
+					id: "535BAAE4A73132D6"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "45061A0CBAEEC54D"
+					table_id: 2295478896320405159L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Ciência planetária"
+			tasks: [
+				{
+					id: "3014246BEB16AD43"
+					advancement: "ad_astra:venus"
+					criterion: ""
+					title: "Pouse em Vênus"
+					type: "advancement"
+				}
+				{
+					id: "27E30D618D9E07E6"
+					advancement: "ad_astra:mercury"
+					criterion: ""
+					title: "Pouse em Mercúrio"
+					type: "advancement"
+				}
+			]
+			title: "Mundos Comparados"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["46A9C872E5B9FCA7"]
+			description: [
+				"Trocar de planeta é longe. Trocar de estrela é outra ordem de grandeza: por isso o quarto foguete pede material de todos os anteriores."
+				"Glacio fica fora do Sistema Solar. Leve calor, oxigênio e combustível para voltar, porque nada ali repõe rápido."
+				"Quem prefere naves pode chegar por dobra. As duas rotas contam."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "748FA4D454335805"
+			optional: true
+			rewards: [
+				{
+					id: "5E944703E47292B1"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "5BC80DE8368CCBE0"
+					item: { count: 8, id: "minecraft:blue_ice" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escala interestelar"
+			tasks: [
+				{
+					id: "3A018ABE1679E261"
+					advancement: "ad_astra:interstellar"
+					criterion: ""
+					title: "Chegue a outro sistema"
+					type: "advancement"
+				}
+			]
+			title: "Outra Estrela"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			description: [
+				"Magia também aceita medição. A Nature's Aura trata o ambiente como uma reserva que enche com plantas e esvazia com uso."
+				"O Environmental Eye mostra o nível ao redor. Leia antes e depois de um ritual para ver o custo real."
+				"Se a área ficar fraca, pare e replante. O gasto sem reposição vira problema para o bioma."
+			]
+			icon: { id: "naturesaura:eye" }
+			id: "31544662559B4DB2"
+			optional: true
+			rewards: [
+				{
+					id: "2943CDF638CF67AD"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2F5768B39076F4AD"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Aura natural"
+			tasks: [
+				{
+					id: "3631C62DB03EB32B"
+					item: { count: 1, id: "naturesaura:eye" }
+					type: "item"
+				}
+			]
+			title: "O Campo que Cerca Tudo"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["31544662559B4DB2"]
+			description: [
+				"Há blocos que existem e você não vê. O Otherworld do Occultism divide o mesmo espaço, e só um sentido preparado percebe."
+				"Os óculos deixam ver sem depender do efeito temporário. Procure folhas, pedra e minério que mudam de aparência."
+				"Volte a um lugar conhecido e olhe de novo. A diferença costuma estar perto da base."
+			]
+			icon: { id: "occultism:otherworld_goggles" }
+			id: "21E6B9563BA333E9"
+			optional: true
+			rewards: [
+				{
+					id: "24893780B11756F3"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "6C802FD5D7FD260E"
+					item: { count: 8, id: "minecraft:candle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Percepção"
+			tasks: [
+				{
+					id: "6C3DD9555D6D2E9A"
+					item: { count: 1, id: "occultism:otherworld_goggles" }
+					type: "item"
+				}
+			]
+			title: "Outra Camada do Mundo"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["51C3F3DE2A9C2DE7"]
+			description: [
+				"O Teleporter do Mekanism liga dois quadros pela mesma frequência. A energia gasta cresce com a distância."
+				"Monte o quadro, defina a frequência nos dois lados e mantenha carga suficiente. Se a porta abrir só de um lado, falta energia no outro."
+				"Entre dimensões o custo sobe. Teste com a bateria cheia antes de depender dele para voltar."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "1A829311669DB0E6"
+			optional: true
+			rewards: [
+				{
+					id: "4E51B75BD7642EC9"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "23C8F88DA560D4AD"
+					item: { count: 4, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Teletransporte"
+			tasks: [
+				{
+					id: "77BAC275D68BDD3D"
+					advancement: "mekanism:teleporter"
+					criterion: ""
+					title: "Viaje por um Teleporter"
+					type: "advancement"
+				}
+			]
+			title: "Estar em Dois Lugares"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"1A829311669DB0E6"
+				"63538D2C3622782B"
+			]
+			description: [
+				"O AE2 usa um par de singularidades para tratar dois pontos distantes como um só. A rede passa inteira, em qualquer dimensão."
+				"Monte um anel de oito blocos com a câmara no centro, dos dois lados, e ponha uma metade do par em cada um. Os dois anéis precisam de energia."
+				"Bom para levar o armazenamento até a estação ou à colônia sem repetir discos."
+			]
+			icon: { id: "ae2:quantum_ring" }
+			id: "1E30ECDA134A0E7A"
+			optional: true
+			rewards: [
+				{
+					id: "191C999181B68818"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "26CF0323D7ECAC98"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ponte quântica"
+			tasks: [
+				{
+					id: "671D9DD020E7175F"
+					item: { count: 1, id: "ae2:quantum_ring" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "60C0AAFED5300744"
+					item: { count: 1, id: "ae2:quantum_link" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Par Emaranhado"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["1E30ECDA134A0E7A"]
+			description: [
+				"Se itens cabem numa célula, um lugar também cabe. O Spatial IO recorta um volume cercado por pilares e guarda numa célula."
+				"Comece com uma sala vazia e pequena. Tire de dentro o que não pode parar: reatores, contraptions e animais."
+				"O recorte volta exatamente como saiu. Isso facilita mudar uma oficina inteira de endereço."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "7C528C59CB725307"
+			optional: true
+			rewards: [
+				{
+					id: "5F8F3BF7ED237BF1"
+					xp: 300
+					type: "xp"
+				}
+				{
+					id: "6AA0F95D26E527E5"
+					item: { count: 8, id: "minecraft:end_rod" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Armazenamento espacial"
+			tasks: [
+				{
+					id: "7EA4FADF6D960A57"
+					advancement: "ae2:main/spatial_explorer"
+					criterion: ""
+					title: "Entre num espaço armazenado"
+					type: "advancement"
+				}
+			]
+			title: "Guardar um Lugar"
+			x: 4.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["2B25DECD81E2A28C"]
+			description: [
+				"A dobra não corre mais: ela aproxima o destino. O Warp Drive do Cosmowarp pertence à Era VIII e só funciona com a nave preparada."
+				"Defina o destino no cartão, confira a massa e a energia e salte com a cabine fechada. Faça o primeiro teste curto, sem carga valiosa."
+				"Uma cópia do cartão na base evita perder o caminho de volta."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "63F13D8DFBD39261"
+			optional: true
+			rewards: [
+				{
+					id: "2B76D4E4F2B553C9"
+					xp: 400
+					type: "xp"
+				}
+				{
+					id: "3982EC13E49A2D72"
+					table_id: 2295478896320405159L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Primeiro salto"
+			tasks: [
+				{
+					id: "4C8F1E354FB396C8"
+					advancement: "cosmowarp:first_jump"
+					criterion: ""
+					title: "Faça um salto de dobra"
+					type: "advancement"
+				}
+			]
+			title: "Dobrar a Distância"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: [
+				"63F13D8DFBD39261"
+				"409432CC8AE9B463"
+			]
+			description: [
+				"O Hyper Drive, da Era IX, leva a nave por um espaço próprio em vez de saltar de um ponto a outro."
+				"A travessia toma tempo real: leve oxigênio, comida e uma nave sem vazamento. Não desmonte nada no trajeto."
+				"Use para rotas longas e carga grande. Para o dia a dia, um portal ou teletransporte custa menos."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "3B887E77F8E52167"
+			optional: true
+			rewards: [
+				{
+					id: "7C5F2691392D222B"
+					xp: 500
+					type: "xp"
+				}
+				{
+					id: "2892540EAB9AFACC"
+					item: { count: 32, id: "minecraft:end_stone" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Hiperespaço"
+			tasks: [
+				{
+					id: "1FED9324D680C5F7"
+					advancement: "cosmowarp:hyperspace"
+					criterion: ""
+					title: "Entre no hiperespaço"
+					type: "advancement"
+				}
+			]
+			title: "Fora do Espaço Comum"
+			x: 2.0d
+			y: 13.5d
+		}
+		{
+			dependencies: [
+				"63F13D8DFBD39261"
+				"7C528C59CB725307"
+				"748FA4D454335805"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Ciência continua quando outra pessoa consegue repetir. Reúna num só lugar o que você descobriu: amostras, fotos, discos, painéis e registros."
+				"Benefício: ascension_research_lab e ascension_space_orbital_station servem de base em terra ou em órbita. Misture os dois se quiser."
+				"Deixe uma mesa livre. O próximo experimento costuma aparecer antes de o prédio ficar pronto."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "3FB153882646E198"
+			optional: true
+			rewards: [
+				{
+					id: "3E3576636BF20F61"
+					xp: 500
+					type: "xp"
+				}
+				{
+					id: "77DA7DD9DEB71417"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			size: 1.5d
+			subtitle: "Projeto científico especial"
+			tasks: [
+				{
+					id: "74860DE14EF1C986"
+					title: "[Confirmação manual] Montei um laboratório que reúne descobertas de pelo menos três áreas"
+					type: "checkmark"
+				}
+			]
+			title: "Laboratório de Fronteira"
+			x: 6.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["Mar, ar, órbita, dimensões e tecnologia cósmica"]
+	title: "Descobertas · Voo, Espaço e Fenômenos"
+}

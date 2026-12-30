@@ -2,16 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "exploracao_oceanos"
-	group: "5A31534C146836A1"
+	group: "711A4C0807097491"
 	icon: { id: "ascension:abyssal_catalyst" }
 	id: "3B772C609E5EC17F"
-	order_index: 2
+	order_index: 1
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar uma Iron Fishing Rod (aquaculture:iron_fishing_rod) e uma Tackle Box (aquaculture:tackle_box)."
-				"Por quê: o Aquaculture 2 permite equipar anzóis, iscas e linhas especiais na Tackle Box, além de pescar tesouros contendo Neptunium (aquaculture:neptunium_ingot). Já o Hybrid Aquatic e o Upgrade Aquatic povoam recifes e fossas com tubarões, raias, pérolas e criaturas abissais!"
+				"O Aquaculture deixa você trocar as partes da vara na Tackle Box. Cada anzol muda uma coisa: peixe mais pesado, fisgada dupla ou mais durabilidade."
+				"Pesque em biomas diferentes. Muitos peixes só aparecem em um tipo de água, e alguns só em certa hora."
+				"Baús pescados podem trazer neptunium, material de ferramentas próprias para a água."
 			]
 			id: "374B3840721FCD66"
 			rewards: [
@@ -27,7 +28,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Varas personalizadas, caixa de iscas e fauna marinha viva"
+			subtitle: "Anzol, linha e boia trocáveis"
 			tasks: [
 				{
 					id: "17770B478E7ABDC5"
@@ -40,15 +41,16 @@
 					type: "item"
 				}
 			]
-			title: "Pesca Avançada (Aquaculture 2 & Hybrid Aquatic)"
+			title: "Pesca Montável"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["374B3840721FCD66"]
 			description: [
-				"Objetivo: fabricar o Diving Helmet (hybrid_aquatic:diving_helmet) ou equipamento de mergulho do Create Deep Seas."
-				"Dica: oceanos agora são muito mais profundos por causa do Deeper Oceans — traga poções de visão noturna, portas/condutores ou um submarino do capítulo 'Deep Seas & High Seas'!"
+				"O oceano deste pack é bem mais fundo que o original. O Diving Helmet é o jeito mais barato de começar a explorar."
+				"Porta ou bloco oco cria um bolsão de ar para descansar. Poção de visão noturna muda tudo abaixo dos 40 blocos."
+				"Para ficar horas no fundo, parta para um submarino do Create Deep Seas."
 			]
 			id: "3DB25EDB5FA05E5F"
 			rewards: [
@@ -59,7 +61,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Explore naufrágios e vilas submersas com visibilidade"
+			subtitle: "Ver e respirar mais tempo"
 			tasks: [
 				{
 					id: "2332D8F351CB5914"
@@ -67,15 +69,16 @@
 					type: "item"
 				}
 			]
-			title: "Equipamento de Mergulho e Redes Marinhas"
+			title: "Capacete de Mergulho"
 			x: 2.5d
 			y: -1.5d
 		}
 		{
 			dependencies: ["374B3840721FCD66"]
 			description: [
-				"Objetivo: localizar e explorar um Monumento Oceânico aprimorado (betteroceanmonuments:ocean_monument) ou um navio da frota Seven Seas (dungeons_arise_seven_seas:corsair_corvette)."
-				"Dica: use a Explorer's Compass para encontrar essas estruturas sem navegar horas ao acaso! Seus baús possuem o loot modifier aditivo 'ascension:ocean_exploration_loot' com chance de dropar Catalisador Abissal e Ancient Telemetry Chip."
+				"O monumento foi refeito: há alas novas e um caminho menos óbvio até os Elder Guardians."
+				"Os guardiões causam fadiga e impedem mineração rápida. Leve leite e derrote os anciãos primeiro."
+				"Os baús de estruturas do mar podem trazer o Catalisador Abissal, ingrediente da Liga de Pressão."
 			]
 			id: "3948C544FAA6BCB0"
 			optional: true
@@ -92,25 +95,25 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Seven Seas, YUNG's Better Ocean Monuments e Underwater Village"
+			subtitle: "Mais salas, mais guardiões"
 			tasks: [
 				{
 					id: "51DFCD424971C102"
 					structure: "betteroceanmonuments:ocean_monument"
-					title: "Encontrar um Monumento Oceânico (YUNG's)"
+					title: "Encontre um Monumento Oceânico"
 					type: "structure"
 				}
 			]
-			title: "Frotas, Monumentos e Vilas Submersas"
+			title: "Monumento Oceânico"
 			x: 2.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["3DB25EDB5FA05E5F"]
 			description: [
-				"Objetivo: obter um Catalisador Abissal (ascension:abyssal_catalyst) e transformá-lo em Liga de Pressão (ascension:pressure_alloy)."
-				"Zero dependência de sorte pura: você pode encontrar o Catalisador Abissal em tesouros oceânicos (Monumentos, Seven Seas, Underwater Village ou Estação de Pesquisa Abissal ascension:abyssal_research_station) OU fabricá-lo diretamente com Oxygene Diffuser (Deep Seas) + Heart of the Sea + Nautilus Shell + Prismarine Crystals!"
-				"Importância: a Liga de Pressão conecta a engenharia oceânica ao marco final da Era X (ascension:ascension_core)."
+				"A Liga de Pressão nasce de um Catalisador Abissal e entra no Núcleo da Ascensão. É a ligação do mar com o fim da campanha."
+				"O catalisador aparece em baús do oceano. Sem sorte? Fabrique com um Oxygene Diffuser do Deep Seas, coração do mar, concha de náutilo e cristais de prismarinho."
+				"Faça duas ligas de uma vez. Uma fica para a Era X e a outra para os projetos navais."
 			]
 			id: "3D9F92DAE4F9FD5E"
 			rewards: [
@@ -122,7 +125,7 @@
 			]
 			shape: "hexagon"
 			size: 1.15d
-			subtitle: "Conquiste via loot oceânico OU pela rota craftável garantida"
+			subtitle: "O oceano entra na última era"
 			tasks: [
 				{
 					id: "3BB4B79CAF892DA6"
@@ -136,17 +139,18 @@
 					type: "item"
 				}
 			]
-			title: "Catalisador Abissal & Liga de Pressão"
+			title: "Liga de Pressão"
 			x: 5.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3DB25EDB5FA05E5F"]
 			description: [
-				"Objetivo (opcional): localizar uma Estação de Pesquisa Abissal (ascension:abyssal_research_station) ou Plataforma Oceânica (ascension:ocean_platform) com a Explorer's Compass."
-				"Por quê ir: oferece um abrigo pressurizado seco no fundo do mar e baú com alta chance de Catalisador Abissal!"
+				"Quando uma baleia morre, o corpo vira um pequeno mundo de vida no leito do oceano. O Hybrid Aquatic recria isso."
+				"Desça com luz fraca e observe antes de chegar perto: há animais raros em volta dos ossos."
+				"Marque o local. Ele fica bonito em foto e serve de referência para achar a base abissal da região."
 			]
-			icon: { id: "minecraft:sea_lantern" }
+			icon: { id: "minecraft:bone_block" }
 			id: "31B60B604CC4B6D8"
 			optional: true
 			rewards: [
@@ -162,16 +166,16 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Câmara submarina seca no fundo do oceano"
+			subtitle: "Um banquete no fundo do mar"
 			tasks: [
 				{
 					id: "23321C021E9328A1"
-					structure: "ascension:abyssal_research_station"
-					title: "Encontrar a Estação de Pesquisa Abissal"
+					structure: "hybrid_aquatic:whale_fall"
+					title: "Encontre uma queda de baleia"
 					type: "structure"
 				}
 			]
-			title: "Estação de Pesquisa Abissal (Ascension)"
+			title: "Queda de Baleia"
 			x: 5.5d
 			y: 2.0d
 		}

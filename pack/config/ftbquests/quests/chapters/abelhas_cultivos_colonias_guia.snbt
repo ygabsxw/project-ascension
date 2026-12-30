@@ -5,14 +5,13 @@
 	group: "292D530A162DABE7"
 	icon: { id: "productivebees:advanced_oak_beehive" }
 	id: "42D64B9482AA0BF4"
-	order_index: 3
+	order_index: 2
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: automatizar metais/gemas com Abelhas ou Cultivos Místicos e construir uma vila viva no MineColonies."
-				"Dica: ambas as rotas (Bees e Mystical) respeitam a política de eras e EMC — não quebram a descoberta inicial!"
-				"Use o JEBr (Just Enough Breeding) no JEI para ver comidas de domesticação de qualquer animal."
+				"Abelhas produzem favos que viram metal e gema. Cultivos místicos produzem essência que vira quase tudo. Animais dão comida e companhia. A colônia põe moradores para construir e trabalhar."
+				"Abelhas pedem espaço e flores. Cultivos pedem tempo e terra boa. A colônia pede material de construção e paciência. Nenhum deles é obrigatório para as eras."
 			]
 			icon: { id: "productivebees:advanced_oak_beehive" }
 			id: "415B622ED57DD231"
@@ -26,11 +25,11 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Recursos renováveis sem minerar sempre"
+			subtitle: "Quatro caminhos, escolha um"
 			tasks: [
 				{
 					id: "4C1A17F2B4CBFED7"
-					title: "[Checklist manual] Escolhi explorar Abelhas, Cultivos, Fauna ou MineColonies."
+					title: "Escolhi por qual caminho vivo começar."
 					type: "checkmark"
 				}
 			]
@@ -41,9 +40,9 @@
 		{
 			dependencies: ["415B622ED57DD231"]
 			description: [
-				"Como usar: capture abelhas com Bee Cage, instale na Advanced Beehive (+ Expansion Box) e coloque o bloco-flor na frente!"
-				"Processamento: envie os Honeycombs para Centrifuge / Heated Centrifuge para gerar lingotes, gemas ou poeiras."
-				"Dica: Upgrades de Productivity multiplicam drasticamente a produção!"
+				"Cada espécie pede um bloco perto da colmeia no lugar da flor. Sem ele, ela não trabalha. O JEI mostra o bloco e o que o favo devolve na centrífuga."
+				"A colmeia avançada tem espaço para melhorias e para caixas de expansão, que aumentam o número de abelhas. O Catcher recolhe as abelhas que passam por cima dele."
+				"A centrífuga elétrica faz o mesmo que a manual, mais rápido. Ponha um baú na saída: favo cheio também para a produção."
 			]
 			icon: { id: "productivebees:advanced_oak_beehive" }
 			id: "26993B5035A47C0D"
@@ -56,7 +55,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Seu primeiro favo de recursos"
+			subtitle: "Colmeia, coletor e centrífuga"
 			tasks: [
 				{
 					id: "4EF9A7D5B0210DCF"
@@ -74,16 +73,16 @@
 					type: "item"
 				}
 			]
-			title: "Productive Bees · Colmeia Avançada & Centrífuga"
-			x: 2.4d
+			title: "Productive Bees · A linha de favos"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["26993B5035A47C0D"]
 			description: [
-				"Modular Bees: monte uma colmeia multibloco com modular_beehive_core, alveary, feeder, stacker e overclocker para escalar sem lag!"
-				"Sinergia: visite The Bumblezone (Ender Pearl na colmeia) para materiais apícolas raros."
-				"Nota: a adição do Modular Bees também corrigiu a receita de honeycomb_imperial!"
+				"Aqui as abelhas trabalham dentro da estrutura, sem voar pela base. Isso poupa desempenho quando você passa de uma dúzia de colmeias."
+				"O bloco central nasce de uma colmeia avançada. As alvearias guardam as abelhas e nascem de caixas de expansão. O alimentador recebe as flores, e outras peças aceleram ou ampliam a produção."
+				"Abelhas solitárias e filhotes não entram. Se aparecer aviso de flor faltando, o alimentador não tem o bloco que aquela espécie quer."
 			]
 			icon: { id: "modularbees:modular_beehive_core" }
 			id: "49FAB6D0044B2699"
@@ -96,7 +95,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Colmeias multibloco industriais (Fase 9)"
+			subtitle: "Muitas abelhas, nenhum enxame solto"
 			tasks: [
 				{
 					id: "406EC7C6FD825646"
@@ -109,18 +108,18 @@
 					type: "item"
 				}
 			]
-			title: "Modular Bees & The Bumblezone"
-			x: 4.8d
+			title: "Modular Bees · Colmeia multibloco"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["49FAB6D0044B2699"]
+			dependencies: ["415B622ED57DD231"]
 			description: [
-				"Início: minere Prosperity Shards e Inferium Essence; monte Infusion Altar cercado por 8 Infusion Pedestals."
-				"Progressão: Inferium → Prudentium → Tertium → Imperium → Supremium → Insanium (Agradditions)!"
-				"Dica: use Master Infusion Crystal (durabilidade infinita) + Growth Accelerators abaixo da terra arada!"
+				"O cristal de infusão funde quatro essências de um nível em uma do nível seguinte. Ele se gasta com o uso. A versão mestra, feita no fim da linha, não se gasta."
+				"As sementes de recurso são feitas no altar, com oito pedestais em volta. O próprio altar mostra onde pôr cada pedestal. Ative com a varinha do mod ou com um sinal de redstone."
+				"Clique com essência na terra arada para melhorá-la. Só nessa terra a planta de recurso devolve uma segunda semente. Farinha de osso não funciona nela."
 			]
-			icon: { id: "mysticalagriculture:infusion_altar" }
+			icon: { id: "mysticalagriculture:infusion_crystal" }
 			id: "7D887DCF8607BB70"
 			optional: true
 			rewards: [
@@ -131,36 +130,36 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cultive metais, essências e recursos"
+			subtitle: "Suba de nível antes de plantar metal"
 			tasks: [
 				{
 					id: "2F6482B57A270658"
-					item: { count: 1, id: "mysticalagriculture:infusion_altar" }
+					item: { count: 1, id: "mysticalagriculture:infusion_crystal" }
 					type: "item"
 				}
 				{
 					id: "1026990B5E59CF75"
-					item: { count: 1, id: "mysticalagriculture:infusion_pedestal" }
+					item: { count: 1, id: "mysticalagriculture:prudentium_essence" }
 					count: 4L
 					type: "item"
 				}
 				{
 					id: "5DFE4CDEA0B82F1B"
 					item: { count: 1, id: "mysticalagriculture:inferium_essence" }
-					count: 8L
+					count: 16L
 					type: "item"
 				}
 			]
-			title: "Mystical Agriculture · Altar de Infusão"
-			x: 7.2d
-			y: 0.0d
+			title: "Mystical Agriculture · Da essência à semente"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["7D887DCF8607BB70"]
 			description: [
-				"O que adiciona: essência Insanium e blocos Crux necessários embaixo da terra para sementes avançadas (ex.: Dragon Scale, Nether Star)."
-				"Dica: combine com Garden Cloche ou Harvester Create para colheita 100% automática!"
-				"Lembrete: 100% opcional — excelente suporte ao endgame."
+				"Insanium é feito com quatro essências Supremium e um cristal de infusão. Ele abre sementes para coisas que não nascem em jardim, como estrela do Nether e ovo de dragão."
+				"Essas plantas só crescem com um bloco especial, o Crux, debaixo da terra. O da estrela do Nether custa quatro estrelas, então a primeira fazenda é investimento."
+				"Nove essências da planta fazem um fragmento de estrela. Uma fazenda pequena já dispensa caçar o Wither toda semana."
 			]
 			icon: { id: "mysticalagradditions:insanium_essence" }
 			id: "39D525297E75FEBF"
@@ -173,7 +172,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Sementes de elite"
+			subtitle: "O nível acima do último"
 			tasks: [
 				{
 					id: "2F9E69D03580B6B3"
@@ -187,18 +186,18 @@
 					type: "item"
 				}
 			]
-			title: "Mystical Agradditions · Insanium & Crux"
-			x: 7.2d
-			y: 1.9d
+			title: "Mystical Agradditions · Insanium"
+			x: 4.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["39D525297E75FEBF"]
+			dependencies: ["415B622ED57DD231"]
 			description: [
-				"Manejo: use Animal Feeding Trough para alimentar/reproduzir automaticamente e Redomesticate (Collar Tag / Deed) para proteger pets!"
-				"Ecossistemas: Naturalist, Alex's Mobs, Ecologics, Friends&Foes e Critters deixam o mundo muito mais vivo."
-				"Dica: use o JEBr no JEI para ver comidas e biomas de cada criatura."
+				"A cama de animal é feita com madeira, osso e lã. Um animal domesticado que tenha cama renasce nela na manhã seguinte se morrer. Faça uma antes de levar o lobo para uma masmorra."
+				"O tambor do mesmo mod dá ordens a todos por perto: seguir, ficar ou andar solto. Os animais também aceitam encantamentos próprios, de armadura contra projétil até cura do dono."
+				"Para saber o que cada animal come, abra no JEI a página de reprodução. O cocho automático alimenta o rebanho sozinho."
 			]
-			icon: { id: "animal_feeding_trough:feeding_trough" }
+			icon: { id: "redomesticate:pet_bed_red" }
 			id: "53C36A1D51628533"
 			optional: true
 			rewards: [
@@ -209,31 +208,31 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cochos automáticos e proteção de pets"
+			subtitle: "Seu bicho volta no dia seguinte"
 			tasks: [
 				{
 					id: "11FFD39A745BF9C5"
-					item: { count: 1, id: "animal_feeding_trough:feeding_trough" }
+					item: { count: 1, id: "redomesticate:pet_bed_red" }
 					type: "item"
 				}
 				{
 					id: "59DF4F3DAFAE6763"
-					item: { count: 1, id: "redomesticate:collar_tag" }
+					item: { count: 1, id: "redomesticate:drum" }
 					type: "item"
 				}
 			]
-			title: "Fauna & Manejo (Ecologics, Friends&Foes, Critters)"
-			x: 4.8d
-			y: 1.9d
+			title: "Fauna · Uma cama para cada amigo"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["53C36A1D51628533"]
+			dependencies: ["415B622ED57DD231"]
 			description: [
-				"Passos: posicione o Supply Camp → coloque o Town Hall → construa Builder's Hut, Tavern/Residence e Forester!"
-				"Como funciona: use a Build Tool (Structurize) para visualizar o prédio inteiro em 3D antes de confirmar a obra."
-				"Dica: entregue ferramentas e recursos no baú do Builder para ele erguer a vila sozinho!"
+				"Com a prefeitura no lugar, o próximo bloco é o do construtor. Sem ele, ninguém levanta nada. A ferramenta de construção mostra o prédio inteiro antes de confirmar, e você gira e desloca o desenho."
+				"A primeira cabana pede o material direto na sua mão. O construtor avisa o que falta: clique nele ou no bloco para ver a lista."
+				"Deixe espaço em volta. O prédio cresce de nível e às vezes ganha área."
 			]
-			icon: { id: "minecolonies:supplycampdeployer" }
+			icon: { id: "minecolonies:blockhutbuilder" }
 			id: "46EB1586EB3D2CDB"
 			optional: true
 			rewards: [
@@ -244,29 +243,29 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Primeiros cidadãos e casas"
+			subtitle: "O primeiro morador que você emprega"
 			tasks: [
 				{
 					id: "34C59C1EED4D19A1"
-					item: { count: 1, id: "minecolonies:supplycampdeployer" }
+					item: { count: 1, id: "minecolonies:blockhutbuilder" }
 					type: "item"
 				}
 				{
 					id: "415D52964FB0584D"
-					item: { count: 1, id: "minecolonies:blockhuttownhall" }
+					item: { count: 1, id: "structurize:sceptergold" }
 					type: "item"
 				}
 			]
-			title: "MineColonies · Fundação & Construtor"
-			x: 2.4d
-			y: 1.9d
+			title: "MineColonies · A cabana do construtor"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["46EB1586EB3D2CDB"]
 			description: [
-				"Evolução: adicione Guard Towers contra invasões, Restaurant (comida), University (pesquisas!), Warehouse e Courier!"
-				"Integração: Advanced Peripherals traz o Colony Integrator para monitorar pedidos da vila via CC: Tweaked!"
-				"Check: acompanhe uma obra completa do construtor e celebre sua colônia ativa!"
+				"Depois do construtor, resolva três coisas nesta ordem: casa e comida, para a vila crescer; armazém e entregador, para você parar de carregar material; torre de guarda, porque uma colônia grande atrai saqueadores."
+				"O armazém é o que mais muda o seu dia. Com ele, o construtor recebe o que precisa de qualquer baú da vila."
+				"Pedidos que ninguém consegue atender ficam na prancheta. Olhe ali quando uma obra parar."
 			]
 			icon: { id: "domum_ornamentum:architectscutter" }
 			id: "50224279A2C60153"
@@ -279,19 +278,19 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Vila autossustentável"
+			subtitle: "Comida, entrega e defesa"
 			tasks: [
 				{
 					id: "12BE85254B9B52A1"
-					title: "[Checklist manual] Fundei uma colônia MineColonies e acompanhei a construção de um edifício."
+					title: "Minha colônia terminou um prédio com material levado por um entregador."
 					type: "checkmark"
 				}
 			]
-			title: "MineColonies · Guardas, Pesquisa & Logística"
-			x: 0.0d
-			y: 1.9d
+			title: "MineColonies · A vila anda sozinha"
+			x: 4.0d
+			y: 3.0d
 		}
 	]
-	subtitle: ["Productive Bees, Modular Bees, Mystical Agradditions, animais e sua colônia viva"]
+	subtitle: ["Recursos que voltam a crescer, animais e uma vila que trabalha"]
 	title: "Abelhas, Mystical Agriculture, Fauna & MineColonies"
 }

@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "exploracao_oceanos_dungeons_guia"
-	group: "5A31534C146836A1"
+	group: "711A4C0807097491"
 	icon: { id: "minecraft:trident" }
 	id: "68809C245BFFC4BE"
-	order_index: 8
+	order_index: 4
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Em multiplayer, o mod Lootr garante que CADA jogador tenha seu próprio saque em baús de estruturas!"
-				"Dica: não destrua baús Lootr — deixe para os amigos abrirem também."
-				"Use o Explorer's Compass para rastrear qualquer dungeon específica."
+				"Em estruturas, cada jogador vê o próprio conteúdo no mesmo baú. Ninguém fica sem saque por chegar depois."
+				"Não quebre esses baús: os amigos perdem a vez. Um baú já aberto muda de aparência só para você."
+				"Guarde suas coisas em um baú seu, colocado por você."
 			]
 			icon: { id: "minecraft:chest" }
 			id: "6FEB94908FAD9BCE"
@@ -26,24 +26,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Recompensas individuais com Lootr!"
+			subtitle: "Baús do Lootr"
 			tasks: [
 				{
 					id: "5A9B2C638EE79CEF"
-					title: "[Checklist manual] Entendi o funcionamento de baús individuais Lootr."
+					title: "Sei por que não devo quebrar um baú do Lootr."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Exploração Terrestre & Aquática"
+			title: "Saque de Cada Um"
 			x: 0.0d
-			y: 0.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["6FEB94908FAD9BCE"]
 			description: [
-				"O que adicionam: recifes ricos, tubarões, peixes tropicais, naufrágios e profundidade ampliada para submarinos."
-				"Equipamento: leve respiração aquática, Depth Strider ou mergulhe com Deep Seas."
-				"Próximo passo: visite o Underwater Village ou o Better Ocean Monument (YUNG's)."
+				"O fundo do oceano fica bem mais abaixo do que no jogo original, e o Hybrid Aquatic encheu esse espaço de peixes, águas-vivas e tubarões."
+				"Desça por etapas. Leve ar, luz e uma rota de subida; o submarino do Deep Seas ajuda quando a respiração acaba."
+				"Observe antes de atacar: muitos animais só reagem quando provocados."
 			]
 			icon: { id: "minecraft:prismarine_shard" }
 			id: "32F173D39E4DD04F"
@@ -56,26 +56,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Fauna abissal e oceanos mais fundos"
+			subtitle: "Fauna nova e muito mais fundo"
 			tasks: [
 				{
 					id: "2A84E94532FE9D58"
-					title: "[Checklist manual] Explorei um oceano profundo com fauna Hybrid Aquatic."
+					title: "Desci até o fundo de um oceano profundo e voltei."
 					type: "checkmark"
 				}
 			]
-			title: "Oceanos: Hybrid Aquatic & Deeper Oceans"
-			x: 2.4d
+			title: "Mar Profundo"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["32F173D39E4DD04F"]
+			dependencies: ["6FEB94908FAD9BCE"]
 			description: [
-				"O que é: novas varas (Ferro, Ouro, Diamante, Neptunium), iscas e dezenas de peixes exclusivos de biomas."
-				"Uso: excelente fonte de comida no início e ótimo passatempo em portos/praias."
-				"Dica: use a Tackle Box para guardar linhas, anzóis e iscas juntos."
+				"Neptunium não é minerado: ele vem de baús pescados e do derretimento de equipamento antigo."
+				"Monte a vara na Tackle Box com anzol, linha e boia. Cada parte muda algo: velocidade, chance de tesouro ou durabilidade."
+				"Pesque no bioma certo. Peixe de rio frio não aparece em oceano quente."
 			]
-			icon: { id: "aquaculture:iron_fishing_rod" }
+			icon: { id: "aquaculture:neptunium_fishing_rod" }
 			id: "1C3CAF4599270823"
 			optional: true
 			rewards: [
@@ -86,24 +86,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Varas customizadas e peixes raros"
+			subtitle: "O melhor equipamento do Aquaculture"
 			tasks: [
 				{
 					id: "1E71F5D8F5DD8664"
-					item: { count: 1, id: "aquaculture:iron_fishing_rod" }
+					item: { count: 1, id: "aquaculture:neptunium_fishing_rod" }
 					type: "item"
 				}
 			]
-			title: "Aquaculture 2 · Pesca Avançada"
-			x: 4.8d
-			y: 0.0d
+			title: "Vara Neptunium"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["1C3CAF4599270823"]
+			dependencies: ["6FEB94908FAD9BCE"]
 			description: [
-				"O que adicionam: vilas submersas raras, blocos decorativos de praia/oceano e novas mecânicas marinhas."
-				"Dica: ótima parada de expedição entre o Porto e a Base Abissal."
-				"Próximo passo: combine com Ocean's Delight para receitas culinárias do mar!"
+				"Casas, fontes e templos espalhados no leito do mar. O santuário é uma boa referência para começar."
+				"Use o Explorer's Compass com o filtro underwater e desça com poção de respiração ou traje."
+				"Combine a viagem com a coleta para o Ocean's Delight, que transforma polvo, lula e alga em pratos."
 			]
 			icon: { id: "minecraft:heart_of_the_sea" }
 			id: "222A91CEC3DE23F5"
@@ -116,24 +116,25 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cidades submersas e blocos de prisma"
+			subtitle: "Ruas debaixo d'água"
 			tasks: [
 				{
 					id: "4256B1E96ED27F0B"
-					title: "[Checklist manual] Visitei uma estrutura costeira ou vila submersa."
-					type: "checkmark"
+					structure: "underwater_village:shrine"
+					title: "Encontre o santuário submerso"
+					type: "structure"
 				}
 			]
-			title: "Upgrade Aquatic & Underwater Village"
-			x: 7.2d
-			y: 0.0d
+			title: "Vila Submersa"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["222A91CEC3DE23F5"]
+			dependencies: ["6FEB94908FAD9BCE"]
 			description: [
-				"Como encontrar: vasculhe cabanas subterrâneas por Cave Tablets → decodifique na Spelunkery Table para gerar o mapa!"
-				"Destaques: Magnetic Caves, Primordial Caves (dinossauros!), Toxic Caves, Abyssal Chasm, Forlorn Hollows e Candy Cavity."
-				"Aviso: traga armadura de diamante+ e Waystone — os mobs são bem mais fortes que no Overworld!"
+				"As cavernas raras do Alex's Caves não aparecem por sorte. Uma cabana subterrânea guarda a tabuleta que aponta para elas."
+				"Leve a tabuleta à Spelunkery Table com papel, acerte as palavras e receba o código que vira mapa."
+				"Vá preparado: cada caverna tem perigo próprio, de radiação a escuridão completa."
 			]
 			icon: { id: "minecraft:deepslate" }
 			id: "3E38D8F6939D59CB"
@@ -146,24 +147,25 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Seis biomas subterrâneos gigantes"
+			subtitle: "Onde começam as cavernas do Alex"
 			tasks: [
 				{
 					id: "360C7D9B536A14D4"
-					title: "[Checklist manual] Descobri uma caverna temática do Alex's Caves."
-					type: "checkmark"
+					structure: "alexscaves:underground_cabin"
+					title: "Encontre uma cabana subterrânea"
+					type: "structure"
 				}
 			]
-			title: "Alex's Caves · Cavernas Temáticas"
-			x: 7.2d
-			y: 1.9d
+			title: "Cabana Subterrânea"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["3E38D8F6939D59CB"]
+			dependencies: ["6FEB94908FAD9BCE"]
 			description: [
-				"O que são: palácios aéreos, mosteiros, fundições e frota naval com desafios intensos e muito loot!"
-				"Dica: ótimo local para testar seu Jetpack, feitiços ou armaduras avançadas."
-				"Erro comum: invadir cedo demais sem escudo, comida e arco/magia."
+				"Palácios, moinhos ocupados e galeões. São lugares enormes, com dezenas de inimigos e muitos andares."
+				"Limpe uma sala por vez e feche passagens com blocos. Arco ou magia resolve corredores longos."
+				"Invadir sem escudo e sem comida é o erro clássico. Saia, recupere e volte: o progresso fica."
 			]
 			icon: { id: "minecraft:diamond_sword" }
 			id: "67DB6C96D48EEEA7"
@@ -176,24 +178,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Fortalezas e navios colossais"
+			subtitle: "When Dungeons Arise e Seven Seas"
 			tasks: [
 				{
 					id: "1C80D58584589DF3"
-					title: "[Checklist manual] Conquistei uma grande fortaleza ou navio do Dungeons Arise."
+					title: "Limpei uma fortaleza ou um navio grande."
 					type: "checkmark"
 				}
 			]
-			title: "When Dungeons Arise & Seven Seas"
-			x: 4.8d
-			y: 1.9d
+			title: "Fortaleza ou Navio"
+			x: 2.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["67DB6C96D48EEEA7"]
+			dependencies: ["6FEB94908FAD9BCE"]
 			description: [
-				"Inclui: Mineshafts, Dungeons, Strongholds, Ocean Monuments, Desert/Jungle Temples, Nether Fortresses, End Island, Bridges e Extras."
-				"Dica: o End Island renovado deixa a luta contra o Ender Dragon muito mais imersiva!"
-				"Próximo passo: explore Dungeons and Taverns, Dungeon Crawl e Repurposed Structures."
+				"Os mods do YUNG refazem minas, templos, fortalezas e masmorras do jogo original, com mais salas e armadilhas."
+				"A masmorra dos esqueletos é pequena e boa para treinar. Quebre o gerador ou ilumine a sala."
+				"O olho do Ender continua levando à fortaleza, mas o caminho dentro dela mudou. Marque as curvas."
 			]
 			icon: { id: "minecraft:ender_eye" }
 			id: "112E0AD78F67832E"
@@ -206,24 +208,25 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Estruturas vanilla totalmente refeitas"
+			subtitle: "As ruínas antigas, refeitas"
 			tasks: [
 				{
 					id: "63ACD8533E5C060F"
-					title: "[Checklist manual] Explorei pelo menos 2 estruturas reformuladas do YUNG's."
-					type: "checkmark"
+					structure: "betterdungeons:skeleton_dungeon"
+					title: "Encontre a masmorra dos esqueletos"
+					type: "structure"
 				}
 			]
-			title: "Coleção YUNG's + Bridges & Extras"
-			x: 2.4d
-			y: 1.9d
+			title: "Masmorra dos Esqueletos"
+			x: 2.0d
+			y: 7.5d
 		}
 		{
-			dependencies: ["112E0AD78F67832E"]
+			dependencies: ["6FEB94908FAD9BCE"]
 			description: [
-				"Como funciona: Dungeon Crawl gera andares progressivamente mais difíceis cheios de spawners e tesouros."
-				"Dica: use tochas (ou Sojourner's Staff do Reliquary) e uma mochila com Feeding Upgrade."
-				"Próximo passo: desafie dimensões e chefes no capítulo de Magia & Bosses!"
+				"A entrada parece uma ruína pequena. Embaixo, os andares descem e ficam mais perigosos, com saque melhor."
+				"Ilumine e feche o andar atual antes de descer. Uma mochila com comida automática ajuda."
+				"Volte à superfície quando metade dos suprimentos acabar. A outra metade é para o caminho."
 			]
 			icon: { id: "minecraft:golden_apple" }
 			id: "2446BD6D86CBD6CC"
@@ -236,19 +239,20 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Torres, vilas e masmorras em andares"
+			subtitle: "Cada andar é mais difícil"
 			tasks: [
 				{
 					id: "70806FDADA06BEBC"
-					title: "[Checklist manual] Limpei pelo menos um andar de Dungeon Crawl ou torre Dungeons & Taverns."
-					type: "checkmark"
+					structure: "dungeoncrawl:dungeon"
+					title: "Encontre uma masmorra Dungeon Crawl"
+					type: "structure"
 				}
 			]
-			title: "Dungeons and Taverns & Dungeon Crawl"
-			x: 0.0d
-			y: 1.9d
+			title: "Dungeon Crawl"
+			x: 2.0d
+			y: 9.0d
 		}
 	]
 	subtitle: ["Hybrid Aquatic, Aquaculture, Deeper Oceans, Alex's Caves, Arise, YUNG's e Lootr"]
-	title: "Exploração · Oceanos, Cavernas, YUNG's & Dungeons"
+	title: "Exploração · Mar, Cavernas e Masmorras"
 }

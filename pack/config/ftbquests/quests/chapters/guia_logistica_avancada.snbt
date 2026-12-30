@@ -1,0 +1,326 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_logistica_avancada"
+	group: "59C8B28EB9BEA3D6"
+	icon: { id: "modularrouters:distributor_module" }
+	id: "77DD08DFA7B5244E"
+	order_index: 9
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["24CC9DCAA7334B79"]
+			description: [
+				"Antes de trocar o sistema inteiro, siga um item do começo ao fim e veja onde ele para. Quase sempre há um único ponto lento: a saída da pedreira, a entrada de uma fornalha, um baú cheio."
+				"As quests daqui consertam pontos assim. Todas partem de algo que você já conhece no guia básico de logística."
+			]
+			icon: { id: "minecraft:hopper" }
+			id: "3AD1B73398D6D065"
+			optional: true
+			rewards: [
+				{
+					id: "4A46406D4A4F70DD"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Descubra onde a fila começa"
+			tasks: [
+				{
+					id: "27AC90B385A302CB"
+					title: "[Confirmação manual] Encontrei o ponto mais lento da minha base."
+					type: "checkmark"
+				}
+			]
+			title: "Quando o básico engasga"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3AD1B73398D6D065"
+				"4D9B721D1D5FCAAB"
+			]
+			description: [
+				"Uma gaveta cheia para a linha inteira. A melhoria de descarte apaga o excesso daquele item e deixa o resto andar. Use em pedregulho e semente, nunca em algo que faça falta."
+				"A extensão do controlador é outra porta para a mesma parede de gavetas. Encoste canos e barramentos nela em vez de amontoar tudo no controlador."
+				"Dá para ligar um item à gaveta antes de ele acabar: trave a gaveta e ela guarda a vaga vazia."
+			]
+			icon: { id: "functionalstorage:void_upgrade" }
+			id: "663154631136006B"
+			optional: true
+			rewards: [
+				{
+					id: "7029D7E5CD57469F"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "11C1F4953EDFC96C"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Extensão e descarte"
+			tasks: [
+				{
+					id: "6149A40E2804C07A"
+					item: { count: 1, id: "functionalstorage:void_upgrade" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "7505A29C6F900893"
+					item: { count: 1, id: "functionalstorage:controller_extension" }
+					type: "item"
+				}
+			]
+			title: "Gavetas que não travam"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["663154631136006B"]
+			description: [
+				"Espadas, armaduras, livros encantados e poções ocupam uma vaga cada. Na rede digital, isso gasta tipos. No baú, gasta espaço. O armário foi feito só para itens que não empilham."
+				"Ele usa um lingote de netherita e gavetas comuns. Ligue ao controlador e ele aparece junto com o resto."
+				"Coloque-o na saída da fazenda de mobs, com um filtro, e proteja as suas células do lixo encantado."
+			]
+			icon: { id: "functionalstorage:armory_cabinet" }
+			id: "1DF3218D4A972C68"
+			optional: true
+			rewards: [
+				{
+					id: "54B8087437E2EDA5"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um lugar para o que não empilha"
+			tasks: [
+				{
+					id: "42A010F75AD923CA"
+					item: { count: 1, id: "functionalstorage:armory_cabinet" }
+					type: "item"
+				}
+			]
+			title: "Armário de equipamentos"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3AD1B73398D6D065"
+				"3BC2CD4DF48FA2F7"
+			]
+			description: [
+				"O módulo distribuidor é um Sender que aceita vários destinos. Grave cada baú com agachar e clicar. Depois escolha se ele reparte por igual, vai ao mais próximo ou enche um de cada vez."
+				"As melhorias ficam ao lado dos módulos e valem para o roteador inteiro. A de pilha move mais por vez, a de velocidade encurta a espera."
+				"O modo econômico faz o roteador dormir quando não há nada a fazer. Ligue em todos."
+			]
+			icon: { id: "modularrouters:distributor_module" }
+			id: "10A41AF001059BBE"
+			optional: true
+			rewards: [
+				{
+					id: "37DFC32C7126CBD3"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Distribuidor e velocidade"
+			tasks: [
+				{
+					id: "397939CDCC30BE21"
+					item: { count: 1, id: "modularrouters:distributor_module" }
+					type: "item"
+				}
+				{
+					id: "78DC649D64DD55AD"
+					item: { count: 1, id: "modularrouters:stack_upgrade" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "78D719D45E468AAE"
+					item: { count: 1, id: "modularrouters:speed_upgrade" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Um roteador, dez baús"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["10A41AF001059BBE"]
+			description: [
+				"Melhoria vale para o roteador. Aumento vale para um módulo só. Assim, um deles pode mover uma pilha e o vizinho, um item por vez."
+				"O aumento regulador mantém uma quantidade no destino. O de redstone faz o módulo obedecer a um sinal. Todos partem do mesmo núcleo, que rende quatro."
+				"Filtros por etiqueta ou por mod cabem no espaço de filtro do módulo e resolvem listas longas com uma linha."
+			]
+			icon: { id: "modularrouters:augment_core" }
+			id: "2C2C50D89D352640"
+			optional: true
+			rewards: [
+				{
+					id: "22F138B62982DAAD"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aumentos e filtros"
+			tasks: [
+				{
+					id: "18FD05940363BCB3"
+					item: { count: 1, id: "modularrouters:augment_core" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "684955DFBAB27425"
+					item: { count: 1, id: "modularrouters:regulator_augment" }
+					type: "item"
+				}
+				{
+					id: "744DF256F26B9128"
+					item: { count: 1, id: "modularrouters:tag_filter" }
+					type: "item"
+				}
+			]
+			title: "Um módulo com regra própria"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"3AD1B73398D6D065"
+				"5C66AF1F43CC6D6D"
+			]
+			description: [
+				"Mover tudo é fácil. O próximo passo é dizer quanto e o quê. No SFM, um número antes do item limita a quantidade, e RETAIN deixa um mínimo para trás na origem ou no destino."
+				"Escreva um programa que abasteça a fornalha com ferro, sem deixar o baú abaixo de 64. Ctrl+I no editor mostra o que cada bloco etiquetado contém."
+				"IF permite condições, como só rodar quando o destino tiver pouco estoque. Nomeie o programa: isso ajuda quando houver dez discos."
+			]
+			icon: { id: "sfm:disk" }
+			id: "32AC1C07C987334B"
+			optional: true
+			rewards: [
+				{
+					id: "6CE2C5D79868E036"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2B50C02A7E88DCF7"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "SFM com limites e filtros"
+			tasks: [
+				{
+					id: "3153D7ECBD6F60B6"
+					title: "[Confirmação manual] Meu programa do SFM move um item e mantém um mínimo no baú."
+					type: "checkmark"
+				}
+			]
+			title: "Um programa que não esvazia o baú"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"3AD1B73398D6D065"
+				"23AF1C2BA8D98ACA"
+			]
+			description: [
+				"O roteador sem fio publica canais do XNet para outra rede sem passar cabo. Cada lado precisa de um roteador comum, ligado por cabo de roteamento, e de um roteador sem fio."
+				"Em cima do roteador sem fio vai a base, e sobre a base, uma ou duas antenas. O prato no lugar das antenas dá o maior alcance de todos. Sem antena, nada funciona."
+				"Dê ao canal um nome claro. É pelo nome que o outro lado o encontra."
+			]
+			icon: { id: "xnet:wireless_router" }
+			id: "17EE175110606521"
+			optional: true
+			rewards: [
+				{
+					id: "51669006F2F9CF85"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma antena no telhado"
+			tasks: [
+				{
+					id: "10289144639BCDAF"
+					item: { count: 1, id: "xnet:wireless_router" }
+					type: "item"
+				}
+				{
+					id: "4CA1659EC3D8E89E"
+					item: { count: 1, id: "xnet:antenna_base" }
+					type: "item"
+				}
+				{
+					id: "27A8A5A867EB800B"
+					item: { count: 1, id: "xnet:antenna" }
+					type: "item"
+				}
+			]
+			title: "XNet sem fio"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"663154631136006B"
+				"10A41AF001059BBE"
+				"32AC1C07C987334B"
+				"17EE175110606521"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Junte o que aprendeu numa sala só: entrada de material, uma máquina, saída, descarte do excesso e parada automática quando houver o bastante."
+				"Deixe rodar por uma hora de jogo e volte. Se nada travou, a sala está pronta. Se travou, você já sabe procurar o ponto lento."
+				"Escreva numa placa o que a sala faz e onde fica o interruptor. O você do mês que vem agradece."
+			]
+			icon: { id: "minecraft:observer" }
+			id: "1B5F1B837840C53B"
+			optional: true
+			rewards: [
+				{
+					id: "56EF6F5037DEA9B9"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "5423D53B50155B7E"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Projeto: uma sala automática de ponta a ponta"
+			tasks: [
+				{
+					id: "50AF0A2DD85EF062"
+					title: "[Confirmação manual] Uma sala da base funcionou sozinha por uma hora, sem travar."
+					type: "checkmark"
+				}
+			]
+			title: "O posto que cuida de si"
+			x: 4.0d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Gavetas, roteadores, programas do SFM e XNet sem fio"]
+	title: "Logística: Consertando Gargalos"
+}

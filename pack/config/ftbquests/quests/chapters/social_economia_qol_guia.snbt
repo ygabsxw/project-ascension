@@ -5,14 +5,13 @@
 	group: "65ED7D6F58850F04"
 	icon: { id: "exposure:camera" }
 	id: "23C16289F544A29F"
-	order_index: 1
+	order_index: 3
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: conhecer todos os recursos de fotografia, economia opcional, voz, organização e administração."
-				"Tudo aqui é livre desde o início — use o que fizer sentido para o seu estilo de jogo!"
-				"Dica: pressione V para o Simple Voice Chat e revise teclas no menu de Controles."
+				"Nada aqui dá poder ou libera era. São recursos para jogar com amigos, guardar lembranças e perder menos tempo arrumando baú."
+				"Abra Opções, Controles e procure as teclas dos mods de inventário, voz e mapa. Resolva as que estiverem em vermelho, porque duas funções na mesma tecla brigam entre si."
 			]
 			icon: { id: "exposure:camera" }
 			id: "770E48B269318F2B"
@@ -26,11 +25,11 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Aproveite o pack com amigos ou solo"
+			subtitle: "Pequenos confortos que somam horas"
 			tasks: [
 				{
 					id: "1C1D1662407FB12A"
-					title: "[Checklist manual] Conheci as ferramentas sociais e de QoL da Fase 10."
+					title: "Revisei minhas teclas e resolvi os conflitos em vermelho."
 					type: "checkmark"
 				}
 			]
@@ -41,11 +40,11 @@
 		{
 			dependencies: ["770E48B269318F2B"]
 			description: [
-				"Como usar: monte Vending Machines, Shelf Traders e um ATM para gerenciar moedas e compras seguras em multiplayer!"
-				"Balanceamento: moedas de ouro, esmeralda, diamante e netherita são excluídas do ProjectE para evitar loops."
-				"Dica: ótimo para servidores comunitários e Roleplay de cidades."
+				"A carteira guarda moedas e soma o valor na tela de compra. A de cobre é a mais simples: couro e cobre. As melhores também trocam moedas e podem recolher as do chão."
+				"A caixa registradora reúne numa tela só as lojas que você vincular a ela. É útil em uma rua de comércio: o cliente olha tudo de um lugar."
+				"Comércio é combinado entre jogadores. As moedas não têm valor de EMC, então ninguém fabrica dinheiro com o ProjectE."
 			]
-			icon: { id: "lightmanscurrency:atm" }
+			icon: { id: "lightmanscurrency:wallet_copper" }
 			id: "37831C2336E83282"
 			optional: true
 			rewards: [
@@ -56,31 +55,31 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Comércio opcional entre jogadores"
+			subtitle: "Moedas, caixa e lojas vizinhas"
 			tasks: [
 				{
 					id: "1C795E2B1D2C6BC1"
-					item: { count: 1, id: "lightmanscurrency:atm" }
+					item: { count: 1, id: "lightmanscurrency:wallet_copper" }
 					type: "item"
 				}
 				{
 					id: "1F73D1DF4C4EB17B"
-					item: { count: 1, id: "lightmanscurrency:vending_machine" }
+					item: { count: 1, id: "lightmanscurrency:cash_register" }
 					type: "item"
 				}
 			]
-			title: "Lightman's Currency · Economia & Lojas"
-			x: 2.4d
+			title: "Lightman's Currency · Sua carteira"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["37831C2336E83282"]
+			dependencies: ["770E48B269318F2B"]
 			description: [
-				"Como usar: carregue um filme na Camera, tire fotos (com zoom e filtros!), revele e guarde em um Album ou moldura na parede."
-				"Ideia: crie uma galeria com fotos da Lua, Marte, seu primeiro avião e seu parque Genesis!"
-				"Dica: lembre-se de levar filme reserva nas expedições!"
+				"A câmera precisa de filme. Depois das fotos, o filme é revelado e vai para o Lightroom, que imprime cada quadro em papel com tinta. O filme colorido usa mais corantes que o preto e branco."
+				"Abra o obturador com calma: pouca luz pede exposição longa, e a imagem treme se você se mexe. O visor mostra zoom, foco e filtro."
+				"Leve dois rolos em viagem espacial. A primeira pegada em outro planeta só acontece uma vez."
 			]
-			icon: { id: "exposure:camera" }
+			icon: { id: "exposure:lightroom" }
 			id: "3D0AC28E339E99A0"
 			optional: true
 			rewards: [
@@ -91,29 +90,29 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Eternize sua jornada!"
+			subtitle: "Revele e imprima suas viagens"
 			tasks: [
 				{
 					id: "11DC220C08DBDCEE"
-					item: { count: 1, id: "exposure:camera" }
+					item: { count: 1, id: "exposure:lightroom" }
 					type: "item"
 				}
 				{
 					id: "7F2ED2C6C97EC4B4"
-					item: { count: 1, id: "exposure:album" }
+					item: { count: 1, id: "exposure:color_film" }
 					type: "item"
 				}
 			]
-			title: "Exposure · Fotografia Realista"
-			x: 4.8d
-			y: 0.0d
+			title: "Exposure · Do filme à foto"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["3D0AC28E339E99A0"]
+			dependencies: ["770E48B269318F2B"]
 			description: [
-				"Ativação: pressione V no jogo para escolher microfone, volume, push-to-talk e grupos de equipe."
-				"Servidor: porta UDP dedicada 24454, opcional para conectar (force_voice_chat=false) e gravação desligada por padrão (allow_recording=false)."
-				"Dica: combinado com Sound Physics Remastered e AmbientSounds, cavernas ganham eco real!"
+				"Abra o menu de grupos e crie um para a equipe, com senha se quiser. Quem entra conversa de qualquer distância: útil quando um está na base e outro na mina."
+				"O tipo do grupo muda quem ouve quem. No normal, o grupo fala entre si e ainda ouve quem está perto. No aberto, quem está perto também ouve o grupo. No isolado, só existe o grupo."
+				"Combine uma palavra curta para emergência, como falta de ar ou reator quente. Voz é opcional: sinais, placas e o chat resolvem do mesmo jeito."
 			]
 			icon: { id: "minecraft:jukebox" }
 			id: "1BEC1C9392D501BD"
@@ -126,24 +125,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Áudio realista com Sound Physics"
+			subtitle: "Converse de qualquer distância"
 			tasks: [
 				{
 					id: "28625A4CF033B807"
-					title: "[Checklist manual] Configurei meu áudio ou mantive a voz desativada."
+					title: "Falei em um grupo de voz ou combinei outro jeito de avisar a equipe."
 					type: "checkmark"
 				}
 			]
-			title: "Simple Voice Chat · Voz por Proximidade"
-			x: 7.2d
-			y: 0.0d
+			title: "Simple Voice Chat · Grupo da equipe"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["1BEC1C9392D501BD"]
+			dependencies: ["770E48B269318F2B"]
 			description: [
-				"Inventory Profiles Next (IPN): ordena inventários/baús, troca ferramentas gastas e bloqueia slots favoritos."
-				"Crafting Tweaks: botões rápidos para girar, balancear e limpar a grade 3×3."
-				"Shulker Box Tooltip: veja tudo dentro de Shulker Boxes apenas passando o mouse!"
+				"Inventory Profiles Next ordena baús e mochila com um clique e troca a ferramenta que quebrou por outra igual. Trave os espaços da comida e das armas para eles não mudarem de lugar."
+				"Crafting Tweaks põe botões ao lado da bancada: girar, distribuir por igual e devolver tudo ao inventário."
+				"Passe o mouse sobre uma Shulker Box para ver o que há dentro sem colocar no chão."
 			]
 			icon: { id: "minecraft:shulker_box" }
 			id: "15E26583A23E24C9"
@@ -156,24 +155,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Organização em 1 clique"
+			subtitle: "Ordenar, travar e espiar"
 			tasks: [
 				{
 					id: "2AAA599BEBDAA8FF"
-					title: "[Checklist manual] Testei organização automática de baús e atalhos da bancada."
+					title: "Travei meus espaços favoritos e ordenei um baú com um botão."
 					type: "checkmark"
 				}
 			]
-			title: "Inventário & Crafting (IPN, Crafting Tweaks, Shulker Tooltip)"
-			x: 7.2d
-			y: 1.9d
+			title: "Inventário arrumado"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["15E26583A23E24C9"]
+			dependencies: ["770E48B269318F2B"]
 			description: [
-				"JER: geração de minérios, drops de mobs e baús de dungeons. JEP: profissões e bancadas de aldeões."
-				"JEBr: itens de reprodução/domesticação de animais. JEI Integration Reborn: durabilidade, queima e tags nos tooltips!"
-				"Dica: sempre aperte R (receita) ou U (uso) sobre qualquer item."
+				"Aperte R para ver como fazer e U para ver onde usar. As abas extras respondem outras perguntas: em que altura o minério nasce, que mob solta o item, que baú o contém."
+				"Há também abas de aldeões, com a bancada de cada profissão, e de animais, com a comida que faz cada um se reproduzir."
+				"Na busca, @ seguido do nome mostra só os itens daquele mod. Aperte A sobre um item para deixá-lo nos favoritos."
 			]
 			icon: { id: "minecraft:writable_book" }
 			id: "13A1676A7E367A55"
@@ -186,24 +185,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Informação completa sem sair do jogo"
+			subtitle: "Onde nasce, quem solta, quem vende"
 			tasks: [
 				{
 					id: "63581B2B3261CAAC"
-					title: "[Checklist manual] Consultei abas do JER/JEP/JEBr dentro do JEI."
+					title: "Descobri no JEI a altura de um minério e quem solta um item."
 					type: "checkmark"
 				}
 			]
-			title: "JEI Turbinado (JER, JEP, JEBr & Integration Reborn)"
-			x: 4.8d
-			y: 1.9d
+			title: "JEI além da receita"
+			x: 2.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["13A1676A7E367A55"]
+			dependencies: ["770E48B269318F2B"]
 			description: [
-				"FTB Filter System: crie Smart Filters avançados reutilizáveis em tags/mod/NBT."
-				"FTB Ranks: defina cargos e permissões no servidor dedicado. FTB Backups 2: salva ZIP a cada 2h (máx 3, só com jogadores online!)."
-				"Lembrete: para atualizações de versão, sempre pare o servidor e use também tools/backup.py!"
+				"O FTB Backups faz uma cópia do mundo a cada duas horas, se alguém jogou, e guarda as três mais recentes. Elas ficam ao lado do mundo: copie uma para outro disco de vez em quando."
+				"Com FTB Ranks, o dono do servidor cria cargos com permissões e limites próprios. O filtro inteligente do FTB combina regras por mod, etiqueta ou item, e outros mods aceitam esse filtro."
+				"Antes de atualizar o pack, desligue o servidor e faça uma cópia manual."
 			]
 			icon: { id: "ftbfiltersystem:smart_filter" }
 			id: "4BAF44E99BD297AC"
@@ -216,19 +215,19 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Segurança para mundos de longo prazo"
+			subtitle: "Proteja um mundo de muitos meses"
 			tasks: [
 				{
 					id: "720B20B61A84376F"
-					item: { count: 1, id: "ftbfiltersystem:smart_filter" }
-					type: "item"
+					title: "Sei onde ficam as cópias do meu mundo e guardei uma em outro lugar."
+					type: "checkmark"
 				}
 			]
-			title: "FTB Admin · Filter System, Ranks & Backups 2"
-			x: 2.4d
-			y: 1.9d
+			title: "FTB · Cópias, cargos e filtros"
+			x: 2.0d
+			y: 8.25d
 		}
 	]
-	subtitle: ["Lightman's Currency, Exposure, Simple Voice Chat, IPN, Crafting Tweaks, JEI addons e FTB Admin"]
+	subtitle: ["Lojas, câmera, voz, organização do inventário, consultas e proteção do mundo"]
 	title: "Social, Economia, Fotografia, Voz & Qualidade de Vida"
 }

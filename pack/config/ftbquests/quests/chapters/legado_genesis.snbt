@@ -1,0 +1,468 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "legado_genesis"
+	group: "222A9A0B6A2AAF6B"
+	icon: { id: "minecraft:bone" }
+	id: "2E465E80C6F0724B"
+	order_index: 1
+	quest_links: [
+		{
+			id: "57ADFDBA4A1969BC"
+			linked_quest: "7EA8CDD2F79A765E"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 8.1d
+		}
+		{
+			id: "3DF1AC39163F9A21"
+			linked_quest: "6D942454B5BBA201"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 8.1d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"A Genesis criava dinossauros e escrevia muito bem. Os parques estão vazios, mas as fichas continuam nas gavetas."
+				"Há três entradas: o guia do visitante, o caderno de campo ou uma visita a qualquer parque do Atlas."
+				"Leve armas ou, melhor, um bom muro. Alguns moradores ficaram."
+			]
+			icon: { id: "minecraft:bone" }
+			id: "45BA017254DC4A0D"
+			optional: true
+			rewards: [
+				{
+					id: "3125412E5B8601E7"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Investigação Genesis"
+			tasks: [
+				{
+					id: "29398FE117A44478"
+					title: "[Confirmação manual] Escolhi por onde começar a investigação Genesis."
+					type: "checkmark"
+				}
+			]
+			title: "Por onde começar"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45BA017254DC4A0D"]
+			description: [
+				"Quem não encontra selva por perto lê no computador: GEN-012, GEN-019, GEN-028, GEN-047, ABY-029, GEN-053, GEN-058 e GEN-061."
+				"Depois de ler, visite pelo menos um parque quando der. Portões e recintos contam uma parte que o papel não conta."
+			]
+			icon: { id: "minecraft:bone" }
+			id: "3DB9C82FEA53054E"
+			optional: true
+			rewards: [
+				{
+					id: "1036946E0373644F"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Outra entrada · Genesis"
+			tasks: [
+				{
+					id: "768076B4804395FE"
+					title: "[Confirmação manual] Li no terminal os documentos desta investigação."
+					type: "checkmark"
+				}
+			]
+			title: "Fichas digitalizadas"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["45BA017254DC4A0D"]
+			description: [
+				"Um folheto alegre com o caminho da rocha ao ovo em uma linha: limpar, extrair, sequenciar, sintetizar e incubar."
+				"Aparece em portarias, escolas, shoppings e no centro de visitantes. É uma das pistas que podem ser copiadas."
+				"O folheto cita o laboratório aberto ao público. Vá ver o que sobrou dele."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "1EE5624E56B2309E"
+			optional: true
+			rewards: [
+				{
+					id: "3554610CC80D0DB4"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "GEN-012"
+			tasks: [
+				{
+					id: "2E1E9BEBA12BD3C4"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "GEN-012" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Guia do visitante"
+					type: "item"
+				}
+			]
+			title: "Guia do visitante"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"45BA017254DC4A0D"
+				"4CE58CA1F06683A4"
+				"60128949AAA55BF1"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Anotações da vala 4, com dicas de quem escavava todo dia e uma observação que ninguém explicou."
+				"Procure nas mesas de registro dos complexos de escavação, em deserto, savana e planície."
+				"Compare a posição dos ossos com o que as fichas do parque dizem sobre os animais vivos."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "268177ED981817C0"
+			optional: true
+			rewards: [
+				{
+					id: "38F1A3CC49C14C44"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "GEN-019"
+			tasks: [
+				{
+					id: "40E6AD462BDD069C"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "GEN-019" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Caderno de campo, vala 4"
+					type: "item"
+				}
+			]
+			title: "Caderno de campo"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"1EE5624E56B2309E"
+				"1AFA5D3634597EA0"
+				"440FD8EDC9D3C251"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A clínica anotou um comportamento que se repete nos dias de carga alta na usina."
+				"Está nas salas de veterinária, na guarita e nos recintos grandes. O fim da ficha ajuda no seu parque: quase toda fuga é porta aberta."
+				"Se já tem um recinto, veja se há folga entre a cerca interna e a passarela."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "3209A51999148AE1"
+			optional: true
+			rewards: [
+				{
+					id: "44090DEE7DCE96B1"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "GEN-028"
+			tasks: [
+				{
+					id: "34171708D273E4D8"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "GEN-028" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Ficha: recinto dos grandes"
+					type: "item"
+				}
+			]
+			title: "Animais que param"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"268177ED981817C0"
+				"3209A51999148AE1"
+				"3A9D61E531FAF90E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O documento mais citado da Genesis. Liga três organizações no mesmo dia e menciona uma diferença de minutos."
+				"Fica em salas de genética, operações e quarentena. Anote o número de minutos: ele abre o trecho final dos gravadores."
+				"Siga depois para o fundo do mar ou para o relé orbital. As duas pontas contam a mesma história."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "2B5FEB8D3A8A0526"
+			optional: true
+			rewards: [
+				{
+					id: "504D3527E5EB9D0F"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "GEN-047"
+			tasks: [
+				{
+					id: "2B8370ED58964FE4"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "GEN-047" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Relatório 047"
+					type: "item"
+				}
+			]
+			title: "Relatório 047"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2B5FEB8D3A8A0526"
+				"3A55922595ACE00C"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O almoxarife do laboratório submarino registrou a chegada das amostras e o motivo verdadeiro do envio."
+				"O recibo está nas arcas de biologia e arquivo da base abissal, e uma cópia ficou na lagoa da Genesis."
+				"Quem não mergulha encontra a cópia na lagoa, em praias e pântanos."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "37F48D832D20BF66"
+			optional: true
+			rewards: [
+				{
+					id: "282CBD754C9D2144"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ABY-029"
+			tasks: [
+				{
+					id: "59F2D02FA99502A1"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ABY-029" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Transferência GEN/ABY"
+					type: "item"
+				}
+			]
+			title: "As doze amostras"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"2B5FEB8D3A8A0526"
+				"77D9E07426F99C5B"
+				"571664C9C865A47B"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"As placas dizem quarentena. O papel da guarda diz outra coisa."
+				"Procure no monotrilho, no atol de mar quente e no posto do hospital. Há sempre um vigia que escreve demais."
+				"A resposta muda o jeito de olhar para os alimentadores automáticos vazios."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "5DA3DB6EC89BBAC5"
+			optional: true
+			rewards: [
+				{
+					id: "69FE547235F228A2"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "GEN-053"
+			tasks: [
+				{
+					id: "77DE2F0C9931CD86"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "GEN-053" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Quarentena: motivo"
+					type: "item"
+				}
+			]
+			title: "Quarentena de quê?"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3209A51999148AE1"
+				"5DA3DB6EC89BBAC5"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Volte a um recinto com calma e olhe portões, trincos e o lado para onde cada porta abriu."
+				"Uma cerca rompida e uma cerca aberta deixam sinais diferentes. As fichas da Genesis falam das duas."
+				"Tire uma foto com a câmera do Exposure, se quiser guardar a prova na sala de arquivo."
+			]
+			icon: { id: "exposure:photograph" }
+			id: "31B8256C1980469B"
+			optional: true
+			rewards: [
+				{
+					id: "6F380C90A58C4E7B"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Leitura do lugar"
+			tasks: [
+				{
+					id: "3534CAB155C1902F"
+					title: "[Confirmação manual] Examinei os portões de um recinto abandonado."
+					type: "checkmark"
+				}
+				{
+					id: "1A6FBC7E911150D9"
+					item: { count: 1, id: "exposure:photograph" }
+					optional_task: true
+					title: "Fotografia da cerca"
+					type: "item"
+				}
+			]
+			title: "Marcas na cerca"
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5DA3DB6EC89BBAC5"
+				"31B8256C1980469B"
+				"3DB9C82FEA53054E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A tratadora deixou por escrito o que fez com as chaves. É a versão dela contra todas as outras."
+				"Está na guarita, na sala de rádio do parque, no viveiro e no centro de operações da ilha."
+				"O último parágrafo é um conselho de obra: portão largo, água dentro e comida longe da cerca."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "552533A518FE4FA5"
+			optional: true
+			rewards: [
+				{
+					id: "6A91A8D331C4BBD6"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "27535E68907273CE"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "GEN-058"
+			tasks: [
+				{
+					id: "6D66B3D09128718F"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "GEN-058" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Chaves dos recintos"
+					type: "item"
+				}
+			]
+			title: "Chaves dos recintos"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"37F48D832D20BF66"
+				"552533A518FE4FA5"
+				"3DB9C82FEA53054E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Uma etiqueta colada onde devia haver um ovo, com a palavra da Genesis."
+				"Procure em laboratórios de genética, no preparo de fósseis e na clínica. Anote a palavra junto com as outras."
+				"O bilhete diz onde está a seguinte. A ordem final é outra pista, guardada pela Nexus."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "77B9E7F448D5106E"
+			optional: true
+			rewards: [
+				{
+					id: "412A7DCDD16B039F"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "GEN-061"
+			tasks: [
+				{
+					id: "1A91CECB2255595D"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "GEN-061" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Etiqueta de incubadora"
+					type: "item"
+				}
+			]
+			title: "Etiqueta de incubadora"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["552533A518FE4FA5"]
+			description: [
+				"Use o que leu: alimentador com estoque para dias, água no recinto e uma área onde o animal coma sem máquina."
+				"Deixe duas portas em sequência na passarela. Se uma ficar aberta, a outra segura."
+				"Os planos de recinto da pasta schematics servem de base. Abra na Schematic Table do Create."
+			]
+			icon: { id: "minecraft:bone" }
+			id: "565185C5A44702DD"
+			optional: true
+			rewards: [
+				{
+					id: "5B6EDA735444DE7E"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "6D4F6C78CDE75B5D"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+				{
+					id: "5A40E2FE0AAE0120"
+					table_id: 3811747923391527120L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aplicação da investigação"
+			tasks: [
+				{
+					id: "3506BBF5403141AD"
+					title: "[Confirmação manual] Construí um recinto que funciona alguns dias sem ninguém por perto."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: parque que não depende de você"
+			x: 14.0d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Parques, laboratórios e um relatório que não fecha"]
+	title: "O Legado · Genesis"
+}

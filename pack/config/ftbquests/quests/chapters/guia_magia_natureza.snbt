@@ -1,0 +1,494 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_magia_natureza"
+	group: "4810E88036EA4D54"
+	icon: { id: "botania:rune_mana" }
+	id: "3797592862B30F83"
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["43757A8C1E1FF03A"]
+			description: [
+				"Sparks levam mana entre blocos próximos. Coloque uma sobre a piscina e outra sobre o bloco que vai receber."
+				"Uma Spark leva pétalas, pó de blaze e uma pepita de ouro. Agache e use a Wand of the Forest para retirar."
+				"Pinte com corante para separar redes: cores diferentes não conversam entre si."
+			]
+			icon: { id: "botania:spark" }
+			id: "76D3EE542E497E1B"
+			optional: true
+			rewards: [
+				{
+					id: "77017ABE3C30A5A5"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2C42D1F6E582FD60"
+					item: { count: 4, id: "minecraft:blaze_powder" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Transferência sem mira"
+			tasks: [
+				{
+					id: "635B97A8817501BB"
+					item: { count: 1, id: "botania:spark" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "21E07F3A2742505D"
+					advancement: "botania:main/spark_craft"
+					criterion: ""
+					title: "Fabrique uma Spark"
+					type: "advancement"
+				}
+			]
+			title: "Faíscas de mana"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1C9F03235E46C39E"]
+			description: [
+				"O Mana Tablet é uma piscina portátil. Jogue-o em uma Mana Pool para encher, e as ferramentas de Manasteel se consertam com ele na mochila."
+				"Agachado, use a varinha na piscina para inverter o fluxo e devolver mana."
+				"O Ring of Magnetization puxa itens do chão. Ele desliga quando você agacha."
+			]
+			icon: { id: "botania:mana_tablet" }
+			id: "7855C032F8E31F48"
+			optional: true
+			rewards: [
+				{
+					id: "1FE8BA019174DD66"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "69E2A169877ACD2C"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Tablet e anéis"
+			tasks: [
+				{
+					id: "14D6ABB8075CCE9A"
+					item: { count: 1, id: "botania:mana_tablet" }
+					type: "item"
+				}
+				{
+					id: "1235FF1BB58ABCE2"
+					item: { count: 1, id: "botania:magnet_ring" }
+					type: "item"
+				}
+			]
+			title: "Mana de bolso"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["43757A8C1E1FF03A"]
+			description: [
+				"O Petal Apothecary cria dois tipos de flor. As geradoras fazem mana e as funcionais gastam para ajudar."
+				"Encha com água, jogue as pétalas e finalize com uma semente. A Lexica mostra a combinação de cada flor."
+				"Comece por uma função que você faz todo dia: colher, coletar itens ou afastar monstros."
+			]
+			icon: { id: "botania:apothecary_default" }
+			id: "148EA7C96D80DF81"
+			optional: true
+			rewards: [
+				{
+					id: "5858EE547E97B2A0"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "505875C5A3A18F6F"
+					item: { count: 32, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O outro uso da mana"
+			tasks: [
+				{
+					id: "15DFE893EFDF089B"
+					advancement: "botania:main/functional_flower"
+					criterion: ""
+					title: "Crie uma flor funcional"
+					type: "advancement"
+				}
+			]
+			title: "Flores que trabalham"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1C9F03235E46C39E"]
+			description: [
+				"O Runic Altar usa mana para juntar ingredientes em runas. Aponte um spreader para ele e coloque os itens."
+				"Quando a mana bastar, jogue um Livingrock por cima e use a varinha. A runa base volta em muitas receitas."
+				"As quatro elementares abrem as de estação e, depois, as de pecado."
+			]
+			icon: { id: "botania:rune_mana" }
+			id: "13FD0CB1963FB5DF"
+			optional: true
+			rewards: [
+				{
+					id: "1EAE38BBED7C4F34"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "309A681AD8D57677"
+					item: { count: 8, id: "botania:livingrock" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Água, fogo, terra e ar"
+			tasks: [
+				{
+					id: "142D3220A7DAA749"
+					advancement: "botania:main/rune_pickup"
+					criterion: ""
+					title: "Obtenha uma runa"
+					type: "advancement"
+				}
+			]
+			title: "Primeira runa"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["13FD0CB1963FB5DF"]
+			description: [
+				"A Botanical Brewery usa mana no lugar de pó de blaze. Coloque o frasco, os ingredientes e aponte um spreader."
+				"Uma Brew rende vários goles, e muitas são mais fortes que a poção comum: Regeneração II, Resistência II, Pressa II."
+				"A receita leva um suporte de poções, Livingrock, um bloco de Manasteel e uma Rune of Mana."
+			]
+			icon: { id: "botania:brewery" }
+			id: "6C320C770E1E47EA"
+			optional: true
+			rewards: [
+				{
+					id: "6FD3999E9789DB35"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "21137106A1CD081C"
+					item: { count: 8, id: "minecraft:nether_wart" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Poções fortes e simples"
+			tasks: [
+				{
+					id: "288A828EE2E80B35"
+					item: { count: 1, id: "botania:brewery" }
+					type: "item"
+				}
+				{
+					id: "603B45AE61D1A8CF"
+					advancement: "botania:main/brew_pickup"
+					criterion: ""
+					title: "Prepare uma bebida"
+					type: "advancement"
+				}
+			]
+			title: "Cervejaria botânica"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"13FD0CB1963FB5DF"
+				"76D3EE542E497E1B"
+			]
+			description: [
+				"O Mana Enchanter aplica encantamentos de livros no equipamento sem gastar os livros. O custo é mana."
+				"Ele é uma construção de 11 por 7: 17 blocos de obsidiana, 10 flores místicas, 6 Mana Pylons e um bloco de lápis-lazúli no centro. A Lexica mostra a planta."
+				"Guarde uma cópia de cada livro bom. Eles servem para o grupo inteiro."
+			]
+			icon: { id: "botania:enchanter" }
+			id: "626BCFC1A63AE4F0"
+			optional: true
+			rewards: [
+				{
+					id: "3DD624989F713477"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "5EEF047EBA9E8EFF"
+					item: { count: 2, id: "minecraft:lapis_block" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mana Enchanter"
+			tasks: [
+				{
+					id: "381A1A0B242F73BE"
+					advancement: "botania:main/enchanter_make"
+					criterion: ""
+					title: "Monte o Mana Enchanter"
+					type: "advancement"
+				}
+			]
+			title: "Encantar sem sorteio"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["327D50B69561385C"]
+			description: [
+				"O portal precisa do Elven Gateway Core, de uma moldura de Livingwood e de duas Mana Pools com Natura Pylons por cima. Ele pertence à Era V."
+				"Jogue itens pela luz e os elfos devolvem a versão deles: Manasteel vira Elementium, Mana Pearl vira Pixie Dust."
+				"Leia a página dos elfos antes de jogar algo valioso. Nem tudo volta."
+			]
+			icon: { id: "botania:alfheim_portal" }
+			id: "441F02B9C3C52CDF"
+			optional: true
+			rewards: [
+				{
+					id: "750192173C6252A9"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "663E6F2C20FF9EC7"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Trocas com os elfos · Era V"
+			tasks: [
+				{
+					id: "21A614C71214B003"
+					advancement: "botania:main/elf_portal_open"
+					criterion: ""
+					title: "Abra o portal de Alfheim"
+					type: "advancement"
+				}
+			]
+			title: "Porta de Alfheim"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["441F02B9C3C52CDF"]
+			description: [
+				"Monte um Beacon ativo com quatro Gaia Pylons e ofereça um lingote de Terrasteel, agachado. O Guardião aparece na hora."
+				"O efeito do Beacon não funciona durante a luta. Leve Brews, armadura de Elementium e chão limpo, sem plantas nem buracos."
+				"Os Gaia Spirits servem para itens do fim do mod. O lingote de Gaia pertence à Era VIII."
+			]
+			icon: { id: "botania:gaia_pylon" }
+			id: "48F1042EA7C5DDD8"
+			optional: true
+			rewards: [
+				{
+					id: "35F5699BF0AB4D29"
+					xp: 400
+					type: "xp"
+				}
+				{
+					id: "2E85E56F5D47B421"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "O teste final do Botania"
+			tasks: [
+				{
+					id: "26DCF5A09EB81A68"
+					advancement: "botania:main/gaia_guardian_kill"
+					criterion: ""
+					title: "Vença o Guardião de Gaia"
+					type: "advancement"
+				}
+			]
+			title: "Duelo com Gaia"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4B5B400EF4A2971D"]
+			description: [
+				"Bottle and Cork prende a aura do lugar. Overworld, Nether e End dão conteúdos diferentes, e cada um entra em receitas próprias."
+				"Você precisa de aura engarrafada para os Tokens, que são os sentimentos usados em altares e geradores."
+				"Encha algumas em cada dimensão quando estiver de passagem."
+			]
+			icon: { id: "naturesaura:aura_bottle" }
+			id: "63D4A3A76F91A61F"
+			optional: true
+			rewards: [
+				{
+					id: "136F94C1933E4393"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "15C1C0B17071474D"
+					item: { count: 8, id: "minecraft:glass_bottle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Aura engarrafada"
+			tasks: [
+				{
+					id: "225E48D7346512B0"
+					advancement: "naturesaura:aura_bottle_overworld"
+					criterion: ""
+					title: "Engarrafe aura no Overworld"
+					type: "advancement"
+				}
+				{
+					id: "3A623E02E8D0999C"
+					advancement: "naturesaura:aura_bottle_nether"
+					criterion: ""
+					optional_task: true
+					title: "Engarrafe aura no Nether"
+					type: "advancement"
+				}
+			]
+			title: "Garrafa de ar"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["186EABF56F7F51A8"]
+			description: [
+				"O Aura Cache guarda aura e alimenta ferramentas que precisam dela. Ele leva quatro Infused Stones, quatro Infused Iron e um balde."
+				"Ele absorve do ambiente enquanto está com você. Encha em um lugar saudável, longe dos seus altares."
+				"Se a barra do ambiente cair muito, plante árvores e dê um tempo ao lugar."
+			]
+			icon: { id: "naturesaura:aura_cache" }
+			id: "1C0F4B242AE4D722"
+			optional: true
+			rewards: [
+				{
+					id: "4EADCAC611C1591D"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1C8AA514482BAACB"
+					item: { count: 16, id: "minecraft:oak_sapling" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Energia na mochila"
+			tasks: [
+				{
+					id: "202684862C8FB5B9"
+					item: { count: 1, id: "naturesaura:aura_cache" }
+					type: "item"
+				}
+			]
+			title: "Cache de aura"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"186EABF56F7F51A8"
+				"63D4A3A76F91A61F"
+			]
+			description: [
+				"A Offering Table fica cercada de flores. Ponha Infused Iron na tigela e jogue um Calling Spirit por cima."
+				"A luz desce, consome a oferenda e entrega Ingot of the Skies. Ele pertence à Era IV e entra nas máquinas melhores do mod."
+				"Você pode oferecer vários lingotes de uma vez na mesma tigela."
+			]
+			icon: { id: "naturesaura:offering_table" }
+			id: "3EF30ACAC7A0EBD5"
+			optional: true
+			rewards: [
+				{
+					id: "15ABE22D278589B3"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "610E5EAECC7EFF96"
+					item: { count: 16, id: "minecraft:poppy" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sky Ingot · Era IV"
+			tasks: [
+				{
+					id: "5E667DB33FCA860A"
+					item: { count: 1, id: "naturesaura:offering_table" }
+					type: "item"
+				}
+				{
+					id: "44D07D5B10B53E9F"
+					advancement: "naturesaura:sky_ingot"
+					criterion: ""
+					title: "Receba um Ingot of the Skies"
+					type: "advancement"
+				}
+			]
+			title: "Oferenda aos deuses"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["3EF30ACAC7A0EBD5"]
+			description: [
+				"O Transmutation Catalyst fica sobre um dos quatro blocos baixos do Natural Altar. Com ele, o altar troca materiais em vez de infundir."
+				"Areia vira areia das almas, carne podre vira couro e a aura do End rende Dragon's Breath."
+				"Cada troca gasta aura. Faça poucas por vez."
+			]
+			icon: { id: "naturesaura:conversion_catalyst" }
+			id: "27DEF8627FB0022D"
+			optional: true
+			rewards: [
+				{
+					id: "45B1AA02F509EAE2"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "419CCFFDB6B30F82"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma coisa vira outra"
+			tasks: [
+				{
+					id: "6FD53EA514C0BF3A"
+					item: { count: 1, id: "naturesaura:conversion_catalyst" }
+					type: "item"
+				}
+			]
+			title: "Catalisador de conversão"
+			x: 4.0d
+			y: 7.5d
+		}
+	]
+	subtitle: ["Botania e Nature's Aura além do básico"]
+	title: "Magia · Mana e aura"
+}

@@ -2,16 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "projeto_genesis"
-	group: "4810E88036EA4D54"
-	icon: { id: "jurassicreborn:dna_extractor" }
+	group: "7D959BB4AA9FF2D9"
+	icon: { id: "jurassicreborn:dna_digitizer" }
 	id: "4315AEC52A412F1F"
-	order_index: 1
+	order_index: 0
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: coletar Fósseis encapsulados ou Minério de Âmbar (jurassicreborn:amber_ore) minerando em cavernas ou explorando sítios arqueológicos do Jurassic Reborn (como jurassicreborn:desert_digsite ou jurassicreborn:abandoned_paddock)."
-				"Identidade própria: o Projeto Genesis é 100% opcional (nunca trava eras tech) e convida você a projetar um parque científico, reserva natural ou aquário original — sem exigir completar todas as espécies!"
+				"O minério de âmbar aparece nas camadas profundas. Para guardar o bloco inteiro, use uma picareta com Silk Touch. Sítios de escavação no deserto e no gelo mostram fósseis já expostos."
+				"Não quebre um fóssil direto: use Plaster and Bandage no bloco antes. A recompensa traz quatro."
+				"O Projeto Genesis é um ramo opcional. Você decide quantas espécies quer e quando parar."
 			]
 			id: "7EA8CDD2F79A765E"
 			rewards: [
@@ -27,7 +28,7 @@
 				}
 			]
 			shape: "heart"
-			subtitle: "Inicie sua pesquisa paleontológica pelo mundo"
+			subtitle: "Âmbar no fundo, fóssil na pedra"
 			tasks: [
 				{
 					id: "7DD489099EC58563"
@@ -35,17 +36,16 @@
 					type: "item"
 				}
 			]
-			title: "1. Descoberta: Fósseis, Âmbar e Escavações"
+			title: "Primeiros achados"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7EA8CDD2F79A765E"]
 			description: [
-				"Objetivo: fabricar a Cleaning Station (jurassicreborn:cleaning_station) e o DNA Extractor (jurassicreborn:dna_extractor)."
-				"Fluxo científico real:"
-				"1. Coloque fósseis encapsulados + balde de água na Cleaning Station para revelar ossos limpos."
-				"2. Insira ossos limpos ou âmbar + Storage Discs no DNA Extractor (alimentado por energia) para extrair discos de DNA com qualidade percentual!"
+				"O Fossil Cleaner lava o bloco com gesso e entrega o osso. Basta água no tanque da esquerda."
+				"O DNA Digitizer lê o material e grava em Storage Discs. Âmbar e carne entram na primeira coluna, tecido mole na segunda e discos vazios no centro."
+				"Tecido mole vem do Fossil Crusher. As versões antigas dessas máquinas, achadas em ruínas, não funcionam mais."
 			]
 			id: "7AA55D4D22F8F40F"
 			rewards: [
@@ -56,28 +56,29 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Limpe fósseis encapsulados e extraia sequências genéticas"
+			subtitle: "Fossil Cleaner e DNA Digitizer"
 			tasks: [
 				{
 					id: "4992E599E92A5837"
-					item: { count: 1, id: "jurassicreborn:cleaning_station" }
+					item: { count: 1, id: "jurassicreborn:fossil_cleaner" }
 					type: "item"
 				}
 				{
 					id: "5A861D4671C720D0"
-					item: { count: 1, id: "jurassicreborn:dna_extractor" }
+					item: { count: 1, id: "jurassicreborn:dna_digitizer" }
 					type: "item"
 				}
 			]
-			title: "2. Laboratório: Cleaning Station & DNA Extractor"
-			x: 2.5d
+			title: "Limpar e digitalizar"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7AA55D4D22F8F40F"]
 			description: [
-				"Objetivo: fabricar o DNA Sequencer (jurassicreborn:dna_sequencer) e o DNA Synthesizer (jurassicreborn:dna_synthesizer)."
-				"Como funciona: combine discos parciais da mesma espécie no DNA Sequencer até atingir 100% de qualidade (ou crie híbridos/variações quando o registro permitir). Depois, sintetize o DNA purificado em tubo de ensaio no DNA Synthesizer!"
+				"A parte de cima do DNA Processor é uma biblioteca. Coloque discos gravados, e ela soma os pedaços da mesma espécie até 100%."
+				"A parte de baixo enche frascos com a espécie escolhida. Ela pede enzima e frascos vazios, e pode falhar."
+				"Guarde os frascos no DNA Storage em até cinco minutos. Fora do frio eles se perdem."
 			]
 			id: "1742FB60DEE4567D"
 			rewards: [
@@ -88,28 +89,29 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "DNA Sequencer + DNA Synthesizer → genoma completo (100%)"
+			subtitle: "DNA Processor e DNA Storage"
 			tasks: [
 				{
 					id: "66F29D862E385B1B"
-					item: { count: 1, id: "jurassicreborn:dna_sequencer" }
+					item: { count: 1, id: "jurassicreborn:dna_processor" }
 					type: "item"
 				}
 				{
 					id: "6219AFE5535BFDB7"
-					item: { count: 1, id: "jurassicreborn:dna_synthesizer" }
+					item: { count: 1, id: "jurassicreborn:dna_storage" }
 					type: "item"
 				}
 			]
-			title: "3. Sequenciamento e Síntese Genética"
-			x: 5.0d
+			title: "Biblioteca de DNA"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1742FB60DEE4567D"]
 			description: [
-				"Objetivo: fabricar a Embryonic Machine (jurassicreborn:embryonic_machine) e o Incubator (jurassicreborn:incubator)."
-				"Passos: transforme o DNA sintetizado + ovos/nutrientes em um embrião/ovo fecundado na Embryonic Machine e coloque-o no Incubator (com Peat Moss) para ajustar temperatura até a eclosão! Para criaturas marinhas/plantas pré-históricas, use o Cultivator (jurassicreborn:cultivator_bottom)."
+				"O Egg Processor junta um frasco viável, uma seringa vazia e um ovo de galinha. O resultado é um ovo da espécie."
+				"O Incubator choca vários ovos ao mesmo tempo e usa Peat Moss. A temperatura influencia o sexo do filhote."
+				"Mamíferos e animais aquáticos vão para o Cultivator em vez da incubadora."
 			]
 			id: "745A0388CC5577CD"
 			rewards: [
@@ -126,11 +128,11 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Embryonic Machine + Incubator (ou Cultivator para espécies marinhas)"
+			subtitle: "Egg Processor e Incubator"
 			tasks: [
 				{
 					id: "6481C21197E9598F"
-					item: { count: 1, id: "jurassicreborn:embryonic_machine" }
+					item: { count: 1, id: "jurassicreborn:egg_processor" }
 					type: "item"
 				}
 				{
@@ -139,18 +141,16 @@
 					type: "item"
 				}
 			]
-			title: "4. Embrião e Incubação"
-			x: 7.5d
+			title: "Ovo e incubadora"
+			x: 6.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["745A0388CC5577CD"]
+			dependencies: ["7EA8CDD2F79A765E"]
 			description: [
-				"Objetivo: fabricar um Feeder (jurassicreborn:feeder) e montar seu primeiro recinto cercado."
-				"Boas práticas de segurança e performance:"
-				"- Comece por herbívoros tranquilos (ex.: Ankylosaurus, Triceratops, Brachiosaurus) antes de incubar predadores."
-				"- Use cercas reforçadas / SecurityCraft / vidros resistentes e mantenha o Feeder sempre abastecido com carne ou plantas."
-				"- Controle a quantidade de animais por chunk para manter o servidor leve em 20 TPS!"
+				"O Feeder abre sozinho quando um animal com fome chega perto. Abasteça com a comida da dieta certa ou com uma Food Crate."
+				"Comece com herbívoros. Eles são mais fáceis de recuperar se a cerca falhar."
+				"Poucos animais bem cuidados pesam menos no servidor que um recinto lotado."
 			]
 			id: "230D160C6371C76C"
 			rewards: [
@@ -161,7 +161,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Construa recintos seguros ANTES de soltar carnívoros!"
+			subtitle: "Feeder dentro da cerca"
 			tasks: [
 				{
 					id: "15CF17DBD989BF8F"
@@ -169,17 +169,18 @@
 					type: "item"
 				}
 			]
-			title: "5. Contenção, Alimentação e Bem-Estar"
-			x: 10.0d
-			y: -1.5d
+			title: "Comida antes do animal"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["745A0388CC5577CD"]
+			dependencies: ["230D160C6371C76C"]
 			description: [
-				"Objetivo (projeto criativo opcional): construir seu próprio complexo — centro de visitantes, recintos temáticos (terrestre, aquário marinho e aviário), linha de trem/monotrilho Create, passeio 4x4 com Offroad ou helicóptero do Aeronautics!"
-				"Dica: estruturas abandonadas do Jurassic Reborn e os sítios originais do Project Ascension (ascension:genesis_digsite_lab e ascension:genesis_research_paddock) também podem ser localizados com a Explorer's Compass para inspiração e loot."
+				"Um parque começa com um recinto pronto, um caminho para o público e uma placa. O resto cresce em volta disso."
+				"Escolha um estilo só seu: reserva natural, centro de pesquisa, aquário ou safári de carro."
+				"Peça a um amigo para visitar e observar onde ele se perde. É o melhor teste."
 			]
-			icon: { id: "jurassicreborn:cultivator_bottom" }
+			icon: { id: "jurassicreborn:paddock_sign" }
 			id: "1C04A5585D55EBD0"
 			optional: true
 			rewards: [
@@ -195,23 +196,24 @@
 				}
 			]
 			shape: "heart"
-			subtitle: "Integre monotrilho Create, safári Offroad, aquário e painel CC"
+			subtitle: "Do cercado ao parque"
 			tasks: [
 				{
 					id: "39B9545881DE1F9C"
-					title: "Construí meu primeiro recinto/parque do Projeto Genesis"
+					title: "Meu primeiro recinto está aberto para visitas."
 					type: "checkmark"
 				}
 			]
-			title: "6. Seu Parque Científico Original"
-			x: 10.0d
+			title: "Um recinto aberto a visitas"
+			x: 4.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["7EA8CDD2F79A765E"]
 			description: [
-				"Objetivo (opcional): localizar um Sítio de Escavação Genesis (ascension:genesis_digsite_lab) usando a Explorer's Compass."
-				"Por quê ir: contém ossos expostos, blocos de Amber Ore na trincheira e um laboratório de campo com ataduras, materiais de pesquisa e chance de Ancient Telemetry Chip!"
+				"O sítio tem uma trincheira com ossos à mostra, minério de âmbar e uma tenda de laboratório. Procure por ele com a Explorer's Compass."
+				"Verifique os caixotes da tenda e as bordas da trincheira. Quem trabalhava ali saiu com pressa."
+				"Leve gesso e bandagem para não perder os fósseis expostos."
 			]
 			icon: { id: "minecraft:bone_block" }
 			id: "4CE58CA1F06683A4"
@@ -224,7 +226,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Fósseis expostos, minério de âmbar e tenda científica"
+			subtitle: "Uma tenda que ninguém recolheu"
 			tasks: [
 				{
 					id: "7514EAE49EC10F7D"
@@ -233,11 +235,11 @@
 					type: "structure"
 				}
 			]
-			title: "Sítio de Escavação Genesis (Ascension)"
-			x: 2.5d
-			y: 2.0d
+			title: "Sítio de Escavação Genesis"
+			x: 2.0d
+			y: 3.0d
 		}
 	]
-	subtitle: ["Campanha genética opcional (Jurassic Reborn): fóssil → DNA → incubação → parque próprio"]
+	subtitle: ["Do fóssil ao parque, com o Jurassic Reborn"]
 	title: "Projeto Genesis · Fósseis, DNA e Parque"
 }

@@ -37,6 +37,7 @@ def _rocket_starter() -> StructureCanvas:
     # Four landing legs + fins
     for dx, dz in ((1, 4), (7, 4), (4, 1), (4, 7)):
         _fill(c, dx, 0, dz, dx, 4, dz, S_RIB)
+        _fill(c, dx, 3, dz, 4 + 2 * ((dx > 4) - (dx < 4)), 3, 4 + 2 * ((dz > 4) - (dz < 4)), S_RIB)
     # Core fuselage
     _fill(c, 3, 2, 3, 5, 11, 5, TI_CASE)
     _fill(c, 4, 3, 4, 4, 10, 4, AIR)
@@ -46,8 +47,11 @@ def _rocket_starter() -> StructureCanvas:
     c.set(4, 16, 4, "minecraft:end_rod", {"facing": "up"})
     c.set(4, 1, 4, "rocketnautics:rocket_thruster", {"facing": "down"})
     c.set(4, 0, 4, "rocketnautics:engine_nozzle", {"facing": "down", "nozzle_type": "1"})
-    c.set(4, 4, 4, "create:fluid_tank")
-    c.set(4, 5, 4, "create:fluid_tank")
+    # Tanque -> bomba -> motor. A bomba recebe rotação pela engrenagem ao lado; o RPM regula o empuxo.
+    for y, bottom, top in ((3, "true", "false"), (4, "false", "false"), (5, "false", "true")):
+        c.set(4, y, 4, "create:fluid_tank", {"bottom": bottom, "top": top, "shape": "plain"})
+    c.set(4, 2, 4, "create:mechanical_pump", {"facing": "down"})
+    c.set(5, 2, 4, "create:cogwheel", {"axis": "y"})
     c.set(4, 9, 4, "rocketnautics:sputnik")
     return c
 
@@ -56,6 +60,9 @@ def _rocket_explorer() -> StructureCanvas:
     c = StructureCanvas(11, 21, 11)
     for dx, dz in ((1, 5), (9, 5), (5, 1), (5, 9)):
         _fill(c, dx, 0, dz, dx, 6, dz, S_RIB)
+        # Perna e booster presos ao casco por duas travessas.
+        for y in (3, 6):
+            _fill(c, dx, y, dz, 5 + 2 * ((dx > 5) - (dx < 5)), y, 5 + 2 * ((dz > 5) - (dz < 5)), S_RIB)
         c.set(dx, 1, dz, "rocketnautics:booster_thruster", {"facing": "down", "powered": "false"})
     _fill(c, 4, 2, 4, 6, 15, 6, TI_CASE)
     _fill(c, 5, 3, 5, 5, 14, 5, AIR)
@@ -64,8 +71,10 @@ def _rocket_explorer() -> StructureCanvas:
     c.set(5, 19, 5, STRIPE)
     c.set(5, 20, 5, "minecraft:end_rod", {"facing": "up"})
     c.set(5, 1, 5, "ad_astranautics:steel_engine", {"facing": "down"})
-    c.set(5, 5, 5, "create:fluid_tank")
-    c.set(5, 6, 5, "create:fluid_tank")
+    for y, bottom, top in ((3, "true", "false"), (4, "false", "false"), (5, "false", "false"), (6, "false", "true")):
+        c.set(5, y, 5, "create:fluid_tank", {"bottom": bottom, "top": top, "shape": "plain"})
+    c.set(5, 2, 5, "create:mechanical_pump", {"facing": "down"})
+    c.set(6, 2, 5, "create:cogwheel", {"axis": "y"})
     c.set(5, 10, 5, "rocketnautics:magnetic_stabilizer", {"powered": "false"})
     c.set(5, 13, 5, "rocketnautics:sputnik")
     c.set(3, 11, 5, "rocketnautics:rcs_thruster", {"facing": "west"})

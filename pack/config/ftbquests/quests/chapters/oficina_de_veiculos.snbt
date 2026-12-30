@@ -5,16 +5,16 @@
 	group: "591025DFA36F34D9"
 	icon: { id: "create:super_glue" }
 	id: "12E3E61952823424"
-	order_index: 9
+	order_index: 13
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Prepare pista plana, espaço de frenagem e área sem claims alheios."
-				"Use a Schematic Table para posicionar a planta. Cole o casco sem o piso e use o Ponder da peça que monta o conjunto."
+				"Prepare uma pista plana, com espaço de frenagem e sem claims alheios. O Physics Assembler fica aqui: é ele que transforma blocos colados em veículo."
+				"Posicione a planta, cole o casco sem encostar no piso, clique e segure o Assembler e puxe a alavanca. Qualquer Assembler também desmonta o veículo depois."
 				"Teste freio, direção, desmontagem e reabertura sem carga. Mantenha a opção de voltar a pé."
 			]
-			icon: { id: "create:super_glue" }
+			icon: { id: "simulated:physics_assembler" }
 			id: "2C119A4AA7E8533F"
 			optional: true
 			rewards: [
@@ -29,7 +29,7 @@
 			tasks: [
 				{
 					id: "18DDA11890DA4F90"
-					item: { count: 1, id: "create:super_glue" }
+					item: { count: 1, id: "simulated:physics_assembler" }
 					type: "item"
 				}
 			]
@@ -64,11 +64,11 @@
 				}
 			]
 			title: "Da mina ao depósito"
-			x: 2.4d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["49316107D6F4A4F1"]
+			dependencies: ["2C119A4AA7E8533F"]
 			description: [
 				"Monte um vagão de carga na estação e distribua os baús sobre os bogeys. Interiors e Bells & Whistles servem ao carro de passageiros."
 				"Ligue o carregador da mina ao descarregador da fábrica. No Schedule use condição de carga ou tempo limite."
@@ -85,7 +85,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Estações e horários"
+			subtitle: "Do carregador à fundição"
 			tasks: [
 				{
 					id: "3664E1C15A79C450"
@@ -94,8 +94,8 @@
 				}
 			]
 			title: "Linha de minério"
-			x: 4.8d
-			y: 0.0d
+			x: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["2C119A4AA7E8533F"]
@@ -124,8 +124,8 @@
 				}
 			]
 			title: "Rota costeira e resgate"
-			x: 7.2d
-			y: 0.0d
+			x: 2.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["2C119A4AA7E8533F"]
@@ -154,12 +154,12 @@
 				}
 			]
 			title: "Abastecimento aéreo"
-			x: 9.6d
-			y: 0.0d
+			x: 2.0d
+			y: 4.5d
 		}
 		{
 			description: [
-				"Prepare um foguete do tier pedido pelo destino. Use o carregador de combustível de Giselle em terra e confira o nível antes de sentar."
+				"Esta visita repete a do marco da Era VII de propósito: lá ela abre a era, aqui ela testa a oficina. Prepare o foguete, use o carregador de combustível de Giselle e confira o nível antes de sentar."
 				"Leve traje, reserva de O₂ e combustível suficiente para o retorno. Reserve plataforma de lançamento e um ponto de pouso livre."
 				"Na descida, freie antes de tocar o chão. Use a missão de dimensão para confirmar a chegada e volte com uma carga de amostras."
 			]
@@ -184,8 +184,8 @@
 				}
 			]
 			title: "Expedição com margem"
-			x: 12.0d
-			y: 0.0d
+			x: 0.0d
+			y: 6.0d
 		}
 	]
 	subtitle: ["Escolha uma carga, teste a rota e prepare a volta"]

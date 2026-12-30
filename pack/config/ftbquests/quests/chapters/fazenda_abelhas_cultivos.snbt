@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "fazenda_abelhas_cultivos"
-	group: "4810E88036EA4D54"
+	group: "292D530A162DABE7"
 	icon: { id: "farmersdelight:cooking_pot" }
 	id: "1EFE0F4404D774C1"
-	order_index: 2
+	order_index: 0
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar Stove (farmersdelight:stove), Cooking Pot (farmersdelight:cooking_pot), Cutting Board e Iron Knife."
-				"Como usar: coloque o Cooking Pot sobre o Stove (ou fogueira), combine ingredientes e tigelas para preparar ensopados, massas e banquetes com efeitos Nourishment e Comfort (veja a saturação real na barra de fome via AppleSkin!)."
-				"Extra: explore também vinhos, queijos e chás nos mods [Let's Do] Vinery, Meadow e HerbalBrews!"
+				"A Cooking Pot só cozinha com calor embaixo. Ponha a panela sobre o Stove, uma fogueira ou outra fonte de fogo, coloque os ingredientes e deixe a tigela no espaço do recipiente quando o prato pedir."
+				"Na Cutting Board, deixe o alimento na tábua e clique com uma faca. Ela rende fatias e partes que várias receitas da panela usam. O Stove também assa comida direto na chapa, sem panela."
+				"Comece por um ensopado simples e compare no AppleSkin. Um prato completo enche mais que a carne pura e ainda pode dar efeito de Nourishment ou Comfort."
 			]
 			id: "7C6604C834D1580E"
 			rewards: [
@@ -28,7 +28,7 @@
 				}
 			]
 			shape: "heart"
-			subtitle: "Pratos completos dão buffs de regeneração e muito mais saturação"
+			subtitle: "Farmer's Delight: fogão, panela e tábua"
 			tasks: [
 				{
 					id: "15B3B8592A075477"
@@ -46,15 +46,15 @@
 					type: "item"
 				}
 			]
-			title: "Farmer's Delight & Let's Do · Cozinha Nutritiva"
+			title: "Cozinha com Calor Embaixo"
 			x: 0.0d
 			y: -1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar uma Bee Cage (productivebees:bee_cage), uma Advanced Beehive (productivebees:advanced_oak_beehive) e uma Centrifuge (productivebees:centrifuge)."
-				"Como funciona: capture abelhas com a Bee Cage, coloque-as na Advanced Beehive com um Expansion Box em cima e posicione o bloco de alimentação (Feeding Slab / bloco do minério) na frente da colmeia. Processe os favos (Combs) na Centrifuge para extrair mel, cera e recursos!"
-				"Dica: use Simulation Upgrade dentro da colmeia para as abelhas produzirem sem precisar sair voando (reduz muito o lag em bases grandes!)."
+				"Faça Bee Cages com mel e tábuas: cada receita rende 4. Clique na abelha para capturar e ponha a gaiola cheia na Advanced Beehive. Uma gaiola vazia faz o caminho contrário e retira a abelha."
+				"Cada espécie procura uma flor ou um bloco próprio, que o JEI mostra. Deixe esse bloco perto da colmeia ou dentro de uma Feeding Slab. O favo vai para a Centrifuge, que separa mel, cera e o recurso."
+				"Se a base estiver com muitas abelhas voando, use o upgrade de simulação. Elas ficam dentro da colmeia, mas o bloco de flor continua necessário na frente."
 			]
 			id: "40B31C0F50BA47C7"
 			rewards: [
@@ -65,7 +65,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Produza minérios e materiais renováveis com abelhas"
+			subtitle: "Productive Bees: captura, favo e centrífuga"
 			tasks: [
 				{
 					id: "17B345AD42032F8E"
@@ -83,15 +83,15 @@
 					type: "item"
 				}
 			]
-			title: "Productive Bees · Apicultura Industrial"
+			title: "Primeira Colmeia Avançada"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			description: [
-				"Objetivo: montar o Infusion Altar (mysticalagriculture:infusion_altar) cercado por 8 Infusion Pedestals (mysticalagriculture:infusion_pedestal) e coletar Inferium Essence."
-				"Como funciona: coloque a semente base no Altar central e as essências/materiais nos 8 Pedestais ao redor, depois dê um pulso de redstone (botão/alavanca) no Altar para infundir novas sementes!"
-				"Dica de automação: combine com Hydroponic Beds (Industrial Foregoing), Harvester Pylons ou enxadas/regadores para colher fazendas inteiras direto para sua rede AE2/RS."
+				"Coloque o Infusion Altar no chão. Ele mostra onde vão os 8 pedestais. A semente base fica no centro e os outros ingredientes ficam ao redor, um em cada pedestal."
+				"Com a receita montada, ative o altar com um pulso de redstone ou com a varinha do mod. Confira no JEI a posição e a essência exigida antes de gastar material caro."
+				"Plante a primeira semente em terra irrigada e guarde parte da colheita para subir de nível. Um colhedor automático só vale a pena depois que o campo já dá sobra."
 			]
 			id: "128DF4A5916644F8"
 			rewards: [
@@ -107,7 +107,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cultive essências para automatizar metais, gemas e insumos"
+			subtitle: "Mystical Agriculture: um altar e oito pedestais"
 			tasks: [
 				{
 					id: "2E264BACB123CF70"
@@ -121,15 +121,16 @@
 					type: "item"
 				}
 			]
-			title: "Mystical Agriculture · Sementes de Recursos"
+			title: "Altar das Sementes"
 			x: 3.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["128DF4A5916644F8"]
 			description: [
-				"Objetivo: fabricar o Master Infusion Crystal (mysticalagriculture:master_infusion_crystal — durabilidade infinita!) e refinar essências até Supremium Essence (mysticalagriculture:supremium_essence)."
-				"Uso: libera sementes avançadas e armaduras/ferramentas modulares do Mystical Agriculture."
+				"O Infusion Crystal transforma essência em essência do nível seguinte, mas gasta. O Master Infusion Crystal faz o mesmo e tem durabilidade infinita, por isso serve para automatizar a conversão."
+				"Supremium é a última essência da linha principal. Ela entra em sementes de materiais raros e em equipamentos melhores. Calcule a conta toda antes: cada nível consome várias unidades do anterior."
+				"Se a produção travar, aumente o campo de Inferium primeiro. É ele que alimenta todos os outros níveis."
 			]
 			id: "712EFFE3735FBADF"
 			optional: true
@@ -141,7 +142,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Escale sua produção agrícola até o endgame"
+			subtitle: "Quando fabricar o cristal que não quebra"
 			tasks: [
 				{
 					id: "61BE76A46AC8E4D2"
@@ -155,7 +156,7 @@
 					type: "item"
 				}
 			]
-			title: "Cristal Mestre & Essência Supremium"
+			title: "Essência Suprema"
 			x: 6.5d
 			y: 0.0d
 		}

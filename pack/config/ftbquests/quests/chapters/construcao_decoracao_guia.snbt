@@ -5,16 +5,16 @@
 	group: "65ED7D6F58850F04"
 	icon: { id: "buildinggadgets2:gadget_copy_paste" }
 	id: "5A2D23E575F2C7A3"
-	order_index: 0
+	order_index: 1
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: conhecer todo o arsenal arquitetônico, de microdetalhes a megafábricas."
-				"Dica de desempenho: graças à poda seletiva do Every Compat (Fase 10), os blocos nativos de todos os mods estão disponíveis sem explodir o atlas!"
-				"Use Building Gadgets 2 + Construction Sticks + Schematicannon para construir rápido."
+				"Quase tudo aqui pode ser feito no primeiro dia. Cada quest mostra um grupo: textura, forma, telhado, móvel, luz e ferramenta de obra. Pegue só o que o seu projeto pede."
+				"O gadget de destruição limpa uma área sem encher o inventário de entulho. Ajuste largura, altura e profundidade na tela dele e confira o contorno antes de clicar."
+				"O que ele apaga não vira item. Dá para desfazer a última ação, desde que você continue por perto."
 			]
-			icon: { id: "buildinggadgets2:gadget_building" }
+			icon: { id: "buildinggadgets2:gadget_destruction" }
 			id: "1EF0C37A830E9547"
 			optional: true
 			rewards: [
@@ -26,11 +26,11 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "100% livre desde a Era I!"
+			subtitle: "Decoração não depende de era"
 			tasks: [
 				{
 					id: "292A94ADCD6D8DE5"
-					item: { count: 1, id: "buildinggadgets2:gadget_building" }
+					item: { count: 1, id: "buildinggadgets2:gadget_destruction" }
 					type: "item"
 				}
 			]
@@ -41,11 +41,11 @@
 		{
 			dependencies: ["1EF0C37A830E9547"]
 			description: [
-				"Como usar: mesas do Chipped, Chisel (Chisel Reborn) ou Rechiseled Chisel (+ Rechiseled: Create) convertem blocos vanilla instantaneamente!"
-				"Dica: excelente para evitar paredes cinzas de pedregulho em fábricas e túneis."
-				"Próximo passo: combine com FramedBlocks e Copycats+ para rampas e arcos."
+				"As bancadas do Chipped trocam a textura de um material: a de pedreiro cuida de pedra e tijolo, a de carpinteiro de madeira, a de vidraceiro de vidro. A troca é um para um e pode ser desfeita."
+				"O cinzel do Rechiseled faz isso na mão e tem versões que se ligam aos vizinhos, sem emenda. O do Chisel Reborn tem a própria coleção."
+				"Misture duas ou três texturas parecidas na mesma parede. Fica melhor que uma só repetida."
 			]
-			icon: { id: "chipped:carpenters_table" }
+			icon: { id: "chipped:mason_table" }
 			id: "487D70C4874CC82B"
 			optional: true
 			rewards: [
@@ -56,11 +56,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Milhares de texturas para qualquer bloco"
+			subtitle: "O mesmo bloco, dezenas de desenhos"
 			tasks: [
 				{
 					id: "2795B0D5B8276F90"
-					item: { count: 1, id: "chipped:carpenters_table" }
+					item: { count: 1, id: "chipped:mason_table" }
 					type: "item"
 				}
 				{
@@ -69,16 +69,16 @@
 					type: "item"
 				}
 			]
-			title: "Variações: Chipped, Chisel Reborn & Rechiseled"
-			x: 2.4d
+			title: "Texturas · Chipped, Chisel e Rechiseled"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["487D70C4874CC82B"]
+			dependencies: ["1EF0C37A830E9547"]
 			description: [
-				"FramedBlocks: aplique qualquer bloco sólido com clique direito em rampas, painéis, pilares e escadas (use Framed Hammer para limpar)."
-				"Copycats+: compatível com Create/Sable! Domum Ornamentum: Architect's Cutter combina dois blocos em peças únicas."
-				"Dica: use Factory Blocks para galpões industriais com estética autêntica."
+				"Um bloco do FramedBlocks nasce como armação vazia. Clique nele com um bloco e ele assume aquela textura, em rampa, painel, pilar ou canto. O martelo do mod retira a textura."
+				"O Architect's Cutter do Domum Ornamentum combina dois materiais numa peça só, como porta, painel ou telhado enxaimel. A colônia usa muito essas peças."
+				"Para estruturas que se movem com o Create, prefira os blocos do Copycats+."
 			]
 			icon: { id: "framedblocks:framed_cube" }
 			id: "5E49D1736A35F7B5"
@@ -91,7 +91,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Qualquer textura em qualquer geometria"
+			subtitle: "Qualquer textura em qualquer ângulo"
 			tasks: [
 				{
 					id: "1CAA2ED6F5AFECFF"
@@ -105,18 +105,18 @@
 					type: "item"
 				}
 			]
-			title: "Formas: FramedBlocks, Copycats+ & Domum"
-			x: 4.8d
-			y: 0.0d
+			title: "Formas · FramedBlocks e Domum"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["5E49D1736A35F7B5"]
+			dependencies: ["1EF0C37A830E9547"]
 			description: [
-				"Inclui: Roofs, Bridges, Doors, Windows, Fences & Walls, Furniture, Lights & Lamps, Paths & Pavings, Paintings, Stairs, Trapdoors e Holidays!"
-				"Dica: pesquise '@mcw' no JEI para navegar rapidamente por cada categoria."
-				"Próximo passo: mobilie interiores modernos com MrCrayfish Refurbished e Handcrafted."
+				"O telhado é a parte que mais muda uma casa. As peças da Macaw's têm inclinações diferentes e formam os cantos sozinhas quando se encontram."
+				"A mesma família tem pontes, portas, janelas, cercas, escadas, caminhos, luzes e quadros, sempre em várias madeiras. Quem aprende uma peça sabe usar as outras."
+				"Teste a inclinação num canto antes de cobrir tudo. Uma casa larga pede telhado mais baixo."
 			]
-			icon: { id: "mcwfurnitures:oak_chair" }
+			icon: { id: "mcwroofs:oak_roof" }
 			id: "225859742DDDD556"
 			optional: true
 			rewards: [
@@ -127,24 +127,25 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Telhados, pontes, portas, janelas e luzes"
+			subtitle: "Peças que se encaixam sozinhas"
 			tasks: [
 				{
 					id: "792F2119980508D3"
-					item: { count: 1, id: "mcwfurnitures:oak_chair" }
+					item: { count: 1, id: "mcwroofs:oak_roof" }
+					count: 8L
 					type: "item"
 				}
 			]
-			title: "Coleção Macaw's + Holidays"
-			x: 7.2d
-			y: 0.0d
+			title: "Macaw's · Comece pelo telhado"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["225859742DDDD556"]
+			dependencies: ["1EF0C37A830E9547"]
 			description: [
-				"MrCrayfish Refurbished: móveis funcionais (geladeira, fogão, computador, sofá, televisão) com energia elétrica própria."
-				"Handcrafted, Another Furniture, Beautify e Cluttered completam quadros, almofadas, plantas, estantes e detalhes acolhedores!"
-				"Dica: Supplementaries (+ Squared) e Amendments adicionam placas, globos, ganchos e cordas."
+				"O MrCrayfish Refurbished tem móveis que fazem coisas: geladeira guarda comida, fogão cozinha e o computador tem jogos e aplicativos. Vários precisam de energia do próprio mod, ligada por fios."
+				"O computador é montado na bancada de trabalho desse mod, e não na bancada comum. Handcrafted e Another Furniture completam com mesas, cadeiras, cortinas e almofadas."
+				"Ponha a mesa a dois blocos da parede e um tapete embaixo. A sala parece maior."
 			]
 			icon: { id: "refurbished_furniture:computer" }
 			id: "312451DE37F51742"
@@ -157,7 +158,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Casas, escritórios e laboratórios"
+			subtitle: "Móveis úteis e móveis bonitos"
 			tasks: [
 				{
 					id: "324283B8DE2914C7"
@@ -166,22 +167,22 @@
 				}
 				{
 					id: "36E8D7CD5B59D979"
-					item: { count: 1, id: "supplementaries:globe" }
+					item: { count: 1, id: "handcrafted:oak_table" }
 					type: "item"
 				}
 			]
-			title: "Interiores: Refurbished, Handcrafted, Another Furniture & Cluttered"
-			x: 7.2d
-			y: 1.9d
+			title: "Interiores · Casa que funciona"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["312451DE37F51742"]
+			dependencies: ["1EF0C37A830E9547"]
 			description: [
-				"Simply Light: painéis, barras e blocos modernos ultra-limpos para fábricas e bases espaciais."
-				"Additional Lights e Decorative Blocks Reborn: braseiros, lustres, lamparinas rústicas, paliçadas e suportes de madeira."
-				"Dica: esconda fontes de luz no teto para deixar salas amplas com iluminação uniforme."
+				"Simply Light traz painéis e barras de luz lisa, bons para fábrica e laboratório. Additional Lights faz luminárias de pedra e madeira. Decorative Blocks tem lustres e braseiros para castelo e taverna."
+				"Esconda a fonte. Um painel atrás de uma viga ou debaixo de um tapete ilumina a sala sem aparecer."
+				"A barra de canto da Simply Light corre rente à parede e marca degraus e corredores sem ocupar o bloco inteiro."
 			]
-			icon: { id: "simplylight:illuminant_block" }
+			icon: { id: "simplylight:edge_light" }
 			id: "72A92DB04A08E264"
 			optional: true
 			rewards: [
@@ -192,11 +193,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Adeus spam de tochas!"
+			subtitle: "Painel, luminária e braseiro"
 			tasks: [
 				{
 					id: "10342C7E925BE46B"
-					item: { count: 1, id: "simplylight:illuminant_block" }
+					item: { count: 1, id: "simplylight:edge_light" }
 					count: 4L
 					type: "item"
 				}
@@ -208,20 +209,20 @@
 				}
 				{
 					id: "78050DCBC76CE88B"
-					item: { count: 1, id: "decorative_blocks:chandelier" }
+					item: { count: 1, id: "decorative_blocks:brazier" }
 					type: "item"
 				}
 			]
-			title: "Iluminação: Simply Light, Additional Lights & Decorative Blocks"
-			x: 4.8d
-			y: 1.9d
+			title: "Luz · Menos tocha, mais ambiente"
+			x: 2.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["72A92DB04A08E264"]
+			dependencies: ["1EF0C37A830E9547"]
 			description: [
-				"Construction Sticks: estende fileiras, muros e pisos puxando blocos do inventário."
-				"Building Gadgets 2: Building, Exchanging, Cut-Paste, Copy-Paste (Era IV) e Destruction Gadget — alimentados por FE!"
-				"Dica: verifique o botão Undo antes de colar grandes áreas perto de máquinas."
+				"O Construction Stick estende a fileira que você está olhando, usando os blocos do inventário. É barato, não gasta energia e resolve muro e piso. Versões melhores alcançam mais blocos."
+				"O gadget de troca substitui um material por outro numa área, sem quebrar nada. O de copiar e colar repete um módulo pronto e chega na Era IV. Os gadgets usam energia."
+				"Os dois têm desfazer. Teste a tecla antes de mexer perto de máquinas."
 			]
 			icon: { id: "constructionstick:iron_stick" }
 			id: "7626F49619C0A7BE"
@@ -234,7 +235,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ergue paredes e copia módulos inteiros"
+			subtitle: "Paredes inteiras por clique"
 			tasks: [
 				{
 					id: "4A31955251DFE035"
@@ -247,11 +248,11 @@
 					type: "item"
 				}
 			]
-			title: "Ferramentas de Escala: Gadgets 2 & Construction Sticks"
-			x: 2.4d
-			y: 1.9d
+			title: "Ferramentas de obra"
+			x: 2.0d
+			y: 8.25d
 		}
 	]
-	subtitle: ["Chipped, Chisel, Rechiseled, FramedBlocks, Macaw's, Refurbished, Building Gadgets 2 & Luzes"]
+	subtitle: ["Texturas, formas, telhados, móveis, luz e ferramentas para obras grandes"]
 	title: "Construção, Arquitetura & Decoração (Guia Completo)"
 }

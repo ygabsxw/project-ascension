@@ -10,9 +10,9 @@
 	quests: [
 		{
 			description: [
-				"[Opcional/Rota Digital B] Objetivo: montar uma rede digital completa SEM limite de canais e sem limite de 63 tipos por disco!"
-				"Comparação honesta: RS2 é mais rápido para montar e organizar itens. AE2 brilha em escala extrema, P2P e químicos complexos."
-				"Você pode até usar ambos ou migrar depois — ambas as rotas concluem as 10 eras!"
+				"O Refined Storage faz o que o AE2 faz, com menos regras. Não existem canais nem limite de tipos por disco. O que cresce é o consumo de energia: cada aparelho ligado gasta um pouco."
+				"Prefira esta rota se quer algo pronto em uma tarde. Prefira o AE2 se gosta de projetar redes e pretende usar túneis e as máquinas dos complementos dele."
+				"As dez eras fecham com qualquer uma das duas. Dá para ter ambas e trocar mais tarde."
 			]
 			icon: { id: "refinedstorage:controller" }
 			id: "247545C8456E8291"
@@ -26,24 +26,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "AE2 vs RS2 — qual escolher?"
+			subtitle: "A rota digital sem canais"
 			tasks: [
 				{
 					id: "6CEA2E7AFF7711FB"
-					title: "[Checklist manual] Entendi as diferenças práticas entre RS2 e AE2."
+					title: "Comparei as duas rotas e decidi conhecer o Refined Storage."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Refined Storage 2 (Simples & Rápido)"
+			title: "Guia: Refined Storage 2"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["247545C8456E8291"]
 			description: [
-				"Como fazer: misture Ferro + Quartzo para Quartz Enriched Iron; depois imprima Basic, Improved e Advanced Processors."
-				"Dica: automatize a fornalha/smelter logo no começo com um Importer + Exporter."
-				"Próximo passo: construa o Controller + Disk Drive + Crafting Grid."
+				"Três ferros e um quartzo dão quatro lingotes de Quartz Enriched Iron, usados em tudo. A mesma ideia com cobre dá o metal dos cabos."
+				"O processador nasce cru, na bancada, com silício, redstone e uma liga de slime e linha. Depois vai para a fornalha. O caminho é igual para os três; muda um ingrediente: ferro no básico, ouro no melhorado e diamante no avançado."
+				"O silício deste mod é quartzo assado. Faça uma pilha inteira de cada, porque discos e grades vão pedir."
 			]
 			icon: { id: "refinedstorage:basic_processor" }
 			id: "2CE78425C0961FAA"
@@ -56,7 +56,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Materiais base do RS2"
+			subtitle: "Os materiais que se repetem"
 			tasks: [
 				{
 					id: "5D2BED1B77814504"
@@ -70,16 +70,16 @@
 					type: "item"
 				}
 			]
-			title: "Quartz Enriched Iron & Processadores"
-			x: 2.4d
+			title: "Ferro com quartzo e processadores"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2CE78425C0961FAA"]
 			description: [
-				"Como montar: ligue FE no Controller e conecte Disk Drive (com 1k/4k/16k Storage Disk) + Crafting Grid com RS Cables."
-				"Vantagem: qualquer cabo conecta infinitos dispositivos — apenas gerencie o consumo de FE!"
-				"Verificação: abra a Crafting Grid e confirme que o indicador de energia está estável."
+				"Todos os aparelhos ligados ao controlador por cabo formam uma rede. Você pode encostar um no outro, usar cabo ou misturar: não há limite de aparelhos por cabo."
+				"O controlador distribui a energia. Quando ela falta, a rede inteira apaga. Se isso acontecer ao ligar algo novo, ponha outro controlador: esta versão aceita mais de um."
+				"A grade simples só mostra e busca. Na busca, @ filtra por mod, # por etiqueta e $ pelo texto da descrição."
 			]
 			icon: { id: "refinedstorage:controller" }
 			id: "2E2FFBAB7251FC09"
@@ -92,39 +92,40 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Controller, Disk Drive & Crafting Grid"
+			subtitle: "Cabos, grade e disco maior"
 			tasks: [
 				{
 					id: "4D0E532D7E64386F"
-					item: { count: 1, id: "refinedstorage:controller" }
+					item: { count: 1, id: "refinedstorage:cable" }
+					count: 12L
 					type: "item"
 				}
 				{
 					id: "1DA44AA873033679"
-					item: { count: 1, id: "refinedstorage:disk_drive" }
+					item: { count: 1, id: "refinedstorage:grid" }
 					type: "item"
 				}
 				{
 					id: "3581B78AA550D1CE"
-					item: { count: 1, id: "refinedstorage:1k_storage_disk" }
+					item: { count: 1, id: "refinedstorage:4k_storage_disk" }
 					type: "item"
 				}
 				{
 					id: "6D3A9DC6EB5F814C"
-					item: { count: 1, id: "refinedstorage:crafting_grid" }
+					item: { count: 1, id: "refinedstorage:wrench" }
 					type: "item"
 				}
 			]
-			title: "Primeira Rede RS2 (Zero Canais!)"
-			x: 4.8d
+			title: "Uma rede que cresce sem conta"
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2E2FFBAB7251FC09"]
 			description: [
-				"Como usar: External Storage lê toda a parede de gavetas do Storage Controller sem copiar itens para discos!"
-				"Fluidos: use 64b/256b Fluid Storage Disks para guardar água, lava, óleo e combustíveis."
-				"Dica: defina prioridade maior no External Storage para manter minérios nas gavetas e não nos discos."
+				"O External Storage encosta num baú, num controlador de gavetas ou num tanque e mostra o conteúdo na grade. Nada é copiado: os itens continuam lá."
+				"Disco de fluido guarda água, lava, óleo e combustível no mesmo Drive dos itens. A grade tem um botão para alternar entre itens e líquidos."
+				"Dê ao External Storage uma prioridade maior que a dos discos. Assim o minério vai primeiro para as gavetas."
 			]
 			icon: { id: "refinedstorage:external_storage" }
 			id: "4A0E6F605297A536"
@@ -137,7 +138,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Conecte gavetas Functional Storage"
+			subtitle: "External Storage e discos de fluido"
 			tasks: [
 				{
 					id: "2FB74075318531ED"
@@ -150,16 +151,16 @@
 					type: "item"
 				}
 			]
-			title: "Discos de Itens, Fluidos & External Storage"
-			x: 7.2d
-			y: 0.0d
+			title: "Gavetas e líquidos na rede"
+			x: 6.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["4A0E6F605297A536"]
+			dependencies: ["2E2FFBAB7251FC09"]
 			description: [
-				"Como funciona: grave receitas na Pattern Grid, insira no Autocrafter (livre ou encostado em máquina externa) e acompanhe no Monitor."
-				"Velocidade: adicione Speed/Stack Upgrades em Importers, Exporters e Autocrafters."
-				"Dica: o JEI Integration (Fase 9) transfere receitas direto do JEI para a Pattern Grid!"
+				"Grave a receita num padrão com a Pattern Grid e ponha o padrão no Autocrafter. Para receitas de bancada ele trabalha sozinho. Para uma máquina, encoste a frente dele na entrada dela."
+				"O Autocrafter Manager reúne na mesma tela os padrões de todos os autocrafters. O Autocrafting Monitor mostra o que está em andamento e permite cancelar."
+				"Melhorias de velocidade no Autocrafter deixam os passos mais rápidos. Em máquina externa, quem manda no tempo é ela."
 			]
 			icon: { id: "refinedstorage:autocrafter" }
 			id: "791EA03FF0F9D52C"
@@ -172,7 +173,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Autocrafter, Manager & Monitor"
+			subtitle: "Autocrafter, gerente e monitor"
 			tasks: [
 				{
 					id: "7ED4A88EEE80D221"
@@ -190,16 +191,16 @@
 					type: "item"
 				}
 			]
-			title: "Autocrafting RS2 & Upgrades"
-			x: 7.2d
-			y: 1.9d
+			title: "Autocrafting"
+			x: 6.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["791EA03FF0F9D52C"]
+			dependencies: ["2E2FFBAB7251FC09"]
 			description: [
-				"O que adicionam: Wireless Crafting Grid (Quartz Arsenal), Universal Grid (Curios slot) e Transmitter para distância!"
-				"Dica: coloque a grade portátil no slot Curios para abrir com 1 única tecla em qualquer lugar."
-				"Lembrete: para alcançar dimensões diferentes, use Network Transmitter + Network Receiver."
+				"A grade sem fio funciona dentro do alcance de um transmissor ligado à rede. A versão de fabricação traz também a bancada 3×3."
+				"A Universal Grid junta três aparelhos num só: grade, grade de fabricação e monitor de pedidos, todos sem fio. Ela ocupa um espaço em vez de três."
+				"Clique com a grade em qualquer ponto da rede para vincular. Ela tem bateria própria: recarregue como qualquer ferramenta elétrica."
 			]
 			icon: { id: "refinedstorage_quartz_arsenal:wireless_crafting_grid" }
 			id: "4339E00BE3B01B7B"
@@ -212,7 +213,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Acesso total na palma da mão"
+			subtitle: "Fabricação sem fio e grade universal"
 			tasks: [
 				{
 					id: "5E5399EE228979A5"
@@ -225,16 +226,16 @@
 					type: "item"
 				}
 			]
-			title: "Wireless Grid, Quartz Arsenal & Universal Grid"
-			x: 4.8d
-			y: 1.9d
+			title: "A grade no bolso"
+			x: 6.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["4339E00BE3B01B7B"]
+			dependencies: ["2E2FFBAB7251FC09"]
 			description: [
-				"Cable Tiers: cabos, importers, exporters e autocrafters Elite/Ultra com transferência massiva."
-				"Refined Types: armazena energia FE e outros tipos diretamente em discos digitais RS2!"
-				"Integração: Refined Storage Mekanism Integration já vem no pack para químicos Mekanism."
+				"O Refined Types cria discos para energia, Source e almas. O disco de energia entra no Drive como os outros e serve de bateria para o que estiver ligado à rede."
+				"Para os químicos do Mekanism há discos separados, vindos de outro complemento. Cada disco aceita um só tipo de conteúdo."
+				"Use o disco de energia como reserva, não como fonte. O controlador ainda precisa de um gerador."
 			]
 			icon: { id: "refinedtypes:64k_energy_storage_disk" }
 			id: "55364DEBC41D2E9E"
@@ -247,7 +248,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Addons da Fase 9 para late-game RS2"
+			subtitle: "Refined Types e os outros conteúdos"
 			tasks: [
 				{
 					id: "57F0E53C1D018D09"
@@ -255,16 +256,15 @@
 					type: "item"
 				}
 			]
-			title: "Cable Tiers & Refined Types"
-			x: 2.4d
-			y: 1.9d
+			title: "Energia guardada em disco"
+			x: 6.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["55364DEBC41D2E9E"]
+			dependencies: ["791EA03FF0F9D52C"]
 			description: [
-				"Objetivo: solicitar uma receita complexa ou de máquina externa pela Crafting Grid do RS2 e validar a entrega."
-				"Dica: confira o consumo energético no Controller se adicionar muitos transmitters."
-				"Próximo passo: siga para o guia espacial Ad Astra ou Indústria Nuclear!"
+				"Escolha uma máquina que você já usa, como um triturador ou um forno de ligas. Grave um padrão de processamento, ponha num Autocrafter encostado nela e traga a saída de volta com um Importer."
+				"Peça pela grade e acompanhe pelo monitor. Se o pedido parar em processando, o produto não voltou à rede."
 			]
 			icon: { id: "refinedstorage:crafting_grid" }
 			id: "67D568D1CA66A445"
@@ -277,19 +277,19 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Teste real de pedido digital"
+			subtitle: "A rede fabrica com uma máquina externa"
 			tasks: [
 				{
 					id: "76F164056BF8401F"
-					title: "[Checklist manual] Solicitei e concluí um autocrafting no Refined Storage 2."
+					title: "Pedi e recebi um item feito em máquina externa pelo Refined Storage."
 					type: "checkmark"
 				}
 			]
-			title: "Check: Rede RS2 com Autocrafting"
-			x: 0.0d
-			y: 1.9d
+			title: "Um pedido de verdade"
+			x: 8.0d
+			y: 0.0d
 		}
 	]
-	subtitle: ["Sem canais, discos rápidos, autocrafting, Cable Tiers, Universal Grid e integrações"]
+	subtitle: ["Sem canais: discos, grades, autocrafting, acesso remoto e integrações"]
 	title: "Refined Storage 2 · Guia Completo (Rota B)"
 }

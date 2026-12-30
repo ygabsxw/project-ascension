@@ -1,0 +1,548 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_natureza_colonia"
+	group: "292D530A162DABE7"
+	icon: { id: "minecolonies:blockhutbuilder" }
+	id: "782BAEC534E355F0"
+	order_index: 6
+	quest_links: [
+		{
+			id: "3CFC69DA2B1575C6"
+			linked_quest: "372351DC92937BA4"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 8.1d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["2A271B7E739D0BE4"]
+			description: [
+				"Coloque a Builder's Hut com a Build Tool e mande o construtor erguer a própria casa. Ele é contratado sozinho no começo."
+				"Fique por perto nessa obra. Ele vai pedir ferramenta, madeira e comida, e para enquanto não recebe."
+				"Aumentar o nível dessa casa libera os níveis das outras."
+			]
+			icon: { id: "minecolonies:blockhutbuilder" }
+			id: "25A6BF6A9ED082A7"
+			optional: true
+			rewards: [
+				{
+					id: "216454CC0303D03E"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1893C57B9C20A493"
+					item: { count: 16, id: "minecraft:bread" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Nada sobe sem ele"
+			tasks: [
+				{
+					id: "452A4BE0BC4F21E5"
+					advancement: "minecolonies:minecolonies/start_builder"
+					criterion: ""
+					title: "Iniciar a primeira obra"
+					type: "advancement"
+				}
+				{
+					id: "29C440B548A8617C"
+					advancement: "minecolonies:minecolonies/build_builder"
+					criterion: ""
+					title: "Terminar a casa do construtor"
+					type: "advancement"
+				}
+			]
+			title: "O Primeiro Construtor"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["25A6BF6A9ED082A7"]
+			description: [
+				"Abra a casa do trabalhador e veja a lista de pedidos. Um botão entrega direto do seu inventário. O Clipboard mostra os pedidos da colônia toda sem você andar de porta em porta."
+				"O construtor aprende receitas 2x2. Ensine tocha e outras simples para não receber o mesmo pedido todo dia."
+				"O Resource Scroll ajuda numa obra só: ele lista o que falta antes de você ir ao depósito."
+			]
+			icon: { id: "minecolonies:clipboard" }
+			id: "7301EBBB5C449197"
+			optional: true
+			rewards: [
+				{
+					id: "43CE7C5F4F76A5AE"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2F9EF651308D6312"
+					item: { count: 16, id: "minecraft:torch" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Como ler e atender um pedido"
+			tasks: [
+				{
+					id: "52429569C07F504D"
+					advancement: "minecolonies:minecolonies/fulfill_request"
+					criterion: ""
+					title: "Atender um pedido"
+					type: "advancement"
+				}
+				{
+					id: "615FBF4C6ACB52F8"
+					item: { count: 1, id: "minecolonies:clipboard" }
+					type: "item"
+				}
+				{
+					id: "6A691CFABF9E5D2A"
+					item: { count: 1, id: "minecolonies:resourcescroll" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Lista de Compras"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["25A6BF6A9ED082A7"]
+			description: [
+				"A taverna dá moradia inicial e recebe visitantes que podem ser recrutados. Construa antes de fazer muitas casas."
+				"O lenhador traz madeira, que é o material mais pedido no começo. Dê espaço: ele corta e replanta em volta da casa."
+				"Criança só nasce se houver cama livre. Se a população parou, confira moradia e comida."
+			]
+			icon: { id: "minecolonies:blockhuttavern" }
+			id: "3B362309190FE158"
+			optional: true
+			rewards: [
+				{
+					id: "4CCFD9341232187B"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "3BB5F555AC7FA0BE"
+					item: { count: 8, id: "minecraft:oak_sapling" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Taverna e casa do lenhador"
+			tasks: [
+				{
+					id: "5431FCF184170B71"
+					advancement: "minecolonies:minecolonies/build_tavern"
+					criterion: ""
+					title: "Construir a taverna"
+					type: "advancement"
+				}
+				{
+					id: "29A834AD98C3244F"
+					advancement: "minecolonies:production/build_lumberjack"
+					criterion: ""
+					title: "Construir a casa do lenhador"
+					type: "advancement"
+				}
+			]
+			title: "Teto e Lenha"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B362309190FE158"]
+			description: [
+				"O fazendeiro só planta em campo marcado pelo espantalho. Coloque o Field, escolha a semente e ligue-o à casa dele."
+				"O refeitório distribui comida. Sem ele, cada morador depende do que você entrega na mão."
+				"Quem come mal trabalha mal. Varie o cardápio e deixe sempre combustível no fogão."
+			]
+			icon: { id: "minecolonies:blockhutfield" }
+			id: "1FAD054AC865D9FF"
+			optional: true
+			rewards: [
+				{
+					id: "3F8A50E92CA3DF17"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "7199FD57C89B56CD"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fazenda e refeitório"
+			tasks: [
+				{
+					id: "20FE33C9DD3CF1B6"
+					advancement: "minecolonies:production/build_farmer"
+					criterion: ""
+					title: "Construir a fazenda"
+					type: "advancement"
+				}
+				{
+					id: "1B79CB726F63A2BC"
+					advancement: "minecolonies:production/build_cook"
+					criterion: ""
+					title: "Construir o refeitório"
+					type: "advancement"
+				}
+			]
+			title: "Colônia com Fome Para"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7301EBBB5C449197"
+				"3B362309190FE158"
+			]
+			description: [
+				"O depósito centraliza tudo e o entregador leva até quem pediu. Com os dois prontos, você deixa material num lugar e a colônia se resolve."
+				"Na Postbox você pede itens do depósito e espera a entrega. Na Stash você deixa itens para o entregador levar ao depósito."
+				"Construa o depósito no meio da vila. Distância demais deixa o entregador na estrada o dia todo."
+			]
+			icon: { id: "minecolonies:blockpostbox" }
+			id: "173E4B7B2265B91C"
+			optional: true
+			rewards: [
+				{
+					id: "2406F79D2400DF18"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "4D919FD830B6B00B"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Depósito e entregador"
+			tasks: [
+				{
+					id: "168617BB8492A5EE"
+					advancement: "minecolonies:production/build_warehouse"
+					criterion: ""
+					title: "Construir o depósito"
+					type: "advancement"
+				}
+				{
+					id: "525F18C93D25D8A1"
+					advancement: "minecolonies:production/build_delivery_person"
+					criterion: ""
+					title: "Contratar um entregador"
+					type: "advancement"
+				}
+				{
+					id: "6DDEDA6A19C54953"
+					advancement: "minecolonies:production/post_and_stash"
+					criterion: ""
+					optional_task: true
+					title: "Usar a Postbox e a Stash"
+					type: "advancement"
+				}
+			]
+			title: "Entrega sem Você no Meio"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["173E4B7B2265B91C"]
+			description: [
+				"O carpinteiro da serraria só fabrica quando outro trabalhador pede. Ensine a receita na casa dele; uma porta é um bom teste."
+				"Depois vêm pedreiro, ferreiro, olaria e outros. Cada um aprende o que combina com a função."
+				"Não ensine a mesma receita para dois ofícios sem motivo. Fica difícil saber quem está parado."
+			]
+			icon: { id: "minecolonies:blockhutsawmill" }
+			id: "19BE0BD1431BFF2E"
+			optional: true
+			rewards: [
+				{
+					id: "4A793590AFFD787E"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "13AB77BE3E23AFEA"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Serraria e receitas ensinadas"
+			tasks: [
+				{
+					id: "5301841FF031E948"
+					advancement: "minecolonies:production/build_sawmill"
+					criterion: ""
+					title: "Construir a serraria"
+					type: "advancement"
+				}
+				{
+					id: "378D61F7D9890CEE"
+					advancement: "minecolonies:minecolonies/building_add_recipe_door"
+					criterion: ""
+					title: "Ensinar uma receita de porta"
+					type: "advancement"
+				}
+			]
+			title: "Ofícios que Trabalham sob Pedido"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["1FAD054AC865D9FF"]
+			description: [
+				"Colônia grande atrai saqueadores. Uma torre de guarda perto da entrada já muda o resultado."
+				"Entregue arma e armadura para o guarda e defina a rota. Luz e muro ajudam, mas não substituem gente treinada."
+				"O quartel abriga mais guardas em menos espaço. Ele cresce com quatro torres próprias."
+			]
+			icon: { id: "minecolonies:blockhutguardtower" }
+			id: "1F80650E36DB8FD9"
+			optional: true
+			rewards: [
+				{
+					id: "7755FA8C86F43F66"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "10A7338B934BB368"
+					item: { count: 32, id: "minecraft:arrow" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Guardas antes do primeiro ataque"
+			tasks: [
+				{
+					id: "4C0E7B25DBB09DF9"
+					advancement: "minecolonies:minecolonies/build_guard_tower"
+					criterion: ""
+					title: "Construir uma torre de guarda"
+					type: "advancement"
+				}
+				{
+					id: "44708D4FE7727650"
+					advancement: "minecolonies:military/build_barracks"
+					criterion: ""
+					optional_task: true
+					title: "Construir o quartel"
+					type: "advancement"
+				}
+			]
+			title: "A Vila Chamou Atenção"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1FAD054AC865D9FF"]
+			description: [
+				"Morador habilidoso trabalha melhor. A biblioteca aumenta os atributos de quem estuda nela, e a escola faz isso com crianças."
+				"A universidade abre pesquisas que valem para a colônia toda. Leia o custo: algumas levam dias de jogo."
+				"Mande estudar quem ainda não tem função importante. Tirar o construtor da obra custa caro."
+			]
+			icon: { id: "minecolonies:blockhutlibrary" }
+			id: "557194A2EB1BEEAD"
+			optional: true
+			rewards: [
+				{
+					id: "7A31D3F8A31777A3"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "477DFFECA8DDEE40"
+					item: { count: 8, id: "minecraft:book" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Biblioteca e pesquisa"
+			tasks: [
+				{
+					id: "62A11863B3A72E50"
+					advancement: "minecolonies:production/build_library"
+					criterion: ""
+					title: "Construir a biblioteca"
+					type: "advancement"
+				}
+				{
+					id: "5FB453459D5CAD63"
+					item: { count: 1, id: "minecolonies:blockhutuniversity" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Gente que Estuda"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["173E4B7B2265B91C"]
+			description: [
+				"A fundição processa minério para você. No nível 3 ela aplica Fortuna 2; no nível 5, Fortuna 4. Guarde blocos de minério para depois dessa melhoria."
+				"O triturador faz cascalho de pedregulho. A peneira procura recursos em terra, areia e cascalho."
+				"As máquinas da sua base podem render mais, mas aqui o trabalho acontece mesmo enquanto você cuida de outra coisa na vila."
+			]
+			icon: { id: "minecolonies:blockhutsmeltery" }
+			id: "11E08326EAE1A910"
+			optional: true
+			rewards: [
+				{
+					id: "117C453F3AC91372"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "4D75C7D2AA2193EF"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fundição, peneira e triturador"
+			tasks: [
+				{
+					id: "2A72FB56FC7BDD56"
+					advancement: "minecolonies:production/build_smeltery"
+					criterion: ""
+					title: "Construir a fundição"
+					type: "advancement"
+				}
+				{
+					id: "678AB7CBA0DE0C11"
+					advancement: "minecolonies:production/build_smeltery_3"
+					criterion: ""
+					optional_task: true
+					title: "Fundição no nível 3"
+					type: "advancement"
+				}
+				{
+					id: "4DCECEAA89C43512"
+					advancement: "minecolonies:production/build_sifter"
+					criterion: ""
+					optional_task: true
+					title: "Construir a peneira"
+					type: "advancement"
+				}
+				{
+					id: "3CDF84565D2832E1"
+					advancement: "minecolonies:production/build_crusher"
+					criterion: ""
+					optional_task: true
+					title: "Construir o triturador"
+					type: "advancement"
+				}
+			]
+			title: "Minério nas Mãos Certas"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3B362309190FE158"]
+			description: [
+				"Um morador morto deixa uma lápide que some com o tempo. Dá para recolher à mão, mas sem cemitério a vila fica de luto por mais tempo."
+				"O coveiro às vezes traz a pessoa de volta. Não conte com isso: cure os doentes e ilumine os caminhos."
+			]
+			icon: { id: "minecolonies:blockhutgraveyard" }
+			id: "1D8EF6F583E06CC9"
+			optional: true
+			rewards: [
+				{
+					id: "7CFD300C42130A25"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2BE1CD8D4E1E2DE3"
+					item: { count: 4, id: "minecraft:candle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cemitério e segunda chance"
+			tasks: [
+				{
+					id: "4AAC4A0EF916BAF1"
+					advancement: "minecolonies:minecolonies/citizen_bury"
+					criterion: ""
+					title: "Enterrar um morador"
+					type: "advancement"
+				}
+				{
+					id: "231DEDC138CBFE00"
+					advancement: "minecolonies:minecolonies/citizen_resurrect"
+					criterion: ""
+					optional_task: true
+					title: "Ver um morador voltar"
+					type: "advancement"
+				}
+			]
+			title: "Quando Alguém Não Volta"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"173E4B7B2265B91C"
+				"1F80650E36DB8FD9"
+			]
+			description: [
+				"Com 10 moradores já dá para dividir funções. Para chegar a 25, reserve um bairro de casas, um segundo campo e uma rota curta até o depósito."
+				"Antes de cada casa nova, veja se há comida sobrando e se ninguém está sem trabalho."
+				"Ligue a vila à sua base por estrada ou trem. É quando ela deixa de ser enfeite e passa a abastecer seus projetos."
+			]
+			icon: { id: "minecolonies:colonymap" }
+			id: "49CE0B2D300B62A1"
+			optional: true
+			rewards: [
+				{
+					id: "7047ACC77F847D1C"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "2D9A16F6D2F893F4"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+				{
+					id: "4F9C08EF1CCCC874"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Crescer sem perder o controle"
+			tasks: [
+				{
+					id: "6AF2C9A2DDE5CBA5"
+					advancement: "minecolonies:minecolonies/colony_population_10"
+					criterion: ""
+					title: "Chegar a 10 moradores"
+					type: "advancement"
+				}
+				{
+					id: "4A850B8F98D33320"
+					advancement: "minecolonies:minecolonies/colony_population_25"
+					criterion: ""
+					title: "Chegar a 25 moradores"
+					type: "advancement"
+				}
+			]
+			title: "Projeto: Vila de 25"
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Do primeiro construtor a uma vila de 25 moradores."]
+	title: "Natureza · Vida na colônia"
+}

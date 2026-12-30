@@ -318,6 +318,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Aviso aos turnos"
+                  },
+                  "author": "Caio Brandt",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-004 · Dia 188, Ano 61\\n\\nTodas as máquinas devem ser esvaziadas antes do fim do turno. Sem material dentro, sem carga, sem combustível. Quem abrir isto depois não pode se machucar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não levem as peças. Deixem tudo no lugar e as portas destrancadas. As plantas das linhas ficam no arquivo do complexo subterrâneo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para achar o complexo: na Explorer's Compass, procure por industrial_bunker. Ele fica sob planícies e savanas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-004"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

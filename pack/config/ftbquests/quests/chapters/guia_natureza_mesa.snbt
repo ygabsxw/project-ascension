@@ -1,0 +1,649 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_natureza_mesa"
+	group: "292D530A162DABE7"
+	icon: { id: "vinery:apple_press" }
+	id: "62BC2BE98C41483D"
+	order_index: 5
+	quest_links: [
+		{
+			id: "4C1DC04C36CA5702"
+			linked_quest: "45EAD8C839E2B0ED"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 14.1d
+		}
+		{
+			id: "4C88EFD9FA76671C"
+			linked_quest: "50545E1A631A0454"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 14.1d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"Quebre moitas de uva silvestre para achar sementes. Cada região tem uma variedade: selva, taiga, savana e a comum."
+				"Dois troncos rendem quatro Grapevine Stems. Plantar neles aumenta a colheita. As uvas da selva sobem melhor em treliça de madeira."
+				"Colha com a parreira madura e deixe a planta no lugar. Ela produz de novo."
+			]
+			icon: { id: "vinery:grapevine_stem" }
+			id: "129AA090B625C80B"
+			optional: true
+			rewards: [
+				{
+					id: "22A2CD24CF09B016"
+					xp: 40
+					type: "xp"
+				}
+				{
+					id: "5E0E4B72713786C2"
+					item: { count: 8, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Vinery: sementes e suporte"
+			tasks: [
+				{
+					id: "2D0065372BFC086D"
+					advancement: "vinery:main/wild_harvest"
+					criterion: ""
+					title: "Achar sementes de uva"
+					type: "advancement"
+				}
+				{
+					id: "7563BEA4B7C1B9E6"
+					item: { count: 1, id: "vinery:grapevine_stem" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "A Primeira Parreira"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["129AA090B625C80B"]
+			description: [
+				"O Apple Press amassa maçã e faz suco. A uva vai no Grapevine Pot, seis de um mesmo tipo por vez, e você pisa em cima para tirar o suco."
+				"O barril de fermentação leva um barril comum e gravetos. Ele recebe o suco, o açúcar e o que mais a receita pedir. Cada vinho tem um efeito próprio, mostrado na garrafa."
+				"O vinho guarda a idade. Deixe algumas garrafas de lado: as mais velhas valem mais que as abertas no mesmo dia."
+			]
+			icon: { id: "vinery:apple_press" }
+			id: "478AF9F2229BBDAC"
+			optional: true
+			rewards: [
+				{
+					id: "707CB5FE4415D12F"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3B6BA954FDDAB44A"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Prensa, barril e tempo"
+			tasks: [
+				{
+					id: "1DD29DBD4C37CAE8"
+					item: { count: 1, id: "vinery:apple_press" }
+					type: "item"
+				}
+				{
+					id: "1AF3E803BEE57B3B"
+					advancement: "vinery:main/the_noble_drop"
+					criterion: ""
+					title: "Produzir um vinho"
+					type: "advancement"
+				}
+			]
+			title: "Do Suco à Garrafa"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"O latão de leite usa cinco barras de ferro. Deixe-o perto das vacas e ele enche sozinho; retire com um balde."
+				"O Woodcutter corta tronco em porta, escada e laje. Coloque-o no chão e bata nele com um machado para começar."
+				"Nas montanhas há búfalos, e o leite deles vira um queijo diferente. Eles se defendem, então tire leite com calma."
+			]
+			icon: { id: "meadow:milk_can" }
+			id: "1BB64AF0B65F8D57"
+			optional: true
+			rewards: [
+				{
+					id: "1F575E081E3F80C8"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "3D25C4D664715127"
+					item: { count: 16, id: "minecraft:wheat" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Meadow: madeira, balde e latão"
+			tasks: [
+				{
+					id: "39C329F8CC17E028"
+					item: { count: 1, id: "meadow:milk_can" }
+					type: "item"
+				}
+				{
+					id: "731B0F4E8B756AD0"
+					item: { count: 1, id: "meadow:woodcutter" }
+					type: "item"
+				}
+			]
+			title: "Leite de Altitude"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1BB64AF0B65F8D57"]
+			description: [
+				"Primeiro o coalho: ovo, sal, água e uma garrafa no Cookpot rendem dois Rennet. O sal alpino sai do minério das montanhas ou de calcita cozida com água."
+				"Depois, um balde de leite e um coalho vão para a Cheese Form de madeira. Troque o tipo de leite e o queijo muda."
+				"Um queijo inteiro pode ser servido em fatias. O Fondue Pot aproveita o que sobra com pão."
+			]
+			icon: { id: "meadow:cheese_form" }
+			id: "25B5BCD3A90C6A65"
+			optional: true
+			rewards: [
+				{
+					id: "73A85645EFB2B97F"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "73617323EFC9B0D8"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Coalho na panela, queijo na forma"
+			tasks: [
+				{
+					id: "62C6FA85DC8189BB"
+					advancement: "meadow:main/get_rennet"
+					criterion: ""
+					title: "Fazer coalho"
+					type: "advancement"
+				}
+				{
+					id: "3162EB80C8A88B16"
+					advancement: "meadow:main/get_cheese"
+					criterion: ""
+					title: "Fazer um queijo"
+					type: "advancement"
+				}
+				{
+					id: "1DE7BB44545CDAB2"
+					item: { count: 1, id: "meadow:fondue_pot" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Queijo Leva Duas Etapas"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"O conjunto de pele usa couro, pele de coelho e penas. Vestido, ele segura melhor contra empurrão, o que ajuda em beirada de penhasco."
+				"A Climbing Rope leva ferro e uma guia. Prenda no alto e ela desenrola para baixo. É mais segura que uma coluna de água na neve."
+				"A agulha de feltro transforma lã comum em lã estampada. Segure a lã na outra mão."
+			]
+			icon: { id: "meadow:fur_chestplate" }
+			id: "11872F08F0084480"
+			optional: true
+			rewards: [
+				{
+					id: "2C7CB8A6AE81B17B"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "78EEB9117E25DCB6"
+					item: { count: 4, id: "minecraft:leather" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Pele, corda e lã desenhada"
+			tasks: [
+				{
+					id: "3BC974C4D307663E"
+					item: { count: 1, id: "meadow:fur_chestplate" }
+					type: "item"
+				}
+				{
+					id: "4731A3CC6DB524B8"
+					item: { count: 1, id: "meadow:climbing_rope" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "4FE9CDF0E0DA7B10"
+					item: { count: 1, id: "meadow:felting_needle" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Roupa de Montanha"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			description: [
+				"Corte as flores de chá com tesoura e deixe as folhas secando ao sol. O tempo de secagem muda o tipo: o mesmo pé dá chá verde, oolong ou preto."
+				"O Tea Kettle precisa de água e de calor. O calor sobe com pó de blaze, então guarde um punhado perto do fogão."
+				"A Jug aceita até três chás diferentes. Quem bebe recebe o efeito de todos."
+			]
+			icon: { id: "herbalbrews:tea_kettle" }
+			id: "30AC64A9A4850A1E"
+			optional: true
+			rewards: [
+				{
+					id: "3DA6CD92DA05BDD2"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "75394F3E6F86A4B2"
+					item: { count: 8, id: "minecraft:sugar" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "HerbalBrews: folha, fogo e bule"
+			tasks: [
+				{
+					id: "164241D89672A377"
+					advancement: "herbalbrews:main/find_tea_blossom"
+					criterion: ""
+					title: "Colher flor de chá"
+					type: "advancement"
+				}
+				{
+					id: "3913CE0A4978F60C"
+					item: { count: 1, id: "herbalbrews:tea_kettle" }
+					type: "item"
+				}
+				{
+					id: "7B9AF833F37B5DAA"
+					item: { count: 1, id: "herbalbrews:jug" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Hora do Chá"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["30AC64A9A4850A1E"]
+			description: [
+				"O caldeirão do HerbalBrews junta poções em um Flask. A Herbal Infusion serve de catalisador e leva folhas de chá preto, verde e oolong."
+				"Escolha poções que façam sentido juntas, como visão noturna e respiração. O frasco economiza espaço na mochila em viagem longa."
+				"O chapéu de bruxa usa lã e ouro e reduz o dano mágico em 40%."
+			]
+			icon: { id: "herbalbrews:cauldron" }
+			id: "35C2E05B003478A3"
+			optional: true
+			rewards: [
+				{
+					id: "73F6DFB1A060850F"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "33DFD195DEF3BD2F"
+					table_id: 9140667519192702100L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Caldeirão de ervas"
+			tasks: [
+				{
+					id: "5FDD766B5F2DB7B8"
+					item: { count: 1, id: "herbalbrews:herbal_infusion" }
+					type: "item"
+				}
+				{
+					id: "71A0FB0040380FD2"
+					advancement: "herbalbrews:main/get_a_flask"
+					criterion: ""
+					title: "Preparar um frasco"
+					type: "advancement"
+				}
+				{
+					id: "72DDFC83F7140513"
+					item: { count: 1, id: "herbalbrews:witch_hat" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Três Poções num Frasco"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["45EAD8C839E2B0ED"]
+			description: [
+				"Seque cevada no silo do Farm & Charm. A cerveja de cevada leva lúpulo, cevada seca e fermento na Wooden Brewing Station."
+				"Durante o preparo, panela, forno, relógio e apito pedem atenção. Atenda cada aviso: é isso que define a qualidade da cerveja."
+				"Cobre melhora a estação por uma mesa de ferraria. Não exagere no consumo: o efeito começa útil e termina com você caindo."
+			]
+			icon: { id: "brewery:hops" }
+			id: "1FF1D4F39906F497"
+			optional: true
+			rewards: [
+				{
+					id: "5AAA8EC82AEF05BD"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "1D40CED26C8C6692"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Brewery: do grão seco à caneca"
+			tasks: [
+				{
+					id: "15FFAA53F5022B75"
+					advancement: "brewery:main/get_dried_barley"
+					criterion: ""
+					title: "Secar cevada"
+					type: "advancement"
+				}
+				{
+					id: "3553815B7C7CD12C"
+					advancement: "brewery:main/get_beer_barley"
+					criterion: ""
+					title: "Servir uma cerveja de cevada"
+					type: "advancement"
+				}
+				{
+					id: "4610236E27716BDD"
+					advancement: "brewery:main/copper_brewmaster"
+					criterion: ""
+					optional_task: true
+					title: "Trabalhar na estação de cobre"
+					type: "advancement"
+				}
+			]
+			title: "Primeira Rodada"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["45EAD8C839E2B0ED"]
+			description: [
+				"Nove fertilizantes viram um bloco de Fertilized Soil. O silo faz fertilizante de carne podre ou farinha de osso, então a sobra da fazenda de monstros tem uso."
+				"O Water Sprinkler molha a terra em volta e não deixa secar. O galinheiro leva ferro, lajes e um ninho, e fica bem ao lado da horta."
+				"O Mincer de manivela faz carne moída; o Roaster prepara assados com vários ingredientes. Muitos pedem tigela, então deixe algumas prontas."
+			]
+			icon: { id: "farm_and_charm:fertilized_soil" }
+			id: "346356EB7D71699B"
+			optional: true
+			rewards: [
+				{
+					id: "4218884C9F203FA6"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "248387C5FE4ADAD9"
+					item: { count: 16, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Adubo, irrigação e moedor"
+			tasks: [
+				{
+					id: "1343F28BFE2D4E29"
+					item: { count: 1, id: "farm_and_charm:fertilized_soil" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "3D4CB54C10AD8C26"
+					item: { count: 1, id: "farm_and_charm:water_sprinkler" }
+					type: "item"
+				}
+				{
+					id: "33B2E262568DCDA2"
+					advancement: "farm_and_charm:main/get_minced_beef"
+					criterion: ""
+					title: "Moer carne"
+					type: "advancement"
+				}
+				{
+					id: "703EC7D3B0898DCD"
+					item: { count: 1, id: "farm_and_charm:roaster" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "689B71C32C7DE179"
+					item: { count: 1, id: "farm_and_charm:chicken_coop" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Horta e Açougue"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["45EAD8C839E2B0ED"]
+			description: [
+				"A Small Cooking Pot faz geleia: duas maçãs e um açúcar rendem três potes. O pote de vidro volta quando você usa a geleia num bolo."
+				"Asse o pão no Stove e pendure no Wall Display. Clientes, amigos e aldeões entendem na hora o que a loja vende."
+				"Uma torta cortada em fatias rende mais para um grupo que um pão por pessoa."
+			]
+			icon: { id: "bakery:apple_jam" }
+			id: "49832B58592822E0"
+			optional: true
+			rewards: [
+				{
+					id: "423BB6BF518ADE3D"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "4065AF83A2A51921"
+					item: { count: 8, id: "minecraft:apple" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Pão na parede, geleia no pote"
+			tasks: [
+				{
+					id: "314BBDF003F971AF"
+					item: { count: 1, id: "bakery:apple_jam" }
+					type: "item"
+				}
+				{
+					id: "6124F7B55FAC8759"
+					item: { count: 1, id: "bakery:jar" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "1EF4C58D55F9061A"
+					advancement: "bakery:main/use_bread_on_wall_display"
+					criterion: ""
+					title: "Expor um pão"
+					type: "advancement"
+				}
+			]
+			title: "Vitrine da Padaria"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			description: [
+				"Um prato servido na mesa posta enche mais que o mesmo prato comido na mão. Vela ou lamparina ao lado conta como parte da mesa, e bebida pode ir na taça."
+				"Com a roupa de chef completa, a panela e a frigideira têm 25% de chance de render uma porção a mais."
+				"Convide alguém com uma carta. A máquina de escrever de ferro também serve para recado de base."
+			]
+			icon: { id: "candlelight:cooking_hat" }
+			id: "19E9370E05407994"
+			optional: true
+			rewards: [
+				{
+					id: "3D27493DA3826F68"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "3121BC96CE663977"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Candlelight: mesa, luz e bilhete"
+			tasks: [
+				{
+					id: "32F980026CE5CF67"
+					item: { count: 1, id: "candlelight:cooking_hat" }
+					type: "item"
+				}
+				{
+					id: "5DBCF8D7487DC86A"
+					advancement: "candlelight:main/write_letter"
+					criterion: ""
+					title: "Escrever uma carta"
+					type: "advancement"
+				}
+				{
+					id: "27342AE702F52B4D"
+					item: { count: 1, id: "candlelight:typewriter_iron" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Jantar Servido"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			description: [
+				"Ache um bordo com seiva aparente e coloque nele um Spile, feito com uma barra e uma pepita de ferro. Pendure um balde e espere encher."
+				"Despeje a seiva num caldeirão com fogo embaixo. Quando ferver, recolha o xarope com garrafas."
+				"Ele vai em panqueca, torta e biscoito. Uma fileira de árvores perto da cozinha resolve o abastecimento."
+			]
+			icon: { id: "ecologics:maple_syrup_bottle" }
+			id: "7AF77C5DA5471395"
+			optional: true
+			rewards: [
+				{
+					id: "3C661C4A20299BA7"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "123F35F4A2888848"
+					item: { count: 8, id: "minecraft:glass_bottle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Uma torneira na árvore"
+			tasks: [
+				{
+					id: "5DCDC0E2461B914C"
+					advancement: "ecologics:husbandry/place_spile"
+					criterion: ""
+					title: "Instalar uma torneira"
+					type: "advancement"
+				}
+				{
+					id: "5AF23A4C736D7E38"
+					advancement: "ecologics:husbandry/collect_maple_syrup_bottle"
+					criterion: ""
+					title: "Engarrafar o xarope"
+					type: "advancement"
+				}
+			]
+			title: "Seiva de Bordo"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"478AF9F2229BBDAC"
+				"30AC64A9A4850A1E"
+				"1FF1D4F39906F497"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Junte três cozinhas num prédio só: bebida, prato quente e sobremesa. Deixe o depósito atrás, o preparo no meio e as mesas na frente."
+				"Calcule o trajeto. Quem cozinha não deve atravessar o salão a cada ingrediente."
+				"Está pronta quando você consegue receber o grupo e servir todo mundo com o que saiu da sua fazenda."
+			]
+			icon: { id: "minecraft:barrel" }
+			id: "7450634C43526530"
+			optional: true
+			rewards: [
+				{
+					id: "1975FE6228685A4A"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "223FA058E835814B"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+				{
+					id: "2E1878651A35D2AB"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Uma casa que serve comida de verdade"
+			tasks: [
+				{
+					id: "25690C2AD9BDA3A1"
+					title: "[Confirmação manual] Minha taverna serviu uma refeição com bebida, prato e sobremesa."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: Taverna"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Vinho, queijo, chá, cerveja, pão e um lugar para servir."]
+	title: "Natureza · Da horta à mesa"
+}

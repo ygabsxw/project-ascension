@@ -1,0 +1,715 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_create_addons"
+	group: "591025DFA36F34D9"
+	icon: { id: "create_connected:inventory_bridge" }
+	id: "42486527F88DA277"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"O Inventory Access Port estende um inventário até um canto apertado. Dois deles formam a Inventory Bridge, que dá acesso a dois inventários ao mesmo tempo."
+				"Encoste a ponte entre os baús e ligue o funil nela. Os filtros dizem para qual lado cada item vai."
+				"Item recusado não combina com nenhum filtro. A ponte não guarda nada, só encaminha."
+			]
+			icon: { id: "create_connected:inventory_bridge" }
+			id: "47292EA7CC394AC2"
+			optional: true
+			rewards: [
+				{
+					id: "7EEA3C359B834A80"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "24C381D9F8BC196E"
+					item: { count: 8, id: "create:andesite_alloy" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Junte dois inventários com a Bridge"
+			tasks: [
+				{
+					id: "12F5524CB98D41D7"
+					item: { count: 1, id: "create_connected:inventory_bridge" }
+					type: "item"
+				}
+			]
+			title: "Um Bloco, Duas Entradas"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"Os blocos Copycat copiam a aparência do material que recebem. Há camadas, rampas, eixos, engrenagens e canos que continuam funcionando."
+				"Clique com o bloco desejado para aplicar e clique de novo para girar. A Wrench retira o material."
+				"O Copycat Block sai do zinco no cortador de pedra. Comece trocando os Shafts que atravessam a sala."
+			]
+			icon: { id: "copycats:copycat_block" }
+			id: "2BF4E1C7BF247EEA"
+			optional: true
+			rewards: [
+				{
+					id: "17F52F27D0E1000B"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "6D8B5D3D506DB76B"
+					item: { count: 8, id: "create:zinc_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Esconda eixo e cano à vista"
+			tasks: [
+				{
+					id: "2A1194689018AEAC"
+					item: { count: 1, id: "copycats:copycat_block" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "3ED00F9CF52F284A"
+					item: { count: 1, id: "copycats:copycat_shaft" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Copycats · Peças com a Cara da Parede"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2BF4E1C7BF247EEA"]
+			description: [
+				"O Create Deco traz passarelas, corrimãos, suportes e cascos em vários metais. Eles deixam a manutenção acessível e a obra com cara de indústria."
+				"Corte passarelas a partir do lingote no cortador de pedra e use os suportes para fechar o vão. Peças de andesito combinam com a primeira oficina."
+				"Planeje o corredor antes das máquinas. Um bloco livre ao lado de cada eixo evita desmontagens."
+			]
+			icon: { id: "createdeco:brass_catwalk" }
+			id: "17C8D46487E88667"
+			optional: true
+			rewards: [
+				{
+					id: "60CCAB97FE058929"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3F2B6A9656151F5C"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ande pela fábrica sem pisar na linha"
+			tasks: [
+				{
+					id: "57F83FD9543EB704"
+					item: { count: 1, id: "createdeco:brass_catwalk" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "3796AF39572C89DD"
+					item: { count: 1, id: "createdeco:andesite_support" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Passarela de Manutenção"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["17C8D46487E88667"]
+			description: [
+				"O Create Deco cunha moedas: uma pepita de latão sob a prensa vira uma moeda, e quatro moedas formam uma pilha."
+				"Combine com Table Cloths e um Stock Ticker para montar uma loja. O cliente escolhe na mesa, paga no caixa e recebe um pacote."
+				"Defina com o grupo quem pode cunhar. Moeda feita sem combinar perde o sentido em poucos dias."
+			]
+			icon: { id: "createdeco:brass_coin" }
+			id: "77A6F883861D3615"
+			optional: true
+			rewards: [
+				{
+					id: "1748CD59A92331DA"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2F022B59570E136D"
+					item: { count: 8, id: "create:cardboard" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um caixa para a equipe"
+			tasks: [
+				{
+					id: "72990358F05F299B"
+					item: { count: 1, id: "createdeco:brass_coin" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "1F445A82FC52E465"
+					item: { count: 1, id: "create:white_table_cloth" }
+					type: "item"
+				}
+			]
+			title: "Moeda de Oficina"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2BF4E1C7BF247EEA"]
+			description: [
+				"O Rechiseled muda o desenho de um bloco sem gastar material extra. O Mechanical Chisel, do Rechiseled: Create, faz isso com rotação."
+				"Monte a máquina com um Andesite Casing e um cinzel, ligue o eixo e alimente os blocos por esteira ou funil. Escolha o desenho antes de soltar uma pilha."
+				"Teste uma unidade. Alguns padrões têm versão que se conecta aos vizinhos e outra isolada, com nomes parecidos."
+			]
+			icon: { id: "rechiseledcreate:mechanical_chisel" }
+			id: "72D8742D02EB5068"
+			optional: true
+			rewards: [
+				{
+					id: "3D7F38786C507441"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "731BD343779C9700"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Troque o padrão da parede em série"
+			tasks: [
+				{
+					id: "2352BD53EFFDBF02"
+					item: { count: 1, id: "rechiseledcreate:mechanical_chisel" }
+					type: "item"
+				}
+			]
+			title: "Cinzel Mecânico"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			description: [
+				"Fluid Tanks do Create não aceitam baldes na mão. A Fluid Hatch, do Create: Dragons Plus, resolve: presa ao tanque, ela troca líquido com o recipiente que você segura."
+				"Clique para despejar no tanque. Agache e clique para encher o recipiente. Funciona bem perto da bancada, onde cano atrapalha."
+				"Se nada muda, o tanque guarda outro líquido ou já está cheio."
+			]
+			icon: { id: "create_dragons_plus:fluid_hatch" }
+			id: "3BCE2A24B5969876"
+			optional: true
+			rewards: [
+				{
+					id: "1FCD4AEC91ED9445"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "23D71A6487DC6073"
+					item: { count: 8, id: "create:copper_sheet" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Encha e esvazie sem encanar"
+			tasks: [
+				{
+					id: "28EA54911D5F0CF3"
+					item: { count: 1, id: "create_dragons_plus:fluid_hatch" }
+					type: "item"
+				}
+			]
+			title: "Tanque com Boca"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["3BCE2A24B5969876"]
+			description: [
+				"O Enchantment Industry trata experiência como líquido. A Experience Hatch, presa a um tanque, recebe os seus níveis com um clique e devolve com Shift + clique."
+				"Faça a Hatch aplicando um Block of Experience na Fluid Hatch. A quantidade de cada clique fica no painel."
+				"Cano furado solta orbes no chão. Feche o circuito antes de despejar seus níveis."
+			]
+			icon: { id: "create_enchantment_industry:experience_hatch" }
+			id: "31013525532B81AD"
+			optional: true
+			rewards: [
+				{
+					id: "74C545C0C8EF83A1"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "227E3C749949B4F4"
+					item: { count: 8, id: "minecraft:experience_bottle" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Guarde níveis em tanque"
+			tasks: [
+				{
+					id: "41764BA762111DFA"
+					item: { count: 1, id: "create_enchantment_industry:experience_hatch" }
+					type: "item"
+				}
+			]
+			title: "Experiência no Encanamento"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["31013525532B81AD"]
+			description: [
+				"O Mechanical Grindstone desfaz experiência sólida. Coloque um sobre um Item Drain para formar a base e outro por cima para moer."
+				"As Crushing Wheels soltam pepitas de experiência junto com o minério. Leve-as por esteira até a pedra e guarde o líquido em um tanque."
+				"A mesma pedra lixa itens, como a Sand Paper. Isso acelera o Rose Quartz polido dos Electron Tubes."
+			]
+			icon: { id: "create_enchantment_industry:mechanical_grindstone" }
+			id: "6E21A1D9FE832054"
+			optional: true
+			rewards: [
+				{
+					id: "2B184BF3881652FB"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "3CF3685822C859B8"
+					item: { count: 12, id: "create:andesite_alloy" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Pepitas de XP viram líquido"
+			tasks: [
+				{
+					id: "152D106439E55C90"
+					item: { count: 1, id: "create_enchantment_industry:mechanical_grindstone" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Moa a Experiência"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["31013525532B81AD"]
+			description: [
+				"O Blaze Enchanter faz o papel da mesa de encantamento, movido a experiência líquida. Ele nasce de um Blaze Burner, de uma mesa e do molde Blaze Upgrade."
+				"Defina o nível no painel e entregue o item. Um item no filtro vira modelo: só saem encantos que servem para ele."
+				"Nível mais alto não é sempre melhor, porque alguns encantos somem da lista. Um Mechanical Arm alimenta e retira sozinho."
+			]
+			icon: { id: "create_enchantment_industry:blaze_enchanter" }
+			id: "3617202F742E3C4A"
+			optional: true
+			rewards: [
+				{
+					id: "4C655BDD718709F1"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "6B0F86B9624221F0"
+					table_id: 9140667519192702100L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escolha o nível, receba o encanto"
+			tasks: [
+				{
+					id: "1D45E79F78980ED1"
+					item: { count: 1, id: "create_enchantment_industry:blaze_enchanter" }
+					type: "item"
+				}
+			]
+			title: "Encantador a Blaze"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["31013525532B81AD"]
+			description: [
+				"A Printer copia livros escritos, livros encantados, horários de trem e Clipboards. Também dá nome a itens e muda o endereço de pacotes."
+				"Ponha o modelo no filtro, mande o líquido que a receita pede e passe os itens por baixo. O JEI lista o líquido de cada tipo de cópia."
+				"Se ela não imprime, confira se o item que passa embaixo é a versão em branco correta."
+			]
+			icon: { id: "create_enchantment_industry:printer" }
+			id: "6B672E21A2AAF266"
+			optional: true
+			rewards: [
+				{
+					id: "7D9074878CF89D35"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "1CC91A6EAACC3808"
+					item: { count: 8, id: "minecraft:book" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Copie manuais, horários e etiquetas"
+			tasks: [
+				{
+					id: "7DAE5D6749FB7201"
+					item: { count: 1, id: "create_enchantment_industry:printer" }
+					type: "item"
+				}
+			]
+			title: "Impressora de Livros"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			description: [
+				"O Bitterballen leva a fritura ao Create. Triture sementes de girassol e misture com água no Basin aquecido para obter Frying Oil."
+				"Ponha a Mechanical Fryer sobre outro Basin, com fogo embaixo e óleo dentro. Batata cortada vira porção; cada fritura gasta 125 mB de óleo."
+				"Fritadeira parada pede calor ou óleo. Separe esse Basin do óleo de motor para não trocar os canos."
+			]
+			icon: { id: "create_bic_bit:mechanical_fryer" }
+			id: "5B4C7068A2F6981A"
+			optional: true
+			rewards: [
+				{
+					id: "310FBAEA92E3E216"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "318C6FEB5D057850"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Batata, óleo e fogo"
+			tasks: [
+				{
+					id: "7F94C48CD9A4AF30"
+					item: { count: 1, id: "create_bic_bit:mechanical_fryer" }
+					type: "item"
+				}
+				{
+					id: "19734A73C68F07E2"
+					item: { count: 1, id: "create_bic_bit:fries" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Fritadeira Mecânica"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["5B4C7068A2F6981A"]
+			description: [
+				"O queijo começa com leite e verruga do Nether triturada em um Basin aquecido. O leite coalhado passa pela prensa e sai como queijo verde."
+				"Coloque o queijo no chão e espere envelhecer. Quando chegar ao ponto, use favo para encerar e parar o tempo; um machado retira a cera."
+				"Faça uma prateleira longe da passagem. Quebrar cedo demais devolve um queijo ainda jovem."
+			]
+			icon: { id: "create_bic_bit:aged_cheese" }
+			id: "47DDF661ED97E1F0"
+			optional: true
+			rewards: [
+				{
+					id: "19C68451470C105C"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "617EC09A14449D88"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Leite, prensa e paciência"
+			tasks: [
+				{
+					id: "1D65253872691689"
+					item: { count: 1, id: "create_bic_bit:aged_cheese" }
+					type: "item"
+				}
+			]
+			title: "Queijo de Prateleira"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["5B4C7068A2F6981A"]
+			description: [
+				"O Garnished espalha árvores de castanhas pelo mundo e usa máquinas do Create para prepará-las. O Millstone quebra a casca; as rodas rendem um pouco mais."
+				"Depois da casca, a amêndoa recebe a cobertura Garnish: aplique o composto com um Deployer ou 250 mB do líquido no Spout."
+				"Plante uma muda perto da base. Colheita, moinho, Spout e baú cabem em uma linha curta."
+			]
+			icon: { id: "garnished:cracked_almond" }
+			id: "5F1DB984D0FFDE51"
+			optional: true
+			rewards: [
+				{
+					id: "1BEF67A549946D7A"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "4473DF88302B2419"
+					table_id: 3811747923391527120L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Quebre, cubra e sirva"
+			tasks: [
+				{
+					id: "761312B3D7CCC3A8"
+					item: { count: 1, id: "garnished:cracked_almond" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "45BCABD95BD98C06"
+					item: { count: 1, id: "garnished:almond" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Castanhas em Linha"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			description: [
+				"O Stuff & Additions cria equipamento movido a água e combustível. A Portable Drill quebra quase tudo e usa os dois."
+				"Para reabastecer, segure a ferramenta na outra mão e jogue carvão ou água. Um Filling Tank no inventário repõe a água sozinho; o de combustível é o Fueling Tank."
+				"Ferramenta sem força está seca. Leve um tanque de cada antes de descer para a mina."
+			]
+			icon: { id: "create_sa:portable_drill" }
+			id: "549C224AAAF0E9D6"
+			optional: true
+			rewards: [
+				{
+					id: "1C43D118DDC7E792"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "29D753ED35ADECF0"
+					item: { count: 16, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Água e combustível na mão"
+			tasks: [
+				{
+					id: "7512A8475DC3AA86"
+					item: { count: 1, id: "create_sa:portable_drill" }
+					type: "item"
+				}
+				{
+					id: "6A7F5F1F718AE199"
+					item: { count: 1, id: "create_sa:small_filling_tank" }
+					type: "item"
+				}
+			]
+			title: "Ferramentas a Vapor"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["549C224AAAF0E9D6"]
+			description: [
+				"O Block Picker segura e carrega um bloco à distância, usando água. O Grapplin Whisk prende em superfícies e puxa você, ótimo para cavernas e copas de árvore."
+				"Treine o Whisk em lugar baixo. O próprio item recomenda botas de slime, porque o impulso é forte."
+				"Ligue o Picker só na hora de mover. Ele gasta água enquanto trabalha."
+			]
+			icon: { id: "create_sa:block_picker" }
+			id: "361B9D130930868E"
+			optional: true
+			rewards: [
+				{
+					id: "2EBCD54E49F974D7"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "1821B760166D1269"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mova blocos e evite quedas"
+			tasks: [
+				{
+					id: "6594E7B6BC5E5EB1"
+					item: { count: 1, id: "create_sa:block_picker" }
+					type: "item"
+				}
+				{
+					id: "36CC1E91F6E98B5B"
+					item: { count: 1, id: "create_sa:grapplin_whisk" }
+					type: "item"
+				}
+			]
+			title: "Pega-Bloco e Chicote Mecânico"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["549C224AAAF0E9D6"]
+			description: [
+				"O Brass Drone segue quem carrega o Drone Controller. Módulos acrescentam carga, mineração e transporte de criaturas."
+				"Monte-o em Mechanical Crafters. Com o controle, ligue ou desligue o módulo e ajuste a distância do drone."
+				"Drone parado longe de você quer dizer controle fora do inventário. Teste a carga com itens baratos na primeira viagem."
+			]
+			icon: { id: "create_sa:brass_drone_item" }
+			id: "4621A8BAEE15F1C4"
+			optional: true
+			rewards: [
+				{
+					id: "51FDEDD26B5FF7E4"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "444101E7A71E44D1"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um ajudante que voa ao seu lado"
+			tasks: [
+				{
+					id: "61BBBD4C5403CC8A"
+					item: { count: 1, id: "create_sa:brass_drone_item" }
+					type: "item"
+				}
+				{
+					id: "6405D5981C475034"
+					item: { count: 1, id: "create_sa:drone_controller" }
+					type: "item"
+				}
+			]
+			title: "Drone de Latão"
+			x: 2.0d
+			y: 13.5d
+		}
+		{
+			description: [
+				"O Big Cannons fabrica canhões com fundição de verdade. Ferro e carvão compactados com calor viram Cast Iron; a Basin Foundry Lid derrete o metal."
+				"Monte o molde com Casting Sand, encha com metal líquido e espere endurecer. Depois a Cannon Drill abre o furo: ela pede água e a mesma velocidade do torno."
+				"Comparador no molde vai de 0 a 14 enquanto enche e marca 15 quando a peça está pronta."
+			]
+			icon: { id: "createbigcannons:cast_iron_ingot" }
+			id: "2EE8158C7DE6E4B9"
+			optional: true
+			rewards: [
+				{
+					id: "7D91893849D20F5A"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "62E16D516523DFD5"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Primeiros passos no Big Cannons"
+			tasks: [
+				{
+					id: "429C92DE25A0AEBC"
+					item: { count: 1, id: "createbigcannons:cast_iron_ingot" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "60342A0F7B112329"
+					item: { count: 1, id: "createbigcannons:casting_sand" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "491ECFF4C85564B3"
+					item: { count: 1, id: "createbigcannons:cannon_drill" }
+					type: "item"
+				}
+			]
+			title: "Ferro Fundido e Molde"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["2EE8158C7DE6E4B9"]
+			description: [
+				"O Cannon Mount segura o canhão, e a rotação o levanta ou gira. Sinal na face do martelo monta a peça; sinal na face do canhão aceso dispara."
+				"Carregue com o canhão desmontado, com o projétil à frente e a carga atrás dele. O Cannon Loader com Ram Head empurra tudo em linha."
+				"Ferro fundido aguenta com segurança 2 Powder Charges. Carga demais estoura o cano, e carga de menos trava o tiro. Teste longe da base e fora de claims alheios."
+			]
+			icon: { id: "createbigcannons:cannon_mount" }
+			id: "3475AA487EB24B78"
+			optional: true
+			rewards: [
+				{
+					id: "15DF03F5C46E24A1"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "2954A6AC61B2B2A7"
+					item: { count: 4, id: "createbigcannons:solid_shot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Monte, aponte e só depois carregue"
+			tasks: [
+				{
+					id: "68945BF0DAAFC677"
+					item: { count: 1, id: "createbigcannons:cannon_mount" }
+					type: "item"
+				}
+				{
+					id: "27C291871304F0E7"
+					item: { count: 1, id: "createbigcannons:cannon_loader" }
+					type: "item"
+				}
+				{
+					id: "76FF3F630F4586E6"
+					item: { count: 1, id: "createbigcannons:ram_head" }
+					type: "item"
+				}
+			]
+			title: "Canhão no Suporte"
+			x: 2.0d
+			y: 15.0d
+		}
+	]
+	subtitle: ["Connected, Copycats, Deco, experiência líquida, cozinha, ferramentas e canhões."]
+	title: "Create · Oficina de Addons"
+}

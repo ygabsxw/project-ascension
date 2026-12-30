@@ -10,10 +10,10 @@
 	quests: [
 		{
 			description: [
-				"Objetivo: conhecer a proposta do modpack e como navegar pelo livro de missões."
-				"Por quê: o Project Ascension organiza o progresso em 10 Eras flexíveis com rotas alternativas (OR). Você nunca precisa dominar todos os mods — escolha o estilo de engenharia, exploração ou magia que preferir."
-				"Como usar o livro: siga o grupo 'Campanha Principal — Dez Eras' para avançar de era e consulte os capítulos temáticos sempre que quiser aprender um mod sem depender de wiki externa."
-				"Regra anti-frustração: decoração, mochilas, FTB Ultimine, exploração básica e dimensões vanilla ficam livres desde o começo. Próximo passo: organize sua equipe e conheça o JEI."
+				"Bem-vindo! O Project Ascension vai da picareta de ferro ao Núcleo da Ascensão em dez eras. Cada era pede um componente, e quase sempre há mais de um jeito de fabricá-lo."
+				"Os capítulos de Campanha mostram o caminho. Os demais ensinam um assunto por vez: Create, energia, magia, espaço, fazenda, construção. Entre e saia deles quando quiser."
+				"Decoração, mochilas, FTB Ultimine e exploração básica estão livres desde o começo. Nenhum capítulo opcional trava a campanha."
+				"Próximo passo: confira sua equipe e aprenda as teclas do JEI, que respondem à maior parte das dúvidas de receita."
 			]
 			icon: { id: "ascension:ascension_core" }
 			id: "19249034FC7A9E6B"
@@ -46,7 +46,7 @@
 		{
 			dependencies: ["19249034FC7A9E6B"]
 			description: [
-				"Objetivo: configurar sua equipe (ou jogar solo com a mesma progressão)."
+				"Configurar sua equipe (ou jogar solo com a mesma progressão)."
 				"Por quê: no Project Ascension, desbloquear uma Era vale para toda a equipe do FTB Teams via Chapters. Mesmo jogando sozinho, você já possui uma equipe pessoal."
 				"Passos: abra o inventário e clique no ícone do FTB Teams no canto superior esquerdo (ou use /ftbteams party create) para criar grupo e convidar amigos. O progresso sobrevive a mortes, reconexões e reinícios do servidor."
 				"Dica: se alguém entrar na sua equipe depois, os estágios desbloqueados pelo grupo sincronizam automaticamente no servidor."
@@ -76,7 +76,7 @@
 		{
 			dependencies: ["7ED2F2FFC92A7079"]
 			description: [
-				"Objetivo: entender proteção de terreno (Claims) e carregamento forçado (Force-Load)."
+				"Entender proteção de terreno (Claims) e carregamento forçado (Force-Load)."
 				"Passos: clique no ícone de mapa do FTB Chunks no inventário. Clique com o botão esquerdo para reivindicar (claim) um chunk (até 150 por equipe) e Shift + clique esquerdo em um chunk reivindicado para mantê-lo carregado (até 12 chunks por equipe)."
 				"Diagnóstico: evite deixar dezenas de máquinas ociosas em chunks forçados para preservar o TPS do servidor. Em veículos do Create Aeronautics, a integração com AeroClaims protege sublevels dentro dos seus claims."
 				"Próximo passo: domine o FTB Ultimine para agilizar sua mineração inicial."
@@ -111,10 +111,10 @@
 		{
 			dependencies: ["19249034FC7A9E6B"]
 			description: [
-				"Objetivo: usar o FTB Ultimine para acelerar coleta sem grind desnecessário."
-				"Passos: segure a tecla configurada de Ultimine (padrão '`', configurável em Controles → FTB Ultimine com auxílio do mod Controlling) enquanto mina um bloco compatível. Use Shift + roda do mouse para trocar o formato (veia, túnel 1x2, escada)."
-				"Diagnóstico: consome durabilidade da ferramenta e um pouco de fome proporcional aos blocos quebrados. Verifique na tela se aparece 'Ultimine: Active' antes de quebrar."
-				"Próximo passo: fabrique uma mochila para carregar toda essa coleta."
+				"O FTB Ultimine quebra um grupo de blocos iguais de uma só vez: um veio de minério, uma árvore ou um túnel."
+				"Segure a tecla do Ultimine, por padrão o acento grave, enquanto minera. Com Shift e a roda do mouse você troca o formato. A tecla pode ser mudada em Controles."
+				"Cada bloco gasta durabilidade e fome. Veja o contorno antes de quebrar: perto da base, ele pode incluir paredes do mesmo material."
+				"Próximo passo: uma mochila, para caber tudo isso."
 			]
 			icon: { id: "minecraft:iron_pickaxe" }
 			id: "31217E11D8FB715D"
@@ -146,7 +146,7 @@
 		{
 			dependencies: ["19249034FC7A9E6B"]
 			description: [
-				"Objetivo: dominar as 4 teclas que resolvem 90% das dúvidas dentro do jogo."
+				"Dominar as 4 teclas que resolvem 90% das dúvidas dentro do jogo."
 				"JEI: passe o mouse sobre qualquer item e aperte 'R' (receitas para fabricar), 'U' (onde o item é usado) ou 'A' (favoritar à esquerda). Digite '@create' ou '@mekanism' para filtrar por mod, ou '#c:ingots/steel' para pesquisar por tag."
 				"Jade & Polymorph: o Jade exibe no topo da tela o conteúdo/energia de blocos ao olhar para eles. Se duas receitas compartilharem a mesma grade, clique no botão do Polymorph acima do resultado na bancada para escolher qual item produzir."
 				"Nota: nossas quests mantêm os nomes pesquisáveis em inglês entre parênteses para facilitar a busca no JEI."
@@ -176,10 +176,9 @@
 		{
 			dependencies: ["31217E11D8FB715D"]
 			description: [
-				"Objetivo: fabricar sua primeira Mochila (Backpack)."
-				"Por quê: com tantos mods, minérios e ferramentas, o inventário vanilla enche em minutos. A mochila do Sophisticated Backpacks pode ser equipada no slot de Curios (costas) e aberta com uma tecla dedicada."
-				"Dica JEI: procure 'sophisticatedbackpacks:backpack' e evolua depois para Iron/Gold/Diamond Backpack. Upgrades como Magnet Upgrade, Feeding Upgrade e Crafting Upgrade transformam sua exploração."
-				"Próximo passo: organize a base com Sophisticated Storage ou Functional Storage."
+				"Com tantos minérios e peças, o inventário enche em minutos. A mochila do Sophisticated Backpacks vai nas costas, no espaço de acessórios, e abre com uma tecla própria."
+				"Comece pela de couro e evolua para ferro, ouro e diamante: o conteúdo é mantido. Os upgrades fazem a diferença. Magnet puxa itens, Feeding alimenta você e Crafting abre uma bancada."
+				"Cuidado ao morrer: a mochila cai com o resto. Marque o ponto no mapa."
 			]
 			id: "116F321E0308FEA9"
 			rewards: [
@@ -195,7 +194,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Carregue inventário extra, bancada e imã nas costas"
+			subtitle: "Mais espaço sem voltar para casa"
 			tasks: [
 				{
 					id: "1C56BD705F60C276"
@@ -203,17 +202,16 @@
 					type: "item"
 				}
 			]
-			title: "Mochila Modular (Sophisticated Backpacks)"
+			title: "Mochila"
 			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["116F321E0308FEA9"]
 			description: [
-				"Objetivo: montar gavetas compactas (Functional Storage) ou baús aprimoráveis (Sophisticated Storage)."
-				"Por quê: gavetas do Functional Storage armazenam milhares de unidades de um mesmo item (pedra, ferro, carvão) com controle centralizado por Storage Controller — e mais tarde conectam direto no AE2 ou Refined Storage via Storage Bus!"
-				"Dica JEI: pesquise 'functionalstorage:oak_1' ou 'sophisticatedstorage:barrel'. Use a Linking Tool para vincular gavetas ao controlador."
-				"Próximo passo: prepare bússolas e Waystones para explorar sem se perder."
+				"Uma gaveta do Functional Storage guarda milhares de unidades de um item só. É o lugar certo para pedra, ferro e carvão."
+				"Clique para guardar uma pilha e bata para tirar. Um Storage Controller reúne várias gavetas, e a Linking Tool liga cada uma a ele."
+				"Nada disso é provisório: AE2 e Refined Storage leem as gavetas depois, por um Storage Bus."
 			]
 			id: "206D619DC0ACCCD1"
 			rewards: [
@@ -229,7 +227,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Organize itens antes de chegar às redes digitais AE2/RS"
+			subtitle: "Ordem antes das redes digitais"
 			tasks: [
 				{
 					id: "5BDADBA2B493FA8F"
@@ -237,17 +235,17 @@
 					type: "item"
 				}
 			]
-			title: "Armazenamento Inicial (Storage & Drawers)"
+			title: "Gavetas e Baús"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5B08E1F93A7FFCED"]
 			description: [
-				"Objetivo: fabricar a Nature's Compass (e depois a Explorer's Compass)."
-				"Por quê: o mundo tem 253 biomas e 540 estruturas registradas. Em vez de andar horas ao acaso procurando um bioma específico ou uma ruína, clique com o botão direito com a bússola para pesquisar o destino."
-				"Dica JEI: pesquise 'naturescompass:naturescompass' para biomas e 'explorerscompass:explorerscompass' para estruturas (dungeons, monumentos, laboratórios)."
-				"Próximo passo: use Waystones para conectar pontos importantes já visitados."
+				"O mapa tem biomas e estruturas demais para procurar no palpite. A Nature's Compass localiza biomas, e a Explorer's Compass, estruturas."
+				"Clique com o botão direito, pesquise pelo nome e siga a direção mostrada. Cada bússola só enxerga a dimensão em que você está."
+				"Comece pela Nature's Compass. A outra vale a pena quando você for atrás de ruínas, laboratórios e monumentos."
+				"Se nada for encontrado, afaste-se algumas centenas de blocos e procure de novo. Ao chegar, ative uma Waystone para não repetir a viagem."
 			]
 			id: "1D5FC10C54F75D0D"
 			rewards: [
@@ -278,10 +276,10 @@
 		{
 			dependencies: ["1D5FC10C54F75D0D"]
 			description: [
-				"Objetivo: fabricar ou encontrar uma Waystone (ou Warp Stone)."
-				"Por quê: o Project Ascension valoriza viagens com veículos, navios, aviões e foguetes na ida — e oferece Waystones para conveniência depois que você já conquistou o local."
-				"Passos: clique com o botão direito em qualquer Waystone encontrada em vilas para ativá-la, ou fabrique sua própria Waystone com uma Warp Stone."
-				"Próximo passo: proteja seus itens ao morrer com o Corpse e avance para a Era I!"
+				"A Waystone transforma um lugar já visitado em destino rápido. A primeira viagem continua sendo sua; a volta fica por conta dela."
+				"Clique com o botão direito em cada Waystone que encontrar, inclusive nas vilas. Para fabricar a sua, use uma Warp Stone, obsidiana e tijolos de pedra."
+				"A viagem pode cobrar experiência conforme a distância. Coloque uma na base antes de sair e dê nomes fáceis de reconhecer."
+				"Próximo passo: saiba como recuperar seus itens depois de uma morte e siga para a Era I."
 			]
 			id: "79EF80493E78CFEA"
 			rewards: [
@@ -312,9 +310,9 @@
 		{
 			dependencies: ["5C5B83547A34AE99"]
 			description: [
-				"Objetivo: conhecer a recuperação de itens após morte e opções de segurança."
+				"Conhecer a recuperação de itens após morte e opções de segurança."
 				"Corpse: ao morrer, seus itens ficam seguros no seu corpo sem desaparecer rapidamente. O mod também registra o histórico de mortes no menu do Corpse e marca o ponto no Xaero's Minimap/World Map (tecla 'M')."
-				"SecurityCraft: caso queira portas com senha, câmeras ou blocos reforçados na sua base ou parque, pesquise '@securitycraft' no JEI — liberado para construção sem travar eras."
+				"SecurityCraft: caso queira portas com senha, câmeras ou blocos reforçados na sua base ou parque, pesquise '@securitycraft' no JEI. O mod é liberado para construção sem travar eras."
 				"Próximo passo: abra o capítulo 'Glossário Técnico & Performance' ou siga direto para 'Mapa Geral das Dez Eras'!"
 			]
 			icon: { id: "securitycraft:keypad_chest" }

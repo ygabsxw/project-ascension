@@ -234,6 +234,117 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Diário de bordo, navio 2"
+                  },
+                  "author": "Capitão Teles",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-015 · Dia 88, Ano 59\\n\\nParamos o motor para ouvir. Ela tinha razão. É um som só, contínuo, e vem de baixo em qualquer lugar onde se pare.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A Dra. Quental anotou a altura do som e pediu que voltássemos em um mês, ao mesmo ponto. Voltamos. Estava mais grave.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Destino seguinte: ABYSS-03.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-015"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Submarino 7: último registro"
+                  },
+                  "author": "Tripulação S-7",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Abyssal Research\\nABY-034 · Dia 197, Ano 61\\n\\nA ordem era voltar no dia 190. Pedimos mais uma semana para manter o aparelho no fundo. Se ele parar, ninguém vai saber a hora certa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O casco está bem. Encalhamos de propósito, ao lado da estação, para o cabo não arrebentar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Quem entrar: o ar da câmara dura mais com a escotilha interna fechada.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ABY-034"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "O templo que respondeu"
+                  },
+                  "author": "Ofélia Dantas",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-010 · Dia 5, Ano 44\\n\\nO navio mandou um pulso de sonar e o templo devolveu dois. Na segunda vez, três. Ele não repete: continua a contagem.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Há quem diga que é eco. Eco não sabe contar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Está em submerged_atlantis_district, oceano profundo. As salas altas guardam ar.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-010"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 16
+        }
+      ]
     }
   ]
 }

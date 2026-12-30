@@ -1,0 +1,656 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_ascensao_draconic"
+	group: "2E09145D8032F66F"
+	icon: { id: "draconicevolution:chaos_shard" }
+	id: "69FB3C38C394B8C1"
+	order_index: 5
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["11DF8A994C34821B"]
+			description: [
+				"A armadura Wyvern é da Era VIII. Antes dela, o mesmo minério já rende teleporte, ímã, geradores e uma rede de energia por cristal."
+				"Faça uma viagem ao End e volte com duas pilhas de minério. A Fortuna ajuda. Depois escolha uma destas utilidades, a que mais fizer falta."
+			]
+			icon: { id: "draconicevolution:draconium_ingot" }
+			id: "4E7BE049439ED83F"
+			optional: true
+			rewards: [
+				{
+					id: "3436329629B89478"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Utilidades antes do poder"
+			tasks: [
+				{
+					id: "57BD5F9D1DE287F8"
+					title: "[Confirmação manual] Tenho draconium guardado e escolhi a primeira utilidade."
+					type: "checkmark"
+				}
+			]
+			title: "O que fazer com o primeiro draconium"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4E7BE049439ED83F"]
+			description: [
+				"Agache e clique para gravar onde você está. Depois, um clique leva você de volta. O simples guarda um só lugar e se desgasta, então grave a sua casa."
+				"Leva pó de blaze, pó de draconium e um olho do End. É barato o bastante para cada jogador ter o seu."
+				"O pedestal do mod transforma o dislocator num ponto fixo: pise e viaje. Bom para a entrada de uma vila."
+			]
+			icon: { id: "draconicevolution:dislocator" }
+			id: "138891F7E0F7058A"
+			optional: true
+			rewards: [
+				{
+					id: "3DD0CD2907722AEA"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "5A91A372E2831C38"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Dislocator simples"
+			tasks: [
+				{
+					id: "2CBBB923DE6F7279"
+					item: { count: 1, id: "draconicevolution:dislocator" }
+					type: "item"
+				}
+				{
+					id: "4BDD7600EB54647E"
+					item: { count: 1, id: "draconicevolution:dislocator_pedestal" }
+					type: "item"
+				}
+			]
+			title: "Um lugar gravado"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"138891F7E0F7058A"
+				"37B539DBE6254317"
+			]
+			description: [
+				"O avançado guarda uma lista de lugares, com nome, e viaja entre dimensões. As pérolas do End são o combustível: carregue várias na tela dele."
+				"Ele é feito por fusão, com o simples no centro. Serve de primeira receita real para o seu altar."
+				"A tela também tem o modo de salto curto, para atravessar paredes e vãos."
+			]
+			icon: { id: "draconicevolution:advanced_dislocator" }
+			id: "5599084303758E3D"
+			optional: true
+			rewards: [
+				{
+					id: "6770B6BEB1C9C2EB"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "31C68F7498D1704E"
+					item: { count: 8, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Dislocator avançado"
+			tasks: [
+				{
+					id: "3177D12D24E249C4"
+					item: { count: 1, id: "draconicevolution:advanced_dislocator" }
+					type: "item"
+				}
+			]
+			title: "Agenda de viagens"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["138891F7E0F7058A"]
+			description: [
+				"Monte uma moldura de obsidiana infundida e ponha o receptáculo numa das bordas. Um dislocator dentro dele abre um portal para o lugar gravado."
+				"Com um par de dislocators ligados, dois portais se conectam um ao outro. É a melhor porta entre a base e uma estação, porque visitantes também passam."
+				"A moldura aceita formatos variados, desde que feche. Teste com um item barato antes de deixar visitantes usarem."
+			]
+			icon: { id: "draconicevolution:infused_obsidian" }
+			id: "4F243326D62854AD"
+			optional: true
+			rewards: [
+				{
+					id: "2CF48B42DDD9E6F5"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "26DAC5A4C0B52EDC"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Receptáculo e obsidiana infundida"
+			tasks: [
+				{
+					id: "5A59C99D2332BEC8"
+					item: { count: 1, id: "draconicevolution:infused_obsidian" }
+					count: 10L
+					type: "item"
+				}
+				{
+					id: "14F24B45A0DF51CF"
+					item: { count: 1, id: "draconicevolution:dislocator_receptacle" }
+					type: "item"
+				}
+			]
+			title: "Portal na parede"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["138891F7E0F7058A"]
+			description: [
+				"O Item Dislocator puxa os itens do chão enquanto está ligado na mochila. Clique com ele na mão para ligar e desligar."
+				"Para proteger uma fazenda, coloque um inibidor de deslocamento: itens a até 5 blocos dele não são puxados."
+				"Desligue antes de entrar na área de outro jogador. Ímã ligado causa briga em servidor."
+			]
+			icon: { id: "draconicevolution:magnet" }
+			id: "421D696C02C1EF75"
+			optional: true
+			rewards: [
+				{
+					id: "22E430961A9D770C"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Itens vêm até você"
+			tasks: [
+				{
+					id: "40E695D4BD381207"
+					item: { count: 1, id: "draconicevolution:magnet" }
+					type: "item"
+				}
+			]
+			title: "Ímã de longo alcance"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4E7BE049439ED83F"]
+			description: [
+				"Este gerador queima carvão e troca de modo. No econômico, o mesmo carvão rende muito mais energia, só que devagar. No modo turbo, é o contrário."
+				"Use o econômico para manter a base e o turbo para carregar uma fusão. A troca é na tela, sem redstone."
+				"Ele é feito com tijolos do Nether, ferro, uma fornalha e dois núcleos. Dá para ter vários."
+			]
+			icon: { id: "draconicevolution:generator" }
+			id: "785D572D08385016"
+			optional: true
+			rewards: [
+				{
+					id: "434B498CFD1E0DB8"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "5DBAD9FD13AB8FE3"
+					item: { count: 32, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Gerador draconiano"
+			tasks: [
+				{
+					id: "46C288398EDF1F43"
+					item: { count: 1, id: "draconicevolution:generator" }
+					type: "item"
+				}
+			]
+			title: "Combustível em quatro marchas"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4E7BE049439ED83F"]
+			description: [
+				"O cristal de entrada e saída encosta na máquina. O de repasse leva a energia adiante. O sem fio entrega a várias máquinas à vista. O Crystal Binder liga um ao outro com dois cliques."
+				"Agache e clique num cristal de entrada para inverter o sentido. As linhas de luz mostram o caminho e a direção."
+				"Eles não atravessam dimensões. Dentro de uma sala, ficam bonitos e poupam cabos."
+			]
+			icon: { id: "draconicevolution:basic_io_crystal" }
+			id: "248E6A1052BB1E17"
+			optional: true
+			rewards: [
+				{
+					id: "3AAE081FFBD4BFAB"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1B4DBAF32D1E0EAD"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rede de luz sem fio"
+			tasks: [
+				{
+					id: "195EC7036E764306"
+					item: { count: 1, id: "draconicevolution:basic_io_crystal" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "65D7EDAB02C5AEE1"
+					item: { count: 1, id: "draconicevolution:basic_relay_crystal" }
+					type: "item"
+				}
+				{
+					id: "4D1F0F8091C4E9C5"
+					item: { count: 1, id: "draconicevolution:crystal_binder" }
+					type: "item"
+				}
+			]
+			title: "Energia por cristais"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["248E6A1052BB1E17"]
+			description: [
+				"O Grinder mata os mobs da área à sua frente. A tela mostra o alcance no mundo e tem botões para recolher itens num baú vizinho e guardar a experiência dentro da máquina."
+				"Leva uma espada de diamante, crânios, draconium e um núcleo de energia. Ligado a um spawner, vira a fazenda mais compacta do mod."
+				"Uma alavanca resolve o excesso. Sem baú livre, os itens ficam no chão e pesam no servidor."
+			]
+			icon: { id: "draconicevolution:grinder" }
+			id: "324EDCFAE562F272"
+			optional: true
+			rewards: [
+				{
+					id: "5922C07660B8121C"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Drops e experiência num bloco"
+			tasks: [
+				{
+					id: "723A1664BD24851D"
+					item: { count: 1, id: "draconicevolution:grinder" }
+					type: "item"
+				}
+			]
+			title: "Moedor de mobs"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4E7BE049439ED83F"]
+			description: [
+				"O Disenchanter tira encantamentos de um item e os passa para livros, um por vez, ao custo de experiência. O item continua inteiro."
+				"É o destino do saque de masmorra: em vez de jogar fora uma bota ruim com um bom encantamento, guarde só o livro."
+				"Estantes ao lado deixam a biblioteca à mão. Monte junto da mesa de encantar."
+			]
+			icon: { id: "draconicevolution:disenchanter" }
+			id: "10CAED0AE68F4052"
+			optional: true
+			rewards: [
+				{
+					id: "57DF33BE8EBC0F5F"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "590F9FD11FE40E07"
+					item: { count: 8, id: "minecraft:book" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Desencantador"
+			tasks: [
+				{
+					id: "485E881BDA44C6C7"
+					item: { count: 1, id: "draconicevolution:disenchanter" }
+					type: "item"
+				}
+			]
+			title: "Encantamento de volta ao livro"
+			x: 2.0d
+			y: 8.25d
+		}
+		{
+			dependencies: ["37B539DBE6254317"]
+			description: [
+				"O baú de draconium tem espaço de sobra, uma fornalha interna e uma bancada na mesma tela. Esvazie antes de quebrar o bloco."
+				"A alimentação automática funde o que você filtrar. No modo fixo, ela deixa um item na fornalha para lembrar qual é o filtro."
+				"Ponha um funil no topo e a mina inteira chega cru e sai em lingotes."
+			]
+			icon: { id: "draconicevolution:draconium_chest" }
+			id: "5278286450127BC5"
+			optional: true
+			rewards: [
+				{
+					id: "3EB0814B1BDEE7FB"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Baú de draconium"
+			tasks: [
+				{
+					id: "48ADACB6C2492475"
+					item: { count: 1, id: "draconicevolution:draconium_chest" }
+					type: "item"
+				}
+			]
+			title: "Baú que funde"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"2EE2923428B79D94"
+				"37B539DBE6254317"
+			]
+			description: [
+				"A receita Wyvern pede injetores Wyvern, e o injetor Wyvern é feito com injetores básicos. Suba um por um: a fusão usa o básico como peça central e um núcleo Wyvern por injetor."
+				"O núcleo leva uma estrela do Nether, então o total depende de quantos você quer. Conte os ingredientes da próxima receita e faça só esse número."
+				"Os injetores antigos continuam servindo para receitas simples."
+			]
+			icon: { id: "draconicevolution:wyvern_crafting_injector" }
+			id: "207EC223920DC075"
+			optional: true
+			rewards: [
+				{
+					id: "1F410F2D498D2556"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "44944AD0EB235DA9"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "A porta da Era VIII"
+			tasks: [
+				{
+					id: "70102120FF3149EB"
+					item: { count: 1, id: "draconicevolution:wyvern_crafting_injector" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Injetores de segundo nível"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["2EE2923428B79D94"]
+			description: [
+				"Equipamento do mod vem com uma grade vazia. Cada módulo ocupa alguns quadrados e dá um efeito: energia, velocidade, área, escudo. A peça sozinha faz pouco. Os módulos fazem o trabalho."
+				"Todos partem do núcleo de módulo. O de energia é o primeiro, porque sem carga nada mais funciona."
+				"Abra a grade pela tecla de módulos do mod, com o item no inventário. Trocar é livre e não gasta nada."
+			]
+			icon: { id: "draconicevolution:module_core" }
+			id: "54DF926AEBBFE004"
+			optional: true
+			rewards: [
+				{
+					id: "58709B6063446757"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Uma grade dentro da armadura"
+			tasks: [
+				{
+					id: "35E22BBA0270B253"
+					item: { count: 1, id: "draconicevolution:module_core" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "7806CDDF03A3C9E1"
+					item: { count: 1, id: "draconicevolution:item_draconium_energy" }
+					type: "item"
+				}
+			]
+			title: "Módulos: monte a sua peça"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"207EC223920DC075"
+				"54DF926AEBBFE004"
+			]
+			description: [
+				"O peitoral vai no lugar da armadura comum. Escudo é o motivo de usá-lo: ele absorve o dano antes da sua vida e recarrega com energia."
+				"São dois tipos de módulo juntos. O de controle liga o escudo e leva um coração de dragão. O de capacidade define quanto ele aguenta. Sem o controle, a capacidade não faz nada."
+				"Escudo zerado demora para voltar. Recuar por alguns segundos salva mais que um segundo peitoral."
+			]
+			icon: { id: "draconicevolution:wyvern_chestpiece" }
+			id: "7C8AECFB3E55AFD6"
+			optional: true
+			rewards: [
+				{
+					id: "6D41D044EF5F6645"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "6C9F32BE715338F6"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Escudo antes de tudo"
+			tasks: [
+				{
+					id: "2D3457CCE60AFB1B"
+					item: { count: 1, id: "draconicevolution:wyvern_chestpiece" }
+					type: "item"
+				}
+				{
+					id: "11CEAAB8C9393093"
+					item: { count: 1, id: "draconicevolution:item_wyvern_shield_control" }
+					type: "item"
+				}
+				{
+					id: "6A235F817C26317C"
+					item: { count: 1, id: "draconicevolution:item_wyvern_shield_capacity" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Peitoral Wyvern"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["7C8AECFB3E55AFD6"]
+			description: [
+				"O módulo de voo leva um élitro e um foguete. O de imortalidade leva um totem e, ao contrário dele, recarrega depois de salvar você."
+				"Encaixe os dois na mesma grade com o escudo. Se faltar espaço, tire velocidade e pulo primeiro."
+				"Teste a queda num lugar seguro. O voo gasta energia, e o peitoral sem carga é só um enfeite."
+			]
+			icon: { id: "draconicevolution:item_wyvern_flight" }
+			id: "5B1BE59723356031"
+			optional: true
+			rewards: [
+				{
+					id: "31D201A2D598B45A"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Dois módulos de sobrevivência"
+			tasks: [
+				{
+					id: "2B34E87C3CB70ED1"
+					item: { count: 1, id: "draconicevolution:item_wyvern_flight" }
+					type: "item"
+				}
+				{
+					id: "7C8850B708EF24B1"
+					item: { count: 1, id: "draconicevolution:item_wyvern_undying" }
+					type: "item"
+				}
+			]
+			title: "Voar e não morrer"
+			x: 4.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["7C8AECFB3E55AFD6"]
+			description: [
+				"O transfusor tem quatro lugares para itens com bateria. Encha uma armadura inteira enquanto você come, ou use o modo inverso para descarregar capacitores na rede."
+				"A entrada pode ser dividida por igual ou em fila, da esquerda para a direita. A fila é melhor quando você tem pressa de um item só."
+				"Um capacitor cheio na mochila recarrega o equipamento em campo."
+			]
+			icon: { id: "draconicevolution:energy_transfuser" }
+			id: "35B8D048557BE6E2"
+			optional: true
+			rewards: [
+				{
+					id: "3E1D8F4CA99B939F"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "557AEE616D5F5911"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transfusor de energia"
+			tasks: [
+				{
+					id: "21677472CBCC1541"
+					item: { count: 1, id: "draconicevolution:energy_transfuser" }
+					type: "item"
+				}
+				{
+					id: "36E4E623EB7F24A8"
+					item: { count: 1, id: "draconicevolution:wyvern_capacitor" }
+					type: "item"
+				}
+			]
+			title: "Recarregar tudo de uma vez"
+			x: 4.0d
+			y: 12.75d
+		}
+		{
+			dependencies: [
+				"207EC223920DC075"
+				"75A40F7837DF9649"
+			]
+			description: [
+				"Cada injetor desperto parte de um Wyvern e gasta um bloco de draconium desperto e núcleos. É a peça mais cara antes do Guardian, e a armadura Draconic depende dela."
+				"Junte primeiro os corações: cada leva de quatro blocos despertos gasta um. Planeje quantos dragões ainda faltam."
+				"Energia também conta. Uma receita desperta pede muito mais que uma Wyvern, então encha o núcleo de energia antes."
+			]
+			icon: { id: "draconicevolution:awakened_crafting_injector" }
+			id: "24D23133FC8ED50D"
+			optional: true
+			rewards: [
+				{
+					id: "522457995E64A708"
+					xp: 160
+					type: "xp"
+				}
+				{
+					id: "1B448DF717018381"
+					item: { count: 4, id: "minecraft:end_crystal" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "O último degrau antes do Caos"
+			tasks: [
+				{
+					id: "3117C69F4EEDDBAC"
+					item: { count: 1, id: "draconicevolution:awakened_crafting_injector" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Injetores despertos"
+			x: 2.0d
+			y: 13.5d
+		}
+		{
+			dependencies: [
+				"5B1BE59723356031"
+				"24D23133FC8ED50D"
+			]
+			description: [
+				"A cada 10.000 blocos no End existe uma ilha com um cristal enorme e um guardião. Vá equipado: escudo cheio, voo, totem e um arco forte. Marque a coordenada com antecedência."
+				"Primeiro caem os cristais que curam o guardião. Só depois ele sente os golpes. Lute no alto e longe da ilha, para ter espaço de fuga."
+				"Ao quebrar o cristal central, corra. Ele explode, e a explosão alcança longe. Os fragmentos esperam por você."
+			]
+			icon: { id: "draconicevolution:chaos_shard" }
+			id: "2E79787FA804F6FE"
+			optional: true
+			rewards: [
+				{
+					id: "18044CFB3BFBBBF5"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "3EB80B5E3E350FFB"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			size: 1.3d
+			subtitle: "O guardião do fim do End"
+			tasks: [
+				{
+					id: "23C975C98D7565CA"
+					entity: "draconicevolution:draconic_guardian"
+					value: 1L
+					title: "Derrote o Chaos Guardian"
+					type: "kill"
+				}
+				{
+					id: "3838C514A05D5C30"
+					item: { count: 1, id: "draconicevolution:chaos_shard" }
+					type: "item"
+				}
+			]
+			title: "Ilha do Caos"
+			x: 6.0d
+			y: 10.5d
+		}
+	]
+	subtitle: ["Teleporte, cristais, módulos, injetores e o Chaos Guardian"]
+	title: "Draconic: do Minério ao Caos"
+}

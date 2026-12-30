@@ -2,17 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "genesis_dna_incubacao_guia"
-	group: "292D530A162DABE7"
-	icon: { id: "jurassicreborn:dna_sequencer" }
+	group: "7D959BB4AA9FF2D9"
+	icon: { id: "jurassicreborn:dna_processor" }
 	id: "213FB1B645FC0198"
-	order_index: 0
+	order_index: 1
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: ressuscitar criaturas pré-históricas reais usando exclusivamente Jurassic Reborn 1.4.2."
-				"Onde achar fósseis: mineração profunda, Complexo Paleontológico (ascension:genesis_digsite_lab) e Parque Abandonado (ascension:genesis_research_paddock)!"
-				"Nota: Jurassic Revived e Unusual Prehistory 2 permanecem fora para evitar duplicação genética."
+				"Fóssil → limpeza → tecido mole → disco de DNA → frasco com 100% → ovo → incubadora. O Jurassic Reborn faz todas as etapas, e as máquinas dele não gastam energia."
+				"Se você achar uma máquina antiga, como Cleaning Station, DNA Extractor ou DNA Sequencer, ela é só decoração. Na bancada ela vira um kit que devolve as peças."
+				"O Unusual Prehistory também está no pack, com três criaturas e uma máquina própria. Os dois não dividem peças."
 			]
 			icon: { id: "jurassicreborn:amber" }
 			id: "6D942454B5BBA201"
@@ -26,26 +26,26 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Fósseis → DNA → Embrião → Filhote"
+			subtitle: "O caminho inteiro em uma página"
 			tasks: [
 				{
 					id: "4C8404C43C9319CA"
-					title: "[Checklist manual] Entendi as etapas do pipeline genético do Jurassic Reborn."
+					title: "Li o caminho completo e sei qual é a primeira máquina."
 					type: "checkmark"
 				}
 			]
-			title: "Guia: Ciência Genética (Jurassic Reborn)"
+			title: "Do fóssil ao filhote"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["6D942454B5BBA201"]
 			description: [
-				"Como encontrar: escave blocos de fóssil e âmbar (ou explore os 2 complexos Genesis da Fase 6!)."
-				"Dica: guarde fósseis de diferentes partes do corpo e visite as 4 áreas do parque abandonado (verifique loot em regiões novas)."
-				"Próximo passo: limpe os fósseis na Cleaning Station antes de moê-los."
+				"Âmbar com inseto preso dá DNA direto no digitalizador, sem passar por limpeza nem trituração. É o caminho mais curto para o primeiro disco."
+				"Procure em camadas profundas ou nas minas de âmbar abandonadas. O minério solta âmbar com mosquito ou, às vezes, com pulgão."
+				"Não gaste em bengala antes de ter alguns discos prontos."
 			]
-			icon: { id: "jurassicreborn:amber" }
+			icon: { id: "jurassicreborn:amber_mosquito" }
 			id: "1E07C2334BB8E3C5"
 			optional: true
 			rewards: [
@@ -56,26 +56,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "A matéria-prima da vida antiga"
+			subtitle: "Um inseto que guardou o almoço"
 			tasks: [
 				{
 					id: "6E6DABC4BA68F8F2"
-					item: { count: 1, id: "jurassicreborn:amber" }
+					item: { count: 1, id: "jurassicreborn:amber_mosquito" }
 					type: "item"
 				}
 			]
-			title: "Coleta de Fósseis & Âmbar"
-			x: 2.4d
+			title: "Âmbar"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["1E07C2334BB8E3C5"]
+			dependencies: ["7AA55D4D22F8F40F"]
 			description: [
-				"Como usar: forneça água + fóssil bruto (encased fossil) na Cleaning Station para revelar o osso limpo da espécie!"
-				"Dica: automatize água com um Mechanical Pump ou Pipez para processar lotes rápidos."
-				"Próximo passo: leve o osso limpo ao Fossil Grinder."
+				"O Fossil Cleaner funciona só com água. O ácido acético é um reforço opcional: a limpeza fica mais rápida e gasta menos água."
+				"Água vai no tanque da esquerda e ácido no da direita. Sem água o ácido não faz nada."
+				"O balde leva açúcar, água e olho de aranha fermentado, e um só dura muitos ciclos."
 			]
-			icon: { id: "jurassicreborn:cleaning_station" }
+			icon: { id: "jurassicreborn:acetic_acid_bucket" }
 			id: "2D5E0C31BD92DEAD"
 			optional: true
 			rewards: [
@@ -86,24 +86,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Remova sujeira com água"
+			subtitle: "Ácido acético no Fossil Cleaner"
 			tasks: [
 				{
 					id: "488BBEE29A742AA4"
-					item: { count: 1, id: "jurassicreborn:cleaning_station" }
+					item: { count: 1, id: "jurassicreborn:acetic_acid_bucket" }
 					type: "item"
 				}
 			]
-			title: "Cleaning Station · Limpeza de Fósseis"
-			x: 4.8d
-			y: 0.0d
+			title: "Banho de vinagre"
+			x: 0.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["2D5E0C31BD92DEAD"]
+			dependencies: ["7AA55D4D22F8F40F"]
 			description: [
-				"Como usar: triture ossos limpos no Fossil Grinder para obter tecido/pó orgânico compatível com o extrator."
-				"Verificação: confira no JEI as receitas específicas de cada espécie!"
-				"Erro comum: colocar fóssil ainda sujo — sempre passe pela Cleaning Station antes."
+				"O triturador separa o tecido mole que restou dentro do osso. Ele aceita ossos já limpos, nunca o bloco com gesso."
+				"Nem todo osso rende. Guarde crânios e peças bonitas para a mesa de esqueletos e triture os repetidos."
+				"Separe o tecido por espécie. Misturar só atrasa, porque cada disco registra um animal."
 			]
 			icon: { id: "jurassicreborn:fossil_grinder" }
 			id: "159BB2232802C5E2"
@@ -116,7 +116,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Prepare o pó para extração"
+			subtitle: "Osso limpo vira tecido mole"
 			tasks: [
 				{
 					id: "3E7456BB983F3667"
@@ -124,18 +124,18 @@
 					type: "item"
 				}
 			]
-			title: "Fossil Grinder · Trituração"
-			x: 7.2d
-			y: 0.0d
+			title: "Fossil Crusher"
+			x: 0.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["159BB2232802C5E2"]
+			dependencies: ["6D942454B5BBA201"]
 			description: [
-				"Como usar: alimente com FE, insira pó de fóssil ou âmbar + Storage Disc vazio para extrair o código genético."
-				"Dica: âmbar de insetos costuma fornecer ótima qualidade inicial de DNA!"
-				"Próximo passo: leve o disco ao DNA Sequencer."
+				"O DNA Analyzer entra no digitalizador e no processador. Ele pede um circuito avançado e um laser, e o laser gasta um diamante."
+				"Faça os circuitos em lote: a receita básica usa pepitas de ferro e ouro com redstone e rende dois."
+				"Tela, teclado e leitor de disco completam a lista. Vale montar um baú só para essas peças."
 			]
-			icon: { id: "jurassicreborn:dna_extractor" }
+			icon: { id: "jurassicreborn:dna_analyzer" }
 			id: "728B8C6B3CCD5325"
 			optional: true
 			rewards: [
@@ -146,26 +146,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Isole a fita genética"
+			subtitle: "Circuitos, laser e DNA Analyzer"
 			tasks: [
 				{
 					id: "77B500F6DFBC0FA0"
-					item: { count: 1, id: "jurassicreborn:dna_extractor" }
+					item: { count: 1, id: "jurassicreborn:dna_analyzer" }
 					type: "item"
 				}
 			]
-			title: "DNA Extractor · Extração de DNA"
-			x: 9.6d
-			y: 0.0d
+			title: "Eletrônica de laboratório"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["728B8C6B3CCD5325"]
+			dependencies: ["1742FB60DEE4567D"]
 			description: [
-				"Como funciona: combina amostras da mesma espécie no Sequencer para aumentar a porcentagem de pureza do DNA!"
-				"Dica: quanto mais próxima de 100%, maior a chance de sucesso ao sintetizar e incubar."
-				"Próximo passo: gere a fita completa no DNA Synthesizer."
+				"Para passar o DNA do disco para o frasco, o processador consome enzima. A comum faz um frasco e falha em metade das vezes."
+				"A Advanced Enzyme faz dois frascos, trabalha mais rápido e falha em um quarto das vezes. Ela junta enzima, pó de blaze e glowstone."
+				"A receita comum leva água, açúcar e slime e rende quatro. Tenha uma pilha antes de começar uma espécie rara."
 			]
-			icon: { id: "jurassicreborn:dna_sequencer" }
+			icon: { id: "jurassicreborn:enzyme" }
 			id: "1D44F722729900D8"
 			optional: true
 			rewards: [
@@ -176,26 +176,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Eleve a qualidade até 100%"
+			subtitle: "Metade das tentativas falha"
 			tasks: [
 				{
 					id: "378B424BD713E7E4"
-					item: { count: 1, id: "jurassicreborn:dna_sequencer" }
+					item: { count: 1, id: "jurassicreborn:enzyme" }
 					type: "item"
 				}
 			]
-			title: "DNA Sequencer · Sequenciamento"
-			x: 9.6d
-			y: 1.9d
+			title: "Enzimas"
+			x: 0.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["1D44F722729900D8"]
 			description: [
-				"Como usar: insira o disco sequenciado e nucleotídeos/componentes para produzir a amostra de DNA pronta para embrião."
-				"Dica: mantenha energia estável (FE) para não interromper o processo."
-				"Próximo passo: transforme o DNA em embrião na Embryonic Machine!"
+				"Um frasco de DNA começa a estragar assim que sai da máquina. Ele aguenta cinco minutos fora do DNA Storage."
+				"Guardar no armário frio pausa a contagem. Clique com o frasco para guardar e com a mão vazia para pegar."
+				"Só selecione espécies que já chegaram a 100% na biblioteca. Discos parciais não viram frasco."
 			]
-			icon: { id: "jurassicreborn:dna_synthesizer" }
+			icon: { id: "jurassicreborn:empty_vial" }
 			id: "5D4F32341790D3E1"
 			optional: true
 			rewards: [
@@ -206,26 +206,26 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Construa a molécula completa"
+			subtitle: "Cinco minutos fora do frio"
 			tasks: [
 				{
 					id: "25BCC2A673D58E77"
-					item: { count: 1, id: "jurassicreborn:dna_synthesizer" }
+					item: { count: 1, id: "jurassicreborn:empty_vial" }
 					type: "item"
 				}
 			]
-			title: "DNA Synthesizer · Síntese de Genoma"
-			x: 7.2d
-			y: 1.9d
+			title: "Frascos com prazo"
+			x: 2.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["5D4F32341790D3E1"]
+			dependencies: ["745A0388CC5577CD"]
 			description: [
-				"Fluxo: DNA sintetizado → Embryonic Machine (seringa de embrião) → Embryo Calcification Machine (ovo calcificado!)."
-				"Dica: use um ovo vanilla + embrião quando solicitado pela receita da espécie no JEI."
-				"Verificação: confirme no tooltip do ovo o nome da espécie e a integridade genética."
+				"O Egg Processor gasta uma seringa vazia por embrião. Animais que botam ovo também pedem um ovo de galinha. Plantas pedem o espaço do ovo vazio."
+				"A incubadora precisa de Peat Moss, que é turfa cercada de carpete de musgo."
+				"Mamíferos e animais aquáticos não usam ovo. Eles crescem no Cultivator, com água e nutrientes."
 			]
-			icon: { id: "jurassicreborn:embryonic_machine" }
+			icon: { id: "jurassicreborn:empty_syringe" }
 			id: "64795021DD361CE6"
 			optional: true
 			rewards: [
@@ -236,29 +236,32 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Crie o ovo viável"
+			subtitle: "Os consumíveis de cada ovo"
 			tasks: [
 				{
 					id: "1026D46FEDE4F432"
-					item: { count: 1, id: "jurassicreborn:embryonic_machine" }
+					item: { count: 1, id: "jurassicreborn:empty_syringe" }
 					type: "item"
 				}
 				{
 					id: "30403AEFB5763880"
-					item: { count: 1, id: "jurassicreborn:embryo_calcification_machine" }
+					item: { count: 1, id: "jurassicreborn:peat_moss" }
 					type: "item"
 				}
 			]
-			title: "Embryonic Machine & Calcification"
-			x: 4.8d
-			y: 1.9d
+			title: "Seringas e turfa"
+			x: 0.0d
+			y: 7.5d
 		}
 		{
-			dependencies: ["64795021DD361CE6"]
+			dependencies: [
+				"64795021DD361CE6"
+				"230D160C6371C76C"
+			]
 			description: [
-				"Objetivo: incubar/cultivar seu primeiro animal pré-histórico e prepará-lo para o recinto seguro!"
-				"Atenção: não solte carnívoros perto da sua base ou de animais de fazenda antes de cercar o paddock!"
-				"Próximo passo: siga para 'Projeto Genesis · Parque, Recintos & Controle'!"
+				"Escolha um herbívoro pequeno para começar. Ele cresce em quatro fases, e o espaço que sobra hoje vai faltar depois."
+				"Tenha cerca, água e comedouro prontos antes de abrir a incubadora. Filhotes sentem fome e sede."
+				"Animais mansos obedecem a ordens de seguir, sentar e passear."
 			]
 			icon: { id: "jurassicreborn:feeder" }
 			id: "6EFCE57163F181B7"
@@ -271,19 +274,19 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Cuide bem do filhote!"
+			subtitle: "Pequeno hoje, enorme em breve"
 			tasks: [
 				{
 					id: "28CA8B2D95CC991E"
-					title: "[Checklist manual] Concluí o ciclo fóssil → DNA → embrião e trouxe minha primeira criatura à vida!"
+					title: "Meu primeiro animal nasceu e está em um recinto com água e comida."
 					type: "checkmark"
 				}
 			]
-			title: "Check: Primeiro Dinossauro Nascido!"
-			x: 2.4d
-			y: 1.9d
+			title: "O primeiro filhote"
+			x: 2.0d
+			y: 7.5d
 		}
 	]
-	subtitle: ["Pipeline genético completo do Jurassic Reborn do fóssil ao primeiro filhote vivo"]
-	title: "Projeto Genesis · Fósseis, DNA, Síntese & Incubação"
+	subtitle: ["Materiais e cuidados de cada etapa do laboratório"]
+	title: "Projeto Genesis · Do fóssil ao filhote"
 }

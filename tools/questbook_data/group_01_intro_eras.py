@@ -26,10 +26,10 @@ def build_group_01_intro() -> list[dict]:
                 "Bem-vindo ao Project Ascension",
                 "Da Era da Pedra a uma civilização cósmica",
                 [
-                    "Objetivo: conhecer a proposta do modpack e como navegar pelo livro de missões.",
-                    "Por quê: o Project Ascension organiza o progresso em 10 Eras flexíveis com rotas alternativas (OR). Você nunca precisa dominar todos os mods — escolha o estilo de engenharia, exploração ou magia que preferir.",
-                    "Como usar o livro: siga o grupo 'Campanha Principal — Dez Eras' para avançar de era e consulte os capítulos temáticos sempre que quiser aprender um mod sem depender de wiki externa.",
-                    "Regra anti-frustração: decoração, mochilas, FTB Ultimine, exploração básica e dimensões vanilla ficam livres desde o começo. Próximo passo: organize sua equipe e conheça o JEI."
+                    "Bem-vindo! O Project Ascension vai da picareta de ferro ao Núcleo da Ascensão em dez eras. Cada era pede um componente, e quase sempre há mais de um jeito de fabricá-lo.",
+                    "Os capítulos de Campanha mostram o caminho. Os demais ensinam um assunto por vez: Create, energia, magia, espaço, fazenda, construção. Entre e saia deles quando quiser.",
+                    "Decoração, mochilas, FTB Ultimine e exploração básica estão livres desde o começo. Nenhum capítulo opcional trava a campanha.",
+                    "Próximo passo: confira sua equipe e aprenda as teclas do JEI, que respondem à maior parte das dúvidas de receita.",
                 ],
                 [make_checkmark_task("intro_welcome", "Entendi como funciona o Project Ascension")],
                 rewards=[make_xp_reward("intro_welcome", 50), make_item_reward("intro_welcome", "minecraft:bread", 8)],
@@ -40,7 +40,7 @@ def build_group_01_intro() -> list[dict]:
                 "FTB Teams · Progresso em Equipe ou Solo",
                 "Marcos, estágios e quests compartilhados no servidor",
                 [
-                    "Objetivo: configurar sua equipe (ou jogar solo com a mesma progressão).",
+                    "Configurar sua equipe (ou jogar solo com a mesma progressão).",
                     "Por quê: no Project Ascension, desbloquear uma Era vale para toda a equipe do FTB Teams via Chapters. Mesmo jogando sozinho, você já possui uma equipe pessoal.",
                     "Passos: abra o inventário e clique no ícone do FTB Teams no canto superior esquerdo (ou use /ftbteams party create) para criar grupo e convidar amigos. O progresso sobrevive a mortes, reconexões e reinícios do servidor.",
                     "Dica: se alguém entrar na sua equipe depois, os estágios desbloqueados pelo grupo sincronizam automaticamente no servidor."
@@ -55,7 +55,7 @@ def build_group_01_intro() -> list[dict]:
                 "FTB Chunks · Mapa, Claims e Force-Load",
                 "Proteja sua base e mantenha máquinas críticas ativas",
                 [
-                    "Objetivo: entender proteção de terreno (Claims) e carregamento forçado (Force-Load).",
+                    "Entender proteção de terreno (Claims) e carregamento forçado (Force-Load).",
                     "Passos: clique no ícone de mapa do FTB Chunks no inventário. Clique com o botão esquerdo para reivindicar (claim) um chunk (até 150 por equipe) e Shift + clique esquerdo em um chunk reivindicado para mantê-lo carregado (até 12 chunks por equipe).",
                     "Diagnóstico: evite deixar dezenas de máquinas ociosas em chunks forçados para preservar o TPS do servidor. Em veículos do Create Aeronautics, a integração com AeroClaims protege sublevels dentro dos seus claims.",
                     "Próximo passo: domine o FTB Ultimine para agilizar sua mineração inicial."
@@ -70,10 +70,10 @@ def build_group_01_intro() -> list[dict]:
                 "FTB Ultimine · Mineração em Veia",
                 "Quebre veios inteiros de minério ou árvores de uma vez",
                 [
-                    "Objetivo: usar o FTB Ultimine para acelerar coleta sem grind desnecessário.",
-                    "Passos: segure a tecla configurada de Ultimine (padrão '`', configurável em Controles → FTB Ultimine com auxílio do mod Controlling) enquanto mina um bloco compatível. Use Shift + roda do mouse para trocar o formato (veia, túnel 1x2, escada).",
-                    "Diagnóstico: consome durabilidade da ferramenta e um pouco de fome proporcional aos blocos quebrados. Verifique na tela se aparece 'Ultimine: Active' antes de quebrar.",
-                    "Próximo passo: fabrique uma mochila para carregar toda essa coleta."
+                    "O FTB Ultimine quebra um grupo de blocos iguais de uma só vez: um veio de minério, uma árvore ou um túnel.",
+                    "Segure a tecla do Ultimine, por padrão o acento grave, enquanto minera. Com Shift e a roda do mouse você troca o formato. A tecla pode ser mudada em Controles.",
+                    "Cada bloco gasta durabilidade e fome. Veja o contorno antes de quebrar: perto da base, ele pode incluir paredes do mesmo material.",
+                    "Próximo passo: uma mochila, para caber tudo isso.",
                 ],
                 [make_checkmark_task("intro_ftb_ultimine", "Verifiquei a tecla do FTB Ultimine em Controles")],
                 deps=["intro_welcome"],
@@ -85,7 +85,7 @@ def build_group_01_intro() -> list[dict]:
                 "JEI, Jade & Polymorph · Seus Olhos no Modpack",
                 "Pesquise receitas, usos e resolva conflitos de craft",
                 [
-                    "Objetivo: dominar as 4 teclas que resolvem 90% das dúvidas dentro do jogo.",
+                    "Dominar as 4 teclas que resolvem 90% das dúvidas dentro do jogo.",
                     "JEI: passe o mouse sobre qualquer item e aperte 'R' (receitas para fabricar), 'U' (onde o item é usado) ou 'A' (favoritar à esquerda). Digite '@create' ou '@mekanism' para filtrar por mod, ou '#c:ingots/steel' para pesquisar por tag.",
                     "Jade & Polymorph: o Jade exibe no topo da tela o conteúdo/energia de blocos ao olhar para eles. Se duas receitas compartilharem a mesma grade, clique no botão do Polymorph acima do resultado na bancada para escolher qual item produzir.",
                     "Nota: nossas quests mantêm os nomes pesquisáveis em inglês entre parênteses para facilitar a busca no JEI."
@@ -97,13 +97,12 @@ def build_group_01_intro() -> list[dict]:
             ),
             quest(
                 "intro_backpack", 4, 0,
-                "Mochila Modular (Sophisticated Backpacks)",
-                "Carregue inventário extra, bancada e imã nas costas",
+                "Mochila",
+                "Mais espaço sem voltar para casa",
                 [
-                    "Objetivo: fabricar sua primeira Mochila (Backpack).",
-                    "Por quê: com tantos mods, minérios e ferramentas, o inventário vanilla enche em minutos. A mochila do Sophisticated Backpacks pode ser equipada no slot de Curios (costas) e aberta com uma tecla dedicada.",
-                    "Dica JEI: procure 'sophisticatedbackpacks:backpack' e evolua depois para Iron/Gold/Diamond Backpack. Upgrades como Magnet Upgrade, Feeding Upgrade e Crafting Upgrade transformam sua exploração.",
-                    "Próximo passo: organize a base com Sophisticated Storage ou Functional Storage."
+                    "Com tantos minérios e peças, o inventário enche em minutos. A mochila do Sophisticated Backpacks vai nas costas, no espaço de acessórios, e abre com uma tecla própria.",
+                    "Comece pela de couro e evolua para ferro, ouro e diamante: o conteúdo é mantido. Os upgrades fazem a diferença. Magnet puxa itens, Feeding alimenta você e Crafting abre uma bancada.",
+                    "Cuidado ao morrer: a mochila cai com o resto. Marque o ponto no mapa.",
                 ],
                 [make_item_task("intro_backpack", "sophisticatedbackpacks:backpack")],
                 deps=["intro_ftb_ultimine"],
@@ -111,13 +110,12 @@ def build_group_01_intro() -> list[dict]:
             ),
             quest(
                 "intro_storage_early", 6, 0,
-                "Armazenamento Inicial (Storage & Drawers)",
-                "Organize itens antes de chegar às redes digitais AE2/RS",
+                "Gavetas e Baús",
+                "Ordem antes das redes digitais",
                 [
-                    "Objetivo: montar gavetas compactas (Functional Storage) ou baús aprimoráveis (Sophisticated Storage).",
-                    "Por quê: gavetas do Functional Storage armazenam milhares de unidades de um mesmo item (pedra, ferro, carvão) com controle centralizado por Storage Controller — e mais tarde conectam direto no AE2 ou Refined Storage via Storage Bus!",
-                    "Dica JEI: pesquise 'functionalstorage:oak_1' ou 'sophisticatedstorage:barrel'. Use a Linking Tool para vincular gavetas ao controlador.",
-                    "Próximo passo: prepare bússolas e Waystones para explorar sem se perder."
+                    "Uma gaveta do Functional Storage guarda milhares de unidades de um item só. É o lugar certo para pedra, ferro e carvão.",
+                    "Clique para guardar uma pilha e bata para tirar. Um Storage Controller reúne várias gavetas, e a Linking Tool liga cada uma a ele.",
+                    "Nada disso é provisório: AE2 e Refined Storage leem as gavetas depois, por um Storage Bus.",
                 ],
                 [make_item_task("intro_storage_early", "functionalstorage:oak_1")],
                 deps=["intro_backpack"],
@@ -128,10 +126,10 @@ def build_group_01_intro() -> list[dict]:
                 "Bússolas de Biomas e Estruturas",
                 "Localize biomas do Regions Unexplored e dungeons sem sorte cega",
                 [
-                    "Objetivo: fabricar a Nature's Compass (e depois a Explorer's Compass).",
-                    "Por quê: o mundo tem 253 biomas e 540 estruturas registradas. Em vez de andar horas ao acaso procurando um bioma específico ou uma ruína, clique com o botão direito com a bússola para pesquisar o destino.",
-                    "Dica JEI: pesquise 'naturescompass:naturescompass' para biomas e 'explorerscompass:explorerscompass' para estruturas (dungeons, monumentos, laboratórios).",
-                    "Próximo passo: use Waystones para conectar pontos importantes já visitados."
+                    "O mapa tem biomas e estruturas demais para procurar no palpite. A Nature's Compass localiza biomas, e a Explorer's Compass, estruturas.",
+                    "Clique com o botão direito, pesquise pelo nome e siga a direção mostrada. Cada bússola só enxerga a dimensão em que você está.",
+                    "Comece pela Nature's Compass. A outra vale a pena quando você for atrás de ruínas, laboratórios e monumentos.",
+                    "Se nada for encontrado, afaste-se algumas centenas de blocos e procure de novo. Ao chegar, ative uma Waystone para não repetir a viagem.",
                 ],
                 [make_item_task("intro_compasses", "naturescompass:naturescompass")],
                 deps=["intro_jei_jade"],
@@ -142,10 +140,10 @@ def build_group_01_intro() -> list[dict]:
                 "Waystones · Viagem Rápida Após Explorar",
                 "Conecte vilas, minas e postos avançados já descobertos",
                 [
-                    "Objetivo: fabricar ou encontrar uma Waystone (ou Warp Stone).",
-                    "Por quê: o Project Ascension valoriza viagens com veículos, navios, aviões e foguetes na ida — e oferece Waystones para conveniência depois que você já conquistou o local.",
-                    "Passos: clique com o botão direito em qualquer Waystone encontrada em vilas para ativá-la, ou fabrique sua própria Waystone com uma Warp Stone.",
-                    "Próximo passo: proteja seus itens ao morrer com o Corpse e avance para a Era I!"
+                    "A Waystone transforma um lugar já visitado em destino rápido. A primeira viagem continua sendo sua; a volta fica por conta dela.",
+                    "Clique com o botão direito em cada Waystone que encontrar, inclusive nas vilas. Para fabricar a sua, use uma Warp Stone, obsidiana e tijolos de pedra.",
+                    "A viagem pode cobrar experiência conforme a distância. Coloque uma na base antes de sair e dê nomes fáceis de reconhecer.",
+                    "Próximo passo: saiba como recuperar seus itens depois de uma morte e siga para a Era I.",
                 ],
                 [make_item_task("intro_waystones", "waystones:waystone")],
                 deps=["intro_compasses"],
@@ -156,9 +154,9 @@ def build_group_01_intro() -> list[dict]:
                 "Corpse, Mapa Xaero & Segurança de Base",
                 "Recupere seu inventário com segurança e proteja cofres",
                 [
-                    "Objetivo: conhecer a recuperação de itens após morte e opções de segurança.",
+                    "Conhecer a recuperação de itens após morte e opções de segurança.",
                     "Corpse: ao morrer, seus itens ficam seguros no seu corpo sem desaparecer rapidamente. O mod também registra o histórico de mortes no menu do Corpse e marca o ponto no Xaero's Minimap/World Map (tecla 'M').",
-                    "SecurityCraft: caso queira portas com senha, câmeras ou blocos reforçados na sua base ou parque, pesquise '@securitycraft' no JEI — liberado para construção sem travar eras.",
+                    "SecurityCraft: caso queira portas com senha, câmeras ou blocos reforçados na sua base ou parque, pesquise '@securitycraft' no JEI. O mod é liberado para construção sem travar eras.",
                     "Próximo passo: abra o capítulo 'Glossário Técnico & Performance' ou siga direto para 'Mapa Geral das Dez Eras'!"
                 ],
                 [make_checkmark_task("intro_corpse_security", "Entendi o Corpse, Xaero's Map e SecurityCraft")],
@@ -191,28 +189,26 @@ def build_group_01_intro() -> list[dict]:
             quest(
                 "gloss_su_rpm", 2, 0,
                 "SU & RPM · Força Cinética do Create",
-                "Velocidade (RPM) vs Capacidade de Torque (SU)",
+                "Velocidade e esforço na mesma rede",
                 [
-                    "O que é RPM: rotações por minuto — determina quão RÁPIDO uma máquina do Create opera.",
-                    "O que é SU (Stress Units): é o 'torque' disponível na rede cinética. Cada gerador (Water Wheel, Windmill, Steam Engine) produz uma capacidade de SU; cada máquina consome (impacto × RPM) de SU.",
-                    "Diagnóstico de 'Overstressed': se a rede travar com fumaça, significa que o consumo de SU superou a capacidade dos geradores. Solução: adicione mais geradores (ex.: Large Water Wheels ou Steam Engine) ou reduza o RPM temporariamente usando engrenagens (Small → Large Cogwheel divide o RPM por 2)."
+                    "RPM é a velocidade de rotação: quanto maior, mais rápido a máquina trabalha. SU é o esforço. Geradores oferecem capacidade de SU e máquinas consomem parte dela.",
+                    "O consumo de uma máquina cresce junto com o RPM. Dobrar a velocidade dobra o esforço, mas a capacidade dos geradores continua igual.",
+                    "Quando o consumo passa da capacidade, a rede inteira para e mostra Overstressed. Acrescente geração ou reduza a velocidade: de engrenagem pequena para grande, o RPM cai pela metade.",
                 ],
                 [make_checkmark_task("gloss_su_rpm", "Entendi SU, RPM e Overstressed")],
-                deps=["gloss_fe"],
                 rewards=[make_xp_reward("gloss_su_rpm", 30)],
                 icon="create:stressometer", shape="octagon",
             ),
             quest(
                 "gloss_pressure", 4, 0,
                 "Pressão (Bar) · PneumaticCraft",
-                "Ar comprimido — eficiência e risco de explosão",
+                "Ar comprimido: eficiência e risco de explosão",
                 [
                     "O que é pressão (bar): o PneumaticCraft usa ar comprimido gerado por compressores (Air Compressor) e transportado por Pressure Tubes.",
                     "Regra de ouro: tubos básicos suportam até 5,0 bar; tubos avançados até 20,0 bar. Se a pressão passar do limite sem alívio, o tubo ou compressor explode!",
                     "Segurança obrigatória: sempre instale uma Safety Tube Module ou controle de redstone (Pressure Gauge Tube) para desligar o compressor antes do limite."
                 ],
                 [make_checkmark_task("gloss_pressure", "Entendi pressão (bar) e segurança no PneumaticCraft")],
-                deps=["gloss_su_rpm"],
                 rewards=[make_xp_reward("gloss_pressure", 30)],
                 icon="pneumaticcraft:pressure_gauge", shape="octagon",
             ),
@@ -226,7 +222,6 @@ def build_group_01_intro() -> list[dict]:
                     "RS (Refined Storage): é a alternativa direta sem limite de canais (custa apenas energia FE crescente por bloco). Ambos são aceitos igualmente para avançar na Era V!"
                 ],
                 [make_checkmark_task("gloss_channels", "Entendi canais do AE2 e a alternativa RS")],
-                deps=["gloss_pressure"],
                 rewards=[make_xp_reward("gloss_channels", 30)],
                 icon="ae2:controller", shape="octagon",
             ),
@@ -244,15 +239,14 @@ def build_group_01_intro() -> list[dict]:
             ),
             quest(
                 "gloss_oxygen_diff", 2, 2,
-                "Oxigênio no Mar vs Oxigênio no Espaço",
-                "NÃO confunda Create Deep Seas com Ad Astra!",
+                "Oxigênio no Mar e no Espaço",
+                "Dois equipamentos que não se substituem",
                 [
-                    "Atenção técnica importante: Create Deep Seas (submarinos/oceano) e Ad Astra (foguetes/planetas) têm sistemas de oxigênio e proteção INDEPENDENTES.",
-                    "No mar (Deep Seas): use Oxygene Diffuser, Ballast Tank, Diving Suit e Pressure Goggles do create_submarine.",
-                    "No espaço (Ad Astra): use Space Suit, Oxygen Loader, Oxygen Distributor e combustível do ad_astra. Além disso, submarinos físicos (Sable) não cruzam dimensões — construa veículos ou bases localmente em cada planeta!"
+                    "Deep Seas e Ad Astra têm sistemas de ar separados. Um traje espacial não protege da pressão do mar, e o ar do submarino não enche uma cabine na Lua.",
+                    "No mar, use Electrolyzer, Oxygene Diffuser e o traje de mergulho. A pressão cresce com a profundidade e também castiga o casco.",
+                    "No espaço, use Space Suit com oxigênio, Oxygen Loader e Oxygen Distributor. Planeje também o combustível da volta e monte veículos no próprio planeta.",
                 ],
                 [make_checkmark_task("gloss_oxygen_diff", "Entendi a diferença entre Deep Seas e Ad Astra")],
-                deps=["gloss_unification"],
                 rewards=[make_xp_reward("gloss_oxygen_diff", 30)],
                 icon="ad_astra:space_helmet", shape="octagon",
             ),
@@ -266,7 +260,6 @@ def build_group_01_intro() -> list[dict]:
                     "Recomendação para 16 GB RAM: aloque 8 GB de heap no launcher, 8 chunks de renderização normal, 5 de simulação e, no perfil visual, comece com 64 chunks de LOD em qualidade baixa (sem shaders)."
                 ],
                 [make_checkmark_task("gloss_perf_lod", "Li as recomendações de performance e LOD")],
-                deps=["gloss_oxygen_diff"],
                 rewards=[make_xp_reward("gloss_perf_lod", 30)],
                 icon="minecraft:ender_eye", shape="octagon",
             ),
@@ -280,7 +273,6 @@ def build_group_01_intro() -> list[dict]:
                     "A mesa aceita materiais básicos e combustíveis com valor explícito. Confira a dica do item antes de montar uma linha. Metais espaciais, componentes de era e equipamentos finais dependem da sua fábrica."
                 ],
                 [make_checkmark_task("gloss_eras_emc", "Entendi o sistema de Eras e a política de EMC")],
-                deps=["gloss_perf_lod"],
                 rewards=[make_xp_reward("gloss_eras_emc", 50), make_table_reward("gloss_eras_emc", "suprimentos_basicos", "random")],
                 icon="projecte:philosophers_stone", shape="octagon",
             ),
@@ -295,19 +287,18 @@ def build_group_02_eras() -> list[dict]:
     era_mvp = {
         "filename": "era_progression_mvp",
         "title": "Mapa Geral das Dez Eras",
-        "subtitle": "Linha principal — todos os marcos, rotas OR e desbloqueios da equipe",
+        "subtitle": "Linha principal: todos os marcos, rotas OR e desbloqueios da equipe",
         "icon": "ascension:ascension_core",
         "quests": [
             # --- ERA I ---
             quest(
                 "era_1", 0.0, 0.0,
-                "Era I — Pedra: Primeiras Ferramentas",
-                "Começo rápido sem grind primitivo",
+                "Era I · Pedra",
+                "A primeira picareta de ferro",
                 [
-                    "Objetivo: obter sua primeira Picareta de Ferro (Iron Pickaxe).",
-                    "Por quê: marca a saída da sobrevivência primitiva e libera a metalurgia avançada da Era II. Decoração, mochilas (Sophisticated Backpacks), FTB Ultimine e exploração básica ficam liberados desde o início.",
-                    "Dica: use FTB Ultimine em veios de ferro e organize sua equipe no FTB Teams antes de concluir o marco.",
-                    "Recompensa de equipe: desbloqueia a Era II (estágio ascension:era_2) para todos os membros da equipe. Próximo passo: abra o capítulo 'Eras I–II · Da Pedra à Metalurgia'."
+                    "O ferro encerra a sobrevivência básica e abre a metalurgia. É o único marco que não pede máquina nenhuma.",
+                    "Segure a tecla do FTB Ultimine para minerar o veio inteiro. Crie sua equipe no FTB Teams antes de concluir: o avanço de era vale para todos.",
+                    "Mochila, exploração e decoração já estão liberadas. As eras só seguram algumas máquinas e equipamentos fortes.",
                 ],
                 [make_item_task("era_1", "minecraft:iron_pickaxe")],
                 rewards=[
@@ -320,12 +311,12 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA II + 2 Alternative Routes ---
             quest(
                 "era_2_route_create", 2.0, -1.75,
-                "Rota A (Era II): Metalurgia Create",
-                "Caminho cinético (Andesite Alloy e Brass Casing)",
+                "Rota Create · Latão",
+                "Rotação, calor e uma liga",
                 [
-                    "Objetivo: fabricar um Revestimento de Latão (Create Brass Casing).",
-                    "Como fazer: monte força cinética com Water Wheel, use Mechanical Mixer + Blaze Burner (alimentado no Nether ou com Blaze Cake) para fundir Cobre + Zinco em Brass Ingot e aplique sobre troncos descascados.",
-                    "Dica JEI: pesquise 'ascension:mechanical_assembly' para conferir a receita da Rota A (Create). Tutorial completo no capítulo 'Create · Energia Cinética'."
+                    "O latão é cobre com zinco, misturado no Mechanical Mixer sobre um Blaze Burner aceso. Aplique o lingote em um tronco descascado para criar o Brass Casing.",
+                    "O Blaze Burner vem de um blaze capturado no Nether com o queimador vazio. Uma roda d'água grande já move prensa e misturador.",
+                    "Se o misturador não gira, confira o RPM: ele precisa de rotação rápida. Um par de engrenagens grande e pequena dobra a velocidade.",
                 ],
                 [make_item_task("era_2_a", "create:brass_casing")],
                 deps=["era_1"],
@@ -334,12 +325,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_2_route_industrial", 2.0, 1.75,
-                "Rota B (Era II): Metalurgia Industrial",
-                "Caminho IE/MI (Aço, Bronze e Iron Mechanical Component)",
+                "Rota Industrial · Aço",
+                "Fornos e chapas, sem rotação",
                 [
-                    "Objetivo: fabricar um Componente Mecânico de Ferro (Immersive Engineering Iron Mechanical Component).",
-                    "Por quê: permite avançar à Era III por engenharia pesada (Immersive Engineering / Modern Industrialization) sem exigir o Create.",
-                    "Dica JEI: pesquise 'immersiveengineering:component_iron' e 'ascension:mechanical_assembly' para ver a receita da Rota B."
+                    "Esta rota chega à mesma era pelo Immersive Engineering, com apoio do Modern Industrialization. Não precisa do Create.",
+                    "O Coke Oven transforma carvão em coque, e o Crude Blast Furnace usa coque para fazer aço. O martelo do engenheiro bate as chapas do componente.",
+                    "Monte dois fornos de coque desde o começo. Cada aço demora, e eles também dão creosoto para tratar madeira.",
                 ],
                 [make_item_task("era_2_b", "immersiveengineering:component_iron")],
                 deps=["era_1"],
@@ -348,12 +339,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_2", 3.5, 0.0,
-                "Era II — Metais: Conjunto Mecânico",
-                "Marco mecânico (aceita Rota A ou Rota B)",
+                "Era II · Metais",
+                "Conjunto Mecânico, por uma das duas rotas",
                 [
-                    "Objetivo: fabricar 1 Conjunto Mecânico (ascension:mechanical_assembly).",
-                    "Rotas alternativas: escolha a Rota A (Create: Brass Casing + Andesite Alloy + Brass Ingot) OU a Rota B (Industrial: Steel + Bronze + Iron Gear + IE Component Iron).",
-                    "Recompensa de equipe: desbloqueia a Era III (ascension:era_3) — abrindo geração elétrica, veículos e máquinas mecânicas avançadas."
+                    "O Conjunto Mecânico prova que você já transforma metal em peça. Basta uma rota.",
+                    "Pelo Create: Brass Casing, liga de andesito e latão. Pela indústria: aço, bronze, engrenagem de ferro e o componente mecânico do Immersive Engineering.",
+                    "A equipe inteira passa para a Era III, com geração elétrica e veículos.",
                 ],
                 [make_item_task("era_2", "ascension:mechanical_assembly")],
                 deps=["era_1"],
@@ -367,12 +358,12 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA III + 2 Alternative Routes ---
             quest(
                 "era_3_route_create", 5.5, -1.75,
-                "Rota A (Era III): Alternador Create",
-                "Converta rotação cinética (SU) em energia elétrica (FE)",
+                "Rota Create · Alternador",
+                "Da rotação à eletricidade",
                 [
-                    "Objetivo: fabricar um Alternador (createaddition:alternator).",
-                    "Como funciona: acople o Alternador a um eixo giratório (Water Wheel, Windmill ou Steam Engine) para produzir FE continuamente e alimentar máquinas elétricas da Era IV.",
-                    "Dica JEI: pesquise 'createaddition:alternator' e use Copper Spool + Rolling Mill para os fios."
+                    "O Alternator transforma rotação em energia elétrica. Ligue o eixo nele e um cabo na saída.",
+                    "Ele gasta muito stress. Meça a rede com um Stressometer antes de ligar: se passar do limite, tudo para junto.",
+                    "Os carretéis de cobre saem do Rolling Mill, que também faz fio para outras máquinas.",
                 ],
                 [make_item_task("era_3_a", "createaddition:alternator")],
                 deps=["era_2"],
@@ -381,12 +372,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_3_route_ie", 5.5, 1.75,
-                "Rota B (Era III): Dínamo Industrial",
-                "Geração elétrica via Immersive Engineering / Powah",
+                "Rota Industrial · Dínamo",
+                "Água ou vento em energia",
                 [
-                    "Objetivo: fabricar um Dínamo Cinético (immersiveengineering:dynamo).",
-                    "Como funciona: conecte uma roda d'água ou moinho de vento do Immersive Engineering ao Dynamo para gerar FE de forma limpa e constante.",
-                    "Dica JEI: pesquise 'immersiveengineering:dynamo' e 'powah:dielectric_casing'."
+                    "O dínamo do Immersive Engineering fica atrás de uma roda d'água ou de um moinho do mesmo mod.",
+                    "Três rodas podem compartilhar o eixo. Para o moinho, altura e espaço aberto contam mais que quantidade.",
+                    "Leve a energia por fio e conector. Fio de baixa tensão queima se receber demais, então separe as linhas.",
                 ],
                 [make_item_task("era_3_b", "immersiveengineering:dynamo")],
                 deps=["era_2"],
@@ -395,12 +386,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_3", 7.0, 0.0,
-                "Era III — Mecânica: Núcleo Elétrico",
-                "Marco elétrico — abre FE industrial e Alquimia inicial",
+                "Era III · Mecânica",
+                "Núcleo Elétrico",
                 [
-                    "Objetivo: fabricar 1 Núcleo Elétrico (ascension:electrical_core).",
-                    "Rotas alternativas: Rota A (Create Crafts & Additions: Alternator + Copper Spool + Electron Tube) OU Rota B (Immersive Engineering/Powah: Dynamo + LV Coil + Dielectric Casing).",
-                    "Recompensa de equipe: desbloqueia a Era IV (ascension:era_4), incluindo a Pedra Filosofal (Philosopher's Stone) do ProjectE e as linhas elétricas do Mekanism, MI, Oritech e Ender IO."
+                    "O Núcleo Elétrico junta uma fonte de energia, bobina e isolamento.",
+                    "Pelo Create: alternador, carretel de cobre e Electron Tube. Pela indústria: dínamo, bobina de baixa tensão e a carcaça dielétrica do Powah.",
+                    "A Era IV abre as linhas elétricas de Mekanism, Modern Industrialization, Oritech e Ender IO, além da Pedra Filosofal do ProjectE.",
                 ],
                 [make_item_task("era_3", "ascension:electrical_core")],
                 deps=["era_2"],
@@ -414,12 +405,12 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA IV + 2 Routes (+3rd route in recipe) ---
             quest(
                 "era_4_route_mekanism", 9.0, -1.75,
-                "Rota A (Era IV): Circuito Avançado Mekanism",
-                "Processamento de minérios e ligas no Metallurgic Infuser",
+                "Rota Mekanism · Circuito Avançado",
+                "Ligas no Metallurgic Infuser",
                 [
-                    "Objetivo: fabricar um Circuito de Controle Avançado (mekanism:advanced_control_circuit).",
-                    "Como fazer: infunda ferro com redstone no Metallurgic Infuser para criar Infused Alloy, faça o Basic Control Circuit com ósmio e combine-os para o Advanced Control Circuit.",
-                    "Tutorial completo no capítulo 'Mekanism · Do Básico à Fissão'."
+                    "O Metallurgic Infuser mistura um metal com uma substância. Ferro com redstone vira Infused Alloy; ósmio com redstone vira o circuito básico.",
+                    "Junte dois Infused Alloys ao circuito básico para obter o avançado.",
+                    "Ponha um Energy Cube entre o gerador e a máquina. Ele segura o pico e mostra se falta energia.",
                 ],
                 [make_item_task("era_4_a", "mekanism:advanced_control_circuit")],
                 deps=["era_3"],
@@ -428,26 +419,32 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_4_route_alt", 9.0, 1.75,
-                "Rota B/C (Era IV): Oritech / Ender IO / MI",
-                "Rotas industriais alternativas ao Mekanism",
+                "Rotas B e C (Era IV): MI ou Oritech com Ender IO",
+                "Escolha uma; a missão aceita qualquer uma das duas",
                 [
-                    "Objetivo: fabricar uma Unidade de Processamento (oritech:processing_unit) — ou siga pelo Electronic Circuit do Modern Industrialization.",
-                    "Por quê: a Era IV oferece TRÊS rotas completas no JEI para o Processador Digital (Mekanism, Modern Industrialization ou Oritech + Ender IO).",
-                    "Dica extra: chips de telemetria (ascension:ancient_telemetry_chip) encontrados em ruínas oferecem uma receita bônus de atalho para 2x Processador Digital!"
+                    "O Processador Digital tem duas rotas além do Mekanism. Você só precisa de uma delas.",
+                    "Modern Industrialization: reúna Electronic Circuits, Advanced Machine Hull e chapas de aço. Oritech com Ender IO: reúna Processing Units, Biosteel e Double-Layer Capacitors.",
+                    "Quando tiver a peça da sua rota, marque a confirmação. As três linhas de item abaixo são opcionais e servem para acompanhar; nenhuma delas é exigida.",
+                    "Exploradores têm um atalho: Ancient Telemetry Chips de ruínas entram em uma receita que rende dois processadores.",
                 ],
-                [make_item_task("era_4_b", "oritech:processing_unit")],
+                [
+                    make_checkmark_task("era_4_b", "[Confirmação manual] Tenho a peça principal da rota que escolhi"),
+                    {**make_item_task("era_4_b_oritech", "oritech:processing_unit"), "optional": True},
+                    {**make_item_task("era_4_b_enderio", "enderio:double_layer_capacitor"), "optional": True},
+                    {**make_item_task("era_4_b_mi", "modern_industrialization:electronic_circuit"), "optional": True},
+                ],
                 deps=["era_3"],
                 rewards=[make_xp_reward("era_4_b", 125)],
                 shape="rsquare", optional=True,
             ),
             quest(
                 "era_4", 10.5, 0.0,
-                "Era IV — Elétrica: Processador Digital",
-                "Marco digital — abre AE2, Refined Storage e Transmutação",
+                "Era IV · Elétrica",
+                "Processador Digital",
                 [
-                    "Objetivo: fabricar 1 Processador Digital (ascension:digital_processor).",
-                    "Rotas alternativas: Rota A (Mekanism), Rota B (Modern Industrialization) OU Rota C (Oritech + Ender IO) — além do atalho opcional de exploração com Ancient Telemetry Chip.",
-                    "Recompensa de equipe: desbloqueia a Era V (ascension:era_5), incluindo a Mesa de Transmutação (Transmutation Table) do ProjectE e automação digital completa."
+                    "Este é o marco com mais caminhos: Mekanism, Modern Industrialization, ou Oritech com Ender IO.",
+                    "Quem explora tem atalho. Um chip de telemetria achado em ruína, com um Núcleo Elétrico e aço, rende dois processadores.",
+                    "A Era V abre os controladores de rede e a Mesa de Transmutação. Faça alguns processadores a mais, porque eles voltam nas próximas receitas.",
                 ],
                 [make_item_task("era_4", "ascension:digital_processor")],
                 deps=["era_3"],
@@ -461,12 +458,12 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA V + 2 Alternative Routes ---
             quest(
                 "era_5_route_ae2", 12.5, -1.75,
-                "Rota A (Era V): Controlador ME (AE2)",
-                "Armazenamento digital com canais e autocrafting avançado",
+                "Rota AE2 · Controlador ME",
+                "De 8 para 32 canais",
                 [
-                    "Objetivo: fabricar um ME Controller (ae2:controller).",
-                    "Por quê: expande sua rede AE2 de 8 canais (ad-hoc) para 32 canais por face, permitindo escalar drives, buses e Pattern Providers sem limite.",
-                    "Tutorial passo a passo no capítulo 'Redes Digitais · AE2 & RS'."
+                    "Sem controlador, a rede do AE2 aguenta 8 aparelhos. Com ele, cada face entrega 32 canais por cabo denso.",
+                    "Cada barramento, terminal e provedor usa um canal. Se um aparelho apaga, conte os canais do cabo antes de mexer na energia.",
+                    "Use um controlador só por rede. Dois conjuntos separados na mesma rede desligam tudo.",
                 ],
                 [make_item_task("era_5_a", "ae2:controller")],
                 deps=["era_4"],
@@ -475,11 +472,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_5_route_rs", 12.5, 1.75,
-                "Rota B (Era V): Controlador Refined Storage",
-                "Rede digital direta sem gerenciamento de canais",
+                "Rota Refined Storage · Controlador",
+                "Uma rede sem contar canais",
                 [
-                    "Objetivo: fabricar um Controller do Refined Storage (refinedstorage:controller).",
-                    "Por quê: oferece armazenamento centralizado, Crafting Grid e autocrafting simples sem precisar planejar canais. Totalmente aceito para avançar à Era VI!"
+                    "O Refined Storage liga tudo por cabo simples: controlador, discos e grade. O limite é a energia, não os canais.",
+                    "Cada aparelho aumenta o consumo. Veja o total no controlador e deixe uma bateria antes dele.",
+                    "As duas redes servem para a Era VI. Escolha pela forma de jogar e não pela potência.",
                 ],
                 [make_item_task("era_5_b", "refinedstorage:controller")],
                 deps=["era_4"],
@@ -488,12 +486,13 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_5", 14.0, 0.0,
-                "Era V — Digital: Controlador Industrial",
-                "Marco de automação — abre energia nuclear e engenharia aeroespacial",
+                "Era V · Digital",
+                "O Controlador Industrial abre energia nuclear e engenharia aeroespacial",
                 [
-                    "Objetivo: fabricar 1 Controlador Industrial (ascension:industrial_controller).",
-                    "Rotas alternativas: Rota A (AE2 Controller + Engineering Processor + Fluix) OU Rota B (Refined Storage Controller + Advanced Processor + Quartz Enriched Iron).",
-                    "Recompensa de equipe: desbloqueia a Era VI (ascension:era_6), incluindo a NASA Workbench e o primeiro Foguete Tier 1!"
+                    "O marco da Era V é o Controlador Industrial. Ele prova que sua base já sabe guardar e fabricar por rede.",
+                    "Rota A: ME Controller, Engineering Processors, cristais de Fluix e dois Processadores Digitais. Rota B: Controller do Refined Storage, Advanced Processors, Quartz Enriched Iron e dois Processadores Digitais.",
+                    "Concluir o marco abre a Era VI para a equipe. A NASA Workbench e o foguete Tier 1 pertencem a ela, mas a bancada ainda pede o Controlador Aeroespacial, que é o próximo marco.",
+                    "Também entram na Era VI os motores físicos Steel Engine, Rocket Thruster, Booster e RCS.",
                 ],
                 [make_item_task("era_5", "ascension:industrial_controller")],
                 deps=["era_4"],
@@ -507,11 +506,12 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA VI + 2 Alternative Routes ---
             quest(
                 "era_6_route_mekanism", 16.0, -1.75,
-                "Rota A (Era VI): Reator de Fissão Mekanism",
-                "Energia nuclear de alta densidade (100% terrestre)",
+                "Rota A (Era VI): Revestimento do Reator de Fissão",
+                "Fabrique a peça agora; operar o reator fica para depois",
                 [
-                    "Objetivo: fabricar Revestimento de Reator de Fissão (mekanismgenerators:fission_reactor_casing).",
-                    "Importante: você pode construir o primeiro foguete ANTES de ligar um megareator de fissão completo. O revestimento + Elite Control Circuit já habilitam o Controlador Aeroespacial pela Rota A."
+                    "Esta rota pede apenas o Revestimento do Reator de Fissão. Não é preciso ligar um reator para avançar.",
+                    "Na receita do Controlador Aeroespacial, os revestimentos entram com um Elite Control Circuit, Controladores Industriais e chapas de aço.",
+                    "Operar o reator é outro assunto, com resfriamento, resíduo e desligamento de emergência (SCRAM). As missões do capítulo Mekanism · Fissão Segura tratam disso passo a passo.",
                 ],
                 [make_item_task("era_6_a", "mekanismgenerators:fission_reactor_casing")],
                 deps=["era_5"],
@@ -520,11 +520,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_6_route_reactors", 16.0, 1.75,
-                "Rota B (Era VI): Extreme Reactors / Powah / PneumaticCraft",
-                "Alternativa sem risco de radiação do Mekanism",
+                "Rota Reatores · Extreme Reactors",
+                "Nuclear sem vazamento",
                 [
-                    "Objetivo: fabricar o Controlador Básico do Extreme Reactors (bigreactors:basic_reactorcontroller).",
-                    "Por quê: combinado com Powah Niotic Crystal e PneumaticCraft PCB, oferece uma rota 100% segura e livre de vazamento radioativo para o Controlador Aeroespacial."
+                    "O reator do Extreme Reactors esquenta e gasta combustível, mas não espalha radiação. É a rota mais calma para a Era VI.",
+                    "O controlador fica na parede de uma caixa fechada, com barras de combustível e hastes de controle no topo. Um 3×3×3 já funciona.",
+                    "O marco também pede cristal niótico do Powah e placa de circuito do PneumaticCraft. Comece por eles enquanto o reator é construído.",
                 ],
                 [make_item_task("era_6_b", "bigreactors:basic_reactorcontroller")],
                 deps=["era_5"],
@@ -533,12 +534,13 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "era_6", 17.5, 0.0,
-                "Era VI — Nuclear: Controlador Aeroespacial",
-                "Marco pré-espacial (100% terrestre — abre a NASA Workbench)",
+                "Era VI · Nuclear",
+                "O Controlador Aeroespacial abre a NASA Workbench, ainda na Terra",
                 [
-                    "Objetivo: fabricar 1 Controlador Aeroespacial (ascension:aerospace_controller).",
-                    "Garantia anti-softlock: 100% dos ingredientes desta receita são obtidos na Terra. Este componente é usado para fabricar a NASA Workbench (ad_astra:nasa_workbench) e iniciar seu programa espacial.",
-                    "Recompensa de equipe: desbloqueia a Era VII (ascension:era_7) — Lua, Marte, Dark Matter e foguetes Tiers 2–4."
+                    "O marco da Era VI é o Controlador Aeroespacial. Todos os ingredientes existem na Terra, então não há como ficar preso esperando uma peça de outro planeta.",
+                    "Use a rota do Mekanism ou a de Extreme Reactors, Powah e PneumaticCraft. As duas também pedem Controladores Industriais e chapas de aço.",
+                    "Um controlador vai para a NASA Workbench, onde os foguetes são montados. Outro será usado no Farol Orbital, então planeje fabricar dois.",
+                    "O marco abre a Era VII para a equipe: foguetes Tier 2 a 4, Dark Matter e o Vector Thruster para naves físicas.",
                 ],
                 [make_item_task("era_6", "ascension:aerospace_controller")],
                 deps=["era_5"],
@@ -552,16 +554,16 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA VII ---
             quest(
                 "era_7", 20.5, 0.0,
-                "Era VII — Espacial: Farol Orbital",
+                "Era VII · Espacial",
                 "Pise na Lua e traga amostras espaciais à base",
                 [
-                    "Objetivo: viajar à Lua (ad_astra:moon) com um Foguete Tier 1 e fabricar o Farol Orbital (ascension:orbital_beacon).",
-                    "Rotas alternativas: Rota Lunar (Desh + ascension:lunar_sample + Powah Spirited Crystal) OU Rota Marciana (Ostrum + ascension:martian_sample + Mekanism Atomic Alloy).",
-                    "Automação pós-descoberta: depois de conquistar uma Amostra Lunar ou Marciana (craftável no planeta ou encontrada em baús de estruturas), você pode automatizar Desh e Ostrum na sua base sem consumir a amostra!",
-                    "Recompensa de equipe: desbloqueia a Era VIII (ascension:era_8) — Sistema Solar exterior (foguetes T5–T7), Red Matter e Draconic Wyvern."
+                    "Viaje à Lua com um foguete Tier 1 e fabrique o Farol Orbital. A receita rende dois faróis.",
+                    "Rota lunar: Desh, Amostras Lunares e Powah Spirited Crystals. Rota marciana: Ostrum, Amostras Marcianas e Atomic Alloy. As duas usam um Controlador Aeroespacial.",
+                    "Com uma amostra em casa, Desh e Ostrum passam a ter receita na base, e a amostra volta para a grade. Leve combustível de sobra para o retorno.",
+                    "O marco abre a Era VIII: foguetes Tier 5 a 7, Red Matter, equipamentos Wyvern e o Warp Drive do CosmoWarp. Guarde o segundo farol para o fim da campanha.",
                 ],
                 [
-                    make_dimension_task("era_7_moon", "ad_astra:moon", "Visitar a Lua (ad_astra:moon)"),
+                    make_dimension_task("era_7_moon", "ad_astra:moon", "Visitar a Lua"),
                     make_item_task("era_7", "ascension:orbital_beacon"),
                 ],
                 deps=["era_6"],
@@ -575,12 +577,13 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA VIII ---
             quest(
                 "era_8", 23.5, 0.0,
-                "Era VIII — Interplanetária: Núcleo Quântico",
+                "Era VIII · Interplanetária",
                 "Calorite + Draconic Wyvern + Computação de Alta Densidade",
                 [
-                    "Objetivo: fabricar 1 Núcleo Quântico (ascension:quantum_core).",
-                    "Rotas alternativas: Rota A (Mekanism Ultimate Control Circuit) OU Rota B (Modern Industrialization Digital Circuit), combinados com Calorite Ingot, Wyvern Core e Orbital Beacon.",
-                    "Recompensa de equipe: desbloqueia a Era IX (ascension:era_9) — Antimatéria, Draconic Awakened/Chaotic e foguetes Tiers 8–10 (Urano, Netuno, Plutão e Éris)."
+                    "Fabrique o Núcleo Quântico. A receita rende dois e junta Calorite, Wyvern Cores, um Farol Orbital e circuitos avançados.",
+                    "Os circuitos podem ser Ultimate Control Circuits, do Mekanism, ou Digital Circuits, do Modern Industrialization. Calorite vem de Vênus ou Mercúrio.",
+                    "O Farol Orbital é consumido. Se você só tem um, faça outro lote antes, porque a Era X também pede um.",
+                    "O marco abre a Era IX: Awakened Cores, foguetes Tier 8 a 10 e o Hyper Drive do CosmoWarp.",
                 ],
                 [make_item_task("era_8", "ascension:quantum_core")],
                 deps=["era_7"],
@@ -593,12 +596,12 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA IX ---
             quest(
                 "era_9", 26.5, 0.0,
-                "Era IX — Cósmica: Matriz Cósmica",
-                "Antimatéria ou Oritech + Draconic Awakened + Red Matter",
+                "Era IX · Cósmica",
+                "Matriz Cósmica",
                 [
-                    "Objetivo: fabricar 1 Matriz Cósmica (ascension:cosmic_matrix).",
-                    "Rotas alternativas: Rota A (Mekanism Pellet of Antimatter) OU Rota B (Oritech Heisenberg Compensator), combinados com Draconic Awakened Core, ProjectE Red Matter e Quantum Core.",
-                    "Recompensa de equipe: desbloqueia a Era X (ascension:era_10) — o estágio final da civilização cósmica e os artefatos de Re:Avaritia."
+                    "A Matriz Cósmica junta quatro frentes: antimatéria ou compensador quântico, Draconic, ProjectE e o Núcleo Quântico da era anterior.",
+                    "Escolha entre o Antimatter Pellet do Mekanism e o Heisenberg Compensator do Oritech. O resto da receita é igual: Awakened Core, Red Matter e Núcleo Quântico.",
+                    "O Awakened Core sai de uma fusão que rende dois. Guarde o segundo.",
                 ],
                 [make_item_task("era_9", "ascension:cosmic_matrix")],
                 deps=["era_8"],
@@ -611,13 +614,13 @@ def build_group_02_eras() -> list[dict]:
             # --- ERA X ---
             quest(
                 "era_10", 29.5, 0.0,
-                "Era X — Ascensão: Núcleo da Ascensão",
-                "Objetivo final atingível — união de indústria, oceanos, espaço e cosmos",
+                "Era X · Ascensão",
+                "O Núcleo da Ascensão",
                 [
-                    "Objetivo: fabricar o Núcleo da Ascensão (ascension:ascension_core).",
-                    "Reserve 2 Ligas de Pressão, a Matriz Cósmica e o segundo Farol Orbital. Complete com 1 Chaotic Core e 2 Awakened Draconium Ingots ou com 1 Infinity Catalyst e 2 Neutron Ingots.",
-                    "Guarde o Núcleo. Ele retorna à grade quando você fabrica o lote de 8 Infinity Ingots. Use-o na bancada manual para conferir a devolução antes de automatizar.",
-                    "Parabéns! Sua equipe completou a jornada da Era da Pedra à Civilização Cósmica."
+                    "Indústria, oceano e espaço terminam aqui. Separe duas Ligas de Pressão, a Matriz Cósmica e um Farol Orbital.",
+                    "Complete por um de dois caminhos: Chaotic Core com dois Awakened Draconium, ou Infinity Catalyst com dois lingotes de nêutron.",
+                    "O Núcleo não se perde: ele volta para a grade quando você faz um lote de oito Infinity Ingots. Teste na bancada antes de automatizar.",
+                    "Chegar aqui não encerra o mundo. Restam megaprojetos, planetas e uma história para terminar.",
                 ],
                 [make_item_task("era_10", "ascension:ascension_core")],
                 deps=["era_9"],
@@ -646,21 +649,22 @@ def build_group_02_eras() -> list[dict]:
                 "Primeiro Acampamento e Carvão",
                 "Base segura, cama e iluminação básica",
                 [
-                    "Objetivo: montar sua primeira bancada, fornalha e cama.",
-                    "Dica: o Overworld usa Regions Unexplored (78 biomas). Assim que escolher um vale ou litoral agradável, faça claim dos chunks iniciais no FTB Chunks.",
-                    "Próximo passo: mine ferro com FTB Ultimine e conclua o marco da Era I ao lado."
+                    "Bancada, fornalha, cama e luz: com isso você passa a primeira noite e começa a fundir ferro.",
+                    "Escolha um lugar com água corrente, pedra e espaço para crescer. A água move as primeiras rodas do Create, e o espaço evita mudar a fábrica depois.",
+                    "Reivindique os chunks da base no FTB Chunks antes de sair para longe. Coloque a cama perto da saída da mina.",
+                    "Próximo passo: minere ferro com o FTB Ultimine e faça a picareta que encerra a Era I.",
                 ],
                 [make_item_task("e12_camp", "minecraft:furnace")],
                 rewards=[make_xp_reward("e12_camp", 40), make_item_reward("e12_camp", "minecraft:coal", 12)],
             ),
             quest(
                 "e12_copper_iron", 4, -1.5,
-                "Cobre, Zinco e Liga de Andesito",
-                "Matéria-prima da engenharia Create",
+                "Liga de Andesito",
+                "A base de quase toda peça do Create",
                 [
-                    "Objetivo: reunir Andesite Alloy (create:andesite_alloy) — a base de quase toda engrenagem e máquina inicial do Create.",
-                    "Como fazer: combine pepitas de ferro ou zinco com andesito na bancada (ou depois com 2x mais rendimento no Mechanical Mixer!).",
-                    "Dica JEI: pesquise 'create:andesite_alloy' e aperte U para ver os blocos mecânicos iniciais."
+                    "Andesito com pepita de ferro ou de zinco vira Andesite Alloy na bancada comum. É o ingrediente de eixos, engrenagens e carcaças.",
+                    "Depois do misturador, a mesma quantidade rende o dobro. Faça só o necessário no começo.",
+                    "Zinco aparece perto do cobre, em profundidade média. Guarde: você vai precisar dele para o latão.",
                 ],
                 [make_item_task("e12_copper_iron", "create:andesite_alloy", 8)],
                 deps=["era_1"],
@@ -671,9 +675,10 @@ def build_group_02_eras() -> list[dict]:
                 "Chapas de Ferro e Latão (Create)",
                 "Prensagem e fundição em bacia",
                 [
-                    "Objetivo: obter chapas de ferro (#c:plates/iron ou create:iron_sheet) e Brass Ingot.",
-                    "Por quê: a Mechanical Press dobra o rendimento de chapas e o Mechanical Mixer + Blaze Burner produz Brass Ingot (Cobre + Zinco) para o Brass Casing da Rota A.",
-                    "Dica: se preferir não usar Create agora, siga pela Rota B abaixo (Immersive Engineering / Bronze & Aço)."
+                    "A Rota A precisa de chapas de ferro e de Brass Ingots. As chapas saem da Mechanical Press, uma para cada lingote; o latão sai do Mixer sobre um Blaze Burner aceso.",
+                    "Misture cobre e zinco no Basin aquecido. Depois use um Brass Ingot em tronco descascado para fazer Brass Casing.",
+                    "Se o Mixer não gira, confira o RPM: ele precisa de pelo menos 30. Se gira e não mistura, falta calor.",
+                    "Prefere outra indústria? A rota logo abaixo usa Immersive Engineering, aço e bronze, e chega ao mesmo marco.",
                 ],
                 [make_item_task("e12_plates", "create:brass_ingot", 4)],
                 deps=["e12_copper_iron"],
@@ -681,12 +686,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e12_ie_hammer", 4, 1.5,
-                "Martelo do Engenheiro e Forno de Coque",
-                "Início da Rota B (Immersive Engineering)",
+                "Martelo do Engenheiro",
+                "Ferramenta que constrói máquinas grandes",
                 [
-                    "Objetivo: fabricar o Engineer's Hammer (immersiveengineering:hammer).",
-                    "Por quê: além de montar estruturas multibloco do IE (Coke Oven, Blast Furnace) clicando com o botão direito, o martelo permite bater chapas metálicas manualmente na bancada desde cedo.",
-                    "Dica JEI: pesquise 'immersiveengineering:cokebrick' e 'immersiveengineering:blastbrick' para produzir aço."
+                    "Monte os blocos na forma certa e clique com o martelo: eles viram uma máquina só. É assim que nascem o Coke Oven e o Blast Furnace.",
+                    "Na bancada, ele bate lingotes em chapas. Serve até você ter uma prensa.",
+                    "O Engineer's Manual mostra cada estrutura em 3D, camada por camada. Faça o livro junto com o martelo.",
                 ],
                 [make_item_task("e12_ie_hammer", "immersiveengineering:hammer")],
                 deps=["era_1"],
@@ -694,12 +699,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e12_steel_bronze", 6, 1.5,
-                "Aço e Bronze Unificados",
-                "Ligas metálicas aceitas em toda a indústria",
+                "Aço",
+                "Qualquer mod serve",
                 [
-                    "Objetivo: produzir seus primeiros lingotes de Aço (mekanism:ingot_steel ou equivalente unificado).",
-                    "Como conseguir: pelo Crude Blast Furnace do IE, pelo Metallurgic Infuser (Mekanism), pelo Steam Blast Furnace (MI) ou pelo Blast Furnace do TFMG — o Almost Unified unifica tudo na mesma tag #c:ingots/steel!",
-                    "Próximo passo: fabrique o Conjunto Mecânico (ascension:mechanical_assembly) no marco da Era II à direita."
+                    "Aço de um mod vale nas receitas dos outros. Escolha o caminho mais perto: Crude Blast Furnace do Immersive Engineering, Infuser do Mekanism, forno a vapor do Modern Industrialization ou TFMG.",
+                    "O primeiro lote sai mais barato no Immersive Engineering, que não usa eletricidade.",
+                    "Se o JEI mostrar vários lingotes iguais, use o que a máquina entregar. As receitas aceitam a família inteira.",
                 ],
                 [make_item_task("e12_steel_bronze", "mekanism:ingot_steel", 4)],
                 deps=["e12_ie_hammer"],
@@ -739,10 +744,10 @@ def build_group_02_eras() -> list[dict]:
                 "Ponte Cinética → Elétrica",
                 "Converta torque do Create em FE ou monte geradores FE",
                 [
-                    "Objetivo: preparar sua primeira geração estável de FE para o Núcleo Elétrico.",
-                    "Rota A (Create): construa Rolling Mill + Copper Spool + Alternator (Create Crafts & Additions).",
-                    "Rota B (IE/Powah): monte Kinetic Dynamo com Water Wheels do IE, ou um Furnator/Thermo Generator do Powah.",
-                    "Próximo passo: conclua o Núcleo Elétrico (Era III) para abrir a Era IV."
+                    "O Núcleo Elétrico pede um gerador de verdade na receita. Escolha a rota pelo que sua base já tem.",
+                    "Com Create, faça a Rolling Mill, os fios de cobre e o Alternator. Com Immersive Engineering, ligue um Dynamo a uma roda d'água ou moinho; o Powah entra com a Dielectric Casing.",
+                    "Esta missão confere a Dielectric Casing, peça da rota industrial que também abre os geradores do Powah. Quem segue só com Create pode deixá-la para depois.",
+                    "Antes de seguir, ligue uma máquina e veja se a energia se mantém. Gerador que não acompanha uma máquina não vai sustentar a Era IV.",
                 ],
                 [make_item_task("e34_su_to_fe", "powah:dielectric_casing")],
                 deps=["era_2"],
@@ -750,11 +755,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e34_vehicles_early", 2, 1.5,
-                "Primeiros Veículos e Expedições (Era III)",
-                "Aviões, carros Offroad e barcos antes mesmo do espaço",
+                "Primeiros Veículos e Expedições",
+                "Terra, água e ar antes do espaço",
                 [
-                    "Objetivo: lembrar que a Era III é o momento ideal para montar seu primeiro barco (High Seas), carro (Offroad) ou aeronave leve (Create Aeronautics).",
-                    "Por quê: veículos transformam a busca por biomas, vilas, ilhas e ruínas em uma aventura real. Consulte os capítulos do Grupo 3 (Engenharia Create & Veículos)."
+                    "Com latão e rotação prontos, já dá para sair da base por terra, água ou ar. Cada veículo resolve uma viagem diferente.",
+                    "Barco para arquipélagos, carro para rotas repetidas entre mina e base, dirigível para carregar baús e pousar em qualquer clareira. Comece pelo que combina com o terreno ao redor.",
+                    "Use só motores do Create nesta fase. Propulsores de foguete e motores de aço ficam para a Era VI. Veja os capítulos de Engenharia Create & Veículos.",
                 ],
                 [make_checkmark_task("e34_vehicles_early", "Conheci os capítulos de veículos da Era III")],
                 deps=["era_2"],
@@ -766,11 +772,11 @@ def build_group_02_eras() -> list[dict]:
                 "Três Rotas Elétricas na Era IV",
                 "Mekanism, Modern Industrialization ou Oritech + Ender IO",
                 [
-                    "Objetivo: escolher seu mod industrial principal da Era IV.",
+                    "Escolher seu mod industrial principal da Era IV.",
                     "- Rota A (Mekanism): Metallurgic Infuser + Enrichment Chamber + Advanced Control Circuit.",
                     "- Rota B (Modern Industrialization): máquinas a vapor evoluindo para Electronic Circuit e Advanced Machine Hull.",
                     "- Rota C (Oritech + Ender IO): Foundry/Assembler + Processing Unit + Double-Layer Capacitor.",
-                    "Dica: todas levam ao mesmo Processador Digital (ascension:digital_processor)!"
+                    "Dica: todas levam ao mesmo Processador Digital!"
                 ],
                 [make_checkmark_task("e34_tech_choice", "Escolhi minha rota elétrica para a Era IV")],
                 deps=["era_3"],
@@ -779,12 +785,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e34_philo_stone", 6, 1.5,
-                "Alquimia Desbloqueada: Pedra Filosofal",
-                "Primeiro contato com o ProjectE balanceado",
+                "Pedra Filosofal",
+                "A alquimia começa na Era IV",
                 [
-                    "Objetivo: fabricar a Pedra Filosofal (projecte:philosophers_stone), desbloqueada na Era IV.",
-                    "Receita integrada: combina Redstone, Glowstone, Diamante e 1 Núcleo Elétrico (ascension:electrical_core).",
-                    "Uso prático: transmutação rápida no mundo (tecla 'V'/'C' do ProjectE), bancada portátil e pré-requisito para a Mesa de Transmutação na Era V."
+                    "A receita do pack pede redstone, glowstone, diamante e um Núcleo Elétrico. Ela abre a parte de transmutação do ProjectE.",
+                    "Com a pedra na mão você troca blocos no mundo, como pedra por grama, e usa uma bancada portátil. As teclas estão em Controles, na seção ProjectE.",
+                    "Ela não se gasta. Guarde, porque também entra na Mesa de Transmutação.",
                 ],
                 [make_item_task("e34_philo_stone", "projecte:philosophers_stone")],
                 deps=["era_3"],
@@ -810,7 +816,7 @@ def build_group_02_eras() -> list[dict]:
                 "Chega de Baús: Rede Digital",
                 "Escolha Applied Energistics 2 ou Refined Storage",
                 [
-                    "Objetivo: centralizar seus itens e preparar o autocrafting antes de entrar na Era Nuclear.",
+                    "Centralizar seus itens e preparar o autocrafting antes de entrar na Era Nuclear.",
                     "Por quê: a partir da Era V, receitas combinam ligas, circuitos e fluidos de vários mods. Ter uma rede AE2 ou RS economiza horas de busca em baús.",
                     "Dica: siga o tutorial completo passo a passo no capítulo 'Redes Digitais · AE2 & RS'."
                 ],
@@ -821,12 +827,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e56_transmutation", 2, 1.5,
-                "Mesa de Transmutação (Era V)",
-                "Zero grind de blocos básicos mantendo o valor da engenharia",
+                "Mesa de Transmutação",
+                "Troque excesso por falta",
                 [
-                    "Objetivo: fabricar a Transmutation Table (projecte:transmutation_table).",
-                    "Receita integrada: usa Obsidian, Stone, Philosopher's Stone e 1 Processador Digital.",
-                    "Lembrete: recursos comuns (pedra, tábuas, vidro, metais básicos) têm EMC; marcos de era, metais espaciais, Draconic e Avaritia têm EMC = 0."
+                    "Cada item comum tem um valor chamado EMC. A mesa aprende um item, guarda o valor dele e devolve outro equivalente.",
+                    "A receita usa pedra, obsidiana, a Pedra Filosofal e um Processador Digital.",
+                    "Peças de era, metais espaciais, Draconic e Avaritia têm valor zero de propósito: a mesa poupa mineração, mas não pula a engenharia.",
                 ],
                 [make_item_task("e56_transmutation", "projecte:transmutation_table")],
                 deps=["era_4"],
@@ -838,7 +844,7 @@ def build_group_02_eras() -> list[dict]:
                 "Energia de Alta Densidade (Era VI)",
                 "Fissão Mekanism OU Extreme Reactors + Powah + PneumaticCraft",
                 [
-                    "Objetivo: escolher sua rota energética para fabricar o Controlador Aeroespacial.",
+                    "Escolher sua rota energética para fabricar o Controlador Aeroespacial.",
                     "Rota A (Mekanism): Fission Reactor Casing + Elite Control Circuit + Industrial Controller + chapas de aço.",
                     "Rota B (Alternativa limpa): Extreme Reactors Basic Controller + Powah Niotic Crystal + PneumaticCraft PCB + Industrial Controller + chapas de aço.",
                     "Importante: você NÃO precisa montar um megareator nuclear perigoso antes do primeiro foguete!"
@@ -851,11 +857,12 @@ def build_group_02_eras() -> list[dict]:
             quest(
                 "e56_nasa_workbench", 10, 0.0,
                 "Mesa da NASA (NASA Workbench)",
-                "A porta de entrada do programa espacial — 100% terrestre!",
+                "A porta de entrada do programa espacial, ainda em terra",
                 [
-                    "Objetivo: fabricar a NASA Workbench (ad_astra:nasa_workbench) usando seu Controlador Aeroespacial.",
-                    "Por quê: todos os foguetes do Ad Astra (e Ad Astra: Planets) são montados nesta bancada especial.",
-                    "Próximo passo: abra o capítulo 'Ad Astra · Primeiro Foguete, Lua e Marte' para montar combustível, oxigênio, traje espacial e decolar!"
+                    "A NASA Workbench monta todos os foguetes do Ad Astra e do Ad Astra: Planets. É aqui que o programa espacial começa.",
+                    "A receita usa um Controlador Aeroespacial, chapas de aço, redstone e uma bancada comum. A missão entrega uma Launch Pad de presente.",
+                    "Se a bancada recusa a montagem, compare a posição das peças com o JEI: ela aceita cada item em um espaço fixo.",
+                    "Próximo passo: combustível, traje e oxigênio, no capítulo Ad Astra · Primeiro Foguete, Lua e Marte.",
                 ],
                 [make_item_task("e56_nasa_workbench", "ad_astra:nasa_workbench")],
                 deps=["era_6"],
@@ -878,11 +885,12 @@ def build_group_02_eras() -> list[dict]:
         "quests": [
             quest(
                 "e78_lunar_sample", 2.5, -1.5,
-                "Amostra Lunar e Desh",
-                "Conquiste a Lua e desbloqueie automação na base",
+                "Amostra Lunar",
+                "Traga a Lua para a oficina",
                 [
-                    "Objetivo: coletar Desh na Lua e obter uma Amostra Lunar (ascension:lunar_sample) — seja fabricando com Moon Stone + Desh + Aço ou encontrando em baús de vilas/dungeons lunares.",
-                    "Automação pós-descoberta: com a Amostra Lunar em mãos, pesquise 'ad_astra:desh_ingot' no JEI — a receita 'automate_desh_from_sample' produz 4x Desh usando aço e ouro SEM consumir a amostra!"
+                    "A amostra aparece em baús lunares. Também dá para fazer uma com pedra lunar, desh e aço.",
+                    "Na base, uma receita usa a amostra com aço e ouro para produzir quatro lingotes de desh. A amostra volta para você.",
+                    "Procure por desh no JEI e veja a receita que mostra a amostra. É ela que permite automatizar sem viajar.",
                 ],
                 [make_item_task("e78_lunar_sample", "ascension:lunar_sample")],
                 deps=["era_6"],
@@ -893,7 +901,7 @@ def build_group_02_eras() -> list[dict]:
                 "Amostra Marciana e Ostrum",
                 "Rota alternativa via Marte para o Farol Orbital",
                 [
-                    "Objetivo: explorar Marte (Foguete Tier 2), minerar Ostrum e obter uma Amostra Marciana (ascension:martian_sample) via craft ou baús do Templo de Marte.",
+                    "Explorar Marte (Foguete Tier 2), minerar Ostrum e obter uma Amostra Marciana via craft ou baús do Templo de Marte.",
                     "Automação pós-descoberta: assim como a Amostra Lunar, a Amostra Marciana libera a síntese automatizada de 4x Ostrum na sua base mantendo a amostra intacta."
                 ],
                 [make_item_task("e78_martian_sample", "ascension:martian_sample")],
@@ -903,11 +911,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e78_calorite", 7.5, -1.5,
-                "Calorite · Vênus e Mercúrio",
-                "O metal térmico da Era Interplanetária",
+                "Calorite",
+                "O metal que só Vênus tem",
                 [
-                    "Objetivo: obter Calorite Ingot (ad_astra:calorite_ingot) em Vênus ou Mercúrio (Foguete Tier 3 + Netherite Space Suit contra calor extremo).",
-                    "Dica: o Calorite é essencial para o Núcleo Quântico (Era VIII) e para os foguetes Tier 4+ rumo a Glacio e ao Sistema Solar Exterior."
+                    "O calorite entra no Núcleo Quântico da Era VIII e no foguete Tier 4. Ele nasce no subsolo de Vênus.",
+                    "Vá com o Tier 3 e o traje de netherite. Um abrigo cavado no chão protege da chuva ácida.",
+                    "Quatro lingotes bastam para o marco. O foguete pede bem mais, então encha a carga.",
                 ],
                 [make_item_task("e78_calorite", "ad_astra:calorite_ingot", 4)],
                 deps=["era_7"],
@@ -915,12 +924,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e78_wyvern", 7.5, 1.5,
-                "Despertar do Draconic: Wyvern Core",
-                "Primeiros passos em Fusion Crafting",
+                "Wyvern Core",
+                "A primeira fusão do Draconic",
                 [
-                    "Objetivo: fabricar um Wyvern Core (draconicevolution:wyvern_core).",
-                    "Como fazer: minere Draconium no End (ou em planetas/dimensões compatíveis), monte o Fusion Crafting Core cercado por Crafting Injectors alimentados por FE e siga a receita no JEI.",
-                    "Tutorial detalhado no capítulo 'Endgame · Draconic Evolution & Re:Avaritia'."
+                    "O draconium aparece no End e, em menor quantidade, no fundo do mundo e no Nether. Funda e faça o núcleo básico primeiro.",
+                    "O Wyvern Core é a peça que transforma injetores e equipamentos do Draconic no segundo nível.",
+                    "O capítulo do Draconic mostra a montagem da bancada de fusão com injetores em volta.",
                 ],
                 [make_item_task("e78_wyvern", "draconicevolution:wyvern_core")],
                 deps=["era_7"],
@@ -945,7 +954,7 @@ def build_group_02_eras() -> list[dict]:
                 "Duas Rotas para a Matriz Cósmica",
                 "Antimatéria (Mekanism) OU Heisenberg Compensator (Oritech)",
                 [
-                    "Objetivo: preparar o componente exótico da Era IX escolhendo a linha que você mais gostou.",
+                    "Preparar o componente exótico da Era IX escolhendo a linha que você mais gostou.",
                     "- Rota A (Mekanism): Polonium → SPS (Supercritical Phase Shifter) → Pellet of Antimatter.",
                     "- Rota B (Oritech): Acelerador de Partículas / Atomic Forge → Heisenberg Compensator.",
                     "Escolha só um componente exótico. Combine-o com 1 Quantum Core, 2 Awakened Cores, 2 lingotes de Calorite e 1 Red Matter. Reserve o segundo Quantum Core para a Extreme Crafting Table."
@@ -957,11 +966,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e910_awakened", 2.5, 1.5,
-                "Awakened Core & Red Matter",
-                "Convergência de energia dracônica e alquimia avançada",
+                "Awakened Core e Red Matter",
+                "As duas energias da Matriz",
                 [
-                    "Objetivo: fabricar Awakened Core (draconicevolution:awakened_core) e Red Matter (projecte:red_matter).",
-                    "Na Fusion Crafting, use uma Nether Star como catalisador, 2 Wyvern Cores, 4 Awakened Draconium Ingots e 2 Calorite Ingots. Oito injetores Wyvern ou superiores e 8 milhões de FE produzem os dois núcleos da matriz."
+                    "A fusão usa uma Nether Star no centro, dois Wyvern Cores, quatro Awakened Draconium e dois calorites, com oito injetores do nível Wyvern e 8 milhões de FE. Saem dois núcleos.",
+                    "A Red Matter do ProjectE tem uma receita do pack com Dark Matter, Aeternalis Fuel e ostrum. Ela rende duas por vez.",
+                    "Carregue os injetores antes de começar. Se a energia faltar, a fusão só demora mais.",
                 ],
                 [
                     make_item_task("e910_aw_core", "draconicevolution:awakened_core"),
@@ -972,11 +982,12 @@ def build_group_02_eras() -> list[dict]:
             ),
             quest(
                 "e910_pressure_alloy", 7.5, -1.5,
-                "Liga de Pressão Abissal",
-                "A contribuição dos oceanos para o Núcleo da Ascensão",
+                "Liga de Pressão",
+                "O oceano na receita final",
                 [
-                    "Objetivo: fabricar Liga de Pressão (ascension:pressure_alloy).",
-                    "Como fazer: obtenha um Catalisador Abissal (ascension:abyssal_catalyst) em tesouros oceânicos (Ocean Monuments, Seven Seas, Underwater Village) OU pela receita craftável com Oxygene Diffuser + Heart of the Sea + Nautilus Shell, e combine com chapas de aço, latão e chumbo."
+                    "A liga usa um Catalisador Abissal e chapas de aço, latão e chumbo. O Núcleo da Ascensão pede duas.",
+                    "O catalisador sai de baús do oceano. Sem sorte, fabrique com Oxygene Diffuser, coração do mar e concha de náutilo.",
+                    "Boa hora para visitar a Base de Pesquisa Abissal, que tem a melhor chance.",
                 ],
                 [make_item_task("e910_pressure_alloy", "ascension:pressure_alloy", 2)],
                 deps=["era_9"],
@@ -987,9 +998,9 @@ def build_group_02_eras() -> list[dict]:
                 "Rota Final: Chaotic Core OU Infinity Catalyst",
                 "Dois caminhos atingíveis para o Núcleo da Ascensão",
                 [
-                    "Objetivo: decidir o catalisador final da Era X.",
-                    "Combate — prepare escudo e capacitor para o Chaos Guardian. Use os fragmentos do caos na fusão de nível Draconic indicada pelo JEI. Reserve 2 lingotes despertos para a montagem final.",
-                    "Indústria — use o segundo Quantum Core para construir a mesa extrema. Com 4 Neutron Piles faça dois lotes de 4 lingotes. Use 4 na mesa extrema e reserve 2 para o núcleo. Singularidades são opcionais.",
+                    "Decidir o catalisador final da Era X.",
+                    "Combate: prepare escudo e capacitor para o Chaos Guardian. Use os fragmentos do caos na fusão de nível Draconic indicada pelo JEI. Reserve 2 lingotes despertos para a montagem final.",
+                    "Indústria: use o segundo Quantum Core para construir a mesa extrema. Com 4 Neutron Piles faça dois lotes de 4 lingotes. Use 4 na mesa extrema e reserve 2 para o núcleo. Singularidades são opcionais.",
                     "Combine com Pressure Alloy, Cosmic Matrix e Orbital Beacon para concluir a Era X!"
                 ],
                 [make_checkmark_task("e910_endgame_choice", "Escolhi minha rota final da Era X")],

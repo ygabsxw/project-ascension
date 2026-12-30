@@ -86,6 +86,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Caderno de campo, vala 4"
+                  },
+                  "author": "Rosa Pimenta",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Genesis Corporation\\nGEN-019 · Dia 33, Ano 56\\n\\nO âmbar melhor está na camada clara, junto da argila. Escove antes de lavar. Guarde as peças quebradas para o triturador de fósseis.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Achamos ossos de três animais juntos, sem sinal de luta. Deitados na mesma direção, a cabeça virada para o mar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Outra vala boa: genesis_digsite_lab, em deserto, savana e planície.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "GEN-019"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

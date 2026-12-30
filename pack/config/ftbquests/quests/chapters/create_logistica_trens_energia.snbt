@@ -10,8 +10,9 @@
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar Belt Connector (create:belt_connector), Andesite Funnel (create:andesite_funnel) e Chute (create:chute)."
-				"Como montar: clique com o Belt Connector em dois Shafts paralelos e alinhados (na horizontal ou a 45°). Encaixe Funnels em baús/máquinas para puxar ou empurrar itens na direção da seta (inverta com Wrench)."
+				"Esteiras transportam itens à vista de todos, e funis fazem a ponte com baús e máquinas. É a logística mais barata do Create."
+				"Clique com o Belt Connector em dois Shafts alinhados e dê rotação a um deles. O Andesite Funnel puxa ou empurra conforme o lado; inverta com a Wrench."
+				"Item parado na ponta quer um destino. Para descer, use Chutes; para separar por tipo, espere pelos funis de latão."
 			]
 			id: "1F5987BECE0F5E19"
 			rewards: [
@@ -49,9 +50,9 @@
 		{
 			dependencies: ["1F5987BECE0F5E19"]
 			description: [
-				"Objetivo: experimentar o sistema nativo de logística do Create 6 — Packager (create:packager), Chain Conveyor (create:chain_conveyor) e Package Frogport (create:package_frogport)."
-				"Por quê: em vez de cruzar dezenas de esteiras, o Packager embala itens com endereço e o Frogport despacha e recebe pacotes por correntes suspensas entre salas inteiras da fábrica!"
-				"Dica: segure 'W' sobre o Packager e o Frogport para ver o Ponder animado."
+				"Em vez de uma esteira para cada produto, o Create 6 põe tudo em caixas com endereço. O Packager embala, e o Package Frogport despacha e recebe."
+				"Encoste o Packager em um baú, dê redstone e veja a caixa sair. O Frogport trabalha perto de um Chain Conveyor e entrega no inventário abaixo dele."
+				"Dê nomes curtos e únicos aos destinos. Caixa rodando sem parar na corrente não encontrou ninguém com o endereço escrito nela."
 			]
 			id: "4B96A00DE90B882B"
 			rewards: [
@@ -87,9 +88,9 @@
 		{
 			dependencies: ["4B96A00DE90B882B"]
 			description: [
-				"Objetivo: montar uma ferrovia básica com Train Track (create:track), Train Station (create:track_station) e Train Controls (create:controls)."
-				"Como funciona: coloque a Train Station ao lado do trilho, clique em 'Create New Train', monte bogeys, vagões com baús/tanques e um Train Controls virado para frente, e clique em 'Assemble Train'."
-				"Bônus Steam 'n' Rails: pesquise '@railways' no JEI para trilhos largos/estreitos, acopladores (Track Coupler), chaminés e chapéus de maquinista (Conductor Cap) que automatizam horários!"
+				"Uma ferrovia básica pede trilhos, uma estação e controles. Com isso já dá para dirigir."
+				"Coloque a estação junto do trilho, crie o trem na tela dela e monte bogeys e vagões. Prenda tudo com Super Glue e deixe os controles voltados para a frente."
+				"O trem só desmonta em estação, então planeje uma perto da oficina. Horários, sinais e carga automática estão no capítulo Create · Trens, Ferrovias & Steam 'n' Rails."
 			]
 			id: "49DE58ADD9364E36"
 			rewards: [
@@ -131,9 +132,9 @@
 		{
 			dependencies: ["1F5987BECE0F5E19"]
 			description: [
-				"Objetivo: fabricar o Alternator (createaddition:alternator) e o Electric Motor (createaddition:electric_motor)."
-				"Uso duplo: o Alternator transforma força cinética (SU) em energia elétrica (FE); o Electric Motor faz o oposto — consome FE da sua rede elétrica para girar linhas do Create exatamente no RPM que você ajustar!"
-				"Dica: use Modular Accumulator e Connectors para distribuir energia por cabos aéreos."
+				"O Alternator transforma rotação em FE. O Electric Motor faz a volta: gasta FE e gira no RPM escolhido."
+				"O Alternator começa a gerar com 32 RPM e rende mais quanto mais rápido. No motor, ajuste a velocidade no painel de trás e confira o consumo antes de aumentar."
+				"O Alternator também vale como Rota A da Era III. Não ligue um ao outro esperando energia grátis: a conversão perde. Use o motor onde não há água nem vapor, e o Alternator onde sobra rotação."
 			]
 			id: "6698487C0209989A"
 			rewards: [
@@ -169,9 +170,9 @@
 		{
 			dependencies: ["6698487C0209989A"]
 			description: [
-				"Objetivo: iniciar extração/refino de petróleo com Create: Diesel Generators (createdieselgenerators:pumpjack_head / diesel_engine) ou TFMG (tfmg:pumpjack_base / steel_distillation_controller)."
-				"Por quê: oferece motores compactos de alto torque (SU), combustíveis refinados (diesel/gasolina/biodiesel) e concreto industrial para fábricas e pistas de pouso."
-				"Dica JEI: pesquise '@createdieselgenerators' para biodiesel vegetal rápido ou '@tfmg' para refinaria petroquímica completa."
+				"Motores a combustão levam muita força a lugares sem água. O caminho mais curto é o Diesel Engine, abastecido por cano."
+				"Sem petróleo por perto? Biodiesel e etanol saem de plantas e também movem o motor. Com petróleo, Diesel Generators resolve o refino simples e TFMG abre a petroquímica pesada."
+				"Um sinal de redstone desliga o motor. O capítulo de petróleo explica como achar o chunk certo, montar o Pumpjack e destilar."
 			]
 			id: "418514CA80445209"
 			optional: true
@@ -203,9 +204,9 @@
 		{
 			dependencies: ["49DE58ADD9364E36"]
 			description: [
-				"Objetivo: conhecer o Create Jetpack (create_jetpack:jetpack) e o Create Power Loader (create_power_loader:andesite_chunk_loader)."
-				"Jetpack: usa ar pressurizado (carregado em Backtank no Create) — ótimo para construir fábricas altas e hangares!"
-				"Power Loader: um carregador de chunk que exige rotação constante (SU) para manter uma área ativa (lembre-se de moderar o número de chunk loaders em servidores)."
+				"O jetpack do Create voa com ar comprimido, abastecido em rotação como um Backtank. É ótimo para erguer fábricas altas."
+				"Pule para subir e agache para descer. G liga ou desliga o motor e H ativa o modo de pairar. Fique de olho no ar antes de sair da borda."
+				"O Power Loader mantém chunks carregados enquanto recebe rotação e avisa por comparador quando está ativo. Use poucos: cada um pesa no servidor."
 			]
 			id: "23C53137CE54A0FF"
 			optional: true

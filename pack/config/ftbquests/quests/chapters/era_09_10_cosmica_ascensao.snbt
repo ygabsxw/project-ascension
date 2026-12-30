@@ -5,7 +5,7 @@
 	group: "29384ABE8DDDA347"
 	icon: { id: "ascension:cosmic_matrix" }
 	id: "51BA5694AC93F9BF"
-	order_index: 5
+	order_index: 6
 	quest_links: [
 		{
 			id: "13FD1A6540462007"
@@ -36,7 +36,7 @@
 		{
 			dependencies: ["364FDEF075F1EFAD"]
 			description: [
-				"Objetivo: preparar o componente exótico da Era IX escolhendo a linha que você mais gostou."
+				"Preparar o componente exótico da Era IX escolhendo a linha que você mais gostou."
 				"- Rota A (Mekanism): Polonium → SPS (Supercritical Phase Shifter) → Pellet of Antimatter."
 				"- Rota B (Oritech): Acelerador de Partículas / Atomic Forge → Heisenberg Compensator."
 				"Escolha só um componente exótico. Combine-o com 1 Quantum Core, 2 Awakened Cores, 2 lingotes de Calorite e 1 Red Matter. Reserve o segundo Quantum Core para a Extreme Crafting Table."
@@ -66,8 +66,9 @@
 		{
 			dependencies: ["364FDEF075F1EFAD"]
 			description: [
-				"Objetivo: fabricar Awakened Core (draconicevolution:awakened_core) e Red Matter (projecte:red_matter)."
-				"Na Fusion Crafting, use uma Nether Star como catalisador, 2 Wyvern Cores, 4 Awakened Draconium Ingots e 2 Calorite Ingots. Oito injetores Wyvern ou superiores e 8 milhões de FE produzem os dois núcleos da matriz."
+				"A fusão usa uma Nether Star no centro, dois Wyvern Cores, quatro Awakened Draconium e dois calorites, com oito injetores do nível Wyvern e 8 milhões de FE. Saem dois núcleos."
+				"A Red Matter do ProjectE tem uma receita do pack com Dark Matter, Aeternalis Fuel e ostrum. Ela rende duas por vez."
+				"Carregue os injetores antes de começar. Se a energia faltar, a fusão só demora mais."
 			]
 			id: "71068992926D801D"
 			rewards: [
@@ -78,7 +79,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Convergência de energia dracônica e alquimia avançada"
+			subtitle: "As duas energias da Matriz"
 			tasks: [
 				{
 					id: "6A31E8282E68AC4F"
@@ -91,15 +92,16 @@
 					type: "item"
 				}
 			]
-			title: "Awakened Core & Red Matter"
+			title: "Awakened Core e Red Matter"
 			x: 2.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["7DA3CA95CF0B3699"]
 			description: [
-				"Objetivo: fabricar Liga de Pressão (ascension:pressure_alloy)."
-				"Como fazer: obtenha um Catalisador Abissal (ascension:abyssal_catalyst) em tesouros oceânicos (Ocean Monuments, Seven Seas, Underwater Village) OU pela receita craftável com Oxygene Diffuser + Heart of the Sea + Nautilus Shell, e combine com chapas de aço, latão e chumbo."
+				"A liga usa um Catalisador Abissal e chapas de aço, latão e chumbo. O Núcleo da Ascensão pede duas."
+				"O catalisador sai de baús do oceano. Sem sorte, fabrique com Oxygene Diffuser, coração do mar e concha de náutilo."
+				"Boa hora para visitar a Base de Pesquisa Abissal, que tem a melhor chance."
 			]
 			id: "5FCA7B663CB92370"
 			rewards: [
@@ -110,7 +112,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "A contribuição dos oceanos para o Núcleo da Ascensão"
+			subtitle: "O oceano na receita final"
 			tasks: [
 				{
 					id: "6393A5529922EDB3"
@@ -119,16 +121,16 @@
 					type: "item"
 				}
 			]
-			title: "Liga de Pressão Abissal"
+			title: "Liga de Pressão"
 			x: 7.5d
 			y: -1.5d
 		}
 		{
 			dependencies: ["7DA3CA95CF0B3699"]
 			description: [
-				"Objetivo: decidir o catalisador final da Era X."
-				"Combate — prepare escudo e capacitor para o Chaos Guardian. Use os fragmentos do caos na fusão de nível Draconic indicada pelo JEI. Reserve 2 lingotes despertos para a montagem final."
-				"Indústria — use o segundo Quantum Core para construir a mesa extrema. Com 4 Neutron Piles faça dois lotes de 4 lingotes. Use 4 na mesa extrema e reserve 2 para o núcleo. Singularidades são opcionais."
+				"Decidir o catalisador final da Era X."
+				"Combate: prepare escudo e capacitor para o Chaos Guardian. Use os fragmentos do caos na fusão de nível Draconic indicada pelo JEI. Reserve 2 lingotes despertos para a montagem final."
+				"Indústria: use o segundo Quantum Core para construir a mesa extrema. Com 4 Neutron Piles faça dois lotes de 4 lingotes. Use 4 na mesa extrema e reserve 2 para o núcleo. Singularidades são opcionais."
 				"Combine com Pressure Alloy, Cosmic Matrix e Orbital Beacon para concluir a Era X!"
 			]
 			icon: { id: "avaritia:crystal_matrix_ingot" }

@@ -1,6 +1,6 @@
 # Histórico do Project Ascension
 
-## 0.9.0 · 29/12/2026 · Candidata local (Fases 9–17)
+## 0.9.0 · 29/12/2026 · Candidata local (Fases 9–18)
 
 - **Expansão de mods (`226 → 374` no lock):** `core` `369/338/371`, `visual` `372/338/374`, `fallback` `368/337/370`, mais laboratório espacial `cosmonautics` (`21/19/21`).
 - **Fase 9 (Tecnologia):** `+37` mods (Flux Networks, LaserIO, Just Dire Things, Advanced Generators Reforged, Productive Metalworks, Mekanism: More Machine, Applied Mekanistics, Building Gadgets 2, QuarryPlus, Entangled, Tesseract, IF Souls, MFFS, Compact Machines, Modular Machinery Reborn e addons AE2/RS2).
@@ -17,6 +17,22 @@
   - Receitas e tags cross-mod em `04_ascension_phase17_space.js` (`8` receitas `ascension:p17_*`, tags `rocketnautics:rocket_fuel`/`oxidizer`), `+9` exclusões `emc: 0` (`106` exclusões / `42` positivos).
   - `+6` estruturas espaciais naturais (`orbital_relay_satellite`, `orbital_shipyard_berth`, `orbital_fuel_refinery`, `asteroid_mining_rig`, `deep_space_observatory`, `lunar_emergency_bunker` — alocadas em `ad_astra:orbit` / Lua para evitar erro `ILootrBlockEntity` em `ad_astranautics:space`), `+12` tabelas de loot, `+12` schematics espaciais modulares (`49` estruturas / `174` templates / `48` schematics / `204` tabelas de loot), `221` construções no visualizador e `+7` capítulos / `+92` quests PT-BR (`78` capítulos / `702` quests, referência não registrada `rocketnautics:fluid_hose` substituída por `rocketnautics:hose_anchor`).
   - `+10` mods do Lote 3 (`[Let's Do] BloomingNature 1.1.15`, `Biolith 3.0.14` com `side_override_reason` client+server, `Biomes O' Plenty 21.1.0.15`, `Unusual Prehistory 2 2.0.0-beta4`, `Sinew 1.5.0`, `Lithium 0.15.4`, `ImmediatelyFast 1.6.16`, `ServerCore 1.5.19`, e `Iris 1.8.14-beta.1` + `Iris & Oculus Flywheel Compat 2.4.0` exclusivos do perfil `visual`). Ver [docs/phase17-expansion-space.md](docs/phase17-expansion-space.md).
+- **Fase 18 (petroquímica, ciência, narrativa e revisão das quests):**
+  - **Números do livro:** 121 capítulos, 1.336 quests, 2.201 tarefas, 1.192 opcionais e 202 só com confirmação manual (na Fase 17: 78, 702, 1.101, 558 e 152). Todos os IDs antigos foram mantidos.
+  - **Petróleo opcional:** 58 quests, 7 tags que ligam os combustíveis dos mods, 2 rotas alternativas (HDPE e borracha), equipamento recuperável na refinaria e na plataforma e 8 schematics novos (56 no total). Guia: `PETROCHEMISTRY.md`.
+  - **Ciência opcional:** 65 quests, biblioteca com 8 programas Lua no computador do CC: Tweaked e 5 receitas alternativas. Guia: `RESEARCH.md`.
+  - **O legado perdido:** 89 quests, 49 documentos em português, terminal `legado` e final complementar. Placas e estandartes identificam 7 das 8 organizações nas estruturas; o Instituto Aether usa só o símbolo. Guia sem spoilers: `NARRATIVE.md`; história completa: `LORE.md`.
+  - **Quests antigas:** textos revistos um a um, tarefas presas a estruturas de sorte trocadas por alternativas e 422 quests novas de guia para os mods principais.
+  - **Motores e dobra por era** (receitas nativas mantidas; o bloqueio é por estágio, em `eras.json`):
+    - Era VI: `ad_astranautics:steel_engine`, `rocketnautics:rocket_thruster`, `rocketnautics:booster_thruster` e `rocketnautics:rcs_thruster`.
+    - Era VII: `rocketnautics:vector_thruster`.
+    - Era VIII: `cosmowarp:warp_drive` (`cosmowarp:gravity_normalizer` já estava nela).
+    - Era IX: `cosmowarp:hyper_drive`.
+  - **Mundos existentes:** blocos já colocados continuam no lugar. Quem ainda não chegou à era do item deixa de poder fabricar, usar e colocar; ao liberar a era, tudo volta. Uma linha de Mechanical Crafters pode ainda montar o item, mas ele não pode ser colocado antes da era.
+  - **Servidor:** `allow-flight=true` em `server.properties`, para o voo de aeronaves e jetpacks não expulsar jogadores. A whitelist continua ligada (`SERVIDOR.md`).
+  - **Estruturas:** documentos, placas e equipamento novo só aparecem em chunks novos. Arcas já abertas não mudam.
+  - **Falta testar no jogo:** cliente e servidor não foram abertos nesta fase. Lista em `docs/phase18-petroleum-science-legacy.md`.
+
 - **Guia de migração e pendências:** ver [docs/phase15-qa-release.md](docs/phase15-qa-release.md), [docs/phase16-structure-recovery.md](docs/phase16-structure-recovery.md) e [docs/phase17-expansion-space.md](docs/phase17-expansion-space.md).
 
 ## 0.8.0 · 29/12/2026 · Candidata local

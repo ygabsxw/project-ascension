@@ -99,6 +99,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Ordem de desligamento"
+                  },
+                  "author": "Tomás Arruda",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-044 · Dia 192, Ano 61\\n\\nOs reatores param do mais novo para o mais velho. Fusão, conversores, fissão, barragem. Um por dia. O carvão fica por último, porque é honesto.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Esvaziem o combustível e guardem separado da carcaça. Quem quiser religar terá de montar de novo, com calma, lendo o manual.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Voltei ao trabalho por isto. Não por eles terem razão, mas por terem perguntado.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-044"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

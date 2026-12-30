@@ -5,14 +5,14 @@
 	group: "5A31534C146836A1"
 	icon: { id: "create:mechanical_drill" }
 	id: "7A58748925CCE68A"
-	order_index: 15
+	order_index: 6
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Em órbita e na Lua você encontra titânio, desh, ostrum, calorite e cristais de dobra (cosmowarp:moon_crystal_ore)."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Cada planeta tem um metal que não existe nos outros. Quem automatiza a coleta viaja menos."
+				"O titânio já existe na Terra, da camada -64 à 160. Desh é da Lua, ostrum é de Marte e calorite é de Vênus."
+				"Leve a matéria-prima para casa no começo. Processar fora só compensa quando a base já tem energia e ar garantidos."
 			]
 			icon: { id: "rocketnautics:raw_titanium" }
 			id: "5EA1A198E8F0FD12"
@@ -36,14 +36,14 @@
 			]
 			title: "Por que industrializar o espaço?"
 			x: 0.0d
-			y: 0.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["5EA1A198E8F0FD12"]
 			description: [
-				"Minere moon_crystal_ore na Lua ou em complexos de asteroides para sintetizar warp_crystal."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Moon Crystal guarda pontos de dobra. Ele vem de um minério próprio, dentro da rocha lunar."
+				"O minério nasce dentro da rocha lunar do Cosmonautics, nas 32 camadas mais fundas. A Lua do Ad Astra é outra dimensão e não tem esse cristal. Lixe o cristal bruto com Sand Paper para obter o refinado."
+				"Não chegou à segunda Lua? O complexo de mineração de asteroide também guarda esse minério. O Memory Card não usa cristal e pode ser feito antes."
 			]
 			icon: { id: "cosmowarp:moon_crystal" }
 			id: "59D7E6120A2BC7AD"
@@ -65,15 +65,15 @@
 				}
 			]
 			title: "Cristais Lunares (Cosmowarp)"
-			x: 2.4d
-			y: 0.0d
+			x: 2.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["5EA1A198E8F0FD12"]
 			description: [
 				"Aumente o rendimento do minério lunar/asteroide usando Enrichment Chamber (Mekanism), Create Crushing ou MI."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Compressor do Ad Astra faz chapa com energia. A Mechanical Press do Create também aceita vários lingotes: compare no JEI."
+				"Duplique o minério antes de fundir. O desh é gasto em foguete, tanque e motor."
 			]
 			icon: { id: "ad_astra:desh_plate" }
 			id: "7F57210D6ABE3983"
@@ -95,15 +95,15 @@
 				}
 			]
 			title: "Minério de Desh & Processamento"
-			x: 4.8d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5EA1A198E8F0FD12"]
 			description: [
-				"A nova estrutura orbital_fuel_refinery oferece fuel_refinery, fuel_loader, cryo_freezer, oxygen_loader e separador eletrolítico."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Uma refinaria abandonada orbita a Terra com carregador de combustível, congelador e separador eletrolítico."
+				"Ela fica em órbita e traz uma linha completa desligada. Desmonte com a chave do Ad Astra e leve o que faltar na sua base."
+				"A visita é opcional. Uma refinaria montada em terra produz o mesmo combustível."
 			]
 			icon: { id: "ad_astra:fuel_refinery" }
 			id: "57CE5F5D5A10D771"
@@ -125,20 +125,21 @@
 			tasks: [
 				{
 					id: "17CD3362A25E7268"
-					title: "[Checklist manual] Explorei ou recuperei equipamentos de uma orbital_fuel_refinery."
-					type: "checkmark"
+					structure: "ascension:orbital_fuel_refinery"
+					title: "Encontre a refinaria orbital"
+					type: "structure"
 				}
 			]
 			title: "Refinaria Orbital de Propelente"
-			x: 7.2d
-			y: 0.0d
+			x: 2.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["59D7E6120A2BC7AD"]
 			description: [
-				"A nova estrutura asteroid_mining_rig contém um asteroide artificial rico em minérios reais com broca Create e Sputnik."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Alguém prendeu um asteroide em uma armação de aço e deixou a broca para trás."
+				"Leve ferramenta com toque suave e blocos para andar. Sem chão, uma queda vira deriva: tenha um zip gun ou jetpack."
+				"Ele também tem Moon Crystal, então serve de atalho para quem ainda não foi à Lua do Cosmonautics."
 			]
 			icon: { id: "cosmowarp:moon_crystal_ore" }
 			id: "439AF5A022215477"
@@ -160,20 +161,21 @@
 			tasks: [
 				{
 					id: "15CF9FAB7F5EAD53"
-					title: "[Checklist manual] Minerei ou recuperei equipamentos de um asteroid_mining_rig."
-					type: "checkmark"
+					structure: "ascension:asteroid_mining_rig"
+					title: "Encontre o asteroide minerado"
+					type: "structure"
 				}
 			]
 			title: "Complexo de Mineração de Asteroide"
-			x: 9.6d
-			y: 0.0d
+			x: 4.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["5EA1A198E8F0FD12"]
 			description: [
-				"Explore orbital_shipyard_berth para recuperar Steel Engines, Rocket Thrusters, Mechanical Crafter e tanques."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O berço de atracação guarda motores, tanques e um Mechanical Crafter sem dono."
+				"Os motores encontrados continuam presos à Era VI. Antes disso servem só como estoque."
+				"O Mechanical Crafter não precisa de era: leve para a oficina."
 			]
 			icon: { id: "ad_astranautics:steel_engine" }
 			id: "7B99B264208EB5F0"
@@ -195,20 +197,21 @@
 			tasks: [
 				{
 					id: "23707F8A82165CF7"
-					title: "[Checklist manual] Recuperei componentes de um orbital_shipyard_berth."
-					type: "checkmark"
+					structure: "ascension:orbital_shipyard_berth"
+					title: "Encontre o berço do estaleiro"
+					type: "structure"
 				}
 			]
 			title: "Estaleiro Orbital Abandonado"
-			x: 12.0d
-			y: 0.0d
+			x: 2.0d
+			y: 9.0d
 		}
 		{
-			dependencies: ["439AF5A022215477"]
+			dependencies: ["59D7E6120A2BC7AD"]
 			description: [
 				"Use ascension_space_mining_vessel para extrair minérios de asteroides com manobrabilidade RCS."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"As três brocas ficam na frente e os barris no porão. Broca só quebra bloco enquanto a nave avança: chegue devagar."
+				"Ligue a coleta aos barris com funis e esvazie antes de desmontar."
 			]
 			icon: { id: "create:mechanical_drill" }
 			id: "1D95377F1BF2A404"
@@ -230,20 +233,20 @@
 			tasks: [
 				{
 					id: "309D31270FE66204"
-					title: "[Checklist manual] Construí uma nave mineradora baseada no schematic."
+					title: "A nave mineradora voltou com carga."
 					type: "checkmark"
 				}
 			]
 			title: "Schematic: Nave Mineradora"
-			x: 12.0d
-			y: 1.9d
+			x: 4.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["7B99B264208EB5F0"]
+			dependencies: ["5EA1A198E8F0FD12"]
 			description: [
 				"O schematic ascension_space_cargo_ship combina porão de carga, propulsores duplos e estabilizador magnético."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Os barris ficam em duas fileiras para o peso ficar no centro. Encha os dois lados por igual."
+				"Faça a primeira rota vazio. Carga muda a massa e a distância de frenagem."
 			]
 			icon: { id: "minecraft:barrel" }
 			id: "6AD6638EEFD0DE9D"
@@ -265,22 +268,22 @@
 			tasks: [
 				{
 					id: "65977FF1A7A3AAD0"
-					title: "[Checklist manual] Montei uma nave cargueira orbital."
+					title: "A cargueira completou uma rota com carga."
 					type: "checkmark"
 				}
 			]
 			title: "Schematic: Nave Cargueira"
-			x: 9.6d
-			y: 1.9d
+			x: 2.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["7F57210D6ABE3983"]
 			description: [
-				"Produza combustível criogênico no cryo_freezer para abastecer foguetes de longo alcance e motores avançados."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O combustível criogênico rende mais por balde no foguete do Ad Astra."
+				"O congelador gasta energia e aceita gelo: comum rende 1 mB, compactado 2, azul 10 e o fragmento de gelo do Ad Astra 25 mB."
+				"Procure fragmentos em Marte, na Lua e em Glacio antes de fabricar gelo azul. A diferença de rendimento é grande."
 			]
-			icon: { id: "ad_astra:cryo_freezer" }
+			icon: { id: "ad_astra:cryo_fuel_bucket" }
 			id: "7CFD8625CF5691D0"
 			optional: true
 			rewards: [
@@ -295,22 +298,22 @@
 			tasks: [
 				{
 					id: "4D56080F53C6259C"
-					item: { count: 1, id: "ad_astra:cryo_freezer" }
+					item: { count: 1, id: "ad_astra:cryo_fuel_bucket" }
 					type: "item"
 				}
 			]
 			title: "Cryo Fuel (Combustível Criogênico)"
-			x: 7.2d
-			y: 1.9d
+			x: 4.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["57CE5F5D5A10D771"]
+			dependencies: ["7F57210D6ABE3983"]
 			description: [
-				"Use máquinas pesadas de Mekanism, MI, Oritech e PneumaticCraft em estações **estáticas** — não assuma que toda máquina complexa funciona em sublevels móveis."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Levar carvão para o espaço ocupa carga. Um forno elétrico usa o sol que você já tem."
+				"O Etrionic Blast Furnace funde quatro itens por vez com energia. Ele tem dois modos: fundir minério e fazer liga."
+				"Confira o modo na tela antes de carregar: minério parado costuma ser modo de liga ligado."
 			]
-			icon: { id: "mekanism:enrichment_chamber" }
+			icon: { id: "ad_astra:etrionic_blast_furnace" }
 			id: "5F8FAF040DE74C4C"
 			optional: true
 			rewards: [
@@ -321,24 +324,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Bases estáticas primeiro!"
+			subtitle: "Quatro cargas por vez, sem carvão"
 			tasks: [
 				{
 					id: "2A038045C4454857"
-					item: { count: 1, id: "mekanism:enrichment_chamber" }
+					item: { count: 1, id: "ad_astra:etrionic_blast_furnace" }
 					type: "item"
 				}
 			]
-			title: "Processamento Industrial em Órbita"
-			x: 4.8d
-			y: 1.9d
+			title: "Fundição em Órbita"
+			x: 4.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["7F57210D6ABE3983"]
 			description: [
-				"Use desh_fluid_pipe e steel_tank para interligar módulos de produção e abastecimento."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Desh Tank e Desh Fluid Pipe aguentam o volume de uma estação com várias naves."
+				"O tanque guarda fluido e o tubo distribui. Clique no tubo com a Wrench do Ad Astra para mudar a ordem de entrega."
+				"Use um tanque por fluido e anote o conteúdo numa placa. Misturar linhas é a causa mais comum de máquina parada."
 			]
 			icon: { id: "ad_astra:desh_tank" }
 			id: "65F62A830751A25B"
@@ -358,17 +361,23 @@
 					item: { count: 1, id: "ad_astra:desh_tank" }
 					type: "item"
 				}
+				{
+					id: "5BF4E4022AC050BC"
+					item: { count: 1, id: "ad_astra:desh_fluid_pipe" }
+					count: 4L
+					type: "item"
+				}
 			]
 			title: "Tanques & Tubulações Espaciais"
-			x: 2.4d
-			y: 1.9d
+			x: 4.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["5F8FAF040DE74C4C"]
 			description: [
-				"Conecte painéis solares a capacitores etriônicos para sustentar fornos, brocas e lasers em órbita."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O painel solar gera pouco por vez, e o forno gasta de repente. O capacitor cobre a diferença."
+				"O capacitor vai ligado entre painel e máquinas. Clique liga ou desliga; clique agachado muda a distribuição."
+				"Deixe um capacitor só para o oxigênio. Assim uma fornalha faminta não apaga o suporte de vida."
 			]
 			icon: { id: "ad_astra:etrionic_capacitor" }
 			id: "54D96CA5E10AA882"
@@ -390,8 +399,8 @@
 				}
 			]
 			title: "Capacitor Etriônico & Energia"
-			x: 0.0d
-			y: 1.9d
+			x: 6.0d
+			y: 0.0d
 		}
 	]
 	subtitle: ["Mineração de asteroides, refinarias orbitais, processamento e logística de cargas"]

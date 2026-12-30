@@ -24,6 +24,10 @@
     "reliquary:phoenix_down",
     "reliquary:angelic_feather",
     "cataclysm_spellbooks:abyss_spell_book",
-    "cataclysm_spellbooks:ignis_spell_book"
+    "cataclysm_spellbooks:ignis_spell_book",
+    "ad_astranautics:steel_engine",
+    "rocketnautics:rocket_thruster",
+    "rocketnautics:booster_thruster",
+    "rocketnautics:rcs_thruster"
   ]
 }

@@ -184,6 +184,157 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Bilhete no quadro de luz"
+                  },
+                  "author": "C. B.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-061 · Dia 199, Ano 61\\n\\nEsvaziei a última linha eu mesmo. Trinta anos ouvindo este galpão e nunca tinha ouvido o silêncio dele.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Pediram a cada casa uma palavra. A nossa é a primeira, porque fomos os primeiros.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"NINGUEM\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Quem juntar as sete, siga a ordem em que nascemos. O terminal aceita a frase sem acento.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Rede: guia do técnico"
+                  },
+                  "author": "Nexus Technologies",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-007 · Ano 54\\n\\nModem sem fio alcança mais quanto mais alto estiver. Quatro computadores com posição conhecida bastam para o GPS local. Dê nome às máquinas antes de precisar delas.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os terminais públicos respondem ao comando legado. Funcionam em qualquer computador novo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O arquivo central fica no centro de dados: abandoned_data_center.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-007"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "ARCA: pedido de compra"
+                  },
+                  "author": "Lin Moura",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-016 · Dia 9, Ano 57\\n\\nARCA conta parafusos e prevê falta de parafusos. É só isso. Quem quiser que ela decida alguma coisa, contrate outra pessoa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Requisito extra da Directorate: que os arquivos continuem legíveis por mil anos, sem manutenção e sem rede externa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perguntei por que mil. Ninguém riu.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-016"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Comentário no código"
+                  },
+                  "author": "L. M.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-061 · Dia 199, Ano 61\\n\\n-- se alguém ler isto: o programa funciona. -- testei com a frase certa e com mil erradas. -- só não testei com quem vai usar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sexta palavra, da sexta casa:\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"MESMA\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última está num templo ou numa vila sem fios.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,629 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "legado_abismo_e_selos"
+	group: "222A9A0B6A2AAF6B"
+	icon: { id: "minecraft:heart_of_the_sea" }
+	id: "193FD48480867F54"
+	order_index: 5
+	quest_links: [
+		{
+			id: "77E574AFF2453F4A"
+			linked_quest: "7E25AE42F71B0203"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 11.1d
+		}
+		{
+			id: "6F1C98226BB042A6"
+			linked_quest: "27571E3DA8EAC306"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 11.1d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"A Abyssal media o oceano e levou o trabalho até o último dia. As bases ficam em oceano profundo."
+				"Comece pelo porto ou pelo farol, que não exigem mergulho. Muitas cópias subiram com os navios."
+				"Para descer, veja o capítulo de submarinos: a pressão e o ar decidem quanto tempo você tem."
+			]
+			icon: { id: "minecraft:heart_of_the_sea" }
+			id: "2BCFFF211666882D"
+			optional: true
+			rewards: [
+				{
+					id: "5A3FAA0DD25BCD62"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Investigação Abyssal"
+			tasks: [
+				{
+					id: "65EDC89EA8B26F9D"
+					title: "[Confirmação manual] Escolhi por onde começar a investigação Abyssal."
+					type: "checkmark"
+				}
+			]
+			title: "Fundo do mar"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2BCFFF211666882D"]
+			description: [
+				"Sem equipamento de mergulho, leia no computador: ABY-008, ABY-015, ABY-022, ABY-029, ABY-034 e ABY-061."
+				"Para ouvir o submarino, use legado caixapreta ABY-034. O número que falta no fim aparece em GEN-047."
+			]
+			icon: { id: "minecraft:heart_of_the_sea" }
+			id: "25F3A7E73D6E3E1F"
+			optional: true
+			rewards: [
+				{
+					id: "1B85E0EFA26188CD"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Outra entrada · Abyssal"
+			tasks: [
+				{
+					id: "5861D12115FD66F1"
+					title: "[Confirmação manual] Li no terminal os documentos desta investigação."
+					type: "checkmark"
+				}
+			]
+			title: "Cópias secas"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2BCFFF211666882D"]
+			description: [
+				"Como descer, subir e voltar, em meia página. A válvula de lastro precisa tocar o mar para funcionar."
+				"Está no porto, no farol, na plataforma de petróleo e na base abissal. Pode ser copiado."
+				"Oxigênio de mergulho e oxigênio de foguete não se misturam. Leve o equipamento certo."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "7A09E4B97810421C"
+			optional: true
+			rewards: [
+				{
+					id: "2750C846B2171F4B"
+					xp: 50
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ABY-008"
+			tasks: [
+				{
+					id: "1107DA2A52B4F437"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ABY-008" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Manual do mergulhador"
+					type: "item"
+				}
+			]
+			title: "Manual do mergulhador"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7A09E4B97810421C"
+				"159C42A4C66A456B"
+				"1E3D61EB709CD07D"
+				"40929DCDF64F7577"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O capitão mandou desligar o motor para ouvir melhor. Anotou o que ouviu e a data da volta."
+				"Procure em navios naufragados, no porto e no farol. Um naufrágio raso já resolve."
+				"O turno da noite da barragem descreve algo parecido, longe do mar."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "1E753D491191FDA3"
+			optional: true
+			rewards: [
+				{
+					id: "26AC0B510EAEF15E"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ABY-015"
+			tasks: [
+				{
+					id: "129618AAB19148CC"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ABY-015" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Diário de bordo, navio 2"
+					type: "item"
+				}
+			]
+			title: "Motor parado"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1E753D491191FDA3"
+				"31B60B604CC4B6D8"
+				"564E48E360B57E7A"
+				"37F48D832D20BF66"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A oceanógrafa deu nome ao fenômeno e descobriu com o que ele combina. Pediu um dia de silêncio e não ganhou."
+				"Está no sonar e no arquivo da base abissal, em arquivos submersos e no submarino acidentado."
+				"A direção que ela anotou leva ao templo da próxima investigação."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "12F372A3872A7082"
+			optional: true
+			rewards: [
+				{
+					id: "31AB3E69A495EAAB"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ABY-022"
+			tasks: [
+				{
+					id: "1AF79A4940BE01A2"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ABY-022" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "ABYSS-03: medições"
+					type: "item"
+				}
+			]
+			title: "Medições de ABYSS-03"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"12F372A3872A7082"
+				"10B319A65F0BE3DB"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A tripulação recebeu ordem de voltar e respondeu com um pedido. O casco encalhado tem explicação."
+				"Está no próprio submarino, nas arcas de resgate da base e no navio de pesquisa."
+				"O terminal guarda o gravador: legado caixapreta ABY-034."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "504ACD6083C982EE"
+			optional: true
+			rewards: [
+				{
+					id: "4E8EDB0E84821F37"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ABY-034"
+			tasks: [
+				{
+					id: "7C5F1DECC023D269"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ABY-034" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Submarino 7: último registro"
+					type: "item"
+				}
+			]
+			title: "Submarino 7"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"12F372A3872A7082"
+				"504ACD6083C982EE"
+				"25F3A7E73D6E3E1F"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Uma placa fixada no aparelho, com a palavra da Abyssal e uma frase de alívio."
+				"Procure no sonar da base, no submarino, em arquivos submersos e no farol."
+				"A placa aponta para quem cuidou dos animais."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "1ADA6C8D66CE72D5"
+			optional: true
+			rewards: [
+				{
+					id: "5FAE224ED5A9F2FC"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ABY-061"
+			tasks: [
+				{
+					id: "1894C4A3BD2AB808"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ABY-061" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Placa do medidor"
+					type: "item"
+				}
+			]
+			title: "Placa do medidor"
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7A09E4B97810421C"]
+			description: [
+				"Monte uma sala de observação no fundo, com vidro, luz fraca e um sonar do Deep Seas."
+				"O sonar pode ficar no piso, no teto ou na parede. Junto de um Onboard Computer, ele abre páginas novas."
+				"Uma entrada com duas portas evita alagar a sala inteira a cada visita."
+			]
+			icon: { id: "minecraft:heart_of_the_sea" }
+			id: "3965315835E8E04E"
+			optional: true
+			rewards: [
+				{
+					id: "1A78001FD0EC7ED3"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2BD324409CC41D03"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aplicação da investigação"
+			tasks: [
+				{
+					id: "1E4EE271B72308E1"
+					title: "[Confirmação manual] Construí um posto submerso seco, com luz e um ponto de observação."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: posto de escuta"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			description: [
+				"O Aether Institute estudava magia, dimensões e os que vieram antes. Escrevia pouco e perguntava muito."
+				"A entrada mais fácil é a vila medieval, em florestas e taigas. A outra é o distrito submerso."
+				"Nenhuma escola de magia é obrigatória aqui. Qualquer uma ajuda a entender as cartas."
+			]
+			icon: { id: "minecraft:heart_of_the_sea" }
+			id: "29B000C8D241487A"
+			optional: true
+			rewards: [
+				{
+					id: "49691051CE5A4B0B"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Investigação Aether"
+			tasks: [
+				{
+					id: "748A4D4926469801"
+					title: "[Confirmação manual] Escolhi por onde começar a investigação Aether."
+					type: "checkmark"
+				}
+			]
+			title: "Selos e canções"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["29B000C8D241487A"]
+			description: [
+				"O instituto não gostava de fios, mas deixou cópias: AET-003, AET-010, AET-018, AET-026, AET-037 e AET-061."
+				"No computador os desenhos dos selos não aparecem, só a tradução. Para ver o lugar, a vila medieval é a visita mais curta."
+			]
+			icon: { id: "minecraft:heart_of_the_sea" }
+			id: "7D54F3E41FAC70E9"
+			optional: true
+			rewards: [
+				{
+					id: "21C5ACC3C8CDEA4B"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Outra entrada · Aether"
+			tasks: [
+				{
+					id: "10BDBE69C7986F6A"
+					title: "[Confirmação manual] Li no terminal os documentos desta investigação."
+					type: "checkmark"
+				}
+			]
+			title: "Textos copiados à mão"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["29B000C8D241487A"]
+			description: [
+				"Regras de ritual para iniciantes. A última frase de cada parágrafo vale mais do que a primeira."
+				"Está na vila medieval, em hortas, sótãos e escolas. Pode ser copiada."
+				"Compare a ideia de fechar o que se abre com as contas da Helios."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "5B98173C307E6530"
+			optional: true
+			rewards: [
+				{
+					id: "603C31F8A313AA6F"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "7F7FB071974CAFD7"
+					table_id: 9140667519192702100L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "AET-003"
+			tasks: [
+				{
+					id: "188906327B32BAFE"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "AET-003" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Cartilha de ritos simples"
+					type: "item"
+				}
+			]
+			title: "Cartilha de ritos simples"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"5B98173C307E6530"
+				"4FB8EDC1A4CCE378"
+				"12F372A3872A7082"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O registro mais antigo do instituto conta por que ele existe: um pulso de sonar voltou diferente."
+				"Está nos templos e arquivos submersos, no navio de pesquisa e na vila medieval."
+				"Se for ao distrito, suba: as salas altas guardam ar."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "7418237AD44F1AFD"
+			optional: true
+			rewards: [
+				{
+					id: "1E5342B3A7DD76C2"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "AET-010"
+			tasks: [
+				{
+					id: "75AF025F7935BAB2"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "AET-010" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "O templo que respondeu"
+					type: "item"
+				}
+			]
+			title: "O templo que respondeu"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5B98173C307E6530"
+				"4A91853C5244F67A"
+				"68C7C8F25ED7D59D"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Uma explicação sobre dimensões que cabe em um pano dobrado."
+				"Procure na vila medieval, nos jardins submersos e no laboratório de óptica. O texto propõe um passeio."
+				"Se já foi à Floresta do Crepúsculo ou ao Aether, você fez a parte prática."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "422ADD2B3BB0A5D7"
+			optional: true
+			rewards: [
+				{
+					id: "4A55B02F14D35F49"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "AET-026"
+			tasks: [
+				{
+					id: "617BE209D655B7D8"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "AET-026" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "O jardim das camadas"
+					type: "item"
+				}
+			]
+			title: "O jardim das camadas"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"7418237AD44F1AFD"
+				"422ADD2B3BB0A5D7"
+				"27E2D6732B5968C0"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O tradutor corrigiu um erro de décadas: a figura não é o que todos diziam."
+				"Está nos templos e santuários submersos, na vila medieval e em arquivos de pesquisa."
+				"Leia duas vezes o trecho das mãos. Ele volta em outro lugar, muito longe daqui."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "63B423C4D60CBCE4"
+			optional: true
+			rewards: [
+				{
+					id: "688EC9EE3A4BE270"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "AET-018"
+			tasks: [
+				{
+					id: "35DF566CA1476FD7"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "AET-018" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Tradução dos selos, parte 1"
+					type: "item"
+				}
+			]
+			title: "Tradução dos selos"
+			x: 10.0d
+			y: 3.75d
+		}
+		{
+			dependencies: [
+				"63B423C4D60CBCE4"
+				"4FE7C25E1C6B9FED"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A expedição conjunta com a Atlas chegou a um santuário em uma lua de gelo e reconheceu o desenho."
+				"O original está nas luas externas. Há cópias no centro de lançamento e na vila medieval."
+				"Não precisa viajar até lá para seguir a história. A viagem é só para quem quer ver."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "665D87CB945CC890"
+			optional: true
+			rewards: [
+				{
+					id: "302271F29FCEB314"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "AET-037"
+			tasks: [
+				{
+					id: "419B685F98D2BC18"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "AET-037" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Santuário externo"
+					type: "item"
+				}
+			]
+			title: "Os mesmos selos, outro mundo"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"63B423C4D60CBCE4"
+				"665D87CB945CC890"
+				"7D54F3E41FAC70E9"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A última folha do tradutor, com a palavra que fecha a frase e o comando do terminal."
+				"Procure na vila medieval, em templos submersos e no santuário externo."
+				"Com as sete palavras na ordem certa, siga para o capítulo da convergência."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "3C6878EF5BF52FE7"
+			optional: true
+			rewards: [
+				{
+					id: "573CC97CA8B5A8CD"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "AET-061"
+			tasks: [
+				{
+					id: "44CE0EAAD87CF9B1"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "AET-061" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Folha dobrada em quatro"
+					type: "item"
+				}
+			]
+			title: "Folha dobrada em quatro"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5B98173C307E6530"]
+			description: [
+				"Reserve um espaço ao ar livre para rituais, com piso marcado e distância das máquinas."
+				"Occultism pede giz e espaço em volta da tigela. Ars Nouveau pede pedestais livres ao redor do aparato."
+				"Uma estante com os livros de cada escola deixa claro o que cada círculo faz."
+			]
+			icon: { id: "minecraft:bookshelf" }
+			id: "1D6423369660D6A4"
+			optional: true
+			rewards: [
+				{
+					id: "1FCBC438D2FA37B1"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "7A26752F22FA2546"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aplicação da investigação"
+			tasks: [
+				{
+					id: "1B17AD01D3B90075"
+					item: { count: 1, id: "minecraft:bookshelf" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "155566F71DFEF74E"
+					title: "[Confirmação manual] Montei um círculo de rituais separado das máquinas."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: círculo de estudo"
+			x: 4.0d
+			y: 8.25d
+		}
+	]
+	subtitle: ["Um som no fundo do mar e desenhos muito antigos"]
+	title: "O Legado · Abyssal e Aether"
+}

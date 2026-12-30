@@ -2,19 +2,19 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "exploracao_biomas_estruturas_guia"
-	group: "5A31534C146836A1"
+	group: "711A4C0807097491"
 	icon: { id: "explorerscompass:explorerscompass" }
 	id: "49638671CA537350"
-	order_index: 7
+	order_index: 3
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional/Descoberta] Objetivo: localizar e explorar os 11 complexos originais construídos para o pack!"
-				"Ferramenta: use Explorer's Compass (ou /locate structure ascension:...) e Nature's Compass para biomas Regions Unexplored."
-				"Atenção: várias máquinas/veículos das estruturas são cenográficos — não confundir com máquinas prontas!"
+				"O Explorer's Compass procura estruturas. O Nature's Compass procura biomas. Use os dois: muita ruína só aparece em um tipo de terreno."
+				"Digite parte do nome na bússola e escolha a mais próxima. Ela procura no mundo onde você está. Ruínas novas só nascem em área que ninguém visitou."
+				"Leve luneta para estudar a entrada de longe e mapa para marcar a volta. As estruturas do pack têm máquinas que você pode desmontar."
 			]
-			icon: { id: "naturescompass:naturescompass" }
+			icon: { id: "explorerscompass:explorerscompass" }
 			id: "4B75C5048B644CC2"
 			optional: true
 			rewards: [
@@ -26,29 +26,29 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Terra, Mar, Genesis e Espaço"
+			subtitle: "Duas bússolas, dois usos"
 			tasks: [
 				{
 					id: "445070EC1337A358"
-					item: { count: 1, id: "naturescompass:naturescompass" }
+					item: { count: 1, id: "minecraft:spyglass" }
 					type: "item"
 				}
 				{
 					id: "271447C69D0E46E2"
-					item: { count: 1, id: "explorerscompass:explorerscompass" }
+					item: { count: 1, id: "minecraft:map" }
 					type: "item"
 				}
 			]
-			title: "Guia: As 11 Estruturas do Project Ascension"
+			title: "Como Achar uma Ruína"
 			x: 0.0d
-			y: 0.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: 6 biomas abertos do Overworld. Contém mineralogia, botânica, óptica, alojamento, estufas e 14 baús temáticos."
-				"Recompensa chave: chance de Ancient Telemetry Chip no posto de entrada!"
-				"Dica: explore com mochila e lanternas — há muito loot útil para o início/midgame."
+				"Um campus inteiro de pesquisa, com laboratórios de mineralogia, botânica e óptica, estufas e alojamento."
+				"Comece pelo posto de entrada: é onde o chip de telemetria costuma estar. Depois visite um laboratório por vez."
+				"Bom destino para o começo do jogo. Não há elevador nem mergulho no caminho."
 			]
 			icon: { id: "minecraft:spyglass" }
 			id: "2E215F33D494807D"
@@ -61,7 +61,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:field_lab (91×24×73)"
+			subtitle: "Cinco áreas de estudo em terreno aberto"
 			tasks: [
 				{
 					id: "58050605972E0B8A"
@@ -70,16 +70,16 @@
 					type: "structure"
 				}
 			]
-			title: "Complexo de Pesquisa Abandonado"
-			x: 2.4d
+			title: "Campo de Pesquisa"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["2E215F33D494807D"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: sob biomas abertos. Doze salas em 3 subsolos (amarelo: segurança, laranja: produção, ciano: turbinas)."
-				"Loot: 14 baús temáticos entre escritórios, oficinas e despacho."
-				"Dica: confira as duas entradas (portaria e poço de emergência) para não perder nenhum andar!"
+				"A superfície mostra só uma portaria. Embaixo, faixas coloridas indicam o setor: amarelo é segurança, laranja é produção e ciano é turbina."
+				"Existem duas entradas. Desça por uma e saia pela outra para ver os três andares."
+				"Traga picareta e chaves: há blocos de engenharia do Immersive Engineering para recuperar."
 			]
 			icon: { id: "minecraft:iron_door" }
 			id: "2216E9492026BEB6"
@@ -92,7 +92,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:industrial_bunker (79×36×59)"
+			subtitle: "Três subsolos, doze salas"
 			tasks: [
 				{
 					id: "275E0F177F22F8D1"
@@ -101,16 +101,16 @@
 					type: "structure"
 				}
 			]
-			title: "Bunker Industrial Subterrâneo"
-			x: 4.8d
-			y: 0.0d
+			title: "Bunker Industrial"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["2216E9492026BEB6"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: terreno aberto. Inclui bilheteria, passarela, 3 plataformas, locomotiva e 4 vagões cenográficos."
-				"Loot: 8 baús temáticos incluindo a sala de despacho."
-				"Dica: ótimo local para se inspirar ao construir sua própria rede Create Trains!"
+				"Bilheteria, passarela e uma composição que nunca saiu. A sala de despacho guarda os melhores baús."
+				"Observe como as plataformas foram desenhadas. As medidas servem para a sua estação de Create."
+				"O trem é cenário e não anda. Os trilhos e semáforos podem ser recolhidos."
 			]
 			icon: { id: "create:track" }
 			id: "17B25637CC0D1071"
@@ -123,7 +123,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:rail_depot (77×20×43)"
+			subtitle: "Três plataformas e um trem parado"
 			tasks: [
 				{
 					id: "56585A4C559E1BCD"
@@ -132,16 +132,16 @@
 					type: "structure"
 				}
 			]
-			title: "Estação Ferroviária Abandonada"
-			x: 7.2d
-			y: 0.0d
+			title: "Depósito Ferroviário"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["17B25637CC0D1071"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: biomas abertos. Dois hangares, pista 09/27, terminal, torre de controle e aeronave estática."
-				"Loot: 5 baús de peças aeronáuticas, oficina, navegação e carga."
-				"Dica: aproveite a pista plana para testar sua primeira aeronave Aeronautics!"
+				"Dois hangares, terminal, torre e uma pista numerada. As oficinas têm peças de aeronave."
+				"A pista é plana e longa, ótima para o primeiro teste de voo de um avião seu."
+				"O avião do hangar é decoração. Suba na torre para ver a melhor direção de decolagem."
 			]
 			icon: { id: "aeronautics:wooden_propeller" }
 			id: "39AD17C10B41271B"
@@ -154,7 +154,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:aeronautics_hangar (73×21×43)"
+			subtitle: "Uma pista pronta para usar"
 			tasks: [
 				{
 					id: "1C1C47E3F42077AE"
@@ -164,15 +164,15 @@
 				}
 			]
 			title: "Aeroporto Abandonado"
-			x: 9.6d
-			y: 0.0d
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["39AD17C10B41271B"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: oceanos. Dois armazéns, 3 píeres, 2 guindastes, 12 contêineres, cargueiro e pesqueiro."
-				"Loot: 10 baús temáticos com acesso pelas 3 escadas de desembarque."
-				"Dica: ótima base inicial costeira para construir barcos High Seas!"
+				"Dois armazéns e três píeres ligam a costa ao mar. O cargueiro atracado também pode ser explorado."
+				"Chegue de barco e use uma das três escadas de desembarque. Parte do saque está dentro dos contêineres."
+				"Vira uma boa base costeira: o cais já tem altura para barcos do Create High Seas."
 			]
 			icon: { id: "create_high_seas:anchor" }
 			id: "159C42A4C66A456B"
@@ -185,7 +185,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:abandoned_port (85×27×61)"
+			subtitle: "Guindastes, contêineres e píeres"
 			tasks: [
 				{
 					id: "2A2F82B745FA1E61"
@@ -195,15 +195,15 @@
 				}
 			]
 			title: "Porto Abandonado"
-			x: 9.6d
-			y: 1.9d
+			x: 2.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["159C42A4C66A456B"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: alto-mar. Duas torres escaláveis, tanques, alojamento e heliponto iluminado."
-				"Loot: 10 baús distribuídos pelas áreas de operação e cais."
-				"Dica: use Create Diesel Generators perto daqui para explorar poços oceânicos reais!"
+				"Duas torres, tanques, alojamento e heliponto. Os equipamentos do TFMG e do Diesel Generators podem ser desmontados."
+				"Suba pelo cais e circule de baixo para cima. Cair na água é seguro, cair no convés não é."
+				"Leve o Oil Scanner: os chunks de oceano têm reserva própria, e a plataforma pode voltar a trabalhar."
 			]
 			icon: { id: "createdieselgenerators:canister" }
 			id: "59970B73A9A44A74"
@@ -216,7 +216,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:ocean_platform (75×48×59)"
+			subtitle: "Aço no meio do oceano"
 			tasks: [
 				{
 					id: "3031DA5597D0E42D"
@@ -225,16 +225,16 @@
 					type: "structure"
 				}
 			]
-			title: "Plataforma de Petróleo Abandonada"
-			x: 7.2d
-			y: 1.9d
+			title: "Plataforma de Petróleo"
+			x: 2.0d
+			y: 7.5d
 		}
 		{
-			dependencies: ["59970B73A9A44A74"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: fundo de 3 biomas oceânicos profundos. Sete módulos secos + 2 baías inundadas para submarino!"
-				"Equipamento recomendado: submarino Deep Seas ou traje de mergulho + poção de visão noturna."
-				"Loot: 10 baús temáticos com a tabela especial original no núcleo."
+				"A base fica em oceano profundo. Os módulos têm ar; as duas baías de submarino estão inundadas."
+				"Vá de submarino do Deep Seas ou com traje de mergulho e visão noturna. Entre por uma baía e feche o que abrir."
+				"O núcleo tem a melhor chance de Catalisador Abissal, usado na Liga de Pressão da Era X."
 			]
 			icon: { id: "create_submarine:sonar" }
 			id: "564E48E360B57E7A"
@@ -247,7 +247,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:abyssal_research_station (83×18×73)"
+			subtitle: "Sete módulos secos no fundo do mar"
 			tasks: [
 				{
 					id: "1EC3202766FEA95F"
@@ -257,15 +257,15 @@
 				}
 			]
 			title: "Base de Pesquisa Abissal"
-			x: 4.8d
-			y: 1.9d
+			x: 2.0d
+			y: 9.0d
 		}
 		{
-			dependencies: ["564E48E360B57E7A"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: desertos, savanas e pradarias. Duas escavações com esqueletos de braquiossauro e tricerátops."
-				"Loot: 11 baús com fósseis do Jurassic Reborn para iniciar sua genética!"
-				"Próximo passo: siga para o Parque Abandonado (paddock) para coletar mais amostras."
+				"Dois esqueletos enormes e o laboratório que cuidava deles, em deserto, savana ou pradaria."
+				"Os baús têm fósseis e âmbar do Jurassic Reborn. O Fossil Cleaner do laboratório pode ir para a sua base."
+				"Use picareta com cuidado perto dos fósseis e pincel nos blocos suspeitos."
 			]
 			icon: { id: "jurassicreborn:amber" }
 			id: "60128949AAA55BF1"
@@ -278,7 +278,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:genesis_digsite_lab (89×21×65)"
+			subtitle: "Ossos a céu aberto"
 			tasks: [
 				{
 					id: "2C41FEE8BB497710"
@@ -287,18 +287,18 @@
 					type: "structure"
 				}
 			]
-			title: "Complexo Paleontológico (Genesis)"
-			x: 2.4d
-			y: 1.9d
+			title: "Escavação Genesis"
+			x: 2.0d
+			y: 10.5d
 		}
 		{
-			dependencies: ["60128949AAA55BF1"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: biomas abertos. Quatro habitats com cercas rompidas, passarela, quarentena e laboratórios."
-				"Loot: 12 baús — cada bioma interno garante peças específicas de fósseis Jurassic Reborn!"
-				"Nota: é um sítio narrativo estático (não gera dinossauros vivos — crie os seus no Projeto Genesis!)."
+				"Passarela, quarentena e laboratórios em volta de quatro habitats. As cercas foram rompidas de dentro para fora."
+				"Cada recinto tem fósseis do seu ambiente. Compare as amostras antes de escolher a primeira espécie."
+				"Não há animais vivos aqui. Eles só voltam se você os criar."
 			]
-			icon: { id: "jurassicreborn:cleaning_station" }
+			icon: { id: "jurassicreborn:fossil_cleaner" }
 			id: "1AFA5D3634597EA0"
 			optional: true
 			rewards: [
@@ -309,7 +309,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:genesis_research_paddock (97×22×81)"
+			subtitle: "Quatro recintos com as cercas abertas"
 			tasks: [
 				{
 					id: "400B21DE31CD5211"
@@ -318,16 +318,16 @@
 					type: "structure"
 				}
 			]
-			title: "Parque de Dinossauros Abandonado"
-			x: 0.0d
-			y: 1.9d
+			title: "Parque Abandonado"
+			x: 2.0d
+			y: 12.0d
 		}
 		{
-			dependencies: ["1AFA5D3634597EA0"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: na Lua (ad_astra:lunar_wastelands). Popa separada da cabine, cratera, laboratórios e 10 baús."
-				"Recompensa chave: alta chance de Amostra Lunar e Ancient Telemetry Chip na sonda original!"
-				"Dica: na Lua, use /locate structure ascension:lunar_crashed_probe se quiser encontrar rapidamente."
+				"A nave se partiu na queda. Os destroços ficam espalhados em volta da cratera, na Lua do Ad Astra."
+				"O melhor saque está na sonda central: Amostra Lunar e chip de telemetria. O Oxygen Loader também sai inteiro."
+				"Os módulos não têm ar. Só tire o capacete depois de medir com o TI-69."
 			]
 			icon: { id: "ascension:lunar_sample" }
 			id: "58053D7CAB70E9D7"
@@ -340,7 +340,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:lunar_crashed_probe (93×25×69)"
+			subtitle: "Popa de um lado, cabine do outro"
 			tasks: [
 				{
 					id: "133D23AEDC60211A"
@@ -350,15 +350,15 @@
 				}
 			]
 			title: "Nave Lunar Acidentada"
-			x: 0.0d
-			y: 3.8d
+			x: 2.0d
+			y: -2.25d
 		}
 		{
-			dependencies: ["58053D7CAB70E9D7"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Onde fica: em Marte. Dois laboratórios, estufas, painéis solares, veículos e torre de lançamento!"
-				"Recompensa chave: garante um Launch Pad extra no topo da torre + chance de Amostra Marciana."
-				"Dica: leve oxigênio cheio e Waystone ao explorar Marte!"
+				"Dois laboratórios, estufas, veículos parados e uma torre de lançamento, tudo em Marte."
+				"A torre tem uma Launch Pad no topo. Se você esqueceu a sua, ela serve para voltar."
+				"Procure a Amostra Marciana nos laboratórios antes de subir."
 			]
 			icon: { id: "ascension:martian_sample" }
 			id: "68E8716408F350AA"
@@ -371,7 +371,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "ascension:mars_colony_outpost (99×30×75)"
+			subtitle: "Uma colônia que ficou pela metade"
 			tasks: [
 				{
 					id: "60134B88FC892BD6"
@@ -380,16 +380,16 @@
 					type: "structure"
 				}
 			]
-			title: "Base Marciana Abandonada"
-			x: 2.4d
-			y: 3.8d
+			title: "Posto Marciano"
+			x: 2.0d
+			y: 15.0d
 		}
 		{
-			dependencies: ["68E8716408F350AA"]
+			dependencies: ["4B75C5048B644CC2"]
 			description: [
-				"Como funciona: neste pack, Lost Cities gera em dimensão separada (lostcities:lostcity), preservando o Overworld limpo."
-				"Uso: ótima fonte de sucata, exploração pós-apocalíptica e inspiração urbana."
-				"Dica: use Waystone para criar retorno seguro antes de sair explorando arranha-céus."
+				"As ruas da dimensão urbana se repetem, e a cama do portal fica longe rápido. Prepare a volta antes de saquear."
+				"Ponha uma Waystone num telhado perto da chegada e marque no mapa. Desça sempre pelo mesmo prédio."
+				"A cidade fica em outro mundo. Seu Overworld não ganha prédios por causa dela."
 			]
 			icon: { id: "minecraft:brick" }
 			id: "40F9AACF8B44C001"
@@ -402,20 +402,19 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Cidades abandonadas em dimensão dedicada"
+			subtitle: "Lost Cities sem se perder"
 			tasks: [
 				{
 					id: "61EE8A7E142438D3"
-					dimension: "lostcities:lostcity"
-					title: "Visitar Lost Cities"
-					type: "dimension"
+					title: "Tenho um ponto de retorno marcado nas Lost Cities."
+					type: "checkmark"
 				}
 			]
-			title: "Lost Cities · Dimensão Urbana"
-			x: 4.8d
-			y: 3.8d
+			title: "Ponto de Retorno na Cidade"
+			x: 2.0d
+			y: 18.0d
 		}
 	]
 	subtitle: ["Guia de todas as estruturas próprias ampliadas, bússolas e cidades abandonadas"]
-	title: "Exploração · Biomas, Lost Cities & 11 Estruturas Ascension"
+	title: "Exploração · Grandes Ruínas"
 }

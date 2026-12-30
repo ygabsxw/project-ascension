@@ -1,6 +1,8 @@
 # Project Ascension 0.9.0 · Servidor dedicado
 
-Use o ZIP de servidor do perfil escolhido. Clientes `core` e `visual` usam os mesmos **328 mods** de servidor. Para `fallback`, todos devem trocar juntos (**327 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
+Use o ZIP de servidor do perfil escolhido. Clientes `core` e `visual` usam os mesmos **338 mods** de servidor. Para `fallback`, todos devem trocar juntos (**337 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
+
+O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor pode expulsar jogadores em naves Aeronautics em movimento, jetpacks ou armaduras de voo com a mensagem "Flying is not enabled". Isso não concede voo a ninguém; só desliga a expulsão automática. Servidores já instalados precisam mudar essa linha à mão. A whitelist continua obrigatória.
 
 ## Primeira instalação
 

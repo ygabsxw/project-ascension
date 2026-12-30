@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:writable_book"
+  },
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": {
+          "raw": "Rede: guia do técnico"
+        },
+        "author": "Nexus Technologies",
+        "generation": 0,
+        "pages": [
+          {
+            "raw": "{\"text\": \"Nexus Technologies\\nNEX-007 · Ano 54\\n\\nModem sem fio alcança mais quanto mais alto estiver. Quatro computadores com posição conhecida bastam para o GPS local. Dê nome às máquinas antes de precisar delas.\"}"
+          },
+          {
+            "raw": "{\"text\": \"Os terminais públicos respondem ao comando legado. Funcionam em qualquer computador novo.\"}"
+          },
+          {
+            "raw": "{\"text\": \"O arquivo central fica no centro de dados: abandoned_data_center.\"}"
+          }
+        ],
+        "resolved": true
+      },
+      "minecraft:custom_data": {
+        "ascension_doc": "NEX-007"
+      }
+    }
+  }
+}

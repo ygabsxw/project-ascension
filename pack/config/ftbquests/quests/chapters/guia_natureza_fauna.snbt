@@ -1,0 +1,704 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_natureza_fauna"
+	group: "292D530A162DABE7"
+	icon: { id: "naturalist:capture_net" }
+	id: "36353F3242827CFF"
+	order_index: 4
+	quest_links: [
+		{
+			id: "760AA6FB8234D4CE"
+			linked_quest: "199BAAD3D16F2644"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 21.6d
+		}
+		{
+			id: "3936EAFED2B7AA2F"
+			linked_quest: "322950982ACD5F19"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 21.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"O Animal Dictionary explica cada criatura do Alex's Mobs: onde vive, o que come e o que solta. Junte um livro, corante verde e uma parte de animal aceita pela receita."
+				"Abra a página antes de chegar perto. Muitos bichos ignoram você até o primeiro golpe, e alguns só aceitam uma comida."
+				"Os ramos deste capítulo são livres. Escolha pelo bicho que apareceu perto da sua base."
+			]
+			icon: { id: "alexsmobs:animal_dictionary" }
+			id: "27608A5B9DA56C56"
+			optional: true
+			rewards: [
+				{
+					id: "4D4987522178B2AE"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Observe antes de domar ou atacar"
+			tasks: [
+				{
+					id: "3CCD47457E1B003B"
+					item: { count: 1, id: "alexsmobs:animal_dictionary" }
+					type: "item"
+				}
+			]
+			title: "Caderno de Campo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"A Capture Net leva bambu e linha e serve para bichos pequenos do Naturalist, como borboleta e vagalume. A Cage usa ferro, grades e lajes de madeira e carrega um animal pequeno com você."
+				"O Knapsack é feito de Hide e também recolhe e solta animais. Teste perto de casa antes de contar com ele numa viagem longa."
+				"Prepare o cercado antes da captura. Bicho solto na pressa costuma acabar em lava ou perdido."
+			]
+			icon: { id: "naturalist:capture_net" }
+			id: "2D60EB3F59F66550"
+			optional: true
+			rewards: [
+				{
+					id: "6F09066964C82EC5"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "4D0E44203A74D6BD"
+					item: { count: 16, id: "minecraft:string" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Rede, gaiola e mochila de couro"
+			tasks: [
+				{
+					id: "7ED1883B9B88B87D"
+					item: { count: 1, id: "naturalist:capture_net" }
+					type: "item"
+				}
+				{
+					id: "2D3D6362777E2212"
+					item: { count: 1, id: "supplementaries:cage" }
+					type: "item"
+				}
+				{
+					id: "759D029ED39E6577"
+					item: { count: 1, id: "naturalist:knapsack" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Levar sem Machucar"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Solte um favo de mel para o urso do Naturalist e veja se ele pega. O hipopótamo aceita melancia da sua mão. A girafa serve de mirante: monte nela com um mapa preenchido na mão."
+				"O Whistle leva cobre e linha. Ele alterna o seu animal entre seguir, passear e ficar parado."
+				"O urso-pardo do Alex's Mobs é outro bicho. Esse é domado com mel e salmão."
+			]
+			icon: { id: "naturalist:capture_net" }
+			id: "3844C8EB5C4AD4A0"
+			optional: true
+			rewards: [
+				{
+					id: "6E3BF7820E1F4A89"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "2DC92E7BA978452B"
+					item: { count: 1, id: "naturalist:whistle" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Urso, hipopótamo e girafa"
+			tasks: [
+				{
+					id: "23BA71B3A4750440"
+					advancement: "naturalist:husbandry/feed_bear_honeycomb"
+					criterion: ""
+					title: "Alimentar um urso com favo"
+					type: "advancement"
+				}
+				{
+					id: "45400985B29160C1"
+					advancement: "naturalist:husbandry/feed_hippo_melon"
+					criterion: ""
+					title: "Dar melancia a um hipopótamo"
+					type: "advancement"
+				}
+				{
+					id: "68FA6A0D557E3B67"
+					advancement: "naturalist:husbandry/ride_giraffe_with_map"
+					criterion: ""
+					optional_task: true
+					title: "Usar um mapa montado na girafa"
+					type: "advancement"
+				}
+				{
+					id: "41C77616B67E4A58"
+					advancement: "alexsmobs:alexsmobs/tame_grizzly_bear"
+					criterion: ""
+					optional_task: true
+					title: "Domar um urso-pardo"
+					type: "advancement"
+				}
+			]
+			title: "Comida Certa, Bicho Certo"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			description: [
+				"A águia-careca é domada com Fish Oil, feito com quatro Blobfish e uma garrafa. Depois disso, a Falconry Glove de couro e pelo de urso deixa você pegar a ave. Dê um soco no ar olhando para um alvo e ela voa, ataca e volta."
+				"O capuz usa couro e pena de papa-léguas. Com ele você pilota a águia em voo e agacha para parar. Além de 150 blocos ela tenta voltar."
+				"Para achar Blobfish, desça ao fundo do mar. Tesoura tira o capuz."
+			]
+			icon: { id: "alexsmobs:falconry_glove" }
+			id: "54060E957C0E0701"
+			optional: true
+			rewards: [
+				{
+					id: "575B4F53414DCA7A"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "69A3D9E8C9216B7D"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Uma águia no braço"
+			tasks: [
+				{
+					id: "108FC80413E43448"
+					advancement: "alexsmobs:alexsmobs/tame_bald_eagle"
+					criterion: ""
+					title: "Domar uma águia"
+					type: "advancement"
+				}
+				{
+					id: "198E1AECF31871EC"
+					item: { count: 1, id: "alexsmobs:falconry_glove" }
+					type: "item"
+				}
+				{
+					id: "3F87272C8898CB09"
+					item: { count: 1, id: "alexsmobs:falconry_hood" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Falcoaria"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			description: [
+				"Elefantes vivem em savana e são domados com Acacia Blossom, uma flor que cai raramente das acácias. O adulto selvagem com presas não aceita. Para ter um assim, dome o filhote."
+				"Domado, ele aceita montaria, tapete e um baú com bastante espaço. A tesoura tira os dois."
+				"A manada se defende junta. Não bata em um deles para chamar atenção."
+			]
+			icon: { id: "alexsmobs:acacia_blossom" }
+			id: "669476A4760BED8E"
+			optional: true
+			rewards: [
+				{
+					id: "2EC809EBDDA3FC78"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2ECFAD16F7082106"
+					item: { count: 4, id: "minecraft:acacia_sapling" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Acácia na mão e paciência"
+			tasks: [
+				{
+					id: "2860A730B66070F7"
+					advancement: "alexsmobs:alexsmobs/tame_elephant"
+					criterion: ""
+					title: "Domar um elefante"
+					type: "advancement"
+				}
+				{
+					id: "6B222E72AC1EF5BC"
+					item: { count: 1, id: "alexsmobs:acacia_blossom" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "O Peso de um Elefante"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			description: [
+				"As Leafcutter Ants vivem na selva e levam folhas para o formigueiro. Nas câmaras embaixo dele cresce a Gongylidia, um fungo que sacia bem."
+				"Clique numa câmara coberta de fungo para colher. Sem um Shroomlight por perto, a colônia inteira ataca."
+				"Quebrar uma câmara raramente solta uma pupa, que na terra começa um formigueiro novo. Faça isso longe de árvore decorativa e de plantação."
+			]
+			icon: { id: "alexsmobs:gongylidia" }
+			id: "795CFF18CDAABB59"
+			optional: true
+			rewards: [
+				{
+					id: "136E609365D909B0"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "3D3155AD6C9C7004"
+					item: { count: 16, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Uma fazenda que caminha"
+			tasks: [
+				{
+					id: "5BC562C9E2EADC32"
+					item: { count: 1, id: "alexsmobs:gongylidia" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "1E3E7A416C04BB07"
+					item: { count: 1, id: "alexsmobs:leafcutter_ant_pupa" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Formigueiro de Folhas"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			description: [
+				"As Roadrunner Boots aceleram na areia. O peitoral de escamas de crocodilo leva oito Crocodile Scutes. O Rocky Chestplate faz você rolar ao correr, e as calças de emu têm chance de desviar de projéteis."
+				"Nenhuma delas troca a sua armadura de combate. Guarde num baú perto da saída e vista a peça certa para a viagem."
+				"Escolha uma para começar. As outras tarefas são opcionais."
+			]
+			icon: { id: "alexsmobs:roadrunner_boots" }
+			id: "177DD5C438089954"
+			optional: true
+			rewards: [
+				{
+					id: "24BBD65D4496FC96"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "61878C86BE421AC3"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Peças do Alex's Mobs para situações específicas"
+			tasks: [
+				{
+					id: "1AADBF8BA82128DF"
+					item: { count: 1, id: "alexsmobs:roadrunner_boots" }
+					type: "item"
+				}
+				{
+					id: "5A832695FE1882D2"
+					item: { count: 1, id: "alexsmobs:crocodile_chestplate" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "2C7A50CDB40E1060"
+					item: { count: 1, id: "alexsmobs:rocky_chestplate" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "2C374843BDC8A110"
+					item: { count: 1, id: "alexsmobs:emu_leggings" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Roupa com Função"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			description: [
+				"O Echolocator usa dois dentes de cachalote, âmbar cinzento e ferro. O som dele revela cavernas próximas."
+				"Junte o aparelho a quatro Ender Pearls e ele vira Endolocator. Nessa forma ele aponta o portal do End quando há uma fortaleza por perto. Os dois têm usos limitados."
+				"O cachalote às vezes perde um dente ao atacar lulas. Em tempestade forte ele pode encalhar na praia: empurre-o de volta sem ferir e ele pode deixar o âmbar como agradecimento."
+			]
+			icon: { id: "alexsmobs:echolocator" }
+			id: "754D9514B22AB28F"
+			optional: true
+			rewards: [
+				{
+					id: "3FF8168DF34B7624"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "23E52855BD79821E"
+					item: { count: 4, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Ecolocalizador e portal do End"
+			tasks: [
+				{
+					id: "478C7EBF17420F36"
+					item: { count: 1, id: "alexsmobs:echolocator" }
+					type: "item"
+				}
+				{
+					id: "7786B0C9D403189A"
+					item: { count: 1, id: "alexsmobs:endolocator" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Ouvir a Pedra"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			description: [
+				"Coloque uma Crimson Mosquito Larva numa Capsid para obter a Mysterious Worm. Jogada no vazio do End, ela chama o Void Worm, um chefe comprido que atravessa portais."
+				"Bata só na cabeça. Se um segmento do corpo se rompe, o chefe vira dois. Lute sobre uma ilha larga, com arma de alcance e algo contra queda."
+				"Mandíbulas e olho do chefe, com netherita, formam o Dimensional Carver. Ele abre um portal até o seu ponto de renascimento e outro de volta, que dura um minuto. São só 20 usos."
+			]
+			icon: { id: "alexsmobs:mysterious_worm" }
+			id: "4CB4B1834CF07F84"
+			optional: true
+			rewards: [
+				{
+					id: "28047B12E145C9BB"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "3690EFF6047319C7"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			subtitle: "Void Worm: prepare antes de soltar a minhoca"
+			tasks: [
+				{
+					id: "4BDBAD54E973CE55"
+					advancement: "alexsmobs:alexsmobs/void_worm_summon"
+					criterion: ""
+					title: "Chamar o Void Worm"
+					type: "advancement"
+				}
+				{
+					id: "20EA784DA5047D6A"
+					advancement: "alexsmobs:alexsmobs/void_worm_kill"
+					criterion: ""
+					title: "Vencer o Void Worm"
+					type: "advancement"
+				}
+				{
+					id: "64F51820E36E2623"
+					item: { count: 1, id: "alexsmobs:dimensional_carver" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "A Isca do Vazio"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			description: [
+				"O golem de cobre do Friends & Foes anda pela sala e aperta botões de cobre. Dá para usar isso em iluminação, porta e brinquedo de redstone. Com o tempo ele oxida, como o bloco."
+				"O Glare vive em caverna exuberante e se irrita com lugar escuro. Dome com Glow Berries e leve-o para conferir a luz da mina."
+			]
+			icon: { id: "minecraft:carved_pumpkin" }
+			id: "1AAF813815BE2E8B"
+			optional: true
+			rewards: [
+				{
+					id: "17981FC98170E8A6"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "16DFF39AD65355F7"
+					item: { count: 8, id: "minecraft:glow_berries" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Golem de cobre e Glare"
+			tasks: [
+				{
+					id: "607C4D80B61F2876"
+					advancement: "friendsandfoes:adventure/summon_copper_golem"
+					criterion: ""
+					title: "Montar um golem de cobre"
+					type: "advancement"
+				}
+				{
+					id: "42BE335D7779BB0E"
+					advancement: "friendsandfoes:husbandry/tame_a_glare"
+					criterion: ""
+					title: "Domar um Glare"
+					type: "advancement"
+				}
+			]
+			title: "Ajudantes de Cobre e Folha"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			description: [
+				"O Rascal aparece no fundo de minas e quer brincar. Ache-o três vezes e a brincadeira termina. Não bata nele: basta encontrar."
+				"O Illusioner é o oposto. Ele cria cópias de si mesmo e atira. Derrote o verdadeiro; o Totem of Illusion que ele solta usa o mesmo truque a seu favor quando sua vida cai abaixo da metade."
+			]
+			icon: { id: "minecraft:lantern" }
+			id: "3611B5460FE28673"
+			optional: true
+			rewards: [
+				{
+					id: "312A0B5954B782D8"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "5DF8A739FF4FDEF3"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Encontre o Rascal três vezes"
+			tasks: [
+				{
+					id: "5F72A673DC574D46"
+					advancement: "friendsandfoes:adventure/complete_hide_and_seek_game"
+					criterion: ""
+					title: "Vencer o esconde-esconde"
+					type: "advancement"
+				}
+				{
+					id: "401BC0E6FE00028C"
+					advancement: "friendsandfoes:adventure/kill_illusioner"
+					criterion: ""
+					optional_task: true
+					title: "Derrotar o Illusioner"
+					type: "advancement"
+				}
+				{
+					id: "101EB1183AC3A6DF"
+					item: { count: 1, id: "friendsandfoes:totem_of_illusion" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Esconde-esconde"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			description: [
+				"A cidadela parece uma fortaleza, mas quem manda nela é o Wildfire. Ele usa escudos, então espere cada um cair antes de gastar suas melhores flechas."
+				"Leve poção de resistência ao fogo e blocos para fechar corredor. Os fragmentos que ele solta formam a Wildfire Crown."
+				"Marque o portal antes de entrar. Voltar com a mochila cheia é a parte que mais dá errado."
+			]
+			icon: { id: "friendsandfoes:wildfire_crown" }
+			id: "4AF338DF7D9C3120"
+			optional: true
+			rewards: [
+				{
+					id: "6A21BCDFE9CF9E12"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "63B918941C2FAC35"
+					table_id: 1291970466400124091L
+					type: "choice"
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			subtitle: "Wildfire guarda a coroa"
+			tasks: [
+				{
+					id: "73F2F45337F4CF68"
+					advancement: "friendsandfoes:nether/find_citadel"
+					criterion: ""
+					title: "Entrar em uma cidadela"
+					type: "advancement"
+				}
+				{
+					id: "79934B131EFFDD46"
+					advancement: "friendsandfoes:nether/obtain_wildfire_crown"
+					criterion: ""
+					title: "Conseguir a coroa"
+					type: "advancement"
+				}
+			]
+			title: "A Cidadela no Nether"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			description: [
+				"Crie dois pinguins do Ecologics e espere o filhote crescer para receber uma Penguin Feather. Ele precisa de frio e de água por perto."
+				"Na praia quente, faça um Sandcastle com areia, um graveto e uma concha. Colocado junto aos ovos de tartaruga, ele protege o ninho."
+				"São duas formas de aumentar uma população sem levar nada embora."
+			]
+			icon: { id: "ecologics:sandcastle" }
+			id: "4515F8E360ACE6FB"
+			optional: true
+			rewards: [
+				{
+					id: "1B07F2FBC17FC685"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "6108B2DF6AF02341"
+					item: { count: 8, id: "minecraft:cod" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Pinguins e tartarugas"
+			tasks: [
+				{
+					id: "4EBA02836F803524"
+					advancement: "ecologics:husbandry/breed_penguin"
+					criterion: ""
+					title: "Criar pinguins"
+					type: "advancement"
+				}
+				{
+					id: "7497788E6FCA77B9"
+					item: { count: 1, id: "ecologics:sandcastle" }
+					type: "item"
+				}
+			]
+			title: "Gelo de um Lado, Areia do Outro"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			description: [
+				"Corte os casulos com tesoura para colher seda. Quatro unidades e uma barra de ferro fazem um Grappling Hook, que prende longe e puxa você."
+				"A Silk Lead é uma guia feita com seda e slime."
+				"Treine o gancho em altura baixa. Ele não cancela dano de queda se você soltar cedo."
+			]
+			icon: { id: "crittersandcompanions:grappling_hook" }
+			id: "1FE0160B13C55D50"
+			optional: true
+			rewards: [
+				{
+					id: "14D61E8942C0EECD"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "209F0972D0CDA820"
+					item: { count: 4, id: "minecraft:slime_ball" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Critters & Companions na escalada"
+			tasks: [
+				{
+					id: "400C923F01B175E2"
+					item: { count: 1, id: "crittersandcompanions:grappling_hook" }
+					type: "item"
+				}
+				{
+					id: "7DC80592F78E2797"
+					item: { count: 1, id: "crittersandcompanions:silk_lead" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Seda e Gancho"
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["2D60EB3F59F66550"]
+			description: [
+				"Escolha três espécies que vivam no mesmo tipo de lugar. Faça um cercado largo, água limpa, sombra e um portão duplo para nenhum fugir quando você entrar."
+				"O Hummingbird Feeder de cobre, vidro e girassol segura beija-flores por perto. Ponha flores ao redor."
+				"Deixe o caminho de visita do lado de fora. Placa, banco e luz baixa bastam para o lugar parecer cuidado."
+			]
+			icon: { id: "alexsmobs:hummingbird_feeder" }
+			id: "1EEF1F2C10125C0A"
+			optional: true
+			rewards: [
+				{
+					id: "23D851BD7DED812E"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "55BB1536417B9B67"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Um lugar para bichos que você quer manter"
+			tasks: [
+				{
+					id: "20179BC3A77AD716"
+					item: { count: 1, id: "alexsmobs:hummingbird_feeder" }
+					type: "item"
+				}
+				{
+					id: "125F55061B58FA67"
+					title: "[Confirmação manual] Minha reserva abriga pelo menos três espécies."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: Reserva"
+			x: 2.0d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Observe, alimente, dome ou enfrente. Cada ramo é livre."]
+	title: "Natureza · Animais e criaturas"
+}

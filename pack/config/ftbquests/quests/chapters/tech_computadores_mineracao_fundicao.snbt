@@ -5,14 +5,13 @@
 	group: "59C8B28EB9BEA3D6"
 	icon: { id: "computercraft:computer_advanced" }
 	id: "60AD27C8DD2A9DFE"
-	order_index: 1
+	order_index: 8
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"[Opcional] Objetivo: conhecer mods de computação Lua, mineração controlada, fundição multibloco, simulação de mobs e replicação."
-				"Aviso de balanceamento: dimensões de mineração e quarries são Era V+ — explore primeiro antes de automatizar!"
-				"Dica: use Silent Gear para criar ferramentas modulares reparáveis e evolutivas."
+				"Cada quest daqui apresenta um mod que resolve um problema específico: programar, minerar em área, fundir metal, proteger, simular mobs ou refazer itens a partir de matéria."
+				"Não há ordem. Mineração automática fica cara antes da Era V, então quem está no começo aproveita mais a fundição e as ferramentas do Silent Gear."
 			]
 			icon: { id: "computercraft:computer_advanced" }
 			id: "78B2A7878E1E8F32"
@@ -26,24 +25,24 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Ferramentas de alto impacto para sua base"
+			subtitle: "Nove ferramentas, nenhuma obrigatória"
 			tasks: [
 				{
 					id: "1E36A25FCF65643B"
-					title: "[Checklist manual] Conheci os sistemas especializados desta página."
+					title: "Escolhi qual destes mods resolve um problema da minha base."
 					type: "checkmark"
 				}
 			]
 			title: "Guia: Automação Especializada"
 			x: 0.0d
-			y: 0.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"O que são: Computadores, Turtles e Monitores controlam máquinas, portas, estoques e até o Parque Genesis!"
-				"Periféricos: ME Bridge / RS Bridge leem e solicitam crafting via código; Geo Scanner e Colony Integrator automatizam dados."
-				"Dica: ative labels nos computadores para não perder scripts ao quebrá-los!"
+				"O computador roda programas em Lua. A turtle é um computador que anda, cava e constrói. Periféricos encostados neles viram fonte de dados: tanque, bateria, estoque."
+				"A ME Bridge liga o computador à sua rede AE2. Com ela, um programa lista o estoque e pede uma fabricação. Existe a versão para Refined Storage."
+				"Dê um nome ao computador com o comando label set. Sem nome, os arquivos se perdem quando você quebra o bloco."
 			]
 			icon: { id: "computercraft:computer_advanced" }
 			id: "2D9FD42B604C34C1"
@@ -56,7 +55,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Programe sua base em Lua"
+			subtitle: "Um computador que enxerga a base"
 			tasks: [
 				{
 					id: "2D4C7CC4CA75167E"
@@ -75,15 +74,15 @@
 				}
 			]
 			title: "CC: Tweaked & Advanced Peripherals"
-			x: 2.4d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["2D9FD42B604C34C1"]
+			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"Builder: insira uma Shape Card (Quarry/Clear/Pump) para minerar áreas inteiras sem sair da base!"
-				"Utility: Matter Transmitter/Receiver (Era V) criam teleporte instantâneo; Crafter Tier 3 automatiza receitas 3×3 rápidas."
-				"Dica: use Charged Porter para voltar de qualquer dimensão ao receptor selecionado."
+				"O Builder lê um cartão de forma e age sobre a área descrita nele. O cartão de pedreira retira os blocos e manda tudo para um baú encostado. Há cartões que devolvem terra no lugar ou que usam Toque Suave."
+				"Defina o tamanho e o deslocamento na tela do cartão. Ligue a visualização antes de começar e confira se a área não alcança a sua base."
+				"O Crafter guarda várias receitas de bancada e as repete com o que chegar no baú interno. O de nível 3 é o que guarda mais."
 			]
 			icon: { id: "rftoolsbuilder:builder" }
 			id: "1DAF60156380793C"
@@ -96,7 +95,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Quarries, bombas, teleporte e crafters"
+			subtitle: "Escave uma área sem sair do lugar"
 			tasks: [
 				{
 					id: "53A4A6A1DCFE13B1"
@@ -114,16 +113,16 @@
 					type: "item"
 				}
 			]
-			title: "RFTools Builder & Utility"
-			x: 4.8d
-			y: 0.0d
+			title: "RFTools · Builder e Crafter"
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["1DAF60156380793C"]
+			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"QuarryPlus (Era V/VI): Quarry e Adv. Quarry escavam com encantamentos (Fortune/Silk/Efficiency) e alto custo FE."
-				"Every Mining Dimension (Era V): portais seguros para Overworld/Nether/End de mineração — preserve a paisagem da sua base!"
-				"Nota: não substitui viagens espaciais obrigatórias (Desh/Ostrum/Calorite)."
+				"A dimensão de mineração existe para ser esburacada. Coloque o bloco de teleporte, clique e monte a pedreira lá dentro. A versão do mundo comum é a mais simples para começar."
+				"A Quarry escava camada por camada e aceita encantamentos de picareta: Eficiência acelera, Fortuna rende mais, Toque Suave traz o bloco inteiro. Cada um aumenta o gasto de energia."
+				"Minérios de outros planetas, como desh, ostrum e calorite, continuam exigindo a viagem."
 			]
 			icon: { id: "quarryplus:quarry" }
 			id: "74A72DE9FCCC2C9C"
@@ -136,7 +135,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Mineração em escala com energia"
+			subtitle: "Minere onde a paisagem não importa"
 			tasks: [
 				{
 					id: "4AC1484CFAFA6A9A"
@@ -149,18 +148,18 @@
 					type: "item"
 				}
 			]
-			title: "QuarryPlus & Every Mining Dimension"
-			x: 7.2d
-			y: 0.0d
+			title: "QuarryPlus & dimensões de mineração"
+			x: 2.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["74A72DE9FCCC2C9C"]
+			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"Como montar: Fire Bricks + Foundry Controller + Tank (lava) + Drain + Casting Table / Basin."
-				"Por quê: derrete minérios e cria ligas líquidas com ótima compatibilidade visual e moldes reutilizáveis."
-				"Dica: ótimo para produzir blocos/engrenagens em lote sem poluir a bancada."
+				"O molde é feito na própria mesa: ponha uma placa pronta e despeje 360 mB de aço derretido em cima. A placa se perde, mas o molde não se gasta e vale para qualquer metal."
+				"A bacia dá bloco inteiro, com o mesmo metal de nove lingotes. Um pulso de redstone na torneira despeja uma vez; um relógio de redstone transforma a mesa em linha automática."
+				"A bobina líquida queima combustível do tanque. A bobina elétrica usa energia e dispensa a lava. Só troque quando a rede aguentar sem cair."
 			]
-			icon: { id: "productivemetalworks:black_foundry_controller" }
+			icon: { id: "productivemetalworks:plate_cast" }
 			id: "46BE1641E26BD501"
 			optional: true
 			rewards: [
@@ -171,36 +170,36 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Fundição multibloco com moldes"
+			subtitle: "Depois do primeiro lingote"
 			tasks: [
 				{
 					id: "7BF1DC8E7E5230E7"
-					item: { count: 1, id: "productivemetalworks:black_foundry_controller" }
+					item: { count: 1, id: "productivemetalworks:plate_cast" }
 					type: "item"
 				}
 				{
 					id: "1A5E6E6556B4F584"
-					item: { count: 1, id: "productivemetalworks:casting_table" }
+					item: { count: 1, id: "productivemetalworks:casting_basin" }
 					type: "item"
 				}
 				{
 					id: "42E907C38A17194E"
-					item: { count: 1, id: "productivemetalworks:casting_basin" }
+					item: { count: 1, id: "productivemetalworks:powered_heating_coil" }
 					type: "item"
 				}
 			]
-			title: "Productive Metalworks"
-			x: 9.6d
-			y: 0.0d
+			title: "Fundição: molde, bacia e energia"
+			x: 2.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["46BE1641E26BD501"]
+			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"MFFS (Era VI): Coercion Deriver + Fortron Capacitor + Projector criam escudos de contenção para bases, reatores e parques!"
-				"Modular Machinery Reborn: base pronta para engenharia de multiblocos customizados com hatches de energia/itens."
-				"Dica: combine MFFS com Biometric Identifier para permitir passagem apenas da sua equipe."
+				"O molde define o formato: cubo, esfera, cilindro, pirâmide ou tubo. Cada Scale Module aumenta o campo, e o gasto de Fortron cresce junto."
+				"O Biometric Identifier guarda quem pode passar. Grave um cartão de identidade por pessoa, ponha no aparelho e use a mesma frequência do projetor."
+				"Teste a porta com o campo pequeno e uma segunda pessoa do lado de fora. Descobrir um erro de permissão com o reator ligado é bem pior."
 			]
-			icon: { id: "mffs:coercion_deriver" }
+			icon: { id: "mffs:cube_mode" }
 			id: "610E7ABFAFAD28D8"
 			optional: true
 			rewards: [
@@ -211,36 +210,37 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Campos de força e multiblocos próprios"
+			subtitle: "MFFS depois da primeira parede"
 			tasks: [
 				{
 					id: "1FAC3796626B6CDD"
-					item: { count: 1, id: "mffs:coercion_deriver" }
+					item: { count: 1, id: "mffs:cube_mode" }
 					type: "item"
 				}
 				{
 					id: "4FB3953900C119BA"
-					item: { count: 1, id: "mffs:projector" }
+					item: { count: 1, id: "mffs:scale_module" }
+					count: 2L
 					type: "item"
 				}
 				{
 					id: "28C937BF3CF10088"
-					item: { count: 1, id: "modular_machinery_reborn:controller" }
+					item: { count: 1, id: "mffs:biometric_identifier" }
 					type: "item"
 				}
 			]
-			title: "MFFS & Modular Machinery Reborn"
-			x: 9.6d
-			y: 1.9d
+			title: "Campo de força: molde e permissão"
+			x: 2.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["610E7ABFAFAD28D8"]
+			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"Como funciona: use Goo Tiers para transformar blocos e forjar ligas modernas (Ferricore → Eclipse Alloy)."
-				"Balanceamento (Fase 9): minimum_machine_tick_speed = 4; Celestigem (Era V) e Eclipse Alloy/Time Wand (Era VIII)."
-				"Dica: ferramentas JDT têm habilidades modulares (ore miner, tree feller, teleporte, etc.) configuráveis!"
+				"A gosma transforma blocos encostados nela. A primeira faz ferricore. A segunda leva pó de blaze, fungo do Nether e redstone em volta da primeira, e faz blazegold."
+				"Alimente a gosma com o item que ela pede para mantê-la ativa. Coloque o bloco de origem ao lado e espere: a mudança acontece aos poucos, sem energia."
+				"Cada nível libera máquinas e ferramentas novas. As máquinas desta família quebram, colocam e clicam em blocos, com alcance e filtro na tela."
 			]
-			icon: { id: "justdirethings:gooblock_tier1" }
+			icon: { id: "justdirethings:gooblock_tier2" }
 			id: "14B5713871CCCF68"
 			optional: true
 			rewards: [
@@ -251,16 +251,16 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Ferricore → Blazegold → Celestigem → Eclipse"
+			subtitle: "Do ferricore ao blazegold"
 			tasks: [
 				{
 					id: "1AA79A746AAB3AEF"
-					item: { count: 1, id: "justdirethings:gooblock_tier1" }
+					item: { count: 1, id: "justdirethings:gooblock_tier2" }
 					type: "item"
 				}
 				{
 					id: "33461B13C3B8416D"
-					item: { count: 1, id: "justdirethings:ferricore_ingot" }
+					item: { count: 1, id: "justdirethings:blazegold_ingot" }
 					count: 4L
 					type: "item"
 				}
@@ -270,16 +270,16 @@
 					type: "item"
 				}
 			]
-			title: "Just Dire Things · Máquinas & Goo"
-			x: 7.2d
-			y: 1.9d
+			title: "Just Dire Things · A segunda gosma"
+			x: 2.0d
+			y: 7.5d
 		}
 		{
-			dependencies: ["14B5713871CCCF68"]
+			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"Fluxo: Deep Learner + Data Model → treine matando mobs → Simulation Chamber (FE + Prediction Matrix) → Loot Fabricator!"
-				"Por quê: substitui fazendas barulhentas e lagadas de Wither, Enderman, Blaze e Guardian por máquinas limpas!"
-				"Dica: sempre evolua o modelo para 'Self Aware' para taxa máxima de previsão."
+				"O Model Framework é um modelo vazio. Clique com ele num mob para criar o modelo daquela espécie. Ponha o modelo no Deep Learner, leve o aparelho no inventário e mate aquele mob: cada morte dá dados."
+				"O modelo começa sem utilidade e melhora por níveis até Self Aware. Níveis altos acertam mais, então vale treinar bastante antes de montar a linha de simulação."
+				"A Simulation Chamber gasta uma Prediction Matrix por tentativa. Uma receita rende 16: faça um lote grande de uma vez."
 			]
 			icon: { id: "hostilenetworks:deep_learner" }
 			id: "11B35C3FFB4E0947"
@@ -292,7 +292,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Drops de mobs/bosses sem lag"
+			subtitle: "Ensine a máquina antes de simular"
 			tasks: [
 				{
 					id: "5E2A57B745CF1FC6"
@@ -301,25 +301,26 @@
 				}
 				{
 					id: "2716EFCBE91CA6CE"
-					item: { count: 1, id: "hostilenetworks:sim_chamber" }
+					item: { count: 1, id: "hostilenetworks:blank_data_model" }
 					type: "item"
 				}
 				{
 					id: "1CF2AA59294FF654"
-					item: { count: 1, id: "hostilenetworks:loot_fabricator" }
+					item: { count: 1, id: "hostilenetworks:prediction_matrix" }
+					count: 16L
 					type: "item"
 				}
 			]
-			title: "Hostile Neural Networks (HNN)"
-			x: 4.8d
-			y: 1.9d
+			title: "Hostile Neural Networks · Treino"
+			x: 2.0d
+			y: 9.0d
 		}
 		{
-			dependencies: ["11B35C3FFB4E0947"]
+			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"Fluxo: Disintegrator converte itens excedentes em matéria básica → Identification Chamber → Replicator reconstrói peças!"
-				"Dica: excelente complemento ao AE2/RS e ProjectE (respeitando limites do pack)."
-				"Verificação: conecte os módulos via Matter Network Pipe e armazene no Matter Tank."
+				"O Disintegrator desfaz itens em tipos de matéria. A Identification Chamber estuda um item e grava a receita dele num chip. O Replicator gasta matéria e energia para refazer esse item."
+				"Todas as máquinas e tanques ficam ligados pelo Matter Network Pipe. Um tanque guarda um tipo de matéria, por isso reserve espaço para vários."
+				"Comece por algo que você tem de sobra. O JEI mostra quais itens têm valor de matéria; sem esse valor, a máquina não desmonta nem refaz."
 			]
 			icon: { id: "replication:disintegrator" }
 			id: "570002CF061963EE"
@@ -332,7 +333,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Desintegre excesso e replique itens"
+			subtitle: "Desmonte o que sobra e refaça o que falta"
 			tasks: [
 				{
 					id: "29DE600E50F2AFD1"
@@ -351,16 +352,16 @@
 					type: "item"
 				}
 			]
-			title: "Replication · Síntese por Matéria"
-			x: 2.4d
-			y: 1.9d
+			title: "Replication · Matéria"
+			x: 2.0d
+			y: 10.5d
 		}
 		{
-			dependencies: ["570002CF061963EE"]
+			dependencies: ["78B2A7878E1E8F32"]
 			description: [
-				"Como usar: Blueprints moldam lâmina/cabo/revestimento; repare usando Repair Kit sem perder encantamentos."
-				"Upgrade: use Salvager para recuperar materiais e Starlight Charger para bônus nos metais."
-				"Dica: Crimson Iron (Nether) e Azure Silver (End) são excelentes materiais intermediários!"
+				"O molde define a peça e o material define o resultado. Uma lâmina pode misturar metais diferentes: dureza de um, velocidade de outro. A tela mostra os números antes de você gastar."
+				"O Blueprint Book guarda os moldes num espaço só. O Repair Kit conserta a ferramenta com sobra de material e mantém os encantamentos. O Salvager desmonta equipamento velho e devolve parte dele."
+				"O ferro carmesim vem do Nether e é um bom segundo material, depois do ferro comum."
 			]
 			icon: { id: "silentgear:blueprint_book" }
 			id: "3EA2BB4E64D2203B"
@@ -373,7 +374,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Combine ligas e evolua sem perder"
+			subtitle: "Misture materiais e conserte no caminho"
 			tasks: [
 				{
 					id: "653A0717E45D7DDA"
@@ -392,11 +393,11 @@
 					type: "item"
 				}
 			]
-			title: "Silent Gear · Ferramentas Modulares"
-			x: 0.0d
-			y: 1.9d
+			title: "Silent Gear · Ferramentas por partes"
+			x: 2.0d
+			y: 12.0d
 		}
 	]
-	subtitle: ["CC: Tweaked, RFTools, QuarryPlus, Metalworks, MFFS, JDT, HNN, Replication, Silent Gear"]
+	subtitle: ["Programas, pedreiras, metal derretido, campos de força e drops simulados"]
 	title: "Computadores, Mineração, Fundição, HNN & Replication"
 }

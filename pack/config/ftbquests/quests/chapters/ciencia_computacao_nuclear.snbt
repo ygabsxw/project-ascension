@@ -1,0 +1,575 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ciencia_computacao_nuclear"
+	group: "13542239B7A252E7"
+	icon: { id: "computercraft:computer_normal" }
+	id: "5A8FE9D4238F65FB"
+	order_index: 2
+	quest_links: [
+		{
+			id: "1955B7A7D866F011"
+			linked_quest: "3941589425B9CE22"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 11.1d
+		}
+		{
+			id: "1759EEC53014B0E3"
+			linked_quest: "2D9FD42B604C34C1"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 11.1d
+		}
+		{
+			id: "7CF8E8D3CBB86514"
+			linked_quest: "486540D68F3BC4C1"
+			shape: "hexagon"
+			size: 1.25d
+			x: 4.0d
+			y: 11.1d
+		}
+		{
+			id: "680D8C7E7258C46D"
+			linked_quest: "1C692C304A6B0606"
+			shape: "hexagon"
+			size: 1.25d
+			x: 6.0d
+			y: 11.1d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"Computador faz o que está escrito, na ordem em que está escrito. No CC: Tweaked, a linguagem é Lua e tudo roda dentro do jogo, sem internet."
+				"O pack traz uma biblioteca pronta. Abra um computador e digite: help ascension. A lista mostra cada programa e como usar."
+				"Os programas são só leitura. Para mudar um, copie: copy /rom/programs/ascension/energia.lua minha.lua, e depois edit minha.lua."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "547351BA8ED7A94F"
+			optional: true
+			rewards: [
+				{
+					id: "3BE3EB0FFE8E03A7"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "1CBA8300DE9E6C34"
+					item: { count: 16, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Biblioteca científica"
+			tasks: [
+				{
+					id: "16A721387B81792F"
+					item: { count: 1, id: "computercraft:computer_normal" }
+					type: "item"
+				}
+				{
+					id: "159DB59A4E93E7A6"
+					title: "[Confirmação manual] Abri a ajuda com help ascension"
+					type: "checkmark"
+				}
+			]
+			title: "O Primeiro Programa"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["547351BA8ED7A94F"]
+			description: [
+				"Um computador lê o bloco encostado nele. Para alcançar o resto da sala, use Wired Modem em cada máquina e Networking Cable entre eles."
+				"Clique em cada modem até a luz acender: o nome do periférico aparece no chat. Sem o clique, o programa não enxerga a máquina."
+				"Um modem inteiro em forma de bloco também serve e liga as faces ao redor."
+			]
+			icon: { id: "computercraft:wired_modem" }
+			id: "15F28A35C463C394"
+			optional: true
+			rewards: [
+				{
+					id: "7931C8DE2034AEC0"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "7B24FDBB39EDEF59"
+					item: { count: 32, id: "minecraft:stone" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Rede com fio"
+			tasks: [
+				{
+					id: "6D47D620CC38016A"
+					item: { count: 1, id: "computercraft:wired_modem" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "727A11B02D17BF74"
+					item: { count: 1, id: "computercraft:cable" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Ligar Computador e Máquina"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15F28A35C463C394"]
+			description: [
+				"Dado bom responde a uma pergunta. O programa energia responde se a bateria está enchendo ou esvaziando; tanques diz qual fluido está acabando."
+				"Ligue uma bateria e um tanque por modem e digite o nome do programa. Com um monitor na rede, a tela vai para ele. Q encerra."
+				"O saldo de energia é a diferença entre duas leituras. Ele não mostra quanto o gerador produz."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "1AA360D16D48FDC0"
+			optional: true
+			rewards: [
+				{
+					id: "3F33BEB9209BE696"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "222F23344C0D85B1"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "energia e tanques"
+			tasks: [
+				{
+					id: "3ED64FA3CDD43A8A"
+					title: "[Confirmação manual] Li uma bateria ou um tanque com os programas da biblioteca"
+					type: "checkmark"
+				}
+			]
+			title: "Ler a Base em Números"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15F28A35C463C394"]
+			description: [
+				"Procurar em dez baús é trabalho de computador. O programa inventario soma tudo o que estiver ligado e mostra do maior para o menor."
+				"Escreva parte do nome em inglês para filtrar, por exemplo: inventario iron. Ele aceita baú, barril, gaveta e cofre que apareçam como inventário."
+				"Se um baú faltar na conta, o modem dele está apagado ou não encosta no bloco."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "3D0F4F5F6910F10C"
+			optional: true
+			rewards: [
+				{
+					id: "22E46EBCD3CB9659"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "28E2A10A5C949062"
+					item: { count: 4, id: "minecraft:barrel" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Somar baús"
+			tasks: [
+				{
+					id: "27524FA0EA00EDE4"
+					title: "[Confirmação manual] Somei o conteúdo de dois ou mais inventários"
+					type: "checkmark"
+				}
+			]
+			title: "Inventário Total"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3D0F4F5F6910F10C"]
+			description: [
+				"Um limite e uma ação já formam um controle automático. O programa estoque lê a rede digital e liga redstone quando o item fica abaixo do mínimo."
+				"Use ME Bridge no AE2 ou RS Bridge no Refined Storage. Exemplo: estoque minecraft:iron_ingot 256 back. O sinal pode ligar uma máquina ou um exportador."
+				"Se a rede não responder, o sinal desliga. É melhor parar do que produzir sem controle."
+			]
+			icon: { id: "advancedperipherals:me_bridge" }
+			id: "26AA4536A71340D9"
+			optional: true
+			rewards: [
+				{
+					id: "2B78BA1B7A6E28FC"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "6CCD57B1D5EB8AEB"
+					item: { count: 4, id: "minecraft:comparator" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Decisão automática"
+			tasks: [
+				{
+					id: "6E6B3A503C9D947F"
+					item: { count: 1, id: "advancedperipherals:me_bridge" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "286548629FE21FAA"
+					item: { count: 1, id: "advancedperipherals:rs_bridge" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "35D3F025111A677D"
+					title: "[Confirmação manual] Controlei uma máquina pelo nível de estoque"
+					type: "checkmark"
+				}
+			]
+			title: "Estoque Mínimo"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["547351BA8ED7A94F"]
+			description: [
+				"Uma turtle é um computador que anda, cava e coloca blocos. O programa fazenda colhe só o que está maduro e replanta."
+				"Equipe uma ferramenta, dê carvão com refuel all e deixe mudas nas quatro primeiras vagas. Comece num canto, um bloco acima da plantação. Exemplo: fazenda 9 9."
+				"A largura cresce para a direita. Um baú atrás do ponto de partida recebe a colheita."
+			]
+			icon: { id: "computercraft:turtle_normal" }
+			id: "29EBCFC8840A15E2"
+			optional: true
+			rewards: [
+				{
+					id: "16784C5E370B6A59"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1D48CBE4FA80590E"
+					table_id: 3811747923391527120L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Turtle fazendeira"
+			tasks: [
+				{
+					id: "67A723134DE7B983"
+					item: { count: 1, id: "computercraft:turtle_normal" }
+					type: "item"
+				}
+				{
+					id: "1E83C4BD31E3D45A"
+					title: "[Confirmação manual] A turtle colheu e replantou uma área"
+					type: "checkmark"
+				}
+			]
+			title: "Robô no Campo"
+			x: 2.0d
+			y: 5.25d
+		}
+		{
+			dependencies: ["1AA360D16D48FDC0"]
+			description: [
+				"Um painel útil mostra poucas coisas, grandes e no lugar por onde você passa. O programa painel resume energia, fluidos e itens."
+				"Junte monitores num retângulo e ligue à mesma rede com fio. Para iniciar sozinho, crie um arquivo startup.lua com: shell.run(\"painel\")."
+				"Benefício: ascension_electronics_lab traz uma sala pronta para monitores e bastidores."
+			]
+			icon: { id: "computercraft:monitor_normal" }
+			id: "23EDE383FC6936AC"
+			optional: true
+			rewards: [
+				{
+					id: "16AA61D98F96A796"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "292DC1FCF82B6474"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Painel da base"
+			tasks: [
+				{
+					id: "7B8FE8E5020A9E95"
+					item: { count: 1, id: "computercraft:monitor_normal" }
+					count: 6L
+					type: "item"
+				}
+				{
+					id: "44D2D4E12AEA5093"
+					title: "[Confirmação manual] Deixei um painel ligado na base"
+					type: "checkmark"
+				}
+			]
+			title: "Sala de Controle"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D0F4F5F6910F10C"]
+			description: [
+				"Programa sem cópia some junto com o computador quebrado. Um disquete leva o arquivo de uma máquina para outra."
+				"Com um Disk Drive ao lado, use: copy minha.lua disk/minha.lua. A impressora passa texto para o papel com tinta e folhas."
+				"Benefício: com chapas de plástico e um circuito básico você monta duas Peripheral Casings. A receita de ferro e redstone continua."
+			]
+			icon: { id: "computercraft:disk" }
+			id: "1F304B0B7D8DF34F"
+			optional: true
+			rewards: [
+				{
+					id: "248E5D35A81C7454"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "7E3C175A15AF3A69"
+					item: { count: 16, id: "minecraft:paper" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Documentar o código"
+			tasks: [
+				{
+					id: "74CCD0B6A3929956"
+					item: { count: 1, id: "computercraft:disk" }
+					type: "item"
+				}
+				{
+					id: "1DFE30FEBAAE6DEB"
+					item: { count: 1, id: "computercraft:disk_drive" }
+					type: "item"
+				}
+				{
+					id: "675A1A8664D760BF"
+					item: { count: 1, id: "computercraft:printer" }
+					type: "item"
+				}
+			]
+			title: "Guardar e Imprimir"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			description: [
+				"Radiação não se vê: mede-se. O Geiger Counter mostra o nível do lugar onde você está."
+				"Meça antes de construir, para conhecer o valor normal, e repita depois que o reator ligar. Uma diferença mostra o vazamento antes do dano."
+				"Deixe um contador na porta da sala do reator. O hábito vale mais do que a armadura."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "68712F981ACEC7C3"
+			optional: true
+			rewards: [
+				{
+					id: "1883E8EE762C3FAA"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "41EA6B018B81F0F5"
+					item: { count: 16, id: "minecraft:yellow_concrete" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Radiação ambiente"
+			tasks: [
+				{
+					id: "1F91F108B807B0B9"
+					advancement: "mekanism:environmental_radiation"
+					criterion: ""
+					title: "Meça o ambiente com o Geiger Counter"
+					type: "advancement"
+				}
+			]
+			title: "Ouvir o Invisível"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["68712F981ACEC7C3"]
+			description: [
+				"Três coisas reduzem a dose: ficar menos tempo, ficar mais longe e colocar barreira. A roupa Hazmat cobre a terceira."
+				"Vista o conjunto completo; faltando uma peça, a proteção cai. O Dosimeter mostra quanto você já acumulou."
+				"Guarde um traje fora da área de risco. Dentro da sala contaminada ele não ajuda."
+			]
+			icon: { id: "mekanism:dosimeter" }
+			id: "6CFB631872842843"
+			optional: true
+			rewards: [
+				{
+					id: "31477CFC17CA9BEB"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "5C3F72D29A8AA104"
+					item: { count: 1, id: "minecraft:milk_bucket" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Proteção radiológica"
+			tasks: [
+				{
+					id: "1EA4EA7A264F109E"
+					advancement: "mekanism:radiation_prevention"
+					criterion: ""
+					title: "Tenha o traje Hazmat"
+					type: "advancement"
+				}
+				{
+					id: "6CB5509210D86104"
+					item: { count: 1, id: "mekanism:dosimeter" }
+					type: "item"
+				}
+			]
+			title: "Tempo, Distância, Barreira"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["6CFB631872842843"]
+			description: [
+				"Minério de urânio não acende reator. Ele é concentrado, vira gás e só então passa pela centrífuga isotópica."
+				"O Yellow Cake é o primeiro produto do ciclo. O óxido de urânio reage depois com ácido fluorídrico e segue para a centrífuga."
+				"Não ligue o reator só porque o tanque encheu. Prepare antes o refrigerante, o destino do resíduo e o desligamento."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "22863EFA34066B8E"
+			optional: true
+			rewards: [
+				{
+					id: "13A6BEB292693FBF"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "6B9A9BDCE9B695CF"
+					item: { count: 8, id: "minecraft:lime_dye" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ciclo do urânio"
+			tasks: [
+				{
+					id: "1A12DF15445EC076"
+					advancement: "mekanism:yellow_cake"
+					criterion: ""
+					title: "Produza Yellow Cake"
+					type: "advancement"
+				}
+			]
+			title: "Do Minério ao Combustível"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"76B424115ECE3BBB"
+				"15F28A35C463C394"
+				"68712F981ACEC7C3"
+			]
+			description: [
+				"Uma proteção pode falhar; duas independentes raramente falham juntas. O SCRAM por redstone é a primeira. O programa reator é a segunda."
+				"Ligue o Logic Adapter do reator por modem e digite reator. Ele avisa com pouco refrigerante, resíduo quase cheio ou dano, e manda desligar."
+				"O alarme sai por redstone em back, ou no lado que você escrever. Benefício: ascension_scenic_reactor_hall serve de casa para o conjunto."
+			]
+			icon: { id: "computercraft:computer_normal" }
+			id: "666D1C289EB3BCA5"
+			optional: true
+			rewards: [
+				{
+					id: "18CA0FD93CB042FE"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "58677A11812C192A"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Alarme por computador"
+			tasks: [
+				{
+					id: "11CE92517B71130D"
+					title: "[Confirmação manual] Testei o alarme do reator antes da operação normal"
+					type: "checkmark"
+				}
+			]
+			title: "Duas Barreiras de Segurança"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["51C510E011307B49"]
+			description: [
+				"O acelerador do Oritech empurra um item por um anel até ele bater em outro. A velocidade da batida decide o que sai."
+				"Monte o caminho com anéis e motores, sempre dentro do alcance entre eles. Curvas fechadas pedem velocidade baixa; retas longas aceleram."
+				"Comece com um trajeto pequeno e itens comuns. Partícula rápida demais numa curva escapa e perde o material."
+			]
+			icon: { id: "oritech:accelerator_ring" }
+			id: "1B421A00CD4C4EF0"
+			optional: true
+			rewards: [
+				{
+					id: "3B3AF0CA176C623D"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "6419F245460C4FDB"
+					table_id: 9140667519192702100L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Acelerador de partículas"
+			tasks: [
+				{
+					id: "118F54C803306293"
+					item: { count: 1, id: "oritech:accelerator_ring" }
+					count: 12L
+					type: "item"
+				}
+				{
+					id: "696AD7C4550A0700"
+					item: { count: 1, id: "oritech:accelerator_motor" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "271BD8348A62A020"
+					title: "[Confirmação manual] Provoquei uma colisão no acelerador"
+					type: "checkmark"
+				}
+			]
+			title: "Colidir para Aprender"
+			x: 0.0d
+			y: 9.0d
+		}
+	]
+	subtitle: ["Lua, robótica, radiação e partículas"]
+	title: "Descobertas · Computação e Física Nuclear"
+}

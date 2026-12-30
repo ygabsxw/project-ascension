@@ -2,16 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "tech_automacao_logistica_cc"
-	group: "113CF6BCDD285672"
+	group: "59C8B28EB9BEA3D6"
 	icon: { id: "sfm:manager" }
 	id: "12EA2AEA833B60A6"
-	order_index: 4
+	order_index: 5
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar Universal Pipe (pipez:universal_pipe) e Improved Upgrade (pipez:improved_upgrade)."
-				"Como usar: use a Wrench do Pipez (Shift + clique direito na ponta conectada ao bloco de saída) para alternar para o modo 'Extract'. Insira upgrades na ponta de extração para liberar filtros e aumentar muito a taxa de transferência."
+				"Um tubo, uma chave e pronto. Clique com a chave do Pipez na ponta encostada no bloco de origem para ligar a extração. As outras pontas entregam sozinhas."
+				"O Universal Pipe leva item, fluido, energia e gás. Se você só precisa de um deles, o tubo próprio é mais barato."
+				"A melhoria vai na ponta que extrai, não no destino. Ela aumenta a velocidade e libera filtros e distribuição. Se nada anda, a extração está ligada do lado errado."
 			]
 			id: "6A808E6497D41AED"
 			rewards: [
@@ -27,7 +28,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Transporte rápido de itens, fluidos, energia e gases"
+			subtitle: "O tubo mais simples do pack"
 			tasks: [
 				{
 					id: "2526E60CF2AD0887"
@@ -41,15 +42,15 @@
 					type: "item"
 				}
 			]
-			title: "Pipez · Tubos Simples e Upgrades"
+			title: "Pipez"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["6A808E6497D41AED"]
 			description: [
-				"Objetivo: fabricar um Modular Router (modularrouters:modular_router)."
-				"Por quê: com Sender Modules e Puller Modules, um único bloco substitui uma teia de tubos — ideal para fábricas estéticas, altares mágicos (Ars Nouveau / Forbidden) e automação limpa!"
+				"O Modular Router tem um espaço de item e nove módulos, que rodam em ordem. Um módulo puxa, outro envia, outro larga no chão ou quebra o bloco da frente."
+				"Exemplo: um Puller tira do baú e um Sender manda para uma máquina à vista. Você troca uma linha de tubos por dois módulos."
+				"Ele é ótimo em altares e salas bonitas, onde tubo aparece. Para grandes volumes, prefira cabos ou AE2. A ordem dos módulos muda o resultado."
 			]
 			id: "60E9BF38813A197B"
 			rewards: [
@@ -60,7 +61,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Envie e puxe itens pelo ar entre máquinas próximas"
+			subtitle: "Um bloco, várias tarefas pequenas"
 			tasks: [
 				{
 					id: "1BF323B55204DC9F"
@@ -68,15 +69,15 @@
 					type: "item"
 				}
 			]
-			title: "Modular Routers · Logística Sem Fios"
-			x: 2.5d
-			y: -1.5d
+			title: "Modular Router"
+			x: 0.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["6A808E6497D41AED"]
 			description: [
-				"Objetivo: fabricar um XNet Controller (xnet:controller) e Connectors (xnet:connector_blue)."
-				"Por quê: permite configurar exatamente quantos itens manter num inventário ('keep 16 in machine'), prioridades e condições de redstone sem lag — excelente para reatores e linhas químicas!"
+				"O XNet leva item, fluido, energia e sinal pelo mesmo cabo, em até oito canais. O controlador guarda as regras; cada máquina recebe um conector da cor do cabo."
+				"A força dele está no detalhe. Você pode manter 16 itens dentro de uma máquina, dar prioridade a um destino ou só agir com sinal de redstone."
+				"Dê nome aos conectores assim que colocar. Sem nome, a tela vira uma lista de blocos iguais. Comece com um canal só e confirme que funciona."
 			]
 			id: "1CB049A1C9B02E99"
 			rewards: [
@@ -87,7 +88,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Até 8 canais de itens, fluidos, energia e lógica por 1 cabo"
+			subtitle: "Uma rede com regras por conexão"
 			tasks: [
 				{
 					id: "20EBB00DEDB214B2"
@@ -101,16 +102,15 @@
 					type: "item"
 				}
 			]
-			title: "XNet · Redes de Cabos Inteligentes"
-			x: 2.5d
-			y: 1.5d
+			title: "XNet"
+			x: 0.0d
+			y: 3.0d
 		}
 		{
-			dependencies: ["6A808E6497D41AED"]
 			description: [
-				"Objetivo: fabricar Factory Manager (sfm:manager), Inventory Cables (sfm:cable), Program Disk (sfm:disk) e Label Gun (sfm:labelgun)."
-				"Como funciona: conecte suas máquinas ao Manager com Inventory Cables, rotule cada bloco com a Label Gun (ex.: 'entrada', 'fornalha', 'saida') e escreva um script legível no Disk como 'EVERY 20 TICKS DO INPUT FROM entrada OUTPUT TO fornalha END'."
-				"Por quê: é um dos mods mais leves em TPS de todo o Minecraft para automação pesada!"
+				"Ligue as máquinas ao Factory Manager com cabos de inventário e marque cada uma com a Label Gun, por exemplo “entrada”, “forno” e “saida”."
+				"O programa fica no disco e parece uma frase: EVERY 20 TICKS DO, INPUT FROM entrada, OUTPUT TO forno, END. A tela tem exemplos prontos para copiar."
+				"Vale a pena quando tubos com filtro começam a virar um nó. Se o programa tem erro, o Manager mostra a linha. Etiqueta escrita diferente do programa é o engano mais comum."
 			]
 			id: "16E7073903D9D719"
 			rewards: [
@@ -126,7 +126,7 @@
 				}
 			]
 			shape: "gear"
-			subtitle: "Controle fábricas inteiras com programas simples e baixíssimo TPS"
+			subtitle: "Você escreve o que a fábrica faz"
 			tasks: [
 				{
 					id: "36629677AD48CC7C"
@@ -144,15 +144,15 @@
 					type: "item"
 				}
 			]
-			title: "Super Factory Manager (SFM) · Logística Programável"
-			x: 5.0d
-			y: 0.0d
+			title: "Super Factory Manager"
+			x: 0.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["16E7073903D9D719"]
 			description: [
-				"Objetivo: fabricar um Advanced Computer (computercraft:computer_advanced) e Monitors (computercraft:monitor_normal)."
-				"Ideias práticas: exibir o status de energia do Powah/Draconic/Mekanism num painel gigante da sala de controle, programar Turtles (computercraft:turtle_normal) para escavação ou criar placares na central do Projeto Genesis!"
+				"Computadores do CC: Tweaked rodam programas em Lua. Encostados em um Monitor, mostram energia, estoque ou o estado de uma máquina à distância."
+				"Digite “edit painel” para criar um programa e “painel” para rodar. O nome “startup” faz ele iniciar com o mundo."
+				"Advanced Peripherals acrescenta leitores para redes, jogador e ambiente. Se um aparelho não aparece, ligue os modems nas duas pontas do cabo com um clique."
 			]
 			id: "3941589425B9CE22"
 			optional: true
@@ -164,7 +164,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Monitore reatores, trens, energia e seu parque em painéis reais"
+			subtitle: "Um painel para a sua base"
 			tasks: [
 				{
 					id: "7E5AF852FE598224"
@@ -178,16 +178,15 @@
 					type: "item"
 				}
 			]
-			title: "CC: Tweaked & Advanced Peripherals · Computadores Lua"
-			x: 7.5d
-			y: -1.5d
+			title: "Computadores"
+			x: 0.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["16E7073903D9D719"]
 			description: [
-				"Objetivo: fabricar a Simulation Chamber (hostilenetworks:sim_chamber) e o Loot Fabricator (hostilenetworks:loot_fabricator)."
-				"Por quê: em vez de criar mob farms gigantes que derrubam o FPS/TPS, treine um Data Model derrotando alguns mobs e simule os drops (Ender Pearls, Blaze Rods, Wither Skulls, Nether Stars) dentro da Simulation Chamber consumindo apenas energia FE e Prediction Matrix!"
-				"Dica extra: o RFTools Builder (rftoolsbuilder:builder) com Quarry Card ou Shape Card constrói domos, limpa áreas ou minera dimensões remotas com muita eficiência."
+				"Um Data Model aprende um monstro. Faça um em branco, use no monstro e derrote alguns deles com o modelo no Deep Learner para subir o nível."
+				"A Simulation Chamber roda o modelo com energia e gera previsões. O Loot Fabricator troca as previsões pelo item que você escolher: pérola, blaze rod, crânio."
+				"Isso substitui salas cheias de monstros, que pesam no jogo de todo mundo. No modo de treino a câmara só ensina o modelo, sem gerar itens."
 			]
 			id: "1F67F7A37107F08F"
 			optional: true
@@ -199,7 +198,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Drops de mobs sem lag de mob farm + escavação em área"
+			subtitle: "Hostile Neural Networks"
 			tasks: [
 				{
 					id: "2EC0C6E1C86FC7DF"
@@ -212,9 +211,9 @@
 					type: "item"
 				}
 			]
-			title: "Hostile Neural Networks & RFTools Builder"
-			x: 7.5d
-			y: 1.5d
+			title: "Drops sem Fazenda de Monstros"
+			x: 0.0d
+			y: 7.5d
 		}
 	]
 	subtitle: ["Pipez, Modular Routers, XNet, Super Factory Manager, CC: Tweaked e HNN"]

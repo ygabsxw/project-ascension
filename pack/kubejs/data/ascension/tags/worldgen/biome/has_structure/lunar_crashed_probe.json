@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "ad_astra:lunar_wastelands"
+    "ad_astra:lunar_wastelands",
+    {
+      "id": "rocketnautics:lunar_highlands",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:lunar_maria",
+      "required": false
+    }
   ]
 }

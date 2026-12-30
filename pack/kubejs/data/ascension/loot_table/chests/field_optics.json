@@ -99,6 +99,49 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "O jardim das camadas"
+                  },
+                  "author": "Ofélia Dantas",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-026 · Dia 14, Ano 58\\n\\nPense no mundo como pano dobrado. A floresta escura, as ilhas do céu, o escuro sob o escuro: tudo é o mesmo pano, em outra dobra.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"O que separa as dobras não é distância. É tensão.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Visite uma delas com calma e volte pelo mesmo portal. Repare se o ar tem o mesmo som.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-026"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        }
+      ]
     }
   ]
 }

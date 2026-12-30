@@ -225,6 +225,228 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Lista antes do voo"
+                  },
+                  "author": "Controle de Missão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-019 · Ano 58\\n\\nCombustível, oxigênio, comida, volta. Nesta ordem, em voz alta. Leve o material de outra plataforma no próprio foguete.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Booster sólido não desliga depois de aceso. Ele é peso e pressa, não controle.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Treinamento no centro de lançamento: terrestrial_launch_center, em deserto, savana e planície.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-019"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Contagem de assentos"
+                  },
+                  "author": "Davi Reis",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-027 · Dia 125, Ano 61\\n\\nContei três vezes. Fora da Terra há 412 pessoas. Naves prontas até o dia 200: 9. Assentos: 171.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Mandei para cima com um pedido: que contem a eles antes de contar a nós.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Resposta: aguardar.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-027"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Relé: diário de turno"
+                  },
+                  "author": "Estação de Relé",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-035 · Dia 18, Ano 60\\n\\nSeis horas sem Terra. Do nosso lado passaram seis horas e onze minutos. Conferi com três relógios.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não foi pane. A Terra sumiu do rádio e continuou na janela.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sonda Sputnik mantém a região carregada enquanto estiver lá. Recolha a sua quando não precisar mais.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-035"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Caixa-preta da nave 3"
+                  },
+                  "author": "Gravador de voo",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-042 · Dia 171, Ano 61\\n\\n[02:10] Tripulação informada. Silêncio de quatro minutos.\\n[02:14] Comandante Sobral: \\\"Então a gente pousa e organiza.\\\"\\n[02:15] Copiloto: \\\"Sem protesto?\\\"\\n[02:15] Sobral: \\\"Protesto sim. Depois do pouso.\\\"\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A nave caiu? Não. Desceu em pane, com todos vivos. O abrigo fica perto: lunar_emergency_bunker, em qualquer região da Lua.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-042"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Fita do último contato"
+                  },
+                  "author": "Davi Reis",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-061 · Dia 200, Ano 61\\n\\nFiquei no microfone até o fim. A Yara contou uma piada ruim. Foi a última coisa que ouvi dela, e eu ri.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A quinta palavra é a menor de todas. Sem ela a frase não fecha.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sexta está com quem ligou as sete casas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Santuário externo"
+                  },
+                  "author": "Expedição Conjunta",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-037 · Dia 77, Ano 61\\n\\nAtlas nos trouxe até aqui por causa de uma foto. São os mesmos selos, na mesma ordem, num mundo onde nunca houve mar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Eles não vieram da Terra. Ou nós é que não viemos.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Coordenadas não servem, porque cada mundo guarda o seu. Procure outer_planets_sanctuary nas luas de gelo.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-037"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

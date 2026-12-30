@@ -1,0 +1,716 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "petroleo_transporte_projetos"
+	group: "113CF6BCDD285672"
+	icon: { id: "railways:fuel_tank" }
+	id: "5F7D862D24055724"
+	order_index: 19
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Tubo é o caminho mais simples para perto. Pipez, Mekanism e os canos do Create levam fluido sem veículo. Ender Tank e Tesseract resolvem distância sem rota física."
+				"Trem, caminhão e navio são escolha de estilo e de escala. Nenhuma receita exige transporte físico."
+				"Antes de projetar uma rota, conte quanto o destino gasta por minuto. Um tanque grande com entrega rara costuma bastar."
+			]
+			icon: { id: "create:fluid_pipe" }
+			id: "49455D634420F521"
+			optional: true
+			rewards: [
+				{
+					id: "22C03C5DDD770CA3"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Tubo, trem, estrada ou mar"
+			tasks: [
+				{
+					id: "40982D708E399C7F"
+					title: "[Confirmação manual] Escolhi como levar fluido até onde ele é usado."
+					type: "checkmark"
+				}
+			]
+			title: "Do tanque ao destino"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["49455D634420F521"]
+			description: [
+				"O Canister do Diesel Generators guarda fluido e não perde o conteúdo quando você quebra e pega o bloco. O Jerrycan do Immersive Engineering vai na mão e enche tanques."
+				"Eles são perfeitos para dar partida em um motor longe da base ou para socorrer um veículo sem combustível."
+				"Leve um de reserva em toda expedição com motor."
+			]
+			icon: { id: "createdieselgenerators:canister" }
+			id: "5197EBCA9F4EA2CF"
+			optional: true
+			rewards: [
+				{
+					id: "4E8971902BBDDC74"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "211533B3726676D1"
+					item: { count: 2, id: "minecraft:bucket" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Galões e latas"
+			tasks: [
+				{
+					id: "74CD6521FB2277D7"
+					item: { count: 1, id: "createdieselgenerators:canister" }
+					type: "item"
+				}
+				{
+					id: "2DDD7155C848A6F5"
+					item: { count: 1, id: "immersiveengineering:jerrycan" }
+					type: "item"
+				}
+			]
+			title: "Leve no bolso"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["49455D634420F521"]
+			description: [
+				"Um par de Portable Fluid Interfaces, um no veículo e outro na base, se liga quando os dois ficam frente a frente. Depois disso, bombas passam o fluido como em um tubo normal."
+				"Funciona em trens, gantries e outras estruturas móveis do Create. Deixe um bloco de folga e alinhe a altura."
+				"Se não conecta, confira se as faces se olham e se a estrutura parou de verdade. Horário com espera ajuda os trens."
+			]
+			icon: { id: "create:portable_fluid_interface" }
+			id: "1ACBD6062ACD1647"
+			optional: true
+			rewards: [
+				{
+					id: "2548B767AC7F6D92"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "6BA5602087651B64"
+					item: { count: 16, id: "create:fluid_pipe" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Portable Fluid Interface"
+			tasks: [
+				{
+					id: "38E39990742C37D4"
+					item: { count: 1, id: "create:portable_fluid_interface" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "631C26145631CA11"
+					item: { count: 1, id: "create:mechanical_pump" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Doca de fluidos"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"1ACBD6062ACD1647"
+				"773F9AB5AB51470D"
+			]
+			description: [
+				"Monte Fluid Tanks sobre um bogie, com uma Portable Fluid Interface virada para a plataforma. No horário, mande o trem esperar até o fluido encher e depois até esvaziar."
+				"Uma parada na refinaria e outra no consumidor formam uma rota completa. Sinais evitam que o trem de carga prenda a linha dos passageiros."
+				"O projeto ascension_fuel_rail_terminal traz três braços de carga cobertos. Assente os trilhos sobre o lastro e alinhe a interface com o vagão."
+			]
+			icon: { id: "create:fluid_tank" }
+			id: "7092A618B736C4EC"
+			optional: true
+			rewards: [
+				{
+					id: "5D2AA78C73BAC77E"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "4EF2FF6540A11E7E"
+					item: { count: 16, id: "create:track" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Trem com horário para combustível"
+			tasks: [
+				{
+					id: "1CB0AE33C237E787"
+					title: "[Confirmação manual] Um trem fez uma volta com fluido e descarregou sozinho."
+					type: "checkmark"
+				}
+			]
+			title: "Vagão-tanque"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["773F9AB5AB51470D"]
+			description: [
+				"O Steam ’n’ Rails tem um Fuel Tank para trens e uma Portable Fuel Interface para abastecer na estação. Um trem com combustível acelera melhor que um trem sem."
+				"O trem anda mesmo sem combustível. Use quando a rota for longa ou pesada."
+			]
+			icon: { id: "railways:fuel_tank" }
+			id: "54699DDF6F36E89D"
+			optional: true
+			rewards: [
+				{
+					id: "1D669A3B5DD196E7"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "72BB24F7ED2B984C"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Tanque de combustível para trens"
+			tasks: [
+				{
+					id: "6778EABA8363A132"
+					item: { count: 1, id: "railways:fuel_tank" }
+					type: "item"
+				}
+				{
+					id: "2F735B384B754D54"
+					item: { count: 1, id: "railways:portable_fuel_interface" }
+					type: "item"
+				}
+			]
+			title: "Locomotiva abastecida"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["5197EBCA9F4EA2CF"]
+			description: [
+				"Montar, mover e desmontar um veículo com tanque cheio é o momento de maior risco. O comportamento muda com o mod, o tipo de tanque e o tamanho do veículo."
+				"Teste com pouca carga: coloque 1 balde, monte, ande, desmonte e confira o tanque. Repita saindo e voltando ao mundo. Só depois encha de verdade."
+				"Se o fluido sumir ou o tanque se dividir, leve vazio e abasteça no destino com galão ou interface."
+			]
+			icon: { id: "minecraft:bucket" }
+			id: "669D7FA5334F1B3D"
+			optional: true
+			rewards: [
+				{
+					id: "6F6BBDDEA5BD7B2E"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1D43C26493317957"
+					item: { count: 4, id: "minecraft:bucket" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Fluido dentro de veículo físico"
+			tasks: [
+				{
+					id: "5D986808870EF38C"
+					title: "[Confirmação manual] Fiz o teste de 1 balde: montar, mover, desmontar e reabrir o mundo."
+					type: "checkmark"
+				}
+			]
+			title: "Teste antes de encher"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["669D7FA5334F1B3D"]
+			description: [
+				"Um chassi do Offroad com tanque pequeno leva combustível até a mina ou o canteiro. Ponha o peso baixo e centralizado: tanque alto faz o caminhão tombar em curva."
+				"Planeje a descarga. Um trecho plano, uma marca no chão e uma interface na altura certa valem mais que um tanque maior."
+				"Veículo elétrico ou mecânico não precisa de combustível. Ele também pode transportar."
+			]
+			icon: { id: "offroad:wheel_mount" }
+			id: "28C68F7FB0F44FF4"
+			optional: true
+			rewards: [
+				{
+					id: "520E9439C5C0C101"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "23C69D0519C5D538"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Offroad com tanque e engate"
+			tasks: [
+				{
+					id: "53887D7C545C635C"
+					item: { count: 1, id: "offroad:wheel_mount" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "7374B85606580CC1"
+					item: { count: 1, id: "createdieselgenerators:oil_barrel" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "21644B994AD68965"
+					title: "[Confirmação manual] Fiz uma entrega por estrada."
+					type: "checkmark"
+				}
+			]
+			title: "Caminhão de abastecimento"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5197EBCA9F4EA2CF"]
+			description: [
+				"O Boat Engine do High Seas queima combustível (veja no item o que ele aceita) e avisa quando acaba. Um dirigível usa o Adjustable Burner. Hélices do Create só precisam de rotação, que pode vir de um Diesel Engine a bordo."
+				"Reserve metade do combustível para a volta. Marque no mapa os pontos em que dá para reabastecer."
+				"Submarino do Deep Seas gasta rotação e oxigênio. Um motor a combustão a bordo ocupa espaço e pede um escape bem planejado."
+			]
+			icon: { id: "create_high_seas:boat_engine" }
+			id: "68A4255B439D24DE"
+			optional: true
+			rewards: [
+				{
+					id: "4525DFCB6C969E37"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "7ACDB6BB79B0B6EE"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Barco, avião e submarino"
+			tasks: [
+				{
+					id: "6BA1C1CFA0CE3CC9"
+					item: { count: 1, id: "create_high_seas:boat_engine" }
+					type: "item"
+				}
+				{
+					id: "1E073BFB31A91D3A"
+					title: "[Confirmação manual] Completei uma viagem de ida e volta com reserva."
+					type: "checkmark"
+				}
+			]
+			title: "Abasteça a frota"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2C4E034D51AE44A2"]
+			description: [
+				"A Fuel Refinery do Ad Astra transforma 5 mB de óleo em 5 mB de Fuel, com pouca energia. Ela aceita o óleo cru de todos os mods deste capítulo."
+				"Diesel e biodiesel prontos também entram no tanque do foguete, sem passar por essa refinaria. Os motores do Cosmonautics aceitam diesel, gasolina, querosene, GLP, nafta e hidrogênio."
+				"Quem prefere não extrair nada pode usar Cryo Fuel ou biodiesel. O foguete voa igual."
+			]
+			icon: { id: "ad_astra:fuel_bucket" }
+			id: "51216467B8E27099"
+			optional: true
+			rewards: [
+				{
+					id: "5BD211581CF0232D"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "69B597CF4247570A"
+					table_id: 2295478896320405159L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Combustível espacial com o seu óleo"
+			tasks: [
+				{
+					id: "745E7028FBCA02BE"
+					item: { count: 1, id: "ad_astra:fuel_bucket" }
+					count: 3L
+					type: "item"
+				}
+				{
+					id: "697218B97A58181C"
+					item: { count: 1, id: "ad_astra:oil_bucket" }
+					type: "item"
+				}
+			]
+			title: "Do poço ao foguete"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["3F05A883E5743592"]
+			description: [
+				"O Amadron Tablet, do PneumaticCraft, troca fluidos por esmeraldas com entrega por drone. Ele paga 1 esmeralda por 1.000 mB de GLP, 2.000 de gasolina, 3.000 de querosene ou 4.000 de diesel."
+				"Cadastre o tanque e o baú com o botão direito. Só entram os fluidos do próprio PneumaticCraft."
+				"Comprar óleo cru custa 1 esmeralda por 1.000 mB. Refinar óleo comprado e vender de volta dá prejuízo."
+			]
+			icon: { id: "pneumaticcraft:amadron_tablet" }
+			id: "27C5F9A7B3EED82E"
+			optional: true
+			rewards: [
+				{
+					id: "1125118BFF4ECC7F"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "3BBD601582FC4F25"
+					item: { count: 2, id: "minecraft:emerald" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Amadron compra combustível"
+			tasks: [
+				{
+					id: "2F183F92244F42EC"
+					item: { count: 1, id: "pneumaticcraft:amadron_tablet" }
+					type: "item"
+				}
+				{
+					id: "636CE26954586524"
+					item: { count: 1, id: "minecraft:emerald" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Venda o excedente"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			description: [
+				"A Refinaria Petroquímica Abandonada guarda máquinas de refino, tanques e peças. As equipes saíram sem desligar tudo, e parte do equipamento ainda pode ser levada."
+				"Procure um Surface Scanner, controladores de torre e motores do Diesel Generators. Use Wrench ou picareta e confira o item antes de quebrar o próximo."
+				"Os baús são individuais em multijogador, mas os blocos são de quem chegar primeiro. Combine a divisão."
+			]
+			icon: { id: "tfmg:steel_distillation_controller" }
+			id: "497EC1A4B96ABD5E"
+			optional: true
+			rewards: [
+				{
+					id: "20C4B88571642CB5"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "5FA8851CD1DC2D68"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Vestígios da indústria antiga"
+			tasks: [
+				{
+					id: "7A6FA25625DF0E53"
+					structure: "ascension:oil_refinery_complex"
+					title: "Refinaria Petroquímica Abandonada"
+					type: "structure"
+				}
+				{
+					id: "40C42AFF05364DD0"
+					item: { count: 1, id: "tfmg:surface_scanner" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "30896B31E15D42BF"
+					item: { count: 1, id: "createdieselgenerators:diesel_engine" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "A refinaria parada"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			description: [
+				"A plataforma abandonada mostra como organizar uma extração no mar: poço no centro, tanques longe dos alojamentos e doca do lado abrigado do vento."
+				"Leve barco ou submarino e ar para mergulho. Os conveses altos têm bordas abertas."
+				"O que você recuperar aqui já serve para começar o seu próprio poço, sem fabricar tudo do zero."
+			]
+			icon: { id: "createdieselgenerators:pumpjack_head" }
+			id: "11BAF5E3412BA360"
+			optional: true
+			rewards: [
+				{
+					id: "2313F6618CF27B0C"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "6118F2099CD802CC"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Extração em alto-mar"
+			tasks: [
+				{
+					id: "25AA3FDD11D31636"
+					structure: "ascension:ocean_platform"
+					title: "Plataforma de Petróleo"
+					type: "structure"
+				}
+				{
+					id: "7CEBCB25809C4A6A"
+					item: { count: 1, id: "tfmg:pumpjack_base" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "21B19B46DD213652"
+					item: { count: 1, id: "createdieselgenerators:pumpjack_bearing" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "A plataforma no horizonte"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: [
+				"3DE828B34AADCB59"
+				"1DCC9936A5EE98F6"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Carregue ascension_oil_well na Schematic Table e confira a prévia sobre o chunk que você marcou. A base mede 17 × 17 e precisa do furo central livre até a rocha-mãe."
+				"O Schematicannon coloca base, tubo, bomba, tanque e sala. A viga, a cola e a coluna de tubos ficam por sua conta."
+				"Está pronto quando o tanque enche sem você por perto."
+			]
+			icon: { id: "create:schematic" }
+			id: "713370BC94E814F4"
+			optional: true
+			rewards: [
+				{
+					id: "53DA4FDBA43473CA"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "19CD2604DB6A174A"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Schematic ascension_oil_well"
+			tasks: [
+				{
+					id: "5D6E60039F642119"
+					title: "[Confirmação manual] Meu poço funciona e está ligado a um tanque."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: poço próprio"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"35026FFD55F9C62B"
+				"2A2B01E093CA4D1E"
+				"3F05A883E5743592"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O projeto tem duas torres de tanque, queimadores embaixo e saídas em três alturas. Aplique o Distillation Controller à mão e acenda os queimadores antes de ligar o óleo."
+				"Troque os caldeirões de amostra pelos seus tanques. Deixe corredor de 3 blocos entre as torres para manutenção."
+				"Uma torre pode ficar para óleo cru e a outra para reserva ou óleo pesado."
+			]
+			icon: { id: "create:schematic" }
+			id: "7229E470F559958A"
+			optional: true
+			rewards: [
+				{
+					id: "2EB89ECB74FD60BD"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "7422933CA65061DA"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Schematic ascension_oil_refinery"
+			tasks: [
+				{
+					id: "14E6F9A93CC7D03F"
+					title: "[Confirmação manual] Minha refinaria faz pelo menos dois produtos sem parar."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: refinaria modular"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["49455D634420F521"]
+			description: [
+				"Quatro tanques em bacias de contenção, um tubo central e uma válvula por tanque. Separe um produto por tanque e abra só uma válvula por vez."
+				"Placas ou Display Links ajudam a ler o nível de longe. Um comparador encostado no tanque dá sinal conforme o volume."
+				"Deixe um tanque vazio para emergência e manutenção."
+			]
+			icon: { id: "create:schematic" }
+			id: "63507FCD1C7B5144"
+			optional: true
+			rewards: [
+				{
+					id: "3C68D7EA985E4611"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "7795108AF90D798F"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Schematic ascension_tank_farm"
+			tasks: [
+				{
+					id: "4721AEB4EDBB5C9D"
+					item: { count: 1, id: "create:fluid_tank" }
+					count: 36L
+					type: "item"
+				}
+				{
+					id: "61F4F9DE9A5D603E"
+					item: { count: 1, id: "create:fluid_valve" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "5D6A922AD247E40C"
+					title: "[Confirmação manual] Meu parque guarda pelo menos três fluidos separados."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: parque de tanques"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"669D7FA5334F1B3D"
+				"68A4255B439D24DE"
+			]
+			description: [
+				"O arquivo ascension_oil_tanker é um casco parado, com três tanques, tubo de convés e ponte. Faltam leme, motor e lastro, que você instala conforme o High Seas."
+				"Monte na água ou em doca alagada e verifique a flutuação com os tanques vazios. Depois repita com um tanque pela metade."
+				"Se o conjunto ficar pesado demais para o servidor, use o navio como decoração do porto e transporte por trem."
+			]
+			icon: { id: "create:schematic" }
+			id: "6DE8F2D95938967F"
+			optional: true
+			rewards: [
+				{
+					id: "56E00C8C4749C6D8"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "53B14128D4528E80"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Schematic ascension_oil_tanker"
+			tasks: [
+				{
+					id: "317740D16C4D3C2F"
+					title: "[Confirmação manual] Testei o casco vazio e com pouca carga, e voltei ao porto."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: navio-tanque"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"7229E470F559958A"
+				"63507FCD1C7B5144"
+			]
+			description: [
+				"Um porto completo recebe óleo, refina, guarda e distribui. Use a doca costeira, o parque de tanques e a refinaria como peças, e ligue o terminal ferroviário se tiver trem."
+				"Coloque o ponto de abastecimento de foguetes perto do parque de tanques: a Fuel Refinery e o Fuel Loader fecham a rota até a plataforma."
+				"É um projeto para fazer em grupo e sem pressa. Termine uma parte utilizável por vez."
+			]
+			icon: { id: "create:schematic" }
+			id: "629F7C6D1CEBC440"
+			optional: true
+			rewards: [
+				{
+					id: "3D9CD7A2DD8091D9"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "4BBFEFCEA377A8CB"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+				{
+					id: "3063441BE9727AA4"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			subtitle: "Junte poço, refino e frota"
+			tasks: [
+				{
+					id: "58FC001C00B128F3"
+					title: "[Confirmação manual] Um veículo ou foguete saiu abastecido pelo meu porto."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: porto de combustível"
+			x: 4.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["Leve o combustível e construa em escala."]
+	title: "Petróleo · Transporte e projetos"
+}

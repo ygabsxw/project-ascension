@@ -5,7 +5,7 @@
 	group: "29384ABE8DDDA347"
 	icon: { id: "ascension:aerospace_controller" }
 	id: "21805879AE2BD884"
-	order_index: 3
+	order_index: 4
 	quest_links: [
 		{
 			id: "6F6418E2A66F716D"
@@ -36,7 +36,7 @@
 		{
 			dependencies: ["300DE198A3E299CD"]
 			description: [
-				"Objetivo: centralizar seus itens e preparar o autocrafting antes de entrar na Era Nuclear."
+				"Centralizar seus itens e preparar o autocrafting antes de entrar na Era Nuclear."
 				"Por quê: a partir da Era V, receitas combinam ligas, circuitos e fluidos de vários mods. Ter uma rede AE2 ou RS economiza horas de busca em baús."
 				"Dica: siga o tutorial completo passo a passo no capítulo 'Redes Digitais · AE2 & RS'."
 			]
@@ -65,9 +65,9 @@
 		{
 			dependencies: ["300DE198A3E299CD"]
 			description: [
-				"Objetivo: fabricar a Transmutation Table (projecte:transmutation_table)."
-				"Receita integrada: usa Obsidian, Stone, Philosopher's Stone e 1 Processador Digital."
-				"Lembrete: recursos comuns (pedra, tábuas, vidro, metais básicos) têm EMC; marcos de era, metais espaciais, Draconic e Avaritia têm EMC = 0."
+				"Cada item comum tem um valor chamado EMC. A mesa aprende um item, guarda o valor dele e devolve outro equivalente."
+				"A receita usa pedra, obsidiana, a Pedra Filosofal e um Processador Digital."
+				"Peças de era, metais espaciais, Draconic e Avaritia têm valor zero de propósito: a mesa poupa mineração, mas não pula a engenharia."
 			]
 			id: "1699C032F746CB46"
 			optional: true
@@ -79,7 +79,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Zero grind de blocos básicos mantendo o valor da engenharia"
+			subtitle: "Troque excesso por falta"
 			tasks: [
 				{
 					id: "4CC59DB05BB9577E"
@@ -87,14 +87,14 @@
 					type: "item"
 				}
 			]
-			title: "Mesa de Transmutação (Era V)"
+			title: "Mesa de Transmutação"
 			x: 2.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["7AEEA41D43962C74"]
 			description: [
-				"Objetivo: escolher sua rota energética para fabricar o Controlador Aeroespacial."
+				"Escolher sua rota energética para fabricar o Controlador Aeroespacial."
 				"Rota A (Mekanism): Fission Reactor Casing + Elite Control Circuit + Industrial Controller + chapas de aço."
 				"Rota B (Alternativa limpa): Extreme Reactors Basic Controller + Powah Niotic Crystal + PneumaticCraft PCB + Industrial Controller + chapas de aço."
 				"Importante: você NÃO precisa montar um megareator nuclear perigoso antes do primeiro foguete!"
@@ -124,9 +124,10 @@
 		{
 			dependencies: ["16D58037F5FAF927"]
 			description: [
-				"Objetivo: fabricar a NASA Workbench (ad_astra:nasa_workbench) usando seu Controlador Aeroespacial."
-				"Por quê: todos os foguetes do Ad Astra (e Ad Astra: Planets) são montados nesta bancada especial."
-				"Próximo passo: abra o capítulo 'Ad Astra · Primeiro Foguete, Lua e Marte' para montar combustível, oxigênio, traje espacial e decolar!"
+				"A NASA Workbench monta todos os foguetes do Ad Astra e do Ad Astra: Planets. É aqui que o programa espacial começa."
+				"A receita usa um Controlador Aeroespacial, chapas de aço, redstone e uma bancada comum. A missão entrega uma Launch Pad de presente."
+				"Se a bancada recusa a montagem, compare a posição das peças com o JEI: ela aceita cada item em um espaço fixo."
+				"Próximo passo: combustível, traje e oxigênio, no capítulo Ad Astra · Primeiro Foguete, Lua e Marte."
 			]
 			id: "7730929E2AB6743E"
 			rewards: [
@@ -143,7 +144,7 @@
 			]
 			shape: "diamond"
 			size: 1.15d
-			subtitle: "A porta de entrada do programa espacial — 100% terrestre!"
+			subtitle: "A porta de entrada do programa espacial, ainda em terra"
 			tasks: [
 				{
 					id: "3EF574EE8B91ED6E"

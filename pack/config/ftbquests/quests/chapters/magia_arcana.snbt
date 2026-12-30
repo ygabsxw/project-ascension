@@ -10,9 +10,9 @@
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar o Novice Spell Book (ars_nouveau:novice_spell_book) e a Imbuement Chamber (ars_nouveau:imbuement_chamber)."
-				"Como funciona: aperte 'C' com o livro na mão para montar magias combinando Forma (Projectile, Self, Touch) + Efeito (Break, Harm, Heal, Leap, Light). Desbloqueie novos glifos na Scribe's Table e gere Source usando um Agronomic Sourcelink perto de plantações + Source Jar!"
-				"Dica: totalmente liberado desde cedo para complementar exploração, combate e até logística mágica."
+				"O Novice Spell Book leva um livro e quatro ferramentas de ferro. Aperte a tecla do livro e monte: Projectile + Break já é um feitiço de mineração."
+				"A Imbuement Chamber usa Source para transformar lápis-lazúli ou ametista em Source Gems."
+				"Mana é sua e volta sozinha. Source é da base e precisa ser gerada."
 			]
 			id: "391BA4FEDF553086"
 			rewards: [
@@ -28,7 +28,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Livro de feitiços modular, Source Jars e automação com Starbuncles"
+			subtitle: "Livro, forma e efeito"
 			tasks: [
 				{
 					id: "3696338A0DEAE178"
@@ -41,15 +41,16 @@
 					type: "item"
 				}
 			]
-			title: "Ars Nouveau · Crie Seus Próprios Feitiços"
+			title: "Ars Nouveau: seu primeiro feitiço"
 			x: 0.0d
 			y: -2.0d
 		}
 		{
 			dependencies: ["391BA4FEDF553086"]
 			description: [
-				"Objetivo: montar o Enchanting Apparatus (ars_nouveau:enchanting_apparatus) sobre um Arcane Core cercado por Arcane Pedestals e evoluir para o Apprentice Spell Book."
-				"Por quê: permite encantar ferramentas e armaduras exatamente com o encantamento que você precisa, sem depender da sorte da mesa vanilla!"
+				"O aparato fica sobre um Arcane Core, com pedestais ao redor. É nele que nascem criaturas ajudantes, joias e boa parte das ferramentas do mod."
+				"Ele também aplica encantamentos escolhidos por você, sem sorteio. O custo aparece no JEI."
+				"Deixe um Source Jar cheio por perto: várias receitas param no meio se faltar Source."
 			]
 			id: "62945DB693F68101"
 			rewards: [
@@ -60,7 +61,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Encantamentos determinísticos e armaduras de mana"
+			subtitle: "A bancada das receitas avançadas"
 			tasks: [
 				{
 					id: "162813A91C1B951F"
@@ -68,14 +69,15 @@
 					type: "item"
 				}
 			]
-			title: "Ars Nouveau · Enchanting Apparatus & Tier 2"
+			title: "Ars Nouveau: Enchanting Apparatus"
 			x: 2.5d
 			y: -2.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar o Scroll Forge (irons_spellbooks:scroll_forge), Inscription Table (irons_spellbooks:inscription_table) e um Copper/Iron Spell Book."
-				"Como jogar: crie pergaminhos de escolas elementais (Fogo, Gelo, Raio, Ender, Sagrado) usando Ink encontrado em torres/estruturas ou feito no Alchemist Cauldron; depois transfira os pergaminhos para o seu Spell Book na Inscription Table e equipe o livro no slot de Curios!"
+				"Na Scroll Forge, junte papel, tinta e um foco. O foco decide a escola: Fogo, Gelo, Raio, Sagrado, Ender, Sangue, Evocação ou Natureza."
+				"Leve o pergaminho para a Inscription Table e grave no grimório. O pergaminho também pode ser usado direto, uma vez."
+				"A forja pede Crying Obsidian e ardósia polida. Portais em ruínas costumam ter a obsidiana."
 			]
 			id: "3595E0A2966CB573"
 			rewards: [
@@ -91,7 +93,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Forje pergaminhos, melhore magias e equipe grimórios"
+			subtitle: "Scroll Forge e Inscription Table"
 			tasks: [
 				{
 					id: "269BE6ADEAC10212"
@@ -104,15 +106,15 @@
 					type: "item"
 				}
 			]
-			title: "Iron's Spells 'n Spellbooks · Grimórios de Combate"
+			title: "Iron's Spells: o primeiro pergaminho"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: fabricar o Dictionary of Spirits (occultism:dictionary_of_spirits) e White Chalk (occultism:chalk_white)."
-				"Como começar: queime Demon's Dream Fruit (semente obtida quebrando grama) e jogue um livro no Spiritfire roxo para criar o guia do mod. O guia projeta no chão o desenho exato de cada círculo ritual!"
-				"Destaque: espíritos trituradores multiplicam minérios em até 6x e o Dimensional Storage Actuator oferece um cofre mágico sem fios."
+				"Quebre grama até achar a semente de Demon's Dream. A semente com um livro vira o Dictionary of Spirits, que ensina o mod inteiro."
+				"O giz branco sai impuro da bancada. Jogue-o no fogo espiritual para purificar."
+				"Um ritual é um desenho de giz com velas e tigelas. O dicionário projeta a prévia no chão, em tamanho real."
 			]
 			id: "27571E3DA8EAC306"
 			rewards: [
@@ -123,7 +125,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Armazenamento dimensional mágico e multiplicação de minérios"
+			subtitle: "Um livro que ensina a desenhar"
 			tasks: [
 				{
 					id: "653F07788CD0AC23"
@@ -136,14 +138,15 @@
 					type: "item"
 				}
 			]
-			title: "Occultism · Rituais de Giz & Espíritos"
+			title: "Occultism: o dicionário"
 			x: 0.0d
 			y: 2.0d
 		}
 		{
 			description: [
-				"Objetivo: coletar Arcane Crystal (forbidden_arcanus:arcane_crystal) e Mundabitur Dust (forbidden_arcanus:mundabitur_dust) para montar a Hephaestus Forge."
-				"Por quê: a Forja de Hefesto combina Aureal, Souls, Blood e XP para forjar relíquias lendárias — incluindo a famosa Eternal Stella, que torna ferramentas e armaduras indestrutíveis!"
+				"Arcane Crystal vem de minério no subsolo. Moído, ele vira a base do Mundabitur Dust, que ativa as construções do mod."
+				"Uma receita rende quatro pós. Guarde alguns: a Forja de Hefesto e o Clibano dependem deles."
+				"Membrana de Phantom é o ingrediente que costuma faltar. Fique três noites sem dormir ou compre de quem tem."
 			]
 			id: "29FB6988814C5666"
 			rewards: [
@@ -154,7 +157,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Crie itens indestrutíveis com Eternal Stella"
+			subtitle: "Os dois primeiros materiais"
 			tasks: [
 				{
 					id: "4978D7DC293CAFB8"
@@ -168,14 +171,15 @@
 					type: "item"
 				}
 			]
-			title: "Forbidden and Arcanus · Forja de Hefesto"
+			title: "Forbidden & Arcanus: cristais e pó"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			description: [
-				"Objetivo: explorar a magia sombria com EvilCraft (evilcraft:dark_gem / blood_infuser) ou Neo Vitae (neovitae:blood_orb_weak / incense_altar)."
-				"Nota: completamente opcionais — excelentes para quem gosta de automação alternativa de encantamentos, purificação e ferramentas especiais."
+				"Dark Gem é um minério profundo. Com uma maçã ela vira Darkened Apple; o que sobra de um animal alimentado com ela transforma um livro no manual do mod."
+				"O Blood Infuser enche tanques com sangue e transforma itens. O núcleo dele é a Blood Infusion Core."
+				"O sangue vem do Blood Extractor, que recolhe das criaturas derrotadas."
 			]
 			id: "13A1323DB13921CF"
 			optional: true
@@ -187,7 +191,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Rituais de sangue, Blood Orbs e Blood Infuser"
+			subtitle: "Dark Gem e Blood Infuser"
 			tasks: [
 				{
 					id: "7EFEC404BCF92EB4"
@@ -201,11 +205,11 @@
 					type: "item"
 				}
 			]
-			title: "Neo Vitae & EvilCraft · Alquimia Sanguínea"
+			title: "EvilCraft: gemas escuras"
 			x: 3.0d
 			y: 2.0d
 		}
 	]
-	subtitle: ["Ars Nouveau, Iron's Spells, Occultism, Forbidden & Arcanus, Neo Vitae e EvilCraft"]
-	title: "Artes Arcanas · Magia em Paralelo"
+	subtitle: ["O primeiro item de cada escola de magia"]
+	title: "Artes arcanas"
 }

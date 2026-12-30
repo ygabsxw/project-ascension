@@ -1,0 +1,494 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_construcao_casa"
+	group: "65ED7D6F58850F04"
+	icon: { id: "mcwroofs:roofing_hammer" }
+	id: "2061A16E6EABDE44"
+	order_index: 4
+	quest_links: [
+		{
+			id: "1993E235831D910C"
+			linked_quest: "56F04C6F6C3AC0CE"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 12.6d
+		}
+		{
+			id: "3C90493F08DA0970"
+			linked_quest: "19896804ECA726AE"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 12.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"Dois troncos e um graveto rendem duas peças de telhado. Comece pela beirada, suba uma fileira por vez e feche com a peça de cumeeira."
+				"O Roofing Hammer troca o formato da peça do topo com um clique. Isso resolve quina e encontro de duas águas."
+				"Calhas completam a borda. Faça o telhado passar um bloco da parede para dar sombra na fachada."
+			]
+			icon: { id: "mcwroofs:roofing_hammer" }
+			id: "69C5730D146179B1"
+			optional: true
+			rewards: [
+				{
+					id: "70F4B6DB957C2BCE"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "4E9A851426995A45"
+					item: { count: 16, id: "minecraft:oak_log" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Macaw's Roofs e o martelo"
+			tasks: [
+				{
+					id: "6F1B99D4885CD259"
+					item: { count: 1, id: "mcwroofs:roofing_hammer" }
+					type: "item"
+				}
+				{
+					id: "2CF634F90199E9A0"
+					item: { count: 1, id: "mcwroofs:oak_lower_roof" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "5CB24BF216E69E43"
+					item: { count: 1, id: "mcwroofs:gutter_base" }
+					count: 4L
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Telhado com Caimento"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			description: [
+				"O martelo de janelas muda o formato do vidro sem trocar a peça. Junte várias janelas e ajuste até formar um painel só."
+				"A chave trava a janela, útil quando há mais gente na casa. Persianas e cortinas abrem e fecham com um clique."
+				"Prefira janela alta em sala funda. Assim a luz chega à parede de trás."
+			]
+			icon: { id: "mcwwindows:hammer" }
+			id: "596C9F13F8BDCD95"
+			optional: true
+			rewards: [
+				{
+					id: "34A097F888814474"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "3EB5FCF8B5D71BFC"
+					item: { count: 16, id: "minecraft:glass_pane" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Macaw's Windows: martelo, chave e persiana"
+			tasks: [
+				{
+					id: "4DCF13AD42E157F2"
+					item: { count: 1, id: "mcwwindows:hammer" }
+					type: "item"
+				}
+				{
+					id: "1965F97D8AAF9AF6"
+					item: { count: 1, id: "mcwwindows:oak_blinds" }
+					count: 3L
+					type: "item"
+				}
+				{
+					id: "1F631A1B6A9E3E92"
+					item: { count: 1, id: "mcwwindows:key" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Janela que se Ajusta"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			description: [
+				"Porta de celeiro combina com oficina, porta de garagem com veículo e portcullis com muralha. A de garagem usa cinco barras de ferro e um vidro e rende três peças."
+				"Meça o veículo com folga de um bloco em cada lado antes de levantar o vão. É mais fácil que refazer a parede."
+				"Para portão de criatura grande, use contenção reforçada. Estas portas são de uso comum."
+			]
+			icon: { id: "mcwdoors:garage_white_door" }
+			id: "2DC8750B8E4316EB"
+			optional: true
+			rewards: [
+				{
+					id: "50D58EF42A40A539"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2B550874B2ACC603"
+					item: { count: 8, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Do celeiro à garagem"
+			tasks: [
+				{
+					id: "1E3B1590D10718AC"
+					item: { count: 1, id: "mcwdoors:garage_white_door" }
+					count: 3L
+					type: "item"
+				}
+				{
+					id: "4D19982CBCD6EA20"
+					item: { count: 1, id: "mcwdoors:iron_portcullis" }
+					count: 3L
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "303E046056A7AB5F"
+					item: { count: 1, id: "mcwdoors:oak_barn_door" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Porta do Tamanho Certo"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			description: [
+				"Coloque as peças da ponte em linha e com pelo menos dois blocos de largura. O alicate da Macaw's ajusta a entrada e os corrimãos."
+				"Pilares embaixo fazem a ponte parecer apoiada. Tochas e lanternas próprias encaixam no corrimão."
+				"Há também a versão com trilho para carrinho. Para trem do Create, faça outra estrutura: a curva e o peso são diferentes."
+			]
+			icon: { id: "mcwbridges:pliers" }
+			id: "4FA7E4F0044102C0"
+			optional: true
+			rewards: [
+				{
+					id: "1F66D26DA33085E3"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "6C57308BFE11E56F"
+					item: { count: 4, id: "minecraft:lantern" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Pontes, pilares e trilho"
+			tasks: [
+				{
+					id: "59794F94B3320F4C"
+					item: { count: 1, id: "mcwbridges:pliers" }
+					type: "item"
+				}
+				{
+					id: "3ED558FAB882ED0F"
+					item: { count: 1, id: "mcwbridges:oak_log_bridge_middle" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "47E861818FC5E490"
+					item: { count: 1, id: "mcwbridges:oak_bridge_pier" }
+					count: 3L
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "57E9875000C3DBE1"
+					item: { count: 1, id: "mcwbridges:oak_rail_bridge" }
+					count: 4L
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Atravessar com Estilo"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			description: [
+				"Uma laje de carvalho rende três blocos de caminho. Use um piso na rua principal e outro nas trilhas: a pessoa entende por onde ir sem ler nada."
+				"A cerca viva é feita de folhas e fecha um jardim sem parecer prisão. A de estacas serve para horta."
+				"Em cruzamento, ponha uma placa de estrada do Supplementaries e aponte cada lado para um lugar."
+			]
+			icon: { id: "mcwpaths:oak_planks_path" }
+			id: "2B7C881797A83270"
+			optional: true
+			rewards: [
+				{
+					id: "2EC8710B404DA20B"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "142D8F50D55C1801"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Piso, cerca viva e placa"
+			tasks: [
+				{
+					id: "2E9367E0E6B6287B"
+					item: { count: 1, id: "mcwpaths:oak_planks_path" }
+					count: 16L
+					type: "item"
+				}
+				{
+					id: "3AE4B5A097408AFD"
+					item: { count: 1, id: "mcwfences:oak_hedge" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "67A600E37C99CC34"
+					advancement: "supplementaries:adventure/road_sign"
+					criterion: ""
+					title: "Montar uma placa de estrada"
+					type: "advancement"
+				}
+				{
+					id: "50BDD4B6978C726B"
+					item: { count: 1, id: "mcwfences:oak_picket_fence" }
+					count: 6L
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Caminho e Divisa"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			description: [
+				"A escada da Macaw's tem plataforma, corrimão e varanda. Até quatro varandas cabem num bloco só, uma em cada lado. A tesoura muda o estilo."
+				"O poste de rua leva lanterna, cerca e muro de tijolos e rende três peças. O lustre de ferro usa linha e favo e pede teto alto."
+				"Ilumine degrau e quina primeiro. São os lugares onde alguém cai ou onde nasce um monstro."
+			]
+			icon: { id: "mcwstairs:oak_balcony" }
+			id: "56D693115FC9120F"
+			optional: true
+			rewards: [
+				{
+					id: "2EF9ACD25BF6489E"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "6BE6ED03CBF00EC1"
+					item: { count: 32, id: "minecraft:torch" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Varanda, escada e poste"
+			tasks: [
+				{
+					id: "20E9A85EE2643022"
+					item: { count: 1, id: "mcwstairs:oak_balcony" }
+					count: 6L
+					type: "item"
+				}
+				{
+					id: "13F6DE0CCC2BB45A"
+					item: { count: 1, id: "mcwlights:classic_street_lamp" }
+					count: 3L
+					type: "item"
+				}
+				{
+					id: "373B82F59EC8F600"
+					item: { count: 1, id: "mcwstairs:oak_platform" }
+					count: 12L
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "7EFC1BEA5556A930"
+					item: { count: 1, id: "mcwlights:iron_chandelier" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Subir, Olhar e Enxergar"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			description: [
+				"O martelo do Handcrafted muda a aparência ou a forma do móvel no lugar. Clique com almofada no sofá e com lençol na cama para trocar a cor."
+				"O balcão aceita outro tampo: clique com madeira ou pedra. Pratos na mesa aceitam qualquer item."
+				"Sofás do Another Furniture se unem em fileira, e a campainha de balcão serve para loja e recepção."
+			]
+			icon: { id: "handcrafted:hammer" }
+			id: "4DAE07C02F221D91"
+			optional: true
+			rewards: [
+				{
+					id: "510D4A45B892139A"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "2D69A1426B092F24"
+					item: { count: 16, id: "minecraft:white_wool" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Handcrafted e Another Furniture"
+			tasks: [
+				{
+					id: "1BD060F4A7ED2E2C"
+					item: { count: 1, id: "handcrafted:hammer" }
+					type: "item"
+				}
+				{
+					id: "5A76FB6BCB6E96B9"
+					item: { count: 1, id: "handcrafted:oak_couch" }
+					type: "item"
+				}
+				{
+					id: "2BA8E518485D6F5A"
+					item: { count: 1, id: "handcrafted:oak_counter" }
+					type: "item"
+				}
+				{
+					id: "4AF67329AD0186C9"
+					item: { count: 1, id: "another_furniture:white_sofa" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "1DE19C24EE829703"
+					item: { count: 1, id: "another_furniture:service_bell" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Sala que se Reforma"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			description: [
+				"O Bookstack é uma pilha de três livros que ainda aumenta a força da mesa de encantamento. Agache e clique para mudar o arranjo."
+				"Pendure vasos em corda e aumente a corda para baixo. Farinha de osso faz a planta crescer; tesoura encurta."
+				"A furadeira do Cluttered troca detalhes de alguns blocos e, com você agachado, gira a peça. A câmera Polaroid usa papel."
+			]
+			icon: { id: "beautify:bookstack" }
+			id: "537442C843095E39"
+			optional: true
+			rewards: [
+				{
+					id: "216F4034FD5C4BE2"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "5957A693C9CED59E"
+					item: { count: 6, id: "minecraft:book" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Beautify e Cluttered"
+			tasks: [
+				{
+					id: "37B9DDE0EECAEBD1"
+					item: { count: 1, id: "beautify:bookstack" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "2820FFF205950EEB"
+					item: { count: 1, id: "beautify:hanging_pot" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "77C14AF54473F65F"
+					item: { count: 1, id: "cluttered:hand_drill" }
+					type: "item"
+				}
+				{
+					id: "78A36ED531C94E83"
+					item: { count: 1, id: "cluttered:polaroid_camera" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Canto de Leitura e Plantas"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"69C5730D146179B1"
+				"4DAE07C02F221D91"
+			]
+			description: [
+				"Limite a planta a 11 × 11 e termine tudo: telhado, janelas, entrada, luz e móveis. Casa pequena acabada vale mais que mansão vazia."
+				"Use três materiais principais e um de destaque. Repita o destaque na porta, na janela e no jardim."
+				"Peça para alguém entrar sem explicação. Se a pessoa achar a cama, a cozinha e a saída, a planta funciona."
+			]
+			icon: { id: "minecraft:oak_door" }
+			id: "203BE188AAE7A882"
+			optional: true
+			rewards: [
+				{
+					id: "12CD3C90425F3645"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "3D3E0433F052E71F"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+				{
+					id: "71952E2CCDC49AD0"
+					table_id: 7596165059608836693L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Uma casa pequena, inteira por dentro"
+			tasks: [
+				{
+					id: "671C43C792967F12"
+					title: "[Confirmação manual] Terminei uma casa por dentro e por fora e recebi uma visita, ou tirei uma foto dela."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: Casa Pronta para Visita"
+			x: 2.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["Telhado, janela, porta, caminho, luz e móveis."]
+	title: "Construção · Casa completa"
+}

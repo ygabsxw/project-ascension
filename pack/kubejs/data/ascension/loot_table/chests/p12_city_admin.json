@@ -282,6 +282,231 @@
           "weight": 45
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Aviso aos turnos"
+                  },
+                  "author": "Caio Brandt",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Industries\\nIND-004 · Dia 188, Ano 61\\n\\nTodas as máquinas devem ser esvaziadas antes do fim do turno. Sem material dentro, sem carga, sem combustível. Quem abrir isto depois não pode se machucar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não levem as peças. Deixem tudo no lugar e as portas destrancadas. As plantas das linhas ficam no arquivo do complexo subterrâneo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para achar o complexo: na Explorer's Compass, procure por industrial_bunker. Ele fica sob planícies e savanas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "IND-004"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "ARCA: pedido de compra"
+                  },
+                  "author": "Lin Moura",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-016 · Dia 9, Ano 57\\n\\nARCA conta parafusos e prevê falta de parafusos. É só isso. Quem quiser que ela decida alguma coisa, contrate outra pessoa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Requisito extra da Directorate: que os arquivos continuem legíveis por mil anos, sem manutenção e sem rede externa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perguntei por que mil. Ninguém riu.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-016"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Terminais da colônia"
+                  },
+                  "author": "Suporte de Campo",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-032 · Dia 140, Ano 61\\n\\nTodas as unidades passam a guardar cópia local do arquivo. Nada depende da central. O programa se chama legado e abre sem senha.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Para ler um documento, digite legado arquivo e o código dele. Sem código, o programa mostra só os que já foram lidos.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Se a tela pedir uma frase de sete palavras, ainda não é para você. Volte depois.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-032"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Comentário no código"
+                  },
+                  "author": "L. M.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-061 · Dia 199, Ano 61\\n\\n-- se alguém ler isto: o programa funciona. -- testei com a frase certa e com mil erradas. -- só não testei com quem vai usar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sexta palavra, da sexta casa:\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"MESMA\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última está num templo ou numa vila sem fios.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Carta de abertura"
+                  },
+                  "author": "Irene Valadão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-001 · Dia 1, Ano 52\\n\\nSete casas, uma mesa. O projeto tem um objetivo simples de dizer: que a nossa história não caiba num planeta só.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Cada casa mantém seus segredos. Peço apenas que não os guardem de mim.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os registros da Directorate ficam no complexo subterrâneo e no centro de dados. Cópias saem com quem viaja.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-001"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Ata da reunião sem ata"
+                  },
+                  "author": "Secretaria",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-020 · Dia 305, Ano 60\\n\\nPresentes: sete casas e a Diretora. Pauta: uma.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Arruda mostrou a conta. Quental tocou a gravação. Salgueiro desenhou o fio na lousa. Moura leu o prazo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Ninguém discutiu os números. Discutimos quem contaria às pessoas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-020"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

@@ -2,16 +2,17 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "world_p10_decoracao_qol_voz"
-	group: "4810E88036EA4D54"
+	group: "65ED7D6F58850F04"
 	icon: { id: "refurbished_furniture:computer" }
 	id: "7BBAD981184918FE"
-	order_index: 6
+	order_index: 2
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"Objetivo: fabricar uma Gold Plaque (suppsquared:gold_plaque) e um Bar Panel (decorative_blocks:bar_panel) para sinalizar e cercar recintos do seu parque pré-histórico junto ao Jurassic Reborn."
-				"Nota: o mod decorativo externo MineJurassic: Hammond's Legacy foi removido na Fase 10 por bloat (355 MB, texturas fora do padrão degradando mipmaps e atlas). Use Domum Ornamentum, FramedBlocks, Simply Light e Supplementaries² para identidade visual original!"
+				"Três barras de ouro rendem três Gold Plaques. Escreva o nome do lugar, o que há dentro e o risco. Um visitante precisa entender isso antes de abrir o portão."
+				"O Bar Panel é uma grade que deita ou fica em pé: duas Iron Bars rendem dois. Serve de janela de observação, ralo e fechamento de corredor."
+				"Em recinto de dinossauro ele é só a parte visível. Atrás dele, use a contenção indicada para a espécie."
 			]
 			id: "23262D953EF920A0"
 			optional: true
@@ -28,7 +29,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Placas, grades e arquitetura própria para seus recintos"
+			subtitle: "Sinalização para recinto, loja ou oficina"
 			tasks: [
 				{
 					id: "6F2A440F6F101DA3"
@@ -41,14 +42,15 @@
 					type: "item"
 				}
 			]
-			title: "Sinalização & Cercas de Parques Originais"
+			title: "Placa na Porta, Cerca no Fundo"
 			x: 0.0d
 			y: -1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar um Computer (refurbished_furniture:computer) ou uma Dark Fridge (refurbished_furniture:dark_fridge)."
-				"Dica: utilize o Workbench de móveis e geradores elétricos do mod para ligar fogões, geladeiras, computadores e iluminação."
+				"Geladeira, computador e luz deste mod usam uma rede elétrica própria. Ela não troca energia com Mekanism ou Create: precisa do Electricity Generator, feito com ferro, redstone e um alto-forno."
+				"Ligue o gerador aos móveis com a Wrench do mod. Se aparecer aviso de falta de energia, confira a distância e se o gerador tem combustível."
+				"Os móveis são montados no Workbench do mod. A Dark Fridge também pode sair de uma geladeira clara com corante preto."
 			]
 			id: "14A7C278E90F103B"
 			optional: true
@@ -65,11 +67,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Móveis modernos funcionais para casas e escritórios"
+			subtitle: "Gerador, geladeira e chave de ligação"
 			tasks: [
 				{
 					id: "301ACA33939575FB"
-					item: { count: 1, id: "refurbished_furniture:computer" }
+					item: { count: 1, id: "refurbished_furniture:light_electricity_generator" }
 					type: "item"
 				}
 				{
@@ -78,14 +80,15 @@
 					type: "item"
 				}
 			]
-			title: "MrCrayfish's Furniture: Refurbished"
+			title: "Casa com Tomada"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			description: [
-				"Objetivo: testar Illuminant Block (simplylight:illuminant_block), Stone Lamp (additional_lights:al_lamp_stone), Chandelier (decorative_blocks:chandelier) ou Gold Plaque (suppsquared:gold_plaque)."
-				"Por quê: combina estética industrial limpa, lamparinas rústicas e sinalização de museus/lojas sem custo de era."
+				"O Illuminant Panel é fino e combina com teto de fábrica. A Fire Pit ilumina praça e entrada, e precisa só de tijolos de pedra e carvão."
+				"O lustre junta quatro tochas numa peça só e vai bem em salão. A Copper Lantern usa cobre e pó de blaze e serve para poste e varanda."
+				"Primeiro garanta luz suficiente para não nascer monstro. Depois troque as tochas pelas peças que combinam com o prédio."
 			]
 			id: "4FD993F102BD2F6A"
 			optional: true
@@ -97,16 +100,16 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Simply Light, Additional Lights, Decorative Blocks Reborn & Supplementaries²"
+			subtitle: "Quatro fontes, quatro usos"
 			tasks: [
 				{
 					id: "1F7422E7C55F70FD"
-					item: { count: 1, id: "simplylight:illuminant_block" }
+					item: { count: 1, id: "simplylight:illuminant_panel" }
 					type: "item"
 				}
 				{
 					id: "3EBAF98A11F09113"
-					item: { count: 1, id: "additional_lights:al_lamp_stone" }
+					item: { count: 1, id: "additional_lights:fire_pit_l_stone_bricks" }
 					type: "item"
 				}
 				{
@@ -116,18 +119,19 @@
 				}
 				{
 					id: "5B5A88617292F508"
-					item: { count: 1, id: "suppsquared:gold_plaque" }
+					item: { count: 1, id: "suppsquared:copper_lantern" }
 					type: "item"
 				}
 			]
-			title: "Iluminação & Detalhes Arquitetônicos"
+			title: "Luz para Cada Lugar"
 			x: 2.5d
 			y: -1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar um ATM (lightmanscurrency:atm) ou uma Vending Machine (lightmanscurrency:vending_machine)."
-				"Balanceamento: moedas de ouro, esmeralda, diamante e netherita do mod são explicitamente EXCLUÍDAS do ProjectE para evitar inflação/loops!"
+				"O ATM troca moedas por outras de valor maior ou menor, guarda saldo em conta e transfere para outro jogador ou equipe."
+				"A Vending Machine expõe o produto e recebe o pagamento mesmo com o dono fora. Abasteça, defina o preço e teste com outra pessoa antes de anunciar."
+				"As moedas não têm valor no ProjectE. Combine preços pelo trabalho que o item dá, não pelo que ele seria em EMC."
 			]
 			id: "75A4946704DDE65D"
 			optional: true
@@ -139,7 +143,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Lojas e trocas entre jogadores em multiplayer"
+			subtitle: "Lightman's Currency: caixa e vitrine"
 			tasks: [
 				{
 					id: "1A3C494FEA363542"
@@ -152,14 +156,15 @@
 					type: "item"
 				}
 			]
-			title: "Lightman's Currency · Economia Opcional"
+			title: "Abrir uma Loja"
 			x: 2.5d
 			y: 1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar uma Camera (exposure:camera) e um Album (exposure:album)."
-				"Como usar: carregue um rolo de filme na câmera, tire fotos em campo, revele na crafting table e pendure em molduras ou guarde no álbum!"
+				"Coloque filme na câmera e ajuste zoom e tempo de exposição. Lugar escuro pede mais tempo; se a foto sair branca, diminua."
+				"O filme preto e branco é revelado com uma garrafa de água. O colorido pede poções. Depois, a Lightroom imprime cada quadro em papel com corante."
+				"O álbum leva livro com pena e membrana de phantom. Guarde nele o antes e o depois de uma obra: ninguém lembra de como era o terreno."
 			]
 			id: "352E6200D666E0EC"
 			optional: true
@@ -171,7 +176,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Registre suas expedições espaciais, bases e parques!"
+			subtitle: "Exposure: câmera, filme e laboratório"
 			tasks: [
 				{
 					id: "7CDFE1ED3E87CD09"
@@ -184,14 +189,15 @@
 					type: "item"
 				}
 			]
-			title: "Exposure · Fotografia & Álbuns"
+			title: "Revelar uma Fotografia"
 			x: 5.0d
 			y: -1.5d
 		}
 		{
 			description: [
-				"Pressione V no jogo para abrir o menu de voz, testar microfone, ativar push-to-talk e criar grupos de equipe."
-				"Privacidade e servidor: gravação desligada por padrão (allow_recording=false), mod opcional para conectar (force_voice_chat=false) e porta UDP dedicada 24454."
+				"Aperte V para abrir o menu de voz. Teste o microfone, escolha entre falar sempre ou apertar uma tecla e ajuste o volume de cada pessoa. A voz fica mais baixa com a distância."
+				"Para conversar de longe, crie um grupo. Ele pode ter senha e funciona em qualquer distância."
+				"O pack deixa a gravação desligada e não obriga ninguém a usar voz. Quem hospeda servidor precisa liberar a porta UDP 24454; sem ela o jogo conecta, mas a voz não."
 			]
 			icon: { id: "minecraft:note_block" }
 			id: "7447507E82C138A3"
@@ -204,24 +210,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Opcional em solo e cooperativo (porta UDP 24454)"
+			subtitle: "Simple Voice Chat: use só se quiser"
 			tasks: [
 				{
 					id: "64373495079D1E09"
-					title: "Configurei ou optei por não usar o Simple Voice Chat"
+					title: "Testei meu microfone ou decidi jogar sem voz."
 					type: "checkmark"
 				}
 			]
-			title: "Simple Voice Chat · Voz por Proximidade"
+			title: "Falar com Quem Está Perto"
 			x: 5.0d
 			y: 1.5d
 		}
 		{
 			description: [
-				"Recursos adicionados no cliente/servidor:"
-				"• Inventory Profiles Next (IPN) + Crafting Tweaks: organizar baús, girar/limpar/balancear a grade de crafting."
-				"• JER, JEP e JEBr no JEI: consulte geração de minérios, drops de mobs, profissões de aldeões e comidas de reprodução."
-				"• Shulker Box Tooltip, Better Advancements, Advancement Plaques e BetterF3 para leitura limpa."
+				"O Inventory Profiles Next organiza baú e mochila com um botão. O Crafting Tweaks gira, divide e limpa a grade de fabricação. Veja as teclas em Controles e troque as que baterem com outro mod."
+				"No JEI, abas extras mostram em que altura nasce cada minério, o que cada criatura solta, o que um aldeão troca e com que comida um animal se reproduz."
+				"Passe o mouse sobre uma Shulker Box para ver o conteúdo sem colocá-la no chão."
 			]
 			icon: { id: "minecraft:chest" }
 			id: "65BB66B8E2C2E13B"
@@ -234,22 +239,23 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "IPN, Crafting Tweaks, Shulker Box Tooltip, JER, JEP e JEBr"
+			subtitle: "Atalhos de inventário e consultas no JEI"
 			tasks: [
 				{
 					id: "64859220181FE361"
-					title: "Conheci os novos atalhos de inventário e abas do JEI!"
+					title: "Usei um atalho de organização e consultei uma dessas abas do JEI."
 					type: "checkmark"
 				}
 			]
-			title: "QoL: Inventário, JEI Turbinado & Shulkers"
+			title: "Menos Tempo no Baú"
 			x: 7.5d
 			y: -1.5d
 		}
 		{
 			description: [
-				"Objetivo: fabricar um Smart Filter (ftbfiltersystem:smart_filter) para reutilizar regras avançadas de filtragem."
-				"Administração: FTB Ranks gerencia cargos/permissões em servidores e FTB Backups 2 mantém até 3 backups automáticos ZIP a cada 2h (complementando tools/backup.py)."
+				"O Smart Filter guarda uma regra, não um item só. Ele aceita grupo de itens, mod de origem e combinações como ‘isto, mas não aquilo’. Leva gravetos, linha e papel."
+				"Coloque-o no filtro do cano ou da máquina que aceitar o FTB Filter System. Teste com poucos itens antes de ligar na linha principal."
+				"O mundo tem cópia automática a cada 2 horas, com até 3 arquivos guardados. Ainda assim, faça uma cópia sua antes de uma obra grande ou de atualizar mods."
 			]
 			id: "1405AD068785265F"
 			optional: true
@@ -261,7 +267,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Filtros inteligentes, permissões e cópias de segurança"
+			subtitle: "Filtro inteligente e cópias do mundo"
 			tasks: [
 				{
 					id: "18A5147C9F595B39"
@@ -269,7 +275,7 @@
 					type: "item"
 				}
 			]
-			title: "FTB Admin: Filter System, Ranks & Backups 2"
+			title: "Um Filtro no Lugar de Dez"
 			x: 7.5d
 			y: 1.5d
 		}

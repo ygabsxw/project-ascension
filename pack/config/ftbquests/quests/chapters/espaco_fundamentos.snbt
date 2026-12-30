@@ -5,12 +5,12 @@
 	group: "5A31534C146836A1"
 	icon: { id: "rocketnautics:titanium_ingot" }
 	id: "79BC9EE642DE960E"
-	order_index: 11
+	order_index: 1
 	quest_links: []
 	quests: [
 		{
 			description: [
-				"O Project Ascension oferece dois caminhos legítimos: os foguetes clássicos do Ad Astra (simples e diretos) e as naves físicas bloco a bloco com Aeronautics, Ad Astranautics e Cosmonautics."
+				"Há dois caminhos para sair da Terra. O foguete do Ad Astra é uma peça pronta: abasteça, sente e escolha o destino. A nave física você constrói bloco a bloco com Create Aeronautics, Ad Astranautics e Cosmonautics."
 				"Você pode zerar a campanha apenas com Ad Astra. Use as naves físicas quando quiser pilotar, acoplar estações e automatizar com Lua."
 				"Aviso: nunca altere ou quebre um sublevel em alta velocidade; pare os motores antes de desmontar."
 			]
@@ -30,8 +30,8 @@
 			tasks: [
 				{
 					id: "460EAED7F8191DFE"
-					item: { count: 1, id: "rocketnautics:hologram_block" }
-					type: "item"
+					title: "Escolhi por qual caminho vou começar."
+					type: "checkmark"
 				}
 			]
 			title: "Guia: Dois Caminhos para o Espaço"
@@ -41,9 +41,9 @@
 		{
 			dependencies: ["2BF36CBF4B3016E5"]
 			description: [
-				"O titânio (rocketnautics:titanium_ore) é essencial para bocais, cascos e estabilizadores aeroespaciais."
-				"Extraia em cavernas profundas ou recupere de asteroides e estações abandonadas."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Titânio vira casco, bocal e propulsor. O minério nasce no mundo normal, tanto em pedra quanto em ardósia."
+				"O bruto sai do minério com picareta de diamante ou melhor."
+				"Funda no alto-forno; a fornalha comum não aceita. O minério aparece entre as camadas -64 e 160, com mais chance perto da camada 48."
 			]
 			icon: { id: "rocketnautics:titanium_ingot" }
 			id: "5D0A68CA9CFE2BE9"
@@ -56,7 +56,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Minério base do Cosmonautics"
+			subtitle: "Metal base do Cosmonautics"
 			tasks: [
 				{
 					id: "2DF27A2A95805B41"
@@ -64,16 +64,16 @@
 					type: "item"
 				}
 			]
-			title: "Era do Titânio Aeroespacial"
-			x: 2.4d
+			title: "Titânio"
+			x: 2.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5D0A68CA9CFE2BE9"]
 			description: [
-				"A liga de titânio (rocketnautics:titanium_alloy) suporta altíssimas temperaturas e vácuo."
-				"A receita alternativa ascension:p17_titanium_alloy_cross combina Steel Plate (Ad Astra), Titanium Ingot (MI) e Alloy Reinforced (Mekanism)."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"A liga aguenta mais calor que o titânio comum e entra nas peças que ficam perto da chama."
+				"A receita do pack junta Steel Plate do Ad Astra, lingote de titânio do Modern Industrialization e Alloy Reinforced do Mekanism."
+				"Você vai gastar liga no casco, no bocal e no cristal de dobra. Faça um lote maior de uma vez."
 			]
 			icon: { id: "rocketnautics:titanium_alloy" }
 			id: "78095431A4E571D9"
@@ -86,7 +86,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "MI + Mekanism + Ad Astra"
+			subtitle: "Três indústrias, uma peça"
 			tasks: [
 				{
 					id: "33EBAF4B3EF30B85"
@@ -95,15 +95,15 @@
 				}
 			]
 			title: "Liga de Titânio (Rota Cruzada)"
-			x: 4.8d
+			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["78095431A4E571D9"]
 			description: [
-				"O titanium_casing reveste compartimentos pressurizados, propulsores e satélites."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Titanium Casing serve de parede para cabine, tanque e satélite."
+				"Prense a liga em chapa e aplique a chapa em um Copper Casing já colocado no mundo. Feche os vãos do casco com vidro e cole tudo: bloco solto fica no chão na hora da montagem."
+				"Próximo passo: motores e RCS, liberados na Era VI."
 			]
 			icon: { id: "rocketnautics:titanium_casing" }
 			id: "15524B9FB069D5BE"
@@ -125,15 +125,15 @@
 				}
 			]
 			title: "Chassi de Titânio"
-			x: 7.2d
+			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["78095431A4E571D9"]
 			description: [
-				"Prensar chapas e moldar bocais define a eficiência dos propulsores Cosmonautics."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O bocal direciona o gás da combustão. Sem ele o motor líquido não entrega empuxo."
+				"O bocal de titânio leva chapa de obsidiana, chapa de titânio, chapa da liga e lingote da liga. O de cobre é mais barato, mas derrete em calor extremo."
+				"Cada propulsor líquido leva um bocal. Faça um reserva para a nave de volta."
 			]
 			icon: { id: "rocketnautics:titanium_nozzle" }
 			id: "765395C901D188C8"
@@ -146,7 +146,7 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Preparando motores líquidos"
+			subtitle: "A saída da chama"
 			tasks: [
 				{
 					id: "2C24CB46D6F39C07"
@@ -154,16 +154,16 @@
 					type: "item"
 				}
 			]
-			title: "Chapas & Bocais"
-			x: 9.6d
-			y: 0.0d
+			title: "Bocal de Titânio"
+			x: 6.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["2BF36CBF4B3016E5"]
 			description: [
-				"A Fase 17 unifica ad_astra:fuel, ad_astra:cryo_fuel, oritech:still_fuel, MI boosted_diesel, PneumaticCraft kerosene e TFMG gasoline/diesel na tag rocketnautics:rocket_fuel."
-				"Como oxidante, rocketnautics:oxidizer aceita água, ad_astra:oxygen, mekanism:oxygen e modern_industrialization:oxygen."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O propulsor do Cosmonautics aceita combustível do Ad Astra, combustível destilado do Oritech, diesel turbinado do Modern Industrialization, querosene do PneumaticCraft e gasolina ou diesel do TFMG."
+				"Para oxidante servem água e o oxigênio do Ad Astra, do Mekanism ou do Modern Industrialization. Um tanque de cada, sem misturar."
+				"Teste a compatibilidade no JEI: abra o fluido e procure a marca “rocket_fuel” na lista de tags. Se o motor não aceitar, confira se o tanque não tem mistura."
 			]
 			icon: { id: "ad_astra:fuel_bucket" }
 			id: "17580A98C8EDC4FF"
@@ -176,24 +176,24 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Todos os mods abastecem o espaço"
+			subtitle: "Vários mods abastecem a nave"
 			tasks: [
 				{
 					id: "46E2420CFE03929E"
-					item: { count: 1, id: "ad_astra:fuel_bucket" }
-					type: "item"
+					title: "Escolhi um combustível e um oxidante para a nave."
+					type: "checkmark"
 				}
 			]
-			title: "Combustíveis Unificados"
-			x: 12.0d
-			y: 0.0d
+			title: "Combustíveis Aceitos"
+			x: 2.0d
+			y: 6.75d
 		}
 		{
 			dependencies: ["15524B9FB069D5BE"]
 			description: [
-				"O ad_astranautics:steel_engine permite lançar naves físicas Sable diretamente para a dimensão contínua ad_astranautics:space."
-				"Você também pode criá-lo pela receita ponte ascension:p17_steel_engine_bridge usando o motor do Ad Astra."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Steel Engine leva uma nave montada até a dimensão espacial do Ad Astranautics, sem trocar de veículo no caminho."
+				"Além da receita original, o pack permite fazê-lo a partir do motor de aço do Ad Astra."
+				"O motor é item da Era VI, a mesma do primeiro foguete do Ad Astra. Antes disso a receita aparece no JEI, mas não pode ser feita nem usada."
 			]
 			icon: { id: "ad_astranautics:steel_engine" }
 			id: "393C5F01FB385E74"
@@ -215,8 +215,8 @@
 				}
 			]
 			title: "Motor de Aço (Ad Astranautics)"
-			x: 12.0d
-			y: 1.9d
+			x: 8.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
@@ -224,9 +224,9 @@
 				"17580A98C8EDC4FF"
 			]
 			description: [
-				"O rocket_thruster consome combustível e oxidante em mB/tick e gera empuxo proporcional ao fluxo."
-				"Use o Engine Cycle Pipes com Wrench para alternar entre os ciclos termodinâmicos."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Rocket Thruster queima combustível e oxidante. O empuxo cresce com o fluxo que chega a ele."
+				"Com a Wrench do Create, clique em Engine Cycle Pipes para trocar o ciclo do motor."
+				"Ponha uma Mechanical Pump entre o tanque e o motor: o RPM da bomba regula o empuxo. Item da Era VI."
 			]
 			icon: { id: "rocketnautics:rocket_thruster" }
 			id: "387F7B8ECF0D1440"
@@ -248,15 +248,15 @@
 				}
 			]
 			title: "Propulsor de Foguete (Cosmonautics)"
-			x: 9.6d
-			y: 1.9d
+			x: 8.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["15524B9FB069D5BE"]
 			description: [
 				"Boosters usam blocos de carvão para empurrar naves pesadas na saída da atmosfera — lembre-se que não desligam após ignição!"
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Abasteça cada booster com blocos de carvão e distribua em pares opostos. Empuxo de um lado só vira a nave."
+				"Teste a uma distância segura e sem tripulante. Item da Era VI."
 			]
 			icon: { id: "rocketnautics:booster_thruster" }
 			id: "22882E3BB93F1ED5"
@@ -278,15 +278,15 @@
 				}
 			]
 			title: "Boosters Sólidos"
-			x: 7.2d
-			y: 1.9d
+			x: 8.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["15524B9FB069D5BE"]
 			description: [
-				"Sem atmosfera, asas não funcionam. Posicione rcs_thruster simetricamente para girar, frear e acoplar."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"No vácuo, asa não funciona. O RCS gira, freia e alinha a nave com pequenos jatos."
+				"O RCS usa gás comprimido e dá empuxo fraco, ideal para girar e encostar. Ponha um em cada lado, na mesma distância do centro de massa."
+				"Se a nave gira sozinha, compare os pares: um lado pode estar sem gás ou mais longe do centro. Item da Era VI."
 			]
 			icon: { id: "rocketnautics:rcs_thruster" }
 			id: "35C230D75EFAB762"
@@ -308,15 +308,15 @@
 				}
 			]
 			title: "Controle de Atitude (RCS)"
-			x: 4.8d
-			y: 1.9d
+			x: 8.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["78095431A4E571D9"]
 			description: [
-				"O magnetic_stabilizer amortece torque residual em naves e estações orbitais."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"O Magnetic Stabilizer segura o giro que sobra depois de uma manobra."
+				"Com sinal de redstone, o bloco reduz a rotação da nave onde está fixado. Ele não freia o movimento em linha reta."
+				"Ligue por uma alavanca no painel e desligue antes de uma manobra de giro."
 			]
 			icon: { id: "rocketnautics:magnetic_stabilizer" }
 			id: "3A0D474D2B034473"
@@ -338,15 +338,15 @@
 				}
 			]
 			title: "Estabilizador Magnético"
-			x: 2.4d
-			y: 1.9d
+			x: 6.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["5D0A68CA9CFE2BE9"]
 			description: [
-				"Combine o capacete espacial do Cosmonautics com o Jetpack (pressione G para alternar, Espaço para impulso) ou o traje completo do Ad Astra."
-				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
-				"Dica: opcional para a campanha principal; use como guia ou referência."
+				"Fora da nave você precisa de ar e de um jeito de se mover. O Jetpack resolve os dois: G liga e desliga, Espaço dá impulso."
+				"O capacete só dá ar quando há uma fonte pressurizada no corpo, e o Jetpack do mesmo mod serve de fonte enquanto tiver combustível. Teste debaixo d'água antes de levar ao espaço."
+				"Para a primeira viagem o traje do Ad Astra é mais simples: ele leva o próprio oxigênio e protege do frio."
 			]
 			icon: { id: "rocketnautics:space_helmet" }
 			id: "10263792E0078400"
@@ -368,10 +368,10 @@
 				}
 			]
 			title: "Capacete & Jetpack Espacial"
-			x: 0.0d
-			y: 1.9d
+			x: 4.0d
+			y: 7.5d
 		}
 	]
-	subtitle: ["Propulsão, combustíveis unificados, oxigênio, trajes e controle de naves físicas"]
+	subtitle: ["Titânio, combustível, motores e controle de uma nave física"]
 	title: "Programa Espacial · 1. Fundamentos"
 }

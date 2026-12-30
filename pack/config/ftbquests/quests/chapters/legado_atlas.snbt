@@ -1,0 +1,431 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "legado_atlas"
+	group: "222A9A0B6A2AAF6B"
+	icon: { id: "minecraft:spyglass" }
+	id: "5AE43F7C94FEE469"
+	order_index: 2
+	quest_links: [
+		{
+			id: "48B3B1B143D2CD61"
+			linked_quest: "2C4E034D51AE44A2"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 6.6d
+		}
+		{
+			id: "7EBEBB8121CDA961"
+			linked_quest: "2BF36CBF4B3016E5"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 6.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"A Atlas tinha foguetes, estações e colônias. Quase tudo começa em terra, no centro de lançamento e nos aeroportos."
+				"Você pode avançar bastante antes de ter foguete. As pistas da Lua, de Marte e da órbita têm cópia em terra ou no terminal."
+				"Quem já voa pode entrar pela Lua ou por Marte."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "42759D7018A5867B"
+			optional: true
+			rewards: [
+				{
+					id: "3FF12160ABCBFD45"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Investigação Atlas"
+			tasks: [
+				{
+					id: "24D0135C1C01D278"
+					title: "[Confirmação manual] Escolhi por onde começar a investigação Atlas."
+					type: "checkmark"
+				}
+			]
+			title: "Pistas em terra firme"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42759D7018A5867B"]
+			description: [
+				"Ainda sem foguete? O computador guarda ATL-019, ATL-027, ATL-035, ATL-042, ATL-048, ATL-055 e ATL-061."
+				"Ler daqui não substitui a viagem, mas mostra quais lugares valem o combustível: abrigo lunar primeiro, Marte depois."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "541795E7A6D8126B"
+			optional: true
+			rewards: [
+				{
+					id: "2D6DA640B5D6D792"
+					xp: 40
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Outra entrada · Atlas"
+			tasks: [
+				{
+					id: "23EF7562485E596F"
+					title: "[Confirmação manual] Li no terminal os documentos desta investigação."
+					type: "checkmark"
+				}
+			]
+			title: "Rádio e fita"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["42759D7018A5867B"]
+			description: [
+				"Quatro itens ditos em voz alta antes de cada partida. Vale para o foguete do Ad Astra e para a sua nave."
+				"Está em torres de controle, hangares, oficinas de aeroporto e no centro de lançamento. Pode ser copiada."
+				"Booster sólido não desliga depois de aceso. Teste a primeira montagem sem passageiros."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "7DCEA48E4EE55374"
+			optional: true
+			rewards: [
+				{
+					id: "158926B060E3830C"
+					xp: 50
+					type: "xp"
+				}
+				{
+					id: "3DED3A3FAC08C460"
+					table_id: 2295478896320405159L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "ATL-019"
+			tasks: [
+				{
+					id: "7300501E038F2AC8"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ATL-019" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Lista antes do voo"
+					type: "item"
+				}
+			]
+			title: "Lista antes do voo"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7DCEA48E4EE55374"
+				"750D88711761977B"
+				"39AD17C10B41271B"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O controlador contou as naves três vezes. O resultado é o mesmo nas três."
+				"Procure no centro de lançamento, na torre do aeroporto e no centro de dados."
+				"Guarde os números. Um documento de bordo mostra quem os recebeu."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "30F99C1790F554CB"
+			optional: true
+			rewards: [
+				{
+					id: "2D62A0F365413808"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ATL-027"
+			tasks: [
+				{
+					id: "6CCF65FE9C4453D5"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ATL-027" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Contagem de assentos"
+					type: "item"
+				}
+			]
+			title: "Contagem de assentos"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"30F99C1790F554CB"
+				"2B5FEB8D3A8A0526"
+				"70A9A2874BF4EA1D"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O diário do relé orbital descreve um dia em que o rádio parou e a janela não."
+				"O original está na órbita, e uma cópia ficou no centro de lançamento. Compare os minutos com o relatório 047 da Genesis."
+				"O texto traz um aviso útil: o Sputnik mantém a região carregada. Recolha o seu quando terminar."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "4A6194ACC956DCB4"
+			optional: true
+			rewards: [
+				{
+					id: "7F61DFF453E1D111"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ATL-035"
+			tasks: [
+				{
+					id: "437F6174C6059B8E"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ATL-035" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Relé: diário de turno"
+					type: "item"
+				}
+			]
+			title: "Seis horas sem Terra"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"30F99C1790F554CB"
+				"1063322864C8B6FE"
+				"58053D7CAB70E9D7"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A transcrição de uma descida na Lua. A nave acidentada fica nas planícies lunares e a cópia, no centro de lançamento."
+				"O texto cita um abrigo próximo. Na Lua, procure por lunar_emergency_bunker na bússola."
+				"Leve oxigênio para a volta, não só para a ida."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "7D720D29F77F678C"
+			optional: true
+			rewards: [
+				{
+					id: "31FD7BFCE101F6D2"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ATL-042"
+			tasks: [
+				{
+					id: "4407DA0015CDCF82"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ATL-042" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Caixa-preta da nave 3"
+					type: "item"
+				}
+			]
+			title: "Gravador da nave 3"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4A6194ACC956DCB4"
+				"7D720D29F77F678C"
+				"541795E7A6D8126B"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Digite legado caixapreta ATL-042 em qualquer computador. O gravador toca a descida trecho por trecho."
+				"O fim está fora de tempo e pede um número de minutos. O número aparece em dois documentos de organizações diferentes."
+				"Há mais dois gravadores no terminal. Use o código do documento que fala de cada um."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "7EF3911EFB010640"
+			optional: true
+			rewards: [
+				{
+					id: "6D160EBFE6CBABEA"
+					xp: 70
+					type: "xp"
+				}
+				{
+					id: "4FE8382FD1AADE5D"
+					item: { count: 2, id: "computercraft:disk" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Terminal: legado caixapreta"
+			tasks: [
+				{
+					id: "5C70FE15A287B5F5"
+					title: "[Confirmação manual] Ouvi o trecho final de pelo menos um gravador."
+					type: "checkmark"
+				}
+			]
+			title: "Ouvir a caixa-preta"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"7D720D29F77F678C"
+				"21D5CEAF52E47291"
+				"25BE1CB12AA1D533"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Uma comandante escreve do abrigo lunar para não perder a conta dos dias."
+				"Está no abrigo, na colônia lunar e em arcas de comunicação de Marte. O terminal guarda uma cópia."
+				"O conselho sobre portas é real: o distribuidor de oxigênio precisa de sala fechada."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "1B3FFFE93797984F"
+			optional: true
+			rewards: [
+				{
+					id: "340ED784071A054C"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ATL-048"
+			tasks: [
+				{
+					id: "7707F7150D30AE77"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ATL-048" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Abrigo lunar: rotina"
+					type: "item"
+				}
+			]
+			title: "Rotina do abrigo"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1B3FFFE93797984F"
+				"68E8716408F350AA"
+				"2402E90117AA64F2"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Marte escreveu dois anos depois de todos. É o documento mais recente que alguém já encontrou."
+				"Procure nos alojamentos e na estufa da base marciana ou na biosfera. Sem foguete, leia no terminal."
+				"Se for até lá, plante antes de colher. A carta pede."
+			]
+			icon: { id: "minecraft:written_book" }
+			id: "4A158FF08C613EAD"
+			optional: true
+			rewards: [
+				{
+					id: "7FC8D986E26F8266"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ATL-055"
+			tasks: [
+				{
+					id: "5ECD21C0E345212D"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ATL-055" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Marte: carta sem envelope"
+					type: "item"
+				}
+			]
+			title: "Carta sem envelope"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7EF3911EFB010640"
+				"1B3FFFE93797984F"
+				"4A158FF08C613EAD"
+				"541795E7A6D8126B"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"A última conversa entre a Terra e a Lua, contada por quem estava no microfone."
+				"Procure na torre do aeroporto, no centro de lançamento e no cofre do abrigo lunar."
+				"A palavra da Atlas é a menor das sete. Não a deixe de fora da frase."
+			]
+			hide_until_deps_complete: true
+			icon: { id: "minecraft:written_book" }
+			id: "25DDD00304F520DE"
+			optional: true
+			rewards: [
+				{
+					id: "3A9D7BD49C7B3336"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "ATL-061"
+			tasks: [
+				{
+					id: "31782606E999384D"
+					item: { components: { "minecraft:custom_data": { ascension_doc: "ATL-061" } }, count: 1, id: "minecraft:written_book" }
+					match_components: "fuzzy"
+					title: "Fita do último contato"
+					type: "item"
+				}
+			]
+			title: "Fita do último contato"
+			x: 12.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["1B3FFFE93797984F"]
+			description: [
+				"Deixe na Lua uma sala fechada, com duas portas, distribuidor de oxigênio, comida e um livro com instruções."
+				"Marque o lugar com luz e registre uma Waystone. Uma nave em pane precisa ver o abrigo de longe."
+				"Assine o livro. Alguém pode ler isso daqui a muito tempo."
+			]
+			icon: { id: "minecraft:spyglass" }
+			id: "17560AC950776632"
+			optional: true
+			rewards: [
+				{
+					id: "4C960131B98BBC2D"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "2FA87A3B5FA4B61D"
+					table_id: 2295478896320405159L
+					type: "random"
+				}
+				{
+					id: "62C2C17AA7AC44EF"
+					table_id: 2295478896320405159L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Aplicação da investigação"
+			tasks: [
+				{
+					id: "29D759FFA5BB238F"
+					title: "[Confirmação manual] Montei e abasteci um abrigo de emergência fora da Terra."
+					type: "checkmark"
+				}
+			]
+			title: "Projeto: abrigo para quem chegar"
+			x: 10.0d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Torres, gravadores e gente longe de casa"]
+	title: "O Legado · Atlas"
+}

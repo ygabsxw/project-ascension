@@ -97,6 +97,83 @@
           "weight": 50
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "ARCA: pedido de compra"
+                  },
+                  "author": "Lin Moura",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-016 · Dia 9, Ano 57\\n\\nARCA conta parafusos e prevê falta de parafusos. É só isso. Quem quiser que ela decida alguma coisa, contrate outra pessoa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Requisito extra da Directorate: que os arquivos continuem legíveis por mil anos, sem manutenção e sem rede externa.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Perguntei por que mil. Ninguém riu.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-016"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Santuário externo"
+                  },
+                  "author": "Expedição Conjunta",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Aether Institute\\nAET-037 · Dia 77, Ano 61\\n\\nAtlas nos trouxe até aqui por causa de uma foto. São os mesmos selos, na mesma ordem, num mundo onde nunca houve mar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Eles não vieram da Terra. Ou nós é que não viemos.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Coordenadas não servem, porque cada mundo guarda o seu. Procure outer_planets_sanctuary nas luas de gelo.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "AET-037"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

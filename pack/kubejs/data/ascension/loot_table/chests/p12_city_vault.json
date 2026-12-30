@@ -315,6 +315,228 @@
           "weight": 45
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Etiqueta do último disjuntor"
+                  },
+                  "author": "T. A.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Helios Energy\\nHEL-061 · Dia 199, Ano 61\\n\\nA segunda casa entrega a segunda palavra. Escolhi a que mais nos acusaram de ter feito.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"CAIU\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A anterior está com a Industries, no complexo subterrâneo. A seguinte está com quem trabalha embaixo d'água.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "HEL-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Previsão 24"
+                  },
+                  "author": "ARCA, saída automática",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-024 · Dia 300, Ano 59\\n\\nITEM: tensão de fundo (fonte: ABYSS-03). CONSUMO: contínuo. REPOSIÇÃO: nenhuma. ESTOQUE ZERO EM: 400 dias.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Observação do sistema: item sem fornecedor cadastrado. Favor informar fornecedor.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"À mão, letra de Lin: \\\"Liguei para ela às três da manhã.\\\"\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-024"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Teste de sincronia"
+                  },
+                  "author": "Lin Moura",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Nexus Technologies\\nNEX-045 · Dia 189, Ano 61\\n\\nSete pontos, um só instante. Erro permitido: um pulso. Na primeira tentativa erramos por nove. Na décima, por um.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A ordem de chamada é a de fundação: Industries, Helios, Abyssal, Genesis, Atlas, Nexus, Aether. Decorem.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A Directorate não entra na lista. Ela fala por último.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "NEX-045"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Carta de abertura"
+                  },
+                  "author": "Irene Valadão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-001 · Dia 1, Ano 52\\n\\nSete casas, uma mesa. O projeto tem um objetivo simples de dizer: que a nossa história não caiba num planeta só.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Cada casa mantém seus segredos. Peço apenas que não os guardem de mim.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Os registros da Directorate ficam no complexo subterrâneo e no centro de dados. Cópias saem com quem viaja.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-001"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Incidente 3: resumo"
+                  },
+                  "author": "Directorate",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-013 · Dia 41, Ano 58\\n\\nLocal: ilha externa do End. Resultado: positivo por nove segundos. Depois, a rocha se abriu e algo passou a voar em volta do lugar.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não é um animal. É uma cicatriz com asas.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Sítio abandonado. Cristais mantidos onde estão. Não removam nenhum sem plano para os outros.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-013"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Para quem abrir a porta"
+                  },
+                  "author": "I. V.",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Ascension Directorate\\nASC-040 · Dia 200, Ano 61\\n\\nVocê já deve ter reparado: as máquinas estavam vazias, as portas abertas, os papéis em ordem. Foi de propósito.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Não deixamos ruínas. Deixamos um começo.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A última carta está no terminal, atrás da frase das sete casas. Não tenha pressa. Nós temos tempo.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ASC-040"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 11
+        }
+      ]
     }
   ]
 }

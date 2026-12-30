@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from nbt_lib import StructureCanvas, write_gzip_nbt
+from structures_p12.identity_p18 import apply_identity
 
 PACK = ROOT / "pack"
 DATA = PACK / "kubejs" / "data" / "ascension"
@@ -29,7 +30,7 @@ SCHEMATICS = PACK / "schematics"
 
 def write_json(path: Path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 # =============================================================================
@@ -3306,6 +3307,8 @@ def generate_phase12(manifest):
 
     for spec in P12_STRUCTURE_SPECS:
         sid = spec["id"]
+        if keep_entry(manifest, "worldgen_structures", f"ascension:{sid}"):
+            continue
         templates = []
         struct_recoverable = set()
 
@@ -3314,6 +3317,7 @@ def generate_phase12(manifest):
                 canvas = builder()
                 eq = integrate_structure(sid, loc, canvas, states)
                 struct_recoverable.update(eq)
+                apply_identity(sid, loc, canvas)
                 path = DATA / "structure" / f"{loc}.nbt"
                 write_gzip_nbt(path, canvas.to_nbt())
                 templates.append({
@@ -3334,7 +3338,7 @@ def generate_phase12(manifest):
                        _pool_json(pool_name, pool["fallback"], [(l, w) for l, w, _ in pool["elements"]]))
 
         write_json(DATA / "tags" / "worldgen" / "biome" / "has_structure" / f"{sid}.json",
-                   {"replace": False, "values": spec["biomes"]})
+                   {"replace": False, "values": biome_values(spec["biomes"])})
         write_json(DATA / "worldgen" / "structure" / f"{sid}.json", {
             "type": "minecraft:jigsaw",
             "biomes": f"#ascension:has_structure/{sid}",
@@ -3400,6 +3404,8 @@ def generate_phase12_plans(manifest):
     new_guides = {name: guide for name, _, _, guide in PLANS}
     guides = VEHICLE_ASSEMBLY | new_guides
     for sc_id, title, desc, kind, builder in catalog:
+        if keep_entry(manifest, "player_schematics", sc_id):
+            continue
         canvas = builder()
         sc_path = SCHEMATICS / f"{sc_id}.nbt"
         write_gzip_nbt(sc_path, canvas.to_nbt())
@@ -3422,6 +3428,7 @@ def generate_phase12_plans(manifest):
         manifest["player_schematics"].append(entry)
 
 
+def write_plans_guide(manifest):
     # Ship the bill of materials outside the Create file picker, also in offline profiles.
     lines = [
         "PROJECT ASCENSION  •  BIBLIOTECA DE CONSTRUÇÃO",
@@ -3441,7 +3448,51 @@ def generate_phase12_plans(manifest):
         lines.extend(f"  {n:5} × {block}" for block,n in plan["materials"].items())
     guide = PACK / "client-overrides" / "common" / "Ascension - Plantas.txt"
     guide.parent.mkdir(parents=True, exist_ok=True)
-    guide.write_text("\n".join(lines)+"\n", encoding="utf-8")
+    guide.write_text("\n".join(lines)+"\n", encoding="utf-8", newline="\n")
+
+
+# Biomas equivalentes de outros mods, sempre opcionais ("required": false): sem o mod, a tag continua válida.
+EQUIVALENT_BIOMES = {
+    "minecraft:plains": ("biomesoplenty:grassland", "biomesoplenty:prairie", "biomesoplenty:pasture", "biomesoplenty:field"),
+    "minecraft:savanna": ("biomesoplenty:lush_savanna", "biomesoplenty:scrubland", "biomesoplenty:dryland"),
+    "minecraft:desert": ("biomesoplenty:lush_desert",),
+    "minecraft:badlands": ("biomesoplenty:wasteland", "biomesoplenty:wasteland_steppe"),
+    "minecraft:taiga": ("biomesoplenty:coniferous_forest", "biomesoplenty:fir_clearing"),
+    "minecraft:windswept_hills": ("biomesoplenty:highland", "biomesoplenty:crag"),
+    "ad_astra:lunar_wastelands": ("rocketnautics:lunar_highlands", "rocketnautics:lunar_maria"),
+}
+
+
+def biome_values(biomes):
+    values = list(biomes)
+    for biome in biomes:
+        for extra in EQUIVALENT_BIOMES.get(biome, ()):
+            if extra not in biomes and not any(isinstance(v, dict) and v["id"] == extra for v in values):
+                values.append({"id": extra, "required": False})
+    return values
+
+
+def load_only():
+    """--only a,b regenerates just those structures/schematics and keeps the other manifest entries."""
+    if len(sys.argv) == 3 and sys.argv[1] == "--only":
+        path = PACK / "structures" / "manifest.json"
+        old = json.loads(path.read_text(encoding="utf-8"))
+        return set(sys.argv[2].split(",")), old
+    return None, None
+
+
+def keep_entry(manifest, group, entry_id):
+    """True when --only leaves this entry untouched (the previous manifest entry is copied)."""
+    if ONLY is None or entry_id.split(":")[-1] in ONLY:
+        return False
+    entry = next((e for e in PREVIOUS[group] if e["id"] == entry_id), None)
+    if entry is None:
+        return False
+    manifest[group].append(entry)
+    return True
+
+
+ONLY, PREVIOUS = load_only()
 
 
 def main():
@@ -3485,15 +3536,18 @@ def main():
 
     # 2. Write worldgen structures (NBT + template_pool + structure + structure_set + biome tag)
     for sid, cat, title, builder, biomes, heightmap, start_y, adapt, spacing, sep, salt, lkey in worldgen_specs:
+        if keep_entry(manifest, "worldgen_structures", f"ascension:{sid}"):
+            continue
         canvas = builder()
         eq = integrate_structure(sid, sid, canvas, p16_states)
+        apply_identity(sid, sid, canvas)
         nbt_path = DATA / "structure" / f"{sid}.nbt"
         write_gzip_nbt(nbt_path, canvas.to_nbt())
 
         # Biome tag (all entries marked optional=false for verified real biomes)
         write_json(
             DATA / "tags" / "worldgen" / "biome" / "has_structure" / f"{sid}.json",
-            {"replace": False, "values": biomes},
+            {"replace": False, "values": biome_values(biomes)},
         )
 
         # Template pool
@@ -3575,6 +3629,8 @@ def main():
     ]
 
     for sc_id, title, desc, builder in schematic_specs:
+        if keep_entry(manifest, "player_schematics", sc_id):
+            continue
         canvas = builder()
         sc_path = SCHEMATICS / f"{sc_id}.nbt"
         write_gzip_nbt(sc_path, canvas.to_nbt())
@@ -3591,6 +3647,7 @@ def main():
 
     generate_phase12(manifest)
     generate_phase17_space(manifest)
+    write_plans_guide(manifest)
     write_json(PACK / "structures" / "manifest.json", manifest)
     print(
         f"Phase 12: {len(manifest['worldgen_structures'])} worldgen structure types, "
@@ -3608,13 +3665,18 @@ def generate_phase17_space(manifest):
     """Phase 17: 6 natural orbital/lunar structures + 12 space loot tables + 12 modular space schematics."""
     from structures_p12.space_p17 import P17_SPACE_LOOT_TABLES, P17_SPACE_SPECS
     from structures_p12.space_schematics_p17 import P17_SPACE_SCHEMATICS
+    from structures_p12.schematics_p18 import P18_ASSEMBLY, P18_SCHEMATICS
+    from structures_p12.loot_p18_docs import doc_pools
     from audit_structures import RECOVERABLE_NAMESPACES
 
     for lkey, ldata in P17_SPACE_LOOT_TABLES.items():
+        ldata = {**ldata, "pools": [*ldata["pools"], *doc_pools(lkey)]}
         write_json(DATA / "loot_table" / "chests" / f"{lkey}.json", ldata)
 
     for spec in P17_SPACE_SPECS:
         sid = spec["id"]
+        if keep_entry(manifest, "worldgen_structures", f"ascension:{sid}"):
+            continue
         templates = []
         struct_recoverable = set()
         for loc, weight, builder in spec["elements"]:
@@ -3622,6 +3684,7 @@ def generate_phase17_space(manifest):
             for blk in canvas.material_counts():
                 if blk.split(":", 1)[0] in RECOVERABLE_NAMESPACES:
                     struct_recoverable.add(blk)
+            apply_identity(sid, loc, canvas)
             path = DATA / "structure" / f"{loc}.nbt"
             write_gzip_nbt(path, canvas.to_nbt())
             templates.append({
@@ -3635,7 +3698,7 @@ def generate_phase17_space(manifest):
         write_json(DATA / "worldgen" / "template_pool" / f"{sid}.json",
                    _pool_json(sid, "minecraft:empty", [(l, w) for l, w, _ in spec["elements"]]))
         write_json(DATA / "tags" / "worldgen" / "biome" / "has_structure" / f"{sid}.json",
-                   {"replace": False, "values": spec["biomes"]})
+                   {"replace": False, "values": biome_values(spec["biomes"])})
         write_json(DATA / "worldgen" / "structure" / f"{sid}.json", {
             "type": "minecraft:jigsaw",
             "biomes": f"#ascension:has_structure/{sid}",
@@ -3679,7 +3742,9 @@ def generate_phase17_space(manifest):
             "license": "CC0-1.0",
         })
 
-    for sc_id, title, desc, kind, builder in P17_SPACE_SCHEMATICS:
+    for sc_id, title, desc, kind, builder in P17_SPACE_SCHEMATICS + P18_SCHEMATICS:
+        if keep_entry(manifest, "player_schematics", sc_id):
+            continue
         canvas = builder()
         sc_path = SCHEMATICS / f"{sc_id}.nbt"
         write_gzip_nbt(sc_path, canvas.to_nbt())
@@ -3688,18 +3753,19 @@ def generate_phase17_space(manifest):
             "title": title,
             "description": desc,
             "kind": kind,
-            "phase": 17,
+            "phase": 17 if kind.startswith("space") else 18,
             "size": [canvas.sx, canvas.sy, canvas.sz],
             "total_blocks": sum(canvas.material_counts().values()),
             "materials": canvas.material_counts(),
             "nbt_file": sc_path.relative_to(ROOT).as_posix(),
             "license": "CC0-1.0",
+            **({"assembly": P18_ASSEMBLY[sc_id]} if sc_id in P18_ASSEMBLY else {}),
         })
 
     print(
         f"Phase 17 space: +{len(P17_SPACE_SPECS)} structures, "
         f"+{len(P17_SPACE_LOOT_TABLES)} loot tables, "
-        f"+{len(P17_SPACE_SCHEMATICS)} schematics."
+        f"+{len(P17_SPACE_SCHEMATICS)} schematics; Phase 18: +{len(P18_SCHEMATICS)} schematics."
     )
 
 

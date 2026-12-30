@@ -1,0 +1,18 @@
+Biblioteca cientifica do Project Ascension
+Programas locais, sem internet. Digite o nome e Enter. Q encerra os que ficam na tela.
+
+energia                      carga e saldo das baterias ligadas
+tanques                      fluido e volume de cada tanque
+inventario [texto]           soma os itens dos baus ligados
+estoque <item> <min> [lado]  sinal quando a rede AE2/RS2 fica abaixo do minimo
+reator [lado]                vigia a fissao do Mekanism e desliga em perigo
+telemetria                   dados reais do Sputnik
+fazenda <comp> <larg>        turtle que colhe e replanta
+painel                       resumo da base no monitor
+
+Se o nome nao for achado: /rom/programs/ascension/energia
+Para mudar um programa: copy /rom/programs/ascension/energia.lua minha.lua
+e depois: edit minha.lua
+
+Ligacao: encoste o computador no bloco, ou ponha um Wired Modem em cada um,
+una com Networking Cable e clique nos modems ate acenderem.

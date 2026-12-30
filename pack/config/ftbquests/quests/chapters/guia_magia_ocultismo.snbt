@@ -1,0 +1,727 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guia_magia_ocultismo"
+	group: "4810E88036EA4D54"
+	icon: { id: "occultism:dimensional_matrix" }
+	id: "12D285D7AF28AC07"
+	order_index: 6
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["6814A45929C2BA30"]
+			description: [
+				"Todo ritual pede um Book of Binding. Fogo espiritual prepara as três peças: pena desperta, tinta purificada e Taboo Book."
+				"As cores escolhem o tipo: azul para Foliot, roxo para Djinni, amarelo para Afrit e verde para Marid."
+				"Junte o livro com o Dictionary of Spirits para escrever o nome. O dicionário não é gasto."
+			]
+			icon: { id: "occultism:book_of_binding_bound_foliot" }
+			id: "63E94EC89227F19E"
+			optional: true
+			rewards: [
+				{
+					id: "7EFEF56B57BE3EC6"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "41B98348D31D45B8"
+					item: { count: 8, id: "minecraft:feather" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Como amarrar um espírito"
+			tasks: [
+				{
+					id: "6B11E1372831AB4B"
+					item: { count: 1, id: "occultism:book_of_binding_bound_foliot" }
+					type: "item"
+				}
+			]
+			title: "Livro com nome"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63E94EC89227F19E"]
+			description: [
+				"O Foliot triturador transforma cada minério em dois pós. Djinni faz três e Afrit faz quatro."
+				"Invoque com ferro, ouro, cobre e prata nas tigelas. Jogue o minério perto dele e recolha o pó do chão."
+				"Um espírito transportador e um faxineiro completam a linha sem tubos."
+			]
+			icon: { id: "occultism:chalk_white" }
+			id: "4133A046EA758DC0"
+			optional: true
+			rewards: [
+				{
+					id: "2490C9A59545ADC6"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "52702FC3ED990130"
+					item: { count: 16, id: "minecraft:raw_iron" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Um Foliot que dobra minério"
+			tasks: [
+				{
+					id: "3E716D04FD3433B4"
+					advancement: "occultism:occultism/summon_foliot_crusher"
+					criterion: ""
+					title: "Invoque um triturador"
+					type: "advancement"
+				}
+			]
+			title: "Triturador particular"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["63E94EC89227F19E"]
+			description: [
+				"O Satchel guarda muito mais do que parece, porque um Foliot dobra o espaço por dentro."
+				"A Ritual Satchel é outra: leva giz, velas e tigelas, e coloca a peça certa quando você segue a prévia do dicionário."
+				"Faça a segunda antes de tentar pentagramas grandes."
+			]
+			icon: { id: "occultism:satchel" }
+			id: "2A261513940EF064"
+			optional: true
+			rewards: [
+				{
+					id: "29F2E8C2963F4BDC"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "7828FCBC80AC0D55"
+					item: { count: 8, id: "minecraft:leather" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Satchel do Occultism"
+			tasks: [
+				{
+					id: "20522C21CE23DCE4"
+					item: { count: 1, id: "occultism:satchel" }
+					type: "item"
+				}
+				{
+					id: "3218FB14D901C8AC"
+					item: { count: 1, id: "occultism:ritual_satchel_t1" }
+					type: "item"
+				}
+			]
+			title: "Mochila com porteiro"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["63E94EC89227F19E"]
+			description: [
+				"Um Djinni segura a Dimensional Matrix e um Foliot trabalha na base. Junte os dois no Storage Actuator para ter um terminal único."
+				"Estabilizadores aumentam o espaço. O primeiro nível já soma 64 tipos de item."
+				"É uma alternativa a AE2 e Refined Storage, com menos automação e nenhum gasto de energia."
+			]
+			icon: { id: "occultism:dimensional_matrix" }
+			id: "174AFCA834776AA4"
+			optional: true
+			rewards: [
+				{
+					id: "4BC3BB19006F8309"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "2AFA56A9E33DE34F"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Matriz, base e controlador"
+			tasks: [
+				{
+					id: "18AE20A19653B78C"
+					item: { count: 1, id: "occultism:dimensional_matrix" }
+					type: "item"
+				}
+				{
+					id: "7F1BE8F6CD60929F"
+					item: { count: 1, id: "occultism:storage_controller" }
+					type: "item"
+				}
+			]
+			title: "Armazém em outra dimensão"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["174AFCA834776AA4"]
+			description: [
+				"Agache e clique no Storage Actuator com o Stable Wormhole na mão. Depois coloque-o onde quiser outro acesso."
+				"Um na oficina e outro na mina economizam muita caminhada."
+				"Ele leva uma Ender Pearl, quartzo, ouro e a moldura de Otherstone."
+			]
+			icon: { id: "occultism:stable_wormhole" }
+			id: "72981DC7A8C76920"
+			optional: true
+			rewards: [
+				{
+					id: "49379AC8DB80166A"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "7A82D21C2AB93B48"
+					item: { count: 4, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Acesso remoto ao armazém"
+			tasks: [
+				{
+					id: "1B969F56F831737B"
+					item: { count: 1, id: "occultism:stable_wormhole" }
+					type: "item"
+				}
+			]
+			title: "Buraco estável"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["174AFCA834776AA4"]
+			description: [
+				"O Dimensional Mineshaft recebe um espírito mineiro preso em lâmpada mágica. O Foliot traz de tudo, o Djinni só minério e o Marid até detritos ancestrais."
+				"A lâmpada gasta com o uso. Encantamentos de Eficiência, Fortuna e Unbreaking funcionam nela."
+				"O que não couber é jogado fora. Esvazie com funil por baixo: a lâmpada entra por cima."
+			]
+			icon: { id: "occultism:dimensional_mineshaft" }
+			id: "1F00D959A0409036"
+			optional: true
+			rewards: [
+				{
+					id: "29BF18DDD29500C6"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "28FB510FD52CDB78"
+					item: { count: 2, id: "minecraft:hopper" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Dimensional Mineshaft"
+			tasks: [
+				{
+					id: "379D71E7A2851C9C"
+					item: { count: 1, id: "occultism:dimensional_mineshaft" }
+					type: "item"
+				}
+				{
+					id: "6705C61594CCC73D"
+					advancement: "occultism:occultism/craft_miner_foliot_unspecialized"
+					criterion: ""
+					title: "Prenda um Foliot mineiro"
+					type: "advancement"
+				}
+			]
+			title: "Mina sem buraco"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["63E94EC89227F19E"]
+			description: [
+				"Familiares dão bônus só por estar perto. O ferreiro conserta seu equipamento quando você pega pedra; o guloso busca itens; o cervo dá velocidade e salto."
+				"O Familiar Ring leva um deles no dedo e mantém o efeito."
+				"O ferreiro também melhora os outros. Dê ferro a ele e espere a estrela no nome."
+			]
+			icon: { id: "occultism:familiar_ring" }
+			id: "4C29F1061D5CC5B5"
+			optional: true
+			rewards: [
+				{
+					id: "7A4DDF2E54BB4DF4"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "38BA7EF1C283C64C"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Familiares e o anel"
+			tasks: [
+				{
+					id: "1769BF5AA3E9097B"
+					item: { count: 1, id: "occultism:familiar_ring" }
+					type: "item"
+				}
+				{
+					id: "3F710FD9BF884040"
+					advancement: "occultism:occultism/familiar/root"
+					criterion: ""
+					title: "Invoque um familiar"
+					type: "advancement"
+				}
+			]
+			title: "Família estranha"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4130514668C66D63"]
+			description: [
+				"O Ara Vitae grava ardósia por 1.000 de Essentia Vitae e entrega uma Tabula Rasa. Quase tudo do mod começa nela."
+				"O Divination Sigil mostra quanta vida há na sua rede e o nível do altar. Ele nasce em um círculo de alquimia, com redstone e uma tábua."
+				"Retire a tábua assim que ficar pronta, senão o altar continua para a próxima etapa."
+			]
+			icon: { id: "neovitae:tabula_rasa" }
+			id: "46FF4A48A4447F3D"
+			optional: true
+			rewards: [
+				{
+					id: "5C1D4A04677D3D6B"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2DF31879B997A622"
+					item: { count: 32, id: "minecraft:deepslate" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Tabula Rasa e o sigilo de leitura"
+			tasks: [
+				{
+					id: "34FE45691DAFA72B"
+					item: { count: 1, id: "neovitae:tabula_rasa" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "78E4F40075040EBA"
+					item: { count: 1, id: "neovitae:sigil_divination" }
+					type: "item"
+				}
+			]
+			title: "A primeira tábua"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["46FF4A48A4447F3D"]
+			description: [
+				"Sigilos gastam Essentia da sua rede em vez de durabilidade. O de água coloca água, o de lava coloca lava e o de ar lança você para a frente."
+				"O Green Grove acelera plantações, e o Magnetism puxa itens. Os dois ficam ligados e gastam o tempo todo."
+				"Confira a rede com o Divination Sigil e desligue os contínuos antes de sair."
+			]
+			icon: { id: "neovitae:sigil_water" }
+			id: "696133EF6C144985"
+			optional: true
+			rewards: [
+				{
+					id: "78E7C05784E63D82"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "3B21657C31EAC013"
+					item: { count: 8, id: "minecraft:golden_carrot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sigilos do dia a dia"
+			tasks: [
+				{
+					id: "2CBA50EFB30D8E3D"
+					item: { count: 1, id: "neovitae:sigil_water" }
+					type: "item"
+				}
+				{
+					id: "231AB6EFACC3207D"
+					item: { count: 1, id: "neovitae:sigil_green_grove" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Balde sem fundo"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["46FF4A48A4447F3D"]
+			description: [
+				"O Ritual Diviner coloca as pedras do ritual para você. Ele leva quatro ferramentas elementais, feitas no altar de nível 2."
+				"No centro vai a Master Ritual Stone. Ligue com um Weak Activation Crystal vinculado a você."
+				"O custo sai da rede do dono do cristal. Confira com o Divination Sigil antes de ativar."
+			]
+			icon: { id: "neovitae:ritual_diviner" }
+			id: "6202812E9FEDBE79"
+			optional: true
+			rewards: [
+				{
+					id: "4C0471B05F734C7A"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "147DEA9C7DCFB3AD"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ritual Diviner e a pedra mestra"
+			tasks: [
+				{
+					id: "1560196195B4B0E3"
+					item: { count: 1, id: "neovitae:ritual_diviner" }
+					type: "item"
+				}
+				{
+					id: "13EC448541BF36C9"
+					advancement: "neovitae:neovitae/first_ritual"
+					criterion: ""
+					title: "Ative um ritual"
+					type: "advancement"
+				}
+			]
+			title: "Desenhar rituais"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["4130514668C66D63"]
+			description: [
+				"Acerte um monstro com a Throwing Dagger e derrote-o em seguida para recolher Raw Spiritus. A Petty Spiritus Gem guarda 64, e as maiores guardam muito mais."
+				"No Hellfire Forge, uma espada de ferro e essa gema viram a Sentient Sword. Quanto mais Spiritus você carrega, mais forte o golpe."
+				"A própria espada colhe Spiritus depois. Faça outra gema para levar no inventário."
+			]
+			icon: { id: "minecraft:iron_sword" }
+			id: "5E54F130E63F6317"
+			optional: true
+			rewards: [
+				{
+					id: "25E929098BA7D88F"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "7EA902A53B209644"
+					item: { count: 2, id: "minecraft:iron_block" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Spiritus e a Sentient Sword"
+			tasks: [
+				{
+					id: "20B448DC74935061"
+					advancement: "neovitae:neovitae/spiritus_gem_petty"
+					criterion: ""
+					title: "Fabrique a primeira gema"
+					type: "advancement"
+				}
+				{
+					id: "4743C332713767C1"
+					advancement: "neovitae:neovitae/sentient_sword"
+					criterion: ""
+					title: "Fabrique a espada senciente"
+					type: "advancement"
+				}
+			]
+			title: "Lâmina que aprende"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["660365410E9EC365"]
+			description: [
+				"A vassoura tem cabo, cerdas e ponta. Cada peça muda velocidade, manobra ou resistência, então vale trocar partes depois."
+				"O pó de Dark Gem e o Dark Stick formam a base. O sangue é o combustível: encha no Blood Infuser."
+				"Teste baixo e em lugar aberto. Sem sangue ela desce."
+			]
+			icon: { id: "evilcraft:broom" }
+			id: "60E0DB34110FB0C6"
+			optional: true
+			rewards: [
+				{
+					id: "3ECE2796C922DF7F"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "330B5FAA4276C748"
+					item: { count: 8, id: "minecraft:slime_ball" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Voo movido a sangue"
+			tasks: [
+				{
+					id: "71D288C9DE98E87C"
+					item: { count: 1, id: "evilcraft:broom" }
+					type: "item"
+				}
+				{
+					id: "2D703A261BF21AD6"
+					title: "[Confirmação manual] Voei com a vassoura e pousei inteiro."
+					type: "checkmark"
+				}
+			]
+			title: "Vassoura de respeito"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["660365410E9EC365"]
+			description: [
+				"O Blood Chest repara ferramentas guardadas nele aos poucos, gastando sangue. De vez em quando uma peça ganha um efeito ruim, então não guarde a sua favorita."
+				"O Spirit Furnace cozinha espíritos e devolve os itens da criatura. Ele é o núcleo de uma estrutura de tijolos de sangue escuro."
+				"Os dois usam a Blood Infusion Core."
+			]
+			icon: { id: "evilcraft:blood_chest" }
+			id: "5B119085BF9115D4"
+			optional: true
+			rewards: [
+				{
+					id: "25531283E705E380"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "56630DA2226E31B8"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Blood Chest e fornalha de espíritos"
+			tasks: [
+				{
+					id: "4E53232225F1D09E"
+					item: { count: 1, id: "evilcraft:blood_chest" }
+					type: "item"
+				}
+				{
+					id: "346AD9D92084CC56"
+					advancement: "evilcraft:spirit_cooker"
+					criterion: ""
+					title: "Fabrique a fornalha de espíritos"
+					type: "advancement"
+				}
+			]
+			title: "Baú que conserta"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["660365410E9EC365"]
+			description: [
+				"Dark Temples guardam o Environmental Accumulator, que não tem receita. Ele enche garrafas com o clima e com o bioma do lugar."
+				"Use a Explorer's Compass para achar um. Não fique parado perto da máquina: ela desgasta o bioma e já matou visitantes."
+				"Existe uma versão movida a sangue que você pode fabricar, sem esses problemas."
+			]
+			icon: { id: "evilcraft:dark_gem" }
+			id: "2F71DC45FD63C531"
+			optional: true
+			rewards: [
+				{
+					id: "31F65A1BD9466BEC"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "3F69176DCFE43DDB"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O acumulador que muda o clima"
+			tasks: [
+				{
+					id: "50502F7FA3BE1B10"
+					structure: "evilcraft:dark_temple"
+					title: "Encontre um Dark Temple"
+					type: "structure"
+				}
+			]
+			title: "Templo escuro"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["2F49678D4297D266"]
+			description: [
+				"O Clibano nasce de um núcleo com Darkstone e uma Blast Furnace. Montado em 3 por 3 por 3, ele funde minério e às vezes guarda um resíduo."
+				"Resíduos se acumulam até virar material extra. Com um Artisan Relic, ferro e obsidiana fundem em Obsidiansteel."
+				"É um bom vizinho para a Forja de Hefesto."
+			]
+			icon: { id: "forbidden_arcanus:clibano_core" }
+			id: "6901589B718D56FC"
+			optional: true
+			rewards: [
+				{
+					id: "7AC19391A2948F11"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "1F47FB96242963DC"
+					item: { count: 1, id: "minecraft:blast_furnace" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Uma fornalha que guarda sobras"
+			tasks: [
+				{
+					id: "16C146B89877FEF7"
+					item: { count: 1, id: "forbidden_arcanus:clibano_core" }
+					type: "item"
+				}
+			]
+			title: "Clibano"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["2F49678D4297D266"]
+			description: [
+				"A Eternal Stella torna uma peça de equipamento indestrutível. O ritual pede forja de nível 3, um diamante, três Xpetrified Orbs e um Stellarite Piece."
+				"A forja também precisa de Aureal, sangue e uma alma guardados."
+				"Use na ferramenta que você mais gasta, não na mais bonita."
+			]
+			icon: { id: "forbidden_arcanus:eternal_stella" }
+			id: "2513928E2DEBCE95"
+			optional: true
+			rewards: [
+				{
+					id: "5AF708526B250FE1"
+					xp: 250
+					type: "xp"
+				}
+				{
+					id: "1FAF829D4F1C9BB3"
+					table_id: 9140667519192702100L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Uma ferramenta que não quebra"
+			tasks: [
+				{
+					id: "624D6AA675E5579C"
+					item: { count: 1, id: "forbidden_arcanus:eternal_stella" }
+					type: "item"
+				}
+			]
+			title: "Estrela eterna"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["292F49D0993D562B"]
+			description: [
+				"Um feitiço do Mahou Tsukai é um círculo de sangue no chão com três pós por cima. Cada pó pertence a uma família: ferro para barreiras, pérola para deslocamento, diamante para projeção."
+				"A combinação decide o resultado. Com um pano embaixo do círculo, o feitiço sai em pergaminho. O compêndio do mod mostra as receitas."
+				"Comece por uma barreira de alarme: ela avisa quando alguém entra na área."
+			]
+			icon: { id: "mahoutsukai:guidebook" }
+			id: "20A61058D3536DA8"
+			optional: true
+			rewards: [
+				{
+					id: "2927B3832B01DFCC"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "225E8064A5DBF086"
+					item: { count: 8, id: "minecraft:quartz" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Atributos e catalisadores"
+			tasks: [
+				{
+					id: "75FB33C7C74AD582"
+					item: { count: 1, id: "mahoutsukai:guidebook" }
+					type: "item"
+				}
+				{
+					id: "2E294236C9DF7785"
+					advancement: "mahoutsukai:root"
+					criterion: ""
+					title: "Desenhe o primeiro círculo"
+					type: "advancement"
+				}
+			]
+			title: "Círculo no chão"
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["20A61058D3536DA8"]
+			description: [
+				"O Mystic Code guarda três pilhas de pergaminhos e lança o selecionado. Agache e clique para abrir; uma tecla própria troca entre eles."
+				"Mana Circuits guardam mana em bloco e servem só ao dono. Quem clica primeiro depois de colocar vira o dono."
+				"Clique para guardar mana e agache para ligar ou desligar o bloco."
+			]
+			icon: { id: "mahoutsukai:mystic_code" }
+			id: "51DAF663207EDC32"
+			optional: true
+			rewards: [
+				{
+					id: "4EEF3A6C6382E922"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "26EB97A115A17E9B"
+					item: { count: 8, id: "minecraft:gold_ingot" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Três pilhas de pergaminhos em um item"
+			tasks: [
+				{
+					id: "6E99C61BADB68EE3"
+					item: { count: 1, id: "mahoutsukai:mystic_code" }
+					type: "item"
+				}
+			]
+			title: "Código místico"
+			x: 2.0d
+			y: 19.5d
+		}
+	]
+	subtitle: ["Occultism, Neo Vitae, EvilCraft, Forbidden & Arcanus e Mahou Tsukai"]
+	title: "Magia · Espíritos, sangue e círculos"
+}

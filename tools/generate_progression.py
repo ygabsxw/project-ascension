@@ -29,7 +29,7 @@ def snbt_str(s: str) -> str:
 
 def write_json(path: Path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def generate_chapters(spec):
@@ -279,7 +279,7 @@ def generate_ftb_quests(spec):
 \tversion: 13
 }
 """
-    (FTBQ / "data.snbt").write_text(data_snbt, encoding="utf-8")
+    (FTBQ / "data.snbt").write_text(data_snbt, encoding="utf-8", newline="\n")
 
     # 2. chapter_groups.snbt
     groups_snbt = f"""{{
@@ -291,7 +291,7 @@ def generate_ftb_quests(spec):
 \t]
 }}
 """
-    (FTBQ / "chapter_groups.snbt").write_text(groups_snbt, encoding="utf-8")
+    (FTBQ / "chapter_groups.snbt").write_text(groups_snbt, encoding="utf-8", newline="\n")
 
     # 3. Build 20 MVP quests: 10 Era Milestones + 10 key alternative-route / subtrack quests
     def qid(k):
@@ -611,7 +611,7 @@ def generate_ftb_quests(spec):
                 extra_rewards.append({
                     "id": fid(f"r.{q['key']}.chapters"),
                     "type": "command",
-                    "command": f"/chapters add @p {r['stage']}",
+                    "command": f"/chapters add @s {r['stage']}",
                     "auto": "invisible",
                 })
         q["rewards"] = q["rewards"] + extra_rewards
@@ -661,7 +661,7 @@ def generate_ftb_quests(spec):
         '\ttitle: "Progressão das Dez Eras (MVP)"\n'
         "}\n"
     )
-    (FTBQ / "chapters" / "era_progression_mvp.snbt").write_text(chapter_snbt, encoding="utf-8")
+    (FTBQ / "chapters" / "era_progression_mvp.snbt").write_text(chapter_snbt, encoding="utf-8", newline="\n")
     print(f"Generated FTB Quests MVP ({len(quests)} quests) in {FTBQ.relative_to(ROOT)}")
 
 

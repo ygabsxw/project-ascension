@@ -1,0 +1,835 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "petroleo_quimica_aplicacoes"
+	group: "113CF6BCDD285672"
+	icon: { id: "tfmg:plastic_sheet" }
+	id: "43533EDE23E3D3A9"
+	order_index: 18
+	quest_links: [
+		{
+			id: "677FBEA782416CC3"
+			linked_quest: "7336EC4BF110C897"
+			shape: "hexagon"
+			size: 1.25d
+			x: 0.0d
+			y: 24.6d
+		}
+		{
+			id: "2AB9C9CFA8EA0055"
+			linked_quest: "213C371AA4E6B0C4"
+			shape: "hexagon"
+			size: 1.25d
+			x: 2.0d
+			y: 24.6d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"GLP e nafta viram plástico. Óleo pesado vira borracha, asfalto e lubrificante. Diesel e gasolina movem motores. Pensar no destino antes de construir evita tanques cheios de um produto que ninguém usa."
+				"Os plásticos do TFMG, PneumaticCraft, Oritech e Industrial Foregoing servem nas receitas uns dos outros. O HDPE do Mekanism e a borracha do MI têm uso próprio, com rotas opcionais neste capítulo."
+				"Biomassa também faz plástico, borracha e combustível. As rotas sem petróleo ficam no fim do capítulo."
+			]
+			icon: { id: "tfmg:plastic_sheet" }
+			id: "6212CF8B6B9527D6"
+			optional: true
+			rewards: [
+				{
+					id: "2CFFE7B2F56EE5FA"
+					xp: 30
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Combustível é só metade da história"
+			tasks: [
+				{
+					id: "34548B50370D47DB"
+					title: "[Confirmação manual] Defini o destino de pelo menos duas frações."
+					type: "checkmark"
+				}
+			]
+			title: "Química: o que fazer com cada fração"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2A2B01E093CA4D1E"
+				"1EF2CF376914F33E"
+				"631EF52B557202E6"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Monte um Chemical Vat de aço e coloque um Industrial Mixer com a pá em cima. Com calor forte embaixo, 500 mB de nafta viram 250 mB de etileno e 250 mB de propileno."
+				"Os dois são gases e saem misturados no mesmo tanque. Use duas saídas com filtro para separar."
+				"A nafta pode vir do TFMG, do Oritech ou do MI."
+			]
+			icon: { id: "tfmg:steel_chemical_vat" }
+			id: "540D51A43BC8738E"
+			optional: true
+			rewards: [
+				{
+					id: "77F52058BD878FBC"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1BFE9595C2786E11"
+					item: { count: 8, id: "tfmg:steel_pipe" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Etileno e propileno no tanque químico"
+			tasks: [
+				{
+					id: "3930CBFFE603C268"
+					item: { count: 1, id: "tfmg:steel_chemical_vat" }
+					type: "item"
+				}
+				{
+					id: "2B6BCF40BC69C3AE"
+					item: { count: 1, id: "tfmg:industrial_mixer" }
+					type: "item"
+				}
+				{
+					id: "34001FE64DC321F1"
+					item: { count: 1, id: "tfmg:ethylene_bucket" }
+					type: "item"
+				}
+			]
+			title: "Quebre a nafta"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["540D51A43BC8738E"]
+			description: [
+				"Aqueça 500 mB de etileno, ou de propileno, no tanque com misturador. O resultado são 500 mB de plástico líquido, na proporção de um para um."
+				"O Casting Basin transforma 90 mB de plástico líquido em uma chapa. Tire as chapas com um funil, porque a bacia guarda pouco e para quando enche."
+				"Tubos, bombas e válvulas de plástico são o primeiro uso prático."
+			]
+			icon: { id: "tfmg:casting_basin" }
+			id: "7CA4C396B866EB6F"
+			optional: true
+			rewards: [
+				{
+					id: "3D0A5833BBDAF31F"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "4EFCDD70B3558739"
+					item: { count: 8, id: "tfmg:plastic_sheet" }
+					type: "item"
+				}
+			]
+			shape: "circle"
+			subtitle: "Plástico do TFMG"
+			tasks: [
+				{
+					id: "2C78F9F606D5CBE3"
+					item: { count: 1, id: "tfmg:casting_basin" }
+					type: "item"
+				}
+				{
+					id: "621127C1FAB79423"
+					item: { count: 1, id: "tfmg:plastic_sheet" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Do gás à chapa"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"3F05A883E5743592"
+				"2A2B01E093CA4D1E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"No Thermopneumatic Processing Plant, 100 mB de GLP e 1 carvão, a 373 K ou mais, dão 1.000 mB de plástico líquido, o bastante para 1 chapa. A montagem é curta: basta uma máquina depois da refinaria."
+				"Despeje o balde no mundo e espere endurecer, ou resfrie num inventário com Heat Frame a 273 K ou menos. O frio extremo pode dar chapas extras."
+				"O GLP do TFMG também serve. Quem já tem a torre de aço não precisa da refinaria do PneumaticCraft."
+			]
+			icon: { id: "pneumaticcraft:thermopneumatic_processing_plant" }
+			id: "4290903DADC74BFB"
+			optional: true
+			rewards: [
+				{
+					id: "13DBF91D92EA6702"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "5535B1E317336EA0"
+					item: { count: 16, id: "minecraft:coal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "GLP e carvão no PneumaticCraft"
+			tasks: [
+				{
+					id: "4C81DDF28017BAF4"
+					item: { count: 1, id: "pneumaticcraft:thermopneumatic_processing_plant" }
+					type: "item"
+				}
+				{
+					id: "2F7A969B3ABFA254"
+					item: { count: 1, id: "pneumaticcraft:plastic" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Plástico com pouco gás"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["1EF2CF376914F33E"]
+			description: [
+				"Na Centrifuge com tanque de fluido, 100 mB de nafta sobre areia dão 2 Polymer Resins. Outra passada com 500 mB de água transforma cada resina em 2 Plastic Sheets."
+				"Você também pode assar a resina no forno. Rende metade, mas dispensa a segunda centrífuga. Pelas receitas, é a rota de plástico que menos gasta óleo."
+				"Biodiesel no lugar da nafta dá 1 resina por areia. A linha continua funcionando se o petróleo acabar."
+			]
+			icon: { id: "oritech:polymer_resin" }
+			id: "550F76AD454553CD"
+			optional: true
+			rewards: [
+				{
+					id: "55EBF8957E3D8C61"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "48D96DD94F9F45C9"
+					item: { count: 32, id: "minecraft:sand" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "O plástico do Oritech"
+			tasks: [
+				{
+					id: "3DDD15A687B6BD89"
+					item: { count: 1, id: "oritech:polymer_resin" }
+					count: 4L
+					type: "item"
+				}
+				{
+					id: "208FDDE0A7332134"
+					item: { count: 1, id: "oritech:plastic_sheet" }
+					count: 8L
+					type: "item"
+				}
+			]
+			title: "Resina sobre areia"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["540D51A43BC8738E"]
+			description: [
+				"O HDPE do Mekanism entra na MekaSuit, na Meka-Tool, na Elytra de HDPE e na maioria dos módulos. A receita original usa Ethene feito de biocombustível e hidrogênio."
+				"Neste pack, a Pressurized Reaction Chamber também aceita etileno do TFMG ou do MI: 50 mB, 10 mB de oxigênio e 1 Substrate dão 1 HDPE Pellet. É o mesmo custo e o mesmo tempo da receita original."
+				"O Substrate continua vindo de biomassa. O petróleo substitui só o gás."
+			]
+			icon: { id: "mekanism:hdpe_pellet" }
+			id: "3EECF743CF9BEC00"
+			optional: true
+			rewards: [
+				{
+					id: "57D04B141AAD7FA7"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1F7DF6AB7021E7C6"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Uma rota de petróleo para o Mekanism"
+			tasks: [
+				{
+					id: "61EA479E6B430103"
+					item: { count: 1, id: "mekanism:hdpe_pellet" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "7E317B9225591385"
+					item: { count: 1, id: "mekanism:substrate" }
+					type: "item"
+				}
+			]
+			title: "HDPE com etileno"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["631EF52B557202E6"]
+			description: [
+				"No Chemical Reactor, 1.000 mB de nafta limpa e 100 mB de vapor formam nafta craqueada. A torre separa essa nafta em oito produtos: etileno, butadieno, benzeno e outros."
+				"Cada um abre uma cadeia: polietileno, PVC, nylon ou borracha sintética. Pó fino de cromo rende mais polímero que pó fino de chumbo."
+				"Não monte tudo de uma vez. Escolha o polímero que uma máquina sua pede e monte só essa cadeia."
+			]
+			icon: { id: "modern_industrialization:polyethylene_bucket" }
+			id: "2CFCB754ACB538D7"
+			optional: true
+			rewards: [
+				{
+					id: "628ABB5073560112"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "23AEACEB6E5BED14"
+					table_id: 2127919012522987105L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Do vapor ao nylon"
+			tasks: [
+				{
+					id: "1A6B642CA7A2A4E1"
+					item: { count: 1, id: "modern_industrialization:polyethylene_bucket" }
+					type: "item"
+				}
+				{
+					id: "5FC124AECD9C5AB0"
+					item: { count: 1, id: "modern_industrialization:nylon_bucket" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Polímeros do MI"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"2A2B01E093CA4D1E"
+				"1EF2CF376914F33E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"No tanque químico aquecido e com misturador, 250 mB de óleo pesado e 1 pó de enxofre fazem 1 Rubber Sheet do TFMG. Ela é usada em cabos, tanques à prova de fogo e couro sintético."
+				"Uma folha do TFMG vira uma folha de borracha do Modern Industrialization na bancada. Isso ajuda quem usa os dois mods e tem óleo pesado sobrando."
+				"Se o MI é seu mod principal, o Mixer dele continua mais barato."
+			]
+			icon: { id: "tfmg:rubber_sheet" }
+			id: "11C7FBBD263D5959"
+			optional: true
+			rewards: [
+				{
+					id: "65C083F53C415814"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "5D54F46239ABD367"
+					item: { count: 4, id: "tfmg:rubber_sheet" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Óleo pesado e enxofre"
+			tasks: [
+				{
+					id: "625A772714A7311D"
+					item: { count: 1, id: "tfmg:rubber_sheet" }
+					count: 8L
+					type: "item"
+				}
+				{
+					id: "7EF5067446F10C66"
+					item: { count: 1, id: "tfmg:sulfur_dust" }
+					count: 4L
+					type: "item"
+				}
+			]
+			title: "Vulcanize a borracha"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"2A2B01E093CA4D1E"
+				"1EF2CF376914F33E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Prense 1.000 mB de óleo pesado em uma bacia aquecida para obter betume. Um betume com areia e cascalho no misturador dá 16 misturas de asfalto. Com escória no lugar da areia, dá 32."
+				"Diluída em água, a mistura vira asfalto líquido, que você derrama e deixa secar. O Diesel Generators tem outro asfalto, feito direto do óleo cru com cascalho e areia."
+				"Asfalto combina com pista de pouso, pátio de caminhões e doca."
+			]
+			icon: { id: "tfmg:bitumen" }
+			id: "67D6AB6F6F12A375"
+			optional: true
+			rewards: [
+				{
+					id: "73D8C72F029D2216"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "309005EEE95DDD5D"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Betume e asfalto"
+			tasks: [
+				{
+					id: "3722A0050AD0258B"
+					item: { count: 1, id: "tfmg:bitumen" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "4E3CACEF38F3CF11"
+					item: { count: 1, id: "tfmg:asphalt_mixture" }
+					count: 16L
+					type: "item"
+				}
+			]
+			title: "Estradas de verdade"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"3F05A883E5743592"
+				"79F8BAC5003FBE10"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O PneumaticCraft faz lubrificante com 1.000 mB de diesel ou biodiesel e 1 pó de redstone. O TFMG tira o dele do óleo pesado. Aqui, um serve no lugar do outro."
+				"No PneumaticCraft, ele entra nos Speed Upgrades e nas brocas da Jackhammer. A máquina de corte do MI também usa lubrificante, mas só o do próprio MI."
+				"Uma pequena reserva basta. Não vale montar uma linha grande só para isso."
+			]
+			icon: { id: "pneumaticcraft:lubricant_bucket" }
+			id: "515F0E9E6DD84371"
+			optional: true
+			rewards: [
+				{
+					id: "3A18C8F2B999B21E"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "2522393ED5DCD814"
+					item: { count: 16, id: "minecraft:redstone" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Mais velocidade, brocas melhores"
+			tasks: [
+				{
+					id: "590EBC418D955682"
+					item: { count: 1, id: "pneumaticcraft:lubricant_bucket" }
+					type: "item"
+				}
+				{
+					id: "531FA701C6DBD100"
+					item: { count: 1, id: "pneumaticcraft:speed_upgrade" }
+					count: 2L
+					type: "item"
+				}
+			]
+			title: "Lubrificante"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["1EF2CF376914F33E"]
+			description: [
+				"Na refinaria do Oritech, 500 mB de nafta e Carbon Fibre Strands fazem 1 Reinforced Carbon Sheet. Ela aparece em peças avançadas do mod."
+				"A mesma nafta lava pó de quartzo e dá Silicon Wash, a base do silício do Oritech. Guarde um tanque de nafta só para eletrônica quando chegar nessa fase."
+			]
+			icon: { id: "oritech:reinforced_carbon_sheet" }
+			id: "1C1C561A9E9315C4"
+			optional: true
+			rewards: [
+				{
+					id: "13112E765117039F"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "606DE517464A2453"
+					item: { count: 16, id: "minecraft:quartz" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Nafta em material de alta tecnologia"
+			tasks: [
+				{
+					id: "4051FF4B0BDDEC23"
+					item: { count: 1, id: "oritech:reinforced_carbon_sheet" }
+					type: "item"
+				}
+				{
+					id: "31D62BCB3C4B0792"
+					item: { count: 1, id: "oritech:still_silicon_wash_bucket" }
+					optional_task: true
+					type: "item"
+				}
+			]
+			title: "Folha de carbono"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["7336EC4BF110C897"]
+			description: [
+				"No Diesel Engine comum, o diesel dá 1,5 vez a força da gasolina e do biodiesel, e 3 vezes a do etanol e do óleo vegetal. A velocidade é igual para quase todos."
+				"O motor modular fica mais forte a cada unidade empilhada. O grande encosta em eixos e tem a maior força dos três."
+				"Um sinal de redstone desliga o motor. Turbocharger aumenta a velocidade e Silencer corta o barulho."
+			]
+			icon: { id: "createdieselgenerators:large_diesel_engine" }
+			id: "5FB2EBEB643218E0"
+			optional: true
+			rewards: [
+				{
+					id: "2704DCF67611C504"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "1CC0FC88BC5AC501"
+					item: { count: 2, id: "createdieselgenerators:engine_piston" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Diesel Engine: torque por fluido"
+			tasks: [
+				{
+					id: "6B6A7A363CA94DD7"
+					item: { count: 1, id: "createdieselgenerators:large_diesel_engine" }
+					count: 2L
+					type: "item"
+				}
+				{
+					id: "49FAB606D4848F7F"
+					item: { count: 1, id: "createdieselgenerators:engine_turbocharger" }
+					type: "item"
+				}
+			]
+			title: "Escolha o combustível do motor"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["2A2B01E093CA4D1E"]
+			description: [
+				"O Large Engine precisa de ar entrando, combustível pela lateral e dióxido de carbono saindo. Sem um Exhaust, o gás acumula e o motor para depois de um tempo."
+				"Ele queima diesel, querosene, nafta e gás de forno. Aceita combustível menos refinado, então serve para o que os outros motores recusam."
+				"Prenda um eixo no motor para obter a saída de rotação. O modelo Simple é mais fraco e mais fácil de fazer."
+			]
+			icon: { id: "tfmg:simple_large_engine" }
+			id: "7155235461DDB82C"
+			optional: true
+			rewards: [
+				{
+					id: "26ED6640EE47E411"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "6E1F4D4796CD3DA0"
+					item: { count: 4, id: "tfmg:steel_ingot" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "TFMG: ar, combustível e escape"
+			tasks: [
+				{
+					id: "404BE7B8B3C6FCE5"
+					item: { count: 1, id: "tfmg:simple_large_engine" }
+					type: "item"
+				}
+				{
+					id: "1A209F5C94E724E8"
+					item: { count: 1, id: "tfmg:exhaust" }
+					type: "item"
+				}
+				{
+					id: "1F419331A83237FC"
+					item: { count: 1, id: "tfmg:air_intake" }
+					type: "item"
+				}
+			]
+			title: "Motor a combustão completo"
+			x: 0.0d
+			y: 16.5d
+		}
+		{
+			dependencies: [
+				"35026FFD55F9C62B"
+				"2A2B01E093CA4D1E"
+				"1EF2CF376914F33E"
+				"3F05A883E5743592"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O Fuel Generator do Oritech queima óleo, nafta, diesel ou combustível turbinado. Com 100 mB, o óleo cru dura 1 segundo, a nafta 2, o diesel 4 e o turbinado 16."
+				"O Diesel Generator do Immersive Engineering aceita biodiesel e creosoto, mas não diesel comum. A turbina do Advanced Generators também usa combustível líquido."
+				"Refinar sempre vence queimar cru. Compare com painel solar ou biomassa: petróleo compensa quando você já tem fluido sobrando."
+			]
+			icon: { id: "oritech:fuel_generator_block" }
+			id: "49A75EBD8292BD0C"
+			optional: true
+			rewards: [
+				{
+					id: "211EA8F069A097CA"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "7E75F23310F18C4D"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Gerador elétrico a combustível"
+			tasks: [
+				{
+					id: "4F31654D460EB134"
+					item: { count: 1, id: "oritech:fuel_generator_block" }
+					type: "item"
+				}
+				{
+					id: "76C91A5894D30E0F"
+					title: "[Confirmação manual] Um gerador a combustível está carregando minha rede."
+					type: "checkmark"
+				}
+			]
+			title: "FE a partir de tanques"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"35026FFD55F9C62B"
+				"2A2B01E093CA4D1E"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"O Firebox do TFMG recebe GLP, butano, propano, diesel, nafta ou querosene e esquenta o que está em cima, como um Blaze Burner. Retire o dióxido de carbono dele."
+				"O Burner do Diesel Generators faz o mesmo papel com fluido inflamável, e uma válvula controla o consumo. Os Blaze Burners do Create também aceitam combustível líquido nesta instalação."
+				"Assim a própria refinaria pode se aquecer. Deixe um pouco de combustível reservado para a partida."
+			]
+			icon: { id: "tfmg:firebox" }
+			id: "1B673A27F841F09C"
+			optional: true
+			rewards: [
+				{
+					id: "5C2EFA3155F6DE8E"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "2EDF67D1BD53630C"
+					item: { count: 4, id: "minecraft:blaze_powder" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Combustível líquido no Create"
+			tasks: [
+				{
+					id: "634A2B834296E368"
+					item: { count: 1, id: "tfmg:firebox" }
+					type: "item"
+				}
+				{
+					id: "276B615A2C67AC3D"
+					item: { count: 1, id: "createdieselgenerators:burner" }
+					type: "item"
+				}
+			]
+			title: "Fornalhas sem carvão"
+			x: 0.0d
+			y: 19.5d
+		}
+		{
+			description: [
+				"Açúcar, maçã, batata ou cana, com farinha de osso, fermentam na bacia com Basin Lid e dão 200 mB de etanol. No Bulk Fermenter, a mesma carga dá 400 mB."
+				"O etanol move o Diesel Engine com um terço da força do diesel e serve de base para biodiesel. É lento, mas nunca acaba."
+				"Uma fazenda de cana com entrega automática já sustenta um motor pequeno."
+			]
+			icon: { id: "createdieselgenerators:bulk_fermenter" }
+			id: "58C8E9AD0D66B04F"
+			optional: true
+			rewards: [
+				{
+					id: "136D2F8BD312EBD6"
+					xp: 60
+					type: "xp"
+				}
+				{
+					id: "461E1A7CD546FD8C"
+					item: { count: 16, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Combustível sem poço"
+			tasks: [
+				{
+					id: "734A7207C90780CE"
+					item: { count: 1, id: "createdieselgenerators:bulk_fermenter" }
+					type: "item"
+				}
+				{
+					id: "11C641920803515F"
+					item: { count: 1, id: "createdieselgenerators:ethanol_bucket" }
+					type: "item"
+				}
+			]
+			title: "Etanol de sobra de horta"
+			x: 0.0d
+			y: 21.0d
+		}
+		{
+			dependencies: ["3664BC7BA39C82D4"]
+			description: [
+				"O Squeezer tira óleo de sementes e o Fermenter tira etanol de plantas. A Refinery junta 8 mB de cada e entrega 16 mB de biodiesel, com pó de salitre como catalisador."
+				"Cada máquina é um multibloco: monte a forma do manual e bata com o Engineer’s Hammer. As tarefas confirmam as três montagens."
+				"O biodiesel alimenta o Diesel Generator do próprio mod, os motores do Create e os foguetes do Ad Astra."
+			]
+			icon: { id: "immersiveengineering:biodiesel_bucket" }
+			id: "60EDA3C3EDD41479"
+			optional: true
+			rewards: [
+				{
+					id: "6A85E5DBAFAABE59"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "6BFC59FF78B7BED4"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			subtitle: "Biodiesel do Immersive Engineering"
+			tasks: [
+				{
+					id: "2E120F0A22425428"
+					advancement: "immersiveengineering:multiblocks/mb_squeezer"
+					criterion: ""
+					title: "Squeezer montado"
+					type: "advancement"
+				}
+				{
+					id: "786894A23044CC15"
+					advancement: "immersiveengineering:multiblocks/mb_fermenter"
+					criterion: ""
+					title: "Fermenter montado"
+					type: "advancement"
+				}
+				{
+					id: "63834397B24159DE"
+					advancement: "immersiveengineering:multiblocks/mb_refinery"
+					criterion: ""
+					title: "Refinery montada"
+					type: "advancement"
+				}
+			]
+			title: "Prensa, fermentador e refinaria"
+			x: 0.0d
+			y: 22.5d
+		}
+		{
+			dependencies: [
+				"60EDA3C3EDD41479"
+				"58C8E9AD0D66B04F"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"Biodiesel faz plástico no PneumaticCraft (100 mB e 1 carvão vegetal dão 1.000 mB) e lubrificante (1.000 mB e redstone). No Oritech, trigo compactado e água viram biopolímero e depois plástico."
+				"Látex do Industrial Foregoing faz borracha seca, que assa em plástico."
+				"Essas rotas pedem mais espaço e mais tempo. Em troca, funcionam em qualquer lugar, inclusive numa base sem óleo por perto."
+			]
+			icon: { id: "immersiveengineering:biodiesel_bucket" }
+			id: "78BFC9B930F14298"
+			optional: true
+			rewards: [
+				{
+					id: "539E28F598252C9F"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "3CB8539FFC8E1451"
+					table_id: 3811747923391527120L
+					type: "choice"
+				}
+			]
+			shape: "circle"
+			subtitle: "Feche a cadeia só com plantas"
+			tasks: [
+				{
+					id: "286EE75675D24A4A"
+					item: { count: 1, id: "immersiveengineering:biodiesel_bucket" }
+					type: "item"
+				}
+				{
+					id: "66FD4EABC9386F5E"
+					item: { count: 1, id: "oritech:raw_biopolymer" }
+					count: 4L
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "401B74AC258A2D6A"
+					item: { count: 1, id: "industrialforegoing:latex_bucket" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "3CC0FDF33BD13ED2"
+					title: "[Confirmação manual] Produzi plástico ou lubrificante sem usar petróleo."
+					type: "checkmark"
+				}
+			]
+			title: "Tudo sem petróleo"
+			x: 2.0d
+			y: 21.0d
+		}
+	]
+	subtitle: ["Plástico, borracha, lubrificante, motores e rotas sem petróleo."]
+	title: "Petróleo · Química e aplicações"
+}

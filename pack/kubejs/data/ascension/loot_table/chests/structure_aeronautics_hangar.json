@@ -142,6 +142,120 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Lista antes do voo"
+                  },
+                  "author": "Controle de Missão",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-019 · Ano 58\\n\\nCombustível, oxigênio, comida, volta. Nesta ordem, em voz alta. Leve o material de outra plataforma no próprio foguete.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Booster sólido não desliga depois de aceso. Ele é peso e pressa, não controle.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Treinamento no centro de lançamento: terrestrial_launch_center, em deserto, savana e planície.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-019"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Contagem de assentos"
+                  },
+                  "author": "Davi Reis",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-027 · Dia 125, Ano 61\\n\\nContei três vezes. Fora da Terra há 412 pessoas. Naves prontas até o dia 200: 9. Assentos: 171.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Mandei para cima com um pedido: que contem a eles antes de contar a nós.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"Resposta: aguardar.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-027"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": {
+                    "raw": "Fita do último contato"
+                  },
+                  "author": "Davi Reis",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": "{\"text\": \"Atlas Aerospace\\nATL-061 · Dia 200, Ano 61\\n\\nFiquei no microfone até o fim. A Yara contou uma piada ruim. Foi a última coisa que ouvi dela, e eu ri.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A quinta palavra é a menor de todas. Sem ela a frase não fecha.\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A\"}"
+                    },
+                    {
+                      "raw": "{\"text\": \"A sexta está com quem ligou as sete casas.\"}"
+                    }
+                  ],
+                  "resolved": true
+                },
+                "minecraft:custom_data": {
+                  "ascension_doc": "ATL-061"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 16
+        }
+      ]
     }
   ]
 }
