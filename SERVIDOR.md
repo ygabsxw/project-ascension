@@ -30,4 +30,8 @@ Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no
 - Teste em pasta inexistente com `python3 tools/backup.py restore ../recuperacao ../ascension-01.zip`. Copie para ela a pasta `tools` do ZIP da mesma versão e o `server-lock.json` original se ausente. Entre nessa pasta e repita a instalação. Confira o endereço privado e a whitelist antes de iniciar. Verifique inventário, equipe, era, veículo e dimensões. Preserve a instância anterior.
 - Para atualizar, instale a nova versão separadamente e copie apenas o mundo restaurado para ela antes do primeiro início. Revise regras locais e permissões, mantendo as receitas e configurações novas. Valide antes de migrar. Para voltar, use a cópia intacta e a versão anterior. Não abra um mundo atualizado em versão antiga.
 
-Se faltar memória, reduza distâncias e chunks ativos. Em erro de conexão compare os perfis e os mods comuns. Em falha de carregamento, guarde `logs/latest.log` e o relatório de crash, removendo dados pessoais antes de compartilhar. Evite recarregar dados com jogadores ativos.
+Se faltar memória, reduza distâncias e chunks ativos. No teste em Windows, com `-Xmx6G`, o processo chegou a 7,7 GB de RAM.
+
+Mantenha `no_mod_creative_tab = true` em `config/everycomp-common.toml`. Com `false`, montar as abas do criativo no boot passou de 60 s neste teste e o `max-tick-time` padrão derrubou o servidor logo após o `Done`. Os itens gerados continuam na aba do Every Compat e no JEI.
+
+Em erro de conexão compare os perfis e os mods comuns. Em falha de carregamento, guarde `logs/latest.log` e o relatório de crash, removendo dados pessoais antes de compartilhar. Evite recarregar dados com jogadores ativos.
