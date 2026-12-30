@@ -47,7 +47,7 @@
     "Peça manual · 3,1,21 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Cabine",

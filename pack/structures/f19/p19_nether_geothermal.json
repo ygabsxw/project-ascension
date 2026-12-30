@@ -54,7 +54,7 @@
     "Leve proteção contra fogo: a grade do convés deixa ver a lava."
   ],
   "compatibility": "Core · sem alimentação · registro de altura fixa a propor ao integrador",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Estacas e subida de lava",

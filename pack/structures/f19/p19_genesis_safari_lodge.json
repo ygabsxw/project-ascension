@@ -31,18 +31,18 @@
   "decoration": [
     "jurassicreborn:araucaria_planks",
     "jurassicreborn:stripped_araucaria_log",
-    "mcwroofs:thatch_roof",
-    "upgrade_aquatic:beachgrass_thatch_slab",
+    "beachparty:thatch_stairs",
+    "beachparty:thatch_slab",
     "jurassicreborn:araucaria_log",
-    "upgrade_aquatic:beachgrass_thatch",
+    "beachparty:thatch",
     "jurassicreborn:corrugated_steel_slab",
     "immersiveengineering:concrete",
     "jurassicreborn:corrugated_steel",
-    "mcwwindows:jungle_window",
     "jurassicreborn:steel_bars",
+    "mcwwindows:jungle_window",
     "jurassicreborn:araucaria_stairs",
     "mcwdoors:jungle_tropical_door",
-    "refurbished_furniture:jungle_chair"
+    "immersiveengineering:concrete_brick_cracked"
   ],
   "recoverable": [
     "computercraft:computer_normal",
@@ -54,6 +54,7 @@
     "jurassicreborn:white_security_camera",
     "mekanism:basic_fluid_tank",
     "powah:energy_cell_basic",
+    "refurbished_furniture:light_freezer",
     "refurbished_furniture:light_fridge",
     "refurbished_furniture:light_stove"
   ],

@@ -28,7 +28,7 @@ def portal(c, x1, x2, z, y, h, f="north", leaf=True):
               "O capacitor da ala leste está vazio e sem cabo: a ligação à rede LV é sua.",
               "O plantão tem duas camas para marcar o ponto de reaparecimento."],
       recovery="Máquinas, geladeiras, tanque, capacitor e comedouros saem com picareta, vazios.",
-      floors=[("Atendimento", 3, 9, 7)], loot={})
+      floors=[("Atendimento", 3, 9, 7)], loot={}, validation="visual")
 def vet():
     """Nave central alta com lanternim para animais grandes e duas alas baixas com varandas."""
     rng, g = random.Random(1914), 2
@@ -120,10 +120,10 @@ def vet():
             k.fill(c, x, y + 1, z, x, y + 3, z, S(STEEL_BARS))
         for x in list(range(18, 22)) + list(range(27, 31)):
             k.put(c, x, g, z, "minecraft:hay_block" if noise(3, x, z, 2) > .55 else "minecraft:packed_mud")
-    for x, f in ((18, "east"), (30, "west")):
-        eqf(c, x, y, 29, JR + "feeder", f)
+    for x, f in ((19, "east"), (29, "west")):
+        eqf(c, x, y, 28, JR + "feeder", f)
         k.put(c, x, y, 26, S("minecraft:water_cauldron", level=3))
-        eqf(c, x, y + 5, 25, JR + "white_security_camera", f)
+        eqf(c, x - 1 if f == "east" else x + 1, y + 5, 25, JR + "white_security_camera", f)
     wing_w(c, y, rng)
     wing_e(c, y, rng)
     # Doca do veículo e jardim
@@ -210,7 +210,7 @@ def wing_e(c, y, rng):
     for x in range(38, 43):
         for z in range(22, 27):
             k.put(c, x, y - 1, z, "minecraft:moss_block" if noise(4, x, z, 2) > .5 else "minecraft:hay_block")
-    eqf(c, 42, y, 26, JR + "feeder", "north")
+    eqf(c, 41, y, 25, JR + "feeder", "north")
     eq(c, 36, y, 26, "mekanism:basic_fluid_tank")
     k.put(c, 35, y, 26, "minecraft:cauldron")
     k.put(c, 40, y + 3, 24, gn.HEAT_LAMP)
@@ -288,17 +288,17 @@ def feeding():
         k.put(c, x2 - 1, y + i % 2, 10 + i // 2 * 2, JR + "food_crate_" + n)
     # Frente dos comedouros: calhas no muro sul
     for x in (17, 20, 23, 26):
-        k.fill(c, x - 1, y, z2 + 1, x + 1, y, z2 + 1, RSTONE)
-        k.put(c, x, y, z2, AIR)
-        eqf(c, x, y, z2, JR + "feeder", "south")
-        k.put(c, x, y, z2 + 1, AIR)
-        eq(c, x, y + 1, z2, "minecraft:hopper", facing="down")
+        k.fill(c, x - 1, g, z2 + 1, x + 1, g, z2 + 3, RSTONE)
+        eqf(c, x, y, z2 + 2, JR + "feeder", "south")
+        k.put(c, x, y, z2, RSTONE)
+        k.fill(c, x, y + 1, z2, x, y + 2, z2, AIR)
+        eq(c, x, y + 1, z2 + 2, "minecraft:hopper", facing="down")
         k.put(c, x, y + 1, z2 - 1, BARREL)
     k.fill(c, x1 - 2, y + 4, z2 + 1, x2 + 2, y + 4, z2 + 3, AIR)
     for i, z in enumerate((z2 + 1, z2 + 2, z2 + 3)):
         for x in range(x1 - 1, x2 + 2):
             k.put(c, x, y + 4 - i // 2, z, flat(STEEL_SLAB, "top" if i % 2 == 0 else "bottom"))
-    for x in (x1 - 1, 21, x2 + 1):
+    for x in (x1 - 1, x2 + 1):
         k.fill(c, x, g, z2 + 3, x, y + 2, z2 + 3, POST)
     # Silos com faixa de vidro, funil e escada
     for cx, cz in ((34, 12), (34, 20)):

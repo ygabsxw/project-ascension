@@ -13,14 +13,14 @@
     "create:controls"
   ],
   "decoration": [
-    "bellsandwhistles:metro_casing",
+    "regions_unexplored:light_gray_painted_planks",
     "regions_unexplored:black_painted_planks",
     "create:railway_casing",
     "regions_unexplored:cyan_painted_planks",
     "regions_unexplored:white_painted_planks",
     "regions_unexplored:white_painted_stairs",
     "create:track",
-    "bellsandwhistles:sliding_metro_door",
+    "railways:white_sliding_locometal_door",
     "regions_unexplored:gray_painted_slab",
     "regions_unexplored:gray_painted_planks",
     "create:cyan_seat",
@@ -33,9 +33,9 @@
   "manual": [
     "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 5×10×28. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
     "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um small_bogey em cada marcador, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. Portas alinhadas a plataformas com piso em y=4, um bloco e meio acima do estrado.",
-    "Massa/equilíbrio · Estimativa vazia de 539 unidades de massa pelas classes do Sable, com centro perto de x 2.5, y 4.5, z 14.0, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos.",
+    "Massa/equilíbrio · Estimativa vazia de 475 unidades de massa pelas classes do Sable, com centro perto de x 2.5, y 4.5, z 14.0, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos.",
     "Propulsão · Unidade do Create com posto nas duas pontas. Duas unidades acopladas formam composição.",
-    "Controle · create:controls nas duas cabines. Schedule recomendado, com porta automática pelas sliding_metro_door.",
+    "Controle · create:controls nas duas cabines. Schedule recomendado, com porta automática pelas portas deslizantes do Steam and Rails.",
     "Combustível/energia · A tração do Create não gasta FE. Terceiro trilho e coletor são só cenário.",
     "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. Portas abertas em curva deixam vão com a plataforma.",
     "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
@@ -44,7 +44,7 @@
     "Peça manual · 2,1,22 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Salão e cabines",

@@ -37,7 +37,7 @@ def matrix(v, x, y, z):
     for a, c, d in product(range(-r, r + 1), range(h), range(-r, r + 1)):
         n = (abs(a) == r) + (c in (0, h - 1)) + (abs(d) == r)
         if n == 0:
-            b_ = "mekanism:advanced_induction_provider" if abs(a) <= 1 and abs(d) <= 1 and c % 2 else "mekanism:advanced_induction_cell" if abs(a) == 3 or abs(d) == 3 else AIR
+            b_ = "mekanism:advanced_induction_provider" if abs(a) <= 1 and abs(d) <= 1 and c % 2 else "mekanism:advanced_induction_cell" if abs(a) == 3 or abs(d) == 3 or a == d == 0 else AIR
         else:
             b_ = "mekanism:induction_casing" if n > 1 or c == 0 else "mekanism:structural_glass"
         v.put(x + a, y + c, z + d, b_)

@@ -32,12 +32,12 @@
     "jurassicreborn:araucaria_planks",
     "jurassicreborn:clear_glass",
     "jurassicreborn:stripped_araucaria_log",
-    "upgrade_aquatic:beachgrass_thatch",
+    "beachparty:thatch",
     "jurassicreborn:reinforced_stone",
-    "upgrade_aquatic:beachgrass_thatch_slab",
+    "beachparty:thatch_slab",
+    "jurassicreborn:araucaria_slab",
     "jurassicreborn:steel_block",
     "jurassicreborn:gypsum_tiles",
-    "jurassicreborn:araucaria_slab",
     "jurassicreborn:reinforced_stone_tiles",
     "regions_unexplored:palm_leaves",
     "jurassicreborn:steel_bars",
@@ -64,7 +64,7 @@
     "O pavilhão de sapê guarda os ninhos de areia e duas incubadoras."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Laguna e térreo",

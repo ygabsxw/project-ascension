@@ -155,6 +155,13 @@ class V:
                 p = mirror((block, p))[1]
             b.eq(self.c, self.cx + sx, y, z, block, **p)
 
+    def mount(self, x, y, z, sym=False, back="create:industrial_iron_block"):
+        """Estribo: escada de mão do chão até a soleira y da porta que fica no bordo x."""
+        for j in range(1, y):
+            if self.get(x, j, z) == AIR or not str(self.get(x, j, z)[0]).endswith(("planks", "plastic", "block", "casing")):
+                self.put(x, j, z, back, sym)
+            self.put(x + 1, j, z, st("create:andesite_ladder", facing="east"), sym)
+
     def door(self, x, y, z, block, facing, hinge="left", sym=False):
         for sx in {x, -x} if sym else {x}:
             f = FLIP.get(facing, facing) if sx != x else facing

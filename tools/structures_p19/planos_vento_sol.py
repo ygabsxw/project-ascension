@@ -64,7 +64,7 @@ def turbine(v, x, z, h, length, turn):
         return (np.abs(X) / (1.9 + .75 * e)) ** 4 + (np.abs(Y - y0 - 2.9) / (2.3 + .75 * e)) ** 4 <= 1
     v.shape(x, nacelle, (3, y0 - 1, y0 + 6, z - 4, z + 6), lambda a, y, c: GRY if y <= y0 else ORA if c in (z + 4, z + 5) else WHT, stair_cost=14, tight=True)
     v.clear(x - 1, y0 + 1, z - 3, x + 1, y0 + 4, z + 5), v.fill(x - 1, y0, z - 3, x + 1, y0, z + 5, "create:andesite_casing")
-    v.put(x, y0, z, CABLE), v.put(x, y0, z + 1, k.trapdoor("minecraft:iron_trapdoor", "north", "top"))
+    v.put(x, y0, z, CABLE), v.put(x, y0, z + 1, k.trapdoor("minecraft:dark_oak_trapdoor", "north", "top"))
     v.eq(x, yh, z - 5, "create:windmill_bearing", facing="north"), v.fill(x - 1, yh - 1, z - 4, x + 1, yh + 1, z - 4, "create:andesite_casing")
     v.put(x, yh, z - 4, st("create:andesite_encased_shaft", axis="z"))
     v.put(x, yh, z - 3, st("create:large_cogwheel", axis="z"))
@@ -79,7 +79,7 @@ def turbine(v, x, z, h, length, turn):
     return n
 
 
-@power("p19_plan_wind_farm", title="Parque eólico de três torres", era=4,
+@power("p19_plan_wind_farm", validation="visual", title="Parque eólico de três torres", era=4,
        function="Geração a partir de velas do Create, com alternadores nas naceles e subestação com armazenamento")
 def wind_farm():
     v = P(34, 62, 58)

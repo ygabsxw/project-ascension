@@ -45,7 +45,7 @@
   "manual": [
     "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 15×31×68. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
     "Montagem · 1) Imprimir em dique seco ou sobre a água rasa, com o casco livre dos lados. 2) Trocar os marcadores pelas peças reais. 3) Colar casco, convés, casas e mastros com Super Glue numa seleção só, sem o cais. 4) Acionar o physics_assembler com o casco já apoiado na água. Ferramentas: Super Glue, Wrench, Engineer's Goggles e balde para secar o porão. Os contêineres são caixas de tábua pintada, só casca visual. Trocar por item_vault quando precisar de inventário.",
-    "Massa/equilíbrio · Estimativa vazia de 3625 unidades de massa pelas classes do Sable, com centro perto de x 7.5, y 7.9, z 35.5, sem os marcadores e as peças manuais. Casco comprido, com bulbo e fundo chato. Marcar a linha d'água vazio e carregar aos poucos, sempre pelo centro. Empilhar dos bordos para o centro, sempre em pares, e deixar os mais pesados embaixo. O porão leva a carga densa.",
+    "Massa/equilíbrio · Estimativa vazia de 3608 unidades de massa pelas classes do Sable, com centro perto de x 7.5, y 7.9, z 35.5, sem os marcadores e as peças manuais. Casco comprido, com bulbo e fundo chato. Marcar a linha d'água vazio e carregar aos poucos, sempre pelo centro. Empilhar dos bordos para o centro, sempre em pares, e deixar os mais pesados embaixo. O porão leva a carga densa.",
     "Propulsão · Quatro boat_engine na popa para navio vazio. Com carga, acrescentar hélices do Deep Seas movidas pelos quatro portable_engine da praça de máquinas.",
     "Controle · steering_wheel e throttle_lever no passadiço, com asas laterais para atracar. Leme triplo no eixo.",
     "Combustível/energia · Motores vazios. Abastecer com combustível de fornalha e levar o dobro da ida.",
@@ -56,7 +56,7 @@
     "Peça manual · 9,1,56 · create_submarine:submarine_propeller · 8 · face sul, dois grupos 2×2 · opcional, na popa submersa, para navio carregado · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Porão e máquinas",

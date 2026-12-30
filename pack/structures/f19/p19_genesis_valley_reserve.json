@@ -1,0 +1,85 @@
+{
+  "id": "p19_genesis_valley_reserve",
+  "title": "Reserva do vale Genesis",
+  "kind": "natural",
+  "category": "Genesis",
+  "function": "monitoramento da reserva, garagem e início da passarela",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "biomesoplenty:rocky_rainforest",
+    "biomesoplenty:rainforest",
+    "biomesoplenty:origin_valley"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "jurassicreborn:white_security_camera",
+    "mekanism:basic_fluid_tank",
+    "powah:energy_cell_basic"
+  ],
+  "decoration": [
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:reinforced_stone",
+    "beachparty:thatch_slab",
+    "jurassicreborn:araucaria_log",
+    "beachparty:thatch",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:clear_glass",
+    "jurassicreborn:araucaria_leaves",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:corrugated_steel",
+    "jurassicreborn:ginkgo_leaves",
+    "regions_unexplored:bladed_tall_grass",
+    "jurassicreborn:rhacophyton",
+    "jurassicreborn:steel_bars"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "jurassicreborn:white_security_camera",
+    "mekanism:basic_fluid_tank",
+    "powah:energy_cell_basic"
+  ],
+  "recovery": "Leve comedouros, câmeras, computador, tanque e gerador com picareta. Corte a passarela só depois de esvaziar os recintos.",
+  "manual": [
+    "Suba pela escadaria sul. O salão tem triagem, estar e a escada em caracol da cabine de vigia.",
+    "A passarela sai do deque: norte para a mata, leste para o recinto do campo, oeste para o recinto da rocha.",
+    "Os recintos estão vazios. O fosso e o muro seguram o terreno, mas não há cerca elétrica montada.",
+    "Antes de soltar animais, monte cerca e energia. O módulo de cerca Genesis encaixa por dentro do muro."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Garagem sob o deque",
+      5,
+      9,
+      8
+    ],
+    [
+      "Salão do posto",
+      10,
+      16,
+      13
+    ],
+    [
+      "Cabine de vigia",
+      18,
+      24,
+      20
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 60,
+    "depth": 1,
+    "radius": 88
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "p19_terra_university",
+  "title": "Campus universitário",
+  "kind": "natural",
+  "category": "educacao",
+  "function": "Biblioteca, laboratórios, auditório e moradia",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:sunflower_plains",
+    "biomesoplenty:grassland",
+    "biomesoplenty:pasture",
+    "regions_unexplored:prairie",
+    "regions_unexplored:grassland"
+  ],
+  "equipment": [
+    "computercraft:computer_normal"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "mcwlights:classic_street_lamp",
+    "mcwfurnitures:dark_oak_modern_desk",
+    "simplylight:illuminant_panel",
+    "refurbished_furniture:dark_oak_chair",
+    "factory_blocks:rust_plates",
+    "cluttered:book_open",
+    "mcwdoors:metal_windowed_door",
+    "supplementaries:globe"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal"
+  ],
+  "recovery": "Computadores, telas e bancadas do Create saem com picareta ou chave. Livros das estantes de bloco voltam como livros.",
+  "manual": [
+    "Da praça saem três caminhos: laboratórios a oeste, auditório a leste e moradia ao norte.",
+    "A escada helicoidal da biblioteca fica no fundo do salão e serve às duas galerias.",
+    "O campanário tem escada até o sino. Os mostradores do relógio são pintados e não marcam hora."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Salão de leitura e praça",
+      4,
+      9,
+      6
+    ],
+    [
+      "Primeira galeria",
+      10,
+      15,
+      11
+    ],
+    [
+      "Segunda galeria",
+      16,
+      21,
+      17
+    ],
+    [
+      "Cúpula e campanário",
+      22,
+      40,
+      28
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 80,
+    "depth": 3,
+    "radius": 112
+  }
+}

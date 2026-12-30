@@ -1,0 +1,68 @@
+{
+  "id": "p19_genesis_valley_reserve_field",
+  "title": "Reserva do vale · recinto do campo",
+  "kind": "piece",
+  "category": "Genesis",
+  "function": "recinto aberto com abrigo, bebedouro e casa do tratador",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "biomesoplenty:rocky_rainforest",
+    "biomesoplenty:rainforest",
+    "biomesoplenty:origin_valley"
+  ],
+  "equipment": [
+    "create:basin",
+    "create:millstone",
+    "jurassicreborn:feeder",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge"
+  ],
+  "decoration": [
+    "jurassicreborn:reinforced_bricks",
+    "jurassicreborn:reinforced_stone",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:corrugated_steel_stairs",
+    "beachparty:thatch",
+    "jurassicreborn:araucaria_log",
+    "beachparty:thatch_slab",
+    "beachparty:thatch_stairs",
+    "jurassicreborn:reinforced_stone_tiles",
+    "jurassicreborn:araucaria_leaves",
+    "jurassicreborn:reinforced_stone_slab",
+    "regions_unexplored:palm_leaves",
+    "immersiveengineering:concrete"
+  ],
+  "recoverable": [
+    "create:basin",
+    "create:millstone",
+    "jurassicreborn:feeder",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge"
+  ],
+  "recovery": "Leve comedouros, câmeras, computador, tanque e gerador com picareta. Corte a passarela só depois de esvaziar os recintos.",
+  "manual": [
+    "O tratador entra pela casa ao sul: duas portas de aço e uma ponte sobre o fosso.",
+    "Ponha comida no jurassicreborn:feeder do abrigo. O bebedouro já tem água."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Casa do tratador e campo",
+      5,
+      9,
+      8
+    ],
+    [
+      "Mirante",
+      10,
+      14,
+      12
+    ]
+  ]
+}

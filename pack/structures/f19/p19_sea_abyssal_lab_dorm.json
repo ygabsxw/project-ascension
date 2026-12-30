@@ -19,8 +19,8 @@
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
     "immersiveengineering:steel_scaffolding_standard",
-    "factory_blocks:rust_plates",
     "immersiveengineering:sheetmetal_colored_yellow",
+    "factory_blocks:rust_plates",
     "mcwdoors:dark_oak_classic_door",
     "another_furniture:cyan_sofa",
     "refurbished_furniture:dark_oak_table",
@@ -38,7 +38,7 @@
     "O interior fica seco enquanto a casca estiver fechada. Entrada pelo poço do núcleo ou da doca, subindo por baixo."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Refeitório",

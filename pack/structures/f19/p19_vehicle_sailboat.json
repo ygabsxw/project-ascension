@@ -42,7 +42,7 @@
     "Peça manual · 3,5,24 · simulated:swivel_bearing · 1 · face para baixo, sobre o leme · no lugar do bloco branco acima do rudder · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Cabine",

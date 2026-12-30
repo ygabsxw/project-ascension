@@ -48,7 +48,7 @@
     "Altar, freezer e incubadora esperam ambrósio do jogador."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Rotunda de trabalho",

@@ -180,7 +180,7 @@ def io_forge():
     for z in (33, 35):
         for x, f in ((57, "west"), (61, "east")):
             k.put(c, x, hy + 1, z, S("minecraft:orange_bed", facing="north", part="head", occupied=False))
-            k.put(c, x, hy + 1, z + 1, S("minecraft:orange_bed", facing="north", part="foot", occupied=False)) if z == 35 else k.put(c, x, hy + 1, z + 1, S("minecraft:orange_bed", facing="north", part="foot", occupied=False))
+            k.put(c, x, hy + 1, z + 1, S("minecraft:orange_bed", facing="north", part="foot", occupied=False))
     eq(c, 62, hy + 1, 39, "ad_astra:oxygen_loader", facing="west")
     eq(c, 62, hy + 1, 40, "ad_astra:energizer", facing="west")
     eq(c, 57, hy + 1, 46, "ad_astra:oxygen_distributor", face="floor", facing="north")
@@ -188,7 +188,7 @@ def io_forge():
     k.put(c, 62, hy + 1, 44, S("refurbished_furniture:white_kitchen_sink", facing="west"))
     k.put(c, 58, hy + 1, 43, "refurbished_furniture:birch_table")
     k.put(c, 59, hy + 1, 43, S("refurbished_furniture:birch_chair", facing="west", tucked=False))
-    chest(c, 60, hy + 1, 47, "p19_space_io_crew", "north")
+    chest(c, 60, hy + 1, 46, "p19_space_io_crew", "north")
     hang(c, 59, 33, 59, 46, hy + 1)
     # Paths and scattered slag.
     for x in range(9, 58):

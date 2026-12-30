@@ -48,7 +48,7 @@ def reef_station():
     k.weather(c, rng, .25, box=(0, g + 1, 0, 45, 35, 45), vegetation=False, roof_holes=False, glass_loss=0, debris=False, lights_off=0)
     rehang(c)
     k.finish(c)
-    reef(c, rng, (0, 0, 0, 45, 8, 45), .95, CORALS_WARM, kelp_p=0, pickle_p=.05, fan_p=.1, grass_p=.12, coralize_p=.1, sea=g, lichen_p=0)
+    reef(c, rng, (0, 0, 0, 45, 8, 45), .95, CORALS_WARM, kelp_p=0, pickle_p=.05, fan_p=.08, grass_p=.12, coralize_p=0, sea=g, lichen_p=0)
     soak(c, g)
     seal_report(c, SLUG, g)
     c.finished = True
@@ -67,14 +67,15 @@ def seabed(c, cx, cz, rng):
             k.fill(c, x, max(0, h - 3), z, x, h, z, "minecraft:sandstone")
             k.put(c, x, h, z, "minecraft:sand")
     for px, pz, r, h in ((8, 9, 4, 6), (36, 9, 5, 7), (9, 36, 5, 5), (34, 37, 4, 6), (22, 5, 3, 4), (5, 23, 3, 4)):
+        hue = rng.sample(["minecraft:tube_coral_block", "minecraft:brain_coral_block", "minecraft:bubble_coral_block", "minecraft:fire_coral_block", "minecraft:horn_coral_block"], 3)
         for x in range(px - r - 1, px + r + 2):
             for z in range(pz - r - 1, pz + r + 2):
                 q = math.hypot(x - px, z - pz) / r + (noise(9, x, z, 2.5) - .5) * .5
                 if q <= 1 and k.inb(c, x, 0, z):
                     top = 2 + round(h * (1 - q * q) ** .6)
                     for v in range(2, top + 1):
-                        k.put(c, x, v, z, rng.choice(["minecraft:tube_coral_block", "minecraft:brain_coral_block", "minecraft:bubble_coral_block", "minecraft:fire_coral_block",
-                                                      "minecraft:horn_coral_block", "minecraft:calcite"]) if v > top - 2 else "minecraft:calcite")
+                        n = noise(px, x + v, z, 2.6)
+                        k.put(c, x, v, z, (hue[0] if n < .42 else hue[1] if n < .58 else hue[2] if n < .7 else "minecraft:calcite") if v > top - 2 else "minecraft:calcite" if n < .75 else "minecraft:dead_brain_coral_block")
 
 
 def room(c, cx, cz, rng):
@@ -213,6 +214,25 @@ def cabin(c, cx, cz, y, rng):
     bed(r, cx - 4, cz + 4, "west", "cyan")
     chest(c, cx - 3, y, cz + 6, SLUG, "north") if f(cx - 3, cz + 7) else None
     k.put(c, cx + 3, y, cz + 5, "minecraft:cartography_table")
+    # Rede de descanso, mesa comum, copa e trajes
+    for x, col in ((cx - 5, "cyan"), (cx - 3, "white")):
+        if k.is_air(c, x, y, cz + 4) and k.is_air(c, x, y, cz + 5):
+            k.put(c, x, y, cz + 4, S(f"minecraft:{col}_bed", facing="south", part="foot", occupied=False))
+            k.put(c, x, y, cz + 5, S(f"minecraft:{col}_bed", facing="south", part="head", occupied=False))
+    for x in (cx - 4, cx - 3):
+        k.put(c, x, y, cz - 3, S("refurbished_furniture:jungle_table", north=False, south=False, east=False, west=False))
+        k.put(c, x, y, cz - 4, S("refurbished_furniture:jungle_chair", facing="south", tucked=False))
+    k.put(c, cx - 4, y + 1, cz - 3, S("handcrafted:white_cup", facing="north", pieces="2", waterlogged=False))
+    k.put(c, cx + 6, y, cz, S("refurbished_furniture:jungle_kitchen_sink", facing="west"))
+    k.put(c, cx + 6, y, cz + 1, S("refurbished_furniture:light_stove", facing="west", open=False))
+    k.put(c, cx + 6, y, cz - 1, S("refurbished_furniture:jungle_kitchen_drawer", facing="west", open=False))
+    for a in (1, 2):
+        k.put(c, cx + a, y, cz + 6, S("mcwfurnitures:jungle_wardrobe", facing="north", hinge="left", connection="bottom"), keep=True)
+        k.put(c, cx + a, y + 1, cz + 6, S("mcwfurnitures:jungle_wardrobe", facing="north", hinge="left", connection="top"), keep=True)
+    for x in range(cx - 5, cx + 6):
+        for z in (cz + 3, cz - 4):
+            if k.is_air(c, x, y, z) and abs(x - cx) < 4:
+                k.put(c, x, y, z, "minecraft:cyan_carpet" if x % 2 else "minecraft:white_carpet")
     k.put(c, cx + 4, y, cz + 4, S("refurbished_furniture:jungle_chair", facing="west", tucked=False))
     for x, z in ((cx - 4, cz - 3), (cx + 4, cz + 1)):
         k.put(c, x, y + 3, z, k.lantern(True))

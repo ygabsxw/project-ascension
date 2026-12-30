@@ -225,7 +225,7 @@ def geothermal():
         v.put(a, 8, 31, LIGHT), v.beam(9, 27, 9, 29) if a == 12 else None
         v.put(a, 9, 31, "create:metal_girder")
     v.beam(9, 27, 9, 31)
-    v.eq(9, 1, 33, "createaddition:accumulator", facing="east"), v.put(9, 1, 29, "minecraft:barrel"), v.put(9, 1, 28, "minecraft:crafting_table")
+    v.eq(9, 1, 33, "createaddition:modular_accumulator", bottom="true", top="true"), v.put(9, 1, 29, "minecraft:barrel"), v.put(9, 1, 28, "minecraft:crafting_table")
     # condensador a ar: estrado elevado, mantas em A e ventiladores
     v.fill(-28, 0, 27, 3, 0, 35, BASE)
     for a in range(-27, 4, 6):

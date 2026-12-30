@@ -47,17 +47,26 @@ def cab(v, color, stripe=None, sleeper=0, z=1, roof=None, engine="white"):
     v.fill(0, 7, z - 1, 2, 7, z - 1, dark.sl())
     v.eq(-1, 3, z + 1, "simulated:steering_wheel", facing="south", on_floor="true"), v.eq(0, 3, z + 1, "simulated:throttle_lever", face="floor", facing="north")
     v.eq(1, 3, z + 1, "simulated:velocity_sensor", facing="up")
-    v.seat(1, 3, z + 3, "black", True)
+    v.seat(1, 3, z + 2, "black", True)
     v.eq(0, 2, z + 4, f"simulated:{engine}_portable_engine", facing="south")
     v.eq(0, 3, back - 1, "simulated:physics_assembler", face="floor", facing="north")
     return back
+
+
+def boarding(v, z=1):
+    """Embarque: degrau baixo, escada atrás do pneu e chapa fina sobre a roda, sem barrar a porta."""
+    plate = k.trapdoor("minecraft:dark_oak_trapdoor", "north", "bottom")
+    v.put(3, 3, z + 3, plate), v.put(3, 3, z + 4, plate)
+    v.put(2, 1, z + 5, FRAME), v.put(3, 0, z + 5, painted("black").sl("top"))
+    for y in (1, 2, 3):
+        v.put(3, y, z + 5, st("create:andesite_ladder", facing="east"))
 
 
 def stacks(v, z, y2=9):
     v.fill(2, 3, z, 2, y2, z, "minecraft:polished_basalt")
 
 
-@vehicle("p19_vehicle_tanker_truck", title="Caminhão-tanque", function="Entrega de combustível da refinaria aos postos", era=5, organization="Helios Energy")
+@vehicle("p19_vehicle_tanker_truck", validation="visual", title="Caminhão-tanque", function="Entrega de combustível da refinaria aos postos", era=5, organization="Helios Energy")
 def tanker_truck():
     v, wht, ora, dark = V(7, 14, 34), painted("white"), painted("orange"), painted("gray")
     chassis(v, 2, 25, (4,), (18, 22), drive=(18,))
@@ -77,7 +86,7 @@ def tanker_truck():
     for z in (10, 14, 20, 24):                                    # berços
         v.fill(0, 2, z, 2, 2, z, dark), v.put(2, 1, z, dark.sl("top"))
     v.fill(3, 1, 11, 3, 2, 14, dark), v.fill(2, 1, 11, 2, 2, 14, dark), v.put(3, 2, 11, dark.sl()), v.put(3, 2, 14, dark.sl())   # caixas de mangueira
-    fenders(v, 3, 3, (4,), wht), v.fill(3, 3, 17, 3, 3, 23, dark.sl())
+    fenders(v, 3, 3, (4,), wht), boarding(v), v.fill(3, 3, 17, 3, 3, 23, dark.sl())
     # passadiço, bocas e escada traseira
     v.fill(0, 7, 10, 0, 7, 23, "minecraft:spruce_slab")
     for z in (12, 21):
@@ -124,7 +133,7 @@ def box_truck():
         for i in range(h):
             v.put(-1, 3 + i, z, "create:cardboard_block" if (z + i) % 2 else "minecraft:barrel", False)
     v.fill(3, 1, 9, 3, 2, 12, dark), v.fill(2, 1, 9, 2, 1, 12, dark)
-    fenders(v, 3, 3, (4,), blu), fenders(v, 3, 3, (18,), dark)
+    fenders(v, 3, 3, (4,), blu), boarding(v), fenders(v, 3, 3, (18,), dark)
     v.floors = [("Cabine e baú", 2, 8, 5)]
     land_text(v, "quatro pneus grandes", mass="Carga pesada no piso e à frente do eixo traseiro.",
               extra="O motor fica sob os bancos e o cardã corre entre as longarinas.")
@@ -173,8 +182,8 @@ def mobile_lab():
     # traseira e saias
     spare(v, 0, 3, 26), v.put(2, 3, 25, RED_LAMP), v.fill(0, 1, 26, 2, 1, 26, dark.sl("top")), v.fill(0, 1, 25, 2, 1, 25, dark)
     v.fill(3, 1, 9, 3, 2, 13, dark), v.fill(2, 1, 9, 2, 1, 13, dark)
-    fenders(v, 3, 3, (4,), cya), v.fill(3, 3, 16, 3, 3, 22, dark.sl()), v.put(3, 3, 17, AIR, False), v.put(3, 2, 17, AIR, False)
-    v.put(3, 3, 17, dark.sl(), False)
+    fenders(v, 3, 3, (4,), cya), boarding(v), v.fill(3, 3, 16, 3, 3, 22, dark.sl()), v.put(3, 3, 17, AIR, False), v.put(3, 2, 17, AIR, False)
+    v.put(3, 3, 17, AIR, False), v.put(4, 0, 17, dark, False), v.put(4, 1, 17, dark.st("west"), False), v.put(5, 0, 17, dark.st("west"), False)   # escada recolhível sob o toldo
     v.floors = [("Cabine e laboratório", 2, 6, 4)]
     land_text(v, "seis pneus grandes", mass="Bancada à esquerda e reservatórios à direita equilibram os bordos.",
               extra="Recolher o toldo, que é a parte leste acima da porta, antes de montar e rodar.",
@@ -193,7 +202,7 @@ def crane_truck():
     for z in range(9, 28, 3):
         v.put(2, 2, z, painted("black"))
     v.fill(3, 2, 11, 3, 2, 16, dark.sl()), v.fill(3, 1, 12, 3, 1, 15, dark)
-    fenders(v, 3, 3, (4,), yel), v.put(3, 3, 8, dark.sl()), v.put(3, 3, 7, dark.sl()), v.put(3, 3, 9, dark.sl()), v.fill(3, 3, 18, 3, 3, 24, dark.sl())
+    fenders(v, 3, 3, (4,), yel), boarding(v), v.put(3, 3, 8, dark.sl()), v.put(3, 3, 7, dark.sl()), v.put(3, 3, 9, dark.sl()), v.fill(3, 3, 18, 3, 3, 24, dark.sl())
     v.fill(2, 3, 7, 2, 3, 7, yel), v.put(2, 2, 7, yel)
     # sapatas estendidas
     for z in (10, 26):
@@ -253,7 +262,7 @@ def bus():
     # portas do lado leste e saída de emergência a oeste
     for z in (3, 16):
         v.put(2, 3, z, AIR, False), v.put(2, 4, z, AIR, False), v.door(2, 3, z, "createdeco:zinc_door", "east"), v.put(2, 5, z, wht, False)
-        v.put(3, 2, z, dark.sl("bottom"), False), v.put(3, 1, z, AIR, False)
+        v.put(3, 1, z, st("create:andesite_ladder", facing="east"), False), v.put(3, 2, z, st("create:andesite_ladder", facing="east"), False)
     v.door(-2, 3, 24, "createdeco:zinc_door", "west"), v.put(-2, 5, 24, wht, False)
     # letreiro, faróis e grade
     v.fill(0, 7, 0, 1, 7, 0, dark), v.headlight(2, 3, 0), v.fill(0, 2, 1, 1, 2, 1, "create:andesite_bars")

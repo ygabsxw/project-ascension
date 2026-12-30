@@ -195,9 +195,9 @@ def spaceport():
     gate(c, "east", 62, 48, "p19_space_mars_fuel")
     gate(c, "south", cx, 60, "p19_space_mars_hangar")
     gate(c, "west", 0, 40, "p19_space_mars_crew")
-    rover(c, 48, G + 1, 48, "south")
-    for y, z in ((G + 1, 50), (G + 1, 54), (G + 2, 50)):
-        k.fill(c, 54, y, z, 55, y, z + 2, S("createdeco:brown_shipping_container" if z == 50 else "createdeco:blue_shipping_container", axis="z", large=False))
+    rover(c, 45, G + 1, 53, "south")
+    for y, z in ((G + 1, 52), (G + 1, 56), (G + 2, 52)):
+        k.fill(c, 54, y, z, 55, y, z + 2, S("createdeco:brown_shipping_container" if z == 52 else "createdeco:blue_shipping_container", axis="z", large=False))
     for x, z, r in ((5, 10, 2), (56, 9, 2), (58, 36, 1), (4, 55, 2), (47, 58, 1)):
         boulder(c, x, ground_y(c, x, z) + 1, z, r, [STONE, COB, CONG], rng)
     return trim(c)
@@ -239,6 +239,13 @@ def fuel():
     eq(c, 22, G + 1, 31, "ad_astra:energizer", facing="west")
     eq(c, 22, G + 1, 32, "ad_astra:oxygen_distributor", face="floor", facing="west")
     chest(c, 22, G + 1, 34, LOOT, "west")
+    # Central condensate skid: two drums on a curb, header pipe and a control desk.
+    k.fill(c, 13, G + 1, 32, 19, G + 1, 34, "minecraft:polished_andesite_slab", keep=True)
+    for x in (13, 18):
+        k.fill(c, x, G + 1, 32, x + 1, G + 3, 33, S("create:fluid_tank", bottom=False, top=False, shape="plain"))
+    k.fill(c, 15, G + 3, 33, 17, G + 3, 33, "tfmg:industrial_pipe")
+    k.put(c, 16, G + 2, 33, "minecraft:orange_concrete")
+    k.put(c, 16, G + 1, 33, STEEL)
     hang(c, 10, 31, 22, 35, G + 1)
     # Cooling tower pair and the pipe bridge over the road.
     for x in (29, 33):

@@ -40,7 +40,7 @@
     "Os terminais do posto ligam sem rede. Rede, disco e programa ficam por conta do jogador."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Galeria de acesso",

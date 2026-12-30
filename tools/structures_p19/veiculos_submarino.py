@@ -42,7 +42,7 @@ def micro_submersible():
     v.clear(0, 3, 5, 1, 5, 11), v.fill(0, 2, 5, 1, 2, 11, blk), v.fill(0, 3, 12, 1, 5, 12, yel)
     # escotilha com braçola
     v.fill(-1, 7, 8, 1, 7, 10, yel, False), v.put(0, 7, 9, AIR), v.put(0, 6, 9, AIR)
-    v.put(0, 8, 9, k.trapdoor("minecraft:iron_trapdoor", "north"))
+    v.put(0, 8, 9, k.trapdoor("minecraft:dark_oak_trapdoor", "north"))
     v.put(0, 8, 10, blk), v.put(0, 8, 8, dark.sl())
     v.put(0, 6, 10, yel)
     for y in (3, 4, 5, 6, 7):
@@ -131,7 +131,7 @@ def cargo_submarine():
     # escada da torre até a sala de controle
     for y in range(4, 16):
         v.put(0, y, 19, k.S("minecraft:ladder", facing="north", waterlogged=False)), v.put(0, y, 20, "create:industrial_iron_block")
-    v.put(0, 15, 19, k.trapdoor("minecraft:iron_trapdoor", "north", "top"))
+    v.put(0, 15, 19, k.trapdoor("minecraft:dark_oak_trapdoor", "north", "top"))
     v.fill(0, 12, 18, 0, 14, 18, AIR), v.put(0, 11, 18, blk)
     # sala de controle
     v.eq(0, 4, 11, "simulated:steering_wheel", facing="south", on_floor="true"), v.eq(1, 4, 11, "simulated:throttle_lever", face="floor", facing="north")
@@ -146,14 +146,14 @@ def cargo_submarine():
             v.put(x, y, 21, k.S("minecraft:cyan_bed", facing="south", part="foot", occupied=False), False), v.put(x, y, 22, k.S("minecraft:cyan_bed", facing="south", part="head", occupied=False), False)
         v.put(x, 4, 21, "minecraft:barrel", False), v.put(x, 4, 22, "minecraft:barrel", False)
         v.put(x, 6, 21, "minecraft:spruce_slab", False), v.put(x, 6, 22, "minecraft:spruce_slab", False)
-    v.put(3, 4, 18, "minecraft:smoker", False), v.put(4, 4, 18, "minecraft:barrel", False), v.put(-3, 4, 18, "minecraft:spruce_slab", False), v.seat(-2, 4, 18, "cyan"), v.seat(-4, 4, 18, "cyan")
+    v.put(3, 4, 18, "minecraft:smoker", False), v.put(4, 4, 18, "minecraft:barrel", False), v.put(-3, 4, 18, "minecraft:spruce_slab", False), v.seat(-2, 4, 18, "cyan")
     # porão com escotilhas e carga presa nos bordos
     for z0 in (27, 34):
         v.fill(0, 11, z0 - 1, 2, 11, z0 + 4, dark), v.fill(0, 12, z0 - 1, 2, 12, z0 + 4, dark.sl())
         v.fill(0, 11, z0, 1, 11, z0 + 3, k.trapdoor("minecraft:iron_trapdoor", "north", "top")), v.fill(0, 12, z0, 1, 12, z0 + 3, AIR), v.fill(0, 10, z0, 1, 10, z0 + 3, AIR)
     for z in (26, 27, 30, 31, 34, 35, 38):
         v.fill(3, 4, z, 4, 5 + (z % 3 == 0), z, "minecraft:barrel" if z % 4 < 2 else "create:cardboard_block")
-    v.eq(0, 4, 39, "create:portable_storage_interface", facing="north")
+    v.eq(2, 4, 39, "create:portable_storage_interface", facing="north")
     v.fill(2, 9, 26, 2, 9, 39, "create:metal_girder")
     # praça de máquinas
     for z in (42, 44):
@@ -180,6 +180,10 @@ def cargo_submarine():
         v.put(0, 10, z, "minecraft:sea_lantern") if v.get(0, 10, z) == AIR and v.get(0, 11, z) != AIR else None
         v.put(4, 8, z, "minecraft:sea_lantern", keep=True)
     v.fill(0, 5, 2, 0, 5, 2, "minecraft:sea_lantern"), v.fill(1, 5, 3, 1, 5, 3, "minecraft:sea_lantern")
+    # embarque pela água: degraus no costado, sobre o tanque de sela, e na torre
+    rung = st("create:andesite_ladder", facing="east")
+    v.fill(4, 9, 20, 4, 10, 20, blk), v.put(5, 9, 20, rung), v.put(5, 10, 20, rung)
+    v.fill(2, 11, 20, 2, 15, 20, rung)
     # corrimão do convés
     for z in list(range(9, 14)) + list(range(41, 45)):
         x = max((x for x in range(5) if v.get(x, 11, z) != AIR), default=None)

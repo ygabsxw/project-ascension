@@ -84,7 +84,7 @@ def drivers(v, zs, y=2, r=1.45, x=2, rod=True):
             v.put(x + 1, y, z, st("create:shaft", axis="z"))
 
 
-@vehicle("p19_vehicle_steam_locomotive", title="Locomotiva a vapor 2-4-0", category="ferrovia", era=4, organization="Ascension Industries",
+@vehicle("p19_vehicle_steam_locomotive", validation="visual", title="Locomotiva a vapor 2-4-0", category="ferrovia", era=4, organization="Ascension Industries",
          function="Tração de linha com caldeira, cabine e carvoeira")
 def steam_locomotive():
     v = base(2, 25, (6, 14, 22), bogey=("railways:singleaxle_bogey", "railways:large_create_styled_0_4_0", "create:small_bogey"))

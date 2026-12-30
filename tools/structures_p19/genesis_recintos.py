@@ -51,7 +51,7 @@ def paddock():
             k.fill(c, x, y + 5, 5, x, y + 9, 5, POST)
             line(c, (x, y + 9, 5), (x, y + 10, 10), S(LOG, axis="z"))
         for i, z in enumerate(range(3, 11)):
-            k.put(c, x, y + 9 + (i // 2 + 1) // 2 + (0), z, flat(STEEL_SLAB, "bottom" if (i // 2) % 2 == 0 else "top"), keep=not post)
+            k.put(c, x, y + 9 + i // 4, z, flat(STEEL_SLAB, "bottom" if (i // 2) % 2 == 0 else "top"), keep=not post)
     # Muro alto e cerca elétrica
     k.fill(c, 0, y + 4, 12, 15, y + 4, 12, RSTONE)
     k.fill(c, 0, g - 2, 12, 15, y + 3, 12, RBRICK)
@@ -110,9 +110,7 @@ def paddock():
     for x, z in ((11, 22), (12, 22), (11, 23), (12, 23), (10, 22), (12, 21), (13, 23), (11, 24)):
         k.put(c, x, g, z, WATER)
         k.put(c, x, g - 1, z, "minecraft:clay")
-    eqf(c, 3, y, 20, JR + "feeder", "south")
-    k.put(c, 2, y, 20, ROCKS[0])
-    k.put(c, 4, y, 20, ROCKS[2])
+    eqf(c, 3, y, 21, JR + "feeder", "south")
     eqf(c, 8, y + 4, 13, JR + "security_camera", "south")
     k.tree(c, 3, y, 24, "palm", rng, 6)
     for x in (4, 12):
@@ -204,7 +202,7 @@ def lagoon():
             k.put(c, x, top + 1, z, RAIL)
     for x in (24, 26):
         k.put(c, x, top + 1, 11, RAIL)
-    eqf(c, 24, top + 1, 9, JR + "feeder", "south")
+    eqf(c, 25, top + 1, 10, JR + "feeder", "south")
     for x, z, kd in ((4, 6, "palm"), (52, 8, "palm"), (4, 40, "palm"), (53, 42, "palm"), (38, 4, "palm")):
         k.tree(c, x, g + 1, z, kd, rng)
     gn.flora(c, 0, 0, 56, 48, g, rng, .35, .25)
@@ -285,7 +283,14 @@ def stands(c, y, g, top, rng):
         k.fill(c, x, y + 6, 34, x, top - 1, 34, PLANK if (x - 25) % 5 else POST)
         k.put(c, x, top + 1, 32, GLASS) if k.get(c, x, top + 1, 31) == "minecraft:air" and False else None
         k.fill(c, x, top + 4, 43, x, top + 5, 43, PLANK if (x - 25) % 5 else POST)
-        k.fill(c, x, g, 43, x, top + 3, 43, POST if (x - 25) % 5 == 0 else PLANK)
+        post = (x - 25) % 5 == 0
+        for v in range(g, top + 4):  # costas da arquibancada: sapata, faixa e réguas em relevo
+            k.put(c, x, v, 43, POST if post else RSTONE if v < y + 2 else TEAL if v == y + 6 else S(LOG, axis="x") if v == y + 5 else PLANK)
+            if post or v == g:
+                k.put(c, x, v, 44, POST if post else "minecraft:moss_block")
+        if not post and noise(7, x, 1, 2) > .35:
+            k.put(c, x, g + 1, 44, k.leaves("minecraft:jungle_leaves"))
+            k.put(c, x, g + 2, 44, k.leaves("minecraft:azalea_leaves")) if noise(3, x, 5, 2) > .5 else None
     for x in (14, 20, 30, 36):
         k.fill(c, x, top + 5, 42, x, top + 8, 42, POST)
         k.fill(c, x, top + 2, 36, x, top + 7, 36, POST)
@@ -342,7 +347,7 @@ def filters(c, y, g, top, rng):
       manual=["Entre só pelo vestíbulo sul. São três portas em linha: nunca abra duas ao mesmo tempo.",
               "O berçário redondo no centro-leste tem quatro incubadoras e cama aquecida. A lâmpada sobre a cama é só luz.",
               "Os ninhos altos ficam em três plataformas ligadas pela passarela de copa.",
-              "Reponha comida pelos dois jurassicreborn:feeder: um no pátio, outro na plataforma alta.",
+              "Reponha comida pelo jurassicreborn:feeder do pátio.",
               "A casca mistura vidro e barras de aço, sem vãos. Confira se a impressão ficou completa antes de soltar qualquer animal.",
               "O lago aceita peixe. A cascata é só uma fonte: retire-a se quiser menos ruído.",
               "O pé-direito livre do jardim é cortado pela árvore e pelas passarelas: pense nisso ao escolher a espécie."],
@@ -361,7 +366,7 @@ def hatchery():
             if d <= R + .5:
                 k.put(c, x, g, z, RSTONE if d > R - 1.2 else "minecraft:moss_block" if noise(2, x, z, 4) > .5 else "minecraft:grass_block")
                 k.fill(c, x, g - 1, z, x, g - 1, z, "minecraft:dirt")
-    gn.geodesic_dome(c, cx, cz, g + 2, R + .2, rng, freq=3, mesh=.4)
+    gn.geodesic_dome(c, cx, cz, g + 2, R + .2, rng, freq=2, mesh=.3)
     for x in range(45):
         for z in range(45):
             d = math.hypot(x - cx, z - cz)
@@ -471,7 +476,6 @@ def platforms(c, cx, cz, y, g, rng):
                 if k.is_air(c, p[0], t + 1, p[1]) and k.is_air(c, p[0], t, p[1]):
                     k.put(c, p[0], t, p[1], S("minecraft:jungle_fence"))
                     k.put(c, p[0], t + 1, p[1], S("minecraft:jungle_fence"))
-    eqf(c, 33, t + 1, 19, JR + "feeder", "north")
     eqf(c, 22, t + 3, 30, JR + "security_camera", "north") if k.is_air(c, 22, t + 3, 30) else None
 
 

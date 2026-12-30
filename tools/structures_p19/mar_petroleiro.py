@@ -246,7 +246,7 @@ def castle(s, rng):
                  "Os tanques estão lavados e vazios. A mancha escura no leito é só resíduo sólido."],
          recovery="As três bombas mecânicas, os tanques, os alternadores e os capacitores saem com chave ou picareta e voltam a funcionar secos.",
          floors=[("Praça de máquinas e leito", 7, 13, 12), ("Convés e castelo", 17, 23, 21)],
-         placement=place("seabed", 6, 64, 3, 50), loot=LOOT)
+         placement=place("seabed", 6, 64, 3, 50), loot=LOOT, validation="visual")
 def tanker():
     """Duas metades adernadas em lados opostos, rasgo irregular, tubulação derramada e leito revolvido."""
     c = canvas(64, 46, 96)

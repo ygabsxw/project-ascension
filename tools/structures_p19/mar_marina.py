@@ -47,6 +47,7 @@ def marina():
     for (x, z), h in land.items():
         if k.get(c, x, h, z) == "minecraft:grass_block" and k.is_air(c, x, h + 1, z) and (x, h + 1, z) not in k.protected(c) and rng.random() < .35:
             k.put(c, x, h + 1, z, rng.choice(["minecraft:short_grass", "minecraft:short_grass", "minecraft:short_grass", "minecraft:oxeye_daisy", "minecraft:fern"]))
+    ragged(c, g + 1, 77, "sew", 5)
     k.weather(c, rng, .28, box=(0, g + 1, 0, 73, 33, 65), vegetation=False, roof_holes=False, glass_loss=.03, debris=False, lights_off=1)
     rehang(c)
     k.finish(c)

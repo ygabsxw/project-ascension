@@ -25,7 +25,9 @@
     "simulated:white_symmetric_sail",
     "regions_unexplored:white_painted_planks",
     "regions_unexplored:black_painted_slab",
+    "create:andesite_ladder",
     "create:brown_seat",
+    "create:industrial_iron_block",
     "createdeco:zinc_door",
     "regions_unexplored:black_painted_stairs",
     "create:andesite_bars",
@@ -37,7 +39,7 @@
   "manual": [
     "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 25×9×22. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
     "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. ",
-    "Massa/equilíbrio · Estimativa vazia de 168 unidades de massa pelas classes do Sable, com centro perto de x 12.5, y 5.0, z 9.6, sem os marcadores e as peças manuais. Monomotor de asa alta. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. Bagagem no máximo de um barril atrás da cabine.",
+    "Massa/equilíbrio · Estimativa vazia de 172 unidades de massa pelas classes do Sable, com centro perto de x 12.5, y 4.9, z 9.6, sem os marcadores e as peças manuais. Monomotor de asa alta. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. Bagagem no máximo de um barril atrás da cabine.",
     "Propulsão · Hélice de madeira no nariz, com portable_engine logo atrás. Para mais empuxo, trocar por propeller_bearing com velas.",
     "Controle · steering_wheel dá o rumo e throttle_lever regula o motor. attitude_hold ajuda a manter o nivelamento. As superfícies móveis pedem swivel_bearing na deriva e no profundor, montagem opcional.",
     "Combustível/energia · Motores vazios e apagados. Abastecer com combustível de fornalha e levar reserva para a volta.",

@@ -96,7 +96,7 @@ def hatch(v, x, deck, z, bottom, facing="north"):
         v.put(x, y, z + dz, "minecraft:spruce_planks", False)
 
 
-@vehicle("p19_vehicle_fishing_trawler", title="Traineira de pesca", category="embarcação", era=4, organization="Abyssal Research",
+@vehicle("p19_vehicle_fishing_trawler", validation="visual", title="Traineira de pesca", category="embarcação", era=4, organization="Abyssal Research",
          function="Pesca costeira com porão de peixe, guincho e pórtico de rede")
 def fishing_trawler():
     v = V(8, 26, 36)
@@ -164,7 +164,7 @@ def fishing_trawler():
     return v
 
 
-@vehicle("p19_vehicle_sailboat", title="Veleiro de cruzeiro", category="embarcação", era=2,
+@vehicle("p19_vehicle_sailboat", validation="visual", title="Veleiro de cruzeiro", category="embarcação", era=2,
          function="Viagem costeira a vela com cabine para dois")
 def sailboat():
     v = V(7, 36, 34)
@@ -185,8 +185,7 @@ def sailboat():
             v.put(2, 7, z, wht)
     # cockpit
     v.clear(0, 6, 17, 1, 7, 23), v.fill(0, 5, 17, 1, 5, 23, teak), v.fill(2, 6, 18, 2, 6, 23, teak)
-    v.put(1, 7, 17, wht), v.door(0, 5, 17, "minecraft:spruce_door", "north"), v.fill(0, 5, 18, 0, 5, 18, teak)
-    v.put(0, 4, 17, teak), v.put(0, 7, 17, wht)
+    v.put(1, 7, 17, wht), v.fill(0, 4, 17, 0, 5, 18, teak), v.door(0, 6, 17, "minecraft:spruce_door", "north")   # gaiuta acima do piso do cockpit
     v.eq(0, 6, 21, "simulated:steering_wheel", facing="south", on_floor="true"), v.seat(0, 6, 22, "blue"), v.seat(1, 6, 19, "white", True)
     # beliches e mesa
     v.put(-1, 5, 11, k.S("minecraft:blue_bed", facing="south", part="foot", occupied=False), False), v.put(-1, 5, 12, k.S("minecraft:blue_bed", facing="south", part="head", occupied=False), False)
@@ -225,7 +224,7 @@ def sailboat():
     return v
 
 
-@vehicle("p19_vehicle_tugboat", title="Rebocador de porto", category="embarcação", era=5, organization="Ascension Industries",
+@vehicle("p19_vehicle_tugboat", validation="visual", title="Rebocador de porto", category="embarcação", era=5, organization="Ascension Industries",
          function="Manobra e reboque de cargueiros no porto")
 def tugboat():
     v = V(9, 26, 32)

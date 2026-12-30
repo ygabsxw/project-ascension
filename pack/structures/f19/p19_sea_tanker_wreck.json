@@ -55,7 +55,7 @@
     "Os tanques estão lavados e vazios. A mancha escura no leito é só resíduo sólido."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Praça de máquinas e leito",

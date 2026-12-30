@@ -51,7 +51,7 @@
     "Peça manual · 37,1,3 · minecraft:stone_button · 1 · ao lado de cada porta de ferro · abertura das portas e alçapões · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Subestação e torres",

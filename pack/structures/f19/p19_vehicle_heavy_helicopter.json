@@ -55,7 +55,7 @@
     "Peça manual · 10,8,15 · create:shaft · 15 · eixo norte-sul · no túnel superior, trocando a tábua, entre os dois mastros · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Porão e cabine",

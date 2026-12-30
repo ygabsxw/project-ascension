@@ -80,12 +80,11 @@ def bush_plane():
     v.fill(0, 6, 7, 1, 6, 11, yel), v.fill(2, 6, 7, 2, 6, 11, yel)
     v.fill(0, 6, 6, 2, 6, 6, yel.sl("top")), v.fill(0, 5, 12, 1, 5, 12, GLASS), v.fill(0, 3, 12, 1, 4, 12, yel)
     v.door(2, 3, 10, "createdeco:zinc_door", "east", sym=True), v.put(2, 5, 10, yel)
-    v.put(3, 2, 10, "minecraft:dark_oak_slab")
     # asa alta com montantes
     wing(v, 7, 7, 5, 12, "yellow", tip="white", start=0)
     v.fill(0, 7, 7, 2, 7, 11, yel.sl())
     strut(v, 3, 3, 4, 9)
-    v.put(6, 7, 9, sail("yellow"))
+    v.put(6, 7, 9, sail("yellow")), v.mount(2, 3, 10, True)
     v.put(12, 7, 6, "create:rose_quartz_lamp", False), v.put(-12, 7, 6, "minecraft:sea_lantern", False)
     # cauda
     wing(v, 5, 20, 3, 4, "yellow", tip="white", start=1, taper=0)
@@ -240,7 +239,7 @@ def seaplane():
     return v
 
 
-@vehicle("p19_vehicle_cargo_plane", title="Cargueiro quadrimotor", category="aviação", era=7, organization="Atlas Aerospace",
+@vehicle("p19_vehicle_cargo_plane", validation="visual", title="Cargueiro quadrimotor", category="aviação", era=7, organization="Atlas Aerospace",
          function="Transporte de máquinas e veículos leves com rampa traseira")
 def cargo_plane():
     v, gray, wht, blue = V(26, 24, 60), painted("light_gray"), painted("white"), painted("blue")

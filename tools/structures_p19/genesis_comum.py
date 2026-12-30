@@ -9,6 +9,8 @@ from structures_p12.genesis import (GLASS, GLASS_BLOCK, GTILES, LOG, ORANGE, PLA
                                     gable_low, hip_low, hip_roof, jeep, placard, spiral_tower)
 
 JR = "jurassicreborn:"
+# Uma só palha em toda a linha, em bloco, laje e degrau.
+THATCH, THATCH_BLOCK, THATCH_CAP = "beachparty:thatch_stairs", "beachparty:thatch", "beachparty:thatch_slab"
 CORR = JR + "corrugated_steel"
 POST = S(TIMBER, axis="y")
 CEIL = S("refurbished_furniture:light_ceiling_light", face="ceiling", facing="north", powered=False)
@@ -18,12 +20,6 @@ BARREL = S("minecraft:barrel", facing="up", open=False)
 # Ordem do processo atual do Jurassic Reborn 1.4.2 (os blocos dna_extractor, dna_sequencer e afins são kits arquivados).
 GENE_LINE = ["fossil_cleaner", "fossil_grinder", "dna_digitizer", "dna_assembler", "dna_processor", "dna_storage",
              "egg_processor", "incubator"]
-
-
-def eqf(c, x, y, z, block, facing=None):
-    """eq() que só passa facing quando o bloco tem a propriedade."""
-    has = "facing" in (states().get(block) or {})
-    eq(c, x, y, z, block, **({"facing": facing} if has and facing else {}))
 
 
 def done(c, slug=None):

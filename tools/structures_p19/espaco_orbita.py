@@ -119,9 +119,9 @@ def orbit_ring():
         k.put(c, m + VEC[d][0] * 3, 0, m + VEC[d][1] * 3, ORANGE)
         k.put(c, m + VEC[d][0] * 3, 1, m + VEC[d][1] * 3, STEEL)
     # North junction: command. South: clinic. West: workshop. East: canteen and EVA lock.
-    for x, z, fc in ((m - 3, m - R - 3, "south"), (m + 5, m - R - 3, "south")):
+    for x, z, fc in ((m - 3, m - R - 2, "south"), (m + 5, m - R - 2, "south")):
         console(c, x, f, z, fc, 3)
-    rack(c, m - 5, f, m - R - 2, "south", 3)
+    rack(c, m - 5, f, m - R - 1, "south", 3)
     rack(c, m - 6, f, m - R - 1, "south", 3)
     k.put(c, m + 5, f, m - R + 2, "refurbished_furniture:birch_table")
     zc = m + R
@@ -131,7 +131,7 @@ def orbit_ring():
     k.put(c, m - 5, f, zc + 2, S("refurbished_furniture:birch_storage_cabinet", facing="north", hinge="left", open=False))
     k.put(c, m + 5, f, zc + 2, S("refurbished_furniture:white_basin", facing="north"))
     for i, b_ in enumerate(("minecraft:crafting_table", "minecraft:smithing_table", "create:depot", "minecraft:fletching_table")):
-        k.put(c, m - R - 3, f, m - 5 + i, b_)
+        k.put(c, m - R - 2, f, m - 5 + i, b_)
     for z in (m + 3, m + 4, m + 5):
         k.crate_stack(c, m - R - 2, f, z, rng, 2)
     xe = m + R
@@ -339,6 +339,11 @@ def debris_a():
     eq(c, 4, 17, 16, "computercraft:computer_normal", facing="east", state="off")
     eq(c, 4, 17, 15, "computercraft:monitor_normal", facing="east")
     k.put(c, 6, 17, 16, "create:orange_seat")
+    for y in range(4, 18):  # cargo hatch drawn on the blunt bow
+        for z in range(9, 24):
+            d = math.hypot(y - 11, z - 16)
+            if d < 5 and not k.is_air(c, 0, y, z):
+                k.put(c, 0, y, z, ORANGE if 3.4 <= d < 4.4 else IRON if d < 3.4 and (y - 11) * (z - 16) else STEEL)
     k.put(c, 0, 8, 16, PLATE)
     # Crew bay near the break: lockers and a bunk left made.
     dy = lambda x: round(11 + .12 * x) - 2  # noqa: E731

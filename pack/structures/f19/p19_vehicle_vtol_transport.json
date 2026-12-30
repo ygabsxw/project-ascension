@@ -35,6 +35,7 @@
     "mekanismadditions:orange_plastic_slab",
     "create:andesite_bars",
     "createdeco:zinc_door",
+    "create:andesite_ladder",
     "create:black_seat"
   ],
   "recoverable": [],
@@ -42,7 +43,7 @@
   "manual": [
     "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 29×14×37. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
     "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. ",
-    "Massa/equilíbrio · Estimativa vazia de 894 unidades de massa pelas classes do Sable, com centro perto de x 14.5, y 5.8, z 18.9, sem os marcadores e as peças manuais. Quatro nacelas em volta do centro. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. As nacelas dianteiras têm menos braço que as traseiras. Nivelar com potência diferente por par.",
+    "Massa/equilíbrio · Estimativa vazia de 897 unidades de massa pelas classes do Sable, com centro perto de x 14.5, y 5.8, z 18.9, sem os marcadores e as peças manuais. Quatro nacelas em volta do centro. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. As nacelas dianteiras têm menos braço que as traseiras. Nivelar com potência diferente por par.",
     "Propulsão · Quatro vector_thruster voltados para baixo nas nacelas, para subida e pairado, e dois thruster na cauda para cruzeiro.",
     "Controle · flight_control_computer com altitude_hold e attitude_hold. Cada nacela recebe um canal de redstone próprio. throttle_lever regula os dois da cauda.",
     "Combustível/energia · vector_thruster usa FE: ligar as nacelas ao energy cube por createpropulsion:cable. Os thruster usam combustível líquido, turpentina pelo guia do mod. Cubo e tanques saem vazios.",

@@ -51,7 +51,7 @@
     "Peça manual · 6,4,19 · create:mechanical_bearing · 1 · eixo leste-oeste · opcional, na dobradiça, para caçamba móvel · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Convés e cabine",

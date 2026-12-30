@@ -58,7 +58,7 @@
     "Peça manual · 6,13,45 · create_submarine:steel_cable · 1 · do guincho ao submersível · conferir o comprimento máximo · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Porão e máquinas",

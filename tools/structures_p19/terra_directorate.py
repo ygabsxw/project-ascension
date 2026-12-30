@@ -12,7 +12,7 @@ LOOT = {
     "p19_site_zero_archive": table((3, [("paper", 5), ("book", 4), ("ink_sac", 3), ("map", 2)]), (2, [("create:electron_tube", 2), ("computercraft:disk", 3), ("immersiveengineering:component_electronic", 2)])),
     "p19_site_zero_council": table((2, [("gold_ingot", 2), ("quartz", 3), ("amethyst_shard", 2)]), (2, [("ae2:calculation_processor", 1), ("ae2:logic_processor", 2), ("mekanism:basic_control_circuit", 2)]), (1, ["ender_pearl", "echo_shard", "spyglass"])),
 }
-COMMON = dict(category="comando", organization="Ascension Directorate", era=9, loot={}, validation="pendente",
+COMMON = dict(category="comando", organization="Ascension Directorate", era=9, loot={}, validation="visual",
               recovery="Terminais, telas e unidades saem com picareta e devem voltar vazios ao inventário. Concreto e ardósia não são recuperáveis como equipamento.")
 
 
@@ -382,7 +382,7 @@ def containment():
         k.put(c, round((ox + ix) / 2), 13, round((oz + iz) / 2), "create:industrial_iron_block")
         eq(c, round(ox), 2, round(oz), "immersiveengineering:capacitor_lv")
     # Entrance gallery at the level of the council.
-    tunnel(c, cx, y, 34, 40)
+    tunnel(c, cx, y, 32, 40)
     socket(c, cx, y + 1, 40, "south", name=GATE + "containment")
     # Observation deck around the south half, glass towards the void.
     for x in range(cx - 11, cx + 12):

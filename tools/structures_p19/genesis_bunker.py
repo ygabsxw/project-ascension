@@ -266,6 +266,18 @@ def lab(c, y, rng):
     for x in (12, 17, 22):
         for z in (28, 34):
             k.put(c, x, y + 5, z, CEIL)
+    # Cilindros de espécimes na parede leste e segunda ilha com carrinhos de amostra
+    for z in (28, 34):
+        for v, b_ in enumerate((RTILES, GLASS_BLOCK, GLASS_BLOCK, "create:industrial_iron_block")):
+            k.put(c, 24, y + v, z, b_)
+            k.put(c, 25, y + v, z, b_) if v in (0, 3) else None
+        k.put(c, 24, y + 4, z, "factory_blocks:large_pipes")
+    for x in range(14, 21):
+        k.put(c, x, y, 34, QUARTZ if x != 17 else TEAL)
+    k.put(c, 14, y + 1, 34, S("refurbished_furniture:computer", facing="south", powered=False))
+    k.put(c, 16, y + 1, 34, S("cluttered:assorted_glass_jars", facing="south", waterlogged=False))
+    k.put(c, 19, y + 1, 34, "supplementaries:jar")
+    k.put(c, 14, y, 35, S("refurbished_furniture:birch_chair", facing="north", tucked=False))
 
 
 def data(c, y, rng):
@@ -373,6 +385,20 @@ def power(c, y, rng):
             k.put(c, x, y + 1, z, "factory_blocks:large_plating" if z != 52 else "factory_blocks:gears")
         k.put(c, x, y + 2, 52, "factory_blocks:exhaust" if x == 56 else GRATE)
     k.fill(c, 56, y + 3, 52, 56, y + 5, 52, "factory_blocks:large_pipes")
+    for z in (51, 52, 53):  # segundo grupo gerador e passadiço de serviço
+        k.fill(c, 61, y, z, 62, y, z, "create:industrial_iron_block")
+        k.put(c, 61, y + 1, z, "factory_blocks:gears" if z == 52 else "factory_blocks:large_plating")
+        k.put(c, 62, y + 1, z, "factory_blocks:large_plating")
+    k.fill(c, 61, y + 2, 52, 61, y + 5, 52, "factory_blocks:large_pipes")
+    for x in range(57, 62):
+        k.put(c, x, y + 4, 52, "factory_blocks:large_pipes")
+    for x in (58, 59, 60):
+        for z in (50, 51, 52, 53, 54):
+            k.put(c, x, y - 1, z, "minecraft:yellow_concrete" if x != 59 and z % 2 == 0 else GRATE)
+    for x in (56, 57, 58):
+        k.put(c, x, y, 48, "factory_blocks:metalbox" if x % 2 else "factory_blocks:pgcircuit")
+        k.put(c, x, y + 1, 48, "factory_blocks:circuit" if x != 57 else S("refurbished_furniture:television", facing="south", powered=False))
+    k.crate_stack(c, 60, y, 57, rng, 2)
     eqf(c, 54, y, 57, "immersiveengineering:capacitor_mv")
     chest(c, 62, y, 58, SLUG, "north", barrel=True)
     top = max(c.top.get((66, 56), G), c.top.get((65, 56), G))
@@ -401,5 +427,13 @@ def quarters(c, y, rng):
     for d in ("north", "south", "west"):
         k.put(c, 16 + VEC[d][0], y, 52 + VEC[d][1], S("refurbished_furniture:jungle_chair", facing=OPP[d], tucked=False))
     chest(c, 12, y, 57, SLUG, "north")
+    for x in range(14, 19):
+        for z in range(50, 55):
+            if (x, z) != (16, 52) and k.is_air(c, x, y, z):
+                k.put(c, x, y, z, "minecraft:green_carpet" if max(abs(x - 16), abs(z - 52)) == 2 else "minecraft:white_carpet")
+    for x, t in ((17, "right"), (18, "middle"), (19, "left")):
+        k.put(c, x, y, 47, S("another_furniture:green_sofa", facing="south", type=t), keep=True)
+    k.put(c, 13, y, 47, "minecraft:bookshelf")
+    k.put(c, 13, y + 1, 47, "minecraft:bookshelf")
     for z in (49, 54):
         k.put(c, 16, y + 3, z, CEIL)

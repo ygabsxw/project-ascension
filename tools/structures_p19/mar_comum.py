@@ -519,3 +519,34 @@ def prune(c, most=3, keep=("buoy", "sponge", "worm", "coral", "kelp")):
                     c.blocks[p] = (AIR, (), None)
                 else:
                     del c.blocks[p]
+
+
+def eqf(c, x, y, z, block, facing=None):
+    """eq() que só passa facing quando existe, põe as duas metades dos blocos altos e as nove partes do comedouro."""
+    known = states().get(block) or {}
+    kw = {"facing": facing} if "facing" in known and facing else {}
+    if "part_x" in known:  # pegada 3x3 com centro em (x, z)
+        for a in range(-1, 2):
+            for e in range(-1, 2):
+                old = k.get(c, x + a, y, z + e)
+                if old != AIR and not k.is_air(c, x + a, y, z + e) and "leaves" not in old:
+                    print(f"      comedouro cobre {old} em {(x + a, y, z + e)}")
+                eq(c, x + a, y, z + e, block, part_x=a + 1, part_z=e + 1, **kw)
+    elif known.get("half") and "upper" in known["half"]:
+        eq(c, x, y, z, block, half="lower", **kw)
+        eq(c, x, y + 1, z, block, half="upper", **kw)
+    else:
+        eq(c, x, y, z, block, **kw)
+
+
+def ragged(c, g, seed, sides="nsew", deep=4, plants=2):
+    """Desfaz a borda reta do terreno: apaga colunas de solo junto aos lados dados onde nada foi construído."""
+    for x in range(c.sx):
+        for z in range(c.sz):
+            e = min([v for s, v in (("n", z), ("s", c.sz - 1 - z), ("w", x), ("e", c.sx - 1 - x)) if s in sides])
+            if e > deep or e >= deep * noise(seed, x, z, 5) + noise(seed + 5, x, z, 2):
+                continue
+            col = [y for y in range(c.sy) if (x, y, z) in c.blocks and c.blocks[(x, y, z)][0] not in HOLLOW]
+            if col and max(col) <= g + 1 + plants and not any(k.get(c, x, y, z) in ("minecraft:gravel", "minecraft:cobblestone") or "slab" in k.get(c, x, y, z) for y in col):
+                for y in range(c.sy):
+                    c.blocks.pop((x, y, z), None)

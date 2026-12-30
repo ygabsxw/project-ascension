@@ -400,6 +400,12 @@ def planet_base():
     k.door(c, cx, f + 1, cz + 9, DOOR, "south")
     k.put(c, cx, f + 3, cz + 9, BLUE)
     # Hall: round table, lounge arc, life support by the entrance.
+    k.fill(c, cx - 1, f + 1, cz - 3, cx + 1, f + 1, cz - 1, "minecraft:smooth_quartz")
+    k.put(c, cx, f + 1, cz - 2, "minecraft:moss_block")
+    k.put(c, cx, f + 2, cz - 2, "minecraft:flowering_azalea")
+    for x in (cx - 2, cx + 2):
+        for z in (cz - 3, cz - 2, cz - 1):
+            k.put(c, x, f + 1, z, k.stair("minecraft:quartz_stairs", "east" if x < cx else "west"))
     for u, v in ((0, 0), (1, 0), (0, 1), (1, 1)):
         k.put(c, cx + 3 + u, f + 1, cz + 3 + v, S("refurbished_furniture:birch_table", north=False, south=False, east=False, west=False))
     for u, v, fc in ((2, 3, "east"), (2, 4, "east"), (5, 3, "west"), (5, 4, "west")):

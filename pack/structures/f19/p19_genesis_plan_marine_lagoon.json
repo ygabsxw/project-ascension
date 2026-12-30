@@ -17,11 +17,11 @@
     "refurbished_furniture:light_freezer"
   ],
   "decoration": [
-    "jurassicreborn:araucaria_planks",
     "immersiveengineering:concrete",
+    "jurassicreborn:araucaria_planks",
     "jurassicreborn:stripped_araucaria_log",
     "jurassicreborn:reinforced_stone_tiles",
-    "upgrade_aquatic:beachgrass_thatch_slab",
+    "beachparty:thatch_slab",
     "jurassicreborn:reinforced_stone",
     "jurassicreborn:corrugated_steel_slab",
     "jurassicreborn:corrugated_steel",
@@ -29,8 +29,8 @@
     "jurassicreborn:clear_glass_pane",
     "immersiveengineering:sheetmetal_colored_yellow",
     "regions_unexplored:palm_leaves",
-    "factory_blocks:grate",
-    "jurassicreborn:bennettitalean_cycadeoidea"
+    "jurassicreborn:steel_bars",
+    "factory_blocks:grate"
   ],
   "recoverable": [],
   "recovery": "Bomba, tanques, comedouro, câmeras e capacitor saem com picareta, vazios.",

@@ -74,9 +74,9 @@ def europa_drill():
     for x, z, f in ((cx - 8, cz + 11, "east"), (cx + 8, cz + 11, "west")):
         console(c, x, 7, z, f, 3)
     for z in (cz + 17, cz + 18, cz + 19):
-        rack(c, cx - 8, 7, z, "east")
+        rack(c, cx - 7, 7, z, "east")
         k.crate_stack(c, cx + 8, 7, z, rng, 2)
-    chest(c, cx + 7, 7, cz + 20, "p19_space_europa_dock", "north")
+    chest(c, cx + 6, 7, cz + 19, "p19_space_europa_dock", "north")
     chest(c, cx - 5, 7, cz + 5, "p19_space_europa_dock", "east", barrel=True)
     eq(c, cx - 7, 7, cz - 1, "mekanism:electric_pump", facing="east")
     eq(c, cx - 7, 7, cz + 1, "mekanism:electrolytic_separator", facing="east")
@@ -156,12 +156,12 @@ def europa_drill():
     k.fill(c, hx + 1, g + 1, 23, hx + 3, g + 1, 23, "minecraft:smooth_quartz")
     room(c, "cafe", hx - 4, 16, hx + 1, 26, g + 1, 4, [(hx, 15), (hx, 27), (hx + 5, 19)], rng, "cyan", "dark_oak")
     for z in (29, 32, 35):
-        bunk(c, hx - 3, g + 1, z, "west", "cyan", "dark_oak")
-        bunk(c, hx + 3, g + 1, z, "east", "cyan", "dark_oak")
+        bunk(c, hx - 2, g + 1, z, "west", "cyan", "dark_oak")
+        bunk(c, hx + 2, g + 1, z, "east", "cyan", "dark_oak")
         k.put(c, hx - 4, g + 1, z + 1, S("minecraft:barrel", facing="up", open=False), keep=True)
     for z in (30, 34):
         k.put(c, hx, g + 7, z, LAMP)
-    chest(c, hx + 4, g + 1, 25, "p19_space_europa_hab", "west")
+    chest(c, hx + 3, g + 1, 25, "p19_space_europa_hab", "west")
     chest(c, hx, g + 1, 37, "p19_space_europa_hab", "north")
     # Airlock, apron, landing pad, tank farm and mast.
     ax, az = airlock(c, cx + 9, g + 1, cz, "east", 5, 2, 3, WHITE, SLATE)

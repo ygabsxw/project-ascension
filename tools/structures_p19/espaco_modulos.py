@@ -105,7 +105,7 @@ def station_core():
     k.fill(c, m + 6, 12, m, m + 6, 14, m, ALUFENCE)
     dish(c, m + 6, 15, m, 2.6, 2, QUARTZ, IRON, feed=False)
     k.put(c, m + 6, 16, m, ALUFENCE)
-    k.fill(c, m - 6, 12, m, m - 6, 19, m, S("minecraft:lightning_rod", facing="up", powered=False, waterlogged=False))
+    k.fill(c, m - 6, 14, m, m - 6, 20, m, S("minecraft:lightning_rod", facing="up", powered=False, waterlogged=False))
     return c
 
 
@@ -161,7 +161,7 @@ def station_habitat():
     k.put(c, cx + 6, 6, 18, S("refurbished_furniture:white_toilet", facing="west"))
     k.fill(c, cx + 4, 6, 19, cx + 6, 8, 19, WHITE)
     k.fill(c, cx + 4, 6, 16, cx + 6, 8, 16, WHITE)
-    for z in (19, 20, 21):
+    for z in (17, 18, 19):
         k.put(c, cx - 6, 6, z, S("minecraft:barrel", facing="up", open=False))
     hang(c, cx - 4, 9, cx + 4, 23, 6)
     # Stair to the cabins.
@@ -278,7 +278,7 @@ def station_lab():
     # External test platform on brackets, manipulator arm, radiators.
     k.fill(c, cx + 6, 5, 9, cx + 13, 5, 21, GRATE)
     for z in (9, 15, 21):
-        line(c, (cx + 6, 3, z), (cx + 9, 4, z), STEELSCAF)
+        strut(c, (cx + 5, 2, z), (cx + 8, 4, z), STEELSCAF, keep=True)
         k.put(c, cx + 5, 3, z, STEELSCAF, keep=True)
     for x in range(cx + 6, cx + 14):
         for z in (9, 21):
@@ -289,7 +289,7 @@ def station_lab():
         k.put(c, cx + 11, 6, z, PANEL)
         k.put(c, cx + 11, 7, z, s)
     k.fill(c, cx + 8, 6, 19, cx + 8, 13, 19, ALUSCAF)
-    line(c, (cx + 8, 13, 19), (cx + 16, 15, 14), ALUSCAF)
+    strut(c, (cx + 8, 13, 19), (cx + 16, 15, 14), ALUSCAF)
     line(c, (cx + 16, 14, 14), (cx + 16, 10, 14), ALUFENCE)
     k.put(c, cx + 16, 9, 14, "factory_blocks:hazard")
     k.put(c, cx + 8, 13, 19, "minecraft:orange_concrete")

@@ -28,7 +28,7 @@ SEED_LOOT = {
 
 
 @natural("p19_polar_seed_vault", title="Silo polar de sementes", category="biologia", function="Guarda criogênica de sementes e amostras de DNA",
-         era=5, organization="Genesis Corporation", biomes=COLD, placement=place("land", 14, 52, 1, 48), loot=SEED_LOOT, validation="pendente",
+         era=5, organization="Genesis Corporation", biomes=COLD, placement=place("land", 14, 52, 1, 48), loot=SEED_LOOT, validation="visual",
          floors=[("Câmaras e corredor", 4, 10, 7), ("Vestíbulo", 14, 20, 17)],
          manual=["O frio das câmaras vem da rocha gelada. Os freezers da sala técnica esperam energia e fluido refrigerante do jogador.",
                  "As máquinas de DNA pedem energia, tubos de ensaio e amostras próprias. Nenhuma amostra pronta foi deixada nelas."],

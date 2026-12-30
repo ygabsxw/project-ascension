@@ -32,16 +32,16 @@
     "immersiveengineering:sheetmetal_steel",
     "factory_blocks:grate",
     "immersiveengineering:sheetmetal_colored_yellow",
-    "immersiveengineering:steel_scaffolding_standard",
-    "factory_blocks:rust_plates",
-    "immersiveengineering:radiator",
     "factory_blocks:large_pipes",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:radiator",
+    "factory_blocks:rust_plates",
+    "create:industrial_iron_block",
+    "immersiveengineering:sheetmetal_iron",
     "factory_blocks:exhaust",
+    "factory_blocks:large_plating",
     "factory_blocks:metalbox",
-    "factory_blocks:circuit",
-    "factory_blocks:small_pipes",
-    "hybrid_aquatic:glass_sponge",
-    "factory_blocks:cables"
+    "factory_blocks:circuit"
   ],
   "recoverable": [
     "create:fluid_tank",
@@ -61,7 +61,7 @@
     "Os cubos de energia estão vazios. A ligação à rede é sua."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Convés técnico",

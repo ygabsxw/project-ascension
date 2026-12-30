@@ -1,0 +1,61 @@
+{
+  "id": "p19_university_housing",
+  "title": "Moradia estudantil",
+  "kind": "piece",
+  "category": "educacao",
+  "function": "Quartos em edifício ondulado, com sala comum",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [],
+  "decoration": [
+    "simplylight:illuminant_panel",
+    "mcwfurnitures:birch_wardrobe",
+    "another_furniture:white_lamp",
+    "handcrafted:birch_nightstand",
+    "immersiveengineering:sheetmetal_steel",
+    "mcwdoors:metal_windowed_door",
+    "handcrafted:birch_fancy_bed",
+    "mcwfurnitures:birch_drawer",
+    "beautify:birch_picture_frame",
+    "mcwfurnitures:birch_modern_desk",
+    "mcwlights:classic_street_lamp",
+    "cluttered:book_open",
+    "refurbished_furniture:birch_chair",
+    "another_furniture:orange_sofa"
+  ],
+  "recoverable": [],
+  "recovery": "Computadores, telas e bancadas do Create saem com picareta ou chave. Livros das estantes de bloco voltam como livros.",
+  "manual": [
+    "Duas escadas, nas pontas do corredor. A porta de cada quarto fica no lado do corredor; as sacadas dão para o sul."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Sala comum, cozinha e quartos",
+      4,
+      8,
+      6
+    ],
+    [
+      "Primeiro andar",
+      9,
+      13,
+      10
+    ],
+    [
+      "Segundo andar",
+      14,
+      18,
+      15
+    ],
+    [
+      "Terraço",
+      19,
+      26,
+      20
+    ]
+  ]
+}

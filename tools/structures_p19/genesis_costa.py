@@ -22,7 +22,7 @@ LOOT = {
                  "O pavilhão de sapê guarda os ninhos de areia e duas incubadoras."],
          recovery="Leve incubadoras, processador de ovos, arquivo de frascos, bomba, tanques e capacitor. As máquinas biológicas não usam energia.",
          floors=[("Laguna e térreo", 10, 14, 13), ("Incubação e controle", 15, 19, 18)],
-         placement=place("coast", G, 64, 3, 40), loot=LOOT)
+         placement=place("coast", G, 64, 3, 40), loot=LOOT, validation="visual")
 def coast():
     """Prédio branco de cantos curvos com faixas de vidro, voltado para uma laguna circular murada."""
     rng, g = random.Random(1910), G
@@ -119,7 +119,7 @@ def lagoon(c, cx, cz, r, g, y, rng):
             k.put(c, x, y, z, AIR if x == cx or z == cz + r else RAIL)
     k.put(c, cx, y, cz + r - 4, AIR)
     k.put(c, cx, y, cz + r + 1, AIR)
-    eqf(c, cx + 1, y, cz + r + 1, JR + "feeder", "north")
+    eqf(c, cx + 4, y, cz + r + 3, JR + "feeder", "north")
     # Comporta de aço ao norte com pórtico de içamento
     for x in range(cx - 7, cx - 3):
         z = cz - round(math.sqrt((r + 1) ** 2 - (x - cx) ** 2))
@@ -163,7 +163,16 @@ def building(c, f, cells, edge, y, rng):
         if i % 4 == 0:
             k.fill(c, x, y - 1, z, x, y + 9, z, POST)
     for x, z in ((x, z) for x in range(30, 66) for z in range(8, 40) if roundrect(47, 23, 13, 11, 7)(x, z)):
-        k.put(c, x, y + 10, z, flat("minecraft:smooth_quartz_slab"))
+        a, b_ = abs(x - 47), abs(z - 23)
+        if b_ < 10 and 7 < b_ and a < 9 and z < 23:  # cobertura verde ao norte
+            k.put(c, x, y + 10, z, "minecraft:moss_block" if noise(6, x, z, 3) < .6 else "minecraft:grass_block")
+            if noise(9, x, z, 1.3) > .55:
+                k.put(c, x, y + 11, z, "minecraft:fern")
+        elif b_ < 10 and 7 < b_ and a < 9 and x % 4:  # placas ao sul
+            k.put(c, x, y + 10, z, S("minecraft:daylight_detector", inverted=False, power=0))
+        else:
+            rib = x % 4 == 3 if b_ > 6 else z % 4 == 3 and a > 8
+            k.put(c, x, y + 10, z, flat(PLANK_SLAB if rib else "minecraft:smooth_quartz_slab"))
     lant = roundrect(47, 23, 7, 5, 3)
     lc, le, _ = outline(c, lant)
     for x, z in lc:
@@ -280,8 +289,21 @@ def interior(c, y, rng):
     for x, z in ((40, 23), (45, 18), (51, 27), (57, 27), (57, 20)):
         hang(c, x, y + 3, z, CEIL, chain=False)
         hang(c, x, u + 3, z, CEIL, chain=False)
-    for z in (22, 24):
-        k.put(c, 38, u, z, S("another_furniture:brown_sofa", facing="west", type="right" if z == 22 else "left")) if False else None
+    # Ilha de biometria, carrinhos e estar da equipe no andar de cima
+    for z in range(21, 26):
+        k.put(c, 40, u, z, "factory_blocks:metalbox" if z in (21, 25) else QUARTZ)
+    for z, q in ((21, "minecraft:brewing_stand"), (23, S("refurbished_furniture:computer", facing="west", powered=False)), (24, S("cluttered:assorted_glass_jars", facing="west", waterlogged=False))):
+        k.put(c, 40, u + 1, z, q)
+    k.put(c, 39, u, 23, S("refurbished_furniture:birch_chair", facing="east", tucked=False))
+    for x in (39, 40, 41):
+        k.put(c, x, u, 15, "minecraft:bookshelf" if x != 40 else "minecraft:chiseled_bookshelf")
+    k.put(c, 40, u + 1, 15, "minecraft:potted_fern")
+    for x in range(48, 52):
+        for z in range(16, 19):
+            k.put(c, x, u, z, "minecraft:cyan_carpet" if x in (48, 51) or z in (16, 18) else "minecraft:white_carpet", keep=True)
+    k.put(c, 53, u, 16, S("refurbished_furniture:birch_chair", facing="west", tucked=False), keep=True)
+    k.put(c, 53, u, 18, S("refurbished_furniture:birch_chair", facing="west", tucked=False), keep=True)
+    k.put(c, 53, u, 17, QUARTZ, keep=True)
     for z in (21, 25):
         k.put(c, 36, y, z, "minecraft:potted_fern")
 

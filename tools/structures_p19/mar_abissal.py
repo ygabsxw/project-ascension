@@ -3,6 +3,7 @@ from structures_p19.mar_comum import *
 
 PRIS, SLATE, TILE = "minecraft:dark_prismarine", "minecraft:polished_deepslate", "minecraft:deepslate_tiles"
 CLAY, GLASS = "minecraft:cyan_terracotta", "minecraft:cyan_stained_glass"
+PIPE = "factory_blocks:large_pipes"
 LAB = "p19_sea_abyssal_lab"
 G, F = 4, 9            # leito e convés seco
 CEIL = S("minecraft:sea_lantern")
@@ -63,7 +64,7 @@ def life(c, seed, density=.35):
 
 def close(c, seed, slug, spots=(), mix=("minecraft:gravel", "minecraft:sand", "minecraft:clay", "minecraft:gravel"), r=6):
     apron(c, G, seed, r, 2, mix, "minecraft:stone", spots=spots)
-    k.weather(c, random.Random(seed), .22, vegetation=False, roof_holes=False, glass_loss=0, debris=False, lights_off=0, cobwebs=False)
+    k.weather(c, random.Random(seed), .12, vegetation=False, roof_holes=False, glass_loss=0, debris=False, lights_off=0, cobwebs=False)
     k.finish(c)
     life(c, seed)
     soak(c)
@@ -77,7 +78,7 @@ def close(c, seed, slug, spots=(), mix=("minecraft:gravel", "minecraft:sand", "m
          floors=[("Salão do poço", 9, 14, 12), ("Mezanino de controle", 15, 24, 18)], loot=LOOT,
          pools={}, manual=[DRY, "Os quatro túneis têm porta estanque dupla. Fechar as duas antes de abrir uma vigia.",
                            "Compressor, difusores e bombas estão parados. Ligar com energia do jogador, nunca antes de testar a vedação."],
-         recovery=REC)
+         recovery=REC, validation="visual")
 def core():
     c = canvas(37, 32, 37)
     m = 18
@@ -211,7 +212,7 @@ def tube_pred(cx, cy, r, z1, z2, cap=True):
 
 @piece(LAB + "_research", title="Laboratório abissal · pesquisa", category="pesquisa", function="Triagem, bancada molhada e observação",
        era=6, organization="Abyssal Research", biomes=TRENCH + DEEP, pool=[(LAB + "_research", 1)],
-       floors=[("Bancadas", 9, 14, 12), ("Arquivo e sala seca", 15, 20, 17)], manual=[DRY], recovery=REC)
+       floors=[("Bancadas", 9, 14, 12), ("Arquivo e sala seca", 15, 20, 17)], manual=[DRY], recovery=REC, validation="visual")
 def research():
     c = canvas(31, 26, 42)
     m, cy = 15, F + 4
@@ -257,7 +258,7 @@ def research():
     for z in range(14, 20):
         k.put(c, m + 5, y, z, "minecraft:smooth_quartz")
     for z, bk in ((14, "jurassicreborn:fossil_cleaner"), (16, "mekanism:chemical_dissolution_chamber"), (18, "mekanism:chemical_crystallizer")):
-        eq(c, m + 5, y, z, bk, **({"facing": "west"} if "facing" in (states()[bk] or {}) else {}))
+        eqf(c, m + 5, y, z, bk, "west")
     for z in (15, 17, 19):
         k.put(c, m + 5, y + 1, z, rng.choice(["supplementaries:jar", "minecraft:brewing_stand"]))
     for z in range(15, 19):
@@ -285,6 +286,20 @@ def research():
     for x, z in ((m - 6, 15), (m - 5, 15), (m - 6, 16), (m - 5, 16), (m - 6, 14), (m - 5, 14)):
         k.clear(c, x, y, z, x, y + 1, z)
     k.clear(c, m + 5, y, 22, m + 6, y + 1, 23)
+    # Tanques de espécimes vivos, com bancada de alimentação entre os dois.
+    for x in (m - 3, m + 3):
+        for a in (-1, 0, 1):
+            for e in (-1, 0, 1):
+                k.put(c, x + a, y, 26 + e, SLATE)
+                for v in (1, 2):
+                    k.put(c, x + a, y + v, 26 + e, WATER if not (a or e) else GLASS if a * e == 0 else STEEL)
+                k.put(c, x + a, y + 3, 26 + e, k.slab("minecraft:dark_prismarine_slab"))
+        k.put(c, x, y, 26, "minecraft:sand")
+        k.put(c, x, y + 1, 26, S("hybrid_aquatic:tube_sponge", waterlogged=True) if x < m else S("hybrid_aquatic:glass_sponge", waterlogged=True))
+    k.put(c, m + 3, y, 29, "minecraft:smooth_quartz")
+    k.put(c, m + 4, y, 29, "minecraft:smooth_quartz")
+    k.put(c, m + 4, y + 1, 29, S("cluttered:assorted_glass_jars", facing="south", waterlogged=False))
+    k.put(c, m - 4, y, 29, S("minecraft:barrel", facing="up", open=False))
     # Observation: curved bench, chart table, sonar on a tripod, aquarium of the wall.
     for a in range(-2, 3):
         k.put(c, m + a, y, 36, k.stair("minecraft:dark_prismarine_stairs", "south"))
@@ -312,7 +327,7 @@ def research():
         k.put(c, x, u + 1, 8, S("refurbished_furniture:computer", facing="south", powered=False))
         k.put(c, x, u, 9, S("refurbished_furniture:dark_oak_chair", facing="north", tucked=False))
     chest(c, m - 4, u, 14, LAB + "_store", "east")
-    k.put(c, m - 4, u, 16, S("cluttered:card_index", facing="east", part="1", waterlogged=False))
+    k.put(c, m - 4, u, 16, S("mcwfurnitures:dark_oak_drawer", facing="east", connection="single"))
     for z in (10, 16):
         k.put(c, m, F + 6, z, CEIL)
     for z in (9, 16, 25):
@@ -323,7 +338,7 @@ def research():
 
 @piece(LAB + "_dorm", title="Laboratório abissal · alojamento", category="habitação", function="Refeitório, cabines e sala de descanso",
        era=6, organization="Abyssal Research", biomes=TRENCH + DEEP, pool=[(LAB + "_dorm", 1)],
-       floors=[("Refeitório", 9, 13, 12), ("Cabines", 14, 18, 16), ("Descanso", 19, 27, 21)], manual=[DRY], recovery=REC)
+       floors=[("Refeitório", 9, 13, 12), ("Cabines", 14, 18, 16), ("Descanso", 19, 27, 21)], manual=[DRY], recovery=REC, validation="visual")
 def dorm():
     c = canvas(25, 34, 29)
     m, n = 12, 16
@@ -429,7 +444,7 @@ def dorm():
 
 @piece(LAB + "_power", title="Laboratório abissal · energia e ar", category="energia", function="Baterias, eletrólise e bombas de pressão",
        era=6, organization="Abyssal Research", biomes=TRENCH + DEEP, pool=[(LAB + "_power", 1)],
-       floors=[("Convés técnico", 9, 14, 12)], manual=[DRY, "Os cubos de energia estão vazios. A ligação à rede é sua."], recovery=REC)
+       floors=[("Convés técnico", 9, 14, 12)], manual=[DRY, "Os cubos de energia estão vazios. A ligação à rede é sua."], recovery=REC, validation="visual")
 def power():
     c = canvas(37, 24, 33)
     rng = random.Random(613)
@@ -494,6 +509,23 @@ def power():
     eq(c, 29, y, 23, "create_submarine:electrolyzer", facing="south")
     chest(c, 5, y, 16, LAB + "_store", "east")
     chest(c, 31, y, 26, LAB, "west")
+    # Eixo central: turbocompressor no primeiro tubo e coluna de secagem no segundo.
+    for x in range(14, 23):
+        for z in (15, 16, 17):
+            if x in (14, 22) and z != 16:
+                continue
+            k.put(c, x, y, z, "create:industrial_iron_block" if x % 3 else STEEL)
+            if 15 <= x <= 21:
+                k.put(c, x, y + 1, z, "factory_blocks:gears" if x == 18 else "factory_blocks:large_plating" if z != 16 else PIPE)
+        if 15 <= x <= 21:
+            k.put(c, x, y + 2, 16, PIPE if x != 18 else YELLOW)
+    k.fill(c, 18, y + 3, 16, 18, y + 4, 16, PIPE)
+    for x in (16, 20):
+        for v in range(4):
+            for a, e in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+                k.put(c, x + a, y + v, 26 + e, "minecraft:oxidized_cut_copper" if v in (0, 3) else IRON if a or e else PIPE)
+        k.put(c, x, y + 4, 26, PIPE)
+    k.fill(c, 17, y + 1, 26, 19, y + 1, 26, PIPE)
     # Antechamber: breaker wall, tools and a bench left in order.
     for z in (8, 9, 10):
         k.put(c, m - 4, y, z, "factory_blocks:metalbox")
@@ -543,7 +575,7 @@ def minisub(c, x, y, z):
 
 @piece(LAB + "_dock", title="Laboratório abissal · doca", category="transporte", function="Poço de lançamento de submersível e oficina",
        era=6, organization="Abyssal Research", biomes=TRENCH + DEEP, pool=[(LAB + "_dock", 1)],
-       floors=[("Doca", 9, 18, 13)], manual=[DRY, "O submersível é cenário de blocos. Para navegar, montar outro com as peças do Create e Deep Seas."], recovery=REC)
+       floors=[("Doca", 9, 18, 13)], manual=[DRY, "O submersível é cenário de blocos. Para navegar, montar outro com as peças do Create e Deep Seas."], recovery=REC, validation="visual")
 def dock():
     c = canvas(37, 27, 45)
     m = 18

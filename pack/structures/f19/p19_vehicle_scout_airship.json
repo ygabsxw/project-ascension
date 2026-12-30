@@ -31,6 +31,7 @@
     "regions_unexplored:red_painted_slab",
     "regions_unexplored:red_painted_planks",
     "create:brass_casing",
+    "create:andesite_ladder",
     "create:andesite_casing",
     "bellsandwhistles:headlight",
     "create:red_seat"
@@ -40,7 +41,7 @@
   "manual": [
     "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 19×27×50. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
     "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. O balão precisa ficar oco e fechado, com abertura só sobre cada queimador. Reparar qualquer envelope que falte antes de aquecer.",
-    "Massa/equilíbrio · Estimativa vazia de 884 unidades de massa pelas classes do Sable, com centro perto de x 9.5, y 14.0, z 24.9, sem os marcadores e as peças manuais. Balão grande sobre gôndola leve. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. A gôndola pende no meio do balão. Baús perto do centro.",
+    "Massa/equilíbrio · Estimativa vazia de 886 unidades de massa pelas classes do Sable, com centro perto de x 9.5, y 14.0, z 24.9, sem os marcadores e as peças manuais. Balão grande sobre gôndola leve. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. A gôndola pende no meio do balão. Baús perto do centro.",
     "Propulsão · Dois propeller_bearing laterais voltados para trás, com quatro pás de vela e um portable_engine cada.",
     "Controle · Os dois adjustable_burner recebem redstone e definem a altitude pelo ar quente. O giro vem da diferença entre os motores. throttle_lever regula os dois.",
     "Combustível/energia · Queimadores apagados e sem combustível. Consultar no Ponder do Aeronautics o combustível aceito e levar o dobro da ida.",

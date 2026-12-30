@@ -50,7 +50,7 @@
     "O plantão tem duas camas para marcar o ponto de reaparecimento."
   ],
   "compatibility": "Core · impressão e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Atendimento",

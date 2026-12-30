@@ -1,0 +1,62 @@
+{
+  "id": "p19_university_labs",
+  "title": "Laboratórios do campus",
+  "kind": "piece",
+  "category": "educacao",
+  "function": "Três torres de laboratório em torno de uma escada, com estufa",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:slab_concrete",
+    "simplylight:illuminant_panel",
+    "refurbished_furniture:birch_chair",
+    "mcwfurnitures:birch_table",
+    "factory_blocks:cables",
+    "factory_blocks:megacell",
+    "factory_blocks:rust_plates",
+    "factory_blocks:circuit",
+    "mcwfurnitures:birch_bookshelf",
+    "factory_blocks:fan",
+    "mcwfurnitures:birch_modern_desk",
+    "handcrafted:kitchen_hood",
+    "refurbished_furniture:computer"
+  ],
+  "recoverable": [],
+  "recovery": "Computadores, telas e bancadas do Create saem com picareta ou chave. Livros das estantes de bloco voltam como livros.",
+  "manual": [
+    "As torres de tijolo levam dutos e reservatórios; as salas ficam livres de coluna.",
+    "A estufa ao sul abre pelo lado do caminho."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Térreo",
+      4,
+      9,
+      6
+    ],
+    [
+      "Primeiro andar",
+      10,
+      15,
+      11
+    ],
+    [
+      "Segundo andar",
+      16,
+      21,
+      17
+    ],
+    [
+      "Cobertura",
+      22,
+      33,
+      24
+    ]
+  ]
+}

@@ -35,8 +35,8 @@
     "immersiveengineering:sheetmetal_colored_white",
     "createdeco:industrial_iron_catwalk_railing",
     "immersiveengineering:sheetmetal_iron",
-    "immersiveengineering:steel_scaffolding_standard",
     "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
     "factory_blocks:grate",
     "create:industrial_iron_block",
     "factory_blocks:rust_plates",
@@ -69,7 +69,7 @@
     "O casco abaixo da linha d'água é estanque."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Praça de máquinas e porões",

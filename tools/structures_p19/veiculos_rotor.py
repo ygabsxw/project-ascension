@@ -51,7 +51,7 @@ def utility_helicopter():
     v.swap(0, 4, 4, 2, 6, 7, GLASS), skin(v, tube(w, top, bot, 2.8), 3, 4, 7, 4, 8, GLASS), v.swap(2, 5, 8, 2, 5, 11, GLASS)
     v.fill(0, 6, 8, 1, 6, 12, red), v.put(2, 5, 8, red), v.put(2, 4, 7, red), v.put(2, 6, 7, red)
     v.fill(0, 3, 13, 1, 5, 13, wht)
-    v.door(2, 3, 8, "createdeco:zinc_door", "east", sym=True), v.door(2, 3, 10, "createdeco:zinc_door", "east", sym=True), v.put(2, 5, 10, GLASS), v.put(2, 5, 9, red)
+    v.door(2, 3, 8, "createdeco:zinc_door", "east", sym=True), v.door(2, 3, 10, "createdeco:zinc_door", "east", sym=True), v.put(2, 5, 10, GLASS), v.put(2, 5, 9, red), v.mount(2, 3, 8, True)
     # casa do rotor com motores e escapes
     v.body([(8, 7), (9, 8), (9.6, 8.5), (13, 8.5), (15, 7.5), (16.5, 6.5), (16.5, 6)], 1.5, red, hollow=False)
     v.put(1, 7, 8, dark.st("south")), v.put(0, 7, 8, "create:andesite_bars")
@@ -89,7 +89,7 @@ def utility_helicopter():
     return v
 
 
-@vehicle("p19_vehicle_heavy_helicopter", title="Helicóptero pesado", category="aviação", era=7, organization="Ascension Industries",
+@vehicle("p19_vehicle_heavy_helicopter", validation="visual", title="Helicóptero pesado", category="aviação", era=7, organization="Ascension Industries",
          function="Içamento de módulos e tropa com dois rotores em tandem e rampa traseira")
 def heavy_helicopter():
     v, oli, dark, yel = V(14, 22, 50), painted("green"), painted("black"), painted("yellow")
@@ -177,7 +177,7 @@ def vtol_transport():
     v.fill(0, 3, 12, 2, 6, 12, wht), v.fill(0, 7, 11, 2, 7, 12, wht), v.door(0, 3, 12, "createdeco:zinc_door", "north")
     for z in (15, 18, 21, 24):
         v.swap(3, 5, z, 4, 5, z + 1, "minecraft:light_blue_stained_glass")
-    v.fill(3, 3, 14, 3, 5, 14, AIR, False), v.fill(4, 3, 14, 4, 5, 14, AIR, False), v.door(3, 3, 14, "createdeco:zinc_door", "east"), v.put(3, 5, 14, wht, False)
+    v.fill(3, 3, 14, 3, 5, 14, AIR, False), v.fill(4, 3, 14, 4, 5, 14, AIR, False), v.door(3, 3, 14, "createdeco:zinc_door", "east"), v.put(3, 5, 14, wht, False), v.mount(3, 3, 14)
     # canards e asa principal com quatro nacelas basculadas para cima
     for x in range(3, 13):
         chord = 4 if x < 11 else 3
@@ -266,6 +266,9 @@ def scout_airship():
     for z in range(27, 35):
         v.put(2, 5, z, dark), v.put(2, 6, z, "minecraft:dark_oak_fence") if v.get(2, 5, z) != AIR else None
     v.fill(0, 5, 35, 1, 5, 35, dark), v.fill(0, 6, 35, 1, 6, 35, "minecraft:dark_oak_fence")
+    # embarque: escada de mão a leste e portão na amurada
+    v.fill(2, 3, 32, 2, 4, 32, dark, False), v.fill(3, 3, 32, 3, 5, 32, st("create:andesite_ladder", facing="east"), False)
+    v.put(2, 6, 32, st("minecraft:dark_oak_fence_gate", facing="east", in_wall=False, open=False, powered=False), False)
     # cabos de sustentação até a barriga do balão
     for z in (18, 22, 26, 30, 34):
         y = 9 if z < 27 else 7

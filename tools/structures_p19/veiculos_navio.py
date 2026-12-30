@@ -41,7 +41,7 @@ def bed(v, x, y, z, color, facing="south"):
     v.put(x, y, z + dz, k.S(f"minecraft:{color}_bed", facing=facing, part="head", occupied=False), False)
 
 
-@vehicle("p19_vehicle_container_ship", title="Porta-contêineres", category="embarcação", era=6, organization="Ascension Industries",
+@vehicle("p19_vehicle_container_ship", validation="visual", title="Porta-contêineres", category="embarcação", era=6, organization="Ascension Industries",
          function="Frete marítimo entre portos com porão, contêineres e passadiço alto")
 def container_ship():
     v = V(11, 36, 76)
@@ -80,12 +80,12 @@ def container_ship():
         v.door(0, 2, z, "createdeco:industrial_iron_door", "north")
     for z in (17, 19, 22, 27, 29, 31, 36, 38, 40):
         v.fill(3, 2, z, 4, 3 + z % 2, z + 1 if z % 3 else z, "minecraft:barrel" if z % 4 else "create:cardboard_block", keep=True)
-    v.eq(0, 2, 33, "create:portable_storage_interface", facing="north")
+    v.eq(2, 2, 33, "create:portable_storage_interface", facing="north")
     for z in (20, 30, 39, 47):
         v.put(0, D - 2, z, k.lantern(True))
     # superestrutura de quatro andares na popa
     z1, z2 = 47, 57
-    v.fill(0, D, z1 - 1, 6, D, z2 + 1, dark, keep=True)
+    v.fill(0, D, z1 - 1, 5, D, z2, dark, keep=True)
     deckhouse(v, 5, z1, z2, D, wht, dark, over=1), deckhouse(v, 5, z1, z2 - 1, D + 4, wht, dark, over=0), deckhouse(v, 4, z1, z2 - 3, D + 8, wht, dark)
     b1 = D + 12                                                   # passadiço de borda a borda
     v.fill(0, b1 - 1, z1 - 1, 7, b1 - 1, z1 + 5, dark), v.fill(0, b1, z1, 4, b1 + 2, z1 + 5, wht), v.clear(0, b1, z1 + 1, 3, b1 + 2, z1 + 4)
@@ -101,7 +101,7 @@ def container_ship():
         v.put(-3, y0 + 3, z, st(LADDER, facing="north"), False)
     v.fill(-3, b1 - 1, z1 + 5, -3, b1 - 1, z1 + 5, dark, False)
     v.fill(-3, D + 11, z1 + 4, -3, D + 11, z1 + 4, dark, False)
-    v.put(-3, b1, z1 + 6, wht, False), v.put(-3, b1 - 1, z1 + 6, k.trapdoor("minecraft:iron_trapdoor", "north", "top"), False)
+    v.put(-3, b1, z1 + 6, wht, False), v.put(-3, b1 - 1, z1 + 6, k.trapdoor("minecraft:dark_oak_trapdoor", "north", "top"), False)
     v.door(-3, b1, z1 + 5, "createdeco:zinc_door", "south"), v.put(-3, b1, z1 + 6, AIR, False), v.fill(-3, b1, z1 + 7, -3, b1, z1 + 7, BARS, False)
     # portas externas, chaminé, radar
     v.door(0, D, z2, "createdeco:industrial_iron_door", "south"), v.door(5, D, z1 + 5, "createdeco:industrial_iron_door", "east", sym=True)
@@ -155,7 +155,7 @@ def container_ship():
     return v
 
 
-@vehicle("p19_vehicle_research_ship", title="Navio de pesquisa oceânica", category="embarcação", era=6, organization="Abyssal Research",
+@vehicle("p19_vehicle_research_ship", validation="visual", title="Navio de pesquisa oceânica", category="embarcação", era=6, organization="Abyssal Research",
          function="Expedição com laboratório, pórtico para submersível e heliponto na proa")
 def research_ship():
     v = V(10, 32, 60)

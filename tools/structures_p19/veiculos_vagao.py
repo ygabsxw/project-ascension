@@ -190,11 +190,11 @@ def hopper_wagon():
     return v
 
 
-@vehicle("p19_vehicle_metro_unit", title="Unidade de metrô", category="ferrovia", era=6, organization="Aether Institute",
+@vehicle("p19_vehicle_metro_unit", validation="visual", title="Unidade de metrô", category="ferrovia", era=6, organization="Aether Institute",
          function="Transporte urbano com seis portas, salão de pé e cabine nas duas pontas")
 def metro_unit():
     v = base(2, 27, (6, 23), bogey="create:small_bogey")
-    case, dark, cya, wht = "bellsandwhistles:metro_casing", painted("black"), painted("cyan"), painted("white")
+    case, dark, cya, wht = painted("light_gray"), painted("black"), painted("cyan"), painted("white")
     v.fill(2, 2, 3, 2, 2, 26, dark), v.fill(0, 3, 2, 1, 3, 27, "minecraft:smooth_quartz"), v.fill(2, 3, 2, 2, 3, 27, case)
     # caixa com testeira arredondada e inclinada
     def shell(X, Y, Z):
@@ -218,7 +218,7 @@ def metro_unit():
     for z in doors:
         for dz, h in ((0, "left"), (1, "right")):
             v.fill(2, 4, z + dz, 2, 5, z + dz, AIR)
-            v.door(2, 4, z + dz, "bellsandwhistles:sliding_metro_door", "east", h, sym=True), v.put(2, 6, z + dz, cya)
+            v.door(2, 4, z + dz, "railways:white_sliding_locometal_door", "east", h, sym=True), v.put(2, 6, z + dz, cya)
     for z in (10, 11, 12, 13, 16, 17, 18, 19):
         v.put(2, 5, z, GLASS), v.put(2, 6, z, GLASS)
     for z in (7, 22):
@@ -240,7 +240,7 @@ def metro_unit():
     rail_text(v, "um small_bogey em cada marcador",
               "Unidade do Create com posto nas duas pontas. Duas unidades acopladas formam composição.",
               extra="Portas alinhadas a plataformas com piso em y=4, um bloco e meio acima do estrado.",
-              control="create:controls nas duas cabines. Schedule recomendado, com porta automática pelas sliding_metro_door.",
+              control="create:controls nas duas cabines. Schedule recomendado, com porta automática pelas portas deslizantes do Steam and Rails.",
               fuel="A tração do Create não gasta FE. Terceiro trilho e coletor são só cenário.",
               brake="Portas abertas em curva deixam vão com a plataforma.")
     return v

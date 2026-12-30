@@ -18,19 +18,19 @@
     "create:mechanical_pump"
   ],
   "decoration": [
-    "hybrid_aquatic:zigzag_coral_wall_fan",
-    "upgrade_aquatic:rock_coral_wall_fan",
-    "mcwdoors:jungle_glass_door",
-    "upgrade_aquatic:moss_coral_wall_fan",
     "upgrade_aquatic:star_coral_wall_fan",
-    "hybrid_aquatic:rose_coral_wall_fan",
-    "hybrid_aquatic:sun_coral_wall_fan",
+    "hybrid_aquatic:lophelia_coral_wall_fan",
+    "hybrid_aquatic:zigzag_coral_wall_fan",
+    "mcwdoors:jungle_glass_door",
     "refurbished_furniture:jungle_kitchen_drawer",
     "supplementaries:jar",
-    "upgrade_aquatic:pillow_coral_wall_fan",
     "upgrade_aquatic:acan_coral_wall_fan",
-    "upgrade_aquatic:chrome_coral_wall_fan",
+    "mcwfurnitures:jungle_wardrobe",
+    "cluttered:assorted_glass_jars",
+    "hybrid_aquatic:rose_coral_wall_fan",
+    "refurbished_furniture:jungle_chair",
     "upgrade_aquatic:petal_coral_wall_fan",
+    "upgrade_aquatic:rock_coral_wall_fan",
     "upgrade_aquatic:silk_coral_wall_fan"
   ],
   "recoverable": [

@@ -94,7 +94,7 @@ def suite(c, x, z, y, rng, color):
                  "Suba a torre de escada em caracol para ver o bebedouro, as suítes de lona e a pista."],
          recovery="Leve o comedouro automático, as câmeras, o computador do guarda, o tanque e o gerador da garagem.",
          floors=[("Térreo", 5, 9, 8), ("Galeria e quartos", 10, 14, 13), ("Mirante da torre", 19, 24, 22)],
-         placement=place("land", 3, 56, 1, 46), loot=LOOT)
+         placement=place("land", 3, 56, 1, 46), loot=LOOT, validation="visual")
 def lodge(slug="p19_genesis_safari_lodge"):
     """Casa grande de adobe e sapê, rotunda de jantar, suítes de lona, torre e garagem em volta de um bebedouro."""
     rng, g = random.Random(1901), 3
@@ -187,7 +187,7 @@ def lodge(slug="p19_genesis_safari_lodge"):
         k.put(c, x, y, 9, S("minecraft:jungle_fence"), keep=True)
     # Varanda sul: água rasa de sapê, mesas e espreguiçadeiras
     for z in range(28, 35):
-        v, kind = 12 - (z - 28 + 1) // 2, "top" if (z - 28) % 2 == 0 else "bottom"
+        v, kind = 12 - (z - 28) // 2, "top" if (z - 28) % 2 == 0 else "bottom"
         for x in range(4, 43):
             if not (22 <= x <= 24 and z == 28):
                 k.put(c, x, v, z, flat(THATCH_CAP, kind))
@@ -248,7 +248,7 @@ def lodge(slug="p19_genesis_safari_lodge"):
     tower(c, 45, 56, g, rng)
     garage(c, g, rng, slug)
     # Comedouro e câmeras à beira da água
-    eqf(c, 47, g + 1, 44, JR + "feeder", "west")
+    eqf(c, 50, g + 1, 41, JR + "feeder", "west")
     k.fill(c, 48, g + 1, 44, 48, g + 2, 44, POST)
     eqf(c, 48, g + 3, 44, JR + "white_security_camera", "west")
     for x, z, r in ((26, 52, 2), (24, 54, 1), (60, 26, 2), (49, 37, 1), (5, 24, 2), (31, 56, 2)):

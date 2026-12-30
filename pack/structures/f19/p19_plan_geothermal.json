@@ -11,7 +11,7 @@
   "equipment": [
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "createaddition:accumulator",
+    "createaddition:modular_accumulator",
     "energymeter:monitor",
     "factory_blocks:fan",
     "mekanism:advanced_energy_cube",
@@ -47,7 +47,7 @@
     "Segurança · Lava exposta durante a troca dos marcadores. Usar resistência ao fogo e fechar o piso em seguida. Manter madeira longe do canal.",
     "Manutenção · Corredor dos dois lados do canal, escada para o condensador e barril de peças junto à porta.",
     "Limitações · Produção pequena para o tamanho da obra. A eficiência do magma sob o Powah e o calor passivo do Mekanism dependem da configuração do servidor. Tubos de aço são cenário.",
-    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×1, createaddition:accumulator ×1, energymeter:monitor ×1, factory_blocks:fan ×5, mekanism:advanced_energy_cube ×2, mekanismgenerators:heat_generator ×8, powah:thermo_generator_hardened ×8, tfmg:steel_fluid_valve ×3. Tudo vazio e desligado.",
+    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×1, createaddition:modular_accumulator ×1, energymeter:monitor ×1, factory_blocks:fan ×5, mekanism:advanced_energy_cube ×2, mekanismgenerators:heat_generator ×8, powah:thermo_generator_hardened ×8, tfmg:steel_fluid_valve ×3. Tudo vazio e desligado.",
     "Peça manual · 44,0,29 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
     "Peça manual · 44,0,33 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
     "Peça manual · 48,0,29 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",

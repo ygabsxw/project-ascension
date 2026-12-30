@@ -211,7 +211,7 @@ def pickup():
     return v
 
 
-@vehicle("p19_vehicle_dump_truck", title="Caminhão fora de estrada", function="Transporte de minério entre a cava e o britador", era=6,
+@vehicle("p19_vehicle_dump_truck", validation="visual", title="Caminhão fora de estrada", function="Transporte de minério entre a cava e o britador", era=6,
          organization="Ascension Industries")
 def dump_truck():
     v, yel, dark = V(8, 16, 26), plastic("yellow"), plastic("gray")

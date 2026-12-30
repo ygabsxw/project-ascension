@@ -34,12 +34,12 @@
     "mcwfurnitures:dark_oak_wardrobe",
     "mcwdoors:metal_windowed_door",
     "create:industrial_iron_block",
+    "hybrid_aquatic:glass_sponge",
     "hybrid_aquatic:tube_worm",
     "mcwfurnitures:dark_oak_modern_desk",
     "refurbished_furniture:computer",
-    "hybrid_aquatic:glass_sponge",
-    "mcwdoors:metal_reinforced_door",
-    "refurbished_furniture:dark_oak_chair"
+    "cluttered:assorted_glass_jars",
+    "hybrid_aquatic:tube_sponge"
   ],
   "recoverable": [
     "ae2:drive",
@@ -56,7 +56,7 @@
     "O interior fica seco enquanto a casca estiver fechada. Entrada pelo poço do núcleo ou da doca, subindo por baixo."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Bancadas",

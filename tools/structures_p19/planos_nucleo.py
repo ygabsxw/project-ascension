@@ -38,7 +38,7 @@ class P(V):
 
     def __init__(self, hw, sy, sz):
         super().__init__(hw, sy, sz)
-        self.net = {}
+        self.net, self.posts = {}, {}
 
     def put(self, x, y, z, state, sym=False, keep=False):
         super().put(x, y, z, state, sym, keep)
@@ -78,7 +78,7 @@ class P(V):
         for (x, y, z), (block, links, props) in self.net.items():
             p = {d: str(d in links).lower() for d in DIRS if d in known[block]}
             self.put(x, y, z, st(block, **p, **props))
-        self.net = {}
+        self.net, self.posts = {}, {}
 
     # ------------------------------------------------------------ obra civil
     def rail(self, x1, y, z1, x2, z2, block=RAILING):
@@ -116,6 +116,7 @@ class P(V):
                     for dx, dz in ((-1 if x == x1 else 1 if x == x2 else 0, 0), (0, -1 if z == z1 else 1 if z == z2 else 0)):
                         if dx or dz:
                             self.fill(x + dx, y - 1, z + dz, x + dx, y + h - 1, z + dz, f(pil))
+                            self.posts[(x + dx, z + dz)] = (y, y + h - 1)
         r = roof
         for x in range(x1 - 1, x2 + 2):
             for z in (z1 - 1, z2 + 1):
@@ -167,8 +168,18 @@ class P(V):
         self.cx = cx
 
     # ------------------------------------------------------------ fim
+    def free_doors(self):
+        """Tira o pilar que cair bem na frente de uma porta."""
+        for (cx, cy, z), v in [(p, (v[0], dict(v[1] or {}))) for p, v in self.c.blocks.items()]:
+            if v[0].endswith("_door") and v[1].get("half") == "lower":
+                dx, dz = (0, 1) if v[1]["facing"] in ("north", "south") else (1, 0)
+                for s in (-1, 1):
+                    q = (cx - self.cx + s * dx, z + s * dz)
+                    if q in self.posts and self.posts[q][0] <= cy <= self.posts[q][1]:
+                        self.fill(q[0], self.posts[q][0], q[1], q[0], self.posts[q][1], q[1], AIR)
+
     def done(self, slug, meta):
-        self.flush()
+        self.free_doors(), self.flush()
         c = self.c
         for p in [p for p, v in c.blocks.items() if v[0] == AIR]:
             del c.blocks[p]

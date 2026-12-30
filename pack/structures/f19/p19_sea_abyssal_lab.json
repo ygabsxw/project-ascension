@@ -37,9 +37,9 @@
     "mcwfurnitures:dark_oak_wardrobe",
     "factory_blocks:large_pipes",
     "hybrid_aquatic:tube_sponge",
-    "hybrid_aquatic:glass_sponge",
-    "hybrid_aquatic:tube_worm",
-    "another_furniture:gray_sofa"
+    "another_furniture:gray_sofa",
+    "factory_blocks:metalbox",
+    "hybrid_aquatic:glass_sponge"
   ],
   "recoverable": [
     "computercraft:computer_normal",
@@ -58,7 +58,7 @@
     "Compressor, difusores e bombas estão parados. Ligar com energia do jogador, nunca antes de testar a vedação."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Salão do poço",

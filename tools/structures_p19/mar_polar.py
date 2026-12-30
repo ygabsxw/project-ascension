@@ -84,7 +84,7 @@ def tent(c, x, y, z, n):
                             "Sonar e consoles do passadiço saem desligados e sem ligação elétrica.",
                             "O casco abaixo da linha d'água é estanque."],
          recovery="Usar chave do Create nos motores a diesel e hélices, picareta nos tanques. Eletrônica sai com picareta comum.",
-         validation="pendente")
+         validation="visual")
 def icebreaker():
     rng = random.Random(1941)
     c = canvas(51, 37, 92)
@@ -237,7 +237,7 @@ def icebreaker():
         k.put(c, x, 8, 33, "minecraft:smooth_quartz")
         if x % 2:
             k.put(c, x, 9, 33, rng.choice(["minecraft:brewing_stand", "supplementaries:jar", S("refurbished_furniture:computer", facing="north", powered=False)]))
-    eq(c, 27, 8, 29, "jurassicreborn:fossil_cleaner")
+    eqf(c, 27, 8, 29, "jurassicreborn:fossil_cleaner")
     eq(c, 21, 8, 29, "mekanism:basic_fluid_tank")
     chest(c, 23, 8, 28, "p19_sea_icebreaker_tech", "south")
     for x in (21, 27):
@@ -256,6 +256,12 @@ def icebreaker():
                 k.put(c, x + dx, v, z + 1, S("createdeco:blue_shipping_container" if z != 33 else "createdeco:orange_shipping_container", axis=a, large=False))
     for x, z in ((29, 35), (30, 35), (29, 37), (18, 37), (19, 37)):
         k.crate_stack(c, x, 4, z, rng, 2)
+    for x in (25, 26):  # carga peiada no eixo do porão de ré e bobina de cabo
+        for z in (43, 44, 45):
+            k.crate_stack(c, x, 4, z, rng, 2)
+    for v in (4, 5):
+        k.put(c, 25, v, 35, "minecraft:waxed_cut_copper")
+        k.put(c, 26, v, 35, "minecraft:waxed_cut_copper")
     flight(c, 25, 4, 49, "south", 4, "minecraft:polished_andesite_stairs")
     k.fill(c, 24, 4, 53, 26, 6, 53, STEEL)
     k.clear(c, 25, 8, 52, 26, 10, 54)

@@ -59,7 +59,7 @@
     "Peça manual · 24,2,33 · simulated:swivel_bearing · 2 · eixo leste-oeste · dobradiça da rampa, uma por lado · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Porão e cabine",

@@ -89,7 +89,7 @@ def cooling(v, x, z, r0, h, mat, band):
 Fill_media = "minecraft:waxed_copper_grate"
 
 
-@power("p19_plan_nuclear_island", title="Ilha nuclear", era=8, function="Fissão com contenção, turbina a vapor, reator auxiliar, barris de rejeito, comando e resfriamento")
+@power("p19_plan_nuclear_island", validation="visual", title="Ilha nuclear", era=8, function="Fissão com contenção, turbina a vapor, reator auxiliar, barris de rejeito, comando e resfriamento")
 def nuclear_island():
     v = P(42, 40, 76)
     v.fill(-38, 0, 0, 38, 0, 70, LGR), v.fill(-4, 0, 0, 4, 0, 12, GRY), v.fill(-36, 0, 12, 36, 0, 15, GRY), v.fill(1, 0, 15, 4, 0, 68, GRY)
@@ -159,7 +159,7 @@ def nuclear_island():
         v.put(9, 8, z, st("createdeco:industrial_iron_catwalk_railing", east="true", west="false", north="false", south="false"))
     v.put(9, 7, 44, AIR), v.put(9, 8, 44, AIR), v.ladder(9, 1, 7, 44, "north")
     for z in (22, 30, 38):
-        v.fill(12, 11, z, 12, 12, z, LIGHT)
+        v.beam(8, 26, 12, z), v.put(12, 11, z, LIGHT)
         v.put(22, 11, z, LIGHT)
     for x in range(20, 26):
         v.put(x, 1, 43, "minecraft:smooth_quartz" if x % 2 else "minecraft:barrel")

@@ -31,11 +31,11 @@
     "tfmg:industrial_pipe",
     "ad_astra:mars_cobblestone",
     "immersiveengineering:steel_scaffolding_grate_top",
+    "create:fluid_tank",
     "ad_astra:mars_stone_bricks",
     "ad_astra:conglomerate",
     "immersiveengineering:slab_sheetmetal_iron",
-    "ad_astra:small_white_industrial_lamp",
-    "mcwdoors:metal_windowed_door"
+    "ad_astra:small_white_industrial_lamp"
   ],
   "recoverable": [
     "ad_astra:energizer",
