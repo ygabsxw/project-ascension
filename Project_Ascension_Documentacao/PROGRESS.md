@@ -45,7 +45,7 @@ Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (3
 ### Falta testar no cliente
 
 - Multijogador, com duas equipes.
-- Pendurar quadros, por causa da lista quebrada do Jurassic Reborn.
+- Pendurar um quadro. O Jurassic Reborn cita sete quadros que não existem, e o jogo descartava a lista inteira. O pack agora tira esses nomes, e o erro sumiu do servidor.
 - Perfil `visual`.
 
 ## 30/12/2026 — Primeiro teste no jogo: servidor dedicado

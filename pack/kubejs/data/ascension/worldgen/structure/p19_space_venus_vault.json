@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#ascension:has_structure/p19_space_venus_vault",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "start_pool": "ascension:p19_space_venus_vault",
+  "size": 1,
+  "start_height": {
+    "absolute": -15
+  },
+  "terrain_adaptation": "none",
+  "max_distance_from_center": 44,
+  "use_expansion_hack": false,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+}
