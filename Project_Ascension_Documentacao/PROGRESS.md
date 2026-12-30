@@ -1,5 +1,39 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Seis bases espaciais novas e portas na `main`: o que passou e o que falta
+
+**Estado:** aprovado no servidor. **O cliente não foi aberto com esta versão.** Cauê decidiu fechar assim em 30/12, com as pendências registradas aqui.
+
+**O que entrou:** desenho novo das bases da Lua, Vênus, Mercúrio, Glacio, Marte e órbita (13 modelos `*_f19*`), as cinco portas `metal_*` que abrem na mão, a escada do Sítio Zero e a porta do vestiário da siderúrgica. Os `.nbt` antigos continuam no pack, para mundos já criados não perderem peças.
+
+### Passou no servidor
+
+- **Rodada completa (139 checagens, 0 falha):** cópia de um mundo da versão anterior abre sem peça ausente, e as seis bases que estavam pela metade terminaram de gerar. Em mundo novo, os 13 modelos geram em 3,3 a 5,3 s cada, todos os baús viram Lootr, e nos 13 a porta abre com o clique e um baú dá loot.
+- **Sítio Zero:** 63 passos de descida até o baú mais fundo e 63 de volta. **Siderúrgica:** entra e sai do vestiário.
+- **Cargueiro:** 20 cofres do Create, contra 3.109 no primeiro desenho. O tick parado ao lado ficou longe do limite de 50 ms: antigo 8,4 e 10,1 ms, novo 9,3 e 12,8 ms. O ruído não permite dizer se o novo pesa mais.
+- **Entrada das bases, em sobrevivência:** o chão em volta fica 2 blocos abaixo do piso na Lua, em Mercúrio e em Marte. O pulo medido com a gravidade do planeta vence esse degrau: 6,83 blocos na Lua, 3,39 em Mercúrio, 3,37 em Marte e em Glacio. O jogador simulado fez o caminho inteiro em 7 dos 11 modelos de solo.
+- **Baús com caminho a pé:** 24 de 25 nas bases de solo.
+
+### Falta testar
+
+1. **Cliente com esta versão:** aparência das seis bases, animação das portas, FPS ao lado do cargueiro e na Lua, escada do Sítio Zero. O último cliente medido foi o da versão anterior (`bb4c325`).
+2. **Lua, modelos a e c:** o jogador simulado venceu o degrau, mas não terminou o caminho. Parece falha do piloto do teste, que pula também em chão plano. Confirmar no jogo.
+3. **Vênus, entrada a pé:** o jogador simulado não saiu do lugar, porque o caminho calculado começava dentro de uma coluna do bioma. Confirmar no jogo.
+4. Importar o ZIP pelo CurseForge, dois jogadores de verdade (`docs/teste-duas-equipes.md`), outra semente e o perfil visual.
+
+### Problemas conhecidos
+
+- **Vênus:** as colunas (`ad_astra:infernal_spire_block`) e a lava do bioma nascem dentro da base e podem fechar o caminho até um baú. Dá para quebrar as colunas. Varia de um mundo para outro.
+- **`percurso.py`:** supõe chão nivelado com o piso e pulo de 1 bloco, e trata `infernal_spire_block` como passagem porque o nome contém "fern". Não serve para aprovar entrada de base em mundo gerado até ser corrigido.
+- **Decoração do bioma dentro das bases:** lava em Vênus e Mercúrio, neve e gelo em Glacio. Já acontecia nas bases antigas.
+- **Picos de atraso:** até 20,5 s quando o teste gerava terreno e movia jogadores simulados. O limite que derruba o servidor é 60 s.
+
+### Próxima atualização, na branch `entradas-antigas`
+
+Porta e plataforma nas quatro construções da órbita que não tinham entrada, caminho livre até um baú no farol e outro na galeria da cidade, proteção do caminho em Vênus e correção do `percurso.py`. Nada disso está na `main` nem foi testado no jogo.
+
+**Pacote:** o ZIP foi gerado do commit `a914611`. O commit que traz este texto só muda documentação, então o conteúdo do jogo é o mesmo.
+
 ## 30/12/2026 — Portas metálicas que abrem na mão (`portas-abrem`)
 
 **Provado no servidor com jogadores simulados:** 47 de 47 checagens. **Falta ver no cliente real.**
