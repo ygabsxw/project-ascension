@@ -41,11 +41,21 @@ def names(node):
         yield from names(child)
 
 
+def ler(pasta, prefixo=""):
+    """registry, states e items de uma pasta; recusa pasta incompleta e registro de antes do corte."""
+    arquivos = [Path(pasta) / f"{prefixo}{n}.json" for n in ("registry", "states", "items")]
+    faltam = [str(a) for a in arquivos if not a.is_file()]
+    if faltam:
+        sys.exit(f"registro incompleto, faltam {', '.join(faltam)}: use --registro com a pasta kubejs do servidor atual")
+    reg, states, items = map(load, arquivos)
+    if not states or any(b.startswith(CORTADOS) for b in states):
+        sys.exit(f"registro antigo ou vazio ({len(states)} blocos), de antes do corte do Every Compat: use --registro com a pasta kubejs do servidor atual")
+    return reg, states, items
+
+
 def report(words=()):
-    reg = {k: set(v) for k, v in load(OUT / "real/registry.json").items()}
-    states = load(OUT / "real/states.json")
-    if any(b.startswith(CORTADOS) for b in states):
-        sys.exit(f"registro antigo ({len(states)} blocos), de antes do corte do Every Compat: use --registro com a pasta kubejs do servidor atual")
+    reg, states, _ = ler(OUT / "real")
+    reg = {k: set(v) for k, v in reg.items()}
     chosen = lambda p: not words or any(w in p.name for w in words)  # noqa: E731
     bad = defaultdict(set)
     slugs = 0
@@ -85,12 +95,14 @@ def dump(path, obj):
 
 
 def importar(pasta):
-    for name in ("registry", "states", "items"):
-        dump(OUT / f"real/{name}.json", load(Path(pasta) / f"f19_{name}.json"))
+    dados = ler(pasta, "f19_")   # valida antes de trocar o que já existe
+    (OUT / "real").mkdir(parents=True, exist_ok=True)
+    for name, obj in zip(("registry", "states", "items"), dados):
+        dump(OUT / f"real/{name}.json", obj)
 
 
 def adopt():
-    reg, states, items = (load(OUT / f"real/{n}.json") for n in ("registry", "states", "items"))
+    reg, states, items = ler(OUT / "real")
     blocks = load(OUT / "blocks.json")
     gone = [b for b in blocks if b not in states]
     for b in gone:

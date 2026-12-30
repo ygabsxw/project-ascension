@@ -81,12 +81,12 @@ Branch `bases-espaciais`, a partir de bb4c325. Mesmos IDs, conjuntos, salts, esp
 
 Percurso rígido nas 13 bases e nas 74 `p19_` naturais, sem a lista: 314 baús, 111 fechados só por porta de ferro e 10 por outro motivo. Nas 13 bases, nenhum por outro motivo.
 
-Baús sem rota por motivo que não é porta, já presentes na main e **ainda não corrigidos**:
+Dois defeitos da fase 19 corrigidos em seguida (molde gerado por `make.py` e depois `centralizar()` de `tools/f19/spacing.py`, porque `make.py` sozinho apaga o encaixe `ascension:centro`):
 
-| Construção | Baús (peça e posição no molde) | Causa |
+| Construção | Correção | Blocos |
 |---|---|---|
-| `p19_directorate_site_zero` | `site_zero` (21,4,12); `council` (2,3,6) (2,3,14) (2,3,22) (2,3,30) (39,3,4) (49,3,15) (49,3,27); `containment` (26,10,25) | O entulho da metade de trás enche o topo do poço da escada (x 13–14, z 16–17, y ≥ 29). Em `terra_directorate.py`, o laço usa `keep=True`, que também preenche ar. Todo o subsolo fica fechado até o jogador cavar |
-| `p19_city_steel_mill` | (59,7,44) | A escada passa rente à porta do vestiário e deixa 1 bloco de altura livre |
+| `p19_directorate_site_zero` | O entulho fechava o topo da escada. Vão livre em x 13–14, y 29–31, z 13–17; o resto do entulho ficou. 10 de 10 baús com rota | 30 viraram ar |
+| `p19_city_steel_mill` | A escada cobria a porta do vestiário em (65,7,46). A mesma porta passou para (65,7,48), no lugar de um armário. 4 de 4 baús com rota | 6 |
 
 ## Base comum
 

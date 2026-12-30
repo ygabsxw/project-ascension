@@ -126,7 +126,10 @@ def site_zero():
         for z in range(cz - 12, cz + 5):
             t = min(h2 for h2 in (g + 8 - max(0, abs(x - cx) - 8) * 1.5 - max(0, cz - 5 - z) * 1.4 - max(0, z - cz) * .9 + noise(3, x, z, 3) * 1.6,))
             for y in range(g + 1, round(t) + 1):
-                k.put(c, x, y, z, pick(rng, ("minecraft:stone", 3), ("minecraft:andesite", 2), "minecraft:coarse_dirt", "minecraft:tuff"), keep=True)
+                soil = pick(rng, ("minecraft:stone", 3), ("minecraft:andesite", 2), "minecraft:coarse_dirt", "minecraft:tuff")
+                # The last steps and the top landing stay open: this is the only way down to the shelter.
+                if not (cx - 4 <= x <= cx - 3 and cz <= z <= cz + 4 and y <= g + 3):
+                    k.put(c, x, y, z, soil, keep=True)
     # Fins: heavier than needed, they hold the cut in the slope.
     for s in (-1, 1):
         for z in range(cz + 1, 40):
