@@ -432,5 +432,6 @@ ESPACO_SPECS.extend([
          elements=[("orbital_derelict_station",3,lambda: orbital(0)),("orbital_derelict_freighter",2,lambda: orbital(1))]),
     dict(ESPACO_SPECS[1],id="mars_biosphere",title="Biosfera marciana",
          loot_table="ascension:chests/p12_martian_garden",biomes=["ad_astra:martian_wastelands"],salt=120508,spacing=76,separation=34,
-         elements=[("mars_biosphere_a",2,lambda: surface("mars",0)),("mars_biosphere_b",1,lambda: surface("mars",1))])
+         elements=[("mars_biosphere_f19a",2,base("mars_biosphere_f19a")),("mars_biosphere_f19b",1,base("mars_biosphere_f19b"))],
+         legacy=["mars_biosphere_a","mars_biosphere_b"])
 ])

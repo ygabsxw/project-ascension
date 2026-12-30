@@ -4715,9 +4715,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 26455,
+      "blocks_non_air": 44326,
       "biomes": [
         "ad_astra:martian_wastelands"
       ],
@@ -4727,62 +4727,80 @@
       "separation": 34,
       "loot_table": "ascension:chests/p12_martian_garden",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:mars_biosphere_a",
+          "location": "ascension:mars_biosphere_f19a",
           "pool": "ascension:mars_biosphere",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13230,
-          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt"
+          "blocks_non_air": 18144,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19a.nbt"
         },
         {
-          "location": "ascension:mars_biosphere_b",
+          "location": "ascension:mars_biosphere_f19b",
           "pool": "ascension:mars_biosphere",
           "weight": 1,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 13225,
-          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_b.nbt"
+          "blocks_non_air": 26182,
+          "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19b.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt",
+        "pack/kubejs/data/ascension/structure/mars_biosphere_b.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
-        "ad_astra:compressor",
-        "ad_astra:cryo_freezer",
+        "ad_astra:chiseled_mars_stone_bricks",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
         "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
-        "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
+        "ad_astra:mars_cobblestone",
+        "ad_astra:mars_pillar",
+        "ad_astra:mars_sand",
+        "ad_astra:mars_stone",
+        "ad_astra:mars_stone_brick_stairs",
+        "ad_astra:mars_stone_brick_wall",
+        "ad_astra:mars_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:oxygen_sensor",
+        "ad_astra:polished_mars_stone",
+        "ad_astra:radio",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
+        "computercraft:computer_normal",
         "computercraft:monitor_normal",
-        "farmersdelight:carrot_crate",
         "farmersdelight:cooking_pot",
         "farmersdelight:cutting_board",
-        "farmersdelight:oak_cabinet",
-        "farmersdelight:potato_crate",
+        "farmersdelight:skillet",
         "farmersdelight:stove",
-        "farmersdelight:tomato_crate",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:cloche",
+        "immersiveengineering:sheetmetal_aluminum",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
-        "immersiveengineering:wooden_barrel",
-        "mekanism:basic_chemical_tank"
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "mekanism:basic_chemical_tank",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:crusher",
+        "mekanism:electric_pump",
+        "mekanism:electrolytic_separator",
+        "mekanism:enrichment_chamber",
+        "simplylight:illuminant_light_blue_block_on",
+        "simplylight:illuminant_magenta_block_on",
+        "tfmg:industrial_pipe"
       ],
       "license": "CC0-1.0"
     },
