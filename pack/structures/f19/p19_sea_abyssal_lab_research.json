@@ -1,0 +1,74 @@
+{
+  "id": "p19_sea_abyssal_lab_research",
+  "title": "Laboratório abissal · pesquisa",
+  "kind": "piece",
+  "category": "pesquisa",
+  "function": "Triagem, bancada molhada e observação",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "hybrid_aquatic:trench",
+    "hybrid_aquatic:cold_trench",
+    "hybrid_aquatic:lukewarm_trench",
+    "minecraft:deep_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "equipment": [
+    "ae2:drive",
+    "computercraft:computer_advanced",
+    "create_submarine:oxygene_diffuser",
+    "create_submarine:sonar",
+    "jurassicreborn:fossil_cleaner",
+    "mekanism:chemical_crystallizer",
+    "mekanism:chemical_dissolution_chamber",
+    "mekanism:chemical_infuser"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "factory_blocks:rust_plates",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "createdeco:industrial_iron_catwalk_railing",
+    "mcwfurnitures:dark_oak_wardrobe",
+    "mcwdoors:metal_windowed_door",
+    "create:industrial_iron_block",
+    "hybrid_aquatic:tube_worm",
+    "mcwfurnitures:dark_oak_modern_desk",
+    "refurbished_furniture:computer",
+    "hybrid_aquatic:glass_sponge",
+    "mcwdoors:metal_reinforced_door",
+    "refurbished_furniture:dark_oak_chair"
+  ],
+  "recoverable": [
+    "ae2:drive",
+    "computercraft:computer_advanced",
+    "create_submarine:oxygene_diffuser",
+    "create_submarine:sonar",
+    "jurassicreborn:fossil_cleaner",
+    "mekanism:chemical_crystallizer",
+    "mekanism:chemical_dissolution_chamber",
+    "mekanism:chemical_infuser"
+  ],
+  "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
+  "manual": [
+    "O interior fica seco enquanto a casca estiver fechada. Entrada pelo poço do núcleo ou da doca, subindo por baixo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Bancadas",
+      9,
+      14,
+      12
+    ],
+    [
+      "Arquivo e sala seca",
+      15,
+      20,
+      17
+    ]
+  ]
+}

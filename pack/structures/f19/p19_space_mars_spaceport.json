@@ -1,0 +1,73 @@
+{
+  "id": "p19_space_mars_spaceport",
+  "title": "Porto espacial de Marte",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Lançamento, abastecimento e manutenção de foguetes",
+  "organization": "Atlas Aerospace",
+  "era": 8,
+  "dimension": "ad_astra:mars",
+  "biomes": [
+    "ad_astra:martian_wastelands",
+    "ad_astra:martian_canyon_creek"
+  ],
+  "equipment": [
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced",
+    "rocketnautics:hose_anchor"
+  ],
+  "decoration": [
+    "ad_astra:mars_stone",
+    "ad_astra:mars_sand",
+    "ad_astra:mars_stone_bricks",
+    "immersiveengineering:steel_scaffolding_standard",
+    "ad_astra:mars_cobblestone",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_fence",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:sheetmetal_iron",
+    "create:industrial_iron_block",
+    "factory_blocks:hazard",
+    "tfmg:industrial_pipe",
+    "ad_astra:conglomerate",
+    "ad_astra:iron_panel"
+  ],
+  "recoverable": [
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced",
+    "rocketnautics:hose_anchor"
+  ],
+  "recovery": "Âncoras de mangueira, computador e bomba saem com picareta de ferro, vazios.",
+  "manual": [
+    "Quatro peças ligadas por pista: plataforma, combustível a leste, hangar ao sul e terminal a oeste.",
+    "A torre e o braço são estruturais. O foguete partiu; a mesa aceita um ad_astra:launch_pad ou corpo do Cosmonautics montado pelo jogador.",
+    "Defletor de chamas voltado para o norte: não construir nada nessa faixa."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio da plataforma",
+      6,
+      11,
+      8
+    ],
+    [
+      "Mesa de lançamento",
+      12,
+      17,
+      13
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 6,
+    "spacing": 104,
+    "depth": 3,
+    "radius": 108
+  }
+}

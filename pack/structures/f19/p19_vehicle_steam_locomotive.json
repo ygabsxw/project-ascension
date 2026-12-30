@@ -1,0 +1,59 @@
+{
+  "id": "p19_vehicle_steam_locomotive",
+  "title": "Locomotiva a vapor 2-4-0",
+  "kind": "schematic",
+  "category": "ferrovia",
+  "function": "Tração de linha com caldeira, cabine e carvoeira",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:blaze_burner",
+    "create:controls",
+    "create:steam_whistle",
+    "minecraft:bell"
+  ],
+  "decoration": [
+    "regions_unexplored:green_painted_planks",
+    "regions_unexplored:black_painted_planks",
+    "create:railway_casing",
+    "regions_unexplored:red_painted_planks",
+    "regions_unexplored:black_painted_slab",
+    "create:brass_block",
+    "create:track",
+    "regions_unexplored:red_painted_slab",
+    "create:shaft",
+    "regions_unexplored:black_painted_stairs",
+    "railways:black_locometal_rung_ladder",
+    "railways:buffer",
+    "regions_unexplored:gray_painted_slab",
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×12×26. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um truque guia de um eixo em z menor, um truque 0-4-0 grande no meio e um small_bogey atrás, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. As rodas motrizes com biela são acabamento. Se o truque 0-4-0 já mostrar rodas grandes, retirar as de tábua para não atravessar.",
+    "Massa/equilíbrio · Estimativa vazia de 403 unidades de massa pelas classes do Sable, com centro perto de x 3.5, y 4.3, z 13.5, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos.",
+    "Propulsão · Trem do Create. O vapor é visual: a tração vem do controle do trem e aceita combustível só para bônus de velocidade.",
+    "Controle · create:controls na cabine, assento à direita. Também aceita Schedule com maquinista.",
+    "Combustível/energia · O blaze_burner está vazio. A pilha de carvão é bloco comum e pode ser trocada por barris.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. Frear cedo com vagões pesados na descida.",
+    "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
+    "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
+    "Peça manual · 3,1,5 · railways:singleaxle_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,13 · railways:large_create_styled_0_4_0 · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,21 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Cabine",
+      3,
+      7,
+      6
+    ]
+  ]
+}

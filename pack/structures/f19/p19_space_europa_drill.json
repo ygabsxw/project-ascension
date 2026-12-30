@@ -1,0 +1,96 @@
+{
+  "id": "p19_space_europa_drill",
+  "title": "Estação subglacial de Europa",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Perfuração do gelo e mergulho sob a crosta",
+  "organization": "Abyssal Research",
+  "era": 8,
+  "dimension": "adastraplanets:europa",
+  "biomes": [
+    "adastraplanets:europa_ice_shell"
+  ],
+  "equipment": [
+    "ad_astra:coal_generator",
+    "ad_astra:compressor",
+    "ad_astra:cryo_freezer",
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:water_pump",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv",
+    "mekanism:basic_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator"
+  ],
+  "decoration": [
+    "adastraplanets:rusted_ice",
+    "adastraplanets:abyssal_rock",
+    "adastraplanets:crust_ice",
+    "immersiveengineering:sheetmetal_aluminum",
+    "adastraplanets:deep_ice",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:alu_fence",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "create:industrial_iron_block",
+    "factory_blocks:hazard",
+    "immersiveengineering:steel_fence",
+    "ad_astra:steel_pillar",
+    "immersiveengineering:sheetmetal_steel",
+    "tfmg:industrial_pipe"
+  ],
+  "recoverable": [
+    "ad_astra:coal_generator",
+    "ad_astra:compressor",
+    "ad_astra:cryo_freezer",
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:water_pump",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv",
+    "mekanism:basic_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator"
+  ],
+  "recovery": "Bombas, carregador de oxigênio, separador e computadores saem com picareta de ferro ou chave do mod, vazios. A coluna de perfuração é decorativa.",
+  "manual": [
+    "Chegar com traje completo: o casco não retém ar sem carregador e distribuidor alimentados.",
+    "Descer pelo poço de serviço com escada; o piso da doca fica 17 blocos abaixo do gelo.",
+    "O batiscafo é cênico. Montar um submarino próprio na piscina se quiser descer ao oceano."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Doca do batiscafo",
+      5,
+      13,
+      8
+    ],
+    [
+      "Superfície",
+      22,
+      29,
+      25
+    ],
+    [
+      "Piso de perfuração",
+      30,
+      36,
+      32
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 22,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 44
+  }
+}

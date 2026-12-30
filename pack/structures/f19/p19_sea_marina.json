@@ -1,0 +1,76 @@
+{
+  "id": "p19_sea_marina",
+  "title": "Marina do Clube Náutico",
+  "kind": "natural",
+  "category": "Costa",
+  "function": "clube, píeres, posto e oficina de barcos",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:beach",
+    "regions_unexplored:grassy_beach",
+    "biomesoplenty:dune_beach",
+    "minecraft:stony_shore",
+    "biomesoplenty:gravel_beach",
+    "regions_unexplored:gravel_beach"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:fluid_tank",
+    "create:hose_pulley",
+    "create:mechanical_pump",
+    "create:mechanical_saw",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
+  "decoration": [
+    "jurassicreborn:corrugated_steel_stairs",
+    "create:industrial_iron_block",
+    "factory_blocks:large_pipes",
+    "mcwfurnitures:spruce_wardrobe",
+    "jurassicreborn:corrugated_steel_slab",
+    "mcwdoors:spruce_glass_door",
+    "mcwdoors:spruce_classic_door",
+    "mcwfurnitures:spruce_counter",
+    "refurbished_furniture:spruce_chair",
+    "hybrid_aquatic:buoy",
+    "another_furniture:blue_sofa",
+    "another_furniture:brown_tall_stool",
+    "cluttered:assorted_glass_jars",
+    "mcwfurnitures:spruce_modern_desk"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:fluid_tank",
+    "create:hose_pulley",
+    "create:mechanical_pump",
+    "create:mechanical_saw",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
+  "recovery": "Leve tanques, bombas mecânicas, polia de mangueira, fogão, geladeira e computador do clube.",
+  "manual": [
+    "Chegue por terra pelo jardim ao sul ou atraque nos dedos do píer central.",
+    "A torre do farol sai do salão do clube e tem escada até a lanterna.",
+    "O posto fica no flutuante do norte. A tubulação sob o píer é cenário: para usar as bombas, ligue-as você mesmo ao tanque em terra.",
+    "Na oficina há um veleiro sem mastro no berço, na cabeceira da rampa."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Clube e píeres",
+      9,
+      13,
+      12
+    ]
+  ],
+  "placement": {
+    "mode": "coast",
+    "ground": 7,
+    "spacing": 56,
+    "depth": 3,
+    "radius": 44
+  }
+}

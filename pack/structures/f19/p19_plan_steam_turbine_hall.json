@@ -1,0 +1,73 @@
+{
+  "id": "p19_plan_steam_turbine_hall",
+  "title": "Salão de máquinas a vapor",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Caldeira do Create com doze máquinas a vapor, volantes, alternadores e carvoeira",
+  "organization": "Ascension Industries",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:blaze_burner",
+    "create:mechanical_arm",
+    "create:mechanical_pump",
+    "create:speedometer",
+    "create:steam_engine",
+    "create:steam_whistle",
+    "create:stressometer",
+    "createaddition:alternator",
+    "energymeter:meter",
+    "energymeter:monitor",
+    "mekanism:advanced_energy_cube",
+    "minecraft:lectern"
+  ],
+  "decoration": [
+    "tfmg:concrete",
+    "tfmg:green_concrete_slab",
+    "tfmg:green_concrete",
+    "create:industrial_iron_block",
+    "create:metal_girder",
+    "create:fluid_tank",
+    "create:copper_casing",
+    "createdeco:industrial_iron_catwalk",
+    "mekanism:advanced_universal_cable",
+    "tfmg:light_gray_concrete",
+    "create:andesite_casing",
+    "create:shaft",
+    "create:fluid_pipe",
+    "createdeco:industrial_iron_catwalk_railing"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 53×34×45. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Terreno plano com acesso de vagonete a oeste para carvão e água a leste. As chaminés ficam ao sul, com 34 blocos.",
+    "Insumos · Água e combustível nos nove queimadores. A carvoeira impressa tem blocos de carvão, que entram no custo e podem ser omitidos.",
+    "Conexões · Cisterna, bomba e tubo de cobre até a base da caldeira. Doze máquinas empurram quatro eixos com volante. Cada eixo passa por duas engrenagens 2:1 até um alternador, e os cabos se unem sob o piso até o medidor e o cubo ao sul.",
+    "Partida · 1) Capturar um blaze por queimador, pois eles saem vazios. 2) Girar a bomba com motor ou manivela até encher a caldeira. 3) Ensinar os dois braços: barril para queimadores. 4) Acender aos poucos e ler o nível da caldeira no Goggles. 5) Conferir se eixos do mesmo lado giram no mesmo sentido antes de unir.",
+    "Controle · Medidores de stress e velocidade na nave leste, ainda sem eixo ligado. O apito marca a caldeira. Computador sem programa.",
+    "Segurança · Não ficar entre máquina e eixo. Manter madeira e tecido fora do poço de fogo.",
+    "Manutenção · Passarela em volta da caldeira nos dois lados, com escadas. Oficina na nave oeste.",
+    "Limitações · A caldeira 3×3×8 com nove queimadores comuns não chega ao nível máximo. A bomba precisa de rotação própria. As chaminés e dutos são arquitetura. O bloco de eixo diante de cada máquina muda de tipo sozinho no jogo.",
+    "Equipamento impresso · computercraft:computer_normal ×1, create:blaze_burner ×9, create:mechanical_arm ×2, create:mechanical_pump ×1, create:speedometer ×1, create:steam_engine ×12, create:steam_whistle ×1, create:stressometer ×1, createaddition:alternator ×4, energymeter:meter ×1, energymeter:monitor ×1, mekanism:advanced_energy_cube ×1, minecraft:lectern ×1. Tudo vazio e desligado.",
+    "Peça manual · 26,1,23 · create:blaze_burner · 9 · lugar dos queimadores vazios · trocar pelos ocupados por blaze · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Térreo e caldeira",
+      0,
+      5,
+      2
+    ],
+    [
+      "Passarela",
+      5,
+      10,
+      7
+    ]
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "p19_space_plan_station_core",
+  "title": "Núcleo de estação",
+  "kind": "schematic",
+  "category": "estações",
+  "function": "Nó de seis portas, comando e cúpula de observação",
+  "organization": "Atlas Aerospace",
+  "era": 8,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:radio",
+    "computercraft:computer_advanced",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal"
+  ],
+  "decoration": [
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "ad_astra:iron_panel",
+    "immersiveengineering:alu_fence",
+    "create:fluid_tank",
+    "mcwdoors:metal_windowed_door",
+    "ad_astra:steel_pillar",
+    "create:light_blue_seat",
+    "simplylight:illuminant_light_blue_block_on",
+    "ad_astra:small_white_industrial_lamp",
+    "factory_blocks:metalbox"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Primeira peça da estação. Insumos: concreto branco, sheetmetal_iron e aluminum, ad_astra:iron_plating, vidro azul-claro. Quantidades na mesa do Schematicannon.",
+    "Orientação: portas em norte, sul, leste e oeste. Centros em (14,7,0), (14,7,28), (0,7,14) e (28,7,14).",
+    "Conector único: vão de 3x3 blocos centrado na face, com centro em y=7 da planta (7 blocos acima da base impressa) e piso em y=5. O colar 5x5 tem quinas de light_blue_concrete. Alinhar as quinas azuis dos dois módulos e encostar as faces, sem folga.",
+    "Eclusa: cada módulo traz uma porta comum 2 blocos para dentro. Com dois módulos encostados, a câmara entre elas mede 4 blocos. Para vedação automática, montar à mão uma ad_astra:iron_sliding_door (multibloco 3x3) no vão externo: um item por porta, com o centro em y=7. O canhão não a imprime.",
+    "Energia: energizer em (9,6,10); trazer cabo do módulo de treliça pela face que receber os painéis.",
+    "Oxigênio: oxygen_loader em (19,6,10) e oxygen_distributor no piso em (18,6,18). O distribuidor cobre o volume contínuo; portas abertas somam volume.",
+    "Partida: ligar energia, encher o carregador com oxigênio de tanque ou canalização, fechar as quatro portas, ligar o distribuidor.",
+    "Casco em duas camadas de lógica: não trocar blocos cheios por lajes. Testar vazamento com oxygen_distributor e oxygen_sensor antes de tirar o capacete.",
+    "Limitações: sem propulsão. As quatro bases de RCS são suportes vazios."
+  ],
+  "compatibility": "Ad Astra + Create · impressão, vedação e acoplamento pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Comando",
+      5,
+      10,
+      7
+    ],
+    [
+      "Cúpula",
+      11,
+      17,
+      13
+    ]
+  ],
+  "floating_ok": true
+}

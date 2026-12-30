@@ -1,0 +1,77 @@
+{
+  "id": "p19_space_plan_heavy_lifter",
+  "title": "Foguete pesado de dois estágios",
+  "kind": "schematic",
+  "category": "foguetes",
+  "function": "Lançamento de módulos e carga pesada",
+  "organization": "Atlas Aerospace",
+  "era": 7,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced",
+    "rocketnautics:rocket_thruster",
+    "rocketnautics:separator",
+    "rocketnautics:sputnik"
+  ],
+  "decoration": [
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_iron",
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_steel",
+    "ad_astra:steel_plating",
+    "immersiveengineering:sheetmetal_colored_light_gray",
+    "tfmg:industrial_pipe",
+    "ad_astra:steel_pillar",
+    "simplylight:illuminant_light_blue_block_on",
+    "rocketnautics:thruster_mount",
+    "createdeco:blue_shipping_container",
+    "mcwdoors:metal_windowed_door",
+    "ad_astra:small_white_industrial_lamp",
+    "create:light_blue_seat"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto branco e cinza, sheetmetal_iron e sheetmetal_steel do Immersive Engineering, ad_astra:iron_plating, andaimes de aço. Lista exata na mesa do Schematicannon.",
+    "Orientação: porta de serviço e escada externa voltadas para o sul. Imprimir sobre mesa de lançamento plana de 27x27; os sinos ficam 2 blocos acima do chão.",
+    "Motores: 5 rocketnautics:rocket_thruster no núcleo, em (16,6,16), (13,6,16), (19,6,16), (16,6,13) e (16,6,19), e 2 por foguete lateral, em (6,6,15), (6,6,17), (26,6,15) e (26,6,17), todos com facing=down. Se o canhão recusar, colocar à mão nas mesmas células.",
+    "Separação: anéis de rocketnautics:separator em y=43 (entre estágios). O laranja em y=42 marca a linha de corte.",
+    "Combustível: ligar tanque de fluido do Create ou fluid_tank do TFMG nos vãos entre anteparas (y=11 a 25 e y=32 a 41) e levar rocket_fuel e oxidizer por fluid_pipe até os motores. Nada vem cheio.",
+    "Energia e controle: computador avançado em (16,57,12); usar sputnik do Cosmonautics como periférico na bancada ao lado.",
+    "Partida: abastecer, testar um motor por vez com o foguete preso, retirar a torre e só então montar o corpo físico.",
+    "Motores e computador de voo contam como não operados até o teste de voo em mundo de criação ou cópia do save.",
+    "Ligar o corpo com o Physics Assembler (Simulated) ou o montador do Cosmonautics e conferir massa, centro de empuxo e colisão antes de embarcar."
+  ],
+  "compatibility": "Create Cosmonautics + Ad Astra · impressão, massa e voo pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Baía dos motores",
+      6,
+      10,
+      8
+    ],
+    [
+      "Intertanque",
+      26,
+      31,
+      28
+    ],
+    [
+      "Eletrônica e tripulação",
+      56,
+      61,
+      58
+    ],
+    [
+      "Compartimento de carga",
+      62,
+      72,
+      64
+    ]
+  ]
+}

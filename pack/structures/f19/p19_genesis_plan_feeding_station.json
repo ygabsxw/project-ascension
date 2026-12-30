@@ -1,0 +1,63 @@
+{
+  "id": "p19_genesis_plan_feeding_station",
+  "title": "Estação de alimentação Genesis",
+  "kind": "schematic",
+  "category": "Genesis",
+  "function": "armazenagem, preparo e entrega de ração",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:basin",
+    "create:millstone",
+    "jurassicreborn:feeder",
+    "mekanism:basic_fluid_tank",
+    "minecraft:hopper",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge"
+  ],
+  "decoration": [
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:corrugated_steel_stairs",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:reinforced_stone",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "jurassicreborn:clear_glass",
+    "immersiveengineering:concrete",
+    "jurassicreborn:corrugated_steel_slab",
+    "jurassicreborn:araucaria_leaves",
+    "jurassicreborn:araucaria_log",
+    "jurassicreborn:clear_glass_pane",
+    "jurassicreborn:steel_block",
+    "jurassicreborn:ginkgo_leaves"
+  ],
+  "recoverable": [],
+  "recovery": "Comedouros, funis, geladeiras, tanques e bomba saem com picareta. Retire a comida antes.",
+  "manual": [
+    "Encoste o lado sul na cerca do recinto. Os quatro jurassicreborn:feeder abrem para dentro dele.",
+    "Cada feeder aceita carne e vegetal em metades separadas. Há um funil sobre cada comedouro: encha o funil pelo lado do celeiro.",
+    "Os silos são cenário cheio de feno, com visor de vidro. O barril embaixo de cada um está vazio e serve de depósito.",
+    "Fardos de paleoplantas ficam no mezanino. O pau de carga na empena é cenário; suba pela escada.",
+    "Carne vai na câmara fria. As geladeiras e o congelador saem sem ligação elétrica.",
+    "A estufa a oeste já vem plantada e tem porta para o celeiro."
+  ],
+  "compatibility": "Core · impressão e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Preparo e silos",
+      3,
+      8,
+      6
+    ],
+    [
+      "Mezanino de fardos",
+      8,
+      12,
+      11
+    ]
+  ]
+}

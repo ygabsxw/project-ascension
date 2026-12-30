@@ -1,0 +1,68 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jurassicreborn:empty_test_tube",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jurassicreborn:empty_vial",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jurassicreborn:petri_dish",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jurassicreborn:empty_syringe",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jurassicreborn:plant_cells",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jurassicreborn:dna_base_material"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glass_bottle",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ice",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot"
+        }
+      ]
+    }
+  ]
+}

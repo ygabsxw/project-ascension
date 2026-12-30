@@ -1,0 +1,62 @@
+{
+  "id": "p19_space_plan_planet_base",
+  "title": "Base planetária pressurizada",
+  "kind": "schematic",
+  "category": "bases",
+  "function": "Moradia, estufa, energia e comunicação para quatro pessoas",
+  "organization": "Atlas Aerospace",
+  "era": 7,
+  "dimension": "ad_astra:mars",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:compressor",
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:solar_panel",
+    "ad_astra:water_pump",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "computercraft:wireless_modem_advanced",
+    "immersiveengineering:capacitor_mv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "ad_astra:iron_plating",
+    "immersiveengineering:alu_scaffolding_standard",
+    "ad_astra:iron_panel",
+    "mcwdoors:metal_windowed_door",
+    "tfmg:industrial_pipe",
+    "immersiveengineering:alu_fence",
+    "simplylight:illuminant_light_blue_block_on",
+    "immersiveengineering:steel_scaffolding_standard",
+    "ad_astra:small_white_industrial_lamp"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto branco, sheetmetal_iron, vidro azul-claro, andesito polido, ad_astra:iron_plating, terra e sementes. Lista exata na mesa do Schematicannon.",
+    "Orientação: eclusa principal para o norte, com rampa. Terreno plano de 59x55; o piso interno fica 1 bloco acima do solo e as sapatas vão até y=0.",
+    "Conector único nas pontas leste, oeste e sul: vão 3x3 com centro em y=4 e piso em y=2, em (0,4,27), (58,4,27) e (29,4,54). Módulos orbitais da série encaixam subindo ou descendo 3 blocos.",
+    "Suporte à vida: oxygen_loader em (24,3,22) e (34,3,22), um oxygen_distributor por ala. Encher com oxigênio de compressor ou canalização. Manter portas das alas fechadas.",
+    "Energia: oito ad_astra:solar_panel no campo norte e três capacitor_mv na sala técnica. Puxar steel_cable pelo rodapé, cobrindo com chapas.",
+    "Estufa: ala sul. Pôr terra, água e sementes à mão se o canhão recusar.",
+    "Comunicação: mastro com wireless_modem_advanced em (43,15,14). Gravar programa próprio.",
+    "Partida: energia, oxigênio, distribuidores, teste com oxygen_sensor, só então tirar o capacete.",
+    "Limitações: em mundos com chuva ácida ou calor extremo, conferir temperatura além do oxigênio."
+  ],
+  "compatibility": "Ad Astra + CC:Tweaked · impressão, vedação e suporte à vida pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Base",
+      1,
+      7,
+      3
+    ]
+  ]
+}

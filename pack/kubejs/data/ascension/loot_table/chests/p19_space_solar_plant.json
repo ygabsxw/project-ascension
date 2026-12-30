@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:redstone",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "immersiveengineering:wire_copper",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ae2:quartz_glass",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:steel_plate",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:photovoltaic_etrium_cell"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "immersiveengineering:coil_lv",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

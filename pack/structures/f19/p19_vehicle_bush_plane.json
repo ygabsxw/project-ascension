@@ -1,0 +1,62 @@
+{
+  "id": "p19_vehicle_bush_plane",
+  "title": "Avião de mato",
+  "kind": "schematic",
+  "category": "aviação",
+  "function": "Pouso curto em clareira com quatro lugares e carga leve",
+  "organization": "Aether Institute",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "aeronautics:wooden_propeller",
+    "create_flight_control:attitude_hold",
+    "offroad:wheel_mount",
+    "simulated:altitude_sensor",
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever",
+    "simulated:yellow_portable_engine"
+  ],
+  "decoration": [
+    "simulated:yellow_symmetric_sail",
+    "regions_unexplored:yellow_painted_planks",
+    "regions_unexplored:yellow_painted_slab",
+    "simulated:white_symmetric_sail",
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:black_painted_slab",
+    "create:brown_seat",
+    "createdeco:zinc_door",
+    "regions_unexplored:black_painted_stairs",
+    "create:andesite_bars",
+    "regions_unexplored:black_painted_planks",
+    "create:rose_quartz_lamp"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 25×9×22. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. ",
+    "Massa/equilíbrio · Estimativa vazia de 168 unidades de massa pelas classes do Sable, com centro perto de x 12.5, y 5.0, z 9.6, sem os marcadores e as peças manuais. Monomotor de asa alta. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. Bagagem no máximo de um barril atrás da cabine.",
+    "Propulsão · Hélice de madeira no nariz, com portable_engine logo atrás. Para mais empuxo, trocar por propeller_bearing com velas.",
+    "Controle · steering_wheel dá o rumo e throttle_lever regula o motor. attitude_hold ajuda a manter o nivelamento. As superfícies móveis pedem swivel_bearing na deriva e no profundor, montagem opcional.",
+    "Combustível/energia · Motores vazios e apagados. Abastecer com combustível de fornalha e levar reserva para a volta.",
+    "Segurança · Primeiro teste preso ao chão ou em corrida curta de pista. Voar baixo sobre água ou campo e levar elytra, paraquedas ou cama de resgate.",
+    "Desmontagem · Pousar, parar as hélices, cortar redstone e acionar o physics_assembler. Recolher combustível antes dos blocos.",
+    "Pendências · Sustentação, empuxo, estabilidade e pouso não foram testados no jogo. A empuxo real depende da rotação e do número de velas. ",
+    "Peça manual · 15,1,6 · offroad:tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 9,1,6 · offroad:tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 12,6,21 · simulated:swivel_bearing · 1 · eixo vertical · opcional, na deriva, para leme móvel · custo a conferir no JEI",
+    "Peça manual · 13,5,20 · simulated:swivel_bearing · 2 · eixo leste-oeste · opcional, no profundor, uma peça por lado · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Cabine",
+      2,
+      5,
+      4
+    ]
+  ]
+}

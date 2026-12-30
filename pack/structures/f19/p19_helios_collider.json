@@ -1,0 +1,83 @@
+{
+  "id": "p19_helios_collider",
+  "title": "Colisor Hélios",
+  "kind": "natural",
+  "category": "ciencia",
+  "function": "Laboratório de partículas com detector visitável",
+  "organization": "Helios Energy",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:savanna_plateau",
+    "minecraft:desert",
+    "minecraft:meadow",
+    "biomesoplenty:grassland",
+    "biomesoplenty:dryland",
+    "regions_unexplored:steppe",
+    "regions_unexplored:prairie"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:mechanical_pump",
+    "immersiveengineering:coil_hv"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:concrete_leaded",
+    "immersiveengineering:sheetmetal_steel",
+    "create:copper_casing",
+    "create:industrial_iron_block",
+    "simplylight:illuminant_panel",
+    "factory_blocks:cables",
+    "mcwfurnitures:birch_modern_desk",
+    "create:fluid_pipe",
+    "regions_unexplored:fireweed",
+    "immersiveengineering:concrete_brick_cracked",
+    "createdeco:yellow_industrial_iron_lamp",
+    "regions_unexplored:hyssop",
+    "regions_unexplored:clover"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:mechanical_pump",
+    "immersiveengineering:coil_hv"
+  ],
+  "recovery": "Bobinas, terminais e bombas saem com picareta ou martelo de engenharia. Ímãs e detector são cenário de concreto e cobre.",
+  "manual": [
+    "A rampa desce uma volta completa até o detector. O anel fecha a volta: qualquer lado do túnel retorna ao poço.",
+    "Faixa laranja no piso acompanha ímã de curva. Faixa ciano acompanha ímã de foco.",
+    "Nada acelera partículas aqui. Terminais, bobinas e bombas são reais, desligados e sem rede."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Fundo do poço e anel",
+      3,
+      9,
+      5
+    ],
+    [
+      "Rampa do poço",
+      10,
+      24,
+      17
+    ],
+    [
+      "Pavilhão",
+      25,
+      33,
+      29
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 25,
+    "spacing": 80,
+    "depth": 3,
+    "radius": 112
+  }
+}

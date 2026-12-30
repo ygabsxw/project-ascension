@@ -1,0 +1,88 @@
+{
+  "id": "p19_aether_rift_observatory",
+  "title": "Observatório Arcano da Fenda",
+  "kind": "natural",
+  "category": "ciência",
+  "function": "Observação do céu, registro e estudo de fonte e mana",
+  "organization": "Aether Institute",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "regions_unexplored:blackwood_taiga",
+    "regions_unexplored:fen",
+    "regions_unexplored:old_growth_bayou",
+    "biomesoplenty:ominous_woods",
+    "biomesoplenty:bog",
+    "biomesoplenty:mystic_grove",
+    "bloomingnature:marshland"
+  ],
+  "equipment": [
+    "ars_nouveau:arcane_pedestal",
+    "ars_nouveau:imbuement_chamber",
+    "ars_nouveau:scribes_table",
+    "ars_nouveau:source_jar",
+    "botania:mana_pool",
+    "botania:mana_spreader"
+  ],
+  "decoration": [
+    "supplementaries:daub",
+    "ars_nouveau:sourcestone_large_bricks",
+    "mcwwindows:spruce_window",
+    "create:brass_block",
+    "ars_nouveau:sourcestone",
+    "ars_nouveau:smooth_sourcestone",
+    "mcwdoors:spruce_classic_door",
+    "supplementaries:book_pile",
+    "ars_nouveau:archwood_planks",
+    "handcrafted:spruce_desk",
+    "mcwdoors:metal_reinforced_door",
+    "botania:livingrock_bricks",
+    "botania:livingwood_log",
+    "cluttered:book_open"
+  ],
+  "recoverable": [
+    "ars_nouveau:arcane_pedestal",
+    "ars_nouveau:imbuement_chamber",
+    "ars_nouveau:scribes_table",
+    "ars_nouveau:source_jar",
+    "botania:mana_pool",
+    "botania:mana_spreader"
+  ],
+  "recovery": "Mesa do escriba, câmara, pedestais, piscina e dispersor saem com picareta. Esvazie antes de retirar.",
+  "manual": [
+    "A mesa do escriba e a câmara de imbuição voltam a trabalhar quando receberem fonte por jarros ou retransmissores próprios.",
+    "A piscina de mana está vazia. Aponte um dispersor abastecido por flores da casa do jogador.",
+    "A luneta é cenário: reaproveite cobre e latão com picareta."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Câmara selada",
+      2,
+      9,
+      6
+    ],
+    [
+      "Salão e biblioteca",
+      10,
+      17,
+      14
+    ],
+    [
+      "Cúpula da luneta",
+      18,
+      30,
+      21
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 10,
+    "spacing": 56,
+    "depth": 1,
+    "radius": 40
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:redstone",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "computercraft:cable",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ae2:quartz_glass",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass"
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:desh_nugget",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:steel_cable",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mekanism:alloy_infused"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "p19_plan_geothermal",
+  "title": "Usina geotérmica",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Poços, separadores e casa de geradores de calor com condensador a ar",
+  "organization": "Helios Energy",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "createaddition:accumulator",
+    "energymeter:monitor",
+    "factory_blocks:fan",
+    "mekanism:advanced_energy_cube",
+    "mekanismgenerators:heat_generator",
+    "powah:thermo_generator_hardened",
+    "tfmg:steel_fluid_valve"
+  ],
+  "decoration": [
+    "tfmg:gray_concrete",
+    "tfmg:light_gray_concrete",
+    "mcwfences:mesh_metal_fence",
+    "tfmg:white_concrete",
+    "tfmg:green_concrete",
+    "createdeco:industrial_iron_catwalk",
+    "create:metal_girder",
+    "tfmg:white_concrete_slab",
+    "tfmg:concrete",
+    "tfmg:green_concrete_slab",
+    "tfmg:white_concrete_stairs",
+    "tfmg:steel_pipe",
+    "tfmg:orange_concrete",
+    "mekanism:basic_universal_cable"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 65×28×55. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Terreno plano, de preferência em região vulcânica, só pela história. Nenhum mod do pacote exige poço para gerar calor, por isso os poços e a torre são arquitetura.",
+    "Insumos · Oito thermo_generator sobre blocos de magma, com água como refrigerante. Oito heat_generator recebem um balde de lava cada, sob o marcador laranja.",
+    "Conexões · Água entra pelo cano oeste e passa entre os termogeradores. O cabo superior reúne os dois tipos de gerador e sai a leste, enterrado, até dois cubos no pátio.",
+    "Partida · 1) Trocar os marcadores laranja por lava. 2) Encher o cano de água e conferir o nível em cada termogerador. 3) Ajustar as faces dos cubos. 4) Medir a energia por alguns minutos.",
+    "Controle · Comando na casa de telhado verde, com computador sem programa e monitor de energia. Válvulas dos poços são cenográficas e saem fechadas.",
+    "Segurança · Lava exposta durante a troca dos marcadores. Usar resistência ao fogo e fechar o piso em seguida. Manter madeira longe do canal.",
+    "Manutenção · Corredor dos dois lados do canal, escada para o condensador e barril de peças junto à porta.",
+    "Limitações · Produção pequena para o tamanho da obra. A eficiência do magma sob o Powah e o calor passivo do Mekanism dependem da configuração do servidor. Tubos de aço são cenário.",
+    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×1, createaddition:accumulator ×1, energymeter:monitor ×1, factory_blocks:fan ×5, mekanism:advanced_energy_cube ×2, mekanismgenerators:heat_generator ×8, powah:thermo_generator_hardened ×8, tfmg:steel_fluid_valve ×3. Tudo vazio e desligado.",
+    "Peça manual · 44,0,29 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
+    "Peça manual · 44,0,33 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
+    "Peça manual · 48,0,29 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
+    "Peça manual · 48,0,33 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
+    "Peça manual · 52,0,29 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
+    "Peça manual · 52,0,33 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
+    "Peça manual · 56,0,29 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI",
+    "Peça manual · 56,0,33 · minecraft:lava_bucket · 1 · fonte sob o gerador · calor passivo · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Usina",
+      0,
+      5,
+      2
+    ],
+    [
+      "Condensador",
+      6,
+      11,
+      8
+    ]
+  ]
+}

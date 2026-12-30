@@ -1,0 +1,62 @@
+{
+  "id": "p19_space_orbit_debris",
+  "title": "Destroços do cargueiro Rota 9",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Cargueiro partido em dois com carga à deriva",
+  "organization": "Ascension Industries",
+  "era": 7,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [
+    "ad_astra:orbit"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "mekanism:electric_pump"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_iron",
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:steel_scaffolding_standard",
+    "ad_astra:steel_plating",
+    "createdeco:blue_shipping_container",
+    "createdeco:brown_shipping_container",
+    "createdeco:green_shipping_container",
+    "createdeco:cyan_shipping_container",
+    "createdeco:gray_shipping_container",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:alu_fence"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "mekanism:electric_pump"
+  ],
+  "recovery": "Computador, tanques, bomba e âncoras de mangueira saem com picareta de ferro. Contêineres são chapas decorativas.",
+  "manual": [
+    "Aproximar pelas bordas leste ou oeste: os dois trechos de casco têm convés até o limite.",
+    "O casco cedeu por fadiga depois de anos sem manutenção; a cápsula foi preparada e nunca solta.",
+    "Nada aqui está pressurizado."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Casco",
+      6,
+      14,
+      10
+    ]
+  ],
+  "placement": {
+    "mode": "orbit",
+    "ground": 104,
+    "spacing": 84,
+    "depth": 1,
+    "radius": 40
+  }
+}

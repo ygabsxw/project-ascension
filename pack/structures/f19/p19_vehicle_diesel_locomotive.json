@@ -1,0 +1,58 @@
+{
+  "id": "p19_vehicle_diesel_locomotive",
+  "title": "Locomotiva diesel de linha",
+  "kind": "schematic",
+  "category": "ferrovia",
+  "function": "Tração de cargueiros longos com cabine elevada e casa de motores",
+  "organization": "Ascension Industries",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:controls",
+    "create:steam_whistle",
+    "create:stressometer",
+    "tfmg:steel_fluid_tank"
+  ],
+  "decoration": [
+    "regions_unexplored:orange_painted_planks",
+    "create:railway_casing",
+    "regions_unexplored:gray_painted_slab",
+    "railways:white_plated_locometal",
+    "regions_unexplored:orange_painted_stairs",
+    "create:track",
+    "regions_unexplored:gray_painted_planks",
+    "railways:locometal_vent",
+    "create:industrial_iron_block",
+    "railways:orange_locometal_vent",
+    "regions_unexplored:gray_painted_stairs",
+    "createdeco:industrial_iron_door",
+    "railways:buffer",
+    "railways:gray_locometal_rung_ladder"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×10×28. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um large_bogey em cada ponta, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. ",
+    "Massa/equilíbrio · Estimativa vazia de 428 unidades de massa pelas classes do Sable, com centro perto de x 3.5, y 4.0, z 13.7, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos.",
+    "Propulsão · Trem do Create com um condutor. A casa de motores é cenográfica e guarda espaço para dois tanques.",
+    "Controle · Dois postos de create:controls na cabine, para manobra e linha. Aceita Schedule.",
+    "Combustível/energia · Combustível de fornalha em baú a bordo dá bônus de velocidade. Os tanques do TFMG saem vazios e não alimentam a tração.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. Usar outra unidade na cauda em composição longa.",
+    "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
+    "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
+    "Peça manual · 3,1,5 · create:large_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,22 · create:large_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Cabine",
+      3,
+      8,
+      6
+    ]
+  ]
+}

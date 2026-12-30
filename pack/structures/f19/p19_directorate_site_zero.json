@@ -1,0 +1,71 @@
+{
+  "id": "p19_directorate_site_zero",
+  "title": "Sítio Zero",
+  "kind": "natural",
+  "category": "comando",
+  "function": "Comando e arquivo central em abrigo profundo",
+  "organization": "Ascension Directorate",
+  "era": 9,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:frozen_peaks",
+    "minecraft:badlands",
+    "minecraft:windswept_savanna",
+    "biomesoplenty:wasteland"
+  ],
+  "equipment": [
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:concrete_leaded",
+    "tfmg:asphalt",
+    "mcwfurnitures:spruce_wardrobe",
+    "immersiveengineering:stairs_concrete",
+    "tfmg:yellow_caution_block",
+    "mcwfurnitures:dark_oak_counter",
+    "mcwdoors:metal_reinforced_door",
+    "factory_blocks:vent",
+    "immersiveengineering:warning_sign_attention",
+    "supplementaries:sack"
+  ],
+  "recoverable": [
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced"
+  ],
+  "recovery": "Terminais, telas e unidades saem com picareta e devem voltar vazios ao inventário. Concreto e ardósia não são recuperáveis como equipamento.",
+  "manual": [
+    "Desça pela escada do poço. A lanterna do mar marca o caminho de volta.",
+    "Os terminais do posto ligam sem rede. Rede, disco e programa ficam por conta do jogador."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Galeria de acesso",
+      3,
+      8,
+      6
+    ],
+    [
+      "Poço da escada",
+      9,
+      27,
+      18
+    ],
+    [
+      "Portal",
+      28,
+      37,
+      31
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 28,
+    "spacing": 96,
+    "depth": 3,
+    "radius": 112
+  }
+}

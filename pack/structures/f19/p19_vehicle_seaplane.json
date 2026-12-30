@@ -1,0 +1,62 @@
+{
+  "id": "p19_vehicle_seaplane",
+  "title": "Hidroavião bimotor",
+  "kind": "schematic",
+  "category": "aviação",
+  "function": "Patrulha costeira e resgate com pouso na água",
+  "organization": "Abyssal Research",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "aeronautics:andesite_propeller",
+    "create_flight_control:altitude_hold",
+    "create_flight_control:attitude_hold",
+    "simulated:altitude_sensor",
+    "simulated:blue_portable_engine",
+    "simulated:navigation_table",
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "regions_unexplored:white_painted_planks",
+    "simulated:white_symmetric_sail",
+    "regions_unexplored:blue_painted_planks",
+    "regions_unexplored:white_painted_slab",
+    "regions_unexplored:blue_painted_slab",
+    "regions_unexplored:gray_painted_planks",
+    "simulated:blue_symmetric_sail",
+    "create:light_blue_seat",
+    "regions_unexplored:white_painted_stairs",
+    "createdeco:zinc_door",
+    "regions_unexplored:blue_painted_stairs",
+    "regions_unexplored:gray_painted_slab",
+    "create:blue_seat",
+    "bellsandwhistles:headlight"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 35×14×33. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. ",
+    "Massa/equilíbrio · Estimativa vazia de 374 unidades de massa pelas classes do Sable, com centro perto de x 17.5, y 5.7, z 15.2, sem os marcadores e as peças manuais. Asa sobre pilone e casco em V. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. O casco flutua pelo volume. Conferir a linha d'água com a fuselagem vazia e só depois embarcar carga.",
+    "Propulsão · Duas hélices de andesito, uma por motor. Girar em sentidos opostos para anular o torque.",
+    "Controle · Dois lugares lado a lado. steering_wheel à esquerda, throttle_lever no centro para os dois motores. attitude_hold e altitude_hold do Flight Control ficam no salão.",
+    "Combustível/energia · Motores vazios e apagados. Abastecer com combustível de fornalha e levar reserva para a volta.",
+    "Segurança · Pousar contra a onda e com o nariz levemente alto. Não abrir a porta lateral antes de parar. Levar boia e respirador.",
+    "Desmontagem · Pousar, parar as hélices, cortar redstone e acionar o physics_assembler. Recolher combustível antes dos blocos.",
+    "Pendências · Sustentação, empuxo, estabilidade e pouso não foram testados no jogo. A empuxo real depende da rotação e do número de velas. Vedação do casco e altura da linha d'água precisam de teste na água.",
+    "Peça manual · 19,3,11 · create_high_seas:anchor · 1 · no piso, com corda pela porta · opcional, pesa 20 e exige compensar o equilíbrio · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Cabine e bolhas",
+      2,
+      6,
+      4
+    ]
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "p19_vehicle_cargo_plane",
+  "title": "Cargueiro quadrimotor",
+  "kind": "schematic",
+  "category": "aviação",
+  "function": "Transporte de máquinas e veículos leves com rampa traseira",
+  "organization": "Atlas Aerospace",
+  "era": 7,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "aeronautics:propeller_bearing",
+    "create_flight_control:altitude_hold",
+    "create_flight_control:attitude_display",
+    "create_flight_control:attitude_hold",
+    "create_flight_control:flight_control_computer",
+    "offroad:wheel_mount",
+    "simulated:altitude_sensor",
+    "simulated:gray_portable_engine",
+    "simulated:navigation_table",
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:light_gray_painted_planks",
+    "simulated:light_gray_symmetric_sail",
+    "regions_unexplored:white_painted_slab",
+    "regions_unexplored:light_gray_painted_slab",
+    "create:industrial_iron_block",
+    "create:andesite_casing",
+    "regions_unexplored:blue_painted_planks",
+    "simulated:black_symmetric_sail",
+    "regions_unexplored:gray_painted_slab",
+    "regions_unexplored:gray_painted_planks",
+    "simulated:blue_symmetric_sail",
+    "create:blue_seat",
+    "create:cardboard_block"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 49×19×51. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. ",
+    "Massa/equilíbrio · Estimativa vazia de 1032 unidades de massa pelas classes do Sable, com centro perto de x 24.5, y 6.0, z 20.3, sem os marcadores e as peças manuais. Asa alta e porão longo. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. Centralizar a carga entre as duas fileiras de rodas principais. As caixas do porão são amostra e saem antes do primeiro voo.",
+    "Propulsão · Quatro propeller_bearing com quatro pás de vela cada. As pás são coladas entre si e ao centro, nunca à asa. Girar os pares em sentidos opostos.",
+    "Controle · flight_control_computer na antecâmara, com attitude_hold e altitude_hold. steering_wheel e throttle_lever no comando elevado. Programar limites e testar um eixo por vez.",
+    "Combustível/energia · Um portable_engine por hélice, todos vazios. Verificar autonomia no Goggles antes de atravessar o mar.",
+    "Segurança · Fechar a rampa antes de voar. Não transportar passageiro com carga solta.",
+    "Desmontagem · Pousar, parar as hélices, cortar redstone e acionar o physics_assembler. Recolher combustível antes dos blocos.",
+    "Pendências · Sustentação, empuxo, estabilidade e pouso não foram testados no jogo. A empuxo real depende da rotação e do número de velas. A rampa é fixa e aberta. Para fechar, montar um swivel_bearing na dobradiça.",
+    "Peça manual · 29,1,18 · offroad:large_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 19,1,18 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 29,1,22 · offroad:large_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 19,1,22 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 26,1,6 · offroad:tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 22,1,6 · offroad:tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 24,2,33 · simulated:swivel_bearing · 2 · eixo leste-oeste · dobradiça da rampa, uma por lado · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Porão e cabine",
+      2,
+      8,
+      5
+    ]
+  ]
+}

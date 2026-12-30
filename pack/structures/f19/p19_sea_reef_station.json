@@ -1,0 +1,71 @@
+{
+  "id": "p19_sea_reef_station",
+  "title": "Posto do recife",
+  "kind": "natural",
+  "category": "Costa",
+  "function": "observação de coral com sala submersa",
+  "organization": "Aether Institute",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "hybrid_aquatic:coral_reef",
+    "hybrid_aquatic:tropical_deep_coral_reef"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:fluid_tank",
+    "create:mechanical_pump"
+  ],
+  "decoration": [
+    "hybrid_aquatic:zigzag_coral_wall_fan",
+    "upgrade_aquatic:rock_coral_wall_fan",
+    "mcwdoors:jungle_glass_door",
+    "upgrade_aquatic:moss_coral_wall_fan",
+    "upgrade_aquatic:star_coral_wall_fan",
+    "hybrid_aquatic:rose_coral_wall_fan",
+    "hybrid_aquatic:sun_coral_wall_fan",
+    "refurbished_furniture:jungle_kitchen_drawer",
+    "supplementaries:jar",
+    "upgrade_aquatic:pillow_coral_wall_fan",
+    "upgrade_aquatic:acan_coral_wall_fan",
+    "upgrade_aquatic:chrome_coral_wall_fan",
+    "upgrade_aquatic:petal_coral_wall_fan",
+    "upgrade_aquatic:silk_coral_wall_fan"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:fluid_tank",
+    "create:mechanical_pump"
+  ],
+  "recovery": "Leve a bomba mecânica, os dois tanques e o computador. Os corais cultivados podem ser colhidos com toque suave.",
+  "manual": [
+    "Atraque na plataforma baixa e suba pela escada de madeira.",
+    "O tubo central desce por escada de mão até a sala de observação, que está seca.",
+    "Não quebre os vidros da sala: não há bomba de esgoto ligada.",
+    "Os viveiros do lado oeste ficam na linha d'água, já com corais presos nas balsas."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Sala submersa",
+      5,
+      9,
+      8
+    ],
+    [
+      "Deque e laboratório",
+      16,
+      20,
+      19
+    ]
+  ],
+  "placement": {
+    "mode": "coast",
+    "ground": 13,
+    "spacing": 48,
+    "depth": 6,
+    "radius": 30
+  }
+}

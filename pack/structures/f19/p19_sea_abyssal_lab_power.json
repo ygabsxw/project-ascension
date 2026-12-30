@@ -1,0 +1,73 @@
+{
+  "id": "p19_sea_abyssal_lab_power",
+  "title": "Laboratório abissal · energia e ar",
+  "kind": "piece",
+  "category": "energia",
+  "function": "Baterias, eletrólise e bombas de pressão",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "hybrid_aquatic:trench",
+    "hybrid_aquatic:cold_trench",
+    "hybrid_aquatic:lukewarm_trench",
+    "minecraft:deep_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "equipment": [
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "create_submarine:electrolyzer",
+    "create_submarine:oxygene_diffuser",
+    "create_submarine:pump_controller",
+    "immersiveengineering:capacitor_lv",
+    "mekanism:basic_chemical_tank",
+    "mekanism:basic_energy_cube",
+    "mekanism:electrolytic_separator",
+    "mekanismgenerators:heat_generator"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete_tile",
+    "immersiveengineering:sheetmetal_steel",
+    "factory_blocks:grate",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "immersiveengineering:steel_scaffolding_standard",
+    "factory_blocks:rust_plates",
+    "immersiveengineering:radiator",
+    "factory_blocks:large_pipes",
+    "factory_blocks:exhaust",
+    "factory_blocks:metalbox",
+    "factory_blocks:circuit",
+    "factory_blocks:small_pipes",
+    "hybrid_aquatic:glass_sponge",
+    "factory_blocks:cables"
+  ],
+  "recoverable": [
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "create_submarine:electrolyzer",
+    "create_submarine:oxygene_diffuser",
+    "create_submarine:pump_controller",
+    "immersiveengineering:capacitor_lv",
+    "mekanism:basic_chemical_tank",
+    "mekanism:basic_energy_cube",
+    "mekanism:electrolytic_separator",
+    "mekanismgenerators:heat_generator"
+  ],
+  "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
+  "manual": [
+    "O interior fica seco enquanto a casca estiver fechada. Entrada pelo poço do núcleo ou da doca, subindo por baixo.",
+    "Os cubos de energia estão vazios. A ligação à rede é sua."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Convés técnico",
+      9,
+      14,
+      12
+    ]
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "p19_industry_oil_rail_terminal",
+  "title": "Terminal ferroviário de combustíveis",
+  "kind": "natural",
+  "category": "ferrovia",
+  "function": "Carga de vagões-tanque e estocagem de derivados",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:desert",
+    "biomesoplenty:grassland",
+    "biomesoplenty:dryland",
+    "biomesoplenty:shrubland",
+    "regions_unexplored:prairie",
+    "regions_unexplored:steppe",
+    "regions_unexplored:barley_fields"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:depot",
+    "create:gearbox",
+    "create:mechanical_press",
+    "create:mechanical_saw",
+    "tfmg:regular_engine",
+    "tfmg:steel_distillation_controller",
+    "tfmg:steel_fluid_valve",
+    "tfmg:steel_mechanical_pump"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:concrete",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:concrete_brick_cracked",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:concrete_reinforced",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:concrete_tile",
+    "tfmg:steel_pipe",
+    "create:track",
+    "immersiveengineering:slab_sheetmetal_colored_yellow",
+    "immersiveengineering:slab_concrete",
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:depot",
+    "create:gearbox",
+    "create:mechanical_press",
+    "create:mechanical_saw",
+    "tfmg:regular_engine",
+    "tfmg:steel_distillation_controller",
+    "tfmg:steel_fluid_valve",
+    "tfmg:steel_mechanical_pump"
+  ],
+  "recovery": "Bombas, motor, oficina e computador saem com picareta ou chave do Create. Trilhos retirados à mão.",
+  "manual": [
+    "Os trilhos terminam na borda do terreno. Para usar, ligue a sua via e coloque estação e sinal.",
+    "Bombas, válvulas e coluna estão sem fluido e sem rotação. Os vagões são cenário: não montam trem.",
+    "A mesa de bombas segue a ordem coluna, tanque, bomba, coletor e braço."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Pátio, oficina e bombas",
+      4,
+      10,
+      7
+    ],
+    [
+      "Passarela de carga e despacho",
+      11,
+      16,
+      13
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 60,
+    "depth": 1,
+    "radius": 60
+  }
+}

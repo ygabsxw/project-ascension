@@ -1,0 +1,56 @@
+{
+  "id": "p19_vehicle_hopper_wagon",
+  "title": "Vagão tremonha",
+  "kind": "schematic",
+  "category": "ferrovia",
+  "function": "Transporte de minério e carvão a granel com descarga inferior",
+  "organization": "Ascension Industries",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:hand_crank",
+    "create:portable_storage_interface"
+  ],
+  "decoration": [
+    "regions_unexplored:brown_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "create:railway_casing",
+    "create:track",
+    "regions_unexplored:brown_painted_slab",
+    "create:andesite_ladder",
+    "create:industrial_iron_block",
+    "regions_unexplored:brown_painted_stairs",
+    "create:chute",
+    "railways:buffer",
+    "railways:headstock",
+    "create:andesite_casing"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×9×22. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um small_bogey em cada marcador, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. A carga escura é amostra em pó de concreto e cascalho. Retirar antes de montar. Item a granel do Create viaja dentro de baú, barril ou vault: acrescentar item_vault na caixa se quiser automação.",
+    "Massa/equilíbrio · Estimativa vazia de 342 unidades de massa pelas classes do Sable, com centro perto de x 3.5, y 4.7, z 11.0, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos. Encher os dois funis por igual.",
+    "Propulsão · Rebocado por locomotiva do Create.",
+    "Controle · Rebocado. O carro obedece aos comandos da locomotiva.",
+    "Combustível/energia · A descarga automática usa a portable_storage_interface inferior, que precisa de par na mesma altura do terminal.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. ",
+    "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
+    "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
+    "Peça manual · 3,1,4 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,17 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,5,7 · create:item_vault · 2 · eixo norte-sul · opcional, no lugar da carga de amostra, para inventário do trem · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Funis",
+      3,
+      7,
+      5
+    ]
+  ]
+}

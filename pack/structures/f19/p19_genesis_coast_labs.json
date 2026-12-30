@@ -1,0 +1,89 @@
+{
+  "id": "p19_genesis_coast_labs",
+  "title": "Laboratórios costeiros Genesis",
+  "kind": "natural",
+  "category": "Genesis",
+  "function": "biologia marinha, laguna de contenção e incubação",
+  "organization": "Genesis Corporation",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:beach",
+    "regions_unexplored:grassy_beach",
+    "biomesoplenty:dune_beach",
+    "minecraft:mangrove_swamp",
+    "regions_unexplored:rocky_reef"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "jurassicreborn:dna_storage",
+    "jurassicreborn:egg_processor",
+    "jurassicreborn:feeder",
+    "jurassicreborn:fossil_cleaner",
+    "jurassicreborn:incubator",
+    "jurassicreborn:white_security_camera",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:clear_glass",
+    "jurassicreborn:stripped_araucaria_log",
+    "upgrade_aquatic:beachgrass_thatch",
+    "jurassicreborn:reinforced_stone",
+    "upgrade_aquatic:beachgrass_thatch_slab",
+    "jurassicreborn:steel_block",
+    "jurassicreborn:gypsum_tiles",
+    "jurassicreborn:araucaria_slab",
+    "jurassicreborn:reinforced_stone_tiles",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:steel_bars",
+    "immersiveengineering:concrete_brick_cracked"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "jurassicreborn:dna_storage",
+    "jurassicreborn:egg_processor",
+    "jurassicreborn:feeder",
+    "jurassicreborn:fossil_cleaner",
+    "jurassicreborn:incubator",
+    "jurassicreborn:white_security_camera",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump"
+  ],
+  "recovery": "Leve incubadoras, processador de ovos, arquivo de frascos, bomba, tanques e capacitor. As máquinas biológicas não usam energia.",
+  "manual": [
+    "Desembarque no píer norte ou suba pela escada da praia, a leste.",
+    "O anel de concreto dá a volta na laguna. A comporta norte está travada fechada.",
+    "O térreo tem três tanques, bancada úmida e casa de bombas. A incubação e o controle ficam no andar de cima.",
+    "O pavilhão de sapê guarda os ninhos de areia e duas incubadoras."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Laguna e térreo",
+      10,
+      14,
+      13
+    ],
+    [
+      "Incubação e controle",
+      15,
+      19,
+      18
+    ]
+  ],
+  "placement": {
+    "mode": "coast",
+    "ground": 7,
+    "spacing": 64,
+    "depth": 3,
+    "radius": 40
+  }
+}

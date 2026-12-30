@@ -1,0 +1,59 @@
+{
+  "id": "p19_vehicle_biplane",
+  "title": "Biplano de acrobacia",
+  "kind": "schematic",
+  "category": "aviação",
+  "function": "Treino e correio leve, com dois postos abertos em linha",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "aeronautics:wooden_propeller",
+    "offroad:wheel_mount",
+    "simulated:altitude_sensor",
+    "simulated:physics_assembler",
+    "simulated:red_portable_engine",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "simulated:red_symmetric_sail",
+    "regions_unexplored:red_painted_planks",
+    "simulated:white_symmetric_sail",
+    "regions_unexplored:red_painted_slab",
+    "regions_unexplored:black_painted_planks",
+    "regions_unexplored:black_painted_slab",
+    "regions_unexplored:black_painted_stairs",
+    "create:brass_block",
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:white_painted_slab",
+    "create:brown_seat"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 21×9×19. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em pista plana. 2) Retirar gabaritos e marcadores e instalar as peças manuais. 3) Ligar motor e hélice pelo eixo. 4) Colar fuselagem, asas e cauda com Super Glue numa seleção só, sem o chão. As velas precisam estar coladas. 5) Acionar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. ",
+    "Massa/equilíbrio · Estimativa vazia de 126 unidades de massa pelas classes do Sable, com centro perto de x 10.5, y 4.7, z 7.1, sem os marcadores e as peças manuais. Asa dupla e fuselagem estreita. O centro de massa deve ficar sob o terço dianteiro da asa. Corrigir com lastro no nariz ou na cauda. Com piloto sozinho, voar do assento traseiro e pôr lastro no dianteiro se o nariz subir.",
+    "Propulsão · Hélice de madeira única com portable_engine no nariz. O escape do motor precisa ficar livre.",
+    "Controle · Piloto no assento traseiro com steering_wheel e throttle_lever. O dianteiro leva passageiro ou carta.",
+    "Combustível/energia · Motores vazios e apagados. Abastecer com combustível de fornalha e levar reserva para a volta.",
+    "Segurança · Cabine aberta, sem proteção contra queda. Primeira saída em linha reta, sem acrobacia.",
+    "Desmontagem · Pousar, parar as hélices, cortar redstone e acionar o physics_assembler. Recolher combustível antes dos blocos.",
+    "Pendências · Sustentação, empuxo, estabilidade e pouso não foram testados no jogo. A empuxo real depende da rotação e do número de velas. ",
+    "Peça manual · 13,1,5 · offroad:tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 7,1,5 · offroad:tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 10,6,17 · simulated:swivel_bearing · 1 · eixo vertical · opcional, para leme móvel · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Postos",
+      2,
+      6,
+      4
+    ]
+  ]
+}

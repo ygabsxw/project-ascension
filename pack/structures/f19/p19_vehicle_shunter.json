@@ -1,0 +1,58 @@
+{
+  "id": "p19_vehicle_shunter",
+  "title": "Locomotiva manobreira",
+  "kind": "schematic",
+  "category": "ferrovia",
+  "function": "Manobra de vagões em pátio e porto, com visão para os dois lados",
+  "organization": "Ascension Industries",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:contraption_controls",
+    "create:controls",
+    "create:steam_whistle",
+    "tfmg:steel_fluid_tank"
+  ],
+  "decoration": [
+    "regions_unexplored:blue_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "create:railway_casing",
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:yellow_painted_planks",
+    "create:track",
+    "regions_unexplored:blue_painted_stairs",
+    "bellsandwhistles:andesite_bogie_steps",
+    "create:andesite_bars",
+    "railways:locometal_vent",
+    "regions_unexplored:black_painted_planks",
+    "bellsandwhistles:headlight",
+    "createdeco:zinc_door",
+    "railways:buffer"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×9×16. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um small_bogey em cada marcador, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. ",
+    "Massa/equilíbrio · Estimativa vazia de 183 unidades de massa pelas classes do Sable, com centro perto de x 3.5, y 3.9, z 8.1, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos.",
+    "Propulsão · Trem do Create com um condutor. Curta para caber em desvio, mesma altura de engate dos vagões.",
+    "Controle · Um posto de create:controls. O trem do Create aceita marcha a ré, por isso basta um posto. contraption_controls aciona portas e luz.",
+    "Combustível/energia · Combustível de fornalha em baú a bordo dá bônus de velocidade. O tanque TFMG do capô sai vazio e é cenográfico.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. Manobrar devagar e com a via do pátio livre.",
+    "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
+    "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
+    "Peça manual · 3,1,4 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,11 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Cabine",
+      3,
+      7,
+      5
+    ]
+  ]
+}

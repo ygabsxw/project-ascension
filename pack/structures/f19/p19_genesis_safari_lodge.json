@@ -1,0 +1,95 @@
+{
+  "id": "p19_genesis_safari_lodge",
+  "title": "Hospedaria Safári Genesis",
+  "kind": "natural",
+  "category": "Genesis",
+  "function": "hospedagem, observação e garagem de safári",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "biomesoplenty:lush_savanna",
+    "regions_unexplored:baobab_savanna",
+    "bloomingnature:baobab_savanna"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:charging_station",
+    "immersiveengineering:floodlight",
+    "jurassicreborn:feeder",
+    "jurassicreborn:white_security_camera",
+    "mekanism:basic_fluid_tank",
+    "powah:energy_cell_basic",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
+  "decoration": [
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:stripped_araucaria_log",
+    "mcwroofs:thatch_roof",
+    "upgrade_aquatic:beachgrass_thatch_slab",
+    "jurassicreborn:araucaria_log",
+    "upgrade_aquatic:beachgrass_thatch",
+    "jurassicreborn:corrugated_steel_slab",
+    "immersiveengineering:concrete",
+    "jurassicreborn:corrugated_steel",
+    "mcwwindows:jungle_window",
+    "jurassicreborn:steel_bars",
+    "jurassicreborn:araucaria_stairs",
+    "mcwdoors:jungle_tropical_door",
+    "refurbished_furniture:jungle_chair"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:charging_station",
+    "immersiveengineering:floodlight",
+    "jurassicreborn:feeder",
+    "jurassicreborn:white_security_camera",
+    "mekanism:basic_fluid_tank",
+    "powah:energy_cell_basic",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
+  "recovery": "Leve o comedouro automático, as câmeras, o computador do guarda, o tanque e o gerador da garagem.",
+  "manual": [
+    "Entre pela varanda norte. O salão tem recepção, lareira e a escada da galeria dos quartos.",
+    "A oficina da garagem guarda bancada, tanque e gerador. A cozinha tem fogões elétricos sem ligação.",
+    "Suba a torre de escada em caracol para ver o bebedouro, as suítes de lona e a pista."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Térreo",
+      5,
+      9,
+      8
+    ],
+    [
+      "Galeria e quartos",
+      10,
+      14,
+      13
+    ],
+    [
+      "Mirante da torre",
+      19,
+      24,
+      22
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 3,
+    "spacing": 56,
+    "depth": 1,
+    "radius": 46
+  }
+}

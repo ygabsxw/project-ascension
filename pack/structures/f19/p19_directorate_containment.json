@@ -1,0 +1,51 @@
+{
+  "id": "p19_directorate_containment",
+  "title": "Sítio Zero · Contenção",
+  "kind": "piece",
+  "category": "comando",
+  "function": "Câmara de contenção com sala de observação, vazia",
+  "organization": "Ascension Directorate",
+  "era": 9,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:contraption_controls",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_steel",
+    "tfmg:yellow_caution_block",
+    "create:industrial_iron_block",
+    "factory_blocks:pgcircuit",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_oak_chair",
+    "mcwdoors:metal_reinforced_door",
+    "refurbished_furniture:spruce_crate",
+    "supplementaries:pedestal"
+  ],
+  "recoverable": [
+    "create:contraption_controls",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Terminais, telas e unidades saem com picareta e devem voltar vazios ao inventário. Concreto e ardósia não são recuperáveis como equipamento.",
+  "manual": [
+    "Os sete braços apontam para um pedestal sem nada. Nenhum campo está ativo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Observação",
+      9,
+      14,
+      12
+    ],
+    [
+      "Fundo da câmara",
+      1,
+      8,
+      5
+    ]
+  ]
+}

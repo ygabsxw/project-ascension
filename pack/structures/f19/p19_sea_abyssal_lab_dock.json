@@ -1,0 +1,73 @@
+{
+  "id": "p19_sea_abyssal_lab_dock",
+  "title": "Laboratório abissal · doca",
+  "kind": "piece",
+  "category": "transporte",
+  "function": "Poço de lançamento de submersível e oficina",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "hybrid_aquatic:trench",
+    "hybrid_aquatic:cold_trench",
+    "hybrid_aquatic:lukewarm_trench",
+    "minecraft:deep_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:mechanical_press",
+    "create:rope_pulley",
+    "create_submarine:ballast_tank",
+    "create_submarine:pump_controller",
+    "create_submarine:sonar",
+    "create_submarine:submarine_propeller",
+    "create_submarine:water_thruster",
+    "mekanism:energized_smelter",
+    "simulated:docking_connector"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:concrete_tile",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "factory_blocks:rust_plates",
+    "mcwfurnitures:dark_oak_wardrobe",
+    "factory_blocks:metalbox",
+    "hybrid_aquatic:tube_worm",
+    "ad_astra:small_white_industrial_lamp",
+    "factory_blocks:pgcircuit",
+    "hybrid_aquatic:glass_sponge",
+    "mcwdoors:metal_reinforced_door",
+    "mcwdoors:metal_windowed_door",
+    "cluttered:cardboard_box_open"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:mechanical_press",
+    "create:rope_pulley",
+    "create_submarine:ballast_tank",
+    "create_submarine:pump_controller",
+    "create_submarine:sonar",
+    "create_submarine:submarine_propeller",
+    "create_submarine:water_thruster",
+    "mekanism:energized_smelter",
+    "simulated:docking_connector"
+  ],
+  "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
+  "manual": [
+    "O interior fica seco enquanto a casca estiver fechada. Entrada pelo poço do núcleo ou da doca, subindo por baixo.",
+    "O submersível é cenário de blocos. Para navegar, montar outro com as peças do Create e Deep Seas."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Doca",
+      9,
+      18,
+      13
+    ]
+  ]
+}

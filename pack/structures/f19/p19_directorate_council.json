@@ -1,0 +1,53 @@
+{
+  "id": "p19_directorate_council",
+  "title": "Sítio Zero · Conselho e arquivo",
+  "kind": "piece",
+  "category": "comando",
+  "function": "Sala do conselho e arquivo das sete organizações",
+  "organization": "Ascension Directorate",
+  "era": 9,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "ae2:drive",
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced",
+    "computercraft:wireless_modem_advanced"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "cluttered:card_index",
+    "factory_blocks:megacell",
+    "tfmg:yellow_caution_block",
+    "factory_blocks:cables",
+    "supplementaries:book_pile",
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_steel",
+    "mcwfurnitures:dark_oak_wardrobe",
+    "supplementaries:daub",
+    "factory_blocks:bwireframe",
+    "factory_blocks:circuit",
+    "factory_blocks:gcircuit",
+    "factory_blocks:wireframe"
+  ],
+  "recoverable": [
+    "ae2:drive",
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced",
+    "computercraft:wireless_modem_advanced"
+  ],
+  "recovery": "Terminais, telas e unidades saem com picareta e devem voltar vazios ao inventário. Concreto e ardósia não são recuperáveis como equipamento.",
+  "manual": [
+    "A mesa tem sete lugares voltados para um centro vazio. Os nichos do arquivo repetem o material de cada organização."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Conselho, arquivo e plantão",
+      2,
+      8,
+      5
+    ]
+  ]
+}

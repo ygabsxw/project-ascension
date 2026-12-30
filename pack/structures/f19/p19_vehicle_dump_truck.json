@@ -1,0 +1,63 @@
+{
+  "id": "p19_vehicle_dump_truck",
+  "title": "Caminhão fora de estrada",
+  "kind": "schematic",
+  "category": "veículo",
+  "function": "Transporte de minério entre a cava e o britador",
+  "organization": "Ascension Industries",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:shaft",
+    "offroad:wheel_mount",
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever",
+    "simulated:yellow_portable_engine"
+  ],
+  "decoration": [
+    "mekanismadditions:yellow_plastic",
+    "mekanismadditions:yellow_plastic_slab",
+    "mekanismadditions:gray_plastic_slab",
+    "create:industrial_iron_block",
+    "mekanismadditions:gray_plastic",
+    "regions_unexplored:black_painted_planks",
+    "mekanismadditions:yellow_plastic_stairs",
+    "regions_unexplored:black_painted_slab",
+    "regions_unexplored:black_painted_stairs",
+    "create:fluid_tank",
+    "create:asurine",
+    "create:andesite_ladder",
+    "create:rose_quartz_lamp",
+    "create:black_seat"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 13×12×23. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em piso plano e firme. 2) Retirar os gabaritos pretos e encaixar os pneus nos wheel_mount. 3) Completar eixo, engrenagens e sinal. 4) Colar o corpo inteiro com Super Glue numa só seleção, sem pegar o chão. 5) Ligar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. A caçamba é fixa nesta planta. Para bascular, instalar um mechanical_bearing na dobradiça traseira e colar a caçamba à parte.",
+    "Massa/equilíbrio · Estimativa vazia de 910 unidades de massa pelas classes do Sable, com centro perto de x 6.3, y 7.1, z 10.5, sem os marcadores e as peças manuais. Usa quatro pneus monstruosos. Regular a força da suspensão na caixa de valor de cada wheel_mount até o corpo ficar nivelado. A carga de pedra é só amostra visual e pesa 2 por bloco. Testar vazio primeiro.",
+    "Propulsão · O portable_engine gira o eixo traseiro já impresso. A ligação entre motor e eixo (corrente ou engrenagem) fica com o jogador, pois o sentido e a rotação dependem da relação escolhida.",
+    "Controle · steering_wheel e throttle_lever no posto do piloto. Levar o sinal às laterais dos wheel_mount dianteiros para esterçar e ao topo de cada um para frear, com redstone ou Redstone Link, como no Ponder do Offroad. Dois operadores: piloto à esquerda, fiscal no convés.",
+    "Combustível/energia · portable_engine sai vazio e apagado. Abastecer com combustível de fornalha e conferir o consumo no Goggles. O tanque de fluido do convés é reserva. Só alimenta motor do TFMG se o jogador fizer a troca.",
+    "Segurança · Testar a direção em baixa rotação num pátio fechado. Não entrar em ladeira nem carregar antes de testar o freio.",
+    "Desmontagem · Parar no plano, cortar a rotação, esvaziar carga e motor e acionar o physics_assembler outra vez. Retirar os pneus por último.",
+    "Pendências · Montagem, tração, direção e frenagem não foram testadas no jogo. Confirmar a orientação do volante e a face de saída do motor. ",
+    "Peça manual · 10,2,5 · offroad:monstrous_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 2,2,5 · offroad:monstrous_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 10,2,16 · offroad:monstrous_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 2,2,16 · offroad:monstrous_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 6,4,19 · create:mechanical_bearing · 1 · eixo leste-oeste · opcional, na dobradiça, para caçamba móvel · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Convés e cabine",
+      5,
+      8,
+      7
+    ]
+  ]
+}

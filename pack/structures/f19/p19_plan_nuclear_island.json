@@ -1,0 +1,80 @@
+{
+  "id": "p19_plan_nuclear_island",
+  "title": "Ilha nuclear",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Fissão com contenção, turbina a vapor, reator auxiliar, barris de rejeito, comando e resfriamento",
+  "organization": "Helios Energy",
+  "era": 8,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "bigreactors:basic_reactorcontrolrod",
+    "bigreactors:basic_reactorpowertapfe_passive",
+    "bigreactors:basic_reactorredstoneport",
+    "bigreactors:basic_reactorsolidaccessport",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "energymeter:monitor",
+    "mekanism:basic_chemical_tank",
+    "mekanism:elite_energy_cube",
+    "mekanism:radioactive_waste_barrel",
+    "mekanismgenerators:turbine_valve",
+    "minecraft:lectern",
+    "tfmg:steel_fluid_tank"
+  ],
+  "decoration": [
+    "tfmg:light_gray_concrete",
+    "tfmg:white_concrete",
+    "tfmg:gray_concrete",
+    "tfmg:concrete",
+    "tfmg:blue_concrete_slab",
+    "mcwfences:mesh_metal_fence",
+    "immersiveengineering:concrete_leaded",
+    "tfmg:yellow_concrete",
+    "create:metal_girder",
+    "mekanismgenerators:reactor_glass",
+    "tfmg:white_concrete_slab",
+    "tfmg:yellow_concrete_slab",
+    "createdeco:industrial_iron_catwalk",
+    "tfmg:light_blue_concrete"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 77×30×71. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Plataforma plana de concreto, longe de moradia. Reservar o entorno para zona de exclusão. A contenção branca abriga o reator de fissão e a casa azul abriga a turbina.",
+    "Insumos · Combustível físsil do Mekanism, água para o circuito e yellorium no reator auxiliar. As 8 pás de turbina, duas por rotor, são itens colocados à mão.",
+    "Conexões · Vapor: porto leste do reator, tubo pressurizado no cavalete e válvula oeste da turbina. Água: válvula norte da turbina, duto no piso e porto sul do reator. Rejeito: porto oeste até sete barris blindados. Energia: válvula leste da turbina e powertap do auxiliar até quatro cubos no pátio.",
+    "Partida · 1) Formar a turbina e pôr as pás. 2) Formar o reator e trocar os marcadores amarelos pelos quatro portos e pelo logic adapter, conferindo os modos com o Configurator. 3) Encher o circuito de água até estabilizar. 4) Conferir a energia escoando pelo pátio. 5) Abastecer pouco combustível e usar taxa de queima mínima, 0,1. 6) Subir devagar, olhando temperatura e nível de vapor.",
+    "Controle · O logic adapter do reator deve desligar por temperatura alta, falta de água, rejeito cheio ou vapor sem saída. O computador do comando sai sem programa. O reator auxiliar usa as cinco barras de controle em 100 por cento antes da primeira carga.",
+    "Segurança · Fissão mal resfriada derrete e espalha radiação. Vestir traje, levar dosímetro e nunca quebrar barril com rejeito. As duas portas da eclusa ficam fechadas. Testar primeiro numa cópia do mundo.",
+    "Manutenção · Galeria anular dentro da contenção, passarela na turbina e ponte rolante cenográfica. Desligar, esfriar e drenar antes de abrir qualquer carcaça.",
+    "Limitações · Portos de fissão, logic adapter e controlador do auxiliar são peças manuais, pela política de segurança do pacote. Nenhum multibloco foi formado nem operado. As torres de resfriamento e os tanques de reposição são arquitetura, pois a turbina condensa sozinha com os saturating_condenser. O reator auxiliar precisa de permissão de receita na era.",
+    "Equipamento impresso · bigreactors:basic_reactorcontrolrod ×5, bigreactors:basic_reactorpowertapfe_passive ×1, bigreactors:basic_reactorredstoneport ×1, bigreactors:basic_reactorsolidaccessport ×2, computercraft:computer_normal ×1, computercraft:monitor_normal ×2, energymeter:monitor ×1, mekanism:basic_chemical_tank ×1, mekanism:elite_energy_cube ×4, mekanism:radioactive_waste_barrel ×7, mekanismgenerators:turbine_valve ×3, minecraft:lectern ×1, tfmg:steel_fluid_tank ×1. Tudo vazio e desligado.",
+    "Peça manual · 21,4,33 · mekanismgenerators:fission_reactor_port · 1 · modo input · entrada de água · custo a conferir no JEI",
+    "Peça manual · 24,8,30 · mekanismgenerators:fission_reactor_port · 1 · modo output_coolant · saída de vapor · custo a conferir no JEI",
+    "Peça manual · 18,4,30 · mekanismgenerators:fission_reactor_port · 1 · modo output_waste · saída de rejeito · custo a conferir no JEI",
+    "Peça manual · 18,8,30 · mekanismgenerators:fission_reactor_port · 1 · modo input · entrada de combustível · custo a conferir no JEI",
+    "Peça manual · 21,6,27 · mekanismgenerators:fission_reactor_logic_adapter · 1 · face norte · desligamento automático · custo a conferir no JEI",
+    "Peça manual · 53,3,55 · bigreactors:basic_reactorcontroller · 1 · face norte · forma o reator auxiliar · custo a conferir no JEI",
+    "Peça manual · 55,4,30 · mekanismgenerators:turbine_blade · 8 · clicar nos quatro rotores, de baixo para cima · duas pás por rotor · custo a conferir no JEI",
+    "Peça manual · 21,6,26 · mekanism:configurator · 1 · ferramenta · ajuste dos portos do reator e das faces dos cubos · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Contenção e turbina",
+      1,
+      9,
+      4
+    ],
+    [
+      "Galeria e segundo piso",
+      6,
+      12,
+      8
+    ]
+  ]
+}

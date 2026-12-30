@@ -1,0 +1,73 @@
+{
+  "id": "p19_aether_sky_observatory",
+  "title": "Observatório das Ilhas",
+  "kind": "natural",
+  "category": "ciência",
+  "function": "Medição do céu e da deriva das ilhas",
+  "organization": "Aether Institute",
+  "era": 5,
+  "dimension": "aether:the_aether",
+  "biomes": [
+    "aether:skyroot_meadow",
+    "aether:skyroot_grove",
+    "aether:skyroot_woodland",
+    "deep_aether:golden_heights",
+    "deep_aether:aerlavender_fields"
+  ],
+  "equipment": [
+    "aether:altar",
+    "aether:freezer",
+    "aether:incubator",
+    "ars_nouveau:source_jar"
+  ],
+  "decoration": [
+    "aether:aether_dirt",
+    "aether:holystone",
+    "aether:holystone_bricks",
+    "aether:aether_grass_block",
+    "deep_aether:holystone_tiles",
+    "aether:skyroot_planks",
+    "aether:pillar",
+    "aether:skyroot_leaves",
+    "deep_aether:holystone_tile_stairs",
+    "create:brass_block",
+    "aether:holystone_brick_slab",
+    "aether:stripped_skyroot_log",
+    "aether:holystone_brick_wall",
+    "aether:quicksoil_glass"
+  ],
+  "recoverable": [
+    "aether:altar",
+    "aether:freezer",
+    "aether:incubator",
+    "ars_nouveau:source_jar"
+  ],
+  "recovery": "Altar, freezer, incubadora e jarros saem com picareta. Colunas e azulejos voltam como pedra clara.",
+  "manual": [
+    "O telescópio é cenário de cobre e latão. O piso do terraço traz o norte medido.",
+    "Altar, freezer e incubadora esperam ambrósio do jogador."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Rotunda de trabalho",
+      6,
+      12,
+      10
+    ],
+    [
+      "Terraço da luneta",
+      13,
+      22,
+      16
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 6,
+    "spacing": 56,
+    "depth": 1,
+    "radius": 44
+  }
+}

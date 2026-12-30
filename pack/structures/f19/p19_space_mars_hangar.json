@@ -1,0 +1,56 @@
+{
+  "id": "p19_space_mars_hangar",
+  "title": "Hangar de integração",
+  "kind": "piece",
+  "category": "espaço",
+  "function": "Montagem de estágios e oficina",
+  "organization": "Atlas Aerospace",
+  "era": 8,
+  "dimension": "ad_astra:mars",
+  "biomes": [
+    "ad_astra:martian_wastelands",
+    "ad_astra:martian_canyon_creek"
+  ],
+  "equipment": [
+    "computercraft:computer_normal"
+  ],
+  "decoration": [
+    "ad_astra:mars_stone",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "ad_astra:mars_sand",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "ad_astra:mars_cobblestone",
+    "create:industrial_iron_block",
+    "immersiveengineering:steel_fence",
+    "factory_blocks:hazard",
+    "ad_astra:steel_plating",
+    "createdeco:brown_shipping_container",
+    "ad_astra:small_white_industrial_lamp"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal"
+  ],
+  "recovery": "Bancadas e guincho saem com chave do Create; computador com picareta.",
+  "manual": [
+    "Nave central de 15 de altura livre com ponte rolante. O estágio sobre os berços é cênico e vazio."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Hangar",
+      6,
+      14,
+      8
+    ],
+    [
+      "Mezanino",
+      11,
+      17,
+      13
+    ]
+  ]
+}

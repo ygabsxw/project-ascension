@@ -1,0 +1,88 @@
+{
+  "id": "p19_vehicle_research_ship",
+  "title": "Navio de pesquisa oceânica",
+  "kind": "schematic",
+  "category": "embarcação",
+  "function": "Expedição com laboratório, pórtico para submersível e heliponto na proa",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create_high_seas:anchor",
+    "create_high_seas:boat_engine",
+    "create_high_seas:rudder",
+    "create_submarine:sonar",
+    "minecraft:cartography_table",
+    "minecraft:cauldron",
+    "minecraft:lectern",
+    "minecraft:smoker",
+    "simulated:navigation_table",
+    "simulated:orange_portable_engine",
+    "simulated:physics_assembler",
+    "simulated:rope_winch",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:orange_painted_planks",
+    "regions_unexplored:red_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:red_painted_slab",
+    "regions_unexplored:gray_painted_slab",
+    "regions_unexplored:orange_painted_slab",
+    "regions_unexplored:light_blue_painted_planks",
+    "regions_unexplored:orange_painted_stairs",
+    "regions_unexplored:yellow_painted_slab",
+    "regions_unexplored:white_painted_slab",
+    "create:metal_girder",
+    "regions_unexplored:yellow_painted_planks",
+    "regions_unexplored:red_painted_stairs"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 14×26×50. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em dique seco ou sobre a água rasa, com o casco livre dos lados. 2) Trocar os marcadores pelas peças reais. 3) Colar casco, convés, casas e mastros com Super Glue numa seleção só, sem o cais. 4) Acionar o physics_assembler com o casco já apoiado na água. Ferramentas: Super Glue, Wrench, Engineer's Goggles e balde para secar o porão. O submersível amarelo do berço é maquete. A versão navegável é a planta p19_vehicle_micro_submersible.",
+    "Massa/equilíbrio · Estimativa vazia de 1518 unidades de massa pelas classes do Sable, com centro perto de x 6.6, y 7.7, z 24.4, sem os marcadores e as peças manuais. Casco médio com superestrutura à frente do centro. Marcar a linha d'água vazio e carregar aos poucos, sempre pelo centro. O submersível fica sobre a popa. Lastrear a proa com carga no porão dianteiro.",
+    "Propulsão · Quatro boat_engine na popa. Os quatro portable_engine do porão movem guinchos e hélices adicionais.",
+    "Controle · steering_wheel e throttle_lever no passadiço. O pórtico laranja da popa lança o submersível pelo guincho superior.",
+    "Combustível/energia · Motores vazios. O computador do laboratório sai sem programa e sem disco.",
+    "Segurança · Heliponto só com o navio parado. Lançar submersível com mar calmo e âncora no fundo.",
+    "Desmontagem · Atracar em água rasa, parar o motor, recolher a âncora e acionar o physics_assembler. Esvaziar baús antes.",
+    "Pendências · Flutuação, estanqueidade, velocidade e governo não foram testados no jogo. Conferir alcance do sonar instalado no passadiço, pois ele pode exigir contato com a água.",
+    "Peça manual · 6,4,49 · simulated:swivel_bearing · 1 · face para baixo, sobre o leme · no lugar do bloco laranja acima do rudder · custo a conferir no JEI",
+    "Peça manual · 6,13,45 · create_submarine:steel_cable · 1 · do guincho ao submersível · conferir o comprimento máximo · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Porão e máquinas",
+      0,
+      5,
+      3
+    ],
+    [
+      "Laboratório e refeitório",
+      6,
+      9,
+      8
+    ],
+    [
+      "Cabines",
+      10,
+      13,
+      12
+    ],
+    [
+      "Passadiço",
+      14,
+      17,
+      16
+    ]
+  ]
+}

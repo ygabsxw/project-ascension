@@ -1,0 +1,112 @@
+{
+  "id": "p19_sea_icebreaker",
+  "title": "Quebra-gelo preso na banquisa",
+  "kind": "natural",
+  "category": "embarcação",
+  "function": "Navio polar de pesquisa e apoio, com laboratório de testemunhos",
+  "organization": "Abyssal Research",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean",
+    "minecraft:snowy_beach"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:fluid_tank",
+    "create:mechanical_drill",
+    "create_submarine:ballast_tank",
+    "create_submarine:sonar",
+    "create_submarine:submarine_propeller",
+    "createdieselgenerators:large_diesel_engine",
+    "jurassicreborn:fossil_cleaner",
+    "mekanism:basic_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "simulated:navigation_table",
+    "simulated:rope_winch",
+    "simulated:steering_wheel",
+    "tfmg:electric_motor"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_colored_red",
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_colored_white",
+    "createdeco:industrial_iron_catwalk_railing",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "factory_blocks:grate",
+    "create:industrial_iron_block",
+    "factory_blocks:rust_plates",
+    "immersiveengineering:concrete_brick_cracked",
+    "mcwlights:white_ceiling_light",
+    "mcwdoors:spruce_classic_door",
+    "mcwdoors:metal_reinforced_door"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:fluid_tank",
+    "create:mechanical_drill",
+    "create_submarine:ballast_tank",
+    "create_submarine:sonar",
+    "create_submarine:submarine_propeller",
+    "createdieselgenerators:large_diesel_engine",
+    "jurassicreborn:fossil_cleaner",
+    "mekanism:basic_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "simulated:navigation_table",
+    "simulated:rope_winch",
+    "simulated:steering_wheel",
+    "tfmg:electric_motor"
+  ],
+  "recovery": "Usar chave do Create nos motores a diesel e hélices, picareta nos tanques. Eletrônica sai com picareta comum.",
+  "manual": [
+    "Motores e geradores saem frios e sem combustível. Conferir a chave do Create antes de retirar.",
+    "Sonar e consoles do passadiço saem desligados e sem ligação elétrica.",
+    "O casco abaixo da linha d'água é estanque."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Praça de máquinas e porões",
+      3,
+      6,
+      5
+    ],
+    [
+      "Cabines",
+      7,
+      10,
+      9
+    ],
+    [
+      "Convés e refeitório",
+      11,
+      15,
+      13
+    ],
+    [
+      "Oficiais e rádio",
+      16,
+      19,
+      18
+    ],
+    [
+      "Passadiço",
+      20,
+      24,
+      22
+    ]
+  ],
+  "placement": {
+    "mode": "coast",
+    "ground": 8,
+    "spacing": 56,
+    "depth": 1,
+    "radius": 50
+  }
+}

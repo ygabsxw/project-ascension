@@ -1,0 +1,69 @@
+{
+  "id": "p19_vehicle_mobile_lab",
+  "title": "Laboratório móvel",
+  "kind": "schematic",
+  "category": "veículo",
+  "function": "Análise de campo com bancada, energia própria e abrigo para dois",
+  "organization": "Aether Institute",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:shaft",
+    "minecraft:cartography_table",
+    "minecraft:lectern",
+    "offroad:wheel_mount",
+    "simulated:cyan_portable_engine",
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever",
+    "simulated:velocity_sensor"
+  ],
+  "decoration": [
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:cyan_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:cyan_painted_slab",
+    "create:industrial_iron_block",
+    "regions_unexplored:black_painted_planks",
+    "regions_unexplored:black_painted_slab",
+    "regions_unexplored:gray_painted_slab",
+    "regions_unexplored:white_painted_slab",
+    "regions_unexplored:white_painted_stairs",
+    "createdeco:zinc_door",
+    "create:andesite_bars",
+    "create:rose_quartz_lamp",
+    "bellsandwhistles:headlight"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 9×13×27. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em piso plano e firme. 2) Retirar os gabaritos pretos e encaixar os pneus nos wheel_mount. 3) Completar eixo, engrenagens e sinal. 4) Colar o corpo inteiro com Super Glue numa só seleção, sem pegar o chão. 5) Ligar o physics_assembler. Ferramentas: Super Glue, Wrench e Engineer's Goggles. Recolher o toldo, que é a parte leste acima da porta, antes de montar e rodar.",
+    "Massa/equilíbrio · Estimativa vazia de 422 unidades de massa pelas classes do Sable, com centro perto de x 3.6, y 4.2, z 13.9, sem os marcadores e as peças manuais. Usa seis pneus grandes. Regular a força da suspensão na caixa de valor de cada wheel_mount até o corpo ficar nivelado. Bancada à esquerda e reservatórios à direita equilibram os bordos.",
+    "Propulsão · O portable_engine gira o eixo traseiro já impresso. A ligação entre motor e eixo (corrente ou engrenagem) fica com o jogador, pois o sentido e a rotação dependem da relação escolhida.",
+    "Controle · steering_wheel e throttle_lever no posto do piloto. Levar o sinal às laterais dos wheel_mount dianteiros para esterçar e ao topo de cada um para frear, com redstone ou Redstone Link, como no Ponder do Offroad. ",
+    "Combustível/energia · portable_engine sai vazio e apagado. Abastecer com combustível de fornalha e conferir o consumo no Goggles. Os sensores solares do teto são cobertura decorativa. Computador sem programa e sem energia.",
+    "Segurança · Testar a direção em baixa rotação num pátio fechado. Não entrar em ladeira nem carregar antes de testar o freio.",
+    "Desmontagem · Parar no plano, cortar a rotação, esvaziar carga e motor e acionar o physics_assembler outra vez. Retirar os pneus por último.",
+    "Pendências · Montagem, tração, direção e frenagem não foram testadas no jogo. Confirmar a orientação do volante e a face de saída do motor. ",
+    "Peça manual · 6,1,4 · offroad:large_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 0,1,4 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 6,1,17 · offroad:large_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 0,1,17 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 6,1,21 · offroad:large_tire · 1 · encaixar na face leste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI",
+    "Peça manual · 0,1,21 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Cabine e laboratório",
+      2,
+      6,
+      4
+    ]
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "p19_vehicle_fishing_trawler",
+  "title": "Traineira de pesca",
+  "kind": "schematic",
+  "category": "embarcação",
+  "function": "Pesca costeira com porão de peixe, guincho e pórtico de rede",
+  "organization": "Abyssal Research",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create_high_seas:anchor",
+    "create_high_seas:boat_engine",
+    "create_high_seas:rudder",
+    "create_high_seas:wind_vane",
+    "minecraft:barrel",
+    "minecraft:smoker",
+    "simulated:navigation_table",
+    "simulated:physics_assembler",
+    "simulated:rope_winch",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "regions_unexplored:red_painted_planks",
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:blue_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "regions_unexplored:red_painted_slab",
+    "regions_unexplored:blue_painted_slab",
+    "regions_unexplored:blue_painted_stairs",
+    "regions_unexplored:white_painted_slab",
+    "create:rose_quartz_lamp",
+    "create:blue_seat",
+    "regions_unexplored:gray_painted_stairs",
+    "create:andesite_casing"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 9×21×30. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir em dique seco ou sobre a água rasa, com o casco livre dos lados. 2) Trocar os marcadores pelas peças reais. 3) Colar casco, convés, casas e mastros com Super Glue numa seleção só, sem o cais. 4) Acionar o physics_assembler com o casco já apoiado na água. Ferramentas: Super Glue, Wrench, Engineer's Goggles e balde para secar o porão. A linha branca do casco é a altura prevista da água.",
+    "Massa/equilíbrio · Estimativa vazia de 470 unidades de massa pelas classes do Sable, com centro perto de x 4.5, y 5.5, z 15.2, sem os marcadores e as peças manuais. Casco de 9 blocos de boca com porão central. Marcar a linha d'água vazio e carregar aos poucos, sempre pelo centro. Peixe e gelo no porão, nunca no convés. O pórtico sobe o centro.",
+    "Propulsão · Dois boat_engine na popa, com a hélice abaixo da linha d'água.",
+    "Controle · steering_wheel e throttle_lever no passadiço. O leme já fica na popa. Montar sob swivel_bearing para governar.",
+    "Combustível/energia · Motores vazios. Abastecer com combustível de fornalha e levar o dobro da ida.",
+    "Segurança · Testar em água abrigada e rasa, com âncora pronta. Fechar as escotilhas antes de sair.",
+    "Desmontagem · Atracar em água rasa, parar o motor, recolher a âncora e acionar o physics_assembler. Esvaziar baús antes.",
+    "Pendências · Flutuação, estanqueidade, velocidade e governo não foram testados no jogo. ",
+    "Peça manual · 4,3,29 · simulated:swivel_bearing · 1 · face para baixo, sobre o leme · no lugar do bloco cinza acima do rudder · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Porão",
+      0,
+      3,
+      2
+    ],
+    [
+      "Convés e cozinha",
+      4,
+      7,
+      6
+    ],
+    [
+      "Passadiço",
+      8,
+      11,
+      10
+    ]
+  ]
+}
