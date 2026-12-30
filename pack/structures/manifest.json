@@ -4668,9 +4668,9 @@
       "size": [
         75,
         31,
-        55
+        75
       ],
-      "blocks_non_air": 13822,
+      "blocks_non_air": 24597,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4680,62 +4680,100 @@
       "separation": 36,
       "loot_table": "ascension:chests/p12_orbital",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station_f19.nbt",
       "templates": [
         {
-          "location": "ascension:orbital_derelict_station",
+          "location": "ascension:orbital_derelict_station_f19",
           "pool": "ascension:orbital_derelict",
           "weight": 3,
           "size": [
             75,
             31,
-            55
+            75
           ],
-          "blocks_non_air": 7025,
-          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt"
+          "blocks_non_air": 7011,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station_f19.nbt"
         },
         {
-          "location": "ascension:orbital_derelict_freighter",
+          "location": "ascension:orbital_derelict_freighter_f19",
           "pool": "ascension:orbital_derelict",
           "weight": 2,
           "size": [
             75,
             31,
-            55
+            49
           ],
-          "blocks_non_air": 6797,
-          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_freighter.nbt"
+          "blocks_non_air": 17586,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_freighter_f19.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt",
+        "pack/kubejs/data/ascension/structure/orbital_derelict_freighter.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
         "ad_astra:compressor",
         "ad_astra:cryo_freezer",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
+        "ad_astra:gravity_normalizer",
         "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:oxygen_sensor",
+        "ad_astra:radio",
+        "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_pillar",
+        "ad_astra:steel_plating",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
-        "ae2:charger",
-        "ae2:crafting_monitor",
-        "ae2:crafting_unit",
-        "ae2:drive",
-        "ae2:energy_acceptor",
-        "ae2:inscriber",
-        "ae2:molecular_assembler",
+        "computercraft:computer_advanced",
+        "computercraft:computer_normal",
+        "computercraft:disk_drive",
         "computercraft:monitor_normal",
+        "computercraft:printer",
+        "computercraft:speaker",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:capacitor_hv",
+        "immersiveengineering:capacitor_mv",
+        "immersiveengineering:crate",
+        "immersiveengineering:logic_unit",
+        "immersiveengineering:sheetmetal_aluminum",
+        "immersiveengineering:sheetmetal_colored_black",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_copper",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
-        "immersiveengineering:wooden_barrel",
-        "mekanism:basic_chemical_tank"
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_copper",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "immersiveengineering:toolbox_block",
+        "mekanism:basic_chemical_tank",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:chemical_oxidizer",
+        "mekanism:crusher",
+        "mekanism:electric_pump",
+        "mekanism:electrolytic_separator",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "mekanism:formulaic_assemblicator",
+        "mekanism:precision_sawmill",
+        "mekanism:rotary_condensentrator",
+        "simplylight:illuminant_light_blue_block_on",
+        "simulated:navigation_table",
+        "simulated:steering_wheel",
+        "simulated:throttle_lever",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },
