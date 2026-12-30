@@ -1,0 +1,73 @@
+{
+  "id": "p19_terra_roadside_stop",
+  "title": "Parada Quilômetro Zero",
+  "kind": "natural",
+  "category": "serviços",
+  "function": "Posto, lanchonete e oficina de beira de estrada",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:sunflower_plains",
+    "minecraft:savanna_plateau",
+    "biomesoplenty:lush_savanna",
+    "biomesoplenty:scrubland",
+    "regions_unexplored:grassland"
+  ],
+  "equipment": [
+    "actuallyadditions:coffee_machine",
+    "candlelight:quartz_stove",
+    "create:red_toolbox",
+    "refurbished_furniture:light_gray_kitchen_sink"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_aluminum",
+    "jurassicreborn:corrugated_steel",
+    "immersiveengineering:sheetmetal_steel",
+    "createdeco:red_shipping_container",
+    "candlelight:quartz_counter",
+    "simplylight:illuminant_panel",
+    "another_furniture:red_sofa",
+    "mcwlights:classic_street_lamp",
+    "another_furniture:red_stool",
+    "mcwdoors:metal_windowed_door",
+    "refurbished_furniture:white_bath",
+    "mcwroofs:red_striped_awning",
+    "factory_blocks:rust_plates",
+    "mcwdoors:metal_reinforced_door"
+  ],
+  "recoverable": [
+    "actuallyadditions:coffee_machine",
+    "candlelight:quartz_stove",
+    "create:red_toolbox",
+    "refurbished_furniture:light_gray_kitchen_sink"
+  ],
+  "recovery": "Bancada, máquina de café e eletrodomésticos saem com picareta. Os veículos são blocos comuns.",
+  "manual": [
+    "As bombas são peças de cena e não guardam combustível.",
+    "A oficina tem um carro no elevador e uma vaga livre. A lanchonete abre pelo degrau do meio."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio, oficina e lanchonete",
+      4,
+      9,
+      6
+    ],
+    [
+      "Coberturas e letreiro",
+      10,
+      25,
+      14
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 56
+  }
+}

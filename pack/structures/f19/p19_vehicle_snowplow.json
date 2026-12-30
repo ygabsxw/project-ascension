@@ -1,0 +1,66 @@
+{
+  "id": "p19_vehicle_snowplow",
+  "title": "Carro limpa-neve",
+  "kind": "schematic",
+  "category": "ferrovia",
+  "function": "Abertura de linha em bioma nevado, empurrado por locomotiva, com mirante para o vigia",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:contraption_controls",
+    "create:controls",
+    "create:mechanical_plough",
+    "create:steam_whistle",
+    "minecraft:crafting_table",
+    "minecraft:furnace"
+  ],
+  "decoration": [
+    "regions_unexplored:brown_painted_planks",
+    "regions_unexplored:yellow_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "create:railway_casing",
+    "regions_unexplored:black_painted_planks",
+    "create:track",
+    "regions_unexplored:yellow_painted_stairs",
+    "create:andesite_casing",
+    "create:andesite_ladder",
+    "regions_unexplored:black_painted_stairs",
+    "create:brown_seat",
+    "bellsandwhistles:andesite_bogie_steps",
+    "bellsandwhistles:headlight"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×10×22. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um small_bogey em cada marcador, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. Os quatro mechanical_plough ficam no pé da lâmina e fazem o trabalho de verdade. A cunha amarela é forma.",
+    "Massa/equilíbrio · Estimativa vazia de 315 unidades de massa pelas classes do Sable, com centro perto de x 3.5, y 4.5, z 11.6, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos.",
+    "Propulsão · Empurrado: vai na ponta da composição, com a locomotiva engatada atrás. Não tem engate na frente.",
+    "Controle · create:controls no mirante permite conduzir a composição olhando a linha. contraption_controls liga e desliga os arados.",
+    "Combustível/energia · O fogareiro e os barris saem vazios. Levar combustível para o apoio.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. Os arados quebram camadas de neve e plantas ao lado da via. Testar em trecho curto e conferir trilhos, sinais e tochas antes da linha toda. As asas laterais listradas são pintura na caixa, sem movimento.",
+    "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
+    "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
+    "Peça manual · 3,1,10 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,17 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Sala e plataforma",
+      3,
+      6,
+      5
+    ],
+    [
+      "Mirante",
+      5,
+      8,
+      8
+    ]
+  ]
+}

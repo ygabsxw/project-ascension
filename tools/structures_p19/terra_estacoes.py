@@ -236,8 +236,8 @@ def weather_station():
 # ---------------------------------------------------------------- roadside stop: garage, canopy, diner car and sign
 
 @natural("p19_terra_roadside_stop", title="Parada Quilômetro Zero", category="serviços", function="Posto, lanchonete e oficina de beira de estrada", era=3,
-         biomes=["minecraft:plains", "minecraft:savanna", "minecraft:sunflower_plains", "minecraft:savanna_plateau", "biomesoplenty:grassland", "biomesoplenty:lush_savanna",
-                 "biomesoplenty:scrubland", "regions_unexplored:prairie", "regions_unexplored:grassland"],
+         biomes=["minecraft:sunflower_plains", "minecraft:savanna_plateau", "biomesoplenty:lush_savanna",
+                 "biomesoplenty:scrubland", "regions_unexplored:grassland"],
          placement=place("land", G, 40, 1, 56), loot=STOP_LOOT, validation="visual",
          floors=[("Pátio, oficina e lanchonete", 4, 9, 6), ("Coberturas e letreiro", 10, 25, 14)],
          manual=["As bombas são peças de cena e não guardam combustível.", "A oficina tem um carro no elevador e uma vaga livre. A lanchonete abre pelo degrau do meio."],

@@ -1,0 +1,60 @@
+{
+  "id": "p19_genesis_valley_reserve_rock",
+  "title": "Reserva do vale · recinto da rocha",
+  "kind": "piece",
+  "category": "Genesis",
+  "function": "recinto rochoso com tocas, cascata e galeria de vidro",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "biomesoplenty:rocky_rainforest",
+    "biomesoplenty:rainforest",
+    "biomesoplenty:origin_valley"
+  ],
+  "equipment": [
+    "jurassicreborn:feeder"
+  ],
+  "decoration": [
+    "jurassicreborn:reinforced_stone",
+    "beachparty:thatch",
+    "beachparty:thatch_slab",
+    "jurassicreborn:reinforced_bricks",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:araucaria_leaves",
+    "jurassicreborn:araucaria_log",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:tempskya",
+    "jurassicreborn:dicksonia",
+    "jurassicreborn:liriodendrites",
+    "jurassicreborn:serenna_veriformans",
+    "jurassicreborn:umaltolepis"
+  ],
+  "recoverable": [
+    "jurassicreborn:feeder"
+  ],
+  "recovery": "Leve comedouros, câmeras, computador, tanque e gerador com picareta. Corte a passarela só depois de esvaziar os recintos.",
+  "manual": [
+    "Do mirante, desça a escada até a galeria. O vidro olha para a poça e para as duas tocas.",
+    "A porta de aço no fim da galeria dá no recinto. Mantenha fechada."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Galeria e recinto",
+      4,
+      9,
+      7
+    ],
+    [
+      "Mirante",
+      9,
+      15,
+      12
+    ]
+  ]
+}
