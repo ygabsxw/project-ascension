@@ -8,14 +8,10 @@
   "era": 3,
   "dimension": "minecraft:overworld",
   "biomes": [
-    "minecraft:plains",
-    "minecraft:savanna",
     "minecraft:sunflower_plains",
     "minecraft:savanna_plateau",
-    "biomesoplenty:grassland",
     "biomesoplenty:lush_savanna",
     "biomesoplenty:scrubland",
-    "regions_unexplored:prairie",
     "regions_unexplored:grassland"
   ],
   "equipment": [
@@ -52,7 +48,7 @@
     "A oficina tem um carro no elevador e uma vaga livre. A lanchonete abre pelo degrau do meio."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Pátio, oficina e lanchonete",

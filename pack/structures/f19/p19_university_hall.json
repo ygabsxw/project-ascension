@@ -33,7 +33,7 @@
     "O saguão fica sob a plateia. Os corredores laterais levam à frente do palco; o corredor central sobe até a última fila."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Palco, saguão e corredores",

@@ -1,7 +1,7 @@
 {
   "id": "p19_nether_geothermal",
   "title": "Posto geotérmico Fornalha Baixa",
-  "kind": "piece",
+  "kind": "natural",
   "category": "energia",
   "function": "Captação de calor da lava e geração a vapor",
   "organization": "Helios Energy",
@@ -53,7 +53,7 @@
     "Caldeira, motores a vapor e geradores térmicos estão vazios e desligados. Água, lava e transmissão são ligadas pelo jogador.",
     "Leve proteção contra fogo: a grade do convés deixa ver a lava."
   ],
-  "compatibility": "Core · sem alimentação · registro de altura fixa a propor ao integrador",
+  "compatibility": "Core · sem alimentação · altura fixa pelo modo fixed do catálogo",
   "validation": "visual",
   "floors": [
     [
@@ -74,5 +74,12 @@
       27,
       23
     ]
-  ]
+  ],
+  "placement": {
+    "mode": "fixed",
+    "ground": 31,
+    "spacing": 48,
+    "depth": 1,
+    "radius": 40
+  }
 }

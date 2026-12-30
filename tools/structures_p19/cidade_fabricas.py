@@ -34,7 +34,7 @@ def sawmill():
     fp = rect(9, 7, 39, 20) | rect(12, 2, 32, 7, 1)
     for x, z in grow(fp):
         k.put(c, x, 0, z, STO)
-        k.put(c, x, 1, z, "minecraft:polished_andesite" if (x, z) in fp else "minecraft:gravel" if False else STO)
+        k.put(c, x, 1, z, "minecraft:polished_andesite" if (x, z) in fp else STO)
     # Timber frame: posts, knee braces and tie beams on a 5 block grid.
     X = list(range(9, 40, 5))
     def ry(z):
@@ -92,7 +92,7 @@ def sawmill():
         for a in (-1, 1):
             k.put(c, x + a, 3, 12, "minecraft:iron_bars")
         k.put(c, x, 6, 12, S("createdeco:yellow_industrial_iron_lamp", facing="down", inverted=False, lit=False, waterlogged=False))
-        k.put(c, x, 7, 12, S(LOG, axis="x"))
+    k.fill(c, 15, 7, 12, 33, 7, 12, S(LOG, axis="x"), keep=True)
     eq(c, 12, 2, 12, "createaddition:electric_motor", facing="east")
     eq(c, 11, 2, 12, LV, facing="east")
     for x in range(13, 28):
@@ -120,6 +120,7 @@ def sawmill():
     k.put(c, 39, 4, 15, S(LOG, axis="z")), k.put(c, 39, 4, 16, S(LOG, axis="z"))
     # Log deck: raised skids and piled trunks.
     for x, z, n in ((36, 2, 4), (4, 4, 3)):
+        k.fill(c, x - 1, 0, z - 2, x + n, 0, z + 3, STO)
         for r in range(n):
             for i in range(n - r):
                 k.fill(c, x + i + (r + 1) // 2, 1 + r, z - 1, x + i + (r + 1) // 2, 1 + r, z + 2 - (r % 2), S("minecraft:spruce_log", axis="z"))
@@ -139,11 +140,16 @@ def sawmill():
     for x in (16, 22, 28):
         strut(c, (x, 8, 15), (x, 6, 14), STEEL)
     ladder(c, 7, 0, 14, 15, "east")
+    # Cobbled yard linking hall, shed, office and stacks.
+    for x in range(10, 47):
+        for z in range(9, 26):
+            if c.blocks.get((x, 0, z)) is None and (z >= 21 or x > 39) and z + abs(x - 34) * .3 < 30:
+                k.put(c, x, 0, z, rng.choice([STO, STO, "minecraft:gravel", "minecraft:mossy_cobblestone"]))
     # Drying shed: raised, louvred, with ventilated ridge.
     d = rect(22, 25, 44, 35)
     for x, z in d:
-        k.put(c, x, 0, z, STO if (x, z) not in grow(d, -1 if False else 0) or x % 4 == 0 else "minecraft:gravel" if False else STO)
-        k.put(c, x, 1, z, PL)
+        k.put(c, x, 0, z, STO)
+        k.put(c, x, 1, z, "minecraft:polished_andesite")
     for x in range(22, 45):
         for z in (25, 35):
             post = (x - 22) % 4 == 2 or x in (22, 44)
@@ -163,7 +169,7 @@ def sawmill():
     for x in (24, 31, 40):  # stickered boards with air gaps
         for z in (28, 31, 33):
             for y in (2, 4):
-                k.fill(c, x, y, z, x + 3, y, z, PL if (x + z) % 3 else "minecraft:stripped_spruce_wood")
+                k.fill(c, x, y, z, x + 3, y, z, "minecraft:birch_planks" if (x + z) % 3 else "minecraft:oak_planks")
                 for q in (0, 3):
                     k.put(c, x + q, y + 1, z, k.slab("minecraft:spruce_slab")) if y == 2 else None
     eq(c, 23, 2, 30, "create:encased_fan", facing="east")
@@ -174,17 +180,19 @@ def sawmill():
     for x, z in rect(8, 25, 16, 33):
         k.put(c, x, 0, z, STO)
     o.windows(0, ("south", "west", "east"), 2, 4, 1, 1, 2, cill="minecraft:cobblestone_stairs")
-    o.windows(1, H4, 3, 5, 1, 2, 2, cill="minecraft:spruce_stairs", skip=lambda x, z: False)
+    o.windows(1, H4, 3, 5, 1, 2, 2, cill="minecraft:spruce_stairs")
     o.outline(5, k.slab("minecraft:spruce_slab", "top"))
     gable(c, 8, 25, 16, 33, 9, "z", "minecraft:deepslate_tile_stairs", "minecraft:deepslate_tile_slab", PL, 1, 1)
     k.fill(c, 9, 9, 26, 15, 9, 32, PL)
-    o.door(12, 25, "north", "mcwdoors:spruce_cottage_door")
+    o.door(12, 25, "north", "mcwdoors:spruce_classic_door")
     k.put(c, 12, 1, 24, k.stair("minecraft:cobblestone_stairs", "south"))
     steps(c, 15, 2, 31, "north", 4, "minecraft:spruce_stairs")
     for z in (29, 30, 31):
         k.put(c, 14, 6, z, S("minecraft:spruce_fence"))
     k.put(c, 15, 6, 32, S("minecraft:spruce_fence"))
     room(c, 9, 26, 13, 32, 2, 3, "locker", [(12, 25)], "spruce", seed=3, light=LAMP)
+    for z in (26, 27, 31, 32):  # way through to the stairs
+        k.fill(c, 13, 2, z, 13, 3, z, AIR)
     room(c, 9, 26, 13, 32, 6, 3, "office", [(15, 28)], "spruce", seed=4, light=LAMP)
     # Yard: finished boards ready for the lorry.
     for x, z in ((41, 10), (44, 10), (41, 15), (44, 15)):
@@ -212,7 +220,7 @@ def glassworks():
     cx, cz, R = 19, 20, 12
     for x, z in round_(cx, cz, R + 1):
         k.put(c, x, 0, z, "minecraft:stone_bricks")
-        k.put(c, x, 1, z, "minecraft:polished_andesite" if math.hypot(x - cx, z - cz) > 5.6 else "minecraft:brick_slab" if False else CLK)
+        k.put(c, x, 1, z, "minecraft:polished_andesite" if math.hypot(x - cx, z - cz) > 5.6 else CLK)
     # Brick cone with a bottle profile.
     prof = lambda y: R if y <= 6 else R - (y - 6) * .62 if y <= 16 else max(2.6, R - 6.2 - (y - 16) * .38)  # noqa: E731
     for y in range(2, 32):
@@ -268,6 +276,7 @@ def glassworks():
     n.windows(0, ("north",), 2, 4, 2, 2, 2, cill=BS, lintel="minecraft:brick_slab")
     gable(c, 14, 2, 24, 8, 7, "x", "minecraft:deepslate_tile_stairs", "minecraft:deepslate_tile_slab", BR, 1, 1)
     for x, b in ((11, "minecraft:cut_sandstone"), (27, "minecraft:smooth_sandstone")):
+        disc(c, x, 0, 5, 3.2, "minecraft:stone_bricks")
         stack(c, x, 5, 1, 11, 2.7, 2.7, b, CLK, 5)
         for i, r in enumerate((2.7, 1.8, .8)):
             disc(c, x, 12 + i, 5, r, "minecraft:deepslate_tiles")
@@ -278,7 +287,7 @@ def glassworks():
         disc(c, x, 6, 5, 1.7, "minecraft:sand")
     eq(c, 19, 2, 5, "create:basin", facing="down")
     eq(c, 19, 4, 5, "create:mechanical_mixer")
-    eq(c, 20, 4, 5, "createaddition:electric_motor", facing="west") if False else k.put(c, 20, 4, 5, S("create:cogwheel", axis="y", waterlogged=False))
+    k.put(c, 20, 4, 5, S("create:cogwheel", axis="y", waterlogged=False))
     k.fill(c, 20, 5, 5, 20, 6, 5, S("create:shaft", axis="y", waterlogged=False))
     eq(c, 19, 2, 9, LV, facing="down")
     for x in (16, 17, 22):
@@ -316,14 +325,13 @@ def glassworks():
     for z in (17, 23):
         k.fill(c, 31, 2, z, 31, 5, z, CLK)
     k.fill(c, 31, 5, 17, 31, 5, 23, CLK)
-    e.windows(0, ("north", "south", "east"), 3, 5, 0, 3, 2, "minecraft:glass_pane", None, "minecraft:brick_slab", skip=lambda x, z: x == 44 and 19 <= z <= 23)
+    e.windows(0, ("north", "south"), 3, 5, 0, 3, 2, "minecraft:glass_pane", None, "minecraft:brick_slab")
+    e.windows(0, ("east",), 3, 7, 0, 3, 2, "minecraft:glass_pane", None, "minecraft:brick_slab", skip=lambda x, z: 20 <= z <= 22)
     e.windows(1, H4, 2, 4, 1, 2, 2, "minecraft:glass_pane", BS, None, arch=BS)
     e.outline(6, k.slab("minecraft:brick_slab", "top"))
     e.outline(e.top, lambda q: k.stair(BS, OPP[q], "top"))
     e.hip("minecraft:deepslate_tile_stairs", "minecraft:deepslate_tile_slab", 1, e.top + 1, 4)
     e.door(44, 21, "east", "mcwdoors:spruce_classic_door", canopy="minecraft:brick_slab")
-    for i, z in enumerate((15, 16, 26, 27)):
-        k.fill(c, 34 + (i % 2) * 4, 2, z if z in (15, 27) else z, 36 + (i % 2) * 4, 2, z, "minecraft:spruce_planks") if z in (15, 27) else None
     for x, g_ in ((34, "red"), (35, "yellow"), (36, "lime"), (38, "cyan"), (39, "blue"), (40, "magenta")):
         k.put(c, x, 3, 15, f"minecraft:{g_}_stained_glass" if x % 2 else S("cluttered:assorted_glass_jars", facing="south", waterlogged=False))
         k.put(c, x, 3, 27, f"minecraft:{g_}_glazed_terracotta")
@@ -332,15 +340,15 @@ def glassworks():
         k.put(c, 38, 2, z, S("mcwfurnitures:spruce_counter", facing="east"))
     k.put(c, 38, 3, 19, "another_furniture:service_bell")
     lights(c, 36, 17, 42, 25, 5, 4)
-    steps(c, 34, 2, 26, "north", 5, "minecraft:spruce_stairs") if False else steps(c, 35, 2, 24, "east", 5, "minecraft:spruce_stairs")
+    steps(c, 35, 2, 24, "east", 5, "minecraft:spruce_stairs")
     for x in range(35, 39):
         k.put(c, x, 7, 23, S("minecraft:spruce_fence"))
         k.put(c, x, 7, 25, S("minecraft:spruce_fence"))
     k.put(c, 34, 7, 24, S("minecraft:spruce_fence"))
-    wall(c, 33, 21, 43, 21, 7, 10, "minecraft:white_terracotta", [(41, 21)], "mcwdoors:spruce_cottage_door", "north")
+    wall(c, 33, 21, 43, 21, 7, 10, "minecraft:white_terracotta", [(41, 21)], "mcwdoors:spruce_classic_door", "north")
     room(c, 33, 15, 43, 20, 7, 4, "workshop", [(41, 21)], "spruce", seed=7, light=LAMP)
     for x in (36, 38, 40):
-        k.put(c, x, 7, 18, "minecraft:potters_table" if False else "minecraft:spruce_planks")
+        k.put(c, x, 7, 18, "minecraft:spruce_planks")
         k.put(c, x, 8, 18, S("minecraft:decorated_pot", facing="south", cracked=False, waterlogged=False))
     k.put(c, 42, 7, 26, S("handcrafted:spruce_desk", facing="west", color="none", waterlogged=False))
     k.put(c, 41, 7, 26, S("refurbished_furniture:spruce_chair", facing="east", tucked=False))
@@ -400,7 +408,7 @@ def battery_plant():
         k.fill(c, X, 9, 5, X, 9, 20, STEEL)
     H.pilasters(GR, 6, sides=("north",), y1=1, y2=9)
     H.windows(0, ("north",), 4, 6, 4, 2, 1, GL)
-    H.outline(4, k.slab("minecraft:smooth_quartz_slab", "top"), sides=("north",))
+    H.outline(4, k.slab("minecraft:smooth_quartz_slab", "top"), sides=("north",), corners=False)
     # Inbound bay to the west with canopy and pallets.
     k.fill(c, 6, 2, 11, 6, 5, 16, AIR)
     for z in (10, 17):
@@ -452,7 +460,7 @@ def battery_plant():
         k.put(c, x, 2, 7, S("mcwfurnitures:birch_modern_desk", facing="north", connection="single"))
         k.put(c, x, 3, 7, S("refurbished_furniture:computer", facing="south", powered=False) if x != 25 else S("cluttered:assorted_glass_jars", facing="south", waterlogged=False))
     for x in (26, 28):
-        k.put(c, x, 2, 15, S("mcwfurnitures:birch_wardrobe", facing="north", half="lower") if False else "minecraft:smooth_quartz")
+        k.put(c, x, 2, 15, "minecraft:smooth_quartz")
         k.put(c, x, 3, 15, S("cluttered:assorted_glass_jars", facing="north", waterlogged=False))
     # 4. Formation racks with isolation aisles.
     for x in (33, 35, 37):
@@ -478,7 +486,7 @@ def battery_plant():
         k.put(c, 48, 2, z - 1, "minecraft:black_concrete"), k.put(c, 48, 2, z + 3, "minecraft:black_concrete")
         k.fill(c, 48, 5, z - 1, 49, 5, z + 3, k.slab("immersiveengineering:slab_sheetmetal_steel", "top"))
     k.fill(c, 47, 2, 12, 47, 3, 12, AIR), k.door(c, 47, 2, 12, "mcwdoors:metal_door", "west")
-    D.flat(k.slab("minecraft:smooth_stone_slab") if False else GR)
+    D.flat(GR)
     pal(c, 43, 2, 8, 44, 8, 1, S("createdeco:cyan_shipping_container", axis="x", large=False)), pal(c, 43, 2, 17, 45, 17, 1, "factory_blocks:metalbox")
     lights(c, 44, 11, 44, 15, 6, 4)
     # South wing: two storeys of offices and a round glass foyer.
@@ -493,6 +501,11 @@ def battery_plant():
     O.outline(6, k.slab("minecraft:smooth_quartz_slab", "top"), sides=("south", "west"))
     O.outline(4, k.slab("minecraft:smooth_quartz_slab", "bottom"), sides=("south", "west"))
     O.outline(9, k.slab("minecraft:smooth_quartz_slab", "bottom"), sides=("south", "west"))
+    for y in (4, 6, 9):
+        for x in range(38, 43):
+            for z in (22, 23):
+                if (x, z) not in office and (x, z) not in hall:
+                    k.put(c, x, y, z, AIR)
     O.flat(GR, "minecraft:smooth_stone_slab")
     k.fill(c, 33, 2, 32, 35, 4, 32, GL)
     O.door(34, 32, "south", DOCK, double=(1, 0), canopy="minecraft:smooth_quartz_slab")
@@ -512,7 +525,6 @@ def battery_plant():
         for y in (2, 7):
             k.protect(c, *[(x, y + v, z) for v in (0, 1) for z in (25, 27)])
     k.fill(c, 14, 8, 22, 26, 9, 22, "minecraft:glass_pane")
-    k.fill(c, 14, 8, 21, 26, 9, 21, "minecraft:glass_pane") if False else None
     k.fill(c, 28, 2, 22, 28, 3, 22, AIR), k.fill(c, 28, 2, 21, 28, 3, 21, AIR)
     k.door(c, 28, 2, 21, "mcwdoors:metal_warning_door", "north"), k.put(c, 28, 4, 21, W)
     k.protect(c, *[(28, y, z) for y in (2, 3) for z in (19, 20, 22, 23)])

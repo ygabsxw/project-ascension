@@ -100,7 +100,7 @@ def deck(c, x1, x2, niches=(), z1=8, z2=18):
 
 
 def join(c, side, x, pool=EMPTY):
-    place_jigsaw(c, x, D - 1, ZT, side + "_up", GATE, GATE, pool if pool == EMPTY else "ascension:" + pool, SB)
+    place_jigsaw(c, x, D + 3, ZT, side + "_up", GATE, GATE, pool if pool == EMPTY else "ascension:" + pool, AIR)
 
 
 @natural("p19_city_rail_viaduct", title="Viaduto do Vale Fundo", category="ferrovia", function="Travessia ferroviária sobre vale",
@@ -155,17 +155,15 @@ def viaduct():
             k.put(c, a + s, G + 2, z, k.stair(STB, "west" if s > 0 else "east", "top"))
     # Rock and scree at the pier feet, inspection ladder and scaffold left by the crew.
     for a, b in P[1:5]:
-        for z in (4, 22):
-            x = (a + b) // 2 + rng.randint(-2, 2)
-            for i in range(9):
-                X, Z = x + rng.randint(-3, 3), z + rng.randint(-2, 2)
-                k.fill(c, X, G - 3, Z, X, G - 1 + rng.randint(0, 2), Z, rng.choice(["minecraft:stone", "minecraft:mossy_cobblestone", "minecraft:andesite", COB]), keep=True)
+        for x in range(a - 2, b + 3):
+            for z in (4, 5, 21, 22):
+                h = G - 1 + rng.randint(-1, 1) + (z in (5, 21)) * 2 - (x in (a - 2, b + 2)) * 2
+                k.fill(c, x, 0, z, x, h, z, rng.choice(["minecraft:stone", "minecraft:mossy_cobblestone", "minecraft:andesite", COB]), keep=True)
     for y in range(G - 6, D):
         k.put(c, 65, y, 13, S("minecraft:ladder", facing="east", waterlogged=False))
         k.protect(c, (65, y, 13))
-    k.fill(c, 65, D, 13, 65, D, 13, k.trapdoor("minecraft:iron_trapdoor", "west", "top")) if False else None
     for x, z in ((16, 6), (16, 9), (20, 6), (20, 9)):
-        k.fill(c, x, G - 5, z - 1, x, G + 7, z - 1, S("minecraft:scaffolding", bottom=False, distance=0, waterlogged=False))
+        k.fill(c, x, 0, z - 1, x, G + 7, z - 1, S("minecraft:scaffolding", bottom=False, distance=0, waterlogged=False))
     k.fill(c, 16, G + 8, 5, 20, G + 8, 8, "minecraft:spruce_planks")
     k.put(c, 17, G + 9, 6, BARREL)
     k.put(c, 18, G + 9, 6, k.slab("minecraft:stone_brick_slab"))
@@ -179,26 +177,47 @@ def viaduct():
     return c
 
 
-def terrace(c, x1, x2, z1, z2, bays, vault=True):
-    """Maciço de alvenaria: contrafortes, arcadas cegas e porão abobadado no nível do terreno."""
-    for x in range(x1, x2 + 1):
-        for z in range(z1, z2 + 1):
-            rim = min(x - x1, x2 - x, z - z1, z2 - z) < 2
-            for y in range(0 if rim else G - 1, D + 1):
-                if rim or y in (G - 1, G) or y >= G + 9:
-                    k.put(c, x, y, z, masonry(x, y, z))
-                else:
-                    k.put(c, x, y, z, AIR)
-            k.put(c, x, G, z, "minecraft:cobbled_deepslate" if not rim else masonry(x, G, z))
-            for y in range(D + 1, min(c.sy, D + 8)):
-                k.put(c, x, y, z, AIR)
-    for a, b in bays:  # recessed blind arches on both long faces, buttress between them
-        for z, s in ((z1, -1), (z2, 1)):
-            mfill(c, a - 1, 0, z + s, a - 1, D - 3, z + s)
-            mfill(c, b + 1, 0, z + s, b + 1, D - 3, z + s)
-            arch(c, a, b, D - 5, z + s, z + s, D - 3, AND)
-            k.put(c, a - 1, D - 2, z + s, k.stair(STB, "south" if s < 0 else "north", "top"))
-            k.put(c, b + 1, D - 2, z + s, k.stair(STB, "south" if s < 0 else "north", "top"))
+def massif(c, cells, hollow=(), openings=()):
+    """Maciço de alvenaria de planta livre, com saia no pé. hollow vira porão entre o terreno e G+8."""
+    for x, z in cells:
+        for y in range(G - 1 if (x, z) in hollow else 0, D + 1):
+            k.put(c, x, y, z, AIR if (x, z) in hollow and G < y < G + 9 else masonry(x, y, z))
+        if (x, z) in hollow:
+            k.put(c, x, G, z, "minecraft:cobbled_deepslate")
+        for y in range(D + 1, D + 8):
+            k.put(c, x, y, z, AIR)
+
+
+def skirt(c, cells, free=()):
+    """Saia de um bloco em volta do pé, com pingadeira."""
+    for x, z in grow(cells) - set(cells):
+        if (x, z) not in free and 0 <= x < c.sx and k.is_air(c, x, G + 1, z):
+            mfill(c, x, 0, z, x, G + 2, z)
+            k.put(c, x, G + 3, z, k.slab("minecraft:polished_andesite_slab"))
+
+
+def spiral(c, x, z, y0, F):
+    """Escada caracol de pedra em miolo 5x5, do piso y0 ao piso F."""
+    ring = [(x + i, z + 4, "east") for i in range(4)] + [(x + 4, z + 4 - i, "north") for i in range(4)]
+    ring += [(x + 4 - i, z, "west") for i in range(4)] + [(x, z + i, "south") for i in range(4)]
+    for a, b, _ in ring:
+        k.put(c, a, y0, b, AND)
+        k.fill(c, a, y0 + 1, b, a, F - 1, b, AIR)
+    mfill(c, x + 1, y0, z + 1, x + 3, F - 1, z + 3)
+    for y in range(y0 + 4, F - 2, 5):
+        for a, b in ((2, 1), (3, 2), (2, 3), (1, 2)):
+            k.put(c, x + a, y, z + b, k.lantern(False))
+    for i in range(F - y0):
+        a, b, f = ring[(i + 1) % 16]
+        f = ring[i % 16][2]
+        y = y0 + 1 + i
+        k.put(c, a, y, b, k.stair(STB, f))
+        if i:
+            k.put(c, a, y - 1, b, SB)
+        if y > F - 4:
+            k.fill(c, a, y + 1, b, a, F + 2, b, AIR)
+    for b in (1, 2, 3):
+        k.put(c, x + 1, F + 1, z + b, "minecraft:stone_brick_wall")
 
 
 def parapet(c, cells):
@@ -207,68 +226,58 @@ def parapet(c, cells):
         k.put(c, x, D + 2, z, k.slab("minecraft:polished_andesite_slab"))
 
 
-def outer_stair(c, x, z, facing, n, width=2):
-    """Escada externa de alvenaria encostada no maciço, do tabuleiro até bem abaixo do terreno."""
-    dx, dz = VEC[facing]
-    px, pz = VEC[CW[facing]]
-    for i in range(n):
-        for w in range(width):
-            a, b = x + dx * i + px * w, z + dz * i + pz * w
-            y = D - i
-            if y < 1:
-                return
-            for v in range(0, y):
-                k.put(c, a, v, b, masonry(a, v, b))
-            k.put(c, a, y, b, k.stair(STB, OPP[facing]))
-            for v in range(1, 5):
-                k.put(c, a, y + v, b, AIR)
-        a, b = x + dx * i + px * width, z + dz * i + pz * width
-        for v in range(0, y + 1):
-            k.put(c, a, v, b, masonry(a, v, b))
-        k.put(c, a, y + 1, b, "minecraft:stone_brick_wall")
-        k.put(c, a, y + 2, b, AIR)
-
-
 @piece("p19_city_viaduct_station", title="Estação Vale Fundo", category="ferrovia", function="Embarque, bilheteria e moradia do chefe",
        floors=[("Porão abobadado", G, G + 7, G + 3), ("Plataforma e saguão", D + 1, D + 5, D + 3), ("Moradia do chefe", D + 6, D + 10, D + 8)], loot={}, **COMMON)
 def station():
     rng = random.Random(3108)
     c = canvas(56, 58, 45)
     x1, x2, z1, z2 = 0, 49, 7, 36
-    bays = [(4, 12), (15, 23), (26, 34), (37, 45)]
-    terrace(c, x1, x2, z1, z2, bays)
-    # Store rooms under the terrace, open to the south through three real arches.
-    for a, b in bays[:3]:
-        m = (a + b) // 2
-        for z in (z2 + 1, z2, z2 - 1):
-            for x in range(a + 2, b - 1):
-                h = 6 - (abs(x - m) > 1)
-                k.fill(c, x, G + 1, z, x, G + h, z, AIR)
-        for x in range(a + 1, b):
-            k.put(c, x, G + 7, z2, AND)
-        for x in (a + 1, b - 1):
-            k.fill(c, x, G + 1, z2, x, G + 6, z2, AND)
-    for x in (13, 24, 35):
-        for z in range(z1 + 2, z2 - 1, 7):
+    track, block = rect(0, 7, 49, 20), rect(6, 19, 37, 36, 3) | rect(36, 19, 47, 31, 1)
+    plat = track | block
+    spans = [(4, 12), (15, 23), (26, 34), (37, 45)]
+    massif(c, {(x, z) for x, z in track if not any(a <= x <= b for a, b in spans)})
+    for a, b in spans:  # real arches under the tracks, vaulted through to the block behind
+        for x in range(a, b + 1):
+            for z in range(z1, 21):
+                k.put(c, x, D, z, SB)
+        arch(c, a, b, D - 4, z1, 20, D - 1, AND)
+        arch(c, a, b, D - 4, z1 - 1, z1 - 1, D - 1, AND, fill=False)
+    room_ = rect(8, 21, 35, 34, 2)
+    massif(c, block, room_)
+    skirt(c, block | {(x, z) for x, z in track if not any(a <= x <= b for a, b in spans)}, {(x, 37) for m in (12, 21, 30) for x in range(m - 2, m + 3)} | {(x, 32) for x in range(40, 43)})
+    for x in (9, 16, 17, 25, 26, 33):  # buttresses on the south front
+        mfill(c, x, 0, 37, x, D - 4, 37)
+        k.put(c, x, D - 3, 37, k.stair(STB, "north"))
+    for z in (22, 27, 32):
+        mfill(c, 5, 0, z, 5, D - 4, z), k.put(c, 5, D - 3, z, k.stair(STB, "east"))
+        mfill(c, 48, 0, z - 2, 48, D - 4, z - 2), k.put(c, 48, D - 3, z - 2, k.stair(STB, "west"))
+    # Vaulted stores behind three arched mouths.
+    for m in (12, 21, 30):
+        for x in range(m - 2, m + 3):
+            k.fill(c, x, G + 1, 35, x, G + 6 - (abs(x - m) > 1), 36, AIR)
+            k.put(c, x, G + 7 - (abs(x - m) > 1), 36, AND)
+        for x in (m - 3, m + 3):
+            k.fill(c, x, G + 1, 36, x, G + 6, 36, AND)
+        for z in (22, 27, 32):
+            for x, y in ((m - 3, G + 7), (m + 3, G + 7), (m - 2, G + 8), (m + 2, G + 8)):
+                k.put(c, x, y, z, k.stair(STB, "west" if x < m else "east", "top"), keep=True)
+        for y in range(G + 12, G + 14):  # small lunettes above
+            k.fill(c, m - 1, y, 36, m + 1, y, 36, "minecraft:iron_bars")
+        k.fill(c, m - 1, G + 14, 36, m + 1, G + 14, 36, AND)
+    for x in (16, 25):
+        for z in (22, 27, 32):
             mfill(c, x, G + 1, z, x + 1, G + 8, z + 1)
-        for z in range(z1 + 2, z2 - 1):
-            k.put(c, x, G + 8, z, AND)
-            k.put(c, x + 1, G + 8, z, AND)
-    for a, b in bays:  # vault ribs
-        for z in range(z1 + 2, z2 - 1, 7):
-            for x, y in ((a - 1, G + 7), (b + 1, G + 7), (a, G + 8), (b, G + 8)):
-                k.put(c, x, y, z, k.stair(STB, "west" if x < (a + b) / 2 else "east", "top"), keep=True)
-    lights(c, 8, 12, 45, 32, G + 8, 9)
-    for x in (4, 5, 6, 15, 16, 19):
-        k.put(c, x, G + 1, 10, BARREL)
-        k.put(c, x, G + 1, 11, S("supplementaries:sack", open=False))
-    shelf_row(c, 26, 9, 33, 9, G + 1, rng, "south")
-    heap(c, 41, 13, 3, 3, 3, G + 1, ["minecraft:coal_block", "minecraft:black_concrete_powder"], rng)
-    k.fill(c, 27, G + 1, 24, 32, G + 1, 24, k.slab("minecraft:spruce_slab", "top"))
-    k.put(c, 28, G + 2, 24, "minecraft:cartography_table")
-    chest(c, 18, G + 1, 10, OFFICE, "south")
-    for z in range(z1 + 2, 26):  # solid block carrying the clock tower
-        mfill(c, 46, G + 1, z, 47, G + 8, z)
+        for z in range(21, 35):
+            k.fill(c, x, G + 8, z, x + 1, G + 8, z, AND)
+    lights(c, 11, 24, 33, 32, G + 8, 9)
+    for x in (10, 11, 12, 18, 23):
+        k.put(c, x, G + 1, 21, BARREL)
+        k.put(c, x, G + 1, 22, S("supplementaries:sack", open=False))
+    shelf_row(c, 28, 21, 34, 21, G + 1, rng, "south")
+    heap(c, 32, 29, 2, 2, 3, G + 1, ["minecraft:coal_block", "minecraft:black_concrete_powder"], rng)
+    k.fill(c, 20, G + 1, 27, 23, G + 1, 27, k.slab("minecraft:spruce_slab", "top"))
+    k.put(c, 21, G + 2, 27, "minecraft:cartography_table")
+    chest(c, 20, G + 1, 21, OFFICE, "south")
     # Deck: rails to the buffer stop, low platform to the north, high platform to the south.
     k.fill(c, x1, D, ZT - 2, 45, D, ZT + 2, "minecraft:gravel")
     for x in range(x1, 45):
@@ -276,17 +285,13 @@ def station():
     k.fill(c, 45, D + 1, ZT - 1, 45, D + 2, ZT + 1, "minecraft:stripped_dark_oak_log")
     k.fill(c, 44, D + 2, ZT - 1, 44, D + 2, ZT + 1, "minecraft:red_concrete")
     for x in range(x1, x2 + 1):
-        for z in range(ZT + 3, z2 + 1):
+        for z in [q for q in range(ZT + 3, z2 + 1) if (x, q) in plat]:
             k.put(c, x, D + 1, z, "minecraft:smooth_stone" if z == ZT + 3 else "mcwpaths:andesite_flagstone" if z < 21 else AND)
         k.put(c, x, D + 1, ZT + 2, k.slab("minecraft:smooth_stone_slab", "top")) if x < 45 else None
     parapet(c, [(x, z1) for x in range(x1, x2 + 1)] + [(x2, z) for z in range(z1, ZT + 3)])
-    for x in range(x1, x2 + 1):
-        if not 9 <= x <= 36:
-            k.put(c, x, D + 2, z2, "minecraft:stone_brick_wall")
-    for z in range(ZT + 3, z2 + 1):
-        k.put(c, x2, D + 2, z, "minecraft:stone_brick_wall")
-        if z > ZT + 5:
-            k.put(c, x1, D + 2, z, "minecraft:stone_brick_wall")
+    for x, z in plat:
+        if z > ZT + 2 and any((x + a, z + b) not in plat for a, b in N8) and not (x == 0 and z <= ZT + 5):
+            k.put(c, x, D + 2, z, "minecraft:stone_brick_wall")
     for x in (3, 13, 23, 33, 43):
         k.put(c, x, D + 1, z1 + 2, k.stair("minecraft:spruce_stairs", "north"))
         k.put(c, x + 1, D + 1, z1 + 2, k.stair("minecraft:spruce_stairs", "north"))
@@ -350,15 +355,15 @@ def station():
     room(c, 19, 22, 24, 27, Y, 4, "living", [(18, 26), (26, 28)], "dark_oak", "green", 7, LAMP)
     # Platform canopy on slim iron columns with brackets.
     for x in range(5, 42, 6):
-        k.fill(c, x, F + 1, 18, x, F + 5, 18, S("minecraft:dark_oak_fence") if False else "minecraft:polished_blackstone_wall")
+        k.fill(c, x, F + 1, 18, x, F + 5, 18, "minecraft:polished_blackstone_wall")
         for s in (-1, 1):
-            k.put(c, x + s, F + 5, 18, k.stair("minecraft:dark_oak_stairs", "west" if s < 0 else "east", "top") if False else k.stair("minecraft:dark_oak_stairs", "east" if s < 0 else "west", "top"))
+            k.put(c, x + s, F + 5, 18, k.stair("minecraft:dark_oak_stairs", "east" if s < 0 else "west", "top"))
         k.put(c, x, F + 5, 17, k.stair("minecraft:dark_oak_stairs", "south", "top"))
         k.put(c, x, F + 5, 19, k.stair("minecraft:dark_oak_stairs", "north", "top"))
     for x in range(3, 44):
         for z, t in ((15, "top"), (16, "top"), (17, "double"), (18, "double"), (19, "double"), (20, "top")):
             k.put(c, x, F + 6, z, k.slab("minecraft:dark_oak_slab" if t == "double" else "minecraft:deepslate_tile_slab", t), keep=True)
-        k.put(c, x, F + 5, 15, S("minecraft:dark_oak_fence") if False else k.trapdoor("minecraft:dark_oak_trapdoor", "south", "top", True), keep=True)
+        k.put(c, x, F + 5, 15, k.trapdoor("minecraft:dark_oak_trapdoor", "south", "top", True), keep=True)
     for x in (8, 14, 26, 32, 38):
         k.put(c, x, F + 5, 18, LAMP)
         k.bench(c, x, F + 1, 20, "north", 2, "dark_oak") if x not in (20, 26) else None
@@ -381,11 +386,20 @@ def station():
     t.hip("minecraft:deepslate_tile_stairs", "minecraft:deepslate_tile_slab", 1, t.top + 1)
     k.fill(c, 43, t.top + 4, 27, 43, t.top + 6, 27, S("minecraft:lightning_rod", facing="up", powered=False, waterlogged=False))
     t.door(43, 24, "north", "mcwdoors:dark_oak_classic_door")
-    ladder(c, 45, F + 1, F + 11, 29, "north") if False else None
     k.fill(c, 45, F + 1, 29, 45, F + 10, 29, S("minecraft:ladder", facing="north", waterlogged=False))
     k.protect(c, *[(45, y, 29) for y in range(F, F + 12)])
-    k.put(c, 41, F + 1, 29, BARREL)
-    k.put(c, 41, F + 1, 28, BARREL)
+    spiral(c, 41, 25, G, F)
+    for z in (30, 31):  # ground door at the foot of the tower
+        k.fill(c, 41, G + 1, z, 41, G + 2, z, AIR)
+    k.door(c, 41, G + 1, 31, "mcwdoors:dark_oak_classic_door", "north")
+    for x in (40, 42):
+        k.fill(c, x, G + 1, 32, x, G + 3, 32, AND)
+    k.fill(c, 40, G + 4, 32, 42, G + 4, 32, AND)
+    k.fill(c, 36, G + 1, 27, 40, G + 3, 27, AIR)  # passage from the stores to the stair
+    for z in range(9, 19):  # blind arch on the end wall
+        k.fill(c, 49, G + 3, z, 49, D - 3, z, AIR)
+    arch(c, 9, 18, D - 5, 49, 49, D - 3, AND, axis="z")
+    k.put(c, 44, F + 1, 25, BARREL)
     k.put(c, 41, F + 6, 29, "minecraft:smithing_table")
     k.put(c, 43, F + 11, 27, "factory_blocks:gears")
     k.fill(c, 43, F + 12, 27, 43, F + 14, 27, S("minecraft:chain", axis="y", waterlogged=False))
@@ -393,26 +407,6 @@ def station():
     k.fill(c, 38, D + 1, z1 + 1, 38, D + 5, z1 + 1, "minecraft:cut_copper")
     k.fill(c, 38, D + 6, z1 + 1, 38, D + 6, z1 + 4, "minecraft:cut_copper")
     k.put(c, 38, D + 5, z1 + 4, S("minecraft:chain", axis="y", waterlogged=False))
-    # Way down: masonry stair along the south face to the ground and below it.
-    k.fill(c, 45, D + 2, z2, 48, D + 3, z2, AIR)
-    k.fill(c, 46, D + 1, z2 + 1, 48, D + 1, z2 + 3, AND)
-    mfill(c, 46, 0, z2 + 1, 48, D, z2 + 3)
-    for p in ((49, 1), (49, 2), (49, 3), (48, 3), (47, 3), (46, 3)):
-        k.put(c, p[0] if p[0] < 49 else 48, D + 2, z2 + p[1], "minecraft:stone_brick_wall")
-    k.fill(c, 46, D + 2, z2 + 1, 47, D + 4, z2 + 2, AIR)
-    k.put(c, 45, D + 1, z2 + 1, k.stair(STB, "east"))
-    k.put(c, 45, D + 1, z2 + 2, k.stair(STB, "east"))
-    for z in (1, 2):
-        mfill(c, 45, 0, z2 + z, 45, D, z2 + z)
-    outer_stair(c, 44, z2 + 2, "west", 30, 1)
-    outer_stair(c, 44, z2 + 1, "west", 30, 1) if False else None
-    for i in range(30):  # second lane by the wall, clear of the arcade openings
-        x, y = 44 - i, D - i
-        if y < 1:
-            break
-        mfill(c, x, 0, z2 + 1, x, y - 1, z2 + 1)
-        k.put(c, x, y, z2 + 1, k.stair(STB, "east"))
-        k.fill(c, x, y + 1, z2 + 1, x, y + 4, z2 + 1, AIR)
     join(c, "west", 0)
     return c
 
@@ -422,31 +416,33 @@ def station():
 def signal():
     rng = random.Random(3109)
     c = canvas(34, 50, 33)
-    x1, x2, z1, z2 = 4, 33, 7, 24
-    terrace(c, x1, x2, z1, z2, [(8, 15), (18, 25)])
-    for z in range(z1 + 2, z2 - 1, 5):  # solid ribs: the hollow has no use here
-        mfill(c, x1 + 2, G + 1, z, x2 - 2, G + 8, z)
-    # Rounded bastion closing the line.
-    for x in range(0, 5):
-        for z in range(z1, z2 + 1):
-            if math.hypot(5 - x, max(0, abs(z - 15.5) - 4)) <= 5.4:
-                mfill(c, x, 0, z, x, D, z)
-                k.fill(c, x, D + 1, z, x, D + 7, z, AIR)
+    x1, x2, z1, z2 = 4, 33, 7, 18
+    track = rect(4, 7, 33, 18) | {(x, z) for x in range(0, 5) for z in range(7, 19) if math.hypot(5 - x, max(0, abs(z - 12.5) - 2)) <= 5.4}
+    lobe, tur = rect(10, 17, 25, 26, 3), rect(26, 18, 32, 25)
+    spans = [(8, 15), (18, 25)]
+    piers = {(x, z) for x, z in track if not any(a <= x <= b for a, b in spans)}
+    massif(c, piers)
+    for a, b in spans:
+        for x in range(a, b + 1):
+            for z in range(z1, z2 + 1):
+                k.put(c, x, D, z, SB)
+        arch(c, a, b, D - 4, z1, z2, D - 1, AND)
+        arch(c, a, b, D - 4, z1 - 1, z1 - 1, D - 1, AND, fill=False)
+    massif(c, lobe | tur)
+    skirt(c, piers | lobe | tur, {(x, 26) for x in (26, 27, 28)})
+    for x in (13, 18, 22):
+        mfill(c, x, 0, 27, x, D - 4, 27), k.put(c, x, D - 3, 27, k.stair(STB, "north"))
     k.fill(c, 7, D, ZT - 2, x2, D, ZT + 2, "minecraft:gravel")
     for x in range(9, x2 + 1):
         k.put(c, x, D + 1, ZT, S("minecraft:rail", shape="east_west", waterlogged=False))
     k.fill(c, 8, D + 1, ZT - 1, 8, D + 2, ZT + 1, "minecraft:stripped_dark_oak_log")
     k.fill(c, 9, D + 2, ZT - 1, 9, D + 2, ZT + 1, "minecraft:red_concrete")
-    edge = {(x, z) for x in range(0, 34) for z in range(0, 33) if k.get(c, x, D, z) != AIR and (x, z) != (33, z)}
-    rim = [(x, z) for x, z in edge if any((x + a, z + b) not in edge for a, b in N4) and x < 33 and z >= z1 and z <= z2]
-    parapet(c, [p for p in rim if not (p[1] == z2 and 26 <= p[0] <= 28)])
-    for z in range(z1, z2 + 1):
-        if z in (z1, z2):
-            parapet(c, [(33, z)])
+    edge = track | lobe | tur
+    parapet(c, [(x, z) for x, z in edge if any((x + a, z + b) not in edge for a, b in N8) and (x, z) not in tur and not (x == 33 and 7 < z < 18)])
     # Signal box: stone base, timber lantern storey projecting over the track side.
     base = Vol(c, rect(13, 17, 22, 23), D, [5], masonry, "minecraft:spruce_planks", "minecraft:spruce_planks", corner=AND)
     base.windows(0, ("east", "west", "north"), 2, 4, 1, 2, 2, cill=STB, lintel="minecraft:stone_brick_slab", skip=lambda x, z: z == 17 and x > 17)
-    base.door(20, 17, "north", "mcwdoors:spruce_cottage_door")
+    base.door(20, 17, "north", "mcwdoors:spruce_classic_door")
     T, F = "minecraft:stripped_spruce_log", D + 5
     top = Vol(c, rect(12, 16, 23, 23), F, [4], "minecraft:spruce_planks", "minecraft:spruce_planks", "minecraft:spruce_planks", corner=T, band=T)
     for s in ("north", "east", "west"):
@@ -455,10 +451,8 @@ def signal():
                 k.fill(c, x, F + 2, z, x, F + 3, z, T if i % 4 == 3 else "minecraft:glass_pane")
     for x in range(12, 24, 3):  # brackets under the overhang
         k.put(c, x, F - 1, 16, k.stair("minecraft:spruce_stairs", "south", "top"))
-    top.hip("minecraft:spruce_stairs", "minecraft:spruce_slab", 1, F + 5) if False else None
     top.hip("minecraft:deepslate_tile_stairs", "minecraft:deepslate_tile_slab", 2, F + 4)
     k.fill(c, 21, F + 1, 21, 21, F + 9, 21, "minecraft:bricks")
-    k.put(c, 21, F + 1, 20, "minecraft:smoker") if False else None
     # Lever frame facing the track, desk behind, stairs up from the crew room.
     for x in range(15, 21):
         k.put(c, x, F + 1, 18, "minecraft:polished_deepslate")
@@ -469,10 +463,9 @@ def signal():
     k.put(c, 18, F + 1, 21, S("refurbished_furniture:spruce_chair", facing="south", tucked=False))
     chest(c, 19, F + 1, 22, OFFICE, "north")
     lights(c, 15, 19, 21, 20, F + 3, 5)
-    steps(c, 14, D + 1, 18, "south", 5, "minecraft:spruce_stairs") if False else steps(c, 19, D + 1, 22, "west", 5, "minecraft:spruce_stairs")
+    steps(c, 19, D + 1, 22, "west", 5, "minecraft:spruce_stairs")
     for x in (15, 16, 17):
         k.put(c, x, F + 1, 21, S("minecraft:spruce_fence"), keep=True)
-    k.put(c, 18, F + 1, 22, S("handcrafted:spruce_desk", facing="west", color="none", waterlogged=False)) if False else None
     room(c, 14, 18, 21, 20, D + 1, 4, "dorm", [(20, 17)], "spruce", "brown", 9, LAMP)
     # Semaphore, relay hut, tools and the tower stair.
     for x, h in ((27, 8), (30, 6)):
@@ -487,26 +480,15 @@ def signal():
         if x < 25:
             k.put(c, x, D + 2, 9, S("minecraft:stripped_spruce_log", axis="x"))
     k.put(c, 28, D + 1, 9, BARREL)
-    k.put(c, 28, D + 1, 21, BARREL)
-    k.put(c, 5, D + 1, 19, S("minecraft:campfire", facing="north", lit=False, signal_fire=False, waterlogged=False))
-    k.put(c, 5, D + 1, 21, k.stair("minecraft:spruce_stairs", "south"))
-    k.fill(c, 26, D + 1, z2, 28, D + 3, z2, AIR)
-    mfill(c, 26, 0, z2 + 1, 28, D, z2 + 2)
-    k.fill(c, 26, D + 1, z2 + 1, 28, D + 4, z2 + 2, AIR)
-    for z in (1, 2, 3):
-        mfill(c, 29, 0, z2 + z, 29, D, z2 + z)
-        k.put(c, 29, D + 1, z2 + z, "minecraft:stone_brick_wall")
-    for x in range(26, 29):
-        mfill(c, x, 0, z2 + 3, x, D, z2 + 3)
-        k.put(c, x, D + 1, z2 + 3, "minecraft:stone_brick_wall")
-    for lane in (1, 2, 3):
-        for i in range(26):
-            x, y = 25 - i, D - i
-            mfill(c, x, 0, z2 + lane, x, y - 1 if lane < 3 else y, z2 + lane)
-            if lane < 3:
-                k.put(c, x, y, z2 + lane, k.stair(STB, "east"))
-                k.fill(c, x, y + 1, z2 + lane, x, y + 4, z2 + lane, AIR)
-            else:
-                k.put(c, x, y + 1, z2 + 3, "minecraft:stone_brick_wall")
+    k.put(c, 5, D + 1, 16, S("minecraft:campfire", facing="north", lit=False, signal_fire=False, waterlogged=False))
+    k.put(c, 7, D + 1, 16, k.stair("minecraft:spruce_stairs", "east"))
+    # Stair turret: the way down to the valley floor.
+    head = Vol(c, rect(26, 19, 32, 25), D, [4], masonry, AND, "minecraft:spruce_planks", corner=AND)
+    head.windows(0, ("south", "east"), 1, 3, 1, 2, 2, cill=STB)
+    head.outline(D + 4, k.slab("minecraft:polished_andesite_slab", "top"))
+    head.hip("minecraft:deepslate_tile_stairs", "minecraft:deepslate_tile_slab", 1, D + 5)
+    head.door(30, 19, "north", "mcwdoors:spruce_classic_door")
+    spiral(c, 27, 20, G, D)
+    k.fill(c, 27, G + 1, 25, 27, G + 2, 25, AIR), k.door(c, 27, G + 1, 25, "mcwdoors:spruce_classic_door", "north")
     join(c, "east", 33)
     return c

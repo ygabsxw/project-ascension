@@ -8,14 +8,11 @@
   "era": 6,
   "dimension": "minecraft:overworld",
   "biomes": [
-    "minecraft:plains",
     "minecraft:savanna_plateau",
     "minecraft:desert",
     "minecraft:meadow",
-    "biomesoplenty:grassland",
     "biomesoplenty:dryland",
-    "regions_unexplored:steppe",
-    "regions_unexplored:prairie"
+    "regions_unexplored:steppe"
   ],
   "equipment": [
     "computercraft:computer_normal",

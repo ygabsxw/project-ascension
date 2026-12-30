@@ -8,14 +8,10 @@
   "era": 4,
   "dimension": "minecraft:overworld",
   "biomes": [
-    "minecraft:plains",
     "minecraft:meadow",
     "minecraft:forest",
     "minecraft:birch_forest",
     "minecraft:sunflower_plains",
-    "biomesoplenty:grassland",
-    "biomesoplenty:pasture",
-    "regions_unexplored:prairie",
     "regions_unexplored:grassland"
   ],
   "equipment": [
@@ -42,7 +38,7 @@
     "O campanário tem escada até o sino. Os mostradores do relógio são pintados e não marcam hora."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Salão de leitura e praça",

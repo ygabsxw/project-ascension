@@ -368,7 +368,7 @@ def scrap_yard(c, land, rng):
 
 @natural("p19_city_steel_mill", title="Siderúrgica Pedra Rubra", category="indústria", function="Produção de gusa, coque e perfis laminados",
          era=4, organization="Ascension Industries",
-         biomes=["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:badlands", "minecraft:wooded_badlands", "biomesoplenty:lush_savanna",
+         biomes=["minecraft:savanna_plateau", "minecraft:badlands", "minecraft:wooded_badlands", "biomesoplenty:lush_savanna",
                  "bloomingnature:baobab_savanna", "regions_unexplored:baobab_savanna"],
          placement=place("land", G, 72, 1, 60), floors=[("Pátio e galpões", G, G + 5, G + 3), ("Escritório e púlpito", G + 4, G + 9, G + 7)],
          loot={"p19_city_steel_office": table((3, [("iron_ingot", 5), ("coal", 6), ("iron_nugget", 5), "bucket", ("paper", 3)]),

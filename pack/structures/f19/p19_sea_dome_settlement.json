@@ -48,7 +48,7 @@
     "As quatro salas sob a galeria são clínica, escola, café e administração. Duas escadas sobem às hortas da galeria."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Praça e salas",
@@ -58,7 +58,7 @@
     ],
     [
       "Galeria alta",
-      15,
+      14,
       26,
       17
     ]

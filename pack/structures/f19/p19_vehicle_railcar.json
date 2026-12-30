@@ -38,14 +38,14 @@
     "Propulsão · Trem do Create de um carro só, com um condutor. Dispensa locomotiva e não precisa virar no fim da linha.",
     "Controle · create:controls nas duas pontas. Usar o da frente no sentido da viagem. Aceita Schedule.",
     "Combustível/energia · Combustível de fornalha em baú ou barril a bordo dá bônus de velocidade. Motor, radiador e escape são cenográficos.",
-    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. Leva doze passageiros sentados, contando os dois postos menos o condutor. Portas laterais pedem plataforma baixa.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. Oito poltronas no salão e um assento em cada posto. Portas laterais pedem plataforma baixa.",
     "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
     "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
     "Peça manual · 3,1,5 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
     "Peça manual · 3,1,20 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Salão e postos",

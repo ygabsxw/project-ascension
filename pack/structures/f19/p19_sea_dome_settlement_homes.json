@@ -37,7 +37,7 @@
     "Cada casa tem cozinha e sala embaixo e cama no jirau, com escada de marinheiro. As cores da base distinguem as famílias."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Térreo das casas",

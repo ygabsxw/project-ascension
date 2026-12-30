@@ -54,7 +54,7 @@
     "Antes de soltar animais, monte cerca e energia. O módulo de cerca Genesis encaixa por dentro do muro."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Garagem sob o deque",

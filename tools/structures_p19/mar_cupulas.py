@@ -140,7 +140,7 @@ def cherry(c, x, y, z, h, rng, r=2.6):
          floors=[("Praça e salas", F, F + 5, F + 3), ("Galeria alta", F + 5, F + 17, F + 8)], loot=LOOT, pools={},
          manual=[DRY, "A praça tem quatro túneis: casas ao norte e ao sul, fazenda a leste e mercado a oeste. Cada um tem duas portas estanques.",
                  "As quatro salas sob a galeria são clínica, escola, café e administração. Duas escadas sobem às hortas da galeria."],
-         recovery=REC)
+         recovery=REC, validation="visual")
 def plaza():
     """Cúpula em doze gomos de 35 blocos: lago-poço no centro, cerejeiras, quatro salas e galeria de hortas."""
     c = canvas(47, 32, 47)
@@ -292,7 +292,7 @@ def rooms_(c, core, m, rng):
 @piece(SLUG + "_homes", title="Assentamento das cúpulas · casas", category="moradia", function="Quatro casas em cúpula e jardim de inverno",
        era=6, organization="Abyssal Research", biomes=OCEANS_, pool=[(SLUG + "_homes", 1)],
        floors=[("Térreo das casas", F, F + 4, F + 3), ("Quartos no jirau", F + 5, F + 11, F + 7)],
-       manual=[DRY, "Cada casa tem cozinha e sala embaixo e cama no jirau, com escada de marinheiro. As cores da base distinguem as famílias."], recovery=REC)
+       manual=[DRY, "Cada casa tem cozinha e sala embaixo e cama no jirau, com escada de marinheiro. As cores da base distinguem as famílias."], recovery=REC, validation="visual")
 def homes():
     """Cacho de sete cúpulas: dois vestíbulos, quatro casas coloridas e um jardim de inverno ao fundo."""
     c = canvas(43, 24, 43)
@@ -400,7 +400,7 @@ def house_(c, core, p, hx, hz, s, col, bedc, dz, rng):
        era=6, organization="Abyssal Research", biomes=OCEANS_, pool=[(SLUG + "_farm", 1)],
        floors=[("Tanques e beneficiamento", F, F + 5, F + 2), ("Passarela de colheita", F + 5, F + 12, F + 7)],
        manual=[DRY, "Seis tanques de vidro cultivam kelp dentro da estufa. Do lado de fora há mais seis linhas no leito.",
-               "O fundo da estufa lava, seca e enfarda. As máquinas estão paradas e sem ligação."], recovery=REC)
+               "O fundo da estufa lava, seca e enfarda. As máquinas estão paradas e sem ligação."], recovery=REC, validation="visual")
 def farm():
     """Estufa em abóbada de 38 blocos com arcos brancos; tanques altos dos dois lados e linhas de kelp lá fora."""
     c = canvas(35, 26, 50)
@@ -514,7 +514,7 @@ def farm():
        era=6, organization="Abyssal Research", biomes=OCEANS_, pool=[(SLUG + "_market", 1)],
        floors=[("Bancas e poço de carga", F, F + 14, F + 2)],
        manual=[DRY, "A cúpula do fundo é o poço de carga. O submersível parado nele é cenário: para navegar, monte o seu com as peças do Deep Seas.",
-               "O quiosque central serve comida; as bancas são de peixe, tecido, plantas, ferragens, livros e louça."], recovery=REC)
+               "O quiosque central serve comida; as bancas são de peixe, tecido, plantas, ferragens, livros e louça."], recovery=REC, validation="visual")
 def market():
     """Cúpula de bancas com toldos listrados em volta de um quiosque; atrás, a doca de carga."""
     c = canvas(43, 28, 51)

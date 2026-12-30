@@ -50,7 +50,7 @@
     "Ponha comida no jurassicreborn:feeder do abrigo. O bebedouro já tem água."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Casa do tratador e campo",

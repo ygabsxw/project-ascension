@@ -31,7 +31,7 @@
     "Duas escadas, nas pontas do corredor. A porta de cada quarto fica no lado do corredor; as sacadas dão para o sul."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Sala comum, cozinha e quartos",

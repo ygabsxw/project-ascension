@@ -4,8 +4,8 @@ from structures_p19.terra_util import *
 CONC, STEEL, IRON, YEL = "immersiveengineering:concrete", "immersiveengineering:sheetmetal_steel", "immersiveengineering:sheetmetal_iron", "immersiveengineering:sheetmetal_colored_yellow"
 LAMP = S("createdeco:yellow_industrial_iron_lamp", facing="down", inverted=False, lit=False, waterlogged=False)
 GRATE = "immersiveengineering:steel_scaffolding_grate_top"
-PLAINS = ["minecraft:plains", "minecraft:savanna", "minecraft:desert", "biomesoplenty:grassland", "biomesoplenty:dryland", "biomesoplenty:shrubland",
-          "regions_unexplored:prairie", "regions_unexplored:steppe", "regions_unexplored:barley_fields"]
+PLAINS = ["minecraft:desert", "biomesoplenty:dryland", "biomesoplenty:shrubland",
+          "regions_unexplored:steppe", "regions_unexplored:barley_fields"]
 
 OIL_LOOT = {
     "p19_industry_oil_rail": table((3, [("iron_ingot", 4), ("coal", 3), ("create:andesite_alloy", 3), ("bucket", 1), ("redstone", 2), ("leather", 2)]),

@@ -51,7 +51,7 @@
     "O balão está preso ao guincho e não voa. As antenas e o cata-vento são só de leitura visual."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Neve e abrigos",

@@ -37,7 +37,7 @@
     "A ponte pênsil desce um bloco no meio. Do anel da árvore sai a escada da plataforma alta."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Passarela",

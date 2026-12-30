@@ -424,7 +424,7 @@ def hatchery():
     for x in range(45):
         for z in range(53):
             for v in range(1, 27):
-                if k.get(c, x, v, z) == "minecraft:moss_carpet" and k.is_air(c, x, v - 1, z):
+                if k.get(c, x, v, z) == "minecraft:moss_carpet" and k.get(c, x, v - 1, z).split("[")[0] not in gn.SOILS + ("minecraft:moss_block", "minecraft:hay_block"):
                     k.put(c, x, v, z, AIR)
     return done(c)
 

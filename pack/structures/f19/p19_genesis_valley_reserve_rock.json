@@ -42,7 +42,7 @@
     "A porta de aço no fim da galeria dá no recinto. Mantenha fechada."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Galeria e recinto",
