@@ -111,6 +111,7 @@ Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git
 | 26 | `p19_helios_thermal_plant` (Termelétrica Helios, era 5) | check sem erro, registro real, foto revista | usina térmica Helios |
 | 27 | `p19_sea_passenger_ferry` (Ferry encalhado, era 4); `p19_city_sports_ground` (Praça de Esportes do Vale, era 5) | check sem erro, registro real, foto revista | ferry encalhado e complexo esportivo |
 | 28 | `p19_nexus_archive_library` (Biblioteca e Arquivo da Rotunda, era 5) | check sem erro, registro real, foto revista | arquivo histórico Nexus |
+| 29 | `p19_plan_fusion_hall` (Salão de fusão, era 8) | check sem erro, registro real, foto revista | salão de fusão |
 
 ## Pendente em jogo
 
