@@ -42,13 +42,19 @@ Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) fora
 ## Pontos para o integrador
 
 1. `tools/f19/catalog.py --write` registra as peças novas. Rode só na integração; aqui existe apenas a prévia em `dist/p19/registro`.
-2. Nether: os quatro modos do contrato usam mapa de altura e colocariam a peça sobre o teto de bedrock. Proposta: modo `fixed`, sem `project_start_to_heightmap`, `start_height` absoluto, `terrain_adaptation: none`. Até lá a peça do Nether é `kind: piece`.
+2. Nether: resolvido pelo modo `fixed` (Y absoluto) que o Dev Minecraft pôs em `tools/f19/catalog.py`, ainda fora desta branch. `p19_nether_geothermal` já é `kind: natural` com `place("fixed", 31, 48, 1, 40)`; até o merge, `check.py` avisa que o registro dela não foi conferido.
 3. `tools/structures_p12/identity_p18.py`: incluir os slugs `p19_` em `OWNER`, pela organização de cada ficha.
 4. Visualizador: `farmersdelight:canvas_rug` aparece como cubo cheio; no modelo do JAR ele é fino.
 5. `registration()` em `tools/f19/catalog.py`: incluir `"liquid_settings": "ignore_waterlogging"` nos modos `coast` e `seabed`. Sem isso, escadas, lajes e baús dos interiores secos podem alagar.
-6. Peças com piso bem abaixo do solo (rift, seed vault, Sítio Zero, End, colisor): testar `terrain_adaptation: none`, porque `beard_thin` pode escavar um vão em volta do subsolo.
+6. Peças com piso bem abaixo do solo (rift, seed vault, Sítio Zero, End, colisor, pedreira, bunker Genesis): testar `terrain_adaptation: none`, porque `beard_thin` pode escavar um vão em volta do subsolo.
 7. Nether, valores pretendidos: `start_height` absoluto 31 (piso em Y 44), etapa `underground_decoration`, spacing 48.
 8. Jurassic Reborn 1.4.2: `cleaning_station`, `dna_extractor`, `dna_sequencer`, `dna_synthesizer`, `embryonic_machine` e `embryo_calcification_machine` parecem só kits sem função (leitura do JAR). As peças novas usam a linha atual, de `fossil_cleaner` a `incubator`. Conferir quests e receitas que citem as antigas.
+
+9. Biomas: a planície já estava cheia. As naturais novas evitam `minecraft:plains`, `minecraft:savanna`, `biomesoplenty:grassland`, `biomesoplenty:pasture` e `regions_unexplored:prairie`. Ainda usam algum deles: `p19_terra_rural_airfield` e `p19_genesis_safari_lodge`.
+
+## Cobertura
+
+Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git).
 
 ## Lotes
 
@@ -72,6 +78,7 @@ Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) fora
 | 15 | `p19_vehicle_biplane` (Biplano de acrobacia, era 3); `p19_vehicle_seaplane` (Hidroavião bimotor, era 5); `p19_vehicle_vtol_transport` (Transporte VTOL, era 8) | check sem erro, registro real, foto revista | biplano, hidroavião e transporte VTOL |
 | 16 | `p19_terra_university` (Campus universitário, era 4); `p19_university_labs` (Laboratórios do campus, era 4); `p19_university_hall` (Auditório do campus, era 4); `p19_university_housing` (Moradia estudantil, era 4); `p19_terra_weather_station` (Posto meteorológico Vento Norte, era 3); `p19_sea_marina` (Marina do Clube Náutico, era 3); `p19_sea_reef_station` (Posto do recife, era 3); `p19_genesis_plan_feeding_station` (Estação de alimentação Genesis, era 5); `p19_vehicle_railcar` (Automotriz aerodinâmica, era 5); `p19_vehicle_sleeper_car` (Carro-leito, era 5) | check sem erro, registro real, foto revista | universidade, estação meteorológica, marina, estação de recife e trens |
 | 17 | `p19_genesis_valley_reserve` (Reserva do vale Genesis, era 5); `p19_genesis_secret_bunker` (Bunker de genética Genesis, era 7); `p19_sea_dome_settlement` (Assentamento das cúpulas, era 6); `p19_genesis_plan_hatchery_dome` (Cúpula aviário e berçário Genesis, era 6); `p19_terra_roadside_stop` (Parada Quilômetro Zero, era 3); `p19_vehicle_snowplow` (Carro limpa-neve, era 4) | check sem erro, registro real, foto revista | reserva do vale, bunker, cúpulas submersas, berçário, parada de estrada e limpa-neve |
+| 18 | `p19_city_steel_mill` (Siderúrgica Pedra Rubra, era 4); `p19_city_rail_viaduct` (Viaduto do Vale Fundo, era 3); `p19_city_viaduct_station` (Estação Vale Fundo, era 3); `p19_city_viaduct_signal` (Casa do sinaleiro, era 3); `p19_fab_battery_plant` (Montadora de baterias Célula, era 5); `p19_fab_glassworks` (Vidraria do Cone, era 4); `p19_fab_sawmill` (Serraria de três lâminas, era 4); `p19_lab_climate_house` (Casa de climas, era 4); `p19_lab_materials` (Laboratório de ensaio de materiais, era 4) | check sem erro, registro real, foto revista | siderúrgica, viaduto ferroviário, três fábricas e dois laboratórios |
 
 ## Pendente em jogo
 

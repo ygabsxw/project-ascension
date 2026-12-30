@@ -1,0 +1,58 @@
+{
+  "id": "p19_lab_climate_house",
+  "title": "Casa de climas",
+  "kind": "schematic",
+  "category": "ciência",
+  "function": "Três climas de estufa, banco de sementes e propagação",
+  "organization": "Projeto Gênesis",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "immersiveengineering:cloche",
+    "immersiveengineering:connector_lv"
+  ],
+  "decoration": [
+    "create:waxed_oxidized_copper_tiles",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_fence",
+    "mcwdoors:spruce_classic_door",
+    "refurbished_furniture:dark_ceiling_light",
+    "immersiveengineering:sheetmetal_iron",
+    "mcwdoors:metal_windowed_door",
+    "mcwfurnitures:spruce_counter",
+    "cluttered:card_index",
+    "handcrafted:kitchen_hood",
+    "refurbished_furniture:computer",
+    "mcwfurnitures:spruce_bookshelf",
+    "mcwfurnitures:spruce_modern_desk"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: vidro, telha de cobre oxidado encerada, tijolo, terra, areia, pedra e mudas. Lista exata na mesa do Schematicannon.",
+    "Orientação: eixo leste-oeste, prédio de tijolo ao sul com a entrada em (23,2,38). Manter o norte sem sombra.",
+    "Climas: centro tropical com lago, ala oeste árida, ala leste de montanha. As antecâmaras de vidro em x=12 e x=34 separam os três.",
+    "Água: o lago central e o tanque a sudeste são enchidos à mão com balde depois da impressão.",
+    "Energia: conector LV em (17,2,28). Três immersiveengineering:cloche na sala de propagação, entregues vazios e sem ligação.",
+    "Partida: encher a água, pôr sementes e fertilizante nas redomas, só então ligar a energia.",
+    "Limitações: o clima é cenário, não muda bioma nem temperatura. Folhas são persistentes. O crescimento depende de luz do dia."
+  ],
+  "compatibility": "Immersive Engineering + Create · operação pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Trópico, deserto e montanha",
+      1,
+      5,
+      3
+    ],
+    [
+      "Galeria e herbário",
+      6,
+      11,
+      8
+    ]
+  ]
+}

@@ -23,7 +23,7 @@ PLANS = [
      r"heavy_helicopter|scout_airship|seaplane|utility_helicopter|vtol_transport)"),
     ("Navios e submarinos", "10–15", "oil_tanker vehicle_cargo_boat vehicle_exploration_submarine vehicle_rescue_catamaran",
      r"vehicle_(container_ship|fishing_trawler|research_ship|sailboat|tugboat|cargo_submarine|micro_submersible)"),
-    ("Trens e vagões", "10–15", "vehicle_ore_wagon", r"vehicle_(\w+_locomotive|\w+_wagon|metro_unit|passenger_car|shunter|sleeper_car)"),
+    ("Trens e vagões", "10–15", "vehicle_ore_wagon", r"vehicle_(\w+_locomotive|\w+_wagon|metro_unit|passenger_car|shunter|sleeper_car|railcar|snowplow)"),
     ("Genesis", "10–15", "carnivore_paddock geodesic_aviary herbivore_paddock", r"genesis_"),
     ("Foguetes e naves", "10–20", "space_cargo_ship space_explorer_rocket space_mining_vessel space_passenger_shuttle "
      "space_starter_rocket space_probe_sputnik space_comm_satellite", r"space_plan_(heavy_lifter|crew_shuttle|lander|mining_tug|"

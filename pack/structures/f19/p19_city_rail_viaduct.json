@@ -1,0 +1,63 @@
+{
+  "id": "p19_city_rail_viaduct",
+  "title": "Viaduto do Vale Fundo",
+  "kind": "natural",
+  "category": "ferrovia",
+  "function": "Travessia ferroviária sobre vale",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:windswept_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:stony_peaks",
+    "biomesoplenty:highland",
+    "biomesoplenty:coniferous_forest",
+    "biomesoplenty:seasonal_forest",
+    "bloomingnature:highland_woods",
+    "bloomingnature:larch_forest",
+    "regions_unexplored:mountains",
+    "regions_unexplored:pine_slopes"
+  ],
+  "equipment": [],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:steel_fence",
+    "supplementaries:sack"
+  ],
+  "recoverable": [],
+  "recovery": "Trilhos à mão; semáforo e bancadas com picareta. A alvenaria é da estrutura.",
+  "manual": [
+    "Três peças no mesmo nível: viaduto, estação a leste e casa do sinaleiro a oeste.",
+    "Os pilares descem 16 blocos abaixo do ponto central do terreno; em vale mais fundo, prolongar com o mesmo tijolo.",
+    "A via é contínua e sem energia: vagonetes precisam de trilhos energizados colocados pelo jogador."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Tabuleiro",
+      32,
+      36,
+      34
+    ],
+    [
+      "Base dos pilares",
+      15,
+      19,
+      17
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 16,
+    "spacing": 88,
+    "depth": 2,
+    "radius": 96
+  }
+}
