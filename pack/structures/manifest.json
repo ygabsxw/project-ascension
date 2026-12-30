@@ -4247,9 +4247,9 @@
       "size": [
         59,
         30,
-        49
+        59
       ],
-      "blocks_non_air": 21946,
+      "blocks_non_air": 33910,
       "biomes": [
         "ad_astra:venus_wastelands",
         "ad_astra:infernal_venus_barrens"
@@ -4260,61 +4260,97 @@
       "separation": 16,
       "loot_table": "ascension:chests/p12_venus_lab",
       "additional_loot_tables": [],
-      "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_f19a.nbt",
       "templates": [
         {
-          "location": "ascension:venus_atmospheric_lab_a",
+          "location": "ascension:venus_atmospheric_lab_f19a",
           "pool": "ascension:venus_atmospheric_lab",
           "weight": 3,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 10949,
-          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt"
+          "blocks_non_air": 18187,
+          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_f19a.nbt"
         },
         {
-          "location": "ascension:venus_atmospheric_lab_b",
+          "location": "ascension:venus_atmospheric_lab_f19b",
           "pool": "ascension:venus_atmospheric_lab",
           "weight": 2,
           "size": [
             59,
             30,
-            49
+            59
           ],
-          "blocks_non_air": 10997,
-          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_b.nbt"
+          "blocks_non_air": 15723,
+          "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_f19b.nbt"
         }
       ],
+      "legacy_templates": [
+        "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt",
+        "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_b.nbt"
+      ],
       "recoverable_equipment": [
-        "ad_astra:coal_generator",
+        "ad_astra:calorite_plating",
+        "ad_astra:calorite_plating_stairs",
+        "ad_astra:chiseled_venus_stone_bricks",
         "ad_astra:compressor",
         "ad_astra:cryo_freezer",
         "ad_astra:energizer",
-        "ad_astra:fuel_refinery",
         "ad_astra:iron_panel",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:launch_pad",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:polished_venus_stone",
+        "ad_astra:radio",
+        "ad_astra:small_white_industrial_lamp",
+        "ad_astra:vent",
+        "ad_astra:venus_cobblestone",
+        "ad_astra:venus_sand",
+        "ad_astra:venus_sandstone",
+        "ad_astra:venus_sandstone_bricks",
+        "ad_astra:venus_stone",
+        "ad_astra:venus_stone_brick_stairs",
+        "ad_astra:venus_stone_bricks",
         "ad_astra:water_pump",
-        "ad_astra_giselle_addon:fuel_loader",
-        "ad_astra_giselle_addon:rocket_sensor",
-        "adastraplanets:access_reader",
-        "computercraft:monitor_normal",
-        "immersiveengineering:sheetmetal_iron",
+        "computercraft:computer_normal",
+        "computercraft:printer",
+        "create_submarine:barometer",
+        "create_submarine:copper_pressurizer",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:capacitor_lv",
+        "immersiveengineering:capacitor_mv",
+        "immersiveengineering:crate",
+        "immersiveengineering:sheetmetal_aluminum",
         "immersiveengineering:sheetmetal_steel",
-        "industrialforegoing:fluid_extractor",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
         "mekanism:basic_chemical_tank",
-        "pneumaticcraft:air_compressor",
-        "pneumaticcraft:pressure_chamber_wall",
-        "pneumaticcraft:refinery",
-        "pneumaticcraft:refinery_output",
-        "pneumaticcraft:small_tank",
-        "pneumaticcraft:thermopneumatic_processing_plant"
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:chemical_crystallizer",
+        "mekanism:chemical_dissolution_chamber",
+        "mekanism:chemical_infuser",
+        "mekanism:chemical_oxidizer",
+        "mekanism:chemical_washer",
+        "mekanism:electric_pump",
+        "mekanism:electrolytic_separator",
+        "mekanism:rotary_condensentrator",
+        "simplylight:illuminant_light_blue_block_on",
+        "simulated:altitude_sensor",
+        "simulated:laser_sensor",
+        "simulated:navigation_table",
+        "simulated:optical_sensor",
+        "simulated:steering_wheel",
+        "simulated:throttle_lever",
+        "tfmg:brass_pipe",
+        "tfmg:electric_motor",
+        "tfmg:generator",
+        "tfmg:regular_engine",
+        "tfmg:voltmeter"
       ],
       "license": "CC0-1.0"
     },

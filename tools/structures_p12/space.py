@@ -352,9 +352,10 @@ ESPACO_SPECS: list[dict] = [
         "loot_table": "ascension:chests/p12_venus_lab",
         "additional_loot_tables": [],
         "elements": [
-            ("venus_atmospheric_lab_a", 3, lambda: surface("venus",0)),
-            ("venus_atmospheric_lab_b", 2, lambda: surface("venus",1)),
+            ("venus_atmospheric_lab_f19a", 3, base("venus_atmospheric_lab_f19a")),
+            ("venus_atmospheric_lab_f19b", 2, base("venus_atmospheric_lab_f19b")),
         ],
+        "legacy": ["venus_atmospheric_lab_a", "venus_atmospheric_lab_b"],
     },
     {
         "id": "mercury_solar_observatory",
