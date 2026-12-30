@@ -1,0 +1,93 @@
+{
+  "id": "p19_space_glacio_shaft",
+  "title": "Poço Aurora Branca",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Estação dentro do gelo com poço de extração",
+  "organization": "Aurora Space Agency",
+  "era": 9,
+  "dimension": "ad_astra:glacio",
+  "biomes": [
+    "ad_astra:glacio_snowy_barrens",
+    "ad_astra:glacio_ice_peaks"
+  ],
+  "equipment": [
+    "ad_astra:cryo_freezer",
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:furnace_heater",
+    "mekanism:basic_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump"
+  ],
+  "decoration": [
+    "ad_astra:permafrost_bricks",
+    "ad_astra:permafrost_tiles",
+    "ad_astra:iron_panel",
+    "ad_astra:glacio_stone",
+    "ad_astra:glacio_cobblestone",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "ad_astra:steel_plating",
+    "immersiveengineering:steel_fence",
+    "ad_astra:iron_plating",
+    "immersiveengineering:alu_fence",
+    "immersiveengineering:sheetmetal_aluminum",
+    "ad_astra:small_white_industrial_lamp"
+  ],
+  "recoverable": [
+    "ad_astra:cryo_freezer",
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:furnace_heater",
+    "mekanism:basic_energy_cube",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump"
+  ],
+  "recovery": "Máquinas vazias com picareta. O veio azul da câmara pode ser minerado.",
+  "manual": [
+    "Entrada pelo portal ao sul. Uma escada de mão liga os quatro níveis do poço.",
+    "O gelo cobre a estação: se quebrar o casco, o ar se perde.",
+    "Guincho, balde e broca são construção e não se movem."
+  ],
+  "compatibility": "Ad Astra + Mekanism + Immersive Engineering",
+  "validation": "visual",
+  "floors": [
+    [
+      "Câmara do veio",
+      3,
+      10,
+      7
+    ],
+    [
+      "Usina de derretimento",
+      13,
+      19,
+      16
+    ],
+    [
+      "Alojamento e laboratório",
+      22,
+      28,
+      25
+    ],
+    [
+      "Sala de comando",
+      30,
+      36,
+      33
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 22,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 44
+  }
+}
