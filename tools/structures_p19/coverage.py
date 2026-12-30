@@ -16,7 +16,7 @@ PLANS = [
     ("Casas e edifícios", "15–25", "airport_terminal apartment_block manor_mansion modern_house park_visitor_center "
      "starter_house train_station public_park farm_barn greenhouse underwater_habitat aquarium", r"home_|city_|link_gallery"),
     ("Fábricas e galpões", "15–20", "airship_hangar large_hangar logistics_warehouse modular_factory oil_refinery oil_well "
-     "port_warehouse tank_farm workshop_hall fuel_rail_terminal coastal_dock submarine_drydock", r"$^"),
+     "port_warehouse tank_farm workshop_hall fuel_rail_terminal coastal_dock submarine_drydock", r"fab_"),
     ("Veículos terrestres", "10–15", "vehicle_offroad_truck", r"vehicle_(box_truck|bus|crane_truck|dump_truck|mobile_lab|"
      r"pickup|safari_jeep|scout_car|tanker_truck)"),
     ("Aviões e helicópteros", "10–15", "vehicle_freight_airship vehicle_prop_plane", r"vehicle_(biplane|bush_plane|cargo_plane|"
@@ -31,7 +31,7 @@ PLANS = [
     ("Estações espaciais", "10–15", "lunar_dome_colony orbital_station_module space_module_docking space_module_habitat "
      "space_module_power space_module_research space_orbital_station", r"space_plan_(station_|orbital_shipyard|planet_base)"),
     ("Energia", "10–15", "power_substation scenic_reactor_hall", r"plan_(battery|diesel|geothermal|hydro|nuclear|solar|steam|wind)"),
-    ("Laboratórios", "5–10", "chemistry_lab convergence_chamber electronics_lab research_lab", r"$^"),
+    ("Laboratórios", "5–10", "chemistry_lab convergence_chamber electronics_lab research_lab", r"lab_"),
     ("Pontes e vias (sem meta)", "—", "arch_bridge", r"link_(ramp|viaduct)"),
 ]
 
@@ -62,7 +62,7 @@ def main():
         a = {s for s in legacy.split() if s in old}
         if lost := set(legacy.split()) - old:
             sys.exit(f"planta antiga inexistente: {lost}")
-        b = {s for s in new if re.match("p19_(" + rule + ")", s)}
+        b = {s for s in new if re.match("p19_(" + rule + ")" + ("$" if rule.startswith("vehicle") else ""), s)}
         if dup := (a | b) & seen:
             sys.exit(f"contada duas vezes: {dup}")
         seen |= a | b
