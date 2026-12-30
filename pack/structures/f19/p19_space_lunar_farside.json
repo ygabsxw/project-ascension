@@ -1,0 +1,72 @@
+{
+  "id": "p19_space_lunar_farside",
+  "title": "Radiobservatório da face oculta",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Radioastronomia em cratera e correlação de sinais",
+  "organization": "Ascension Directorate",
+  "era": 7,
+  "dimension": "ad_astra:moon",
+  "biomes": [
+    "ad_astra:lunar_wastelands"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:monitor_advanced",
+    "computercraft:wireless_modem_advanced"
+  ],
+  "decoration": [
+    "ad_astra:moon_stone",
+    "ad_astra:moon_sand",
+    "rocketnautics:lunar_loose_regolith",
+    "immersiveengineering:steel_scaffolding_standard",
+    "ad_astra:moon_stone_bricks",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:steel_fence",
+    "immersiveengineering:alu_fence",
+    "ad_astra:moon_cobblestone",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "rocketnautics:lunar_fragmented_rock"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:monitor_advanced",
+    "computercraft:wireless_modem_advanced"
+  ],
+  "recovery": "Computadores, modem, unidades de energia e suporte à vida saem com picareta de ferro, desligados e sem dados.",
+  "manual": [
+    "Acesso pela rampa sul, abaixo do talude. A sala de observação olha para a cratera.",
+    "A antena de 34 blocos é estrutural. Para uso com ComputerCraft, instalar modem sem fio no foco e cabo até a sala de correlação.",
+    "Ligar oxigênio e energia antes de tirar o capacete; o corredor é um único volume de ar."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Habitat semienterrado",
+      9,
+      15,
+      11
+    ],
+    [
+      "Antena",
+      5,
+      15,
+      13
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 12,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 50
+  }
+}

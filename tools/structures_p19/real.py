@@ -36,13 +36,14 @@ def names(node):
         yield from names(child)
 
 
-def report(word=""):
+def report(words=()):
     reg = {k: set(v) for k, v in load(OUT / "real/registry.json").items()}
     states = load(OUT / "real/states.json")
+    chosen = lambda p: not words or any(w in p.name for w in words)  # noqa: E731
     bad = defaultdict(set)
     slugs = 0
     for path in [*DATA.glob("structure/p19_*.nbt"), *(ROOT / "pack/schematics").glob("ascension_p19_*.nbt")]:
-        if "p19_link" in path.name or word not in path.name:
+        if "p19_link" in path.name or not chosen(path):
             continue
         slugs += 1
         for entry in read_gzip_nbt(path)["palette"]:
@@ -55,7 +56,7 @@ def report(word=""):
                     bad[f"propriedade {name}[{key}]"].add(path.stem)
                 elif value not in states[name][key]:
                     bad[f"valor {name}[{key}={value}] aceita {states[name][key]}"].add(path.stem)
-    for path in DATA.glob("loot_table/chests/p19_*.json"):
+    for path in DATA.glob("loot_table/chests/p19_*.json"):  # cheap, always all
         for item in set(names(load(path))) - reg["minecraft:item"]:
             bad[f"loot {item}"].add(path.stem)
     for path in (ROOT / "pack/structures/f19").glob("p19_*.json"):
@@ -97,4 +98,4 @@ if __name__ == "__main__":
     if "--adopt" in args:
         adopt()
     else:
-        report(args[0] if args else "")
+        report(args)

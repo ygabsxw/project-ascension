@@ -1,0 +1,82 @@
+{
+  "id": "p19_space_mars_ice_mine",
+  "title": "Mina de gelo polar",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Corte e fusão de gelo para água e oxigênio",
+  "organization": "Ascension Industries",
+  "era": 8,
+  "dimension": "ad_astra:mars",
+  "biomes": [
+    "ad_astra:martian_polar_caps"
+  ],
+  "equipment": [
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "mekanism:basic_fluid_tank",
+    "mekanism:crusher",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator",
+    "mekanismgenerators:heat_generator"
+  ],
+  "decoration": [
+    "ad_astra:mars_stone",
+    "ad_astra:conglomerate",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "ad_astra:mars_cobblestone",
+    "immersiveengineering:sheetmetal_aluminum",
+    "create:industrial_iron_block",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:steel_fence",
+    "ad_astra:mars_ice_shard_ore",
+    "tfmg:industrial_pipe",
+    "create:mechanical_drill",
+    "mcwdoors:metal_windowed_door"
+  ],
+  "recoverable": [
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "mekanism:basic_fluid_tank",
+    "mekanism:crusher",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator",
+    "mekanismgenerators:heat_generator"
+  ],
+  "recovery": "Bombas, britador, separador e aquecedor saem com configurador ou picareta, vazios e frios.",
+  "manual": [
+    "Cava em três bancadas com rampa; a galeria na base segue o veio de gelo azul.",
+    "A escavadeira de roda é estrutural. Para lavra automática, montar broca do Create na frente da galeria.",
+    "Fusão: gelo na correia, triturador, tanque, bomba, separador. Religar com energia própria."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Galeria",
+      4,
+      9,
+      6
+    ],
+    [
+      "Bancada",
+      12,
+      17,
+      14
+    ],
+    [
+      "Superfície",
+      20,
+      26,
+      22
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 20,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 44
+  }
+}

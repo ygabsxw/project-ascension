@@ -1,0 +1,63 @@
+{
+  "id": "p19_space_plan_lander",
+  "title": "Módulo de pouso Pioneiro",
+  "kind": "schematic",
+  "category": "naves",
+  "function": "Pouso leve em luas sem atmosfera",
+  "organization": "Atlas Aerospace",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_advanced",
+    "rocketnautics:rcs_thruster",
+    "rocketnautics:rocket_thruster",
+    "simulated:docking_connector"
+  ],
+  "decoration": [
+    "createdeco:brass_sheet_metal",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_standard",
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:alu_fence",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "createdeco:industrial_iron_sheet_metal",
+    "ad_astra:steel_plating",
+    "create:fluid_tank",
+    "create:light_blue_seat",
+    "mcwdoors:metal_windowed_door",
+    "ad_astra:small_white_industrial_lamp",
+    "factory_blocks:circuit"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: createdeco:brass_sheet_metal (manta dourada), sheetmetal_iron, concreto branco, andaimes de alumínio. Quantidades na mesa do Schematicannon.",
+    "Orientação: escotilha e escada para o sul. Base de 21x21 com quatro sapatas no mesmo nível; escolher terreno com desnível menor que 1 bloco.",
+    "Motor de descida: rocketnautics:rocket_thruster em (10,4,10), facing=down. 4 rocketnautics:rcs_thruster em (4,12,10), (16,12,10), (10,12,4) e (13,14,15), voltados para fora.",
+    "Tanques: quatro fluid_tank do Create nas quinas do estágio de descida; ligar por fluid_pipe ao motor. Chegam vazios.",
+    "Vida a bordo: oxygen_loader e energizer dentro da cabine; carregar tanques pessoais antes de sair. A escotilha é uma porta comum, sem eclusa: despressuriza a cabine inteira.",
+    "Partida: motor testado preso ao chão, cabine fechada, corpo montado, subida vertical.",
+    "Motores e computador de voo contam como não operados até o teste de voo em mundo de criação ou cópia do save.",
+    "Ligar o corpo com o Physics Assembler (Simulated) ou o montador do Cosmonautics e conferir massa, centro de empuxo e colisão antes de embarcar."
+  ],
+  "compatibility": "Create Cosmonautics + Ad Astra · impressão, massa e voo pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Estágio de descida",
+      4,
+      8,
+      6
+    ],
+    [
+      "Cabine",
+      9,
+      13,
+      11
+    ]
+  ]
+}

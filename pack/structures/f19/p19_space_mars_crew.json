@@ -1,0 +1,58 @@
+{
+  "id": "p19_space_mars_crew",
+  "title": "Terminal de tripulação",
+  "kind": "piece",
+  "category": "espaço",
+  "function": "Embarque, alojamento e triagem",
+  "organization": "Atlas Aerospace",
+  "era": 8,
+  "dimension": "ad_astra:mars",
+  "biomes": [
+    "ad_astra:martian_wastelands",
+    "ad_astra:martian_canyon_creek"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:radio",
+    "computercraft:computer_normal"
+  ],
+  "decoration": [
+    "ad_astra:mars_stone",
+    "ad_astra:mars_sand",
+    "ad_astra:mars_stone_bricks",
+    "immersiveengineering:sheetmetal_iron",
+    "ad_astra:mars_cobblestone",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "immersiveengineering:sheetmetal_steel",
+    "mcwdoors:metal_windowed_door",
+    "ad_astra:conglomerate",
+    "immersiveengineering:alu_scaffolding_standard",
+    "immersiveengineering:alu_fence",
+    "refurbished_furniture:birch_table",
+    "ad_astra:small_white_industrial_lamp"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:radio",
+    "computercraft:computer_normal"
+  ],
+  "recovery": "Suporte à vida, rádio e computador saem com picareta de ferro.",
+  "manual": [
+    "Dois domos ligados por galeria. Embarque pela eclusa leste, serviço pela eclusa sul do domo menor."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Salão e quartos",
+      6,
+      11,
+      8
+    ]
+  ]
+}
