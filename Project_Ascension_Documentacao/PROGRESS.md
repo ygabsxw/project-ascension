@@ -87,6 +87,20 @@ Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 9 GB, mundo novo cr
 
 **Falta testar no cliente:** multijogador com duas equipes, perfil `visual`, 70 das 74 construções naturais de perto, as outras 79 plantas na mesa e a montagem com o Schematicannon.
 
+## 30/12/2026 — Ajustes do cliente: JEI e FancyMenu
+
+Dois arquivos novos em `pack/client-overrides/common/config/`, nos perfis `core`, `visual` e `fallback`. Nenhum mod mudou.
+
+| Arquivo | O que faz |
+|---|---|
+| `jei/client/default/jei-client.ini` | `tooltipSearchMode = DISABLED`. A busca por nome, `@mod` e `#tag` continua. Só o texto das dicas deixa de ser procurado |
+| `fancymenu/options.txt` | Modo modpack ligado, barra de edição e aviso de boas-vindas desligados. No modo modpack, Ctrl+Alt+C também não abre a barra |
+
+- **JEI, tempo já medido no cliente em 30/12:** 4,3 min com o texto das dicas e 2,5 min sem. O filtro caiu de 77 s para 4 s. As duas aberturas seguintes, também sem o texto, levaram 2,0 e 1,8 min.
+- **FancyMenu:** o pack não tem layout próprio, então o menu é o mesmo de antes. Para editar o menu, troque `modpack_mode` para `false` na instância.
+- **Conferido sem abrir o jogo:** o leitor de config do próprio FancyMenu lê e preserva os três valores, e os dois arquivos entram só no pacote do cliente.
+- **Falta ver no jogo:** menu sem a barra e busca por nome no JEI, na verificação única do cliente.
+
 ## 30/12/2026 — Primeiro teste no jogo: cliente
 
 Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (369 mods), heap de 9 GB, janela de 1040×900, mundo novo local. Prints e logs em `project-ascension-teste/registros/cliente/`.

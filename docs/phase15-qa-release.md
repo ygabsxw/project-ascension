@@ -69,7 +69,8 @@ O `AI Improvements` (`0.5.3`) é o primeiro mod exclusivamente `server-only` (`e
 
 ## Guia de migração (`0.8.0` → `0.9.0`)
 
-1. **Nunca atualize por cima do save único.** Com o jogo/servidor parado, faça backup com `python3 tools/backup.py save . ../backup-080.zip` (ou copie toda a instância).
+1. **Nunca atualize por cima do save único.** Com o jogo/servidor parado, faça backup com `python3 tools/backup.py save . ../backup-080.zip` (ou copie toda a instância). Em mundo solo, siga o [README](../README.md#antes-de-atualizar-um-mundo-solo).
+   **Não migre mundo com monotrilhos (monobogeys) do Steam 'n' Rails anteriores ao Create 0.5.1.** Eles seriam destruídos, porque o pack usa `disableDatafixer = true` em `config/railways-common.toml`.
 2. Instale `0.9.0` em uma **nova pasta/instância** usando o mesmo perfil (`core`, `visual` ou `fallback`). No servidor, mantenha `eula.txt`, `server.properties`, `whitelist.json` e `ops.json`.
 3. Copie apenas o `world/` restaurado para a instância `0.9.0` e teste primeiro em cópia.
 4. Estruturas da Fase 12 aparecem em **chunks novos** (não há retrogeração). Quests preservam os IDs anteriores (`185 → 601` e `14` `quest_links`). Os `42` valores positivos de EMC permanecem iguais.

@@ -15,7 +15,7 @@ O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor 
 
 O padrão é local, com autenticação online, lista de acesso obrigatória, quatro vagas, PvP desligado, visão 8 e simulação 5. Para rede privada, com o servidor parado, troque `server-ip=127.0.0.1` pelo endereço da interface privada da máquina e limite o acesso à rede dos convidados. Mantenha autenticação e lista de acesso. Não é necessário publicar o servidor.
 
-Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no mapa de FTB Chunks. Os limites base são 150 chunks protegidos e 12 mantidos ativos. Force apenas os essenciais. Experimente controle e desmontagem de um veículo dentro e fora da área protegida com um colega antes de confiar cargas valiosas. Verifique uma recompensa de era com os dois presentes, reconecte e confira o livro. O progresso também pode ser feito solo.
+Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no mapa de FTB Chunks. Os limites base são 150 chunks protegidos e 12 mantidos ativos. Force apenas os essenciais. Experimente controle e desmontagem de um veículo dentro e fora da área protegida com um colega antes de confiar cargas valiosas. Verifique uma recompensa de era com os dois presentes, reconecte e confira o livro. O progresso também pode ser feito solo. Para testar em duas pessoas, siga o [roteiro de 10 passos](docs/teste-duas-equipes.md).
 
 ### Voz por proximidade e ferramentas FTB Admin (Fase 10)
 
@@ -25,10 +25,14 @@ Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no
 
 ## Backup, recuperação e atualização
 
+**Antes de atualizar o pack, copie o mundo.** Pare o servidor com `stop`, espere o processo terminar e rode `python3 tools/backup.py save . ../ascension-01.zip` na pasta do servidor. No Windows, use `py -3` no lugar de `python3`. Só continue se aparecer `OK save`.
+
+**Não atualize mundo com monotrilhos (monobogeys) do Steam 'n' Rails anteriores ao Create 0.5.1. Eles seriam destruídos.** O pack usa `disableDatafixer = true` em `config/railways-common.toml`, e o próprio mod faz esse aviso. Mantenha esse mundo na instalação em que ele já funciona.
+
 - Use o nome padrão `world`. Pare com `stop` e aguarde o processo terminar. Execute `python3 tools/backup.py save . ../ascension-01.zip`. Use um nome novo a cada sessão importante e antes de atualizações. Mantenha pelo menos três cópias recentes e uma externa. Guarde também o ZIP de instalação da versão correspondente.
 - O backup inclui mundo, dimensões, sublevels, dados FTB, configurações, KubeJS, permissões e lock quando presente. Mantenha-o privado. Mods, bibliotecas, credenciais e aceite da EULA ficam de fora. O bloqueio do mundo é uma proteção adicional. Faça backup apenas com o jogo parado.
 - Teste em pasta inexistente com `python3 tools/backup.py restore ../recuperacao ../ascension-01.zip`. Copie para ela a pasta `tools` do ZIP da mesma versão e o `server-lock.json` original se ausente. Entre nessa pasta e repita a instalação. Confira o endereço privado e a whitelist antes de iniciar. Verifique inventário, equipe, era, veículo e dimensões. Preserve a instância anterior.
-- Para atualizar, instale a nova versão separadamente e copie apenas o mundo restaurado para ela antes do primeiro início. Revise regras locais e permissões, mantendo as receitas e configurações novas. Valide antes de migrar. Para voltar, use a cópia intacta e a versão anterior. Não abra um mundo atualizado em versão antiga.
+- Para atualizar, faça primeiro a cópia acima. Depois, instale a nova versão separadamente e copie apenas o mundo restaurado para ela antes do primeiro início. Revise regras locais e permissões, mantendo as receitas e configurações novas. Valide antes de migrar. Para voltar, use a cópia intacta e a versão anterior. Não abra um mundo atualizado em versão antiga.
 
 Se faltar memória, reduza distâncias e chunks ativos. No teste em Windows, com `-Xmx6G`, o processo chegou a 7,7 GB de RAM.
 

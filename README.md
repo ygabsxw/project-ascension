@@ -31,9 +31,19 @@ O ModernFix carrega modelos sob demanda. O Every Compat guarda os recursos gerad
 3. No JEI, passe o mouse sobre um item e pressione **R** para receitas ou **U** para usos. Mantenha **W** sobre componentes compatíveis do Create para abrir o Ponder. Em **Opções → Controles → Teclas**, pesquise Ultimine, Quests e Mapa. Resolva conflitos e segure a tecla de Ultimine ao minerar.
 4. Faça a picareta de ferro, automatize com Create e escolha uma rota tecnológica. Guarde amostras lunares e marcianas. Reserve o segundo Farol Orbital para a etapa final. O ProjectE só aceita os 42 materiais e combustíveis previstos. Para conferir o valor, leia a dica do item.
 
+## Antes de atualizar um mundo solo
+
+1. Salve, saia do mundo e feche o jogo.
+2. Copie a pasta do mundo, que fica dentro de `saves`, para fora da instância. A pasta `saves` fica junto de `mods` e `config`. Se puder, copie a instância inteira.
+3. Instale a versão nova em outra instância e coloque uma cópia do mundo na pasta `saves` dela. Teste ali e guarde o original.
+
+**Não atualize mundo com monotrilhos (monobogeys) do Steam 'n' Rails anteriores ao Create 0.5.1. Eles seriam destruídos.** O pack usa `disableDatafixer = true` em `config/railways-common.toml`, e o próprio mod faz esse aviso. Mantenha esse mundo na instalação em que ele já funciona.
+
+Em servidor dedicado, siga a seção de backup do [manual do servidor](SERVIDOR.md).
+
 ## Servidor e recuperação
 
-Extraia `dist/project-ascension-0.9.0-core-server.zip` em uma pasta nova e rode `python3 tools/install_server.py` dentro dela. Consulte o [manual do servidor](SERVIDOR.md) para Java, EULA, whitelist, rede privada e backup. Em solo, saia do jogo e copie a pasta da instância com `saves` antes de atualizar. Faça o primeiro teste em cópia.
+Extraia `dist/project-ascension-0.9.0-core-server.zip` em uma pasta nova e rode `python3 tools/install_server.py` dentro dela. Consulte o [manual do servidor](SERVIDOR.md) para Java, EULA, whitelist, rede privada e backup.
 
 [Versões e limites de QA](docs/phase8-qa.md) · [Histórico](CHANGELOG.md)
 
