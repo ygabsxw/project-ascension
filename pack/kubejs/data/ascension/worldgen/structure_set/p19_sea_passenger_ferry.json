@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:p19_sea_passenger_ferry",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 64,
+    "separation": 32,
+    "salt": 1225114945
+  }
+}

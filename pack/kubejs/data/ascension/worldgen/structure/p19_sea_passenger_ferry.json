@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#ascension:has_structure/p19_sea_passenger_ferry",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "start_pool": "ascension:p19_sea_passenger_ferry",
+  "size": 1,
+  "start_height": {
+    "absolute": -8
+  },
+  "terrain_adaptation": "beard_thin",
+  "max_distance_from_center": 40,
+  "use_expansion_hack": false,
+  "liquid_settings": "ignore_waterlogging",
+  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+}

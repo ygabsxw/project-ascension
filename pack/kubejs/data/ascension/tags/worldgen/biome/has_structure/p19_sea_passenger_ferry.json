@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:beach",
+    "minecraft:stony_shore",
+    "biomesoplenty:dune_beach",
+    "biomesoplenty:gravel_beach",
+    "regions_unexplored:gravel_beach",
+    "minecraft:snowy_beach"
+  ]
+}
