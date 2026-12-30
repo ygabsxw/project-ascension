@@ -2,6 +2,9 @@
 
     python tools/structures_p19/real.py [filtro]     # relatório: blocos, propriedades, loot, biomas
     python tools/structures_p19/real.py --adopt      # troca o índice de JAR em dist/p19 pelo registro real
+    python tools/structures_p19/real.py --registro PASTA   # copia f19_*.json de um servidor para dist/p19/real
+
+Sai com erro se houver divergência ou se o registro for anterior ao corte dos módulos do Every Compat (CORTADOS).
 
 O registro sai de tests/phase19/registry.js e fica em dist/p19/real/{registry,states,items}.json.
 """
@@ -19,6 +22,8 @@ from nbt_lib import read_gzip_nbt  # noqa: E402
 
 OUT = ROOT / "dist/p19"
 DATA = ROOT / "pack/kubejs/data/ascension"
+# Chipped, Rechiseled, Handcrafted e Another Furniture saíram do Every Compat: 82.360 blocos viraram 56.124.
+CORTADOS = tuple(f"everycomp:{m}/" for m in ("ch", "rcd", "hc", "af"))
 
 
 def load(path):
@@ -39,6 +44,8 @@ def names(node):
 def report(words=()):
     reg = {k: set(v) for k, v in load(OUT / "real/registry.json").items()}
     states = load(OUT / "real/states.json")
+    if any(b.startswith(CORTADOS) for b in states):
+        sys.exit(f"registro antigo ({len(states)} blocos), de antes do corte do Every Compat: use --registro com a pasta kubejs do servidor atual")
     chosen = lambda p: not words or any(w in p.name for w in words)  # noqa: E731
     bad = defaultdict(set)
     slugs = 0
@@ -67,7 +74,7 @@ def report(words=()):
             bad[f"dimensão {m['dimension']}"].add(path.stem)
     for problem, where in sorted(bad.items()):
         print(problem[:170], "|", ", ".join(sorted(where))[:160])
-    print(f"{slugs} modelos, {len(bad)} divergências com o registro real")
+    print(f"{slugs} modelos, {len(bad)} divergências com o registro real ({len(states)} blocos)")
     return bad
 
 
@@ -75,6 +82,11 @@ def dump(path, obj):
     fresh = path.with_suffix(".new")
     fresh.write_text(json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False), encoding="utf-8", newline="\n")
     os.replace(fresh, path)
+
+
+def importar(pasta):
+    for name in ("registry", "states", "items"):
+        dump(OUT / f"real/{name}.json", load(Path(pasta) / f"f19_{name}.json"))
 
 
 def adopt():
@@ -95,7 +107,11 @@ def adopt():
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if "--registro" in args:
+        i = args.index("--registro")
+        importar(args[i + 1])
+        del args[i:i + 2]
     if "--adopt" in args:
         adopt()
     else:
-        report(args)
+        sys.exit(bool(report(args)))
