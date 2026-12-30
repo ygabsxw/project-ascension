@@ -1,0 +1,48 @@
+{
+  "id": "p19_small_rail_halt_c",
+  "title": "Caixa-d'água de linha",
+  "kind": "piece",
+  "category": "ferrovia",
+  "function": "Torre d'água de tanoaria ao lado de pontilhão de madeira",
+  "organization": "Atlas Corporation",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:fluid_tank",
+    "create:fluid_valve",
+    "create:mechanical_pump"
+  ],
+  "decoration": [
+    "create:track",
+    "create:andesite_casing",
+    "create:chute"
+  ],
+  "recoverable": [
+    "create:fluid_tank",
+    "create:fluid_valve",
+    "create:mechanical_pump"
+  ],
+  "recovery": "Trilhos e equipamentos saem com picareta ou Wrench. O resto é madeira e brita comuns.",
+  "manual": [
+    "Ramal desativado e esvaziado pela companhia. Não há ninguém no local.",
+    "O trilho é real e reto, mas curto e sem ligação. Vagoneta e vagão são blocos parados: não viram trem sem truque e montagem.",
+    "A caixa está seca: entra-se pela boca do pé do tanque e uma escada interna leva ao teto. O bico de abastecimento é cenário."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Base da torre",
+      1,
+      6,
+      4
+    ],
+    [
+      "Topo",
+      7,
+      15,
+      10
+    ]
+  ]
+}

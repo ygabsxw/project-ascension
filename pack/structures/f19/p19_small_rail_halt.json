@@ -1,0 +1,58 @@
+{
+  "id": "p19_small_rail_halt",
+  "title": "Parada de ramal",
+  "kind": "natural",
+  "category": "ferrovia",
+  "function": "Plataforma de madeira com abrigo, sinal e vagoneta de linha",
+  "organization": "Atlas Corporation",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_birch_forest",
+    "biomesoplenty:coniferous_forest",
+    "biomesoplenty:redwood_forest"
+  ],
+  "equipment": [
+    "create:cuckoo_clock",
+    "create:hand_crank",
+    "create:track_station"
+  ],
+  "decoration": [
+    "create:track",
+    "create:metal_girder",
+    "regions_unexplored:red_painted_slab",
+    "create:andesite_casing"
+  ],
+  "recoverable": [
+    "create:cuckoo_clock",
+    "create:hand_crank",
+    "create:track_station"
+  ],
+  "recovery": "Trilhos e equipamentos saem com picareta ou Wrench. O resto é madeira e brita comuns.",
+  "manual": [
+    "Ramal desativado e esvaziado pela companhia. Não há ninguém no local.",
+    "O trilho é real e reto, mas curto e sem ligação. Vagoneta e vagão são blocos parados: não viram trem sem truque e montagem."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Plataforma",
+      1,
+      6,
+      4
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 1,
+    "spacing": 44,
+    "depth": 1,
+    "radius": 40
+  }
+}

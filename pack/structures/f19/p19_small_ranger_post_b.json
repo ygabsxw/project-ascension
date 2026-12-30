@@ -1,0 +1,47 @@
+{
+  "id": "p19_small_ranger_post_b",
+  "title": "Posto de guarda-florestal: torre de vigia",
+  "kind": "piece",
+  "category": "patrulha",
+  "function": "Vigia de incêndio, mapa da trilha e pernoite",
+  "organization": "Independente",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "supplementaries:globe"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "O painel e o capacitor servem para o rádio, mas esperam ligação.",
+    "A lareira e o fogão estão apagados."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Depósito entre os pés",
+      3,
+      6,
+      5
+    ],
+    [
+      "Cabine de vigia",
+      12,
+      16,
+      14
+    ]
+  ]
+}

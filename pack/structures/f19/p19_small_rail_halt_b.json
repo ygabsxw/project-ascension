@@ -1,0 +1,53 @@
+{
+  "id": "p19_small_rail_halt_b",
+  "title": "Desvio com vagão abandonado",
+  "kind": "piece",
+  "category": "ferrovia",
+  "function": "Vagão tremonha enferrujado com bétula na caçamba e barraco de linha",
+  "organization": "Atlas Corporation",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:hand_crank",
+    "create:portable_storage_interface",
+    "create:track_signal"
+  ],
+  "decoration": [
+    "regions_unexplored:brown_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "create:track",
+    "regions_unexplored:gray_painted_planks",
+    "create:railway_casing",
+    "regions_unexplored:brown_painted_slab",
+    "create:andesite_ladder",
+    "create:industrial_iron_block",
+    "regions_unexplored:brown_painted_stairs",
+    "create:chute",
+    "railways:buffer",
+    "regions_unexplored:red_painted_planks",
+    "railways:headstock",
+    "create:andesite_casing"
+  ],
+  "recoverable": [
+    "create:hand_crank",
+    "create:portable_storage_interface",
+    "create:track_signal"
+  ],
+  "recovery": "Trilhos e equipamentos saem com picareta ou Wrench. O resto é madeira e brita comuns.",
+  "manual": [
+    "Ramal desativado e esvaziado pela companhia. Não há ninguém no local.",
+    "O trilho é real e reto, mas curto e sem ligação. Vagoneta e vagão são blocos parados: não viram trem sem truque e montagem.",
+    "Entra-se na caçamba pela chapa caída da testeira oeste."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio",
+      1,
+      6,
+      4
+    ]
+  ]
+}

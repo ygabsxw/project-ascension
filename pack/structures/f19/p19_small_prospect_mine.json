@@ -1,0 +1,52 @@
+{
+  "id": "p19_small_prospect_mine",
+  "title": "Lavra de prospecção: boca de mina",
+  "kind": "natural",
+  "category": "mineração",
+  "function": "Procura e retira amostras de minério",
+  "organization": "Independente",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_forest",
+    "minecraft:stony_peaks",
+    "minecraft:wooded_badlands"
+  ],
+  "equipment": [
+    "advancedperipherals:geo_scanner",
+    "create:depot",
+    "create:hand_crank",
+    "create:mechanical_drill"
+  ],
+  "decoration": [],
+  "recoverable": [
+    "advancedperipherals:geo_scanner",
+    "create:depot",
+    "create:hand_crank",
+    "create:mechanical_drill"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "A broca e a manivela do Create são reais e estão paradas.",
+    "O geo scanner funciona ligado a um computador."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Galeria e frente de lavra",
+      3,
+      7,
+      5
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 3,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 32
+  }
+}

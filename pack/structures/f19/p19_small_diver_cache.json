@@ -1,0 +1,62 @@
+{
+  "id": "p19_small_diver_cache",
+  "title": "Sino de mergulho",
+  "kind": "natural",
+  "category": "Fundo do mar",
+  "function": "abrigo de ar para mergulhador",
+  "organization": "Abyssal Research",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean",
+    "minecraft:cold_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "equipment": [
+    "create_submarine:barometer",
+    "create_submarine:iron_pressurizer",
+    "mekanism:basic_fluid_tank",
+    "pneumaticcraft:air_compressor"
+  ],
+  "decoration": [
+    "factory_blocks:grate",
+    "immersiveengineering:sheetmetal_iron",
+    "factory_blocks:small_pipes",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "upgrade_aquatic:finger_coral_wall_fan",
+    "upgrade_aquatic:silk_coral_wall_fan",
+    "upgrade_aquatic:star_coral_wall_fan"
+  ],
+  "recoverable": [
+    "create_submarine:barometer",
+    "create_submarine:iron_pressurizer",
+    "mekanism:basic_fluid_tank",
+    "pneumaticcraft:air_compressor"
+  ],
+  "recovery": "Leve compressor, pressurizador e tanques.",
+  "manual": [
+    "Entre por baixo da borda e suba a escada: o sino guarda um bolsão de ar.",
+    "Não quebre a cúpula nem os vidros, ou o ar se perde."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Bolsão de ar",
+      4,
+      11,
+      8
+    ]
+  ],
+  "placement": {
+    "mode": "seabed",
+    "ground": 3,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 20
+  }
+}

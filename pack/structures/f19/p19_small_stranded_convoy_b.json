@@ -1,0 +1,53 @@
+{
+  "id": "p19_small_stranded_convoy_b",
+  "title": "Jipes e acampamento",
+  "kind": "piece",
+  "category": "transporte",
+  "function": "Jipe rebocando um carro atolado, com toldo, barraca e fogueira",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "simulated:brown_portable_engine",
+    "simulated:green_portable_engine",
+    "simulated:navigation_table",
+    "simulated:rope_winch",
+    "simulated:steering_wheel"
+  ],
+  "decoration": [
+    "regions_unexplored:green_painted_planks",
+    "regions_unexplored:black_painted_slab",
+    "regions_unexplored:black_painted_planks",
+    "regions_unexplored:green_painted_slab",
+    "create:andesite_casing",
+    "create:andesite_bars",
+    "create:green_seat",
+    "bellsandwhistles:headlight",
+    "create:rose_quartz_lamp",
+    "create:brown_seat",
+    "regions_unexplored:green_painted_stairs"
+  ],
+  "recoverable": [
+    "simulated:brown_portable_engine",
+    "simulated:green_portable_engine",
+    "simulated:navigation_table",
+    "simulated:rope_winch",
+    "simulated:steering_wheel"
+  ],
+  "recovery": "Motor, volante e peças de oficina saem com picareta ou Wrench, vazios. Carroceria é de tábua pintada.",
+  "manual": [
+    "O comboio parou por falta de combustível e a equipe seguiu em outro carro. Não há ninguém no local.",
+    "Os motores são reais e estão frios e vazios. Os pneus pretos são moldes de madeira."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Acampamento",
+      1,
+      6,
+      4
+    ]
+  ]
+}

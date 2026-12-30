@@ -1,0 +1,59 @@
+{
+  "id": "p19_small_radio_hut",
+  "title": "Posto de rádio: repetidora",
+  "kind": "natural",
+  "category": "comunicação",
+  "function": "Repete o sinal entre vales e guarda o operador",
+  "organization": "Atlas Corporation",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:stony_peaks",
+    "regions_unexplored:pine_slopes"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "simplylight:illuminant_panel"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "As antenas são cena. O modem sobre a mesa é real e espera um computador ligado."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Abrigo de equipamentos",
+      2,
+      6,
+      4
+    ],
+    [
+      "Plataforma do mastro",
+      13,
+      18,
+      14
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 2,
+    "spacing": 44,
+    "depth": 1,
+    "radius": 32
+  }
+}

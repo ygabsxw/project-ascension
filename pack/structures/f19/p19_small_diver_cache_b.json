@@ -1,0 +1,56 @@
+{
+  "id": "p19_small_diver_cache_b",
+  "title": "Contêineres afundados",
+  "kind": "piece",
+  "category": "Fundo do mar",
+  "function": "carga perdida no leito",
+  "organization": "Abyssal Research",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean",
+    "minecraft:cold_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "equipment": [
+    "create:andesite_casing",
+    "mekanism:basic_fluid_tank",
+    "refurbished_furniture:light_freezer"
+  ],
+  "decoration": [
+    "hybrid_aquatic:oak_crate",
+    "factory_blocks:grate",
+    "hybrid_aquatic:lophelia_coral_wall_fan",
+    "upgrade_aquatic:pillow_coral_fan",
+    "upgrade_aquatic:star_coral_wall_fan",
+    "hybrid_aquatic:rose_coral_wall_fan",
+    "upgrade_aquatic:moss_coral",
+    "upgrade_aquatic:rock_coral",
+    "upgrade_aquatic:star_coral",
+    "upgrade_aquatic:star_coral_fan"
+  ],
+  "recoverable": [
+    "create:andesite_casing",
+    "mekanism:basic_fluid_tank",
+    "refurbished_furniture:light_freezer"
+  ],
+  "recovery": "Leve tanque, congelador e caixas de andesito.",
+  "manual": [
+    "O contêiner azul está aberto na ponta leste e alagado.",
+    "O laranja caiu em pé. Entre pelo topo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Contêiner deitado",
+      3,
+      9,
+      6
+    ]
+  ]
+}

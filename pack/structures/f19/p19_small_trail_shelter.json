@@ -1,0 +1,56 @@
+{
+  "id": "p19_small_trail_shelter",
+  "title": "Abrigo de trilha: iglu técnico",
+  "kind": "natural",
+  "category": "refúgio",
+  "function": "Pernoite e rádio para quem cruza a neve",
+  "organization": "Independente",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:snowy_taiga",
+    "minecraft:snowy_slopes",
+    "minecraft:grove",
+    "minecraft:ice_spikes",
+    "biomesoplenty:tundra",
+    "regions_unexplored:frozen_tundra"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "simplylight:illuminant_panel"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "O fogão está apagado: use o carvão do baú.",
+    "Painel solar, capacitor e rádio esperam ligação."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Sala redonda e antecâmara",
+      2,
+      7,
+      4
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 2,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 32
+  }
+}

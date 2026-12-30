@@ -1,0 +1,72 @@
+{
+  "id": "p19_space_mercury_crawler",
+  "title": "Usina Terminador",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Usina solar rastejante que segue a linha do amanhecer",
+  "organization": "Aurora Space Agency",
+  "era": 8,
+  "dimension": "ad_astra:mercury",
+  "biomes": [
+    "ad_astra:mercury_deltas"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv"
+  ],
+  "decoration": [
+    "ad_astra:mercury_stone",
+    "immersiveengineering:sheetmetal_steel",
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_silver",
+    "immersiveengineering:sheetmetal_aluminum",
+    "ad_astra:mercury_stone_bricks",
+    "ad_astra:steel_plating",
+    "createdeco:brass_sheet_metal",
+    "ad_astra:mercury_cobblestone",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "ad_astra:iron_panel",
+    "immersiveengineering:steel_fence",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:alu_scaffolding_standard"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv"
+  ],
+  "recovery": "Máquinas vazias com picareta. Espelhos e esteiras são da estrutura.",
+  "manual": [
+    "A usina está parada: esteiras, espelhos e tubo receptor são construção.",
+    "Suba pela escada ao sul e entre pela eclusa a oeste do habitáculo.",
+    "De dia o calor exige traje. Os consoles não têm energia."
+  ],
+  "compatibility": "Ad Astra + Immersive Engineering + Mekanism",
+  "validation": "visual",
+  "floors": [
+    [
+      "Esteiras e trilho",
+      5,
+      11,
+      8
+    ],
+    [
+      "Convés e habitáculo",
+      14,
+      22,
+      19
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 5,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 44
+  }
+}

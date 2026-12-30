@@ -1,0 +1,70 @@
+{
+  "id": "p19_small_stranded_convoy",
+  "title": "Comboio parado",
+  "kind": "natural",
+  "category": "transporte",
+  "function": "Caminhão-oficina aberto de lado, com toldo e roda fora",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "equipment": [
+    "create:depot",
+    "create:hand_crank",
+    "create:mechanical_press",
+    "simulated:light_blue_portable_engine",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "regions_unexplored:white_painted_planks",
+    "regions_unexplored:light_blue_painted_planks",
+    "regions_unexplored:gray_painted_planks",
+    "create:industrial_iron_block",
+    "regions_unexplored:light_blue_painted_slab",
+    "regions_unexplored:white_painted_stairs",
+    "regions_unexplored:black_painted_planks",
+    "regions_unexplored:black_painted_slab",
+    "regions_unexplored:gray_painted_slab",
+    "create:andesite_casing",
+    "create:cardboard_block",
+    "create:andesite_ladder",
+    "create:metal_girder",
+    "regions_unexplored:light_blue_painted_stairs"
+  ],
+  "recoverable": [
+    "create:depot",
+    "create:hand_crank",
+    "create:mechanical_press",
+    "simulated:light_blue_portable_engine",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever"
+  ],
+  "recovery": "Motor, volante e peças de oficina saem com picareta ou Wrench, vazios. Carroceria é de tábua pintada.",
+  "manual": [
+    "O comboio parou por falta de combustível e a equipe seguiu em outro carro. Não há ninguém no local.",
+    "Os motores são reais e estão frios e vazios. Os pneus pretos são moldes de madeira."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Oficina e toldo",
+      1,
+      8,
+      5
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 1,
+    "spacing": 44,
+    "depth": 1,
+    "radius": 40
+  }
+}
