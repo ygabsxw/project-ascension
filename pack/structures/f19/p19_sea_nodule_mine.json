@@ -27,7 +27,10 @@
     "create_submarine:sonar",
     "create_submarine:water_thruster",
     "createaddition:electric_motor",
-    "pneumaticcraft:air_compressor"
+    "pneumaticcraft:air_compressor",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:gray_kitchen_sink",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -57,7 +60,10 @@
     "create_submarine:sonar",
     "create_submarine:water_thruster",
     "createaddition:electric_motor",
-    "pneumaticcraft:air_compressor"
+    "pneumaticcraft:air_compressor",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:gray_kitchen_sink",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Leve bombas, compressor, difusor, computador e sonar com chave ou picareta de ferro. O silo guarda minério de níquel no meio dos nódulos.",
   "manual": [

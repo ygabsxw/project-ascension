@@ -62,7 +62,7 @@
     "Conjunto de turbina, caldeira e galeria são cenário. Os equipamentos reais estão vazios e sem ligação: servem para retirar, não para gerar energia no lugar."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Térreo",

@@ -21,7 +21,8 @@
     "create:fluid_tank",
     "create:mechanical_pump",
     "createaddition:alternator",
-    "immersiveengineering:capacitor_lv"
+    "immersiveengineering:capacitor_lv",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -45,7 +46,8 @@
     "create:fluid_tank",
     "create:mechanical_pump",
     "createaddition:alternator",
-    "immersiveengineering:capacitor_lv"
+    "immersiveengineering:capacitor_lv",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "As três bombas mecânicas, os tanques, os alternadores e os capacitores saem com chave ou picareta e voltam a funcionar secos.",
   "manual": [

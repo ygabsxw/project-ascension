@@ -1,0 +1,81 @@
+{
+  "id": "p19_plan_container_quay",
+  "title": "Cais de contêineres",
+  "kind": "schematic",
+  "category": "porto",
+  "function": "módulo repetível de 80 blocos com berço, pórtico, via de carga, pátio e armazém",
+  "organization": "Ascension Industries",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:andesite_funnel",
+    "create:gantry_carriage",
+    "create:gearshift",
+    "create:portable_storage_interface",
+    "create:redstone_link",
+    "create:rope_pulley",
+    "create:track_station",
+    "createaddition:electric_motor",
+    "immersiveengineering:connector_lv",
+    "simulated:rope_connector"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_colored_orange",
+    "immersiveengineering:sheetmetal_colored_gray",
+    "immersiveengineering:concrete_pillar",
+    "immersiveengineering:sheetmetal_colored_white",
+    "immersiveengineering:concrete_tile",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "immersiveengineering:concrete_leaded",
+    "immersiveengineering:stairs_concrete",
+    "immersiveengineering:slab_sheetmetal_colored_white",
+    "createdeco:industrial_iron_catwalk",
+    "immersiveengineering:steel_post",
+    "immersiveengineering:slab_concrete",
+    "createdeco:green_shipping_container"
+  ],
+  "recoverable": [],
+  "recovery": "Tudo sai com picareta ou chave inglesa. Baixe a carga e pare os motores antes de desmontar o carro.",
+  "manual": [
+    "Insumos principais: concreto e chapa metálica do Immersive Engineering, concreto cinza, contêineres do Create Deco, vigas de metal, trilho do Create. A lista exata sai na mesa do Schematicannon; os baús, barris e cofres vêm vazios.",
+    "Orientação: o mar fica ao norte (z=0) e o acesso rodoviário ao sul, em x=62 a 68. O módulo tem 80 blocos de frente e emenda leste com oeste sem sobra: tabuleiro, trilhos, via, faixas e cerca casam em x=0 e x=79.",
+    "Nível da água: a última camada de água deve ficar em y=7 da planta, três blocos abaixo do piso do cais (y=10). Em mar no nível 62, a base da planta fica em Y=55. Não há água na impressão; as células de mar ficam livres.",
+    "Fundo: as estacas descem até y=0, sete blocos abaixo da lâmina. Em fundo mais baixo, prolongue cada estaca até a rocha. Em fundo mais alto, escave o berço (z=0 a 21).",
+    "Berço: feito para o p19_vehicle_container_ship, de 68 blocos de comprimento, 15 de boca e calado estimado de 4 blocos, com 3 de folga sob a quilha. Encoste o navio com a proa a oeste em x=4, eixo em z=12: a terceira baia fica sob o pórtico (x=38 a 43). O convés dele fica um bloco acima do cais: use uma prancha de 3 blocos. Se o navio flutuar mais baixo ou mais alto, ajuste a prancha.",
+    "Amarração: há um rope_connector do Simulated na borda, em x=4 e x=76. A corda e o ponto no navio são por conta do jogador.",
+    "Pórtico: a estrutura é fixa e não anda nos trilhos de z=26 e z=40. O carro corre em Z, de z=4 a z=42. Para atender outra baia, desloque o navio ao longo do cais.",
+    "Carro do pórtico: gantry_shaft em (40,37,2 a 43), gantry_carriage em (40,36,30), rope_pulley em (41,36,30) e quadro de içamento em y=35. A supercola não entra na planta: cole o carro à polia, e o quadro ao contêiner suspenso. O quadro precisa tocar a polia por baixo.",
+    "Comando do pórtico: o link em (40,39,20) dá sinal ao gantry_shaft. Pela regra do Create, com sinal o carro para e a rotação passa para a polia. O link em (40,39,46) inverte o sentido no gearshift. Escolha as frequências e repita nos transmissores da cabine, em (46,33,20) e (48,33,20).",
+    "Energia: motor do pórtico em (40,37,48), com conector em (40,38,48). Motor das correias em (14,11,52), com conector em (13,11,52). São motores do Create Crafts & Additions; leve o fio e regule a rotação em cada um. A fonte de energia não faz parte da planta.",
+    "Correias: create:belt não entra na impressão. Há duas, em x=16 e x=20, y=11, de z=40 a z=52, com 13 blocos cada. Retire o tapete laranja que marca o traçado (11 por correia) e ligue o eixo de z=40 ao de z=52 com o item belt_connector. Os funis de y=12 devem se ajustar à correia; se não, recoloque.",
+    "Fluxo: a correia de x=16 leva do trem ao cofre de entrada; a de x=20 leva do cofre de saída ao trem. O gearshift em (18,11,52) precisa do sinal da alavanca para as duas correrem em sentidos opostos. Se correrem trocadas, inverta a rotação do motor.",
+    "Via: reta em z=36, contínua entre módulos. Instale a track_station em (12,11,38) apontando para a via com o item na mão antes de imprimir, ou reposicione depois. O vagão precisa de portable_storage_interface à altura de y=12, voltada ao sul.",
+    "Partida: confira eixos e cola, teste o carro vazio em rotação baixa, depois a polia sem carga, e só então um contêiner. Mantenha gente fora da faixa de z=22 a z=43 durante o içamento.",
+    "Repetição: imprima o próximo módulo 80 blocos a leste ou oeste, no mesmo Y. Cada módulo traz pórtico, armazém e guarita; retire os que sobrarem. Feche as pontas do cais com guarda-corpo.",
+    "Limitações: planta conferida só por imagem. Pórtico, correias, interfaces e atracação não foram testados no jogo. Navio montado e carro em movimento custam desempenho; meça antes de abrir mais de um berço."
+  ],
+  "compatibility": "Create, Create Deco, Create Crafts & Additions, Immersive Engineering, Simulated e Chipped · planta estática · operação pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Estacas e água",
+      0,
+      7,
+      5
+    ],
+    [
+      "Cais, pátio e armazém",
+      10,
+      15,
+      13
+    ],
+    [
+      "Passarela e sala de máquinas do pórtico",
+      31,
+      40,
+      39
+    ]
+  ]
+}

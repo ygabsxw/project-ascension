@@ -17,7 +17,12 @@
     "computercraft:computer_normal",
     "create:fluid_tank",
     "create:mechanical_pump",
-    "extended_industrialization:lv_solar_panel"
+    "extended_industrialization:lv_solar_panel",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:spruce_kitchen_sink"
   ],
   "decoration": [
     "regions_unexplored:palm_leaves",
@@ -31,15 +36,18 @@
     "refurbished_furniture:spruce_kitchen_drawer",
     "cluttered:book_open",
     "refurbished_furniture:acacia_cutting_board",
-    "refurbished_furniture:acacia_table",
-    "refurbished_furniture:light_freezer",
-    "refurbished_furniture:light_fridge"
+    "refurbished_furniture:acacia_table"
   ],
   "recoverable": [
     "computercraft:computer_normal",
     "create:fluid_tank",
     "create:mechanical_pump",
-    "extended_industrialization:lv_solar_panel"
+    "extended_industrialization:lv_solar_panel",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:spruce_kitchen_sink"
   ],
   "recovery": "Bomba, tanques, computadores e painéis solares saem com picareta. As plantas rendem mudas.",
   "manual": [

@@ -16,7 +16,8 @@
     "regions_unexplored:baobab_savanna"
   ],
   "equipment": [
-    "computercraft:computer_normal"
+    "computercraft:computer_normal",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -35,7 +36,8 @@
     "createdeco:industrial_iron_sheet_metal"
   ],
   "recoverable": [
-    "computercraft:computer_normal"
+    "computercraft:computer_normal",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Computadores e bancadas com picareta; chapas e tijolos refratários com a ferramenta própria.",
   "manual": [

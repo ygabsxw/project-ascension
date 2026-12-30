@@ -16,7 +16,9 @@
     "ad_astra:oxygen_distributor",
     "ad_astra:oxygen_loader",
     "ad_astra:radio",
-    "computercraft:computer_normal"
+    "computercraft:computer_normal",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "ad_astra:mars_stone",
@@ -39,7 +41,9 @@
     "ad_astra:oxygen_distributor",
     "ad_astra:oxygen_loader",
     "ad_astra:radio",
-    "computercraft:computer_normal"
+    "computercraft:computer_normal",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "recovery": "Suporte à vida, rádio e computador saem com picareta de ferro.",
   "manual": [

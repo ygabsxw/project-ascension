@@ -41,7 +41,7 @@
     "O vagão é um bloco parado: não vira trem sem truque e montagem."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Pátio",

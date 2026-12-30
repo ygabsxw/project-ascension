@@ -15,7 +15,10 @@
     "ad_astra:oxygen_distributor",
     "ad_astra:oxygen_loader",
     "computercraft:monitor_advanced",
-    "computercraft:wireless_modem_advanced"
+    "computercraft:wireless_modem_advanced",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "ad_astra:moon_stone",
@@ -38,7 +41,10 @@
     "ad_astra:oxygen_distributor",
     "ad_astra:oxygen_loader",
     "computercraft:monitor_advanced",
-    "computercraft:wireless_modem_advanced"
+    "computercraft:wireless_modem_advanced",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Computadores, modem, unidades de energia e suporte à vida saem com picareta de ferro, desligados e sem dados.",
   "manual": [

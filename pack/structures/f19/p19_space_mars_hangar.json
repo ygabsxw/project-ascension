@@ -12,7 +12,8 @@
     "ad_astra:martian_canyon_creek"
   ],
   "equipment": [
-    "computercraft:computer_normal"
+    "computercraft:computer_normal",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "ad_astra:mars_stone",
@@ -31,7 +32,8 @@
     "ad_astra:small_white_industrial_lamp"
   ],
   "recoverable": [
-    "computercraft:computer_normal"
+    "computercraft:computer_normal",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Bancadas e guincho saem com chave do Create; computador com picareta.",
   "manual": [

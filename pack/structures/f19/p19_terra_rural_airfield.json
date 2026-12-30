@@ -24,7 +24,12 @@
     "create:mechanical_press",
     "create:mechanical_pump",
     "create:mechanical_saw",
-    "immersiveengineering:capacitor_lv"
+    "immersiveengineering:capacitor_lv",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_gray_kitchen_sink",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -49,7 +54,12 @@
     "create:mechanical_press",
     "create:mechanical_pump",
     "create:mechanical_saw",
-    "immersiveengineering:capacitor_lv"
+    "immersiveengineering:capacitor_lv",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_gray_kitchen_sink",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Máquinas da oficina, computadores e bomba saem com picareta ou chave do Create. Os aviões são de concreto e laje.",
   "manual": [

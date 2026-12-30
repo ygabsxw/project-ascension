@@ -17,7 +17,8 @@
     "ad_astra:solar_panel",
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "immersiveengineering:capacitor_mv"
+    "immersiveengineering:capacitor_mv",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:storage_aluminum",
@@ -42,7 +43,8 @@
     "ad_astra:solar_panel",
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "immersiveengineering:capacitor_mv"
+    "immersiveengineering:capacitor_mv",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Painéis solares, capacitores, computador e suporte à vida saem com picareta de ferro, sem carga.",
   "manual": [

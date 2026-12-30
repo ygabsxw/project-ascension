@@ -30,9 +30,9 @@ PLANS = [
      r"orbital_freighter|weather_satellite|launch_pad)"),
     ("Estações espaciais", "10–15", "lunar_dome_colony orbital_station_module space_module_docking space_module_habitat "
      "space_module_power space_module_research space_orbital_station", r"space_plan_(station_|orbital_shipyard|planet_base)"),
-    ("Energia", "10–15", "power_substation scenic_reactor_hall", r"plan_(battery|diesel|geothermal|hydro|nuclear|solar|steam|wind)"),
-    ("Laboratórios", "5–10", "chemistry_lab convergence_chamber electronics_lab research_lab", r"lab_"),
-    ("Pontes e vias (sem meta)", "—", "arch_bridge", r"link_(ramp|viaduct)"),
+    ("Energia", "10–15", "power_substation scenic_reactor_hall", r"plan_(battery|diesel|fusion|geothermal|hydro|nuclear|solar|steam|wind)"),
+    ("Laboratórios", "5–10", "chemistry_lab convergence_chamber electronics_lab research_lab", r"lab_|plan_data_center"),
+    ("Vias, pista e cais (sem meta)", "—", "arch_bridge", r"link_(ramp|viaduct)|plan_(airfield|container)"),
 ]
 
 

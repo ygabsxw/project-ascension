@@ -1,0 +1,79 @@
+{
+  "id": "p19_plan_fusion_hall",
+  "title": "Salão de fusão",
+  "kind": "schematic",
+  "category": "energia",
+  "function": "Reator de fusão do Mekanism com blindagem, ignição a laser, circuito de vapor, turbina e comando",
+  "organization": "Helios Energy",
+  "era": 8,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "energymeter:monitor",
+    "mekanism:basic_chemical_tank",
+    "mekanism:chemical_infuser",
+    "mekanism:chemical_oxidizer",
+    "mekanism:electrolytic_separator",
+    "mekanism:elite_energy_cube",
+    "mekanism:laser",
+    "mekanism:laser_amplifier",
+    "mekanism:rotary_condensentrator",
+    "mekanismgenerators:fusion_reactor_logic_adapter",
+    "mekanismgenerators:fusion_reactor_port",
+    "mekanismgenerators:laser_focus_matrix",
+    "mekanismgenerators:turbine_valve",
+    "minecraft:lectern"
+  ],
+  "decoration": [
+    "tfmg:white_concrete",
+    "tfmg:gray_concrete",
+    "tfmg:light_gray_concrete",
+    "tfmg:cyan_concrete",
+    "immersiveengineering:concrete_leaded",
+    "tfmg:white_concrete_slab",
+    "mekanismgenerators:reactor_glass",
+    "mcwfences:mesh_metal_fence",
+    "createdeco:industrial_iron_hull",
+    "tfmg:concrete",
+    "create:metal_girder",
+    "tfmg:orange_concrete",
+    "create:industrial_iron_block",
+    "tfmg:cyan_concrete_slab"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desligar, drenar e descarregar antes de desmontar.",
+  "manual": [
+    "Orientação · Entrada ao norte (-Z). Tamanho 63×25×69. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Implantação · Terreno plano de 63×69. Entrada ao norte, pelo prédio de comando. O reator fica no centro do salão, sobre pedestal, cercado pela blindagem anular.",
+    "Insumos · Um controlador de fusão, um hohlraum carregado com combustível D-T, deutério e trítio para os dois tanques, água para o circuito, 8 pás de turbina e energia externa para os lasers.",
+    "Conexões · Leste do reator: porto de cima solta vapor para a turbina e porto de baixo recebe a água de volta. Oeste: porto de energia até quatro cubos. Sul: porto a oeste para deutério e a leste para trítio, cada um com seu tanque. Norte: matriz de foco alinhada ao amplificador e a três lasers. O cabo no piso junta turbina, cubos e lasers.",
+    "Partida · 1) Trocar o marcador amarelo do topo pelo controlador e conferir se a estrutura forma. 2) Pôr as pás e formar a turbina. 3) Com o Configurator, deixar em saída os portos de vapor e de energia e em entrada os outros três. 4) Encher o circuito de água. 5) Carregar os cubos por fonte externa e acumular energia no amplificador. 6) Pôr o hohlraum no controlador, com a injeção no mínimo par. 7) Liberar o disparo por redstone e acompanhar a temperatura do plasma. Sem ignição, repetir com mais energia acumulada.",
+    "Controle · O logic adapter a oeste dá sinal por estado do reator. O amplificador precisa ficar com o disparo bloqueado por redstone até a hora da ignição. O computador do comando sai sem programa.",
+    "Segurança · Ninguém entre o amplificador e a matriz com laser energizado: o feixe fere e quebra bloco. Porta da blindagem fechada. Testar primeiro numa cópia do mundo.",
+    "Manutenção · Passarela em volta do reator, com escada ao sul até o controlador. Desligar lasers e esperar esfriar antes de abrir a estrutura. A ponte rolante é cenário.",
+    "Limitações · A forma 5×5×5 segue a grade do validador do Mekanism Generators 10.7.20, mas nada foi formado nem operado no jogo. O controlador é peça manual pela política do pacote. O anel com colares, os resfriadores secos e a ponte são cenário. Produzir trítio pede solar_neutron_activator ao ar livre, fora da planta. As faces dos cubos e o modo dos portos precisam de ajuste manual. Peças e receitas dependem da era.",
+    "Equipamento impresso · computercraft:computer_normal ×1, computercraft:monitor_normal ×3, energymeter:monitor ×1, mekanism:basic_chemical_tank ×2, mekanism:chemical_infuser ×1, mekanism:chemical_oxidizer ×1, mekanism:electrolytic_separator ×1, mekanism:elite_energy_cube ×4, mekanism:laser ×3, mekanism:laser_amplifier ×1, mekanism:rotary_condensentrator ×1, mekanismgenerators:fusion_reactor_logic_adapter ×1, mekanismgenerators:fusion_reactor_port ×5, mekanismgenerators:laser_focus_matrix ×1, mekanismgenerators:turbine_valve ×3, minecraft:lectern ×1. Tudo vazio e desligado.",
+    "Peça manual · 31,10,34 · mekanismgenerators:fusion_reactor_controller · 1 · centro da face de cima · forma o reator; sai do NBT pela política do pacote · custo a conferir no JEI",
+    "Peça manual · 31,10,34 · mekanismgenerators:hohlraum · 1 · no slot do controlador · carregado antes com D-T; usado na ignição · custo a conferir no JEI",
+    "Peça manual · 50,4,34 · mekanismgenerators:turbine_blade · 8 · clicar nos quatro rotores, de baixo para cima · duas pás por rotor · custo a conferir no JEI",
+    "Peça manual · 33,9,34 · mekanism:configurator · 1 · ferramenta · modo dos portos e faces dos cubos · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · partida e operação pendentes no servidor",
+  "validation": "visual",
+  "floors": [
+    [
+      "Térreo e turbina",
+      1,
+      5,
+      4
+    ],
+    [
+      "Reator e comando",
+      7,
+      11,
+      10
+    ]
+  ]
+}

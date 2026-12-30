@@ -27,7 +27,7 @@
     "A passarela cruza a bacia. A escada da coluna leva às calhas de distribuição."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Bacia",

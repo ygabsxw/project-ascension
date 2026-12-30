@@ -8,7 +8,12 @@
   "era": 2,
   "dimension": "minecraft:overworld",
   "biomes": [],
-  "equipment": [],
+  "equipment": [
+    "refurbished_furniture:jungle_kitchen_sink",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
   "decoration": [
     "beachparty:thatch",
     "mcwfurnitures:jungle_bookshelf",
@@ -21,9 +26,7 @@
     "mcwfurnitures:jungle_modern_desk",
     "refurbished_furniture:jungle_kitchen_drawer",
     "refurbished_furniture:white_bath",
-    "mcwfurnitures:jungle_coffee_table",
-    "refurbished_furniture:jungle_kitchen_sink",
-    "refurbished_furniture:light_freezer"
+    "mcwfurnitures:jungle_coffee_table"
   ],
   "recoverable": [],
   "recovery": "Construção com materiais próprios. Esvaziar baús, geladeira e armários antes de desmontar.",

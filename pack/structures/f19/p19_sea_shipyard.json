@@ -27,6 +27,10 @@
     "createdieselgenerators:large_diesel_engine",
     "immersiveengineering:capacitor_mv",
     "mekanism:basic_fluid_tank",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove",
     "simulated:rope_winch"
   ],
   "decoration": [
@@ -58,6 +62,10 @@
     "createdieselgenerators:large_diesel_engine",
     "immersiveengineering:capacitor_mv",
     "mekanism:basic_fluid_tank",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove",
     "simulated:rope_winch"
   ],
   "recovery": "Leve laminadora, serras, prensa, furadeiras, motores, tanques e guinchos com a chave do Create. O casco é chapa e concreto comuns: sai com picareta.",

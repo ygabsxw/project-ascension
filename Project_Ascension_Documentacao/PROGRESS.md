@@ -1,5 +1,53 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Primeiro teste no jogo: cliente
+
+Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (369 mods), heap de 9 GB, janela de 1040×900, mundo novo local. Prints e logs em `project-ascension-teste/registros/cliente/`.
+
+| Verificação | Resultado |
+|---|---|
+| Abrir, salvar, fechar e reabrir | Aprovado, sem crash. A primeira carga leva 12 min porque o Every Compat gera 326 MB de cache; as seguintes, 7,5 a 9,5 min |
+| KubeJS | 0 erros nos três tipos de script |
+| Livro de quests | Seis capítulos abertos, linhas certas e nenhum ícone sobreposto. O índice tinha um erro, corrigido abaixo |
+| Receitas da fase 18 no JEI | 7 de 7, ao lado das originais |
+| Trava de era | O Steel Engine é recusado na Era I e colocado depois da Era VI |
+| Documentos | O livro ABYSS-03 abre e vira as páginas; o terminal `legado` lista o arquivo e abre o GEN-012 com acentos |
+| Estrutura e placas | Hangar de aviação e placa conferidos de perto |
+| Schematic | O terminal do aeroporto passa pela mesa do Create e mostra o holograma |
+| EMC | A dica aparece ao olhar para a pedra (EMC: 1) |
+
+### Corrigido
+
+- **Títulos quebrados no livro.** O FTB Quests lê `&` como código de cor e mostrava "Invalid formatting!" em 121 textos, com mais da metade do índice ilegível. O gerador agora escapa o `&`. IDs e textos não mudaram, e o conserto foi visto no jogo.
+
+### Conclusões pendentes da rodada do servidor
+
+- **EMC:** está certo no pack. O ProjectE só monta o mapa quando um jogador entra ou depois de `/reload`. Os valores vazios vinham do roteiro, que exportava antes disso. Com jogador, o log mostra `Registered 42 EMC values`.
+- **Três receitas com saída "ar":** não há defeito. `p14_refine_diesel_to_fuel` e `p14_refine_gasoline_to_fuel` produzem fluido, e `p18_hdpe_from_ethylene` usa a máquina do Mekanism, que não informa o resultado do jeito comum. O JEI mostra a pastilha de PEAD e o combustível na saída.
+
+### Sessões encerradas antes do fim
+
+- **01:13 a 01:27:** o vigia do teste fechou o jogo com menos de 1,5 GB livre. Um clique no aviso do FancyMenu abriu o Brave às 01:27:19, que passou a usar cerca de 4 GB. O Brave foi fechado pela janela às 02:38.
+- **Sessão com 7 GB:** o jogo precisou de 7,08 GB e passou a travar por até 22 s. O README está certo em pedir 9 GB.
+- **02:14 a 02:25:** o vigia fechou o jogo de novo, porque a validação da fase 19 rodava ao mesmo tempo. Não foi crash do pack.
+
+### Recomendações, ainda sem mudança no pack
+
+- **JEI:** ele congela a tela por 4,3 min ao entrar no mundo. Sem a busca por dica (`tooltipSearchMode = DISABLED`), caiu para 2,5 min, e o filtro foi de 77 s para 4 s. Perde-se só a busca pelo texto da dica.
+- **FancyMenu:** mostra a barra de edição e o aviso de boas-vindas ao jogador. `show_customization_overlay = false` resolve.
+
+### Erros dos mods, não do pack
+
+- 859 receitas do Iron's Spells não aparecem no JEI, todas ligadas ao `cataclysm_spellbooks` obsoleto.
+- A refinaria do Ad Astra aparece no JEI pela máquina, mas não pela busca do fluido.
+- A mensagem da trava de era sai em inglês: "You cannot use this item yet".
+
+### Falta testar no cliente
+
+- Multijogador, com duas equipes.
+- Pendurar um quadro. O Jurassic Reborn cita sete quadros que não existem, e o jogo descartava a lista inteira. O pack agora tira esses nomes, e o erro sumiu do servidor.
+- Perfil `visual`.
+
 ## 30/12/2026 — Primeiro teste no jogo: servidor dedicado
 
 Servidor descartável no Windows, perfil `core` (338 mods), NeoForge 21.1.269, heap de 6 GB, mundo novo e só em `127.0.0.1`.

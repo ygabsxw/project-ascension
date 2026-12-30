@@ -15,7 +15,14 @@
     "regions_unexplored:fen",
     "regions_unexplored:old_growth_bayou"
   ],
-  "equipment": [],
+  "equipment": [
+    "refurbished_furniture:birch_kitchen_sink",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove"
+  ],
   "decoration": [
     "create:weathered_copper_shingle_stairs",
     "create:weathered_copper_shingle_slab",
@@ -32,7 +39,14 @@
     "supplementaries:blackboard",
     "handcrafted:terracotta_wide_pot"
   ],
-  "recoverable": [],
+  "recoverable": [
+    "refurbished_furniture:birch_kitchen_sink",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove"
+  ],
   "recovery": "Remédios e móveis à mão. Painéis solares saem com picareta e vêm sem ligação.",
   "manual": [
     "Tudo fica sobre estacas: o piso está 4 blocos acima da água e as estacas descem 10 blocos.",

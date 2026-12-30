@@ -102,12 +102,9 @@ def stack(c, X, Z, top):
         band = ORA if (top - y) // 5 % 2 == 0 else WHT
         m = band if y > top - 30 else "minecraft:bricks" if y < G + 7 else LGR if noise(5, y * 2.1, X, 3) < .7 else CONC
         disc(c, X, y, Z, r - 1, AIR if y > G else CONC), disc(c, X, y, Z, r, m, r - 1)
-    for y in (G + 26, G + 46):
+    for y in (G + 24, G + 46):
         disc(c, X, y, Z, 4.4, IRON, 2.6), disc(c, X, y + 1, Z, 4.4, BARS, 3.7)
     k.fill(c, X, G + 1, Z + 3, X, G + 2, Z + 4, AIR)
-    for y in range(G + 8, G + 46):
-        r = round(3.9 - 1.5 * min(1, (y - G) / 40))
-        k.put(c, X, y, Z + r, CONC, keep=True)
 
 
 def boiler(c):
@@ -146,7 +143,7 @@ def boiler(c):
         for x in range(a1 + t, a2 - t + 1):
             for z in range(b1 + t, b2 - t + 1):
                 skin = x in (a1 + t, a2 - t) or z in (b1 + t, b2 - t)
-                if y in (8, 12, 35):
+                if y < 12 or y in (12, 35):
                     k.put(c, x, y, z, STEEL)
                 elif skin:
                     k.put(c, x, y, z, CLAD_O if y % 8 == 2 else IRON if y % 4 == 2 else CLAD if y > 12 else STEEL)
@@ -186,7 +183,7 @@ def boiler(c):
         eq(c, x, y + 1, 24, "create:fluid_tank", bottom="true", top="true", shape="plain")
     k.fill(c, 73, 21, 23, 79, 21, 23, BARS)
     # precipitador e dutos até a chaminé
-    k.fill(c, 60, 12, 12, 66, 20, 22, CLAD), k.fill(c, 61, 13, 13, 65, 19, 21, AIR), k.fill(c, 60, 16, 12, 66, 16, 22, CLAD_O, ), k.fill(c, 61, 16, 13, 65, 16, 21, AIR)
+    k.fill(c, 60, 12, 12, 66, 20, 22, CLAD), k.fill(c, 61, 13, 13, 65, 19, 21, AIR), k.fill(c, 60, 16, 12, 66, 16, 22, CLAD_O), k.fill(c, 61, 16, 13, 65, 16, 21, AIR)
     for z in (14, 17, 20):
         k.fill(c, 60, 12, z, 60, 20, z, IRON), k.fill(c, 66, 12, z, 66, 20, z, IRON)
         for i in range(3):
@@ -199,6 +196,12 @@ def boiler(c):
         for z in range(15, 20):
             if y in (14, 18) or z in (15, 19):
                 k.fill(c, 66, y, z, 70, y, z, GRY), k.fill(c, 58, y, z, 60, y, z, GRY)
+    k.fill(c, 67, 15, 16, 70, 17, 18, STEEL), k.fill(c, 59, 15, 16, 59, 17, 18, STEEL)
+    # passadiços do nível 12 ao precipitador e do nível 28 ao anel da chaminé
+    k.fill(c, 67, 12, 12, 67, 12, 14, IRON), k.fill(c, 66, 13, 13, 68, 14, 13, AIR), k.put(c, 67, 13, 12, BARS), k.put(c, 67, 13, 14, BARS)
+    for x in (62, 64):
+        k.fill(c, x, 16, 14, x, 19, 20, BARS)
+    k.fill(c, 60, 28, 16, 67, 28, 18, IRON), k.fill(c, 59, 29, 17, 68, 29, 17, AIR), k.fill(c, 60, 29, 16, 67, 29, 16, BARS), k.fill(c, 60, 29, 18, 67, 29, 18, BARS)
     eq(c, 63, G + 1, 25, "create:encased_fan", facing="north"), k.fill(c, 62, G + 1, 26, 64, G + 3, 27, STEEL), k.put(c, 63, G + 2, 25, STEEL)
 
 
@@ -223,7 +226,6 @@ def hall(c):
         for x in range(x1, x2 + 1):
             rib = (x - x1) % 5 == 0
             sky = abs(z - 45) < 2 and not rib
-            lo = min(h, arch(min(z2, max(z1, z + (1 if z < 45 else -1))))) if False else h
             k.put(c, x, h, z, IRON if rib else (GLASS if noise(33, x, z, 2) < .74 else AIR) if sky else CLAD if noise(35, x, z, 3) < .8 else STEEL)
             nb = arch(z + (-1 if z < 45 else 1)) if z != 45 else h
             for y in range(max(20, nb + 1), h):
@@ -268,7 +270,8 @@ def hall(c):
     for x in (78, 80):
         eq(c, x, AX, 50, "createaddition:alternator", facing="south"), k.fill(c, x, F + 1, 50, x, AX - 1, 50, IRON)
     k.fill(c, 61, AX + 2, 47, 61, AX + 4, 47, WHT), k.fill(c, 61, AX + 5, 47, 65, AX + 5, 47, WHT), k.fill(c, 65, AX + 3, 47, 65, AX + 5, 47, WHT)
-    tube(c, (60, F + 2, 52), (66, F + 2, 52), 1, "minecraft:waxed_weathered_cut_copper") if False else None
+    for i, z in enumerate((50, 49, 48)):                          # degraus de inspeção entre as carcaças
+        k.fill(c, 64, F + 1, z, 64, F + 1 + i, z, STEEL)
     for i in range(6):                                            # tampa apoiada no piso, ao lado
         for z, y in ((51, F + 1), (52, F + 2), (53, F + 1)):
             k.put(c, 63 + i, y, z, WHT if i not in (1, 4) else ORA)
@@ -288,7 +291,7 @@ def hall(c):
             else:
                 k.fill(c, x, F, z, x, 8, z, AIR), k.fill(c, x, 10, z, x, 13, z, AIR)
     k.fill(c, a1, 9, b2, a2, 9, b2, ORA)
-    k.fill(c, 59, F, b2, 59, F + 1, b2, AIR), k.door(c, 59, F, b2, "minecraft:iron_door" if False else "minecraft:birch_door", "north")
+    k.fill(c, 59, F, b2, 59, F + 1, b2, AIR), k.door(c, 59, F, b2, "minecraft:birch_door", "north")
     k.fill(c, a2 + 1, 9, 39, a2 + 1, 9, 43, IRON), flight(c, 72, F, 43, "west", 5, STAIR), k.fill(c, a2 + 1, 5, 43, a2 + 1, 8, 43, IRON)
     for z in (39, 40, 41, 42):
         k.put(c, a2 + 2, 10, z, BARS), k.put(c, a2 + 2, 9, z, IRON)
@@ -360,7 +363,7 @@ def coal_yard(c, rng):
         if not 97 < x < 101:                                      # trecho de telha arrancado
             k.fill(c, x, h + 5, 16, x, h + 5, 20, CLAD)
         for z in (17, 18):
-            k.put(c, x, h + 1, z, k.stair("minecraft:polished_blackstone_stairs", "west") if step else BELT if x % 9 else "minecraft:coal_block" if x in (99,) else BELT)
+            k.put(c, x, h + 1, z, k.stair("minecraft:polished_blackstone_stairs", "west") if step else BELT)
         k.put(c, x, h + 1, 19, k.stair(STAIR, "west")) if step else None
         if not step:
             for z in (17, 18):
@@ -375,12 +378,12 @@ def coal_yard(c, rng):
             k.put(c, 84, y, z, AIR), k.put(c, 85, y, z, AIR) if y > 29 else None
     k.put(c, 84, 29, 16, BARS), k.put(c, 84, 29, 20, BARS), k.fill(c, 84, 33, 16, 84, 33, 20, STEEL)
     k.fill(c, 84, 29, 17, 84, 29, 18, k.slab("minecraft:polished_blackstone_slab")), k.fill(c, 85, 29, 17, 85, 29, 18, k.slab("minecraft:polished_blackstone_slab"))
-    k.fill(c, 122, G + 1, 17, 122, G + 1, 18, "minecraft:hopper"), eq(c, 122, G + 1, 16, "create:andesite_encased_shaft" if False else "create:gearbox", axis="y"), eq(c, 123, G + 1, 16, "create:hand_crank", facing="east")
+    k.fill(c, 122, G + 1, 17, 122, G + 1, 18, "minecraft:hopper"), eq(c, 122, G + 1, 16, "create:gearbox", axis="y"), eq(c, 123, G + 1, 16, "create:hand_crank", facing="east")
     # esteira de coleta coberta, diante das baias
     for x in range(93, 122):
         k.put(c, x, G + 1, 25, IRON if x % 4 == 0 else GRY)
         k.put(c, x, G + 2, 25, k.slab("minecraft:polished_blackstone_slab"))
-        if x < 116:
+        if 94 < x < 116:
             if x % 5 == 0:
                 k.fill(c, x, G + 1, 24, x, G + 4, 24, GIRDER), k.fill(c, x, G + 1, 26, x, G + 4, 26, GIRDER)
             k.fill(c, x, G + 5, 24, x, G + 5, 26, k.slab("immersiveengineering:slab_sheetmetal_steel")) if noise(44, x, 1, 2) < .75 else None
@@ -431,8 +434,7 @@ def plant():
     for x, z in cols:                                             # limpa a mata só até a altura das casas
         edge = min(x, z, 127 - x, 65 - z)
         k.fill(c, x, G + 1, z, x, G + (12 if edge > 5 else 6), z, AIR)
-        if 1 < G:
-            k.put(c, x, 0, z, AIR) if False else c.blocks.pop((x, 0, z), None)
+        c.blocks.pop((x, 0, z), None)
     for x in range(128):                                          # via de serviço
         for z in range(30, 35):
             if (x, z) in cols and x > 44:
@@ -447,10 +449,10 @@ def plant():
         tube(c, (37, G + 3, z), (50, G + 3, z), 1.2, WHT, m, 4)
         for x in (44, 48):
             k.fill(c, x, G + 1, z - 1, x, G + 1, z + 1, CONC)
-    boiler(c), stack(c, 55, 17, 62), hall(c), coal_yard(c, rng)
+    stack(c, 55, 17, 62), boiler(c), hall(c), coal_yard(c, rng)
     for x, z in ((46, 28), (66, 29), (91, 28), (91, 44), (112, 43)):     # postes apagados
         k.fill(c, x, G + 1, z, x, G + 6, z, GIRDER), k.put(c, x, G + 7, z, S("minecraft:redstone_lamp", lit=False)), k.put(c, x, G + 8, z, k.slab("minecraft:smooth_stone_slab"))
-    for x, z, t, h in ((12, 24, "birch", 6), (50, 8, "birch", 7), (92, 8, "spruce", 9), (104, 9, "birch", 6), (110, 57, "spruce", 10), (96, 58, "birch", 7), (46, 58, "spruce", 9), (8, 58, "birch", 7), (6, 8, "spruce", 9), (40, 8, "birch", 6)):
+    for x, z, t, h in ((12, 24, "birch", 6), (50, 8, "birch", 7), (92, 8, "spruce", 9), (104, 9, "birch", 6), (110, 57, "spruce", 10), (96, 58, "birch", 7), (42, 58, "spruce", 9), (8, 58, "birch", 7), (6, 8, "spruce", 9), (40, 8, "birch", 6)):
         if (x, z) in cols and k.is_air(c, x, G + 1, z):
             k.put(c, x, G, z, "minecraft:grass_block"), k.tree(c, x, G + 1, z, t, rng, h)
     flora(c, cols, G, rng, ["minecraft:short_grass", "minecraft:short_grass", "minecraft:fern", "minecraft:dandelion"], .16)
@@ -467,7 +469,7 @@ def cut(a, b):
     return c
 
 
-KW = dict(category="energia", organization="Helios Energy", era=5, validation="pendente")
+KW = dict(category="energia", organization="Helios Energy", era=5, validation="visual")
 NOTE = ["Usina desligada e esvaziada pela Helios: sem energia, sem água e só com restos de carvão no pátio.",
         "Conjunto de turbina, caldeira e galeria são cenário. Os equipamentos reais estão vazios e sem ligação: servem para retirar, não para gerar energia no lugar."]
 REC = "Alternadores, volante, bomba, ventilador, capacitores, medidores e queimadores saem com picareta, Wrench ou martelo. Casca, turbina e esteiras são de concreto e chapa."

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_birch_forest",
+    "biomesoplenty:coniferous_forest",
+    "biomesoplenty:redwood_forest"
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Data:** 29/12/2026 · **Base:** commit `0b51650` · Minecraft `1.21.1`, NeoForge `21.1.269`, Java `21`
 **Especificação:** [FASE_18.md](../Project_Ascension_Documentacao/FASE_18.md)
-**Validação:** estática, contra os `374` JARs do lock. Cliente e servidor **não foram abertos** nesta fase.
+**Validação:** estática, contra os `374` JARs do lock. Em 30/12 o servidor e o cliente do perfil `core` foram abertos; o resultado está no `PROGRESS.md`.
 
 | | Fase 17 | Fase 18 |
 |---|---|---|
@@ -100,17 +100,18 @@ Sem os JARs em `dist/`, os auditores avisam `SKIPPED (not verified)` na parte de
 
 Nada ficou como `SKIPPED` nesta rodada, porque os JARs estavam em `dist/`.
 
-## 6. Falta testar no jogo
+## 6. Teste no jogo
 
-1. Abrir cliente e servidor com o lock atual e procurar erros de KubeJS, loot e FTB Quests.
-2. Ver no JEI as 7 receitas e as 7 tags da fase.
-3. Tentar fabricar e colocar um item da tabela da seção 2 antes e depois da era.
-4. Achar um documento em uma arca, concluir a tarefa e copiar uma pista no cortador de pedra.
-5. Rodar `legado` e `help ascension` em um computador do CC: Tweaked.
-6. Montar uma torre de destilação e um dos 8 schematics novos.
-7. Levar um tanque cheio em um veículo, desmontar e reabrir o mundo.
-8. Voar um foguete físico e confirmar se as estruturas em órbita são alcançáveis.
-9. Jogar com duas contas na mesma equipe e em equipes diferentes.
-10. Conferir placas, estandartes e linhas do livro na tela.
+Aprovado em 30/12, no perfil `core`: abertura, KubeJS, loot e livro de quests; as 7 receitas no JEI; o bloqueio de uso do Steel Engine antes da era; um documento e o terminal `legado`; um schematic em holograma; placas e linhas do livro.
+
+Falta testar:
+
+1. Fabricar um item bloqueado antes e depois da era. O teste cobriu só o uso.
+2. Achar um documento em uma arca, concluir a tarefa e copiar uma pista no cortador de pedra.
+3. Montar uma torre de destilação e construir um schematic até o fim.
+4. Levar um tanque cheio em um veículo, desmontar e reabrir o mundo.
+5. Voar um foguete físico e confirmar se as estruturas em órbita são alcançáveis.
+6. Jogar com duas contas na mesma equipe e em equipes diferentes.
+7. Abrir o perfil `visual`.
 
 **Dúvida herdada da Fase 14:** a receita `ascension:p14_jr_dna_extractor_industrial` fabrica o DNA Extractor, que parece ser só decorativo no Jurassic Reborn 1.4.2. Confirme no jogo. Se for, troque a saída ou retire a receita. As quests já ensinam o DNA Processor.

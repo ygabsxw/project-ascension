@@ -18,7 +18,9 @@
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
     "computercraft:wireless_modem_advanced",
-    "immersiveengineering:capacitor_mv"
+    "immersiveengineering:capacitor_mv",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_iron",

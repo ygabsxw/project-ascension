@@ -40,7 +40,7 @@
     "O placar é um painel sem texto. Os refletores estão apagados."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Quadra, piscina e vestiários",
@@ -52,7 +52,7 @@
       "Degraus e cabine",
       10,
       14,
-      11
+      13
     ],
     [
       "Cobertura dobrada",

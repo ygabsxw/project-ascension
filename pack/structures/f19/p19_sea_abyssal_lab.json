@@ -23,7 +23,8 @@
     "create_submarine:decompression_chamber",
     "create_submarine:iron_pressurizer",
     "create_submarine:sonar",
-    "pneumaticcraft:air_compressor"
+    "pneumaticcraft:air_compressor",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -49,7 +50,8 @@
     "create_submarine:decompression_chamber",
     "create_submarine:iron_pressurizer",
     "create_submarine:sonar",
-    "pneumaticcraft:air_compressor"
+    "pneumaticcraft:air_compressor",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
   "manual": [

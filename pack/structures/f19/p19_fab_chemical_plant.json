@@ -1,0 +1,76 @@
+{
+  "id": "p19_fab_chemical_plant",
+  "title": "Planta química Coluna Leste",
+  "kind": "schematic",
+  "category": "indústria",
+  "function": "Ácido sulfúrico: de água e enxofre ao tanque e à doca",
+  "organization": "Ascension Industries",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced",
+    "computercraft:wireless_modem_advanced",
+    "immersiveengineering:capacitor_hv",
+    "immersiveengineering:connector_lv",
+    "mekanism:advanced_chemical_tank",
+    "mekanism:advanced_energy_cube",
+    "mekanism:advanced_fluid_tank",
+    "mekanism:chemical_infuser",
+    "mekanism:chemical_oxidizer",
+    "mekanism:dynamic_valve",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator",
+    "mekanism:rotary_condensentrator"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "mekanism:dynamic_tank",
+    "immersiveengineering:sheetmetal_copper",
+    "mekanism:advanced_pressurized_tube",
+    "mekanism:advanced_universal_cable",
+    "mekanism:advanced_mechanical_pipe",
+    "mekanism:structural_glass",
+    "simplylight:illuminant_panel",
+    "immersiveengineering:radiator"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto, chapa de aço e de cobre, tanque dinâmico, tubos pressurizados, canos e cabo universal avançados e as máquinas Mekanism citadas abaixo. Lista exata na mesa do Schematicannon.",
+    "Orientação: processo de oeste para leste, com água ao norte e doca ao sul. Deixe 6 blocos livres ao sul para o caminhão.",
+    "Processo: o separador eletrolítico (12,2,14) tira oxigênio e hidrogênio da água. O oxidador (24,2,14) queima enxofre. O infusor (18,2,14) junta os dois em trióxido. O condensador rotativo (38,2,14) faz vapor de água e o infusor (32,2,14) fecha o ácido sulfúrico.",
+    "Insumos do processo: água na bacia noroeste, que vem vazia, e enxofre no barril sob o silo, em (24,4,14).",
+    "Tubos: cada gás tem linha própria e nenhuma encosta na outra. O ácido sobe em (32,2,20), corre no pórtico em y=8, salta as linhas coloridas em y=9 e entra pelo topo dos dois tanques dinâmicos. O hidrogênio segue a oeste até o tanque em (5,2,14).",
+    "Energia: ligue o fio no conector LV em (46,3,14). Os dois cubos descarregam para baixo, no cabo de y=1 que passa sob todas as máquinas. A bomba recebe o ramal de x=9 pelas costas, a leste: não gire o bloco.",
+    "O jogador configura: lados de entrada e saída de cada máquina, ejeção automática, modo do condensador (líquido para gás), modo das válvulas dos tanques (entrada no topo, saída a leste) e a saída da bomba.",
+    "Partida: encha a bacia, ligue a bomba, depois separador e condensador. Só ponha enxofre quando houver oxigênio. Confira o primeiro infusor antes de abrir o segundo.",
+    "Segurança: esvazie ou use o hidrogênio, porque o tanque cheio para o separador. A bacia de contenção é só concreto.",
+    "Limitações: colunas, tocha, silo e as linhas coloridas do pórtico são casca, sem função. Vazão, consumo e proporção dos gases não foram medidos."
+  ],
+  "compatibility": "Mekanism + Immersive Engineering + CC:Tweaked · operação pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Processo, bacia e doca",
+      0,
+      5,
+      3
+    ],
+    [
+      "Sala de controle, pórtico de tubos e plataformas",
+      6,
+      12,
+      8
+    ],
+    [
+      "Colunas e silo",
+      13,
+      28,
+      16
+    ]
+  ]
+}
