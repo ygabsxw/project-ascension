@@ -88,6 +88,19 @@ Dois defeitos da fase 19 corrigidos em seguida (molde gerado por `make.py` e dep
 | `p19_directorate_site_zero` | O entulho fechava o topo da escada. Vão livre em x 13–14, y 29–31, z 13–17; o resto do entulho ficou. 10 de 10 baús com rota | 30 viraram ar |
 | `p19_city_steel_mill` | A escada cobria a porta do vestiário em (65,7,46). A mesma porta passou para (65,7,48), no lugar de um armário. 4 de 4 baús com rota | 6 |
 
+Percurso rígido no acervo inteiro (30/12, com a lista de portas de `portas-abrem`): bases novas 32 de 32, `p19_` naturais 282 de 282, 43 construções antigas 432 de 448. Os 16 baús antigos sem rota **não foram corrigidos**; ruína pode ser proposital:
+
+| Construção antiga | Baús | O que impede |
+|---|---|---|
+| `asteroid_mining_rig`, `deep_space_observatory`, `orbital_relay_satellite`, `orbital_shipyard_berth` | 2 em cada, todos os que elas têm | Casco fechado, sem porta nem abertura: é preciso quebrar a parede |
+| `abandoned_nuclear_plant` | `_a` (74,8,78) e (82,3,70); `_b` (16,3,58) | Um bloco de concreto na passagem e subida de 3; uma `metal_window`; degrau de 2 blocos |
+| `coastal_lighthouse_drydock_b` | (7,12,19) | Corrente em frente à porta |
+| `abandoned_modern_city` | `city_dt_gallery` (8,5,3) | `recycle_bin` em frente à porta |
+| `genesis_wing_bunker` | (28,2,18) e (28,2,19) | `jurassicreborn:security_door`, tranca mantida |
+| `metro_station_ruin_b` | (4,16,18) | `minecraft:iron_door`, tranca mantida |
+
+Altura no terreno: o `JigsawPlacement` põe a camada 0 do molde em `superfície + start_height - 1`. Sem adaptação de terreno, o solo de fora fica 1 bloco acima do que `-g-1` supõe (visto no mar, em mundos salvos). É só um degrau; nada foi mudado.
+
 ## Base comum
 
 - `registry.py`: índice local de 40.834 blocos, 56.276 itens, 394 biomas e 78 dimensões, com o nível de evidência de cada bloco (servidor, vanilla ou jar). Fora do índice: IDs que o servidor já negou e os `UNREGISTERED` de `tools/registry_index.py`.
