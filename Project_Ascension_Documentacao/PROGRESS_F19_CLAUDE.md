@@ -19,7 +19,7 @@ Para corrigir uma peça: edite o módulo dela em `tools/structures_p19`, rode `m
 | Referências de pool, loot e modelo | 0 sem arquivo |
 | Portas, camas e blocos de duas metades | 0 órfã |
 | `registration()` da integração | 74 naturais aceitas (69 desta frente e 5 `p19_link_*`), 0 diferença nas já registradas |
-| Fotos | todas vistas; 119 modelos foram regravados depois da foto e estão sendo refotografados e comparados |
+| Fotos | todas vistas; 119 modelos regravados depois da foto foram refotografados às 03:53 e a vista externa é a mesma que foi aprovada. Os cortes internos desses só foram comparados onde o enquadramento era igual (77 das 125 fotos) |
 
 ## 19.1 · Vistoria do acervo (30/12/2026)
 
