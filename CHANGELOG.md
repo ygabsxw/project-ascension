@@ -31,7 +31,8 @@
   - **Mundos existentes:** blocos já colocados continuam no lugar. Quem ainda não chegou à era do item deixa de poder fabricar, usar e colocar; ao liberar a era, tudo volta. Uma linha de Mechanical Crafters pode ainda montar o item, mas ele não pode ser colocado antes da era.
   - **Servidor:** `allow-flight=true` em `server.properties`, para o voo de aeronaves e jetpacks não expulsar jogadores. A whitelist continua ligada (`SERVIDOR.md`).
   - **Estruturas:** documentos, placas e equipamento novo só aparecem em chunks novos. Arcas já abertas não mudam.
-  - **Falta testar no jogo:** cliente e servidor não foram abertos nesta fase. Lista em `docs/phase18-petroleum-science-legacy.md`.
+  - **Livro de quests:** 121 textos com `&` apareciam como "Invalid formatting!". Corrigido.
+  - **Teste no jogo:** servidor e cliente do perfil `core` abertos em 30/12. O que falta está em `docs/phase18-petroleum-science-legacy.md`.
 
 - **Guia de migração e pendências:** ver [docs/phase15-qa-release.md](docs/phase15-qa-release.md), [docs/phase16-structure-recovery.md](docs/phase16-structure-recovery.md) e [docs/phase17-expansion-space.md](docs/phase17-expansion-space.md).
 

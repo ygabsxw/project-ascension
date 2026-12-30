@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:p19_small_diver_cache",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 20,
+    "salt": 81275322
+  }
+}

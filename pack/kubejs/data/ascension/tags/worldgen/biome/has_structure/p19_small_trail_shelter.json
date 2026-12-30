@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:snowy_taiga",
+    "minecraft:snowy_slopes",
+    "minecraft:grove",
+    "minecraft:ice_spikes",
+    "biomesoplenty:tundra",
+    "regions_unexplored:frozen_tundra"
+  ]
+}
