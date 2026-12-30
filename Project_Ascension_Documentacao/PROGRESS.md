@@ -1,5 +1,92 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Quedas do servidor pelo Watchdog: causa e correção
+
+O servidor caiu quatro vezes com a fase 19 junta: 03:06:54, 03:23:46, 03:39:55 e 03:59:34. Todas aconteceram dentro de um `/forceload` do roteiro de teste.
+
+**Causa.** O Steam 'n' Rails tem um conversor de dados para mundos antigos. Todo molde de estrutura sem a marca `Railways_DataVersion` é lido como versão 0 e convertido inteiro. Nenhum dos nossos tem essa marca. A primeira conversão de cada formato pode levar dezenas de segundos na thread que gera o terreno. Se o servidor precisa daquele chunk na hora, ele para junto, e o limite de 60 s encerra o jogo.
+
+- Em 03:06, 03:39 e 03:59 essa thread estava em `StructureTemplateManager.readStructure` → `railways … updateWithAllFixers` → `DataFixerUpper.update`.
+- Às 03:59 o lote era de só 9 chunks e um deles não ficou pronto em 55 s. Por isso, juntar comandos no roteiro piorava a queda, mas não era a causa.
+- Às 03:23 a pilha era outra: água e lava se acomodando em chunks recém-gerados, no meio de um único comando de 225 chunks. O relatório não traz a posição do bloco. Não há sinal de peça com água aberta.
+
+**Correção.** `pack/config/railways-common.toml` traz `disableDatafixer = true`, opção do próprio mod. Nenhum mod entrou ou saiu, e o `max-tick-time` continua em 60 s.
+
+**Ressalva.** Segundo o mod, a opção não pode ser usada em mundo com monobogeys anteriores ao Create 0.5.1, porque eles seriam destruídos. Nenhum molde do pack nem dos outros mods usa os blocos antigos que o conversor corrige.
+
+| Mesma semente e mesmas áreas | Antes | Depois |
+|---|---|---|
+| Área do Data Center (225 chunks em 36 lotes) | 82 s; queda em três rodadas | 51 s |
+| Área do `p19_link_industrial` | queda depois de 55 s em um lote | 59 s para os 36 lotes |
+| Maior atraso no trecho de forceload | mais de 60 s | 14 s |
+
+No resto da rodada, os lotes de forceload chegaram a 33,8 s de atraso, na área do `p19_helios_collider`. É carga artificial: nenhum jogador pede chunks assim.
+
+**Ritmo de jogador**, depois da correção: 75 s em terreno novo para cada velocidade.
+
+| Velocidade | Maior travada | Tick médio | Chegou antes do chunk |
+|---|---|---|---|
+| Correndo, 5,6 blocos/s | 1,65 s, uma vez | 50 ms | 12 de 27 |
+| Veículo, 14 blocos/s | 0,16 s | 50 ms | 34 de 66 |
+| Elytra, 30 blocos/s | 0,54 s, uma vez | 50 ms | 140 de 141 |
+
+O servidor não trava, mas a geração não acompanha quem voa: o jogador vê o terreno aparecer atrasado. O teste roda em prioridade baixa, então um servidor dedicado deve ir melhor. Isso não foi medido.
+
+**`tests/phase19/save.py`, linha 44.** O erro era do teste, não do save. Ele lê o `p19_link_rural` do mundo, e as rodadas interrompidas pararam antes de gerar essa construção. O chunk existia só pela metade.
+
+## 30/12/2026 — Servidor dedicado com a fase 19 completa
+
+74 construções naturais, 80 plantas e 64 peças. Mundo novo, semente 19001918, perfil `core`, heap de 6 GB.
+
+| Rodada | Commit | Conteúdo | Resultado |
+|---|---|---|---|
+| `20261230-040630` | `774768c` | Completa: boot, receitas, EMC, loot, Lua, ritmo de jogador, estruturas, TPS, parar e reabrir, auditores | 0 falhas |
+| `20261230-050155` | `b4f6bdd` | Só o que mudou depois: Aether e End | 0 falhas |
+
+| Verificação | Resultado |
+|---|---|
+| `/locate` | 123 de 123 estruturas do pack |
+| `/place` | 47 de 47 amostras, sem encaixe sobrando |
+| Geração natural | 9 construções na completa e 12 nas ilhas |
+| TPS parado | 20, com 6,0 ms por tick |
+| Memória | pico de 7,8 GB |
+| Parar e reabrir | saída normal nas duas vezes, nenhum relatório de crash |
+| `tests/phase19` | `audit`, `check` e `save` aprovados |
+
+### Corrigido: Aether e End
+
+Entre as ilhas, a altura do terreno mede 0. O `p19_aether_sky_observatory` colocado no vazio nasceu no fundo do mundo, cortado e sem os baús. No Aether, 63% das colunas geradas na amostra eram vazio. O mesmo valia para `p19_end_containment` e `p19_end_outpost`.
+
+As três agora exigem terra no centro e nos quatro lados (`lithostitched/worldgen_modifier`, gerado por `tools/f19/catalog.py`). O Lithostitched já estava no pack. Depois da mudança, 12 de 12 nasceram em terra firme, com os baús.
+
+### Para decidir: construções que se sobrepõem
+
+No mundo da rodada completa, 12 pares se cruzam em 178 construções nossas, cerca de uma em cada oito. Acontece também entre estruturas antigas, como a refinaria e a usina nuclear. Um caso visto de perto foi o `p19_sea_abyssal_lab`: a `p19_sea_dome_settlement` nasceu a um chunk dele, encheu salas de areia e deixou entrar água. A peça em si está vedada. O remédio é afastar os conjuntos uns dos outros, o que muda onde tudo nasce.
+
+## 30/12/2026 — Cliente com a fase 19 completa
+
+Mesmo commit do servidor (`b4f6bdd`), perfil `core`, heap de 9 GB, mundo novo criativo com a semente 19001918. Prints 30 a 40 em `project-ascension-teste/registros/cliente/prints/`.
+
+| Verificação | Resultado |
+|---|---|
+| Abrir | 7,5 min até o menu, sem crash; KubeJS com 0 erros |
+| Terra: `p19_city_sports_ground` | Visto de perto, assentado no terreno e sem corte |
+| Mar: `p19_sea_abyssal_ruins` | Visto de perto, no fundo do mar e sem corte |
+| Espaço: `p19_space_lunar_heritage` | Visto de perto na Lua, sem corte. Em encosta, a borda da base fica exposta |
+| Aether: `p19_aether_sky_observatory` | Em terra firme, na ilha, depois da correção acima |
+| Planta `p19_home_lake` | Aceita na mesa do Create, com holograma no mundo |
+| Pendurar um quadro | Funciona |
+| Livro de quests | Abre com textos, linhas e ícones certos; o índice mostra os títulos com `&` |
+| Salvar, fechar e reabrir | Aprovado, com o jogo fechado por inteiro. O quadro, o inventário, o mapa e o complexo esportivo voltaram iguais. Reabrir levou 8 min até o menu, mais 5 min até o mundo responder |
+| Memória | 13,8 GB usados pelo jogo e entre 2,7 e 4,3 GB livres no PC. O heap passou de 8 dos 9 GB |
+
+**Travadas vistas:**
+
+- **49 s** em um teleporte para terreno novo e distante, com o spawn ainda carregando. É geração comum, não o conversor do Steam 'n' Rails. No jogo local não derruba nada, mas em um servidor dedicado ficaria perto do limite de 60 s. Os teleportes seguintes levaram até 8 s.
+- **Cerca de 90 s** logo depois de entrar no mundo pela primeira vez, quando o FTB Quests monta as abas criativas. Repete, mais curta, ao reabrir. O JEI leva outros 2 min.
+
+**Falta testar no cliente:** multijogador com duas equipes, perfil `visual`, 70 das 74 construções naturais de perto, as outras 79 plantas na mesa e a montagem com o Schematicannon.
+
 ## 30/12/2026 — Primeiro teste no jogo: cliente
 
 Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (369 mods), heap de 9 GB, janela de 1040×900, mundo novo local. Prints e logs em `project-ascension-teste/registros/cliente/`.
@@ -45,7 +132,7 @@ Launcher oficial, instância isolada `Project Ascension Teste`, perfil `core` (3
 ### Falta testar no cliente
 
 - Multijogador, com duas equipes.
-- Pendurar um quadro. O Jurassic Reborn cita sete quadros que não existem, e o jogo descartava a lista inteira. O pack agora tira esses nomes, e o erro sumiu do servidor.
+- Pendurar um quadro: testado depois, funciona (seção da fase 19). O Jurassic Reborn cita sete quadros que não existem, e o jogo descartava a lista inteira. O pack agora tira esses nomes.
 - Perfil `visual`.
 
 ## 30/12/2026 — Primeiro teste no jogo: servidor dedicado

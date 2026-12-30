@@ -32,6 +32,7 @@
   - **Servidor:** `allow-flight=true` em `server.properties`, para o voo de aeronaves e jetpacks não expulsar jogadores. A whitelist continua ligada (`SERVIDOR.md`).
   - **Estruturas:** documentos, placas e equipamento novo só aparecem em chunks novos. Arcas já abertas não mudam.
   - **Livro de quests:** 121 textos com `&` apareciam como "Invalid formatting!". Corrigido.
+  - **Servidor:** gerar terreno podia travar o jogo por mais de 60 s e derrubar o servidor. O conversor de mundos antigos do Steam 'n' Rails agora fica desligado (`pack/config/railways-common.toml`). Não use esta versão em mundo com monobogeys anteriores ao Create 0.5.1.
   - **Teste no jogo:** servidor e cliente do perfil `core` abertos em 30/12. O que falta está em `docs/phase18-petroleum-science-legacy.md`.
 
 - **Guia de migração e pendências:** ver [docs/phase15-qa-release.md](docs/phase15-qa-release.md), [docs/phase16-structure-recovery.md](docs/phase16-structure-recovery.md) e [docs/phase17-expansion-space.md](docs/phase17-expansion-space.md).
