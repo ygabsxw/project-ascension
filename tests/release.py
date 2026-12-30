@@ -46,7 +46,8 @@ def check_profiles():
             servers[profile] = json.loads(server.read("server-lock.json"))["mods"]
             assert servers[profile] == pack.files_for(selected, "server")
             assert not any(n.startswith(("kubejs/client_scripts/", "schematics/")) for n in server.namelist())
-            for config in ("config/modernfix-mixins.properties", "config/everycomp-client.toml"):
+            for config in ("config/modernfix-mixins.properties", "config/everycomp-client.toml",
+                           "config/fancymenu/options.txt", "config/jei/client/default/jei-client.ini"):
                 assert "overrides/" + config in client.namelist() and config not in server.namelist()
             dh = "overrides/config/DistantHorizons.toml"
             assert (dh in client.namelist()) == (profile == "visual")
