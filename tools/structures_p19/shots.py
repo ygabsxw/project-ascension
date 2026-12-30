@@ -40,6 +40,8 @@ def low_priority():
 def heavy(name="chrome"):
     """Machine-wide turn: only one heavy process of this phase runs at a time."""
     OUT.mkdir(parents=True, exist_ok=True)
+    if (OUT / "PAUSA").exists():
+        sys.exit("dist/p19/PAUSA existe: servidor de teste no ar, fotos adiadas")
     fh = open(OUT / "heavy.lock", "a+")
     if os.name == "nt":
         import msvcrt

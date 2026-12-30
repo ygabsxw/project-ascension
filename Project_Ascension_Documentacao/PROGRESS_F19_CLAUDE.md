@@ -28,9 +28,10 @@ Lacunas: Aether Institute e Ascension Directorate sem sede, biomas frios quase v
 - `registry.py`: índice local de 40.834 blocos, 56.276 itens, 394 biomas e 78 dimensões, com o nível de evidência de cada bloco (servidor, vanilla ou jar). Fora do índice: IDs que o servidor já negou e os `UNREGISTERED` de `tools/registry_index.py`.
 - `base.py`: ficha, pool, loot e estado validado em um só decorador. Paletas das oito organizações conforme NARRATIVE.md.
 - `check.py`: contrato, blocos proibidos, apoio, portas e camas inteiras, partes soltas, caminho até os baús, montagem jigsaw em três sementes. ERRO bloqueia; aviso pede olhar.
+- `dist/p19/PAUSA`: enquanto existir, `shots.py` recusa rodar (servidor de teste de outro Dev no ar).
 - `shots.py`: fotos no visualizador real, um processo pesado por vez, prioridade baixa.
 
-Atenção: neste clone `dist/p19/registry.json` é índice de JAR, não registro de servidor. Troque pelos arquivos exportados no teste antes de tratar qualquer ID como confirmado.
+Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) foram copiados para `dist/p19/real` e viraram o índice (`real.py --adopt`). Cada bloco, propriedade, item de loot e bioma das peças é comparado com ele por `real.py`. Na primeira comparação, 107 modelos tinham só dois blocos inexistentes, já em troca: `bellsandwhistles:sliding_metro_door` e `createaddition:accumulator`.
 
 ## Decisões
 
@@ -44,6 +45,10 @@ Atenção: neste clone `dist/p19/registry.json` é índice de JAR, não registro
 2. Nether: os quatro modos do contrato usam mapa de altura e colocariam a peça sobre o teto de bedrock. Proposta: modo `fixed`, sem `project_start_to_heightmap`, `start_height` absoluto, `terrain_adaptation: none`. Até lá a peça do Nether é `kind: piece`.
 3. `tools/structures_p12/identity_p18.py`: incluir os slugs `p19_` em `OWNER`, pela organização de cada ficha.
 4. Visualizador: `farmersdelight:canvas_rug` aparece como cubo cheio; no modelo do JAR ele é fino.
+5. `registration()` em `tools/f19/catalog.py`: incluir `"liquid_settings": "ignore_waterlogging"` nos modos `coast` e `seabed`. Sem isso, escadas, lajes e baús dos interiores secos podem alagar.
+6. Peças com piso bem abaixo do solo (rift, seed vault, Sítio Zero, End, colisor): testar `terrain_adaptation: none`, porque `beard_thin` pode escavar um vão em volta do subsolo.
+7. Nether, valores pretendidos: `start_height` absoluto 31 (piso em Y 44), etapa `underground_decoration`, spacing 48.
+8. Jurassic Reborn 1.4.2: `cleaning_station`, `dna_extractor`, `dna_sequencer`, `dna_synthesizer`, `embryonic_machine` e `embryo_calcification_machine` parecem só kits sem função (leitura do JAR). As peças novas usam a linha atual, de `fossil_cleaner` a `incubator`. Conferir quests e receitas que citem as antigas.
 
 ## Lotes
 
