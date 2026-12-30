@@ -77,7 +77,7 @@ def plan(slug, **kw):
 
 
 def place(mode="land", ground=3, spacing=48, depth=1, radius=80):
-    """land/coast/seabed: ground é a camada do piso no modelo. orbit: ground é o Y absoluto."""
+    """land/coast/seabed: ground é a camada do piso no modelo. orbit e fixed (Nether): ground é o Y absoluto da camada 0."""
     return dict(mode=mode, ground=ground, spacing=spacing, depth=depth, radius=radius)
 
 

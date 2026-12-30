@@ -8,7 +8,6 @@
   "era": 1,
   "dimension": "minecraft:overworld",
   "biomes": [
-    "minecraft:plains",
     "minecraft:forest",
     "minecraft:birch_forest",
     "minecraft:meadow",

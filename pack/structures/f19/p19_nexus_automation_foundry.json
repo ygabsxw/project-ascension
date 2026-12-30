@@ -8,13 +8,9 @@
   "era": 5,
   "dimension": "minecraft:overworld",
   "biomes": [
-    "minecraft:plains",
     "minecraft:meadow",
     "minecraft:forest",
     "minecraft:sunflower_plains",
-    "biomesoplenty:grassland",
-    "biomesoplenty:pasture",
-    "regions_unexplored:prairie",
     "regions_unexplored:grassland"
   ],
   "equipment": [
