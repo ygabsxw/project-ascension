@@ -1490,13 +1490,13 @@
     {
       "name": "Productive Bees",
       "slug": "productivebees",
-      "provider": "modrinth",
-      "project_id": "jH6iiqkd",
+      "provider": "curseforge",
+      "project_id": "377897",
       "mod_id": "productivebees",
       "license": "LicenseRef-All-Rights-Reserved",
       "priority": "P1",
       "status": "resolved",
-      "reason": "Fase 2 (tech): carregado e validado no servidor dedicado 1.21.1 NeoForge 21.1.269."
+      "reason": "Fase 2 (tech) + Hotfix Fase 16: atualizado para 1.21.1-13.14.0 (CurseForge 377897/8987967) para corrigir conflito de mixin BeePollinateGoalMixin x Botania Revived PollinateGoalMixin (PB_VALID_POLLINATION_BLOCKS @Unique); validado em Overworld normal com polinização ativa."
     },
     {
       "name": "ProjectE",

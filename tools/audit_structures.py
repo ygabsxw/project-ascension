@@ -2,6 +2,7 @@
 """Audit worldgen structures (Phase 6/8 + Phase 12 jigsaw templates), Create schematics, biome tags, pools, loot tables and manifest."""
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +14,9 @@ import block_states
 PACK = ROOT / "pack"
 DATA = PACK / "kubejs" / "data" / "ascension"
 
+STATES = block_states.load() if block_states.CACHE.is_file() or block_states.VANILLA.is_file() else None
+
+# Phase 16 — Selective technology recovery policy (replaces blanket machine ban).
 FORBIDDEN_BLOCKS = {
     "minecraft:spawner",
     "minecraft:trial_spawner",
@@ -23,19 +27,64 @@ FORBIDDEN_BLOCKS = {
     "minecraft:structure_block",
     "create_power_loader:andesite_chunk_loader",
     "create_power_loader:brass_chunk_loader",
+    "computercraft:computer_command",
 }
-STATES = block_states.load() if block_states.CACHE.is_file() or block_states.VANILLA.is_file() else None
-# Placing these in a natural structure would hand out working machines or progression blocks.
-import re
-MACHINE_NAMESPACES = {"mekanism", "mekanismgenerators", "mekanismadditions", "oritech", "modern_industrialization",
-                      "extended_industrialization", "powah", "bigreactors", "industrialforegoing", "replication",
-                      "projecte", "draconicevolution", "avaritia", "mekmm", "advgenerators", "justdirethings"}
-MACHINE_PATTERN = re.compile(
-    r"^(ae2:(?!.*(quartz|sky_stone|smooth|chiseled|_block$|fluix_block|_stairs|_slab|_wall)).*"
-    r"|jurassicreborn:(dna_|embryo|cultivat|incubator|fossil_grinder|fossil_cleaner|skeleton_assembly|cleaning_station)"
-    r"|ad_astra:(oxygen_|fuel_refinery|compressor|etrionic|solar_panel|water_pump|energizer|cryo_freezer|nasa_workbench|gravity)"
-    r"|immersiveengineering:(crusher|arc_furnace|excavator|assembler|metal_press|squeezer|fermenter|refinery|mixer|bottling|sawmill|lightning|capacitor|tesla|thermoelectric|dynamo|generator)"
-    r"|create:(mechanical_(press|mixer|drill|saw|harvester|crafter|arm)|crushing_wheel|deployer|millstone|encased_fan|steam_engine|blaze_burner|creative_))")
+CREATIVE_BLOCK_RE = re.compile(r"(^|:|_)(creative)(_|$)")
+ENDGAME_EXPLOIT_NAMESPACES = {
+    "projecte",
+    "draconicevolution",
+    "avaritia",
+    "replication",
+    "industrialforegoingsouls",
+    "fluxnetworks",
+    "quarryplus",
+    "create_power_loader",
+    "everyminingdimension",
+    "entangled",
+    "tesseract",
+}
+UNSAFE_MULTIBLOCK_ACTIVE = {
+    "mekanismgenerators:fission_reactor_port",
+    "mekanismgenerators:fission_reactor_logic_adapter",
+    "mekanismgenerators:fusion_reactor_controller",
+    "mekanism:sps_casing",
+    "mekanism:sps_port",
+    "mekanism:supercharged_coil",
+    "bigreactors:basic_reactorcontroller",
+    "bigreactors:reinforced_reactorcontroller",
+}
+FORBIDDEN_NATURAL_NBT_KEYS = {"Items", "inventory", "ForgeCaps", "Energy", "Fluid", "Fuel", "mekData", "tank"}
+RECOVERABLE_NAMESPACES = {
+    "mekanism", "mekanismgenerators", "modern_industrialization", "oritech",
+    "industrialforegoing", "immersiveengineering", "pneumaticcraft", "enderio",
+    "ae2", "refinedstorage", "computercraft", "advancedperipherals",
+    "jurassicreborn", "ad_astra", "ad_astra_giselle_addon", "adastraplanets",
+    "create_submarine", "create_high_seas", "aeronautics", "offroad", "simulated",
+    "create_flight_control", "createpropulsion", "railways", "bigreactors",
+    "ars_nouveau", "botania", "occultism", "forbidden_arcanus", "naturesaura",
+    "productivebees", "farmersdelight", "farm_and_charm", "bakery", "vinery", "brewery",
+}
+
+
+def load_policy_guards():
+    late_gated = set()
+    eras_path = PACK / "progression" / "eras.json"
+    if eras_path.is_file():
+        eras_data = json.loads(eras_path.read_text(encoding="utf-8"))
+        for era in eras_data.get("eras", []):
+            if era.get("number", 0) >= 6:
+                late_gated.update(era.get("gated_items", []))
+    positive_emc = set()
+    emc_path = PACK / "config" / "ProjectE" / "custom_emc.json"
+    if emc_path.is_file():
+        emc_data = json.loads(emc_path.read_text(encoding="utf-8"))
+        for entry in emc_data.get("entries", []):
+            if entry.get("emc", 0) > 0:
+                positive_emc.add(entry["id"])
+    return late_gated, positive_emc
+
+
+LATE_GATED_ITEMS, POSITIVE_EMC_ITEMS = load_policy_guards()
 # Blocks that may legitimately sit on top of a chest without blocking the lid.
 LID_SAFE = ("minecraft:air", "minecraft:cave_air", "minecraft:water", "minecraft:structure_void")
 
@@ -46,12 +95,20 @@ def load_known_items():
         ROOT / "dist" / "p5" / "item_index.json",
         ROOT / "dist" / "p9" / "dumps" / "p9_items.json",
         ROOT / "dist" / "p10" / "dumps" / "p10_items.json",
+        ROOT / "dist" / "p16" / "item_registry.json",
     ]
     for path in sources:
         if path.is_file():
             data = json.loads(path.read_text(encoding="utf-8"))
             known = known or set()
             known.update(it for arr in data.values() for it in arr)
+    # Keep jurassicreborn strictly aligned with the live NeoForge registry dump.
+    p3_items = ROOT / "dist" / "p3" / "dumps" / "p3_items_full.json"
+    if known is not None and p3_items.is_file():
+        p3_data = json.loads(p3_items.read_text(encoding="utf-8"))
+        jr_live = set(p3_data.get("jurassicreborn", []))
+        if jr_live:
+            known = {x for x in known if not x.startswith("jurassicreborn:")} | jr_live
     live = ROOT / "dist" / "p12" / "live_registries.json"
     if known is not None and live.is_file():
         data = json.loads(live.read_text(encoding="utf-8"))
@@ -86,10 +143,20 @@ def audit_nbt(path, expected_size, is_schematic, known_items, errors, jigsaw_poo
 
     for entry in palette:
         bname = entry.get("Name", "")
+        ns = bname.split(":", 1)[0]
         if bname in FORBIDDEN_BLOCKS:
             errors.append(f"Forbidden block {bname} in {path}")
-        if not is_schematic and (bname.split(":")[0] in MACHINE_NAMESPACES or MACHINE_PATTERN.match(bname)):
-            errors.append(f"Functional machine {bname} in natural structure {path.name}")
+        if CREATIVE_BLOCK_RE.search(bname):
+            errors.append(f"Creative block {bname} forbidden in {path.name}")
+        if not is_schematic:
+            if ns in ENDGAME_EXPLOIT_NAMESPACES:
+                errors.append(f"Endgame/exploit namespace block {bname} forbidden in natural structure {path.name}")
+            if bname in UNSAFE_MULTIBLOCK_ACTIVE:
+                errors.append(f"Active multiblock controller/port {bname} forbidden in natural structure {path.name}")
+            if bname in LATE_GATED_ITEMS:
+                errors.append(f"Era VI+ gated item {bname} forbidden in natural structure {path.name}")
+            if ns in RECOVERABLE_NAMESPACES and bname in POSITIVE_EMC_ITEMS:
+                errors.append(f"Recoverable equipment {bname} has positive EMC (>0) in {path.name}")
         space_plan = any(k in path.stem for k in ("lunar", "orbital", "mars", "space"))
         if is_schematic and bname.startswith("ad_astra:") and not space_plan:
             errors.append(f"Player schematic {path.name} should stay generally buildable without late modded block {bname}")
@@ -118,6 +185,10 @@ def audit_nbt(path, expected_size, is_schematic, known_items, errors, jigsaw_poo
         bnbt = b.get("nbt")
         if is_schematic and bnbt and any(key in bnbt for key in ("Items", "inventory", "ForgeCaps")):
             errors.append(f"Inventory in {path.name} at {(x,y,z)}")
+        if not is_schematic and bnbt and palette[st]["Name"] not in ("minecraft:chest", "minecraft:jigsaw"):
+            bad_keys = sorted(FORBIDDEN_NATURAL_NBT_KEYS & set(bnbt.keys()))
+            if bad_keys:
+                errors.append(f"Pre-loaded NBT {bad_keys} on {palette[st]['Name']} in {path.name} at {(x,y,z)}")
         if bnbt and "LootTable" in bnbt:
             if is_schematic:
                 errors.append(f"Player schematic {path.name} must not contain LootTable NBT!")
@@ -263,10 +334,11 @@ def main():
             print("  -", e)
         sys.exit(1)
 
+    with_eq = sum(1 for w in w_structs if w.get("recoverable_equipment"))
     print(
         f"STRUCTURE AUDIT PASSED: {len(w_structs)} worldgen structure types ({', '.join(sorted(categories))}), "
-        f"{template_count} templates, {len(schematics)} Create schematics, NBT/JSON/pools/biome/loot valid, "
-        f"0 forbidden blocks, 0 blocked chest lids, 0 errors!"
+        f"{template_count} templates, {len(schematics)} Create schematics, {with_eq}/{len(w_structs)} with recoverable equipment, "
+        f"NBT/JSON/pools/biome/loot/selective-policy valid, 0 forbidden blocks, 0 blocked chest lids, 0 errors!"
     )
 
 

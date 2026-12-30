@@ -281,7 +281,7 @@ O perfil experimental Cosmonautics tem um catálogo separado dos três perfis pr
 | 251 | Polymorph | `1.2.0+1.21.1` | Ambos | todos | modrinth | LGPL-3.0-or-later |
 | 252 | Powah! | `6.2.10-neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
 | 253 | Prism | `1.0.11` | Cliente | todos | modrinth | CC-BY-NC-ND-4.0 |
-| 254 | Productive Bees | `1.21.1-13.13.0` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 254 | Productive Bees | `1.21.1-13.14.0` | Ambos | todos | curseforge | LicenseRef-All-Rights-Reserved |
 | 255 | Productive Metalworks | `1.21.1-1.15.1` | Ambos | todos | curseforge | LicenseRef-All-Rights-Reserved |
 | 256 | ProjectE | `PE1.1.0` | Ambos | todos | curseforge | MIT |
 | 257 | QuarryPlus | `21.1.171` | Ambos | todos | curseforge | LGPL-3.0-only |

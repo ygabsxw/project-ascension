@@ -14,7 +14,7 @@
         24,
         73
       ],
-      "blocks_non_air": 38324,
+      "blocks_non_air": 38346,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -41,6 +41,33 @@
         "ascension:chests/field_service"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/field_lab.nbt",
+      "recoverable_equipment": [
+        "advancedperipherals:environment_detector",
+        "ae2:charger",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ars_nouveau:scribes_table",
+        "ars_nouveau:source_jar",
+        "botania:mana_pool",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "enderio:alloy_smelter",
+        "farm_and_charm:feeding_trough",
+        "farm_and_charm:roaster",
+        "farmersdelight:carrot_crate",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:cutting_board",
+        "farmersdelight:oak_cabinet",
+        "farmersdelight:potato_crate",
+        "farmersdelight:stove",
+        "farmersdelight:tomato_crate",
+        "jurassicreborn:araucaria_log",
+        "jurassicreborn:fossil_cleaner",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "productivebees:centrifuge",
+        "refinedstorage:disk_drive"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -52,7 +79,7 @@
         36,
         59
       ],
-      "blocks_non_air": 31473,
+      "blocks_non_air": 31495,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -78,6 +105,35 @@
         "ascension:chests/bunker_cooling"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/industrial_bunker.nbt",
+      "recoverable_equipment": [
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "enderio:alloy_smelter",
+        "immersiveengineering:capacitor_lv",
+        "immersiveengineering:coil_lv",
+        "immersiveengineering:heavy_engineering",
+        "immersiveengineering:light_engineering",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:crusher",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "mekanism:metallurgic_infuser",
+        "mekanism:steel_casing",
+        "modern_industrialization:lv_steam_turbine",
+        "modern_industrialization:steel_compressor",
+        "modern_industrialization:steel_macerator",
+        "modern_industrialization:steel_tank",
+        "oritech:basic_generator_block",
+        "oritech:centrifuge_block",
+        "oritech:pulverizer_block",
+        "pneumaticcraft:air_compressor",
+        "pneumaticcraft:pressure_chamber_wall",
+        "pneumaticcraft:small_tank",
+        "refinedstorage:disk_drive"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -89,7 +145,7 @@
         21,
         43
       ],
-      "blocks_non_air": 11793,
+      "blocks_non_air": 11815,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -107,6 +163,24 @@
         "ascension:chests/airport_cargo"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/aeronautics_hangar.nbt",
+      "recoverable_equipment": [
+        "aeronautics:adjustable_burner",
+        "aeronautics:andesite_propeller",
+        "aeronautics:gyroscopic_propeller_bearing",
+        "aeronautics:white_envelope",
+        "computercraft:computer_normal",
+        "create_flight_control:altitude_hold",
+        "create_flight_control:attitude_display",
+        "create_flight_control:attitude_hold",
+        "create_flight_control:brass_accumulator",
+        "createpropulsion:cable_hub",
+        "createpropulsion:copycat_wing",
+        "createpropulsion:hydropump",
+        "offroad:wheel_mount",
+        "simulated:altitude_sensor",
+        "simulated:docking_connector",
+        "simulated:gimbal_sensor"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -118,7 +192,7 @@
         20,
         43
       ],
-      "blocks_non_air": 16719,
+      "blocks_non_air": 16741,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -139,6 +213,17 @@
         "ascension:chests/rail_driver"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/rail_depot.nbt",
+      "recoverable_equipment": [
+        "bellsandwhistles:andesite_pilot",
+        "bellsandwhistles:brass_pilot",
+        "bellsandwhistles:headlight",
+        "computercraft:monitor_normal",
+        "railways:buffer",
+        "railways:semaphore",
+        "railways:smokestack_diesel",
+        "railways:track_coupler",
+        "railways:track_switch_andesite"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -150,7 +235,7 @@
         18,
         73
       ],
-      "blocks_non_air": 14328,
+      "blocks_non_air": 14350,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -170,6 +255,29 @@
         "ascension:chests/abyss_salvage"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abyssal_research_station.nbt",
+      "recoverable_equipment": [
+        "ae2:charger",
+        "ae2:drive",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "create_high_seas:anchor",
+        "create_high_seas:buoy",
+        "create_high_seas:rudder",
+        "create_high_seas:white_sail",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "enderio:alloy_smelter",
+        "hybrid_aquatic:bell_buoy",
+        "hybrid_aquatic:buoy",
+        "hybrid_aquatic:hybrid_crate",
+        "mekanism:basic_fluid_tank",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "pneumaticcraft:small_tank"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -181,7 +289,7 @@
         27,
         61
       ],
-      "blocks_non_air": 16596,
+      "blocks_non_air": 16618,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -204,6 +312,29 @@
         "ascension:chests/port_operator"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_port.nbt",
+      "recoverable_equipment": [
+        "bakery:bread_crate",
+        "bakery:cake_display",
+        "computercraft:computer_normal",
+        "create_high_seas:anchor",
+        "create_high_seas:buoy",
+        "create_high_seas:rudder",
+        "create_high_seas:white_sail",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:stove",
+        "hybrid_aquatic:bell_buoy",
+        "hybrid_aquatic:buoy",
+        "hybrid_aquatic:hybrid_crate",
+        "lightmanscurrency:cash_register",
+        "lightmanscurrency:display_case",
+        "mekanism:basic_fluid_tank",
+        "pneumaticcraft:small_tank"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -215,7 +346,7 @@
         48,
         59
       ],
-      "blocks_non_air": 10328,
+      "blocks_non_air": 10350,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -238,6 +369,30 @@
         "ascension:chests/rig_tools"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/ocean_platform.nbt",
+      "recoverable_equipment": [
+        "create_high_seas:anchor",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "enderio:pressurized_fluid_tank",
+        "immersiveengineering:heavy_engineering",
+        "immersiveengineering:metal_barrel",
+        "immersiveengineering:radiator",
+        "industrialforegoing:fluid_extractor",
+        "industrialforegoing:latex_processing_unit",
+        "mekanism:basic_fluid_tank",
+        "modern_industrialization:bronze_boiler",
+        "modern_industrialization:steel_tank",
+        "oritech:fuel_generator_block",
+        "pneumaticcraft:air_compressor",
+        "pneumaticcraft:pressure_chamber_wall",
+        "pneumaticcraft:refinery",
+        "pneumaticcraft:refinery_output",
+        "pneumaticcraft:small_tank",
+        "pneumaticcraft:thermopneumatic_processing_plant"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -249,7 +404,7 @@
         21,
         65
       ],
-      "blocks_non_air": 35729,
+      "blocks_non_air": 35751,
       "biomes": [
         "minecraft:desert",
         "minecraft:savanna",
@@ -271,6 +426,28 @@
         "ascension:chests/dig_packing"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_digsite_lab.nbt",
+      "recoverable_equipment": [
+        "jurassicreborn:amber_ore",
+        "jurassicreborn:cleaning_station",
+        "jurassicreborn:display_block",
+        "jurassicreborn:dna_assembler",
+        "jurassicreborn:dna_digitizer",
+        "jurassicreborn:dna_extractor",
+        "jurassicreborn:dna_processor",
+        "jurassicreborn:dna_sequencer",
+        "jurassicreborn:dna_storage",
+        "jurassicreborn:dna_synthesizer",
+        "jurassicreborn:embryo_calcification_machine",
+        "jurassicreborn:embryonic_machine",
+        "jurassicreborn:fossil_cleaner",
+        "mekanism:basic_energy_cube",
+        "mekanism:crusher",
+        "mekanism:enrichment_chamber",
+        "modern_industrialization:bronze_boiler",
+        "modern_industrialization:bronze_macerator",
+        "oritech:fragment_forge_block",
+        "oritech:pulverizer_block"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -282,7 +459,7 @@
         22,
         81
       ],
-      "blocks_non_air": 40569,
+      "blocks_non_air": 40584,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -307,6 +484,30 @@
         "ascension:chests/park_entry"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_research_paddock.nbt",
+      "recoverable_equipment": [
+        "farmersdelight:carrot_crate",
+        "jurassicreborn:amber_ore",
+        "jurassicreborn:araucaria_log",
+        "jurassicreborn:araucaria_planks",
+        "jurassicreborn:cleaning_station",
+        "jurassicreborn:corrugated_steel",
+        "jurassicreborn:display_block",
+        "jurassicreborn:dna_assembler",
+        "jurassicreborn:dna_digitizer",
+        "jurassicreborn:dna_extractor",
+        "jurassicreborn:dna_processor",
+        "jurassicreborn:dna_sequencer",
+        "jurassicreborn:dna_storage",
+        "jurassicreborn:dna_synthesizer",
+        "jurassicreborn:embryo_calcification_machine",
+        "jurassicreborn:embryonic_machine",
+        "jurassicreborn:feeder",
+        "jurassicreborn:fossil_cleaner",
+        "jurassicreborn:ginkgo_planks",
+        "jurassicreborn:med_security_fence_wire",
+        "jurassicreborn:reinforced_bricks",
+        "jurassicreborn:reinforced_stone"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -318,7 +519,7 @@
         25,
         69
       ],
-      "blocks_non_air": 50032,
+      "blocks_non_air": 50054,
       "biomes": [
         "ad_astra:lunar_wastelands"
       ],
@@ -336,6 +537,36 @@
         "ascension:chests/lunar_recorder"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/lunar_crashed_probe.nbt",
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_panel",
+        "ad_astra:launch_pad",
+        "ad_astra:moon_cobblestone",
+        "ad_astra:moon_deepslate",
+        "ad_astra:moon_stone",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:steel_block",
+        "ad_astra:steel_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "ae2:charger",
+        "ae2:crafting_monitor",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ae2:energy_acceptor",
+        "ae2:inscriber",
+        "ae2:molecular_assembler",
+        "computercraft:monitor_normal",
+        "mekanism:basic_chemical_tank"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -347,7 +578,7 @@
         30,
         75
       ],
-      "blocks_non_air": 37919,
+      "blocks_non_air": 37941,
       "biomes": [
         "ad_astra:martian_wastelands",
         "ad_astra:martian_canyon_creek",
@@ -369,6 +600,36 @@
         "ascension:chests/mars_power"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/mars_colony_outpost.nbt",
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cracked_mars_stone_bricks",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:launch_pad",
+        "ad_astra:mars_cobblestone",
+        "ad_astra:mars_stone",
+        "ad_astra:mars_stone_bricks",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:polished_mars_stone",
+        "ad_astra:solar_panel",
+        "ad_astra:steel_block",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "computercraft:monitor_normal",
+        "farmersdelight:carrot_crate",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:cutting_board",
+        "farmersdelight:oak_cabinet",
+        "farmersdelight:potato_crate",
+        "farmersdelight:stove",
+        "farmersdelight:tomato_crate",
+        "mekanism:basic_chemical_tank"
+      ],
       "license": "CC0-1.0"
     },
     {
@@ -381,7 +642,7 @@
         24,
         45
       ],
-      "blocks_non_air": 122433,
+      "blocks_non_air": 122719,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -419,7 +680,7 @@
             24,
             45
           ],
-          "blocks_non_air": 2850,
+          "blocks_non_air": 2862,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_plaza.nbt"
         },
         {
@@ -431,7 +692,7 @@
             13,
             25
           ],
-          "blocks_non_air": 1081,
+          "blocks_non_air": 1086,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_av_dt_a.nbt"
         },
         {
@@ -443,7 +704,7 @@
             13,
             25
           ],
-          "blocks_non_air": 1281,
+          "blocks_non_air": 1286,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_av_dt_jam.nbt"
         },
         {
@@ -455,7 +716,7 @@
             13,
             25
           ],
-          "blocks_non_air": 1040,
+          "blocks_non_air": 1045,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_av_dt_access.nbt"
         },
         {
@@ -479,7 +740,7 @@
             13,
             25
           ],
-          "blocks_non_air": 1030,
+          "blocks_non_air": 1035,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_av_mx_a.nbt"
         },
         {
@@ -491,7 +752,7 @@
             13,
             25
           ],
-          "blocks_non_air": 1283,
+          "blocks_non_air": 1288,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_av_mx_jam.nbt"
         },
         {
@@ -503,7 +764,7 @@
             13,
             25
           ],
-          "blocks_non_air": 1005,
+          "blocks_non_air": 1010,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_av_mx_sink.nbt"
         },
         {
@@ -515,7 +776,7 @@
             11,
             11
           ],
-          "blocks_non_air": 416,
+          "blocks_non_air": 420,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_taper.nbt"
         },
         {
@@ -551,7 +812,7 @@
             9,
             13
           ],
-          "blocks_non_air": 201,
+          "blocks_non_air": 202,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_x_st.nbt"
         },
         {
@@ -563,7 +824,7 @@
             9,
             13
           ],
-          "blocks_non_air": 334,
+          "blocks_non_air": 335,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_t_st.nbt"
         },
         {
@@ -575,7 +836,7 @@
             11,
             17
           ],
-          "blocks_non_air": 613,
+          "blocks_non_air": 617,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_st_res_a.nbt"
         },
         {
@@ -587,7 +848,7 @@
             11,
             17
           ],
-          "blocks_non_air": 488,
+          "blocks_non_air": 492,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_st_res_b.nbt"
         },
         {
@@ -599,7 +860,7 @@
             11,
             17
           ],
-          "blocks_non_air": 596,
+          "blocks_non_air": 601,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_st_res_end.nbt"
         },
         {
@@ -611,7 +872,7 @@
             9,
             13
           ],
-          "blocks_non_air": 337,
+          "blocks_non_air": 338,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_x_res.nbt"
         },
         {
@@ -623,7 +884,7 @@
             10,
             13
           ],
-          "blocks_non_air": 327,
+          "blocks_non_air": 330,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_term_culdesac.nbt"
         },
         {
@@ -635,7 +896,7 @@
             10,
             11
           ],
-          "blocks_non_air": 304,
+          "blocks_non_air": 305,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_term_pocket.nbt"
         },
         {
@@ -647,7 +908,7 @@
             11,
             17
           ],
-          "blocks_non_air": 596,
+          "blocks_non_air": 601,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_st_res_end.nbt"
         },
         {
@@ -695,7 +956,7 @@
             10,
             13
           ],
-          "blocks_non_air": 327,
+          "blocks_non_air": 330,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_term_culdesac.nbt"
         },
         {
@@ -707,7 +968,7 @@
             10,
             11
           ],
-          "blocks_non_air": 304,
+          "blocks_non_air": 305,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_term_pocket.nbt"
         },
         {
@@ -731,7 +992,7 @@
             56,
             29
           ],
-          "blocks_non_air": 8697,
+          "blocks_non_air": 8705,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_tower_a.nbt"
         },
         {
@@ -743,7 +1004,7 @@
             34,
             29
           ],
-          "blocks_non_air": 7878,
+          "blocks_non_air": 7886,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_tower_b.nbt"
         },
         {
@@ -755,7 +1016,7 @@
             18,
             29
           ],
-          "blocks_non_air": 3432,
+          "blocks_non_air": 3440,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_bank.nbt"
         },
         {
@@ -767,7 +1028,7 @@
             30,
             29
           ],
-          "blocks_non_air": 6014,
+          "blocks_non_air": 6022,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_admin.nbt"
         },
         {
@@ -779,7 +1040,7 @@
             40,
             29
           ],
-          "blocks_non_air": 8902,
+          "blocks_non_air": 8910,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_hotel_a.nbt"
         },
         {
@@ -791,7 +1052,7 @@
             34,
             29
           ],
-          "blocks_non_air": 7147,
+          "blocks_non_air": 7155,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_hotel_b.nbt"
         },
         {
@@ -803,7 +1064,7 @@
             22,
             29
           ],
-          "blocks_non_air": 5137,
+          "blocks_non_air": 5145,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_store_a.nbt"
         },
         {
@@ -815,7 +1076,7 @@
             14,
             29
           ],
-          "blocks_non_air": 3648,
+          "blocks_non_air": 3656,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_dt_gallery.nbt"
         },
         {
@@ -827,7 +1088,7 @@
             24,
             23
           ],
-          "blocks_non_air": 5065,
+          "blocks_non_air": 5071,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_shops_a.nbt"
         },
         {
@@ -839,7 +1100,7 @@
             26,
             23
           ],
-          "blocks_non_air": 5506,
+          "blocks_non_air": 5512,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_shops_b.nbt"
         },
         {
@@ -851,7 +1112,7 @@
             14,
             23
           ],
-          "blocks_non_air": 2715,
+          "blocks_non_air": 2721,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_clinic_a.nbt"
         },
         {
@@ -863,7 +1124,7 @@
             18,
             23
           ],
-          "blocks_non_air": 3110,
+          "blocks_non_air": 3116,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_clinic_b.nbt"
         },
         {
@@ -875,7 +1136,7 @@
             14,
             23
           ],
-          "blocks_non_air": 2547,
+          "blocks_non_air": 2553,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_school_a.nbt"
         },
         {
@@ -887,7 +1148,7 @@
             18,
             23
           ],
-          "blocks_non_air": 3667,
+          "blocks_non_air": 3673,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_school_b.nbt"
         },
         {
@@ -899,7 +1160,7 @@
             16,
             23
           ],
-          "blocks_non_air": 2623,
+          "blocks_non_air": 2629,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_police.nbt"
         },
         {
@@ -911,7 +1172,7 @@
             26,
             23
           ],
-          "blocks_non_air": 2999,
+          "blocks_non_air": 3005,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_fire.nbt"
         },
         {
@@ -923,7 +1184,7 @@
             14,
             23
           ],
-          "blocks_non_air": 2010,
+          "blocks_non_air": 2016,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_parking.nbt"
         },
         {
@@ -935,7 +1196,7 @@
             10,
             23
           ],
-          "blocks_non_air": 1311,
+          "blocks_non_air": 1317,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_gas.nbt"
         },
         {
@@ -947,7 +1208,7 @@
             12,
             23
           ],
-          "blocks_non_air": 1165,
+          "blocks_non_air": 1171,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_substation.nbt"
         },
         {
@@ -959,7 +1220,7 @@
             12,
             23
           ],
-          "blocks_non_air": 1316,
+          "blocks_non_air": 1322,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_mx_park.nbt"
         },
         {
@@ -983,7 +1244,7 @@
             18,
             19
           ],
-          "blocks_non_air": 1814,
+          "blocks_non_air": 1819,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_res_town_a.nbt"
         },
         {
@@ -995,7 +1256,7 @@
             20,
             19
           ],
-          "blocks_non_air": 2376,
+          "blocks_non_air": 2381,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_res_town_b.nbt"
         },
         {
@@ -1007,7 +1268,7 @@
             16,
             19
           ],
-          "blocks_non_air": 1481,
+          "blocks_non_air": 1486,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_res_house_a.nbt"
         },
         {
@@ -1019,7 +1280,7 @@
             16,
             19
           ],
-          "blocks_non_air": 1442,
+          "blocks_non_air": 1447,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_res_house_b.nbt"
         },
         {
@@ -1031,7 +1292,7 @@
             28,
             19
           ],
-          "blocks_non_air": 3301,
+          "blocks_non_air": 3306,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_res_apt_a.nbt"
         },
         {
@@ -1043,7 +1304,7 @@
             22,
             19
           ],
-          "blocks_non_air": 2679,
+          "blocks_non_air": 2684,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_res_apt_b.nbt"
         },
         {
@@ -1055,7 +1316,7 @@
             10,
             19
           ],
-          "blocks_non_air": 685,
+          "blocks_non_air": 687,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_res_playground.nbt"
         },
         {
@@ -1115,7 +1376,7 @@
             5,
             25
           ],
-          "blocks_non_air": 783,
+          "blocks_non_air": 788,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_25m.nbt"
         },
         {
@@ -1139,7 +1400,7 @@
             5,
             13
           ],
-          "blocks_non_air": 545,
+          "blocks_non_air": 550,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_x_av.nbt"
         },
         {
@@ -1151,7 +1412,7 @@
             5,
             13
           ],
-          "blocks_non_air": 242,
+          "blocks_non_air": 247,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_cap13.nbt"
         },
         {
@@ -1163,7 +1424,7 @@
             5,
             25
           ],
-          "blocks_non_air": 603,
+          "blocks_non_air": 604,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_sink.nbt"
         },
         {
@@ -1175,7 +1436,7 @@
             5,
             13
           ],
-          "blocks_non_air": 672,
+          "blocks_non_air": 677,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_vault.nbt"
         },
         {
@@ -1187,9 +1448,37 @@
             5,
             45
           ],
-          "blocks_non_air": 1993,
+          "blocks_non_air": 2015,
           "nbt_file": "pack/kubejs/data/ascension/structure/city_sewer_plaza.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ae2:charger",
+        "ae2:crafting_monitor",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ae2:energy_acceptor",
+        "ae2:fluix_block",
+        "ae2:inscriber",
+        "ae2:interface",
+        "ae2:molecular_assembler",
+        "ae2:pattern_provider",
+        "bakery:bread_crate",
+        "bakery:cake_display",
+        "computercraft:computer_normal",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:stove",
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:warning_sign_attention",
+        "immersiveengineering:warning_sign_electric",
+        "immersiveengineering:wooden_barrel",
+        "industrialforegoing:machine_frame_pity",
+        "jurassicreborn:trash_can",
+        "lightmanscurrency:cash_register",
+        "lightmanscurrency:display_case",
+        "mekanism:basic_energy_cube",
+        "simplylight:wall_lamp"
       ],
       "license": "CC0-1.0"
     },
@@ -1203,7 +1492,7 @@
         28,
         44
       ],
-      "blocks_non_air": 46806,
+      "blocks_non_air": 46868,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1234,7 +1523,7 @@
             28,
             44
           ],
-          "blocks_non_air": 18808,
+          "blocks_non_air": 18830,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_a.nbt"
         },
         {
@@ -1246,7 +1535,7 @@
             30,
             48
           ],
-          "blocks_non_air": 14220,
+          "blocks_non_air": 14239,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_b.nbt"
         },
         {
@@ -1258,9 +1547,34 @@
             22,
             44
           ],
-          "blocks_non_air": 13778,
+          "blocks_non_air": 13799,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_c.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "bakery:baker_station",
+        "bakery:bread_crate",
+        "bakery:cake_display",
+        "brewery:bar_counter",
+        "brewery:copper_brewingstation",
+        "farm_and_charm:feeding_trough",
+        "farm_and_charm:roaster",
+        "farmersdelight:carrot_crate",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:cutting_board",
+        "farmersdelight:oak_cabinet",
+        "farmersdelight:potato_crate",
+        "farmersdelight:stove",
+        "farmersdelight:tomato_crate",
+        "immersiveengineering:clinker_brick",
+        "lightmanscurrency:cash_register",
+        "lightmanscurrency:display_case",
+        "productivebees:advanced_oak_beehive",
+        "productivebees:bottler",
+        "productivebees:centrifuge",
+        "productivebees:honey_generator",
+        "productivebees:powered_centrifuge",
+        "vinery:oak_wine_rack_big"
       ],
       "license": "CC0-1.0"
     },
@@ -1274,7 +1588,7 @@
         27,
         54
       ],
-      "blocks_non_air": 47050,
+      "blocks_non_air": 47094,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1305,7 +1619,7 @@
             27,
             54
           ],
-          "blocks_non_air": 26765,
+          "blocks_non_air": 26787,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_a.nbt"
         },
         {
@@ -1317,9 +1631,38 @@
             36,
             48
           ],
-          "blocks_non_air": 20285,
+          "blocks_non_air": 20307,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "advancedperipherals:environment_detector",
+        "ae2:charger",
+        "ae2:crafting_monitor",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ae2:energy_acceptor",
+        "ae2:fluix_block",
+        "ae2:inscriber",
+        "ae2:interface",
+        "ae2:molecular_assembler",
+        "ae2:pattern_provider",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "enderio:wired_charger",
+        "farmersdelight:cooking_pot",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:strip_curtain",
+        "immersiveengineering:warning_sign_attention",
+        "immersiveengineering:warning_sign_electric",
+        "immersiveengineering:warning_sign_falling",
+        "industrialforegoing:dissolution_chamber",
+        "jurassicreborn:cleaning_station",
+        "lightmanscurrency:cash_register",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "pneumaticcraft:charging_station",
+        "simplylight:wall_lamp"
       ],
       "license": "CC0-1.0"
     },
@@ -1333,7 +1676,7 @@
         26,
         52
       ],
-      "blocks_non_air": 51782,
+      "blocks_non_air": 51826,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1363,7 +1706,7 @@
             26,
             52
           ],
-          "blocks_non_air": 26690,
+          "blocks_non_air": 26712,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_a.nbt"
         },
         {
@@ -1375,9 +1718,32 @@
             20,
             60
           ],
-          "blocks_non_air": 25092,
+          "blocks_non_air": 25114,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "bakery:baker_station",
+        "bakery:bread_crate",
+        "bakery:cake_display",
+        "brewery:copper_brewingstation",
+        "computercraft:computer_normal",
+        "farm_and_charm:feeding_trough",
+        "farm_and_charm:roaster",
+        "farmersdelight:carrot_crate",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:cutting_board",
+        "farmersdelight:oak_cabinet",
+        "farmersdelight:potato_crate",
+        "farmersdelight:stove",
+        "farmersdelight:tomato_crate",
+        "immersiveengineering:sheetmetal_iron",
+        "industrialforegoing:machine_frame_pity",
+        "lightmanscurrency:cash_register",
+        "lightmanscurrency:display_case",
+        "mekanism:basic_energy_cube",
+        "simplylight:wall_lamp",
+        "vinery:oak_wine_rack_big"
       ],
       "license": "CC0-1.0"
     },
@@ -1391,7 +1757,7 @@
         31,
         40
       ],
-      "blocks_non_air": 110674,
+      "blocks_non_air": 110718,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1422,7 +1788,7 @@
             31,
             40
           ],
-          "blocks_non_air": 49800,
+          "blocks_non_air": 49822,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_a.nbt"
         },
         {
@@ -1434,9 +1800,29 @@
             31,
             52
           ],
-          "blocks_non_air": 60874,
+          "blocks_non_air": 60896,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "bakery:bread_crate",
+        "bakery:cake_display",
+        "bellsandwhistles:andesite_pilot",
+        "bellsandwhistles:brass_pilot",
+        "bellsandwhistles:headlight",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:stove",
+        "immersiveengineering:steel_fence_gate",
+        "immersiveengineering:warning_sign_attention",
+        "lightmanscurrency:cash_register",
+        "lightmanscurrency:display_case",
+        "railways:buffer",
+        "railways:semaphore",
+        "railways:smokestack_diesel",
+        "railways:track_coupler",
+        "railways:track_switch_andesite"
       ],
       "license": "CC0-1.0"
     },
@@ -1450,7 +1836,7 @@
         28,
         49
       ],
-      "blocks_non_air": 45996,
+      "blocks_non_air": 46062,
       "biomes": [
         "minecraft:forest",
         "minecraft:birch_forest",
@@ -1479,7 +1865,7 @@
             28,
             49
           ],
-          "blocks_non_air": 14194,
+          "blocks_non_air": 14216,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_a.nbt"
         },
         {
@@ -1491,7 +1877,7 @@
             28,
             49
           ],
-          "blocks_non_air": 16533,
+          "blocks_non_air": 16555,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_b.nbt"
         },
         {
@@ -1503,9 +1889,33 @@
             28,
             49
           ],
-          "blocks_non_air": 15269,
+          "blocks_non_air": 15291,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_c.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ars_nouveau:arcane_pedestal",
+        "ars_nouveau:enchanting_apparatus",
+        "bakery:baker_station",
+        "bakery:bread_crate",
+        "bakery:cake_display",
+        "brewery:bar_counter",
+        "brewery:copper_brewingstation",
+        "farm_and_charm:feeding_trough",
+        "farm_and_charm:roaster",
+        "farmersdelight:carrot_crate",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:cutting_board",
+        "farmersdelight:oak_cabinet",
+        "farmersdelight:potato_crate",
+        "farmersdelight:stove",
+        "farmersdelight:tomato_crate",
+        "productivebees:advanced_oak_beehive",
+        "productivebees:bottler",
+        "productivebees:centrifuge",
+        "productivebees:honey_generator",
+        "productivebees:powered_centrifuge",
+        "vinery:oak_wine_rack_big"
       ],
       "license": "CC0-1.0"
     },
@@ -1519,7 +1929,7 @@
         28,
         49
       ],
-      "blocks_non_air": 45266,
+      "blocks_non_air": 45332,
       "biomes": [
         "minecraft:forest",
         "minecraft:birch_forest",
@@ -1548,7 +1958,7 @@
             28,
             49
           ],
-          "blocks_non_air": 13935,
+          "blocks_non_air": 13957,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_a.nbt"
         },
         {
@@ -1560,7 +1970,7 @@
             28,
             49
           ],
-          "blocks_non_air": 16315,
+          "blocks_non_air": 16337,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_b.nbt"
         },
         {
@@ -1572,9 +1982,34 @@
             28,
             49
           ],
-          "blocks_non_air": 15016,
+          "blocks_non_air": 15038,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_c.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "enderio:void_chassis",
+        "enderio:wired_charger",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:stove",
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:light_engineering",
+        "immersiveengineering:rs_engineering",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_concrete",
+        "immersiveengineering:steel_scaffolding_standard",
+        "immersiveengineering:wooden_barrel",
+        "industrialforegoing:machine_frame_simple",
+        "mekanism:precision_sawmill",
+        "modern_industrialization:bronze_compressor",
+        "modern_industrialization:bronze_furnace",
+        "modern_industrialization:bronze_macerator",
+        "oritech:assembler_block",
+        "oritech:foundry_block",
+        "oritech:fragment_forge_block"
       ],
       "license": "CC0-1.0"
     },
@@ -1588,7 +2023,7 @@
         60,
         108
       ],
-      "blocks_non_air": 155149,
+      "blocks_non_air": 155193,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -1623,7 +2058,7 @@
             60,
             108
           ],
-          "blocks_non_air": 76636,
+          "blocks_non_air": 76658,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a.nbt"
         },
         {
@@ -1635,9 +2070,59 @@
             62,
             104
           ],
-          "blocks_non_air": 78513,
+          "blocks_non_air": 78535,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "bigreactors:basic_reactorcasing",
+        "bigreactors:basic_reactorfuelrod",
+        "bigreactors:reinforced_turbinecasing",
+        "bigreactors:reinforced_turbinerotorbearing",
+        "immersiveengineering:capacitor_mv",
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:coil_mv",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:concrete_leaded",
+        "immersiveengineering:concrete_pillar",
+        "immersiveengineering:concrete_reinforced",
+        "immersiveengineering:concrete_tile",
+        "immersiveengineering:floodlight",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_gray",
+        "immersiveengineering:sheetmetal_colored_green",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_concrete",
+        "immersiveengineering:slab_concrete_reinforced",
+        "immersiveengineering:slab_concrete_tile",
+        "immersiveengineering:slab_steel_scaffolding_standard",
+        "immersiveengineering:stairs_concrete",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_fence_gate",
+        "immersiveengineering:steel_scaffolding_standard",
+        "immersiveengineering:wooden_barrel",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:crusher",
+        "mekanism:dynamic_tank",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "mekanism:metallurgic_infuser",
+        "mekanism:steel_casing",
+        "mekanism:structural_glass",
+        "mekanismgenerators:control_rod_assembly",
+        "mekanismgenerators:fission_fuel_assembly",
+        "mekanismgenerators:fission_reactor_casing",
+        "mekanismgenerators:reactor_glass",
+        "mekanismgenerators:turbine_casing",
+        "mekanismgenerators:turbine_rotor",
+        "mekanismgenerators:turbine_vent"
       ],
       "license": "CC0-1.0"
     },
@@ -1651,7 +2136,7 @@
         52,
         86
       ],
-      "blocks_non_air": 113323,
+      "blocks_non_air": 113389,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -1684,7 +2169,7 @@
             52,
             86
           ],
-          "blocks_non_air": 38022,
+          "blocks_non_air": 38044,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_a.nbt"
         },
         {
@@ -1696,7 +2181,7 @@
             50,
             84
           ],
-          "blocks_non_air": 36392,
+          "blocks_non_air": 36414,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_b.nbt"
         },
         {
@@ -1708,9 +2193,51 @@
             54,
             88
           ],
-          "blocks_non_air": 38909,
+          "blocks_non_air": 38931,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_c.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "enderio:pressurized_fluid_tank",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:concrete_pillar",
+        "immersiveengineering:concrete_reinforced",
+        "immersiveengineering:concrete_tile",
+        "immersiveengineering:heavy_engineering",
+        "immersiveengineering:metal_barrel",
+        "immersiveengineering:radiator",
+        "immersiveengineering:sheetmetal_colored_gray",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:slab_concrete",
+        "immersiveengineering:slab_concrete_reinforced",
+        "immersiveengineering:slab_concrete_tile",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:stairs_concrete",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_standard",
+        "immersiveengineering:wooden_barrel",
+        "industrialforegoing:fluid_extractor",
+        "industrialforegoing:latex_processing_unit",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:crusher",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "mekanism:metallurgic_infuser",
+        "mekanism:steel_casing",
+        "modern_industrialization:bronze_boiler",
+        "modern_industrialization:steel_tank",
+        "oritech:fuel_generator_block",
+        "pneumaticcraft:air_compressor",
+        "pneumaticcraft:pressure_chamber_wall",
+        "pneumaticcraft:refinery",
+        "pneumaticcraft:refinery_output",
+        "pneumaticcraft:small_tank",
+        "pneumaticcraft:thermopneumatic_processing_plant"
       ],
       "license": "CC0-1.0"
     },
@@ -1724,7 +2251,7 @@
         40,
         86
       ],
-      "blocks_non_air": 89081,
+      "blocks_non_air": 89125,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -1756,7 +2283,7 @@
             40,
             86
           ],
-          "blocks_non_air": 42365,
+          "blocks_non_air": 42387,
           "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_a.nbt"
         },
         {
@@ -1768,9 +2295,42 @@
             36,
             92
           ],
-          "blocks_non_air": 46716,
+          "blocks_non_air": 46738,
           "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "aeronautics:andesite_propeller",
+        "aeronautics:gyroscopic_propeller_bearing",
+        "enderio:void_chassis",
+        "enderio:wired_charger",
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:concrete_pillar",
+        "immersiveengineering:concrete_reinforced",
+        "immersiveengineering:light_engineering",
+        "immersiveengineering:rs_engineering",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_gray",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_concrete",
+        "immersiveengineering:slab_sheetmetal_colored_light_gray",
+        "immersiveengineering:slab_steel_scaffolding_grate_top",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_fence_gate",
+        "immersiveengineering:steel_scaffolding_standard",
+        "industrialforegoing:machine_frame_simple",
+        "mekanism:precision_sawmill",
+        "modern_industrialization:bronze_compressor",
+        "modern_industrialization:bronze_furnace",
+        "modern_industrialization:bronze_macerator",
+        "oritech:assembler_block",
+        "oritech:foundry_block",
+        "oritech:fragment_forge_block"
       ],
       "license": "CC0-1.0"
     },
@@ -1784,7 +2344,7 @@
         74,
         64
       ],
-      "blocks_non_air": 357021,
+      "blocks_non_air": 357065,
       "biomes": [
         "minecraft:windswept_hills",
         "minecraft:windswept_gravelly_hills",
@@ -1816,7 +2376,7 @@
             74,
             64
           ],
-          "blocks_non_air": 171811,
+          "blocks_non_air": 171833,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_mining_shaft_a.nbt"
         },
         {
@@ -1828,9 +2388,52 @@
             70,
             72
           ],
-          "blocks_non_air": 185210,
+          "blocks_non_air": 185232,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_mining_shaft_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "enderio:sag_mill",
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:concrete_pillar",
+        "immersiveengineering:concrete_reinforced",
+        "immersiveengineering:concrete_tile",
+        "immersiveengineering:floodlight",
+        "immersiveengineering:light_engineering",
+        "immersiveengineering:metal_barrel",
+        "immersiveengineering:ore_lead",
+        "immersiveengineering:ore_nickel",
+        "immersiveengineering:ore_silver",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_concrete",
+        "immersiveengineering:slab_concrete_reinforced",
+        "immersiveengineering:slab_concrete_tile",
+        "immersiveengineering:stairs_concrete",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_fence_gate",
+        "immersiveengineering:wooden_barrel",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:crusher",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "mekanism:metallurgic_infuser",
+        "mekanism:steel_casing",
+        "modern_industrialization:bronze_boiler",
+        "modern_industrialization:bronze_macerator",
+        "modern_industrialization:lv_steam_turbine",
+        "modern_industrialization:steel_compressor",
+        "modern_industrialization:steel_macerator",
+        "modern_industrialization:steel_tank",
+        "oritech:fragment_forge_block",
+        "oritech:pulverizer_block",
+        "pneumaticcraft:air_compressor"
       ],
       "license": "CC0-1.0"
     },
@@ -1844,7 +2447,7 @@
         44,
         76
       ],
-      "blocks_non_air": 254282,
+      "blocks_non_air": 254326,
       "biomes": [
         "minecraft:river",
         "regions_unexplored:cold_river",
@@ -1871,7 +2474,7 @@
             44,
             76
           ],
-          "blocks_non_air": 125854,
+          "blocks_non_air": 125876,
           "nbt_file": "pack/kubejs/data/ascension/structure/hydroelectric_dam_a.nbt"
         },
         {
@@ -1883,9 +2486,51 @@
             58,
             80
           ],
-          "blocks_non_air": 128428,
+          "blocks_non_air": 128450,
           "nbt_file": "pack/kubejs/data/ascension/structure/hydroelectric_dam_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "bigreactors:reinforced_turbinecasing",
+        "enderio:stirling_generator",
+        "immersiveengineering:capacitor_lv",
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:coil_lv",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:concrete_leaded",
+        "immersiveengineering:concrete_pillar",
+        "immersiveengineering:concrete_reinforced",
+        "immersiveengineering:concrete_tile",
+        "immersiveengineering:dynamo",
+        "immersiveengineering:floodlight",
+        "immersiveengineering:radiator",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_gray",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_concrete",
+        "immersiveengineering:slab_concrete_reinforced",
+        "immersiveengineering:slab_concrete_tile",
+        "immersiveengineering:stairs_concrete",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_standard",
+        "mekanism:basic_energy_cube",
+        "mekanism:basic_fluid_tank",
+        "mekanism:crusher",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "mekanism:metallurgic_infuser",
+        "mekanism:steel_casing",
+        "mekanismgenerators:heat_generator",
+        "modern_industrialization:lv_steam_turbine",
+        "modern_industrialization:steel_compressor",
+        "modern_industrialization:steel_macerator",
+        "modern_industrialization:steel_tank",
+        "oritech:pulverizer_block"
       ],
       "license": "CC0-1.0"
     },
@@ -1899,7 +2544,7 @@
         28,
         49
       ],
-      "blocks_non_air": 45533,
+      "blocks_non_air": 45599,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -1930,7 +2575,7 @@
             28,
             49
           ],
-          "blocks_non_air": 17228,
+          "blocks_non_air": 17250,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_a.nbt"
         },
         {
@@ -1942,7 +2587,7 @@
             28,
             49
           ],
-          "blocks_non_air": 13140,
+          "blocks_non_air": 13162,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_b.nbt"
         },
         {
@@ -1954,9 +2599,40 @@
             28,
             49
           ],
-          "blocks_non_air": 15165,
+          "blocks_non_air": 15187,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_c.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "advancedperipherals:me_bridge",
+        "advancedperipherals:rs_bridge",
+        "ae2:charger",
+        "ae2:crafting_monitor",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ae2:energy_acceptor",
+        "ae2:fluix_block",
+        "ae2:inscriber",
+        "ae2:interface",
+        "ae2:molecular_assembler",
+        "ae2:pattern_provider",
+        "computercraft:computer_advanced",
+        "computercraft:computer_normal",
+        "computercraft:disk_drive",
+        "computercraft:monitor_advanced",
+        "computercraft:monitor_normal",
+        "computercraft:wired_modem_full",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_concrete",
+        "immersiveengineering:steel_scaffolding_standard",
+        "refinedstorage:crafting_grid",
+        "refinedstorage:disk_drive",
+        "refinedstorage:grid",
+        "refinedstorage:machine_casing"
       ],
       "license": "CC0-1.0"
     },
@@ -1970,7 +2646,7 @@
         24,
         45
       ],
-      "blocks_non_air": 47226,
+      "blocks_non_air": 47283,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -1999,7 +2675,7 @@
             24,
             45
           ],
-          "blocks_non_air": 13690,
+          "blocks_non_air": 13700,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_sanctuary_hub.nbt"
         },
         {
@@ -2023,7 +2699,7 @@
             18,
             29
           ],
-          "blocks_non_air": 2108,
+          "blocks_non_air": 2113,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_avenue_aqueduct.nbt"
         },
         {
@@ -2035,7 +2711,7 @@
             18,
             29
           ],
-          "blocks_non_air": 1807,
+          "blocks_non_air": 1808,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_avenue_ruined.nbt"
         },
         {
@@ -2071,7 +2747,7 @@
             22,
             31
           ],
-          "blocks_non_air": 8499,
+          "blocks_non_air": 8509,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_temple_shrine.nbt"
         },
         {
@@ -2083,7 +2759,7 @@
             18,
             31
           ],
-          "blocks_non_air": 6731,
+          "blocks_non_air": 6739,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_sub_berth.nbt"
         },
         {
@@ -2095,7 +2771,7 @@
             18,
             17
           ],
-          "blocks_non_air": 1100,
+          "blocks_non_air": 1103,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_statue_terrace.nbt"
         },
         {
@@ -2107,7 +2783,7 @@
             16,
             13
           ],
-          "blocks_non_air": 807,
+          "blocks_non_air": 812,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_fallen_gate.nbt"
         },
         {
@@ -2119,7 +2795,7 @@
             17,
             19
           ],
-          "blocks_non_air": 1603,
+          "blocks_non_air": 1608,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_dome_garden.nbt"
         },
         {
@@ -2131,7 +2807,7 @@
             16,
             19
           ],
-          "blocks_non_air": 3529,
+          "blocks_non_air": 3534,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_dome_archive.nbt"
         },
         {
@@ -2143,9 +2819,37 @@
             14,
             19
           ],
-          "blocks_non_air": 2090,
+          "blocks_non_air": 2095,
           "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_residences.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "create_high_seas:anchor",
+        "create_high_seas:buoy",
+        "create_high_seas:rudder",
+        "create_high_seas:white_sail",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "hybrid_aquatic:buoy",
+        "hybrid_aquatic:lophelia_coral",
+        "hybrid_aquatic:lophelia_coral_block",
+        "hybrid_aquatic:lophelia_coral_fan",
+        "hybrid_aquatic:lophelia_coral_wall_fan",
+        "hybrid_aquatic:rose_coral",
+        "hybrid_aquatic:rose_coral_block",
+        "hybrid_aquatic:rose_coral_fan",
+        "hybrid_aquatic:rose_coral_wall_fan",
+        "hybrid_aquatic:sun_coral",
+        "hybrid_aquatic:sun_coral_block",
+        "hybrid_aquatic:sun_coral_fan",
+        "hybrid_aquatic:sun_coral_wall_fan",
+        "hybrid_aquatic:zigzag_coral",
+        "hybrid_aquatic:zigzag_coral_block",
+        "hybrid_aquatic:zigzag_coral_fan",
+        "hybrid_aquatic:zigzag_coral_wall_fan"
       ],
       "license": "CC0-1.0"
     },
@@ -2159,7 +2863,7 @@
         30,
         46
       ],
-      "blocks_non_air": 39161,
+      "blocks_non_air": 39205,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -2182,7 +2886,7 @@
             30,
             46
           ],
-          "blocks_non_air": 23342,
+          "blocks_non_air": 23364,
           "nbt_file": "pack/kubejs/data/ascension/structure/cargo_shipwreck_a.nbt"
         },
         {
@@ -2194,9 +2898,46 @@
             30,
             30
           ],
-          "blocks_non_air": 15819,
+          "blocks_non_air": 15841,
           "nbt_file": "pack/kubejs/data/ascension/structure/cargo_shipwreck_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "bakery:bread_crate",
+        "bakery:cake_display",
+        "computercraft:computer_normal",
+        "create_high_seas:anchor",
+        "create_high_seas:buoy",
+        "create_high_seas:rudder",
+        "create_high_seas:white_sail",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:stove",
+        "hybrid_aquatic:bell_buoy",
+        "hybrid_aquatic:buoy",
+        "hybrid_aquatic:dead_lophelia_coral",
+        "hybrid_aquatic:dead_lophelia_coral_block",
+        "hybrid_aquatic:dead_lophelia_coral_fan",
+        "hybrid_aquatic:dead_lophelia_coral_wall_fan",
+        "hybrid_aquatic:dead_thorn_coral",
+        "hybrid_aquatic:dead_thorn_coral_block",
+        "hybrid_aquatic:dead_thorn_coral_fan",
+        "hybrid_aquatic:dead_thorn_coral_wall_fan",
+        "hybrid_aquatic:hybrid_crate",
+        "hybrid_aquatic:oak_crate",
+        "hybrid_aquatic:spruce_crate",
+        "immersiveengineering:metal_barrel",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "lightmanscurrency:cash_register",
+        "lightmanscurrency:display_case",
+        "mekanism:basic_fluid_tank",
+        "pneumaticcraft:small_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -2210,7 +2951,7 @@
         28,
         32
       ],
-      "blocks_non_air": 25890,
+      "blocks_non_air": 25934,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -2235,7 +2976,7 @@
             28,
             32
           ],
-          "blocks_non_air": 13387,
+          "blocks_non_air": 13409,
           "nbt_file": "pack/kubejs/data/ascension/structure/research_vessel_wreck_a.nbt"
         },
         {
@@ -2247,9 +2988,45 @@
             26,
             40
           ],
-          "blocks_non_air": 12503,
+          "blocks_non_air": 12525,
           "nbt_file": "pack/kubejs/data/ascension/structure/research_vessel_wreck_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ae2:charger",
+        "ae2:drive",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "create_high_seas:anchor",
+        "create_high_seas:buoy",
+        "create_high_seas:rudder",
+        "create_high_seas:white_sail",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "enderio:alloy_smelter",
+        "hybrid_aquatic:bell_buoy",
+        "hybrid_aquatic:buoy",
+        "hybrid_aquatic:dead_lophelia_coral",
+        "hybrid_aquatic:dead_lophelia_coral_block",
+        "hybrid_aquatic:dead_lophelia_coral_fan",
+        "hybrid_aquatic:dead_lophelia_coral_wall_fan",
+        "hybrid_aquatic:dead_thorn_coral",
+        "hybrid_aquatic:dead_thorn_coral_block",
+        "hybrid_aquatic:dead_thorn_coral_fan",
+        "hybrid_aquatic:dead_thorn_coral_wall_fan",
+        "hybrid_aquatic:hybrid_crate",
+        "hybrid_aquatic:oak_crate",
+        "immersiveengineering:metal_barrel",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_standard",
+        "mekanism:basic_fluid_tank",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber",
+        "pneumaticcraft:small_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -2263,7 +3040,7 @@
         26,
         30
       ],
-      "blocks_non_air": 22558,
+      "blocks_non_air": 22602,
       "biomes": [
         "minecraft:deep_ocean",
         "minecraft:deep_cold_ocean",
@@ -2288,7 +3065,7 @@
             26,
             30
           ],
-          "blocks_non_air": 10037,
+          "blocks_non_air": 10059,
           "nbt_file": "pack/kubejs/data/ascension/structure/crashed_submarine_a.nbt"
         },
         {
@@ -2300,9 +3077,42 @@
             26,
             46
           ],
-          "blocks_non_air": 12521,
+          "blocks_non_air": 12543,
           "nbt_file": "pack/kubejs/data/ascension/structure/crashed_submarine_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ae2:charger",
+        "ae2:crafting_monitor",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ae2:energy_acceptor",
+        "ae2:inscriber",
+        "ae2:molecular_assembler",
+        "create_high_seas:anchor",
+        "create_high_seas:buoy",
+        "create_high_seas:rudder",
+        "create_high_seas:white_sail",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "hybrid_aquatic:bell_buoy",
+        "hybrid_aquatic:buoy",
+        "hybrid_aquatic:dead_lophelia_coral",
+        "hybrid_aquatic:dead_lophelia_coral_fan",
+        "hybrid_aquatic:dead_lophelia_coral_wall_fan",
+        "hybrid_aquatic:dead_thorn_coral",
+        "hybrid_aquatic:dead_thorn_coral_fan",
+        "hybrid_aquatic:dead_thorn_coral_wall_fan",
+        "hybrid_aquatic:hybrid_crate",
+        "hybrid_aquatic:oak_crate",
+        "hybrid_aquatic:spruce_crate",
+        "immersiveengineering:metal_barrel",
+        "immersiveengineering:sheetmetal_steel",
+        "mekanism:basic_fluid_tank",
+        "pneumaticcraft:small_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -2316,7 +3126,7 @@
         48,
         48
       ],
-      "blocks_non_air": 64760,
+      "blocks_non_air": 64804,
       "biomes": [
         "minecraft:beach",
         "minecraft:stony_shore",
@@ -2340,7 +3150,7 @@
             48,
             48
           ],
-          "blocks_non_air": 29398,
+          "blocks_non_air": 29420,
           "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_a.nbt"
         },
         {
@@ -2352,9 +3162,39 @@
             46,
             50
           ],
-          "blocks_non_air": 35362,
+          "blocks_non_air": 35384,
           "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "create_high_seas:anchor",
+        "create_high_seas:buoy",
+        "create_high_seas:rudder",
+        "create_high_seas:white_sail",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "hybrid_aquatic:bell_buoy",
+        "hybrid_aquatic:buoy",
+        "hybrid_aquatic:dead_lophelia_coral",
+        "hybrid_aquatic:dead_lophelia_coral_wall_fan",
+        "hybrid_aquatic:dead_thorn_coral",
+        "hybrid_aquatic:dead_thorn_coral_fan",
+        "hybrid_aquatic:dead_thorn_coral_wall_fan",
+        "hybrid_aquatic:hybrid_crate",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_green",
+        "immersiveengineering:sheetmetal_colored_yellow",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_concrete",
+        "immersiveengineering:steel_scaffolding_standard",
+        "immersiveengineering:wooden_barrel",
+        "mekanism:basic_fluid_tank",
+        "pneumaticcraft:small_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -2368,7 +3208,7 @@
         27,
         47
       ],
-      "blocks_non_air": 61364,
+      "blocks_non_air": 61473,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -2405,7 +3245,7 @@
             27,
             47
           ],
-          "blocks_non_air": 13042,
+          "blocks_non_air": 13057,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_ops_hub.nbt"
         },
         {
@@ -2417,7 +3257,7 @@
             12,
             20
           ],
-          "blocks_non_air": 1173,
+          "blocks_non_air": 1177,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_road_fenced.nbt"
         },
         {
@@ -2429,7 +3269,7 @@
             12,
             20
           ],
-          "blocks_non_air": 1315,
+          "blocks_non_air": 1318,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_road_breach.nbt"
         },
         {
@@ -2441,7 +3281,7 @@
             12,
             20
           ],
-          "blocks_non_air": 1059,
+          "blocks_non_air": 1060,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_road_culvert.nbt"
         },
         {
@@ -2453,7 +3293,7 @@
             14,
             33
           ],
-          "blocks_non_air": 1886,
+          "blocks_non_air": 1891,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_junction_a.nbt"
         },
         {
@@ -2465,7 +3305,7 @@
             14,
             33
           ],
-          "blocks_non_air": 1837,
+          "blocks_non_air": 1842,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_junction_b.nbt"
         },
         {
@@ -2477,7 +3317,7 @@
             20,
             32
           ],
-          "blocks_non_air": 6875,
+          "blocks_non_air": 6886,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_genetics.nbt"
         },
         {
@@ -2489,7 +3329,7 @@
             20,
             32
           ],
-          "blocks_non_air": 4756,
+          "blocks_non_air": 4767,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_herbivore.nbt"
         },
         {
@@ -2501,7 +3341,7 @@
             20,
             32
           ],
-          "blocks_non_air": 6299,
+          "blocks_non_air": 6310,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_vet.nbt"
         },
         {
@@ -2513,7 +3353,7 @@
             16,
             32
           ],
-          "blocks_non_air": 4671,
+          "blocks_non_air": 4682,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_maintenance.nbt"
         },
         {
@@ -2525,7 +3365,7 @@
             24,
             32
           ],
-          "blocks_non_air": 8902,
+          "blocks_non_air": 8913,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_bunker.nbt"
         },
         {
@@ -2537,7 +3377,7 @@
             20,
             21
           ],
-          "blocks_non_air": 3005,
+          "blocks_non_air": 3012,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_term_gate.nbt"
         },
         {
@@ -2549,7 +3389,7 @@
             14,
             21
           ],
-          "blocks_non_air": 3515,
+          "blocks_non_air": 3522,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_term_washout.nbt"
         },
         {
@@ -2561,9 +3401,83 @@
             18,
             21
           ],
-          "blocks_non_air": 3029,
+          "blocks_non_air": 3036,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_term_overlook.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "farmersdelight:carrot_crate",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:steel_fence_gate",
+        "immersiveengineering:wooden_barrel",
+        "jurassicreborn:araucaria_leaves",
+        "jurassicreborn:araucaria_log",
+        "jurassicreborn:araucaria_planks",
+        "jurassicreborn:araucaria_slab",
+        "jurassicreborn:araucaria_stairs",
+        "jurassicreborn:bennettitalean_cycadeoidea",
+        "jurassicreborn:bristle_fern",
+        "jurassicreborn:cinnamon_fern",
+        "jurassicreborn:cleaning_station",
+        "jurassicreborn:clear_glass_pane",
+        "jurassicreborn:corrugated_steel",
+        "jurassicreborn:corrugated_steel_slab",
+        "jurassicreborn:corrugated_steel_stairs",
+        "jurassicreborn:cry_pansy",
+        "jurassicreborn:cycad_zamites",
+        "jurassicreborn:dicksonia",
+        "jurassicreborn:dicroidium_zuberi",
+        "jurassicreborn:dictyophyllum",
+        "jurassicreborn:display_block",
+        "jurassicreborn:dna_assembler",
+        "jurassicreborn:dna_digitizer",
+        "jurassicreborn:dna_extractor",
+        "jurassicreborn:dna_processor",
+        "jurassicreborn:dna_sequencer",
+        "jurassicreborn:dna_storage",
+        "jurassicreborn:dna_synthesizer",
+        "jurassicreborn:embryo_calcification_machine",
+        "jurassicreborn:embryonic_machine",
+        "jurassicreborn:encephalartos",
+        "jurassicreborn:feeder",
+        "jurassicreborn:food_crate_herbivore",
+        "jurassicreborn:fossil_cleaner",
+        "jurassicreborn:ginkgo_leaves",
+        "jurassicreborn:ginkgo_log",
+        "jurassicreborn:graminidites_bambusoides",
+        "jurassicreborn:gypsum_pathway",
+        "jurassicreborn:gypsum_tiles",
+        "jurassicreborn:heliconia",
+        "jurassicreborn:ladinia_simplex",
+        "jurassicreborn:largestipule_leather_root",
+        "jurassicreborn:liriodendrites",
+        "jurassicreborn:paleo_bale_cycad",
+        "jurassicreborn:paleo_bale_fern",
+        "jurassicreborn:raphaelia",
+        "jurassicreborn:refined_gypsum_panel",
+        "jurassicreborn:reinforced_bricks",
+        "jurassicreborn:reinforced_stone",
+        "jurassicreborn:reinforced_stone_slab",
+        "jurassicreborn:reinforced_stone_stairs",
+        "jurassicreborn:reinforced_stone_tiles",
+        "jurassicreborn:rhacophyton",
+        "jurassicreborn:scaly_tree_fern",
+        "jurassicreborn:security_door",
+        "jurassicreborn:serenna_veriformans",
+        "jurassicreborn:small_chain_fern",
+        "jurassicreborn:small_cycad",
+        "jurassicreborn:small_royal_fern",
+        "jurassicreborn:steel_bars",
+        "jurassicreborn:steel_block",
+        "jurassicreborn:stripped_araucaria_log",
+        "jurassicreborn:tempskya",
+        "jurassicreborn:trash_can",
+        "jurassicreborn:umaltolepis",
+        "jurassicreborn:woolly_stalked_begonia"
       ],
       "license": "CC0-1.0"
     },
@@ -2577,7 +3491,7 @@
         30,
         52
       ],
-      "blocks_non_air": 31828,
+      "blocks_non_air": 31858,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -2611,7 +3525,7 @@
             30,
             52
           ],
-          "blocks_non_air": 16365,
+          "blocks_non_air": 16380,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_a.nbt"
         },
         {
@@ -2623,9 +3537,67 @@
             28,
             44
           ],
-          "blocks_non_air": 15463,
+          "blocks_non_air": 15478,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "farmersdelight:carrot_crate",
+        "jurassicreborn:araucaria_leaves",
+        "jurassicreborn:araucaria_log",
+        "jurassicreborn:araucaria_planks",
+        "jurassicreborn:araucaria_slab",
+        "jurassicreborn:araucaria_stairs",
+        "jurassicreborn:bennettitalean_cycadeoidea",
+        "jurassicreborn:bristle_fern",
+        "jurassicreborn:cinnamon_fern",
+        "jurassicreborn:cleaning_station",
+        "jurassicreborn:clear_glass",
+        "jurassicreborn:clear_glass_pane",
+        "jurassicreborn:corrugated_steel",
+        "jurassicreborn:corrugated_steel_slab",
+        "jurassicreborn:cry_pansy",
+        "jurassicreborn:cycad_zamites",
+        "jurassicreborn:dicksonia",
+        "jurassicreborn:dicroidium_zuberi",
+        "jurassicreborn:dictyophyllum",
+        "jurassicreborn:display_block",
+        "jurassicreborn:dna_assembler",
+        "jurassicreborn:dna_digitizer",
+        "jurassicreborn:dna_extractor",
+        "jurassicreborn:dna_processor",
+        "jurassicreborn:dna_sequencer",
+        "jurassicreborn:dna_storage",
+        "jurassicreborn:dna_synthesizer",
+        "jurassicreborn:embryo_calcification_machine",
+        "jurassicreborn:embryonic_machine",
+        "jurassicreborn:encephalartos",
+        "jurassicreborn:feeder",
+        "jurassicreborn:fossil_cleaner",
+        "jurassicreborn:ginkgo_leaves",
+        "jurassicreborn:ginkgo_log",
+        "jurassicreborn:graminidites_bambusoides",
+        "jurassicreborn:gypsum_pathway",
+        "jurassicreborn:gypsum_tiles",
+        "jurassicreborn:heliconia",
+        "jurassicreborn:ladinia_simplex",
+        "jurassicreborn:largestipule_leather_root",
+        "jurassicreborn:liriodendrites",
+        "jurassicreborn:raphaelia",
+        "jurassicreborn:refined_gypsum_panel",
+        "jurassicreborn:reinforced_stone",
+        "jurassicreborn:reinforced_stone_slab",
+        "jurassicreborn:reinforced_stone_tiles",
+        "jurassicreborn:rhacophyton",
+        "jurassicreborn:scaly_tree_fern",
+        "jurassicreborn:serenna_veriformans",
+        "jurassicreborn:small_chain_fern",
+        "jurassicreborn:small_cycad",
+        "jurassicreborn:small_royal_fern",
+        "jurassicreborn:stripped_araucaria_log",
+        "jurassicreborn:tempskya",
+        "jurassicreborn:umaltolepis",
+        "jurassicreborn:woolly_stalked_begonia"
       ],
       "license": "CC0-1.0"
     },
@@ -2639,7 +3611,7 @@
         38,
         66
       ],
-      "blocks_non_air": 63689,
+      "blocks_non_air": 63719,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -2671,7 +3643,7 @@
             38,
             66
           ],
-          "blocks_non_air": 36124,
+          "blocks_non_air": 36139,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aviary_dome_a.nbt"
         },
         {
@@ -2683,9 +3655,72 @@
             36,
             50
           ],
-          "blocks_non_air": 27565,
+          "blocks_non_air": 27580,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aviary_dome_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "farmersdelight:carrot_crate",
+        "immersiveengineering:steel_fence_gate",
+        "jurassicreborn:araucaria_leaves",
+        "jurassicreborn:araucaria_log",
+        "jurassicreborn:araucaria_planks",
+        "jurassicreborn:araucaria_slab",
+        "jurassicreborn:araucaria_stairs",
+        "jurassicreborn:bennettitalean_cycadeoidea",
+        "jurassicreborn:bristle_fern",
+        "jurassicreborn:cinnamon_fern",
+        "jurassicreborn:cleaning_station",
+        "jurassicreborn:clear_glass",
+        "jurassicreborn:clear_glass_pane",
+        "jurassicreborn:corrugated_steel",
+        "jurassicreborn:corrugated_steel_slab",
+        "jurassicreborn:cry_pansy",
+        "jurassicreborn:cycad_zamites",
+        "jurassicreborn:dicksonia",
+        "jurassicreborn:dicroidium_zuberi",
+        "jurassicreborn:dictyophyllum",
+        "jurassicreborn:display_block",
+        "jurassicreborn:dna_assembler",
+        "jurassicreborn:dna_digitizer",
+        "jurassicreborn:dna_extractor",
+        "jurassicreborn:dna_processor",
+        "jurassicreborn:dna_sequencer",
+        "jurassicreborn:dna_storage",
+        "jurassicreborn:dna_synthesizer",
+        "jurassicreborn:embryo_calcification_machine",
+        "jurassicreborn:embryonic_machine",
+        "jurassicreborn:encephalartos",
+        "jurassicreborn:feeder",
+        "jurassicreborn:fossil_cleaner",
+        "jurassicreborn:ginkgo_leaves",
+        "jurassicreborn:ginkgo_log",
+        "jurassicreborn:graminidites_bambusoides",
+        "jurassicreborn:gypsum_pathway",
+        "jurassicreborn:gypsum_tiles",
+        "jurassicreborn:heliconia",
+        "jurassicreborn:ladinia_simplex",
+        "jurassicreborn:largestipule_leather_root",
+        "jurassicreborn:liriodendrites",
+        "jurassicreborn:paleo_bale_fern",
+        "jurassicreborn:raphaelia",
+        "jurassicreborn:refined_gypsum_panel",
+        "jurassicreborn:reinforced_stone",
+        "jurassicreborn:reinforced_stone_slab",
+        "jurassicreborn:reinforced_stone_tiles",
+        "jurassicreborn:rhacophyton",
+        "jurassicreborn:scaly_tree_fern",
+        "jurassicreborn:security_door",
+        "jurassicreborn:serenna_veriformans",
+        "jurassicreborn:small_chain_fern",
+        "jurassicreborn:small_cycad",
+        "jurassicreborn:small_royal_fern",
+        "jurassicreborn:steel_bars",
+        "jurassicreborn:steel_block",
+        "jurassicreborn:stripped_araucaria_log",
+        "jurassicreborn:tempskya",
+        "jurassicreborn:umaltolepis",
+        "jurassicreborn:woolly_stalked_begonia"
       ],
       "license": "CC0-1.0"
     },
@@ -2699,7 +3734,7 @@
         26,
         51
       ],
-      "blocks_non_air": 54451,
+      "blocks_non_air": 54493,
       "biomes": [
         "minecraft:beach",
         "minecraft:jungle",
@@ -2728,7 +3763,7 @@
             26,
             51
           ],
-          "blocks_non_air": 27066,
+          "blocks_non_air": 27087,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aquatic_lagoon_a.nbt"
         },
         {
@@ -2740,9 +3775,50 @@
             26,
             51
           ],
-          "blocks_non_air": 27385,
+          "blocks_non_air": 27406,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aquatic_lagoon_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "create_high_seas:anchor",
+        "create_high_seas:buoy",
+        "create_high_seas:rudder",
+        "create_high_seas:white_sail",
+        "create_submarine:ballast_vent",
+        "create_submarine:oxygene_diffuser",
+        "create_submarine:pump_controller",
+        "create_submarine:sonar",
+        "create_submarine:submarine_propeller",
+        "farmersdelight:carrot_crate",
+        "hybrid_aquatic:bell_buoy",
+        "hybrid_aquatic:buoy",
+        "hybrid_aquatic:hybrid_crate",
+        "immersiveengineering:sheetmetal_iron",
+        "jurassicreborn:araucaria_leaves",
+        "jurassicreborn:araucaria_log",
+        "jurassicreborn:araucaria_planks",
+        "jurassicreborn:araucaria_slab",
+        "jurassicreborn:araucaria_stairs",
+        "jurassicreborn:cleaning_station",
+        "jurassicreborn:clear_glass",
+        "jurassicreborn:clear_glass_pane",
+        "jurassicreborn:corrugated_steel",
+        "jurassicreborn:corrugated_steel_slab",
+        "jurassicreborn:corrugated_steel_stairs",
+        "jurassicreborn:display_block",
+        "jurassicreborn:dna_storage",
+        "jurassicreborn:feeder",
+        "jurassicreborn:ginkgo_leaves",
+        "jurassicreborn:ginkgo_log",
+        "jurassicreborn:gypsum_pathway",
+        "jurassicreborn:reinforced_bricks",
+        "jurassicreborn:reinforced_stone",
+        "jurassicreborn:reinforced_stone_slab",
+        "jurassicreborn:reinforced_stone_tiles",
+        "jurassicreborn:steel_bars",
+        "jurassicreborn:stripped_araucaria_log",
+        "mekanism:basic_fluid_tank",
+        "pneumaticcraft:small_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -2756,7 +3832,7 @@
         26,
         51
       ],
-      "blocks_non_air": 31851,
+      "blocks_non_air": 31893,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -2787,7 +3863,7 @@
             26,
             51
           ],
-          "blocks_non_air": 15446,
+          "blocks_non_air": 15467,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_a.nbt"
         },
         {
@@ -2799,9 +3875,48 @@
             26,
             51
           ],
-          "blocks_non_air": 16405,
+          "blocks_non_air": 16426,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "bellsandwhistles:andesite_pilot",
+        "bellsandwhistles:brass_pilot",
+        "bellsandwhistles:headlight",
+        "computercraft:monitor_normal",
+        "farmersdelight:carrot_crate",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:wooden_barrel",
+        "jurassicreborn:araucaria_leaves",
+        "jurassicreborn:araucaria_log",
+        "jurassicreborn:cleaning_station",
+        "jurassicreborn:clear_glass",
+        "jurassicreborn:clear_glass_pane",
+        "jurassicreborn:corrugated_steel",
+        "jurassicreborn:corrugated_steel_slab",
+        "jurassicreborn:corrugated_steel_stairs",
+        "jurassicreborn:display_block",
+        "jurassicreborn:dna_storage",
+        "jurassicreborn:feeder",
+        "jurassicreborn:ginkgo_leaves",
+        "jurassicreborn:ginkgo_log",
+        "jurassicreborn:gypsum_bricks",
+        "jurassicreborn:gypsum_pathway",
+        "jurassicreborn:gypsum_tiles",
+        "jurassicreborn:paleo_bale_fern",
+        "jurassicreborn:refined_gypsum_panel",
+        "jurassicreborn:reinforced_bricks",
+        "jurassicreborn:reinforced_stone",
+        "jurassicreborn:reinforced_stone_slab",
+        "jurassicreborn:reinforced_stone_tiles",
+        "jurassicreborn:steel_bars",
+        "jurassicreborn:steel_block",
+        "jurassicreborn:stripped_araucaria_log",
+        "railways:buffer",
+        "railways:semaphore",
+        "railways:smokestack_diesel",
+        "railways:track_coupler",
+        "railways:track_switch_andesite"
       ],
       "license": "CC0-1.0"
     },
@@ -2815,7 +3930,7 @@
         49,
         75
       ],
-      "blocks_non_air": 215798,
+      "blocks_non_air": 215828,
       "biomes": [
         "minecraft:warm_ocean",
         "minecraft:lukewarm_ocean"
@@ -2841,7 +3956,7 @@
             49,
             75
           ],
-          "blocks_non_air": 107454,
+          "blocks_non_air": 107469,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_predator_rock.nbt"
         },
         {
@@ -2853,9 +3968,43 @@
             49,
             75
           ],
-          "blocks_non_air": 108344,
+          "blocks_non_air": 108359,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_predator_atoll.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "farmersdelight:carrot_crate",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:wooden_barrel",
+        "jurassicreborn:araucaria_planks",
+        "jurassicreborn:araucaria_stairs",
+        "jurassicreborn:cleaning_station",
+        "jurassicreborn:clear_glass_pane",
+        "jurassicreborn:corrugated_steel",
+        "jurassicreborn:corrugated_steel_slab",
+        "jurassicreborn:display_block",
+        "jurassicreborn:dna_assembler",
+        "jurassicreborn:dna_digitizer",
+        "jurassicreborn:dna_extractor",
+        "jurassicreborn:dna_processor",
+        "jurassicreborn:dna_sequencer",
+        "jurassicreborn:dna_storage",
+        "jurassicreborn:dna_synthesizer",
+        "jurassicreborn:embryo_calcification_machine",
+        "jurassicreborn:embryonic_machine",
+        "jurassicreborn:feeder",
+        "jurassicreborn:fossil_cleaner",
+        "jurassicreborn:gypsum_pathway",
+        "jurassicreborn:gypsum_tiles",
+        "jurassicreborn:paleo_bale_fern",
+        "jurassicreborn:refined_gypsum_panel",
+        "jurassicreborn:reinforced_bricks",
+        "jurassicreborn:reinforced_stone",
+        "jurassicreborn:reinforced_stone_slab",
+        "jurassicreborn:reinforced_stone_tiles",
+        "jurassicreborn:steel_bars",
+        "jurassicreborn:steel_block",
+        "jurassicreborn:stripped_araucaria_log"
       ],
       "license": "CC0-1.0"
     },
@@ -2869,7 +4018,7 @@
         38,
         53
       ],
-      "blocks_non_air": 35625,
+      "blocks_non_air": 35669,
       "biomes": [
         "minecraft:desert",
         "minecraft:savanna",
@@ -2895,7 +4044,7 @@
             38,
             53
           ],
-          "blocks_non_air": 16774,
+          "blocks_non_air": 16796,
           "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_a.nbt"
         },
         {
@@ -2907,9 +4056,37 @@
             38,
             53
           ],
-          "blocks_non_air": 18851,
+          "blocks_non_air": 18873,
           "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:launch_pad",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "aeronautics:adjustable_burner",
+        "aeronautics:andesite_propeller",
+        "aeronautics:gyroscopic_propeller_bearing",
+        "aeronautics:white_envelope",
+        "computercraft:monitor_normal",
+        "immersiveengineering:concrete",
+        "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "mekanism:basic_chemical_tank",
+        "offroad:wheel_mount",
+        "simulated:altitude_sensor",
+        "simulated:gimbal_sensor"
       ],
       "license": "CC0-1.0"
     },
@@ -2923,7 +4100,7 @@
         30,
         49
       ],
-      "blocks_non_air": 35882,
+      "blocks_non_air": 35948,
       "biomes": [
         "ad_astra:lunar_wastelands"
       ],
@@ -2944,7 +4121,7 @@
             30,
             49
           ],
-          "blocks_non_air": 12463,
+          "blocks_non_air": 12485,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_a.nbt"
         },
         {
@@ -2956,7 +4133,7 @@
             30,
             49
           ],
-          "blocks_non_air": 12423,
+          "blocks_non_air": 12445,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_b.nbt"
         },
         {
@@ -2968,9 +4145,36 @@
             30,
             49
           ],
-          "blocks_non_air": 10996,
+          "blocks_non_air": 11018,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_panel",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:launch_pad",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "computercraft:monitor_normal",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:wooden_barrel",
+        "mekanism:basic_chemical_tank",
+        "mekanism:basic_energy_cube",
+        "mekanism:crusher",
+        "mekanism:enrichment_chamber",
+        "modern_industrialization:bronze_macerator"
       ],
       "license": "CC0-1.0"
     },
@@ -2984,7 +4188,7 @@
         30,
         49
       ],
-      "blocks_non_air": 21902,
+      "blocks_non_air": 21946,
       "biomes": [
         "ad_astra:venus_wastelands",
         "ad_astra:infernal_venus_barrens"
@@ -3006,7 +4210,7 @@
             30,
             49
           ],
-          "blocks_non_air": 10927,
+          "blocks_non_air": 10949,
           "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_a.nbt"
         },
         {
@@ -3018,9 +4222,38 @@
             30,
             49
           ],
-          "blocks_non_air": 10975,
+          "blocks_non_air": 10997,
           "nbt_file": "pack/kubejs/data/ascension/structure/venus_atmospheric_lab_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_panel",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:launch_pad",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "computercraft:monitor_normal",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "industrialforegoing:fluid_extractor",
+        "mekanism:basic_chemical_tank",
+        "pneumaticcraft:air_compressor",
+        "pneumaticcraft:pressure_chamber_wall",
+        "pneumaticcraft:refinery",
+        "pneumaticcraft:refinery_output",
+        "pneumaticcraft:small_tank",
+        "pneumaticcraft:thermopneumatic_processing_plant"
       ],
       "license": "CC0-1.0"
     },
@@ -3034,7 +4267,7 @@
         30,
         49
       ],
-      "blocks_non_air": 26059,
+      "blocks_non_air": 26103,
       "biomes": [
         "ad_astra:mercury_deltas"
       ],
@@ -3055,7 +4288,7 @@
             30,
             49
           ],
-          "blocks_non_air": 13009,
+          "blocks_non_air": 13031,
           "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_a.nbt"
         },
         {
@@ -3067,9 +4300,40 @@
             30,
             49
           ],
-          "blocks_non_air": 13050,
+          "blocks_non_air": 13072,
           "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_panel",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:launch_pad",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "ae2:charger",
+        "ae2:crafting_monitor",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ae2:energy_acceptor",
+        "ae2:inscriber",
+        "ae2:molecular_assembler",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "mekanism:basic_chemical_tank",
+        "refinedstorage:disk_drive"
       ],
       "license": "CC0-1.0"
     },
@@ -3083,7 +4347,7 @@
         30,
         49
       ],
-      "blocks_non_air": 26282,
+      "blocks_non_air": 26326,
       "biomes": [
         "ad_astra:glacio_snowy_barrens",
         "ad_astra:glacio_ice_peaks"
@@ -3105,7 +4369,7 @@
             30,
             49
           ],
-          "blocks_non_air": 13137,
+          "blocks_non_air": 13159,
           "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_a.nbt"
         },
         {
@@ -3117,9 +4381,38 @@
             30,
             49
           ],
-          "blocks_non_air": 13145,
+          "blocks_non_air": 13167,
           "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_panel",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:launch_pad",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "advancedperipherals:environment_detector",
+        "ae2:charger",
+        "ae2:drive",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "enderio:alloy_smelter",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "mekanism:basic_chemical_tank",
+        "mekanism:energized_smelter",
+        "mekanism:enrichment_chamber"
       ],
       "license": "CC0-1.0"
     },
@@ -3133,7 +4426,7 @@
         33,
         51
       ],
-      "blocks_non_air": 35546,
+      "blocks_non_air": 35612,
       "biomes": [
         "adastraplanets:europa_ice_shell",
         "adastraplanets:titan_highlands",
@@ -3162,7 +4455,7 @@
             33,
             51
           ],
-          "blocks_non_air": 10564,
+          "blocks_non_air": 10586,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_a.nbt"
         },
         {
@@ -3174,7 +4467,7 @@
             33,
             51
           ],
-          "blocks_non_air": 11539,
+          "blocks_non_air": 11561,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_b.nbt"
         },
         {
@@ -3186,9 +4479,37 @@
             33,
             51
           ],
-          "blocks_non_air": 13443,
+          "blocks_non_air": 13465,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_c.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_panel",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:launch_pad",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "ars_nouveau:arcane_pedestal",
+        "ars_nouveau:enchanting_apparatus",
+        "ars_nouveau:imbuement_chamber",
+        "ars_nouveau:scribes_table",
+        "ars_nouveau:source_jar",
+        "botania:mana_pool",
+        "botania:mana_spreader",
+        "computercraft:monitor_normal",
+        "immersiveengineering:sheetmetal_iron",
+        "mekanism:basic_chemical_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -3202,7 +4523,7 @@
         31,
         55
       ],
-      "blocks_non_air": 13773,
+      "blocks_non_air": 13817,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -3223,7 +4544,7 @@
             31,
             55
           ],
-          "blocks_non_air": 7000,
+          "blocks_non_air": 7022,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station.nbt"
         },
         {
@@ -3235,9 +4556,39 @@
             31,
             55
           ],
-          "blocks_non_air": 6773,
+          "blocks_non_air": 6795,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_freighter.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_panel",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:launch_pad",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "ae2:charger",
+        "ae2:crafting_monitor",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ae2:energy_acceptor",
+        "ae2:inscriber",
+        "ae2:molecular_assembler",
+        "computercraft:monitor_normal",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:wooden_barrel",
+        "mekanism:basic_chemical_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -3251,7 +4602,7 @@
         30,
         49
       ],
-      "blocks_non_air": 26405,
+      "blocks_non_air": 26449,
       "biomes": [
         "ad_astra:martian_wastelands"
       ],
@@ -3272,7 +4623,7 @@
             30,
             49
           ],
-          "blocks_non_air": 13205,
+          "blocks_non_air": 13227,
           "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_a.nbt"
         },
         {
@@ -3284,9 +4635,39 @@
             30,
             49
           ],
-          "blocks_non_air": 13200,
+          "blocks_non_air": 13222,
           "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_b.nbt"
         }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:coal_generator",
+        "ad_astra:compressor",
+        "ad_astra:cryo_freezer",
+        "ad_astra:energizer",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_panel",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:launch_pad",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:water_pump",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astra_giselle_addon:rocket_sensor",
+        "adastraplanets:access_reader",
+        "computercraft:monitor_normal",
+        "farmersdelight:carrot_crate",
+        "farmersdelight:cooking_pot",
+        "farmersdelight:cutting_board",
+        "farmersdelight:oak_cabinet",
+        "farmersdelight:potato_crate",
+        "farmersdelight:stove",
+        "farmersdelight:tomato_crate",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:wooden_barrel",
+        "mekanism:basic_chemical_tank"
       ],
       "license": "CC0-1.0"
     }

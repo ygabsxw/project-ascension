@@ -337,7 +337,7 @@ def main():
                 errors.append(f"Unknown dimension ID in FTB Quests: {d}")
 
     # Verify baseline quest IDs and quest links are 100% preserved (latest baseline first)
-    for b_rel in ("dist/p11/baseline_quest_ids.json", "dist/p14/baseline_quest_ids.json"):
+    for b_rel in ("dist/p11/baseline_quest_ids.json", "dist/p14/baseline_quest_ids.json", "dist/p16/baseline_quest_ids.json"):
         baseline_path = ROOT / b_rel
         if baseline_path.is_file():
             base = json.loads(baseline_path.read_text(encoding="utf-8"))

@@ -4232,27 +4232,28 @@
       "channel": "release"
     },
     {
-      "project_id": "jH6iiqkd",
-      "version_id": "hpPcu64f",
-      "version": "1.21.1-13.13.0",
-      "file_id": "4sl0KfdQ",
-      "filename": "productivebees-1.21.1-13.13.0.jar",
-      "url": "https://cdn.modrinth.com/data/jH6iiqkd/versions/hpPcu64f/productivebees-1.21.1-13.13.0.jar",
-      "size": 5212932,
+      "project_id": "377897",
+      "version_id": "8987967",
+      "version": "1.21.1-13.14.0",
+      "file_id": "8987967",
+      "filename": "productivebees-1.21.1-13.14.0.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8987/967/productivebees-1.21.1-13.14.0.jar",
+      "size": 5377508,
       "hashes": {
-        "sha1": "7b93a461512a970c735eefe204cd8b8003a652d5",
-        "sha512": "a1d539ccfed5213ab561a774e178d8f56ee6bc7e0cb4a2b4abed683a30433ceb2af3210283fbbf0d53ae7a6b63feb059522c70d41e4c320e0ee91b2c0364293c"
+        "sha1": "55cd26599e128242da4863c7396116ae7eadbfaa",
+        "sha512": "5fe344537e3c145dc422ed720027c2f3e70dfcbdf2e692f739a71af712c1339912b18851a291ad0ea81b54d5749138370d855c275027ee8ee31906b1158135f3"
       },
       "sides": [
         "client",
         "server"
       ],
       "upstream_environment": {
-        "client": "required",
-        "server": "required"
+        "client": "unknown",
+        "server": "unknown"
       },
       "dependencies": [],
-      "channel": "release"
+      "channel": "release",
+      "side_override_reason": "CurseForge não expõe upstream_environment; mod de conteúdo comum validado em cliente e servidor dedicado 1.21.1 NeoForge 21.1.269 (hotfix 13.14.0 para compatibilidade com Botania Revived PollinateGoalMixin)."
     },
     {
       "project_id": "226410",
@@ -8130,7 +8131,7 @@
           ]
         },
         {
-          "project_id": "jH6iiqkd",
+          "project_id": "377897",
           "version_id": null,
           "dependency_type": "required",
           "sides": [

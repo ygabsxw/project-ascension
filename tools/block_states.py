@@ -12,6 +12,7 @@ Usage:
 """
 from __future__ import annotations
 
+import io
 import json
 import re
 import sys
@@ -20,9 +21,11 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "dist/p12/blockstates.json"
+ITEM_CACHE = ROOT / "dist/p16/item_registry.json"
 VANILLA = Path.home() / "Documents/curseforge/minecraft/Install/versions/1.21.1/1.21.1.jar"
-MOD_DIRS = (ROOT / "dist/0.9.0-core/client/mods",)
+MOD_DIR_CANDIDATES = (ROOT / "dist/p15/client/mods", ROOT / "dist/0.9.0-core/client/mods")
 NAME = re.compile(r"^assets/([a-z0-9_.-]+)/blockstates/([a-z0-9_./-]+)\.json$")
+ITEM_NAME = re.compile(r"^assets/([a-z0-9_.-]+)/models/item/([a-z0-9_./-]+)\.json$")
 
 # Properties that do not change the model, so blockstate files omit them.
 # They are accepted on any block whose vanilla family normally carries them.
@@ -65,8 +68,37 @@ def builtin_props(block: str):
 def jars():
     if VANILLA.is_file():
         yield VANILLA
-    for directory in MOD_DIRS:
-        yield from sorted(directory.glob("*.jar"))
+    for directory in MOD_DIR_CANDIDATES:
+        if directory.is_dir():
+            yield from sorted(directory.glob("*.jar"))
+            return
+
+
+def _scan_archive(archive: ZipFile, states: dict, items: dict[str, set[str]], depth: int = 0):
+    for name in archive.namelist():
+        if depth == 0 and name.startswith("META-INF/jarjar/") and name.endswith(".jar"):
+            try:
+                with ZipFile(io.BytesIO(archive.read(name))) as inner:
+                    _scan_archive(inner, states, items, depth + 1)
+            except Exception:
+                pass
+            continue
+        im = ITEM_NAME.match(name)
+        if im:
+            items.setdefault(im.group(1), set()).add(f"{im.group(1)}:{im.group(2)}")
+            continue
+        match = NAME.match(name)
+        if not match:
+            continue
+        try:
+            data = json.loads(archive.read(name))
+        except Exception:
+            continue
+        block = f"{match.group(1)}:{match.group(2)}"
+        props = parse_state(data)
+        merged = states.setdefault(block, {})
+        for prop, values in props.items():
+            merged[prop] = sorted(set(merged.get(prop, [])) | values)
 
 
 def parse_state(data: dict) -> dict[str, set[str]]:
@@ -95,27 +127,18 @@ def parse_state(data: dict) -> dict[str, set[str]]:
 
 def build() -> dict:
     states: dict[str, dict[str, list[str]]] = {}
+    items: dict[str, set[str]] = {}
     for jar in jars():
         try:
             archive = ZipFile(jar)
         except Exception:
             continue
         with archive:
-            for name in archive.namelist():
-                match = NAME.match(name)
-                if not match:
-                    continue
-                try:
-                    data = json.loads(archive.read(name))
-                except Exception:
-                    continue
-                block = f"{match.group(1)}:{match.group(2)}"
-                props = parse_state(data)
-                merged = states.setdefault(block, {})
-                for prop, values in props.items():
-                    merged[prop] = sorted(set(merged.get(prop, [])) | values)
+            _scan_archive(archive, states, items)
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     CACHE.write_text(json.dumps(states, sort_keys=True, separators=(",", ":")))
+    ITEM_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    ITEM_CACHE.write_text(json.dumps({k: sorted(v) for k, v in sorted(items.items())}, separators=(",", ":")))
     return states
 
 

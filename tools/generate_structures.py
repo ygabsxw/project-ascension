@@ -3292,18 +3292,28 @@ def generate_phase12(manifest):
     Appends to the manifest without touching the 11 preserved structures or 5 preserved schematics.
     """
     from structures_p12 import P12_LOOT_TABLES, P12_STRUCTURE_SPECS
+    from structures_p12.loot_p16 import enhance_loot_tables
+    from structures_p12.tech_integration import integrate_structure
+    import block_states
 
+    states = block_states.load()
     manifest["version"] = "0.9.0"
-    for lkey, ldata in P12_LOOT_TABLES.items():
+    p12_loot_copy = {k: v for k, v in P12_LOOT_TABLES.items()}
+    p12_loot_stats = enhance_loot_tables(p12_loot_copy)
+    print(f"Phase 16 loot enriched (p12): {p12_loot_stats}")
+    for lkey, ldata in p12_loot_copy.items():
         write_json(DATA / "loot_table" / "chests" / f"{lkey}.json", ldata)
 
     for spec in P12_STRUCTURE_SPECS:
         sid = spec["id"]
         templates = []
+        struct_recoverable = set()
 
         def emit(pool_name, elements):
             for loc, weight, builder in elements:
                 canvas = builder()
+                eq = integrate_structure(sid, loc, canvas, states)
+                struct_recoverable.update(eq)
                 path = DATA / "structure" / f"{loc}.nbt"
                 write_gzip_nbt(path, canvas.to_nbt())
                 templates.append({
@@ -3371,6 +3381,7 @@ def generate_phase12(manifest):
             "additional_loot_tables": spec["additional_loot_tables"],
             "nbt_file": start["nbt_file"],
             "templates": templates,
+            "recoverable_equipment": sorted(struct_recoverable),
             "license": "CC0-1.0",
         })
 
@@ -3459,13 +3470,23 @@ def main():
         "player_schematics": [],
     }
 
-    # 1. Write loot tables
-    for lkey, ldata in LOOT_TABLES.items():
+    # 1. Write loot tables (enriched with Phase 16 thematic pools)
+    from structures_p12.loot_p16 import enhance_loot_tables
+    from structures_p12.tech_integration import integrate_structure
+    import block_states
+    import copy
+
+    p16_states = block_states.load()
+    legacy_loot = copy.deepcopy(LOOT_TABLES)
+    legacy_loot_stats = enhance_loot_tables(legacy_loot)
+    print(f"Phase 16 loot enriched (legacy): {legacy_loot_stats}")
+    for lkey, ldata in legacy_loot.items():
         write_json(DATA / "loot_table" / "chests" / f"{lkey}.json", ldata)
 
     # 2. Write worldgen structures (NBT + template_pool + structure + structure_set + biome tag)
     for sid, cat, title, builder, biomes, heightmap, start_y, adapt, spacing, sep, salt, lkey in worldgen_specs:
         canvas = builder()
+        eq = integrate_structure(sid, sid, canvas, p16_states)
         nbt_path = DATA / "structure" / f"{sid}.nbt"
         write_gzip_nbt(nbt_path, canvas.to_nbt())
 
@@ -3540,6 +3561,7 @@ def main():
             **({"additional_loot_tables": [f"ascension:chests/{key}" for key in EXTRA_SUPPLIES[sid]]}
                if sid in EXTRA_SUPPLIES else {}),
             "nbt_file": nbt_path.relative_to(ROOT).as_posix(),
+            "recoverable_equipment": eq,
             "license": "CC0-1.0",
         })
 

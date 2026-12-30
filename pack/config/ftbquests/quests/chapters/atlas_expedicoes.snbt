@@ -220,7 +220,7 @@
 		}
 		{
 			description: [
-				"Explore primeiro o comando e depois a área de contenção. O reator é cenográfico."
+				"Explore primeiro o comando e depois a área de contenção. Há componentes reais incompletos de reator/turbina (Mekanism/Extreme Reactors) recuperáveis."
 				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
 				"Biomas de referência — minecraft:plains ou minecraft:savanna. A visita é opcional."
 			]
@@ -370,7 +370,7 @@
 		}
 		{
 			description: [
-				"Os corredores de servidores escondem o arquivo. Confira também o caminhão no pátio."
+				"Os corredores de servidores escondem racks AE2, Refined Storage, CC: Tweaked e Advanced Peripherals recuperáveis. Confira também o caminhão no pátio."
 				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
 				"Biomas de referência — minecraft:plains ou minecraft:savanna. A visita é opcional."
 			]
@@ -580,7 +580,7 @@
 		}
 		{
 			description: [
-				"Use o esqueleto em exposição como referência e procure o acesso reservado à equipe."
+				"Use o esqueleto em exposição como referência e procure a ala técnica com equipamentos genéticos Jurassic Reborn recuperáveis."
 				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas."
 				"Biomas de referência — minecraft:jungle ou minecraft:sparse_jungle. A visita é opcional."
 			]
@@ -880,7 +880,7 @@
 		}
 		{
 			description: [
-				"Nas luas exteriores, como Europa e Titã, compare as ruínas com os registros do acampamento. A contenção é decorativa."
+				"Nas luas exteriores, como Europa e Titã, compare as ruínas com os registros do acampamento. Há equipamentos espaciais e relíquias mágicas recuperáveis."
 				"Use Explorer’s Compass na dimensão correta. Pesquise pelo ID acima em regiões ainda não exploradas. Leve traje, O₂ e combustível de retorno. Não conte com ar nos módulos."
 				"Biomas de referência — adastraplanets:europa_ice_shell ou adastraplanets:titan_highlands. A visita é opcional."
 			]

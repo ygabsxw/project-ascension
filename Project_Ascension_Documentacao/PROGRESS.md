@@ -1,5 +1,58 @@
 # Estado do desenvolvimento
 
+## 29/12/2026 — Hotfix Fase 16 · Compatibilidade Botania Revived × Productive Bees · 0.9.0
+
+**Bloqueador de estabilidade da Fase 16 resolvido permanentemente (sem commit/push automático, ambos os mods preservados, `361` mods mantidos e nenhum JAR de terceiro modificado).**
+
+### Causa raiz e solução (prioridade 1 — atualização upstream)
+
+- **Causa raiz (`javap`):** `productivebees-1.21.1-13.13.0.jar` (`BeePollinateGoalMixin`) sobrescrevia o campo vanilla `VALID_POLLINATION_BLOCKS` (`Predicate<BlockState>`) com `Predicate<BlockPos>` e passava `MutableBlockPos`, enquanto `Botania-Revived-1.21.1-3.0.10-NeoForge.jar` (`PollinateGoalMixin`) encadeava `.or(BlockState -> b.is(SPECIAL_FLOWERS))`, causando `ClassCastException: MutableBlockPos cannot be cast to BlockState` em `Bee$BeePollinateGoal.findNearestBlock`.
+- **Correção:** atualizado **`Productive Bees`** para **`1.21.1-13.14.0`** (CurseForge `377897` / arquivo `8987967`, SHA-512 `5fe34453...135f3`), que isola seu campo e método como `@Unique PB_VALID_POLLINATION_BLOCKS` e `@Unique productivebees$findNearestBlockByBlockPos`, preservando `VALID_POLLINATION_BLOCKS` vanilla intacto. Dependências (`productivelib [1.21.1-0.2.0,1.21.1-0.3.0)`, `neoforge [21.1.214,)`) inalteradas.
+- **Arquivos atualizados:** [pack/catalog.json](../pack/catalog.json), [pack/lock.json](../pack/lock.json) (incl. dependência de `ModularBees-1.21.1-3.4-neoforge.jar` → `377897`), [docs/lista-de-mods.md](../docs/lista-de-mods.md), [docs/phase16-structure-recovery.md](../docs/phase16-structure-recovery.md), [README.md](../README.md) e [CHANGELOG.md](../CHANGELOG.md).
+
+### Evidências de validação
+
+- **Offline / perfis:** `pack.py check` nos 4 perfis (`core=360`, `visual=361`, `fallback=359`, `cosmonautics=21`), `audit_structures.py` (`PASSED`, `43/43`, `0` erros), `audit_progression.py` (`PASSED`, `71` capítulos / `610` quests / `97` exclusões EMC, `0` erros) e `tests/release.py` (`OK`).
+- **Overworld normal (`dist/p16-hotfix/server_overworld.log`, `exit 0`, `Done 70.5s`):**
+  - `2/2` KubeJS startup + `4/4` KubeJS server (`0` erros/warnings; `55` adicionadas / `17` removidas / `0` falhas), `9` estágios Chapters, `71` capítulos / `610` quests / `7` tabelas.
+  - **Polinização ativa verificada:** abelhas `AscensionBeeTest` (jardim de vidro com flores vanilla + Botania + `beehive`) executaram o `BeePollinateGoal` e **4/4 abelhas** travaram `flower_pos` em flores do Botania (`white_mystical_flower`, `cyan_mystical_flower` e `endoflame`), com **`0` `ClassCastException`**.
+  - **Validações da Fase 16 retomadas em Overworld normal:** Chunky `961 chunks` reais (`46s`, `Done=True`), **8/8 `/loot spawn`** (`7, 8, 6, 10, 6, 7, 6, 7` itens), **8/8 `/place structure`** (`abandoned_nuclear_plant`, `abandoned_data_center`, `genesis_visitor_center`, `medieval_hamlet`, `terrestrial_launch_center`, `rail_depot`, `aeronautics_hangar`, `field_lab`), `spark tps` **`*20.0, *20.0, 20.0, *20.0, *20.0`** (CPU `8%`), **`0` erros pós-boot**.
+- **Reabertura (`dist/p16-hotfix/server_overworld_reopen.log`, `exit 0`, `Done 56.2s`):** `2/2` startup + `4/4` server KubeJS `0` erros, `71` capítulos / `610` quests, `spark tps` **`20.0, 20.0, 20.0, 20.0, 20.0`** (CPU `18%`), **`0` erros pós-boot** de `BlockEntity`/desserialização.
+
+### Pendências manuais
+
+1. Testar ciclo completo de abelhas vanilla + Productive Bees coletando néctar (`HasNectar: 1b`) e voltando à colmeia perto de flores Botania em sobrevivência.
+2. Desmontagem/coleta com chaves (`Create Wrench`, `Configurator`, `Yeta Wrench`, `Engineer's Hammer`), reinstalação/energização de máquinas recuperadas, Lootr em multiplayer com 2+ contas e inspeção visual em cliente gráfico (terreno natural + capítulo `Expedições · Recuperação Tecnológica`).
+
+## 29/12/2026 — Fase 16 · Integração de estruturas, loot temático e recuperação tecnológica · 0.9.0
+
+**Implementação da Fase 16 concluída localmente (sem commit/push automático e sem adicionar novos mods).** Todo o conteúdo das Fases 0–15 foi preservado (`361` mods em `pack/lock.json`, `10` eras, `14` itens `ascension:*`, `46` receitas base + `8` Fase 14 + `3` datapack, `42` EMC positivos / `97` exclusões, `601` quests anteriores validadas via `dist/p16/baseline_quest_ids.json`, `43` estruturas / `168` templates / `36` schematics). Relatório completo em [docs/phase16-structure-recovery.md](../docs/phase16-structure-recovery.md).
+
+### Entrega e decisões técnicas
+
+- **Registro real com Jar-in-Jar:** [tools/block_states.py](../tools/block_states.py) agora lê `dist/p15/client/mods` e `META-INF/jarjar/*.jar` (`aeronautics`, `offroad`, `simulated`). Reconstruídos `dist/p12/blockstates.json` (`40.354` blocos) e `dist/p16/item_registry.json` (`59.939` itens em `231` namespaces).
+- **Política seletiva de recuperação tecnológica:** [tools/audit_structures.py](../tools/audit_structures.py) substitui o banimento genérico de máquinas por política seletiva (permite equipamentos 1×1 desenergizados seguros e cascas incompletas de reator/turbina; barra blocos criativos, namespaces exploit, portas/controladores ativos de fissão/fusão/SPS/BigReactors, itens de Era VI+, NBT pré-carregado e qualquer equipamento recuperável com `emc > 0`). Linhas duplicadas no topo de `audit_structures.py` também foram removidas.
+- **Integração nas 43/43 estruturas:** [tools/structures_p12/tech_integration.py](../tools/structures_p12/tech_integration.py) integra **`312` block IDs recuperáveis únicos** em **`37` namespaces** nos `168` templates (incluindo upgrades contextuais como `jurassicreborn:{med,high}_security_fence_wire` e racks AE2/RS2/CC, preservando portas/baús/escadas/jigsaw e excluindo multiparte de posicionamento genérico 1×1).
+- **Loot temático estratificado:** [tools/structures_p12/loot_p16.py](../tools/structures_p12/loot_p16.py) enriquece **`188` tabelas de loot** (`115` legadas + `73` p12; das `192` em disco, `4` bônus legados ficaram intactos: `mars_bonus`, `moon_bonus`, `ocean_bonus`, `ruins_bonus`), com camadas `common`/`tech`/`vault` compatíveis com Lootr e sem bypass dimensional/endgame.
+- **Quests de recuperação tecnológica:** 4 pistas atualizadas em [tools/questbook_data/p12_expeditions.py](../tools/questbook_data/p12_expeditions.py) e novo capítulo opcional `recuperacao_tecnologica.snbt` ([tools/questbook_data/p16_salvage_recovery.py](../tools/questbook_data/p16_salvage_recovery.py), `+9` quests PT-BR) → **`9` grupos (`10` runtime), `71` capítulos, `610` quests acíclicas, `14` links e `7` tabelas**.
+
+### Evidências desta rodada
+
+- **Validações offline:** `generate_structures.py`, `generate_questbook.py`, `audit_structures.py` (`PASSED`, `43/43` com equipamentos recuperáveis, `0` erros), `audit_progression.py` (`PASSED`, `71` capítulos / `610` quests / `97` exclusões EMC, `0` erros), `visualizador/build.py` (`203` construções, `1.124/1.162` texturas locais) e `tests/release.py` (`OK`).
+- **Servidor dedicado isolado em `minecraft:flat` descartável (`dist/p16/server`, `328` JARs):**
+  - `server_place.log` (`exit 0`): `Done (54.9s)`, `4/4` KubeJS `0` erros/warnings (`55` adicionadas / `17` removidas / `0` falhas), `9` estágios Chapters, `FTB Quests` (`10` grupos, `71` capítulos, `610` quests, `7` tabelas), Chunky `961 chunks` em `3s`, **8/8 `/loot spawn`** (`6, 9, 6, 8, 9, 6, 4, 7` itens), **8/8 `/place structure`** (`abandoned_nuclear_plant`, `abandoned_data_center`, `genesis_visitor_center`, `medieval_hamlet`, `terrestrial_launch_center`, `rail_depot`, `aeronautics_hangar`, `field_lab`), `spark tps` **`20.0, 20.0, 20.0, *20.0, *20.0`** (CPU `8%`), `0` erros de `BlockEntity`/`ascension:*`/chunk.
+  - `server_reopen.log` (`exit 0`): `Done (55.7s)`, `4/4` KubeJS `0` erros/warnings, `71` capítulos / `610` quests, `spark tps` **`20.0, 20.0, 20.0, 20.0, 20.0`** (CPU `18%`), `0` erros de `BlockEntity`/desserialização.
+
+### Bug pré-existente descoberto em QA (bloqueador para Overworld / release estável)
+
+- **`Botania-Revived-1.21.1-3.0.10-NeoForge.jar` (`velrondevs.botania.mixin.PollinateGoalMixin`) × `productivebees-1.21.1-13.13.0.jar` (`BeePollinateGoalMixin`):** duas rodadas em Overworld normal sofreram crash (`ClassCastException: MutableBlockPos cannot be cast to BlockState` em `Bee$BeePollinateGoal.findNearestBlock`) antes mesmo de posicionar qualquer estrutura da Fase 16 (`crash-2026-12-29_20.32.23-server.txt` e `20.38.59-server.txt`). Como a Fase 16 não permite alterar `pack/lock.json`, o problema foi isolado apenas no harness `dist/p16/` com `minecraft:flat` e deve ser corrigido em rodada dedicada (hotfix/compat mixin ou substituição controlada) antes de declarar `0.9.0` estável.
+
+### Verificações manuais pendentes e próximos passos
+
+1. **Corrigir o conflito Botania Revived × Productive Bees** antes de jogar em Overworld ou publicar `0.9.0`.
+2. Testar em sobrevivência a **desmontagem/coleta com chaves** (`Create Wrench`, `Configurator`, `Yeta Wrench`, `Engineer's Hammer`), reinstalação e energização das máquinas recuperadas.
+3. Validar **Lootr em multiplayer** (2+ contas reais), encaixe das estruturas em terreno natural no cliente gráfico e leitura visual do capítulo `Expedições · Recuperação Tecnológica`.
+
 ## 29/12/2026 — Fase 15 · Otimização, QA, multiplayer e release · 0.9.0 (candidata local)
 
 **Fase 15 concluída localmente (candidata `0.9.0`, não publicada e não declarada release estável final enquanto testes manuais interativos estiverem pendentes).** Sem commit/push automático e sem alterações em perfis pessoais. Todo o conteúdo das Fases 0–14 foi preservado (`353` mods anteriores com hashes inalterados, `10` eras, `14` itens `ascension:*`, `46` receitas base + `8` Fase 14 + `3` datapack, `42` EMC positivos / `97` exclusões, `43` estruturas / `168` templates / `36` schematics, `70` capítulos / `601` quests). Relatório completo em [docs/phase15-qa-release.md](../docs/phase15-qa-release.md).
