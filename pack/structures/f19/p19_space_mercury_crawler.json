@@ -15,7 +15,12 @@
     "ad_astra:oxygen_distributor",
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "immersiveengineering:capacitor_mv"
+    "immersiveengineering:capacitor_mv",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:light_gray_kitchen_sink"
   ],
   "decoration": [
     "ad_astra:mercury_stone",
@@ -38,7 +43,12 @@
     "ad_astra:oxygen_distributor",
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "immersiveengineering:capacitor_mv"
+    "immersiveengineering:capacitor_mv",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:light_gray_kitchen_sink"
   ],
   "recovery": "Máquinas vazias com picareta. Espelhos e esteiras são da estrutura.",
   "manual": [

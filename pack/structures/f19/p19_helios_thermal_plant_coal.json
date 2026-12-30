@@ -1,0 +1,53 @@
+{
+  "id": "p19_helios_thermal_plant_coal",
+  "title": "Pátio de carvão",
+  "kind": "piece",
+  "category": "energia",
+  "function": "Baias, galeria inclinada e desvio com vagão tremonha",
+  "organization": "Helios Energy",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:gearbox",
+    "create:hand_crank",
+    "create:portable_storage_interface"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_colored_white",
+    "immersiveengineering:concrete",
+    "regions_unexplored:brown_painted_planks",
+    "immersiveengineering:sheetmetal_steel",
+    "create:industrial_iron_block",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "immersiveengineering:sheetmetal_colored_orange",
+    "regions_unexplored:gray_painted_planks",
+    "create:metal_girder",
+    "regions_unexplored:gray_painted_slab",
+    "create:track",
+    "create:railway_casing",
+    "regions_unexplored:brown_painted_slab",
+    "create:andesite_ladder"
+  ],
+  "recoverable": [
+    "create:gearbox",
+    "create:hand_crank",
+    "create:portable_storage_interface"
+  ],
+  "recovery": "Alternadores, volante, bomba, ventilador, capacitores, medidores e queimadores saem com picareta, Wrench ou martelo. Casca, turbina e esteiras são de concreto e chapa.",
+  "manual": [
+    "Usina desligada e esvaziada pela Helios: sem energia, sem água e só com restos de carvão no pátio.",
+    "A galeria sobe a pé da casa de transferência até o nível alto da caldeira.",
+    "O vagão é um bloco parado: não vira trem sem truque e montagem."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio",
+      5,
+      9,
+      7
+    ]
+  ]
+}

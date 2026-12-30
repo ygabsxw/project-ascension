@@ -17,7 +17,10 @@
     "create_submarine:iron_pressurizer",
     "create_submarine:sonar",
     "mekanism:basic_fluid_tank",
-    "pneumaticcraft:air_compressor"
+    "pneumaticcraft:air_compressor",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -32,14 +35,16 @@
     "refurbished_furniture:cherry_table",
     "supplementaries:jar",
     "create:industrial_iron_block",
-    "refurbished_furniture:light_fridge",
     "computercraft:monitor_normal"
   ],
   "recoverable": [
     "create_submarine:iron_pressurizer",
     "create_submarine:sonar",
     "mekanism:basic_fluid_tank",
-    "pneumaticcraft:air_compressor"
+    "pneumaticcraft:air_compressor",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Bombas, tanques e compressores saem com chave do Create; o resto, com picareta de ferro. Antes de tirar vidro, feche a porta estanque da ala.",
   "manual": [

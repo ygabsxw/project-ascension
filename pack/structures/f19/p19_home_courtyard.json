@@ -8,14 +8,20 @@
   "era": 2,
   "dimension": "minecraft:overworld",
   "biomes": [],
-  "equipment": [],
+  "equipment": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:light_gray_kitchen_sink"
+  ],
   "decoration": [
     "refurbished_furniture:spruce_chair",
     "another_furniture:white_lamp",
     "handcrafted:spruce_nightstand",
     "mcwfurnitures:spruce_modern_desk",
     "mcwfurnitures:spruce_wardrobe",
-    "refurbished_furniture:computer",
     "mcwfurnitures:spruce_bookshelf",
     "refurbished_furniture:spruce_table",
     "another_furniture:brown_sofa",

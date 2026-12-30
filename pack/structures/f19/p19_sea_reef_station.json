@@ -15,7 +15,9 @@
   "equipment": [
     "computercraft:computer_normal",
     "create:fluid_tank",
-    "create:mechanical_pump"
+    "create:mechanical_pump",
+    "refurbished_furniture:jungle_kitchen_sink",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "upgrade_aquatic:star_coral_wall_fan",
@@ -36,7 +38,9 @@
   "recoverable": [
     "computercraft:computer_normal",
     "create:fluid_tank",
-    "create:mechanical_pump"
+    "create:mechanical_pump",
+    "refurbished_furniture:jungle_kitchen_sink",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Leve a bomba mecânica, os dois tanques e o computador. Os corais cultivados podem ser colhidos com toque suave.",
   "manual": [

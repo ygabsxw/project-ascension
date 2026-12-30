@@ -8,7 +8,20 @@
   "era": 4,
   "dimension": "minecraft:overworld",
   "biomes": [],
-  "equipment": [],
+  "equipment": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:gray_kitchen_sink",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:spruce_kitchen_sink",
+    "refurbished_furniture:white_kitchen_sink"
+  ],
   "decoration": [
     "simplylight:illuminant_panel",
     "mcwfurnitures:birch_wardrobe",
@@ -25,7 +38,20 @@
     "refurbished_furniture:birch_chair",
     "another_furniture:orange_sofa"
   ],
-  "recoverable": [],
+  "recoverable": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:gray_kitchen_sink",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:spruce_kitchen_sink",
+    "refurbished_furniture:white_kitchen_sink"
+  ],
   "recovery": "Computadores, telas e bancadas do Create saem com picareta ou chave. Livros das estantes de bloco voltam como livros.",
   "manual": [
     "Duas escadas, nas pontas do corredor. A porta de cada quarto fica no lado do corredor; as sacadas dão para o sul."

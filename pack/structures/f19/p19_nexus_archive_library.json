@@ -1,0 +1,84 @@
+{
+  "id": "p19_nexus_archive_library",
+  "title": "Biblioteca e Arquivo da Rotunda",
+  "kind": "natural",
+  "category": "cultura",
+  "function": "Leitura, mapas e guarda de documentos",
+  "organization": "Nexus",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:cherry_grove",
+    "minecraft:forest"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "create:mechanical_pump",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "simplylight:illuminant_panel",
+    "create:fluid_tank",
+    "create:fluid_pipe",
+    "cluttered:book_open",
+    "mcwlights:classic_street_lamp",
+    "supplementaries:globe"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "create:mechanical_pump",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Computadores, servidores, bomba, tanques e capacitores saem com picareta.",
+  "manual": [
+    "A escada do bloco norte liga o depósito às duas galerias.",
+    "O depósito tem estantes compactas, cofre de raros, digitalização e controle de umidade.",
+    "Uma coluna do pórtico rachou e está escorada. Os livros das estantes são blocos comuns."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Depósito técnico",
+      5,
+      11,
+      7
+    ],
+    [
+      "Rotunda, leitura e mapas",
+      12,
+      17,
+      14
+    ],
+    [
+      "Primeira galeria",
+      18,
+      22,
+      20
+    ],
+    [
+      "Segunda galeria",
+      23,
+      29,
+      25
+    ],
+    [
+      "Tambor e cúpula",
+      30,
+      44,
+      38
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 12,
+    "spacing": 128,
+    "depth": 1,
+    "radius": 64
+  }
+}

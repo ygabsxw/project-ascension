@@ -20,7 +20,11 @@
     "immersiveengineering:capacitor_lv",
     "jurassicreborn:white_security_camera",
     "mekanism:basic_fluid_tank",
-    "powah:energy_cell_basic"
+    "powah:energy_cell_basic",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:jungle_kitchen_sink",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "jurassicreborn:araucaria_planks",
@@ -44,7 +48,11 @@
     "immersiveengineering:capacitor_lv",
     "jurassicreborn:white_security_camera",
     "mekanism:basic_fluid_tank",
-    "powah:energy_cell_basic"
+    "powah:energy_cell_basic",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:jungle_kitchen_sink",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Leve comedouros, câmeras, computador, tanque e gerador com picareta. Corte a passarela só depois de esvaziar os recintos.",
   "manual": [

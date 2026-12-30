@@ -15,7 +15,14 @@
     "minecraft:deep_cold_ocean",
     "minecraft:deep_lukewarm_ocean"
   ],
-  "equipment": [],
+  "equipment": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:gray_kitchen_sink",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove"
+  ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
     "immersiveengineering:steel_scaffolding_standard",
@@ -32,7 +39,14 @@
     "handcrafted:white_cup",
     "hybrid_aquatic:tube_worm"
   ],
-  "recoverable": [],
+  "recoverable": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:gray_kitchen_sink",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove"
+  ],
   "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
   "manual": [
     "O interior fica seco enquanto a casca estiver fechada. Entrada pelo poço do núcleo ou da doca, subindo por baixo."

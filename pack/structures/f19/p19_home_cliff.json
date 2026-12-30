@@ -8,7 +8,14 @@
   "era": 5,
   "dimension": "minecraft:overworld",
   "biomes": [],
-  "equipment": [],
+  "equipment": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:spruce_kitchen_sink"
+  ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
     "refurbished_furniture:spruce_chair",

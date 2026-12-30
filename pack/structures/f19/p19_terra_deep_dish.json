@@ -22,6 +22,10 @@
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
     "immersiveengineering:capacitor_lv",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove",
     "tfmg:generator",
     "tfmg:regular_engine"
   ],
@@ -46,6 +50,10 @@
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
     "immersiveengineering:capacitor_lv",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove",
     "tfmg:generator",
     "tfmg:regular_engine"
   ],

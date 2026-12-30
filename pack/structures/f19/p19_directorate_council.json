@@ -12,7 +12,10 @@
     "ae2:drive",
     "computercraft:computer_advanced",
     "computercraft:monitor_advanced",
-    "computercraft:wireless_modem_advanced"
+    "computercraft:wireless_modem_advanced",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -34,7 +37,10 @@
     "ae2:drive",
     "computercraft:computer_advanced",
     "computercraft:monitor_advanced",
-    "computercraft:wireless_modem_advanced"
+    "computercraft:wireless_modem_advanced",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Terminais, telas e unidades saem com picareta e devem voltar vazios ao inventário. Concreto e ardósia não são recuperáveis como equipamento.",
   "manual": [

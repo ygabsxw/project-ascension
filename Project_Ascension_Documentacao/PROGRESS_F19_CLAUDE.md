@@ -4,11 +4,22 @@ Branch `fase19-structures`, a partir de 18a4fb5, com `fase19-integracao` (6755e9
 
 ## Próxima ação
 
-Às 03:15 de 30/12 as metas da FASE_19.md estão na faixa e tudo que está no Git foi conferido (216 modelos, 0 erro). Branch já com `fase19-integracao` a8cfb7b.
+Produção encerrada às 03:40 de 30/12. Todas as metas da FASE_19.md estão na faixa e nada ficou sem revisão. Branch com `fase19-integracao` c79a1bc mesclada.
 
-Em produção, corte às 04:35: `p19_industry_recycling_yard`, `p19_city_sports_ground`, `p19_nexus_archive_library` (`terra_final.py`), `p19_sea_abyssal_ruins`, `p19_sea_passenger_ferry` (`mar_final.py`) e `p19_helios_thermal_plant` (`energia_final.py`). Se alguma não ficar pronta, sai do lote e vira pendência.
+Falta: (1) o integrador registrar as seis naturais do ponto 7; (2) teste no servidor, lista em "Pendente em jogo"; (3) corrigir aqui as peças que falharem lá. A fase só fecha depois do teste em jogo.
 
-Para retomar: `dist/p19/novos.sh` lista o que está pronto e sem commit; `dist/p19/prancha.py` monta a prancha; `dist/p19/lote.py "título" slugs` confere, registra e envia. O que não foi revisto fica só em `fase19-structures-wip`. Das 05:00 às 07:00: integração com a fase 18 e servidor, corrigindo as peças que falharem lá.
+Para corrigir uma peça: edite o módulo dela em `tools/structures_p19`, rode `make.py <slug>`, `shots.py <slug>` e `check.py <slug>`. Os scripts de `dist/p19` (`lote.py`, `prancha.py`) são só locais.
+
+## Conferência final (03:33 a 03:40)
+
+| Checagem | Resultado |
+|---|---|
+| `check.py` em todos os modelos | 196 de 196 aprovados (69 naturais, 50 subpeças, 77 plantas), 0 erro |
+| `real.py` contra o registro exportado do servidor | 196 fichas, 0 divergência |
+| Referências de pool, loot e modelo | 0 sem arquivo |
+| Portas, camas e blocos de duas metades | 0 órfã |
+| `registration()` da integração | 74 naturais aceitas (69 desta frente e 5 `p19_link_*`), 0 diferença nas já registradas |
+| Fotos | todas vistas; 119 modelos regravados depois da foto foram refotografados às 03:53 e a vista externa é a mesma que foi aprovada. Os cortes internos desses só foram comparados onde o enquadramento era igual (77 das 125 fotos) |
 
 ## 19.1 · Vistoria do acervo (30/12/2026)
 
@@ -51,19 +62,19 @@ Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) fora
 4. Visualizador: `farmersdelight:canvas_rug` aparece como cubo cheio; no modelo do JAR ele é fino.
 5. Feito na integração (a8cfb7b): `coast` e `seabed` gravam `ignore_waterlogging`.
 6. Feito na integração (a8cfb7b): piso a 10 blocos ou mais da base sai com `terrain_adaptation: none`. Falta ver no terreno.
-7. Naturais ainda sem registro global (15): os doze `p19_small_*` e `p19_space_{venus_vault,mercury_crawler,glacio_shaft}`. `registration()` aceita todos; falta rodar `catalog.py --write` na integração.
+7. Naturais ainda sem registro global (6): `p19_industry_recycling_yard`, `p19_city_sports_ground`, `p19_nexus_archive_library`, `p19_sea_abyssal_ruins`, `p19_sea_passenger_ferry` e `p19_helios_thermal_plant`. Falta rodar `catalog.py --write`.
 8. Jurassic Reborn 1.4.2: `cleaning_station`, `dna_extractor`, `dna_sequencer`, `dna_synthesizer`, `embryonic_machine` e `embryo_calcification_machine` parecem só kits sem função (leitura do JAR). As peças novas usam a linha atual, de `fossil_cleaner` a `incubator`. Conferir quests e receitas que citem as antigas.
 
 9. Biomas: a planície já estava cheia. As naturais novas evitam `minecraft:plains`, `minecraft:savanna`, `biomesoplenty:grassland`, `biomesoplenty:pasture` e `regions_unexplored:prairie`. Ainda usam algum deles: `p19_terra_rural_airfield` e `p19_genesis_safari_lodge`.
 
 ## Cobertura
 
-Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git). Situação às 03:10:
+Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git). Situação final:
 
 | Categoria | Meta | Antes | Fase 19 | Total | Situação |
 |---|---:|---:|---:|---:|---|
 | Casas e edifícios | 15–25 | 12 | 4 | 16 | na faixa |
-| Fábricas e galpões | 15–20 | 12 | 3 | 15 | na faixa |
+| Fábricas e galpões | 15–20 | 12 | 4 | 16 | na faixa |
 | Veículos terrestres | 10–15 | 1 | 9 | 10 | na faixa |
 | Aviões e helicópteros | 10–15 | 2 | 8 | 10 | na faixa |
 | Navios e submarinos | 10–15 | 4 | 7 | 11 | na faixa |
@@ -71,12 +82,12 @@ Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git
 | Genesis | 10–15 | 3 | 7 | 10 | na faixa |
 | Foguetes e naves | 10–20 | 7 | 7 | 14 | na faixa |
 | Estações espaciais | 10–15 | 7 | 7 | 14 | na faixa |
-| Energia | 10–15 | 2 | 8 | 10 | na faixa |
-| Laboratórios | 5–10 | 4 | 2 | 6 | na faixa |
-| Pontes e vias (sem meta) | — | 1 | 2 | 3 | — |
-| **Tipos naturais** | 80–120 | | | 117 | na faixa (102 registrados, 15 aguardam registro) |
-| **Templates naturais** | 300–500 | | | 300 | na faixa (arquivos NBT de mundo) |
-| **Plantas** | 115–180 | | | 131 | na faixa (56 antigas, 75 da fase 19) |
+| Energia | 10–15 | 2 | 9 | 11 | na faixa |
+| Laboratórios | 5–10 | 4 | 3 | 7 | na faixa |
+| Vias, pista e cais (sem meta) | — | 1 | 4 | 5 | — |
+| **Tipos naturais** | 80–120 | | | 123 | na faixa (117 registrados, 6 aguardam registro) |
+| **Templates naturais** | 300–500 | | | 308 | na faixa (arquivos NBT de mundo) |
+| **Plantas** | 115–180 | | | 136 | na faixa (56 antigas, 80 da fase 19) |
 
 ## Lotes
 
@@ -107,7 +118,26 @@ Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git
 | 22 | `p19_small_ranger_post` (Posto de guarda-florestal: cabana, era 3); `p19_small_ranger_post_b` (Posto de guarda-florestal: torre de vigia, era 3); `p19_small_ranger_post_c` (Posto de guarda-florestal: abrigo semienterrado, era 3); `p19_small_radio_hut` (Posto de rádio: repetidora, era 4); `p19_small_radio_hut_b` (Posto de rádio: cabana com mastro, era 4); `p19_small_radio_hut_c` (Posto de rádio: bunker com antena, era 4); `p19_small_water_works` (Obra de água: caixa-d'água, era 3); `p19_small_water_works_b` (Obra de água: poço com bomba, era 3); `p19_small_water_works_c` (Obra de água: casa de filtros, era 3); `p19_small_trail_shelter` (Abrigo de trilha: iglu técnico, era 4); `p19_small_trail_shelter_b` (Abrigo de trilha: contêineres cruzados, era 4); `p19_small_trail_shelter_c` (Abrigo de trilha: refúgio triangular, era 4); `p19_small_prospect_mine` (Lavra de prospecção: boca de mina, era 3); `p19_small_prospect_mine_b` (Lavra de prospecção: silo e esteira, era 3); `p19_small_prospect_mine_c` (Lavra de prospecção: acampamento de sondagem, era 3) | check sem erro, registro real, foto revista | pequenas de terra em três versões |
 | 23 | `p19_small_fishing_pier` (Píer de pesca, era 1); `p19_small_fishing_pier_b` (Rampa de pesca, era 1); `p19_small_fishing_pier_c` (Plataforma da rede, era 1); `p19_small_sea_marker` (Boia-laboratório, era 3); `p19_small_sea_marker_b` (Farolete de estacas, era 3); `p19_small_sea_marker_c` (Balsa de medição, era 3); `p19_small_diver_cache` (Sino de mergulho, era 3); `p19_small_diver_cache_b` (Contêineres afundados, era 3); `p19_small_diver_cache_c` (Minissubmersível encalhado, era 3); `p19_small_genesis_hide` (Esconderijo de observação, era 4); `p19_small_genesis_hide_b` (Torre de armadilha fotográfica, era 4); `p19_small_genesis_hide_c` (Posto de amostras, era 4) | check sem erro, registro real, foto revista | pequenas de mar e Genesis em três versões |
 | 24 | `p19_small_downed_aircraft` (Aeronave pousada de emergência, era 3); `p19_small_downed_aircraft_b` (Helicóptero na clareira, era 3); `p19_small_downed_aircraft_c` (Planador preso nas árvores, era 3); `p19_small_stranded_convoy` (Comboio parado, era 4); `p19_small_stranded_convoy_b` (Jipes e acampamento, era 4); `p19_small_stranded_convoy_c` (Carreta-tanque tombada, era 4); `p19_small_rail_halt` (Parada de ramal, era 3); `p19_small_rail_halt_b` (Desvio com vagão abandonado, era 3); `p19_small_rail_halt_c` (Caixa-d'água de linha, era 3) | check sem erro, registro real, foto revista | achados com veículos em três versões |
+| 25 | `p19_industry_recycling_yard` (Pátio de Reciclagem Volta, era 4); `p19_sea_abyssal_ruins` (Ruínas do leito abissal, era 6) | check sem erro, registro real, foto revista | pátio de reciclagem e ruínas abissais |
+| 26 | `p19_helios_thermal_plant` (Termelétrica Helios, era 5) | check sem erro, registro real, foto revista | usina térmica Helios |
+| 27 | `p19_sea_passenger_ferry` (Ferry encalhado, era 4); `p19_city_sports_ground` (Praça de Esportes do Vale, era 5) | check sem erro, registro real, foto revista | ferry encalhado e complexo esportivo |
+| 28 | `p19_nexus_archive_library` (Biblioteca e Arquivo da Rotunda, era 5) | check sem erro, registro real, foto revista | arquivo histórico Nexus |
+| 29 | `p19_plan_fusion_hall` (Salão de fusão, era 8) | check sem erro, registro real, foto revista | salão de fusão |
+| 30 | `p19_plan_data_center` (Data center Duas Naves, era 6); `p19_fab_chemical_plant` (Planta química Coluna Leste, era 6); `p19_plan_airfield_module` (Módulo de aeródromo, era 5); `p19_plan_container_quay` (Cais de contêineres, era 6) | check sem erro, registro real, foto revista | data center, planta química, aeródromo e cais modulares |
 
 ## Pendente em jogo
 
-Colocação natural, `/place`, recuperação das máquinas, Lootr, Schematicannon, montagem física dos veículos, pressão e oxigênio. Nada disso foi testado nesta etapa.
+Nada desta frente foi testado no jogo. Ordem sugerida:
+
+1. Boot com as naturais registradas, sem erro de pool, bioma ou loot.
+2. `/place structure` de uma por ambiente: `p19_helios_thermal_plant` (3 peças), `p19_nexus_archive_library` (subsolo), `p19_sea_dome_settlement` e `p19_sea_abyssal_ruins` (interior seco), `p19_sea_passenger_ferry` (praia), `p19_nether_geothermal`, `p19_end_containment`, `p19_space_mars_spaceport` e `p19_space_orbit_ring`.
+3. `/locate` e chunks novos: encaixe no terreno, encosta e árvores altas junto das peças largas (usina, campus, colisor); amarras e estacas de `p19_small_sea_marker` onde o mar é fundo.
+4. Areia e cascalho de `p19_sea_tanker_wreck` e do ferry podem assentar.
+5. Baús pelo Lootr; recuperar e reinstalar máquinas com a ferramenta certa.
+6. Schematicannon: uma casa, uma fábrica, um veículo e `p19_plan_data_center` (canais AE2 pela ponte de células de energia).
+7. `p19_plan_fusion_hall`: trocar o marcador pelo controlador e ver se o reator forma. `p19_fab_chemical_plant`: lado de energia da bomba.
+8. `p19_plan_airfield_module` e `p19_plan_container_quay`: colar duas cópias e ver se as bordas casam.
+9. Veículos: montagem, massa, flutuação, controle e persistência. Hoje são plantas estáticas.
+10. Pressão e oxigênio nas bases espaciais e submarinas.
+
+Propostas à integração: trocar o prédio repetido das seis estações antigas (tabela da 19.1) e decidir se o teto de 64 equipamentos por ficha sobe (o data center tem 70 drives, fora da lista).

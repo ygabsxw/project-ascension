@@ -9,7 +9,10 @@
   "dimension": "minecraft:overworld",
   "biomes": [],
   "equipment": [
-    "computercraft:computer_normal"
+    "computercraft:computer_normal",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -28,7 +31,10 @@
     "handcrafted:kitchen_hood"
   ],
   "recoverable": [
-    "computercraft:computer_normal"
+    "computercraft:computer_normal",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "recovery": "Computadores, telas e bancadas do Create saem com picareta ou chave. Livros das estantes de bloco voltam como livros.",
   "manual": [

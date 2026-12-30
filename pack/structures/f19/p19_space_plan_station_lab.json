@@ -16,7 +16,8 @@
     "advancedperipherals:geo_scanner",
     "computercraft:computer_advanced",
     "computercraft:computer_normal",
-    "computercraft:monitor_normal"
+    "computercraft:monitor_normal",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_aluminum",

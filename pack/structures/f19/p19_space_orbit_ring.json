@@ -19,7 +19,10 @@
     "computercraft:monitor_normal",
     "immersiveengineering:capacitor_mv",
     "mekanism:basic_chemical_tank",
-    "mekanism:electrolytic_separator"
+    "mekanism:electrolytic_separator",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_aluminum",
@@ -46,7 +49,10 @@
     "computercraft:monitor_normal",
     "immersiveengineering:capacitor_mv",
     "mekanism:basic_chemical_tank",
-    "mekanism:electrolytic_separator"
+    "mekanism:electrolytic_separator",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "recovery": "Suporte à vida, computadores, bombas e baterias saem com picareta de ferro, vazios. A estufa perde as plantas se o arco despressurizar.",
   "manual": [

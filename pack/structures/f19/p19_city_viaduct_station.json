@@ -22,7 +22,14 @@
     "regions_unexplored:mountains",
     "regions_unexplored:pine_slopes"
   ],
-  "equipment": [],
+  "equipment": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:white_kitchen_sink"
+  ],
   "decoration": [
     "mcwpaths:andesite_flagstone",
     "mcwdoors:dark_oak_classic_door",
@@ -36,10 +43,16 @@
     "mcwfurnitures:dark_oak_modern_desk",
     "another_furniture:green_sofa",
     "another_furniture:white_lamp",
-    "mcwfurnitures:dark_oak_counter",
-    "refurbished_furniture:computer"
+    "mcwfurnitures:dark_oak_counter"
   ],
-  "recoverable": [],
+  "recoverable": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove",
+    "refurbished_furniture:white_kitchen_sink"
+  ],
   "recovery": "Trilhos à mão; semáforo e bancadas com picareta. A alvenaria é da estrutura.",
   "manual": [],
   "compatibility": "Core · sem alimentação",

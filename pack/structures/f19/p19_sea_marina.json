@@ -22,7 +22,8 @@
     "create:mechanical_pump",
     "create:mechanical_saw",
     "refurbished_furniture:light_fridge",
-    "refurbished_furniture:light_stove"
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:oak_kitchen_sink"
   ],
   "decoration": [
     "jurassicreborn:corrugated_steel_stairs",
@@ -47,7 +48,8 @@
     "create:mechanical_pump",
     "create:mechanical_saw",
     "refurbished_furniture:light_fridge",
-    "refurbished_furniture:light_stove"
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:oak_kitchen_sink"
   ],
   "recovery": "Leve tanques, bombas mecânicas, polia de mangueira, fogão, geladeira e computador do clube.",
   "manual": [

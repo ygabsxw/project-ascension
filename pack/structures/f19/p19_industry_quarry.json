@@ -23,7 +23,8 @@
     "create:hand_crank",
     "create:mechanical_drill",
     "create:mechanical_pump",
-    "create:millstone"
+    "create:millstone",
+    "refurbished_furniture:computer"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -48,7 +49,8 @@
     "create:hand_crank",
     "create:mechanical_drill",
     "create:mechanical_pump",
-    "create:millstone"
+    "create:millstone",
+    "refurbished_furniture:computer"
   ],
   "recovery": "Rodas de britagem, engrenagens, computador e furadeira saem com picareta ou chave do Create. Correias podem ser recolhidas à mão.",
   "manual": [

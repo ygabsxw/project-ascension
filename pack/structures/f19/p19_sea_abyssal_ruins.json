@@ -1,0 +1,90 @@
+{
+  "id": "p19_sea_abyssal_ruins",
+  "title": "Ruínas do leito abissal",
+  "kind": "natural",
+  "category": "Fundo do mar",
+  "function": "sítio arqueológico com câmara seca e acampamento",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:deep_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "hybrid_aquatic:trench",
+    "hybrid_aquatic:cold_trench",
+    "hybrid_aquatic:lukewarm_trench"
+  ],
+  "equipment": [
+    "create:rope_pulley",
+    "create_submarine:iron_pressurizer",
+    "create_submarine:sonar",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "minecraft:cartography_table",
+    "pneumaticcraft:air_compressor",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "immersiveengineering:steel_post",
+    "factory_blocks:grate",
+    "factory_blocks:small_pipes",
+    "mcwdoors:metal_reinforced_door",
+    "upgrade_aquatic:dead_rock_coral",
+    "upgrade_aquatic:dead_rock_coral_wall_fan",
+    "hybrid_aquatic:dead_thorn_coral_fan",
+    "hybrid_aquatic:oak_crate",
+    "upgrade_aquatic:dead_branch_coral",
+    "hybrid_aquatic:dead_lophelia_coral",
+    "hybrid_aquatic:dead_lophelia_coral_fan",
+    "hybrid_aquatic:dead_lophelia_coral_wall_fan"
+  ],
+  "recoverable": [
+    "create:rope_pulley",
+    "create_submarine:iron_pressurizer",
+    "create_submarine:sonar",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "minecraft:cartography_table",
+    "pneumaticcraft:air_compressor",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_stove"
+  ],
+  "recovery": "Leve computadores, compressor, pressurizador, tanques, geladeira e sonar. Não quebre portas nem vidros com o interior seco.",
+  "manual": [
+    "Siga a avenida de lajes sob os arcos. A escada alagada desce até a eclusa de aço.",
+    "Passe uma porta de cada vez: a câmara e o corredor estão secos.",
+    "O módulo branco a oeste é o abrigo da equipe, também seco, com entrada pela porta sul.",
+    "Máquinas e luminárias de obra estão desligadas."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Câmara escavada",
+      3,
+      13,
+      5
+    ],
+    [
+      "Leito e abrigo",
+      14,
+      21,
+      17
+    ]
+  ],
+  "placement": {
+    "mode": "seabed",
+    "ground": 14,
+    "spacing": 56,
+    "depth": 1,
+    "radius": 40
+  }
+}
