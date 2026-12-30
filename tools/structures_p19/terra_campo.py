@@ -4,7 +4,8 @@ import random
 from structures_p19.base import *
 from structures_p12.interiors import Room, bed
 
-BIOMES = ["minecraft:forest", "minecraft:birch_forest", "minecraft:meadow", "regions_unexplored:deciduous_forest", "biomesoplenty:woodland", "bloomingnature:aspen_forest"]
+BIOMES = ["minecraft:forest", "minecraft:birch_forest", "minecraft:meadow",
+          "regions_unexplored:deciduous_forest", "biomesoplenty:woodland", "bloomingnature:aspen_forest"]
 LOOT = {"p19_survey_camp": table((3, [("bread", 4), ("torch", 4), ("string", 2), ("paper", 3), "compass"]),
                                  (1, [("farmersdelight:canvas", 3), ("create:andesite_alloy", 2), "map"]))}
 

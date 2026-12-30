@@ -1,0 +1,67 @@
+{
+  "id": "p19_lab_materials",
+  "title": "Laboratório de ensaio de materiais",
+  "kind": "schematic",
+  "category": "ciência",
+  "function": "Tração, impacto, tratamento térmico, química e microscopia",
+  "organization": "Nexus Technologies",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:depot",
+    "create:mechanical_press",
+    "create:mechanical_saw",
+    "immersiveengineering:connector_lv",
+    "immersiveengineering:furnace_heater",
+    "mekanism:energized_smelter"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:clinker_brick",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_aluminum",
+    "create:weathered_copper_shingles",
+    "immersiveengineering:concrete_tile",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "createdeco:dusk_bricks",
+    "immersiveengineering:steel_fence",
+    "create:exposed_copper_shingle_slab",
+    "refurbished_furniture:dark_ceiling_light",
+    "immersiveengineering:slab_sheetmetal_colored_blue"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto do Immersive Engineering, chapas de aço e cobre, tijolo de clínquer, vidro. A fachada oeste usa oito materiais diferentes. Lista exata na mesa do Schematicannon.",
+    "Orientação: entrada ao sul, em (20,2,24). A torre de queda fica a nordeste e precisa de 29 blocos livres de altura.",
+    "Fluxo: amostra entra pelo portão norte, é cortada e pesada, passa por tração em (13,2,8) ou queda, segue ao forno ao sul e termina na microscopia do andar leste.",
+    "Energia: conectores LV em (10,2,14) e (33,2,26). Os fornos elétricos e a prensa não vêm ligados.",
+    "Partida: ligar um forno por vez. O aquecedor em (24,2,36) funciona só com energia e um forno comum ao lado.",
+    "Limitações: a máquina de tração e a torre de queda são cenário, sem física. Nada de amostra radioativa: não há blindagem."
+  ],
+  "compatibility": "Immersive Engineering + Create + Mekanism · operação pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Ensaios, forno e química",
+      1,
+      6,
+      4
+    ],
+    [
+      "Microscopia, metrologia e controle",
+      6,
+      11,
+      9
+    ],
+    [
+      "Biblioteca técnica",
+      11,
+      16,
+      14
+    ]
+  ]
+}

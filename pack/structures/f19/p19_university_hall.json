@@ -1,0 +1,57 @@
+{
+  "id": "p19_university_hall",
+  "title": "Auditório do campus",
+  "kind": "piece",
+  "category": "educação",
+  "function": "Sala de conferências em leque com saguão sob a plateia",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "actuallyadditions:coffee_machine"
+  ],
+  "decoration": [
+    "another_furniture:red_sofa",
+    "immersiveengineering:sheetmetal_steel",
+    "mcwfurnitures:spruce_wardrobe",
+    "simplylight:illuminant_panel",
+    "createdeco:yellow_industrial_iron_lamp",
+    "mcwlights:classic_street_lamp",
+    "another_furniture:dark_oak_shelf",
+    "refurbished_furniture:oak_crate",
+    "mcwdoors:metal_windowed_door",
+    "refurbished_furniture:dark_oak_chair",
+    "cluttered:cardboard_box_open",
+    "mcwdoors:metal_reinforced_door"
+  ],
+  "recoverable": [
+    "actuallyadditions:coffee_machine"
+  ],
+  "recovery": "Computadores, telas e bancadas do Create saem com picareta ou chave. Livros das estantes de bloco voltam como livros.",
+  "manual": [
+    "O saguão fica sob a plateia. Os corredores laterais levam à frente do palco; o corredor central sobe até a última fila."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Palco, saguão e corredores",
+      4,
+      9,
+      6
+    ],
+    [
+      "Plateia",
+      10,
+      17,
+      13
+    ],
+    [
+      "Cobertura",
+      18,
+      25,
+      20
+    ]
+  ]
+}

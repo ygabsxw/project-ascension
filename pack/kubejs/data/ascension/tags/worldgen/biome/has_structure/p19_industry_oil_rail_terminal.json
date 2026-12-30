@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:desert",
+    "biomesoplenty:dryland",
+    "biomesoplenty:shrubland",
+    "regions_unexplored:steppe",
+    "regions_unexplored:barley_fields"
+  ]
+}

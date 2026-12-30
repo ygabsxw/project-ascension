@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:warm_ocean",
+    "hybrid_aquatic:coral_reef",
+    "hybrid_aquatic:tropical_deep_coral_reef"
+  ]
+}

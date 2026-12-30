@@ -1,0 +1,60 @@
+{
+  "id": "p19_fab_glassworks",
+  "title": "Vidraria do Cone",
+  "kind": "schematic",
+  "category": "indústria",
+  "function": "Areia a vidro soprado, chapas e azulejos",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:basin",
+    "create:mechanical_mixer",
+    "immersiveengineering:connector_lv",
+    "mekanism:energized_smelter"
+  ],
+  "decoration": [
+    "immersiveengineering:clinker_brick",
+    "immersiveengineering:blastbrick",
+    "immersiveengineering:blastbrick_reinforced",
+    "mcwfurnitures:spruce_counter",
+    "cluttered:assorted_glass_jars",
+    "immersiveengineering:conveyor_basic",
+    "mcwdoors:metal_windowed_door",
+    "mcwdoors:spruce_classic_door",
+    "create:shaft",
+    "refurbished_furniture:spruce_crate",
+    "another_furniture:service_bell",
+    "another_furniture:spruce_shelf",
+    "create:cogwheel",
+    "handcrafted:spruce_desk"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: tijolos, tijolo refratário (blastbrick), terracota, vidro, telha de ardósia. Lista exata na mesa do Schematicannon.",
+    "Orientação: silos de areia ao norte, expedição ao sul, loja a leste. O cone precisa de 31 blocos livres de altura.",
+    "Fluxo: silo, misturador em (19,3,5), forno central em anel, bancas de sopro em volta, túnel de recozimento ao sul e bancada de embalagem.",
+    "Forno: oito mekanism:energized_smelter no anel do forno, bocas para fora. O abastecimento e a retirada são manuais.",
+    "Energia: ligar cabo no conector LV em (19,2,9) e distribuir aos fornos por mekanism:basic_universal_cable, que não acompanha a planta.",
+    "Partida: um forno por vez; medir o consumo antes de ligar os oito.",
+    "Limitações: o cone é só tiragem e luz, não aquece nada. Consumo e ruído não medidos."
+  ],
+  "compatibility": "Mekanism + Create + Farmer's Delight opcional · operação pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Forno, sopro e recozimento",
+      1,
+      5,
+      3
+    ],
+    [
+      "Galeria e mostruário",
+      6,
+      10,
+      8
+    ]
+  ]
+}

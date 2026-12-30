@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "aether:skyroot_meadow",
+    "aether:skyroot_grove",
+    "aether:skyroot_woodland",
+    "deep_aether:golden_heights",
+    "deep_aether:aerlavender_fields"
+  ]
+}

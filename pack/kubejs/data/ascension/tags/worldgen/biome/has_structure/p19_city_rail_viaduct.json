@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:windswept_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:stony_peaks",
+    "biomesoplenty:highland",
+    "biomesoplenty:coniferous_forest",
+    "biomesoplenty:seasonal_forest",
+    "bloomingnature:highland_woods",
+    "bloomingnature:larch_forest",
+    "regions_unexplored:mountains",
+    "regions_unexplored:pine_slopes"
+  ]
+}

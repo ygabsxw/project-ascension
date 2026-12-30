@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:p19_genesis_coast_labs",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 64,
+    "separation": 32,
+    "salt": 308931305
+  }
+}

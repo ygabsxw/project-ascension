@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "regions_unexplored:blackwood_taiga",
+    "regions_unexplored:fen",
+    "regions_unexplored:old_growth_bayou",
+    "biomesoplenty:ominous_woods",
+    "biomesoplenty:bog",
+    "biomesoplenty:mystic_grove",
+    "bloomingnature:marshland"
+  ]
+}

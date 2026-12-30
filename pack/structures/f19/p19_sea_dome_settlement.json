@@ -1,0 +1,73 @@
+{
+  "id": "p19_sea_dome_settlement",
+  "title": "Assentamento das cúpulas",
+  "kind": "natural",
+  "category": "cidade submersa",
+  "function": "praça central, respiro e poço de mergulho",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "equipment": [
+    "create_submarine:iron_pressurizer",
+    "create_submarine:sonar",
+    "mekanism:basic_fluid_tank",
+    "pneumaticcraft:air_compressor"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "createdeco:industrial_iron_catwalk_railing",
+    "mcwdoors:metal_reinforced_door",
+    "factory_blocks:rust_plates",
+    "another_furniture:cyan_sofa",
+    "another_furniture:cherry_bench",
+    "factory_blocks:metalbox",
+    "refurbished_furniture:cherry_chair",
+    "refurbished_furniture:cherry_table",
+    "supplementaries:jar",
+    "create:industrial_iron_block",
+    "refurbished_furniture:light_fridge",
+    "computercraft:monitor_normal"
+  ],
+  "recoverable": [
+    "create_submarine:iron_pressurizer",
+    "create_submarine:sonar",
+    "mekanism:basic_fluid_tank",
+    "pneumaticcraft:air_compressor"
+  ],
+  "recovery": "Bombas, tanques e compressores saem com chave do Create; o resto, com picareta de ferro. Antes de tirar vidro, feche a porta estanque da ala.",
+  "manual": [
+    "O interior fica seco enquanto a casca estiver inteira. Entre pelo poço da praça ou pelo poço de carga do mercado, subindo por baixo.",
+    "A praça tem quatro túneis: casas ao norte e ao sul, fazenda a leste e mercado a oeste. Cada um tem duas portas estanques.",
+    "As quatro salas sob a galeria são clínica, escola, café e administração. Duas escadas sobem às hortas da galeria."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Praça e salas",
+      9,
+      14,
+      12
+    ],
+    [
+      "Galeria alta",
+      14,
+      26,
+      17
+    ]
+  ],
+  "placement": {
+    "mode": "seabed",
+    "ground": 4,
+    "spacing": 72,
+    "depth": 3,
+    "radius": 100
+  }
+}

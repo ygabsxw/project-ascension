@@ -1,0 +1,55 @@
+{
+  "id": "p19_genesis_valley_reserve_walk",
+  "title": "Reserva do vale · passarela da mata",
+  "kind": "piece",
+  "category": "Genesis",
+  "function": "passarela elevada, plataforma na árvore e mirante",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "biomesoplenty:rocky_rainforest",
+    "biomesoplenty:rainforest",
+    "biomesoplenty:origin_valley"
+  ],
+  "equipment": [],
+  "decoration": [
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:araucaria_log",
+    "beachparty:thatch",
+    "beachparty:thatch_slab",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:araucaria_leaves",
+    "jurassicreborn:dicksonia",
+    "jurassicreborn:encephalartos",
+    "regions_unexplored:bladed_tall_grass",
+    "jurassicreborn:dicroidium_zuberi",
+    "jurassicreborn:umaltolepis",
+    "jurassicreborn:raphaelia",
+    "jurassicreborn:heliconia"
+  ],
+  "recoverable": [],
+  "recovery": "Leve comedouros, câmeras, computador, tanque e gerador com picareta. Corte a passarela só depois de esvaziar os recintos.",
+  "manual": [
+    "A ponte pênsil desce um bloco no meio. Do anel da árvore sai a escada da plataforma alta."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Passarela",
+      8,
+      14,
+      11
+    ],
+    [
+      "Plataforma alta",
+      14,
+      20,
+      17
+    ]
+  ]
+}

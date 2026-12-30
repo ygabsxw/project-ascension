@@ -1,0 +1,82 @@
+{
+  "id": "p19_terra_weather_station",
+  "title": "Posto meteorológico Vento Norte",
+  "kind": "natural",
+  "category": "ciência",
+  "function": "Medição de vento, neve e radar meteorológico",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_slopes",
+    "biomesoplenty:tundra",
+    "biomesoplenty:snowy_coniferous_forest",
+    "regions_unexplored:frozen_tundra",
+    "regions_unexplored:frozen_pine_taiga",
+    "regions_unexplored:icy_heights"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "simplylight:illuminant_panel",
+    "mcwfurnitures:birch_wardrobe",
+    "mcwfurnitures:spruce_wardrobe",
+    "immersiveengineering:sheetmetal_aluminum",
+    "mcwfurnitures:birch_modern_desk",
+    "mcwdoors:metal_windowed_door",
+    "refurbished_furniture:birch_chair",
+    "another_furniture:orange_sofa",
+    "handcrafted:kitchen_hood",
+    "factory_blocks:exhaust",
+    "mcwfurnitures:birch_bookshelf",
+    "refurbished_furniture:white_kitchen_drawer",
+    "refurbished_furniture:white_kitchen_sink"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Computadores, painéis solares e baterias saem com picareta. O balão rende lã branca.",
+  "manual": [
+    "Os módulos ficam sobre pernas para a neve passar por baixo.",
+    "A escada do módulo central sobe até o radar dentro do domo.",
+    "O balão está preso ao guincho e não voa. As antenas e o cata-vento são só de leitura visual."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Neve e abrigos",
+      4,
+      7,
+      5
+    ],
+    [
+      "Módulos sobre pernas",
+      8,
+      14,
+      9
+    ],
+    [
+      "Domo do radar",
+      17,
+      23,
+      18
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 44,
+    "depth": 1,
+    "radius": 48
+  }
+}

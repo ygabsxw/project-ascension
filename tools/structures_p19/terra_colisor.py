@@ -85,7 +85,8 @@ def desk(f):
 
 
 @natural("p19_helios_collider", title="Colisor Hélios", function="Laboratório de partículas com detector visitável",
-         biomes=["minecraft:savanna_plateau", "minecraft:desert", "minecraft:meadow", "biomesoplenty:dryland", "regions_unexplored:steppe"],
+         biomes=["minecraft:savanna_plateau", "minecraft:desert", "minecraft:meadow", "biomesoplenty:dryland",
+                 "regions_unexplored:steppe"],
          placement=place("land", 25, 80, 3, 112), loot=LOOT,
          pools={"p19_helios_ring": [("p19_helios_ring", 1)], "p19_helios_injector": [("p19_helios_injector", 1)]},
          floors=[("Fundo do poço e anel", 3, 9, 5), ("Rampa do poço", 10, 24, 17), ("Pavilhão", 25, 33, 29)],

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:beach",
+    "regions_unexplored:grassy_beach",
+    "biomesoplenty:dune_beach",
+    "minecraft:mangrove_swamp",
+    "regions_unexplored:rocky_reef"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "p19_genesis_plan_hatchery_dome",
+  "title": "Cúpula aviário e berçário Genesis",
+  "kind": "schematic",
+  "category": "Genesis",
+  "function": "aviário fechado com ninhos, berçário e passarela de copa",
+  "organization": "Genesis Corporation",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "jurassicreborn:feeder",
+    "jurassicreborn:incubator",
+    "jurassicreborn:security_camera"
+  ],
+  "decoration": [
+    "jurassicreborn:clear_glass",
+    "jurassicreborn:reinforced_stone",
+    "jurassicreborn:steel_bars",
+    "jurassicreborn:araucaria_planks",
+    "beachparty:thatch",
+    "jurassicreborn:reinforced_stone_tiles",
+    "beachparty:thatch_slab",
+    "jurassicreborn:corrugated_steel_slab",
+    "jurassicreborn:gypsum_pathway",
+    "jurassicreborn:stripped_araucaria_log",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:serenna_veriformans",
+    "jurassicreborn:rhacophyton",
+    "jurassicreborn:cry_pansy"
+  ],
+  "recoverable": [],
+  "recovery": "Incubadoras, comedouros, câmeras e computador saem com picareta.",
+  "manual": [
+    "Entre só pelo vestíbulo sul. São três portas em linha: nunca abra duas ao mesmo tempo.",
+    "O berçário redondo no centro-leste tem quatro incubadoras e cama aquecida. A lâmpada sobre a cama é só luz.",
+    "Os ninhos altos ficam em três plataformas ligadas pela passarela de copa.",
+    "Reponha comida pelo jurassicreborn:feeder do pátio.",
+    "A casca mistura vidro e barras de aço, sem vãos. Confira se a impressão ficou completa antes de soltar qualquer animal.",
+    "O lago aceita peixe. A cascata é só uma fonte: retire-a se quiser menos ruído.",
+    "O pé-direito livre do jardim é cortado pela árvore e pelas passarelas: pense nisso ao escolher a espécie."
+  ],
+  "compatibility": "Core · impressão e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Jardim e berçário",
+      2,
+      10,
+      5
+    ],
+    [
+      "Passarela de copa",
+      10,
+      16,
+      13
+    ]
+  ]
+}

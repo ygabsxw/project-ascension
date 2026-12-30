@@ -1,0 +1,67 @@
+{
+  "id": "p19_nether_basalt_relay",
+  "title": "Relé da Travessia de Basalto",
+  "kind": "natural",
+  "category": "comunicação",
+  "function": "Refúgio, ponte pênsil e torre de sinais sobre a lava",
+  "organization": "Atlas Corporation",
+  "era": 5,
+  "dimension": "minecraft:the_nether",
+  "biomes": [
+    "minecraft:basalt_deltas",
+    "minecraft:nether_wastes",
+    "minecraft:warped_forest"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "mcwfurnitures:warped_modern_desk",
+    "another_furniture:cyan_sofa",
+    "immersiveengineering:sheetmetal_steel",
+    "refurbished_furniture:warped_chair",
+    "supplementaries:globe"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Computadores, modem e capacitores saem com picareta. A obsidiana exige picareta de diamante.",
+  "manual": [
+    "Altura fixa: piso em Y=48, com o índice 0 em Y=31.",
+    "O refúgio não tem camas: elas explodem no Nether. Há sofás e fogareiro para a pausa.",
+    "Os braços no mastro são um telégrafo óptico parado. A moldura de obsidiana está incompleta."
+  ],
+  "compatibility": "Core · sem alimentação · altura fixa pelo modo fixed do catálogo",
+  "validation": "visual",
+  "floors": [
+    [
+      "Colunas e lava",
+      0,
+      16,
+      9
+    ],
+    [
+      "Refúgio, ponte e pé da torre",
+      17,
+      23,
+      19
+    ],
+    [
+      "Sala de sinais",
+      33,
+      38,
+      35
+    ]
+  ],
+  "placement": {
+    "mode": "fixed",
+    "ground": 31,
+    "spacing": 48,
+    "depth": 1,
+    "radius": 40
+  }
+}

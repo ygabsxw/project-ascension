@@ -1,0 +1,55 @@
+{
+  "id": "p19_home_courtyard",
+  "title": "Casa-pátio de barro",
+  "kind": "schematic",
+  "category": "habitação",
+  "function": "Moradia para família em clima quente, com galeria em volta de um jardim fechado",
+  "organization": "Aether Institute",
+  "era": 2,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [],
+  "decoration": [
+    "refurbished_furniture:spruce_chair",
+    "another_furniture:white_lamp",
+    "handcrafted:spruce_nightstand",
+    "mcwfurnitures:spruce_modern_desk",
+    "mcwfurnitures:spruce_wardrobe",
+    "refurbished_furniture:computer",
+    "mcwfurnitures:spruce_bookshelf",
+    "refurbished_furniture:spruce_table",
+    "another_furniture:brown_sofa",
+    "another_furniture:orange_sofa",
+    "another_furniture:red_sofa",
+    "beautify:spruce_picture_frame",
+    "cluttered:card_index",
+    "mcwfurnitures:spruce_coffee_table"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Esvaziar baús, geladeira e armários antes de desmontar.",
+  "manual": [
+    "Insumos principais: tijolo de barro, arenito liso, terracota, laje de tijolo, abeto. Tudo vanilla, fora a mobília. Lista exata na mesa do Schematicannon.",
+    "Implantação: terreno plano de 35 × 33. A porta fica ao norte. As janelas de fora são pequenas e altas; a luz entra pelo pátio.",
+    "Circulação: vestíbulo, galeria em volta do pátio e uma porta para cada cômodo. A escada da oficina, no canto sudeste, sobe ao mirante e ao terraço.",
+    "Água: a fonte usa oito blocos-fonte. Encher depois de fechar a bacia azul.",
+    "Jardim: duas laranjeiras de folha de azaleia e canteiros de flor. Dá para trocar as flores por plantio próprio.",
+    "Defesa: fechadas a porta norte e a do terraço, só o pátio fica aberto para o céu. Pôr vidro ou rede se houver monstros que escalam.",
+    "Limitações: tijolo de barro resiste menos a explosão que pedra. A mobília da cozinha é decorativa."
+  ],
+  "compatibility": "Core · moradia sem energia obrigatória · montagem no servidor pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Quartos, sala e pátio",
+      1,
+      5,
+      4
+    ],
+    [
+      "Terraço e mirante",
+      6,
+      10,
+      9
+    ]
+  ]
+}

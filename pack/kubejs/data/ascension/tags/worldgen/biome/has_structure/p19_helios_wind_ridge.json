@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:meadow",
+    "minecraft:savanna_plateau",
+    "biomesoplenty:highland",
+    "biomesoplenty:moor",
+    "regions_unexplored:highland_fields",
+    "regions_unexplored:rocky_meadow"
+  ]
+}

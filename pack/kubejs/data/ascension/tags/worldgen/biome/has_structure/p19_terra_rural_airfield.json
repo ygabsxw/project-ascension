@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:savanna",
+    "biomesoplenty:pasture",
+    "biomesoplenty:grassland",
+    "biomesoplenty:shrubland",
+    "regions_unexplored:prairie",
+    "regions_unexplored:barley_fields"
+  ]
+}

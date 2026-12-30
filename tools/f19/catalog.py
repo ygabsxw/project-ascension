@@ -70,8 +70,11 @@ def registration(m):
     spec = dict(type='minecraft:jigsaw',biomes='#ascension:has_structure/'+slug,
                 step='underground_decoration' if fixed else 'surface_structures',spawn_overrides={},start_pool=name,size=d,
                 start_height={'absolute':g if orbit or fixed else -g-1},
-                terrain_adaptation='none' if orbit or fixed else 'beard_thin',
+                # Com subsolo ou palafita, o aterro partiria da base da caixa e abriria um fosso em volta.
+                terrain_adaptation='none' if orbit or fixed or g>=10 else 'beard_thin',
                 max_distance_from_center=r,use_expansion_hack=False)
+    if mode in ('coast','seabed'):
+        spec['liquid_settings']='ignore_waterlogging'  # senão escadas e lajes do interior nascem alagadas
     if not (orbit or fixed):
         spec['project_start_to_heightmap']='OCEAN_FLOOR_WG' if mode=='seabed' else 'WORLD_SURFACE_WG'
     placement = dict(type='minecraft:random_spread',spacing=s,separation=s//2,

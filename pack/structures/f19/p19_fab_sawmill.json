@@ -1,0 +1,61 @@
+{
+  "id": "p19_fab_sawmill",
+  "title": "Serraria de três lâminas",
+  "kind": "schematic",
+  "category": "indústria",
+  "function": "Toras a pranchas secas e aplainadas",
+  "organization": "Ascension Industries",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:encased_fan",
+    "create:item_vault",
+    "create:mechanical_saw",
+    "createaddition:electric_motor",
+    "immersiveengineering:connector_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:conveyor_basic",
+    "mcwfurnitures:spruce_wardrobe",
+    "create:shaft",
+    "mcwdoors:spruce_barn_door",
+    "createdeco:yellow_industrial_iron_lamp",
+    "cluttered:book_open",
+    "mcwdoors:spruce_classic_door",
+    "mcwfurnitures:spruce_bookshelf",
+    "mcwfurnitures:spruce_modern_desk",
+    "refurbished_furniture:computer",
+    "refurbished_furniture:spruce_chair",
+    "cluttered:card_index"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: tábuas e toras descascadas de abeto, lajes de ardósia, pedra lavrada, chapa de aço, esteiras. Lista exata na mesa do Schematicannon.",
+    "Orientação: toras entram pelo norte, tábuas saem pelo leste. Deixar 6 blocos livres ao norte para o caminhão.",
+    "Fluxo: esteiras de (16, 22 e 28, y=2) levam a tora à serra em z=12; a esteira de z=17 junta as tábuas e corre para o cofre de itens em (37,2,17).",
+    "Energia: createaddition:electric_motor em (12,2,12), eixo contínuo até a última serra. Ligar o fio no conector LV em (11,2,12) e regular a rotação no motor.",
+    "Partida: conferir o eixo, girar o motor em baixa rotação, passar uma tora por vez em cada lâmina.",
+    "Exaustão: o silo de serragem é estrutura. Filtro e coleta automática ficam a critério do jogador.",
+    "Limitações: transferência entre esteira e serra ainda não testada no jogo."
+  ],
+  "compatibility": "Create + Immersive Engineering + Create Crafts & Additions · operação pendente",
+  "validation": "visual",
+  "floors": [
+    [
+      "Desdobro e secagem",
+      1,
+      5,
+      3
+    ],
+    [
+      "Escritório alto",
+      6,
+      10,
+      8
+    ]
+  ]
+}

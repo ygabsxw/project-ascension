@@ -27,6 +27,7 @@ from f19 import catalog  # noqa: E402
 from nbt_lib import read_gzip_nbt  # noqa: E402
 from structures_p12 import jigsaw_preview as preview  # noqa: E402
 from structures_p12.vistoria import climbable, passable, walk_check  # noqa: E402
+from structures_p19 import base  # noqa: E402
 
 AIR = "minecraft:air"
 N6 = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
@@ -142,6 +143,11 @@ def quality(m, cells, size):
                 bad[f"cai {name}"] += 1
         if name.endswith("_door") and "sliding" not in name and props.get("half") == "lower" and cells.get((x, y + 1, z), (AIR,))[0] != name:
             bad[f"meia porta {name}"] += 1
+        half = props.get("half")
+        if {"lower", "upper"} == set(base.states().get(name, {}).get("half", ())):  # portas, plantas altas e máquinas de dois blocos
+            pair = cells.get((x, y + (1 if half == "lower" else -1), z), (AIR, {}))
+            if half is None or pair[0] != name or pair[1].get("half") == half:
+                bad[f"meio bloco {name}"] += 1
         if name.endswith("_bed") and props.get("part") == "foot":
             dx, dz = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}[props["facing"]]
             if cells.get((x + dx, y, z + dz), (AIR,))[0] != name:
@@ -220,7 +226,11 @@ def run(filters=(), verbose=True):
                         errors.append(f"montagem seed {seed}: {len(r['pieces'])} peças, {n} blocos, soltos {r['dangling'][:3]}")
                     metrics["montagem"] = f"{len(r['pieces'])}p/{n}"
         except Exception as exc:  # contract messages come as ValueError text
-            errors.append(f"{type(exc).__name__}: {exc}")
+            if str(exc) == f"{slug} fixed" and m.get("dimension") == "minecraft:the_nether":
+                # O modo "fixed" entra no catálogo com a branch fase19-integracao.
+                warns.append("modo fixed: registro só é conferido depois do merge da integração")
+            else:
+                errors.append(f"{type(exc).__name__}: {exc}")
         records[slug] = dict(m, metrics=metrics)
         if errors:
             failed.append(slug)

@@ -53,7 +53,7 @@
     "Caldeira, motores a vapor e geradores térmicos estão vazios e desligados. Água, lava e transmissão são ligadas pelo jogador.",
     "Leve proteção contra fogo: a grade do convés deixa ver a lava."
   ],
-  "compatibility": "Core · sem alimentação · altura fixa",
+  "compatibility": "Core · sem alimentação · altura fixa pelo modo fixed do catálogo",
   "validation": "visual",
   "floors": [
     [

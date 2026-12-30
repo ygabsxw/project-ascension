@@ -1,0 +1,54 @@
+{
+  "id": "p19_vehicle_sleeper_car",
+  "title": "Carro-leito",
+  "kind": "schematic",
+  "category": "ferrovia",
+  "function": "Viagem noturna com quatro cabines de duas camas, lavatório e corredor lateral",
+  "organization": "",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "minecraft:cauldron",
+    "minecraft:smoker"
+  ],
+  "decoration": [
+    "regions_unexplored:gray_painted_planks",
+    "regions_unexplored:blue_painted_planks",
+    "regions_unexplored:gray_painted_slab",
+    "create:railway_casing",
+    "regions_unexplored:black_painted_planks",
+    "regions_unexplored:light_blue_painted_planks",
+    "create:track",
+    "create:industrial_iron_block",
+    "bellsandwhistles:brass_bogie_steps",
+    "railways:buffer",
+    "create:rose_quartz_lamp",
+    "railways:headstock"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
+  "manual": [
+    "Orientação · Frente ao norte (-Z), piloto olhando para o norte. Tamanho 7×11×28. Coordenadas x,y,z a partir do canto noroeste inferior da planta.",
+    "Montagem · 1) Imprimir com a via reta já no lugar ou apoiar a planta sobre ela, eixo com eixo. 2) Pôr a Train Station e abrir o modo de montagem. 3) Retirar cada concreto amarelo e criar ali um small_bogey em cada marcador, usando o casing na via. 4) Colar só o carro com Super Glue, da linha y=2 para cima, sem colar trilho. 5) Montar pela estação. Usar a cama só com o trem parado e desmontado, pois blocos de contraption não aceitam dormir.",
+    "Massa/equilíbrio · Estimativa vazia de 488 unidades de massa pelas classes do Sable, com centro perto de x 3.6, y 5.0, z 14.0, sem os marcadores e as peças manuais. Trem do Create não usa a física do Sable. A massa serve só para comparar modelos. Cabines a leste e corredor a oeste. Isso não muda o andar do trem.",
+    "Propulsão · Rebocado por locomotiva do Create.",
+    "Controle · Rebocado. O carro obedece aos comandos da locomotiva.",
+    "Combustível/energia · Não usa energia. Iluminação decorativa.",
+    "Segurança · Gabarito de 5 blocos de largura e topo até y=9. Conferir túneis, plataformas e curvas antes da linha. Engate em y=2, no eixo, igual em todos os modelos p19 de trilho. ",
+    "Desmontagem · Parar alinhado na Train Station de montagem, esvaziar a carga e desmontar pela estação. Os truques voltam como blocos comuns.",
+    "Pendências · Bogeys, engates, portas em movimento e percurso ainda não foram testados no jogo. Conferir no Ponder a distância máxima entre truques.",
+    "Peça manual · 3,1,5 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI",
+    "Peça manual · 3,1,22 · create:small_bogey · 1 · eixo norte-sul, na via · centro do truque · custo a conferir no JEI"
+  ],
+  "compatibility": "Core · planta estática · montagem, física e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabines e corredor",
+      3,
+      7,
+      5
+    ]
+  ]
+}

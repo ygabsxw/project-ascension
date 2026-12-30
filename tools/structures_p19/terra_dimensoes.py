@@ -13,18 +13,18 @@ GEO_LOOT = {"p19_nether_geothermal": table((3, [("iron_ingot", 3), ("coal", 3), 
 
 
 # Y absoluto pretendido: piso do convés (índice 13) em Y=44. O índice 0 cai em Y=31, a última camada do mar de lava,
-# e as estacas entram na lava. Registro: start_height {"absolute": 31}, sem project_start_to_heightmap,
+# e as estacas entram na lava. Registro proposto: start_height {"absolute": 31}, sem project_start_to_heightmap,
 # terrain_adaptation "none", step "underground_decoration", spacing 48. O volume de ar próprio abre a caverna.
 @natural("p19_nether_geothermal", title="Posto geotérmico Fornalha Baixa", category="energia", function="Captação de calor da lava e geração a vapor",
        era=4, organization="Helios Energy", dimension="minecraft:the_nether",
        biomes=["minecraft:nether_wastes", "minecraft:basalt_deltas", "minecraft:crimson_forest", "minecraft:warped_forest"],
-       placement=place("fixed", 31, 48, 1, 40), loot=GEO_LOOT, validation="visual",
+       placement=place("fixed", 31, 48, 1, 40), pool=[("p19_nether_geothermal", 1)], loot=GEO_LOOT, validation="visual",
        floors=[("Estacas e subida de lava", 0, 12, 8), ("Convés e casa de máquinas", 13, 19, 17), ("Controle elevado", 20, 27, 23)],
        manual=["Altura fixa: piso em Y=44, com o índice 0 da peça em Y=31, sobre o mar de lava.",
                "Caldeira, motores a vapor e geradores térmicos estão vazios e desligados. Água, lava e transmissão são ligadas pelo jogador.",
                "Leve proteção contra fogo: a grade do convés deixa ver a lava."],
        recovery="Motores a vapor, alternador, geradores térmicos e bombas saem com picareta ou chave do Create, sempre vazios.",
-       compatibility="Core · sem alimentação · altura fixa")
+       compatibility="Core · sem alimentação · altura fixa pelo modo fixed do catálogo")
 def geothermal():
     rng = random.Random(1940)
     c = canvas(51, 38, 45)
@@ -247,7 +247,8 @@ END_LOOT = {
          placement=place("land", 11, 84, 1, 52), loot=END_LOOT, validation="visual",
          floors=[("Claustro e praça", 11, 17, 14), ("Interior da esfera", 15, 27, 19)],
          manual=["A esfera está aberta e vazia. As correntes são só estrutura.",
-                 "Mesa, pedestais e braseiro voltam a funcionar com fonte trazida pelo jogador; os computadores ligam isolados."],
+                 "Mesa, pedestais e braseiro voltam a funcionar com fonte trazida pelo jogador; os computadores ligam isolados.",
+                 "Os alojamentos têm esteiras: cama explode no End."],
          recovery="Pedestais, braseiro ritual, mesa do escriba e computadores saem com picareta.", compatibility="Core · sem alimentação · com Directorate")
 def end_containment():
     rng = random.Random(1950)
@@ -420,12 +421,13 @@ def end_containment():
         k.put(c, x + 1, g + 1, z, k.stair("minecraft:dark_oak_stairs", "east"))
     x, z = at(22, 20)
     chest(c, x, g + 1, z, "p19_end_containment_log", "west")
-    # Sleeping cells at both ends of the horseshoe, beds made.
+    # Sleeping cells at both ends of the horseshoe, mats laid out.
     for deg, col in ((140, "cyan"), (42, "gray")):
         x, z = at(deg, 19.4)
-        r = Room(c, x - 3, z - 3, x + 3, z + 3, g + 1, 4, rng=rng)
-        from structures_p12.interiors import bed
-        bed(r, x, z, "west" if deg == 140 else "east", col)
+        head = -1 if deg == 140 else 1
+        for px, tone in ((x, col), (x + head, "white")):  # esteiras: cama explode no End
+            if k.is_air(c, px, g + 1, z):
+                k.put(c, px, g + 1, z, f"minecraft:{tone}_carpet")
         x, z = at(deg + (6 if deg == 140 else -6), 17)
         k.put(c, x, g + 1, z, S("minecraft:barrel", facing="up", open=False))
     for deg in range(135, 410, 18):
