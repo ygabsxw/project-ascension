@@ -1,0 +1,85 @@
+{
+  "id": "p19_terra_alpine_village",
+  "title": "Vila alpina",
+  "kind": "natural",
+  "category": "vila",
+  "function": "Pousada, resgate de montanha e estação de teleférico",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:snowy_slopes",
+    "minecraft:grove",
+    "minecraft:snowy_taiga",
+    "minecraft:snowy_plains",
+    "biomesoplenty:snowy_coniferous_forest",
+    "biomesoplenty:snowy_fir_clearing",
+    "biomesoplenty:snowy_maple_woods"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:speaker",
+    "create:gearbox"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:concrete_brick_cracked",
+    "mcwfurnitures:spruce_wardrobe",
+    "handcrafted:spruce_nightstand",
+    "another_furniture:white_lamp",
+    "create:industrial_iron_block",
+    "refurbished_furniture:spruce_chair",
+    "handcrafted:spruce_fancy_bed",
+    "mcwfurnitures:spruce_modern_desk",
+    "mcwfurnitures:spruce_drawer",
+    "beautify:spruce_picture_frame",
+    "mcwdoors:metal_windowed_door",
+    "mcwfurnitures:spruce_bookshelf"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:speaker",
+    "create:gearbox"
+  ],
+  "recovery": "Computadores, caixa de falante e engrenagem saem com picareta. Cabine, cabos e torres são de material comum.",
+  "manual": [
+    "O teleférico é cenário: roda, cabos e cabine não se movem. A caixa de engrenagens é real e está sem rotação.",
+    "No posto de resgate, a escada leva ao mezanino com duas camas."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Praça, salão e resgate",
+      6,
+      10,
+      7
+    ],
+    [
+      "Patamar alto e primeiro andar",
+      11,
+      15,
+      12
+    ],
+    [
+      "Quartos e roda motriz",
+      16,
+      20,
+      17
+    ],
+    [
+      "Sótão",
+      21,
+      28,
+      22
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 6,
+    "spacing": 64,
+    "depth": 1,
+    "radius": 64
+  }
+}

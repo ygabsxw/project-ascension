@@ -1,0 +1,62 @@
+{
+  "id": "p19_genesis_plan_marine_lagoon",
+  "title": "Laguna marinha Genesis",
+  "kind": "schematic",
+  "category": "Genesis",
+  "function": "tanque de espécie aquática com galeria submersa e arquibancada",
+  "organization": "Genesis Corporation",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "immersiveengineering:capacitor_lv",
+    "jurassicreborn:feeder",
+    "jurassicreborn:white_security_camera",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "refurbished_furniture:light_freezer"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:reinforced_stone_tiles",
+    "beachparty:thatch_slab",
+    "jurassicreborn:reinforced_stone",
+    "jurassicreborn:corrugated_steel_slab",
+    "jurassicreborn:corrugated_steel",
+    "jurassicreborn:araucaria_stairs",
+    "jurassicreborn:clear_glass_pane",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:steel_bars",
+    "factory_blocks:grate"
+  ],
+  "recoverable": [],
+  "recovery": "Bomba, tanques, comedouro, câmeras e capacitor saem com picareta, vazios.",
+  "manual": [
+    "O tanque é aberto em cima. Confira todos os vidros da galeria antes de encher.",
+    "O modelo já traz a água. Se a impressora não puser os fluidos, encha pela borda com balde.",
+    "A galeria sul fica no nível do jardim e olha para dentro do tanque por janelas em arco.",
+    "O tanque menor a leste isola o animal. A grade entre os dois é fixa: retire as barras para passar o animal.",
+    "O pórtico com a caixa de isca é cenário. Use o jurassicreborn:feeder da plataforma norte.",
+    "A casa de filtros tem bomba, tanques e capacitor soltos, sem tubo nem cabo: a ligação é sua.",
+    "Suba à borda pela escada oeste da arquibancada ou pela escada de mão do tanque menor."
+  ],
+  "compatibility": "Core · impressão e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Galeria submersa",
+      2,
+      7,
+      5
+    ],
+    [
+      "Borda e arquibancada",
+      10,
+      17,
+      13
+    ]
+  ]
+}

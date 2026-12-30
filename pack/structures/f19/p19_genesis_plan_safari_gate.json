@@ -1,0 +1,65 @@
+{
+  "id": "p19_genesis_plan_safari_gate",
+  "title": "Portão de safári com eclusa Genesis",
+  "kind": "schematic",
+  "category": "Genesis",
+  "function": "acesso controlado de veículos e garagem",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "create:redstone_link",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:charging_station",
+    "immersiveengineering:connector_lv",
+    "immersiveengineering:floodlight",
+    "jurassicreborn:security_camera",
+    "mekanism:basic_fluid_tank"
+  ],
+  "decoration": [
+    "jurassicreborn:reinforced_bricks",
+    "beachparty:thatch_stairs",
+    "jurassicreborn:gypsum_tiles",
+    "jurassicreborn:corrugated_steel_slab",
+    "jurassicreborn:corrugated_steel",
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:reinforced_stone_tiles",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:reinforced_stone",
+    "immersiveengineering:concrete",
+    "jurassicreborn:araucaria_log",
+    "jurassicreborn:clear_glass_pane",
+    "jurassicreborn:reinforced_stone_slab",
+    "jurassicreborn:corrugated_steel_fence_gate"
+  ],
+  "recoverable": [],
+  "recovery": "Todos os equipamentos podem ser retirados com a mão ou picareta. Câmeras e capacitor guardam a configuração vazia.",
+  "manual": [
+    "Atravesse a cerca do parque com o muro lateral. A pista tem 7 blocos livres e passa de norte a sul.",
+    "Nunca abra os dois portais juntos. Entre pelo externo, feche, confira o pátio e só então abra o interno.",
+    "As folhas são portões de aço corrugado empilhados. Abra com a mão, um a um, ou ligue você mesmo um sinal de redstone a cada folha.",
+    "Para usar o portão grande do Jurassic Reborn, retire as folhas, siga a lã magenta no centro da soleira e coloque jurassicreborn:park_gate_1 olhando para o norte.",
+    "Suba pela guarita oeste até a sala de controle. Os dois links de redstone do console estão sem frequência: monte os receptores nos portais se quiser comando à distância.",
+    "A garagem leste tem fosso, carregador, tanque e bancada. O capacitor da parede está vazio e sem cabo: ligue-o você mesmo a uma rede LV.",
+    "Troque a lã amarela pelas saídas da cerca elétrica do recinto ao lado."
+  ],
+  "compatibility": "Core · impressão e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio e garagem",
+      2,
+      7,
+      5
+    ],
+    [
+      "Sala de controle",
+      9,
+      14,
+      12
+    ]
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "p19_terra_rural_airfield",
+  "title": "Aeródromo rural",
+  "kind": "natural",
+  "category": "aviação",
+  "function": "Pista curta com torre, hangar, oficina e sede",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:savanna",
+    "biomesoplenty:pasture",
+    "biomesoplenty:grassland",
+    "biomesoplenty:shrubland",
+    "regions_unexplored:prairie",
+    "regions_unexplored:barley_fields"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:speaker",
+    "create:deployer",
+    "create:mechanical_press",
+    "create:mechanical_pump",
+    "create:mechanical_saw",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:concrete_brick_cracked",
+    "immersiveengineering:slab_concrete",
+    "createdeco:yellow_industrial_iron_lamp",
+    "factory_blocks:rust",
+    "factory_blocks:rust_plates",
+    "regions_unexplored:blue_lupine",
+    "regions_unexplored:daisy",
+    "create:andesite_casing",
+    "refurbished_furniture:spruce_chair",
+    "mcwfurnitures:spruce_modern_desk"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:speaker",
+    "create:deployer",
+    "create:mechanical_press",
+    "create:mechanical_pump",
+    "create:mechanical_saw",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Máquinas da oficina, computadores e bomba saem com picareta ou chave do Create. Os aviões são de concreto e laje.",
+  "manual": [
+    "A pista tem 79 blocos, de borda a borda. Aplaine o terreno além das cabeceiras antes de pousar algo maior.",
+    "Os dois aviões são cenário e não voam. Hélices, prensa e serra da oficina são itens reais em bancada.",
+    "A biruta aponta para leste. As luzes de pista estão desligadas."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pista, hangar e sede",
+      4,
+      9,
+      6
+    ],
+    [
+      "Meia altura da torre",
+      10,
+      19,
+      13
+    ],
+    [
+      "Cabine de controle",
+      20,
+      27,
+      21
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 64,
+    "depth": 1,
+    "radius": 64
+  }
+}

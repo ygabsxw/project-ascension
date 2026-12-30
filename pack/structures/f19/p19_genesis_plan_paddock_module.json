@@ -1,0 +1,54 @@
+{
+  "id": "p19_genesis_plan_paddock_module",
+  "title": "Módulo de cerca de recinto Genesis",
+  "kind": "schematic",
+  "category": "Genesis",
+  "function": "trecho repetível de 16 blocos com cerca elétrica e galeria",
+  "organization": "Genesis Corporation",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:redstone_link",
+    "immersiveengineering:capacitor_lv",
+    "jurassicreborn:feeder",
+    "jurassicreborn:security_camera"
+  ],
+  "decoration": [
+    "jurassicreborn:corrugated_steel_slab",
+    "immersiveengineering:concrete",
+    "jurassicreborn:reinforced_bricks",
+    "jurassicreborn:reinforced_stone",
+    "jurassicreborn:araucaria_planks",
+    "jurassicreborn:high_security_fence_wire",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:araucaria_log",
+    "jurassicreborn:high_security_fence_pole",
+    "jurassicreborn:reinforced_stone_tiles",
+    "jurassicreborn:steel_bars",
+    "jurassicreborn:high_security_fence_base",
+    "regions_unexplored:palm_leaves",
+    "factory_blocks:small_pipes"
+  ],
+  "recoverable": [],
+  "recovery": "Cerca, comedouro e câmera saem com picareta. Desligue a alavanca antes de desmontar.",
+  "manual": [
+    "O módulo tem 16 blocos de frente e emenda leste com oeste sem sobra. Alinhe pela borda de um chunk.",
+    "Imprima lado a lado para fechar o recinto. Nos cantos, gire o módulo 90 graus e una as bases da cerca.",
+    "A cerca usa base, polo e fio high_security_fence do Jurassic Reborn. O fio só liga a polo do mesmo tipo na mesma altura.",
+    "A cerca sai da impressão desligada. A base precisa de sinal de redstone: leve o sinal da alavanca da galeria até uma base sob um polo.",
+    "Confira se os polos acenderam antes de soltar qualquer animal.",
+    "Entre no recinto só pela eclusa de duas portas. Feche a primeira antes de abrir a segunda.",
+    "A cerca tem cinco fios de altura sobre o muro. Para subir mais, empilhe polos e fios do mesmo tipo."
+  ],
+  "compatibility": "Core · impressão e operação pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Galeria e fosso",
+      4,
+      9,
+      7
+    ]
+  ]
+}
