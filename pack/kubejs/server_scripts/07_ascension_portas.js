@@ -4,21 +4,20 @@
 //
 // - Proteção: o FTB Chunks cancela o clique antes (prioridade HIGH) e um clique cancelado não chega aqui.
 // - Bloco na mão, ou agachado com qualquer item: segue o jogo normal e coloca o bloco.
-// - O cliente não sabe que a porta abriu e ainda manda o uso do item e a outra mão. Esse resto do mesmo clique é barrado.
+// - O cliente não sabe que a porta abriu e ainda manda, do mesmo clique, o uso do item e a outra mão. Cada resto é barrado uma vez.
 
 const PORTA_BLOCK_ITEM = Java.loadClass("net.minecraft.world.item.BlockItem");
-const portaUltimoClique = {};
+const portaCliques = {}; // jogador -> { tick, restos: mão -> ainda falta chegar o uso do item }
 
-function portaAcabouDeAbrir(player) {
-  const antes = portaUltimoClique[player.getStringUUID()];
-  const passou = antes === undefined ? 99 : player.server.tickCount - antes;
-  return passou >= 0 && passou <= 2;
+function portaCliqueRecente(player) {
+  const clique = portaCliques[player.getStringUuid()];
+  return clique && player.server.getTickCount() - clique.tick <= 2 ? clique : null;
 }
 
 function portaClique(event) {
   const player = event.player;
   if (event.hand.name() != "MAIN_HAND") {
-    if (portaAcabouDeAbrir(player)) {
+    if (portaCliqueRecente(player)) {
       player.containerMenu.sendAllDataToRemote();
       event.cancel();
     }
@@ -31,7 +30,10 @@ function portaClique(event) {
   const estado = event.block.blockState;
   // Sem autor, o som também chega a quem clicou. A outra metade acompanha pela atualização de forma do próprio jogo.
   estado.getBlock().setOpen(null, event.level, estado, event.block.pos, event.block.properties.open != "true");
-  portaUltimoClique[player.getStringUUID()] = player.server.tickCount;
+  portaCliques[player.getStringUuid()] = {
+    tick: player.server.getTickCount(),
+    restos: { MAIN_HAND: !item.isEmpty(), OFF_HAND: !player.getOffhandItem().isEmpty() },
+  };
   player.swing(event.hand, true);
   if (!item.isEmpty()) player.containerMenu.sendAllDataToRemote();
   event.cancel();
@@ -40,8 +42,14 @@ function portaClique(event) {
 JsonIO.read("kubejs/config/ascension_portas.json").abrem_na_mao.forEach((id) => BlockEvents.rightClicked(id, portaClique));
 
 ItemEvents.rightClicked((event) => {
-  if (portaAcabouDeAbrir(event.player)) {
-    event.player.containerMenu.sendAllDataToRemote();
-    event.cancel();
-  }
+  const clique = portaCliqueRecente(event.player);
+  const mao = event.hand.name();
+  if (!clique || !clique.restos[mao]) return;
+  clique.restos[mao] = false;
+  event.player.containerMenu.sendAllDataToRemote();
+  event.cancel();
+});
+
+PlayerEvents.loggedOut((event) => {
+  delete portaCliques[event.player.getStringUuid()];
 });

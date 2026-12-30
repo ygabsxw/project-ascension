@@ -131,7 +131,7 @@ public class Portas {
    }
    BlockHitResult mira(BlockPos p, Direction face) { return new BlockHitResult(Vec3.atCenterOf(p).add(face.getStepX() * .4, 0, face.getStepZ() * .4), face, p, false); }
    void bloco(String n, InteractionHand m, BlockPos p, Direction face) { j(n).connection.handleUseItemOn(new ServerboundUseItemOnPacket(m, mira(p, face), ++seq)); }
-   void item(String n, InteractionHand m) { j(n).connection.handleUseItem(new ServerboundUseItemPacket(m, ++seq, 0, 0)); }
+   void item(String n, InteractionHand m) { j(n).connection.handleUseItem(new ServerboundUseItemPacket(m, ++seq, 0, 60)); }
    void maos(String n, ItemStack a, ItemStack b) { j(n).setItemInHand(InteractionHand.MAIN_HAND, a); j(n).setItemInHand(InteractionHand.OFF_HAND, b); }
    void vazias(String n) { maos(n, ItemStack.EMPTY, ItemStack.EMPTY); j(n).setShiftKeyDown(false); }
    /** O cliente acha que a porta de ferro não reage: manda a mão principal, o uso do item, a outra mão e o uso dela. */
@@ -171,12 +171,12 @@ public class Portas {
    // ------------------------------------------------------------ roteiro
    int comeca(MinecraftServer s, boolean tudo) {
       server = s; mundo = s.overworld(); fila.clear(); total = falhas = 0; espera = 1; desde = 0;
-      lab = new BlockPos(-3000 >> 4 << 4, 220, -3000 >> 4 << 4).offset(8, 0, 8); longe = lab.offset(160, 0, 0);
+      lab = new BlockPos(5608, 220, 2008); longe = lab.offset(64, 0, 0);
       try {
          ids = new ArrayList<>(); com.google.gson.JsonParser.parseString(Files.readString(Path.of("kubejs/config/ascension_portas.json"))).getAsJsonObject().getAsJsonArray("abrem_na_mao").forEach(x -> ids.add(x.getAsString()));
          if (tudo) { tipos(); construcoes(); }
       } catch (Exception e) { throw new RuntimeException(e); }
-      for (BlockPos q : List.of(lab, longe)) for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) mundo.setChunkForced((q.getX() >> 4) + a, (q.getZ() >> 4) + b, true);
+      // o roteiro carrega as duas áreas antes, em lotes: gerar chunk novo aqui dentro passa de 60 s e derruba o servidor
       if (tudo) laboratorio(); else recarga();
       return 1;
    }
@@ -230,7 +230,8 @@ public class Portas {
 
    void laboratorio() {
       final Direction N = Direction.NORTH; final InteractionHand P = InteractionHand.MAIN_HAND;
-      passo(40, "plataformas", () -> { plataforma(lab); plataforma(longe); for (int i = 0; i < ids.size(); i++) poe(mundo, vaga(lab, i), ids.get(i), N, DoorHingeSide.LEFT); });
+      // quem volta ao servidor fica na posição salva e pode ocupar o lugar do bloco
+      passo(40, "plataformas", () -> { for (String n : List.of("Port-A1", "Port-A2", "Port-B2")) perto(n, mundo, longe.above(), N); plataforma(lab); plataforma(longe); for (int i = 0; i < ids.size(); i++) poe(mundo, vaga(lab, i), ids.get(i), N, DoorHingeSide.LEFT); });
 
       // redstone, sozinha e misturada com o clique
       for (int i = 0; i < ids.size(); i++) {
@@ -243,6 +244,11 @@ public class Portas {
             mundo.setBlockAndUpdate(r, Blocks.REDSTONE_BLOCK.defaultBlockState()); mundo.setBlockAndUpdate(r, Blocks.AIR.defaultBlockState()); String e = como(mundo, p);
             vale(List.of(a, b, c, d, e).equals(List.of("fechada", "aberta", "fechada", "aberta", "fechada")), "redstone: " + id, "início " + a + ", com sinal " + b + ", sem sinal " + c + ", clique " + d + ", sinal e corte " + e); });
       }
+
+      passo("sinal constante", () -> { BlockPos p = vaga(lab, 4), r = p.offset(0, 0, 1); vazias("Port-B1"); perto("Port-B1", mundo, p, N); poe(mundo, p, ids.get(4), N, DoorHingeSide.LEFT);
+         mundo.setBlockAndUpdate(r, Blocks.REDSTONE_BLOCK.defaultBlockState()); String a = como(mundo, p); bloco("Port-B1", P, p, N); String b = como(mundo, p);
+         mundo.setBlockAndUpdate(r, Blocks.AIR.defaultBlockState()); String c = como(mundo, p); mundo.setBlockAndUpdate(r, Blocks.REDSTONE_BLOCK.defaultBlockState()); String d = como(mundo, p); mundo.setBlockAndUpdate(r, Blocks.AIR.defaultBlockState());
+         vale(List.of(a, b, c, d).equals(List.of("aberta", "fechada", "fechada", "aberta")), "sinal constante: o clique fecha, igual à de madeira, e o próximo sinal volta a abrir", "com sinal " + a + ", clique " + b + ", sem sinal " + c + ", sinal de novo " + d); });
 
       // o que o jogador tem na mão
       BlockPos p = vaga(lab, 4), frente = p.relative(N);
@@ -261,10 +267,14 @@ public class Portas {
          vale(como(mundo, p).equals("aberta") && !j("Port-B1").isUsingItem(), "espada e escudo: abre uma vez e não levanta o escudo", como(mundo, p)); });
       passo("pérola", () -> { limpa.run(); maos("Port-B1", new ItemStack(Items.ENDER_PEARL, 3), ItemStack.EMPTY); cliqueInteiro("Port-B1", p, N);
          vale(como(mundo, p).equals("aberta") && perolas() == 0 && j("Port-B1").getMainHandItem().getCount() == 3, "pérola na mão: abre e não arremessa", como(mundo, p) + ", " + perolas() + " pérolas no ar"); });
+      passo("pérola no mesmo instante", () -> { limpa.run(); maos("Port-B1", new ItemStack(Items.ENDER_PEARL, 3), ItemStack.EMPTY); cliqueInteiro("Port-B1", p, N); item("Port-B1", P); int n = perolas();
+         mundo.getEntitiesOfClass(ThrownEnderpearl.class, new AABB(lab).inflate(40)).forEach(e -> e.discard()); vale(como(mundo, p).equals("aberta") && n == 1, "um segundo uso, logo depois do clique na porta, funciona", n + " no ar"); });
+      passo(30, "pérola", () -> { limpa.run(); maos("Port-B1", new ItemStack(Items.ENDER_PEARL, 3), ItemStack.EMPTY); cliqueInteiro("Port-B1", p, N); });
       passo("pérola depois", () -> { item("Port-B1", P); int n = perolas(); mundo.getEntitiesOfClass(ThrownEnderpearl.class, new AABB(lab).inflate(40)).forEach(e -> e.discard());
          vale(n == 1, "quatro ticks depois a pérola funciona (controle)", n + " no ar"); });
       passo(30, "balde", () -> { limpa.run(); maos("Port-B1", new ItemStack(Items.WATER_BUCKET), ItemStack.EMPTY); cliqueInteiro("Port-B1", p, N);
          vale(como(mundo, p).equals("aberta") && j("Port-B1").getMainHandItem().is(Items.WATER_BUCKET), "balde de água: abre e não derrama", como(mundo, p)); });
+      passo("balde depois", () -> { item("Port-B1", P); boolean caiu = j("Port-B1").getMainHandItem().is(Items.BUCKET); for (BlockPos q : BlockPos.betweenClosed(lab.offset(-7, 1, -7), lab.offset(7, 3, 7))) if (mundo.getBlockState(q).is(Blocks.WATER)) mundo.setBlockAndUpdate(q, Blocks.AIR.defaultBlockState()); vale(caiu, "quatro ticks depois o balde derrama (controle)", j("Port-B1").getMainHandItem()); });
       passo("cinco cliques", () -> { limpa.run(); });
       for (int i = 0; i < 5; i++) passo("clique seguido", () -> cliqueInteiro("Port-B1", p, N));
       passo("cinco cliques lidos", () -> vale(como(mundo, p).equals("aberta"), "cinco cliques seguidos: cada um conta uma vez", como(mundo, p)));
