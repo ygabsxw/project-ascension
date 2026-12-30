@@ -5,7 +5,7 @@
     python tools/structures_p12/percurso.py --todas         # todas as construções do manifesto
 
 Mais rígido que walk_check: célula ausente abaixo do solo é terreno, o vácuo não é piso, queda de no máximo 12 blocos,
-pulo sobre vão de um bloco e o baú conta só com linha de visão livre a até 4,5 blocos dos olhos,
+pulo correndo sobre vão de até três blocos e o baú conta só com linha de visão livre a até 4,5 blocos dos olhos,
 contra a forma real de lajes, escadas, cercas e grades; bloco de forma desconhecida (móvel, por exemplo) conta como cheio. Ainda é um modelo: não prova o jogo.
 Partida: beirada com céu aberto em terra; qualquer pouso externo em órbita; água livre em volta no fundo do mar.
 Peças de encaixe entram montadas (sementes 1 a 3; vale o baú alcançado na montagem em que aparece).
@@ -131,7 +131,8 @@ def alcance(cells, size, modo, livres):
         seen = {p for p in spots if p[1] >= max(solo - 3, 0) and (p[0] <= 0 or p[0] >= sx - 1 or p[2] <= 0 or p[2] >= sz - 1)
                 and teto.get((p[0], p[2]), -1) < p[1]}
         # Colunas de fora do molde: o terreno natural liga toda a volta.
-        seen |= {(x, solo, z) for x in fora[0] for z in fora[2] if x in (-1, sx) or z in (-1, sz)}
+        # O jogo assenta a camada 0 no lugar do bloco do chão (JigsawPlacement): sem adaptação de terreno, fora fica um acima.
+        seen |= {(x, v, z) for x in fora[0] for z in fora[2] for v in (solo, solo + 1) if x in (-1, sx) or z in (-1, sz)}
         spots |= seen
     seen = {p for p in seen if p not in fechadas}
     fila = deque(seen)
@@ -151,10 +152,12 @@ def alcance(cells, size, modo, livres):
                     v -= 1
                 if (a, v, b) in spots:
                     prox.append((a, v, b))
-            # Pulo em linha reta por cima de um vão de um bloco, no mesmo nível ou descendo até três.
-            c, e = x + 2 * dx, z + 2 * dz
-            if all(livre((x + i * dx, y + v, z + i * dz)) for i in (0, 1, 2) for v in (0, 1, 2)) \
-                    and not barra(p, (a, y, b)) and not barra((a, y, b), (c, y, e)):
+            # Pulo correndo, em linha reta, sobre vão de até três blocos, no mesmo nível ou descendo até três.
+            for n in (2, 3, 4):
+                c, e, w = x + n * dx, z + n * dz, (x + (n - 1) * dx, y, z + (n - 1) * dz)
+                if not all(livre((x + i * dx, y + v, z + i * dz)) for i in range(n + 1) for v in (0, 1, 2)) \
+                        or barra(p, (a, y, b)) or barra(w, (c, y, e)):
+                    break
                 v = y
                 while y - v < 3 and (c, v, e) not in spots and livre((c, v - 1, e)):
                     v -= 1
