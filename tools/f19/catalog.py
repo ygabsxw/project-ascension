@@ -81,9 +81,21 @@ def registration(m):
                      salt=zlib.crc32(name.encode()) & 0x7fffffff)
     if m['dimension']=='minecraft:overworld' and mode=='land':
         placement['exclusion_zone']=dict(other_set='minecraft:villages',chunk_count=8)
-    return {DATA/f'worldgen/structure/{slug}.json':spec,
-            DATA/f'worldgen/structure_set/{slug}.json':dict(structures=[dict(structure=name,weight=1)],placement=placement),
-            DATA/f'tags/worldgen/biome/has_structure/{slug}.json':dict(replace=False,values=m['biomes'])}
+    files = {DATA/f'worldgen/structure/{slug}.json':spec,
+             DATA/f'worldgen/structure_set/{slug}.json':dict(structures=[dict(structure=name,weight=1)],placement=placement),
+             DATA/f'tags/worldgen/biome/has_structure/{slug}.json':dict(replace=False,values=m['biomes'])}
+    if mode=='land' and m['dimension'] in ('aether:the_aether','minecraft:the_end'):
+        # Nas ilhas, uma coluna vazia mede altura 0 e a construção nasceria cortada no fundo do mundo.
+        # O Lithostitched só deixa gerar com chão no centro e nos quatro lados.
+        chao = {'type':'lithostitched:height_filter','range_type':'absolute','heightmap':'WORLD_SURFACE_WG',
+                'permitted_range':{'min_inclusive':g+8,'max_inclusive':319}}
+        lado = max(m['size'][::2])//3
+        files[DATA/f'lithostitched/worldgen_modifier/{slug}.json'] = {
+            'type':'lithostitched:set_structure_spawn_condition','structures':name,'append':True,
+            'spawn_condition':{'type':'lithostitched:all_of','conditions':[chao]+[
+                {'type':'lithostitched:offset','offset':[x,0,z],'condition':chao}
+                for x,z in ((lado,0),(-lado,0),(0,lado),(0,-lado))]}}
+    return files
 
 
 def inspect(m,reg,states):
@@ -226,7 +238,8 @@ def compile_records(write=False,inventory=False):
         m['composition']=result['pieces']
     for folder, suffix, expected in [('structure','nbt',{k for k,m in models.items() if m['kind']!='schematic'}),
                                     ('worldgen/structure','json',{k for k,m in models.items() if m['kind']=='natural'}),
-                                    ('worldgen/structure_set','json',{k for k,m in models.items() if m['kind']=='natural'})]:
+                                    ('worldgen/structure_set','json',{k for k,m in models.items() if m['kind']=='natural'}),
+                                    ('lithostitched/worldgen_modifier','json',{p.stem for p in outputs if p.parent.name=='worldgen_modifier'})]:
         orphan={p.stem for p in (DATA/folder).glob('p19_*.'+suffix)}-expected
         require(not orphan,'sem ficha',orphan)
     for path in (ROOT/'pack/schematics').glob('ascension_p19_*.nbt'):

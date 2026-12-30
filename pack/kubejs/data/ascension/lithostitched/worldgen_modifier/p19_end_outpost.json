@@ -1,0 +1,87 @@
+{
+  "type": "lithostitched:set_structure_spawn_condition",
+  "structures": "ascension:p19_end_outpost",
+  "append": true,
+  "spawn_condition": {
+    "type": "lithostitched:all_of",
+    "conditions": [
+      {
+        "type": "lithostitched:height_filter",
+        "range_type": "absolute",
+        "heightmap": "WORLD_SURFACE_WG",
+        "permitted_range": {
+          "min_inclusive": 15,
+          "max_inclusive": 319
+        }
+      },
+      {
+        "type": "lithostitched:offset",
+        "offset": [
+          13,
+          0,
+          0
+        ],
+        "condition": {
+          "type": "lithostitched:height_filter",
+          "range_type": "absolute",
+          "heightmap": "WORLD_SURFACE_WG",
+          "permitted_range": {
+            "min_inclusive": 15,
+            "max_inclusive": 319
+          }
+        }
+      },
+      {
+        "type": "lithostitched:offset",
+        "offset": [
+          -13,
+          0,
+          0
+        ],
+        "condition": {
+          "type": "lithostitched:height_filter",
+          "range_type": "absolute",
+          "heightmap": "WORLD_SURFACE_WG",
+          "permitted_range": {
+            "min_inclusive": 15,
+            "max_inclusive": 319
+          }
+        }
+      },
+      {
+        "type": "lithostitched:offset",
+        "offset": [
+          0,
+          0,
+          13
+        ],
+        "condition": {
+          "type": "lithostitched:height_filter",
+          "range_type": "absolute",
+          "heightmap": "WORLD_SURFACE_WG",
+          "permitted_range": {
+            "min_inclusive": 15,
+            "max_inclusive": 319
+          }
+        }
+      },
+      {
+        "type": "lithostitched:offset",
+        "offset": [
+          0,
+          0,
+          -13
+        ],
+        "condition": {
+          "type": "lithostitched:height_filter",
+          "range_type": "absolute",
+          "heightmap": "WORLD_SURFACE_WG",
+          "permitted_range": {
+            "min_inclusive": 15,
+            "max_inclusive": 319
+          }
+        }
+      }
+    ]
+  }
+}
