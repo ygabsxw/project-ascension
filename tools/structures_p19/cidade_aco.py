@@ -231,6 +231,10 @@ def rolling_mill(c, land, rng):
     k.fill(c, 69, G + 1, 41, 69, G + 2, 41, AIR)
     k.door(c, 69, G + 1, 42, "mcwdoors:metal_warning_door", "north")
     steps(c, 66, G + 1, 47, "north", 4, "minecraft:stone_brick_stairs", 1, None)
+    # A escada cobre a frente de z=46: a porta do vestiário fica em z=48, ao lado da entrada, no lugar de um armário.
+    k.fill(c, 65, G + 1, 46, 65, G + 2, 46, I)
+    k.fill(c, 64, G + 1, 48, 64, G + 2, 48, AIR)
+    k.door(c, 65, G + 1, 48, "mcwdoors:metal_door", "east")
     k.fill(c, 66, G + 5, 43, 66, G + 7, 43, AIR)
     for z in (45, 46, 47):
         k.put(c, 67, G + 5, z, S("minecraft:spruce_fence"))
