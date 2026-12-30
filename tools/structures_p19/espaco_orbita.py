@@ -377,7 +377,7 @@ def debris_a():
     for a, b_ in zip(pts, pts[1:]):
         line(c, a, b_, STEELSCAF)
         line(c, (a[0], a[1] - 2, a[2] + 2), (b_[0], b_[1] - 2, b_[2] + 2), STEELSCAF)
-    line(c, (36, 18, 25), (39, 11, 22), ALUFENCE)
+    strut(c, (36, 18, 25), (39, 11, 22), ALUFENCE)
     # Cargo train: ordered near the hull, dispersing with distance.
     for i, (x, y, z, col, ax, op) in enumerate(((27, 9, 13, "blue", "x", 0), (32, 7, 10, "brown", "z", 0), (37, 10, 14, "gray", "x", 1), (42, 5, 8, "green", "z", 0),
                                                  (31, 3, 26, "cyan", "x", 1), (45, 9, 38, "brown", "x", 0), (36, 24, 33, "blue", "z", 0), (52, 24, 16, "gray", "x", 1),
@@ -386,7 +386,7 @@ def debris_a():
         if op:
             k.put(c, x + 1, y, z + (3 if ax == "z" else 0), "factory_blocks:metalbox", keep=True)
     capsule(c, 20, 20, 39)
-    line(c, (20, 19, 36), (17, 14, 22), S("minecraft:iron_bars", waterlogged=False))
+    strut(c, (20, 19, 36), (17, 14, 22), S("minecraft:iron_bars", waterlogged=False))
     for i in range(46):  # loose plates
         x, y, z = rng.randint(20, 60), rng.randint(1, 27), rng.randint(2, 43)
         if k.is_air(c, x, y, z):
@@ -474,7 +474,7 @@ def debris_b():
     chest(c, 40, 10, 46, "p19_space_debris_cargo", "south")
     k.fill(c, 47, 8, 49, 57, 8, 49, STEEL)
     capsule(c, 46, 28, 14, "west")
-    line(c, (42, 29, 14), (33, 24, 14), S("minecraft:iron_bars", waterlogged=False))
+    strut(c, (42, 29, 14), (33, 24, 14), S("minecraft:iron_bars", waterlogged=False))
     for x, y, z, col, ax in ((6, 26, 30, "green", "x"), (50, 20, 28, "brown", "z"), (8, 5, 46, "blue", "x"), (16, 33, 48, "gray", "z"), (52, 34, 40, "cyan", "x"), (22, 3, 24, "brown", "x")):
         container(c, x, y, z, col, ax, 4)
     for i in range(40):

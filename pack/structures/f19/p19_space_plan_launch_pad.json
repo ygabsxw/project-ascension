@@ -1,0 +1,62 @@
+{
+  "id": "p19_space_plan_launch_pad",
+  "title": "Plataforma de lançamento terrestre",
+  "kind": "schematic",
+  "category": "infraestrutura",
+  "function": "Mesa, torre e abastecimento para foguetes de até 27x27",
+  "organization": "Atlas Aerospace",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:launch_pad",
+    "computercraft:computer_normal",
+    "create:mechanical_pump",
+    "immersiveengineering:capacitor_mv",
+    "rocketnautics:hose_anchor"
+  ],
+  "decoration": [
+    "immersiveengineering:steel_fence",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "create:industrial_iron_block",
+    "immersiveengineering:alu_fence",
+    "tfmg:industrial_pipe",
+    "immersiveengineering:sheetmetal_iron",
+    "factory_blocks:hazard",
+    "ad_astra:iron_panel",
+    "ad_astra:small_white_industrial_lamp",
+    "create:fluid_tank",
+    "mcwdoors:metal_windowed_door",
+    "create:white_seat"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto cinza e branco, andesito polido, sheetmetal_iron, industrial_iron_block, andaimes de aço. Lista exata na mesa do Schematicannon.",
+    "Orientação: trincheira de chamas aberta para o norte e o sul, com 5 blocos de largura. Torre a leste, tanques a oeste. Área de 65x61 nivelada; nada inflamável a 20 blocos das saídas.",
+    "Mesa a 8 blocos do chão, livre em 29x29. Para foguete Ad Astra: os nove ad_astra:launch_pad estão no centro, em (31..33,9,29..31). Para foguete Cosmonautics: retirar os nove e apoiar o corpo no anel.",
+    "Medidas do foguete pesado da série: base 27x27, porta de tripulação 57 blocos acima da base. A torre tem 60 blocos acima da mesa e braços em y=36, y=57 e y=64.",
+    "Abastecimento: tanques vazios em (8,1..9,20) e (8,1..9,38). Ligar bomba mecânica em cada saída, tubo do Create pela ponte e hose_anchor em (40,36,30) e (40,57,30).",
+    "Energia: quadro ao pé da torre, em (47,9,36). Elevador não incluído: há poço de 3x3 na torre para rope_pulley ou elevador do Create.",
+    "Partida: evacuar, testar bombas sem foguete, conferir a trincheira livre, recolher os braços.",
+    "Limitações: braços fixos. O dano do escapamento em concreto não foi medido."
+  ],
+  "compatibility": "Create + Ad Astra + Cosmonautics · impressão e lançamento pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Trincheira e base",
+      1,
+      7,
+      5
+    ],
+    [
+      "Mesa",
+      8,
+      13,
+      9
+    ]
+  ]
+}

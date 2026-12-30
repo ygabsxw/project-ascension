@@ -1,0 +1,52 @@
+{
+  "id": "p19_space_plan_weather_satellite",
+  "title": "Satélite meteorológico",
+  "kind": "schematic",
+  "category": "satélites",
+  "function": "Leitura de bioma e retransmissão sem fio",
+  "organization": "Atlas Aerospace",
+  "era": 6,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:solar_panel",
+    "advancedperipherals:environment_detector",
+    "computercraft:computer_advanced",
+    "computercraft:wireless_modem_advanced",
+    "rocketnautics:sputnik"
+  ],
+  "decoration": [
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_iron",
+    "createdeco:brass_sheet_metal",
+    "immersiveengineering:alu_fence",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:alu_scaffolding_standard",
+    "ad_astra:iron_panel"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: brass_sheet_metal (manta dourada), slab_sheetmetal_colored_blue, andaimes de alumínio, quartzo liso. Lista exata na mesa do Schematicannon.",
+    "Orientação: prato para baixo, na direção do planeta. Asas de leste a oeste, 45 blocos de envergadura.",
+    "Eletrônica real, no vão de serviço da face sul: computer_advanced em (22,9,14), rocketnautics:sputnik em (21,9,14), wireless_modem_advanced em (23,9,14) e environment_detector em (22,10,14).",
+    "Energia: dois ad_astra:solar_panel em (19,14,12) e (25,14,12); ligar por steel_cable ao energy_detector ou bateria que preferir.",
+    "Partida: colocar em órbita, ligar o computador, gravar programa que leia sputnik.getBiomeName() e transmita por rednet. Nenhum programa acompanha a planta.",
+    "Limitações: não há propulsão. A leitura do Sputnik depende de corpo físico montado; conferir em teste.",
+    "Fechar a tampa de serviço só depois de ligar os cabos."
+  ],
+  "compatibility": "CC:Tweaked + Cosmonautics + Ad Astra · leitura e alcance pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Barramento",
+      6,
+      12,
+      9
+    ]
+  ],
+  "floating_ok": true
+}

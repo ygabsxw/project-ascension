@@ -1,0 +1,80 @@
+{
+  "id": "p19_space_io_forge",
+  "title": "Posto geotérmico de Io",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Vapor geotérmico e coleta de enxofre",
+  "organization": "Helios Energy",
+  "era": 8,
+  "dimension": "adastraplanets:io",
+  "biomes": [
+    "adastraplanets:io_sulfur_plains"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "mekanismgenerators:heat_generator"
+  ],
+  "decoration": [
+    "adastraplanets:sulfurous_rock",
+    "adastraplanets:sulfur_crust",
+    "immersiveengineering:concrete_leaded",
+    "adastraplanets:cinder",
+    "immersiveengineering:concrete",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:slab_sheetmetal_aluminum",
+    "immersiveengineering:sheetmetal_steel",
+    "adastraplanets:sulfurous_cobblestone",
+    "mekanismgenerators:turbine_casing",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:steel_fence",
+    "mekanismgenerators:turbine_vent"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "mekanismgenerators:heat_generator"
+  ],
+  "recovery": "Gerador de calor, bombas, capacitores e suporte à vida saem com configurador ou picareta, vazios e frios. As carcaças de turbina podem ser retiradas uma a uma.",
+  "manual": [
+    "Solo quente: há blocos de magma nas fissuras. Usar as passarelas.",
+    "Poços a oeste, separador de vapor no meio, turbinas a leste. Laranja leva vapor, ciano devolve condensado.",
+    "A carcaça de turbina é parcial e não forma multibloco. Montar turbina própria com rotor novo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Casa de turbinas",
+      7,
+      14,
+      9
+    ],
+    [
+      "Habitação elevada",
+      12,
+      18,
+      14
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 7,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 44
+  }
+}

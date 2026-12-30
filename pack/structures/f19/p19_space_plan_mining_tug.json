@@ -1,0 +1,62 @@
+{
+  "id": "p19_space_plan_mining_tug",
+  "title": "Rebocador minerador Cinzel",
+  "kind": "schematic",
+  "category": "naves",
+  "function": "Lavra e reboque de blocos em baixa gravidade",
+  "organization": "Ascension Industries",
+  "era": 8,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_loader",
+    "computercraft:computer_advanced",
+    "computercraft:monitor_advanced",
+    "create:mechanical_drill",
+    "mekanism:basic_energy_cube",
+    "rocketnautics:rcs_thruster",
+    "rocketnautics:rocket_thruster",
+    "simulated:rope_winch",
+    "simulated:throttle_lever"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:sheetmetal_iron",
+    "ad_astra:iron_plating",
+    "ad_astra:steel_plating",
+    "create:fluid_tank",
+    "immersiveengineering:steel_scaffolding_standard",
+    "create:industrial_iron_block",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "mcwdoors:metal_windowed_door",
+    "ad_astra:small_white_industrial_lamp",
+    "rocketnautics:thruster_mount",
+    "create:yellow_seat",
+    "factory_blocks:circuit",
+    "factory_blocks:gcircuit"
+  ],
+  "recoverable": [],
+  "recovery": "Construção com materiais próprios.",
+  "manual": [
+    "Insumos principais: concreto amarelo, sheetmetal_steel, vidro escuro, andaimes de aço, ad_astra:iron_plating. Lista exata na mesa do Schematicannon.",
+    "Orientação: brocas para o norte. Entrada pela escotilha traseira em (15,6,28), com escada até o patim.",
+    "Brocas: seis create:mechanical_drill com facing=north em (4..6,8,2), (24..26,8,2). Cada trio recebe eixo do gearbox atrás; a rotação vem de motor elétrico ou de hélice do próprio jogador.",
+    "Coleta: ligar funil do Create ou dreno do Mekanism às duas caçambas de 5x6x9. Elas são vazias e abertas por cima.",
+    "Motores: 2 rocketnautics:rocket_thruster com facing=south em (11,9,31) e (19,9,31). 4 rcs_thruster em (9,12,8), (21,12,8), (9,12,27) e (21,12,27).",
+    "Guincho: simulated:rope_winch em (15,14,22), sem corda. Passar rope_connector no alvo antes de puxar.",
+    "Energia e ar: energizer e oxygen_loader atrás da cabine, sem carga.",
+    "Motores e computador de voo contam como não operados até o teste de voo em mundo de criação ou cópia do save.",
+    "Ligar o corpo com o Physics Assembler (Simulated) ou o montador do Cosmonautics e conferir massa, centro de empuxo e colisão antes de embarcar."
+  ],
+  "compatibility": "Create + Cosmonautics + Simulated · impressão, rotação e voo pendentes",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabine e corredor",
+      5,
+      10,
+      7
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "p19_space_orbit_debris_b",
+  "title": "Destroços do cargueiro Rota 9, espinha aberta",
+  "kind": "piece",
+  "category": "espaço",
+  "function": "Espinha partida com porões anulares e cápsula presa",
+  "organization": "Ascension Industries",
+  "era": 7,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [
+    "ad_astra:orbit"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "mekanism:electric_pump"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_iron",
+    "createdeco:gray_shipping_container",
+    "immersiveengineering:sheetmetal_aluminum",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "ad_astra:iron_plating",
+    "createdeco:brown_shipping_container",
+    "ad_astra:steel_plating",
+    "createdeco:blue_shipping_container",
+    "createdeco:cyan_shipping_container",
+    "createdeco:green_shipping_container",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "create:orange_seat"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "mekanism:electric_pump"
+  ],
+  "recovery": "Computador, tanques, bomba e âncoras de mangueira saem com picareta de ferro. Contêineres são chapas decorativas.",
+  "manual": [
+    "Aproximar pelas bordas leste ou oeste: os dois trechos de casco têm convés até o limite.",
+    "O casco cedeu por fadiga depois de anos sem manutenção; a cápsula foi preparada e nunca solta.",
+    "Nada aqui está pressurizado."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Casco",
+      6,
+      14,
+      10
+    ]
+  ]
+}

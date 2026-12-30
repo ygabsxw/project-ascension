@@ -104,9 +104,9 @@ def orbital_freighter():
     for y in (3, 21):
         for x in (cx - 5, cx + 5):
             k.fill(c, x, y, 17, x, y, 54, STEELSCAF)
-        for i, z in enumerate(range(18, 54)):
-            x = cx - 5 + (i % 10 if i // 10 % 2 == 0 else 10 - i % 10)
-            k.put(c, x, y, z, ALUFENCE, keep=True)
+        for i, z in enumerate((18, 27, 36, 45)):  # zigzag between cradle frames
+            s = 1 if i % 2 == 0 else -1
+            strut(c, (cx - 5 * s, y, z), (cx + 5 * s, y, z + 9), ALUSCAF, keep=True)
     # RCS on the end frames.
     for z in (17, 53):
         for s in (-1, 1):
@@ -286,7 +286,7 @@ def weather_satellite():
                 for w in range(y, y2 + 1):
                     k.put(c, cx + u, w, cz + v, IRON if d > 5.4 else QUARTZ if (round(math.degrees(math.atan2(v, u))) % 60 > 8) else ALU)
     for a in (90, 210, 330):
-        line(c, (cx + round(4 * math.cos(math.radians(a))), 3, cz + round(4 * math.sin(math.radians(a)))), (cx, 0, cz), ALUFENCE, keep=True)
+        strut(c, (cx + round(4 * math.cos(math.radians(a))), 3, cz + round(4 * math.sin(math.radians(a)))), (cx, 0, cz), ALUFENCE, keep=True)
     k.fill(c, cx, 0, cz, cx, 1, cz, ORANGE)
     # Wings: yoke, three hinged panels each side, gaps between them.
     for s in (-1, 1):
