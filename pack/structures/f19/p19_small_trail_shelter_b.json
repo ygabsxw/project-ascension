@@ -1,0 +1,48 @@
+{
+  "id": "p19_small_trail_shelter_b",
+  "title": "Abrigo de trilha: contêineres cruzados",
+  "kind": "piece",
+  "category": "refúgio",
+  "function": "Pernoite e rádio para quem cruza a neve",
+  "organization": "Independente",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "simplylight:illuminant_panel"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "O fogão está apagado: use o carvão do baú.",
+    "Painel solar, capacitor e rádio esperam ligação."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Sala de estar",
+      4,
+      7,
+      6
+    ],
+    [
+      "Beliche e mirante",
+      9,
+      12,
+      11
+    ]
+  ]
+}

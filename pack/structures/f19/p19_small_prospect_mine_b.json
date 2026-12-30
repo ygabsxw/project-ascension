@@ -1,0 +1,47 @@
+{
+  "id": "p19_small_prospect_mine_b",
+  "title": "Lavra de prospecção: silo e esteira",
+  "kind": "piece",
+  "category": "mineração",
+  "function": "Procura e retira amostras de minério",
+  "organization": "Independente",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:depot",
+    "create:millstone",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:depot",
+    "create:millstone",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "A broca e a manivela do Create são reais e estão paradas.",
+    "O geo scanner funciona ligado a um computador."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Balança e pé do silo",
+      3,
+      7,
+      5
+    ],
+    [
+      "Topo do silo",
+      13,
+      17,
+      14
+    ]
+  ]
+}
