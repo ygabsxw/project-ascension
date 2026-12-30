@@ -1,0 +1,52 @@
+{
+  "id": "p19_small_ranger_post",
+  "title": "Posto de guarda-florestal: cabana",
+  "kind": "natural",
+  "category": "patrulha",
+  "function": "Vigia de incêndio, mapa da trilha e pernoite",
+  "organization": "Independente",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:forest",
+    "regions_unexplored:blackwood_taiga"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "O painel e o capacitor servem para o rádio, mas esperam ligação.",
+    "A lareira e o fogão estão apagados."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Sala e varanda",
+      3,
+      7,
+      5
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 3,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 32
+  }
+}

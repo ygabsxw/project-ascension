@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp",
+    "biomesoplenty:bog",
+    "bloomingnature:marshland",
+    "regions_unexplored:fen",
+    "regions_unexplored:old_growth_bayou"
+  ]
+}

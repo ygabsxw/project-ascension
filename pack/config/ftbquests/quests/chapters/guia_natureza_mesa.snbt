@@ -346,7 +346,7 @@
 		{
 			dependencies: ["45EAD8C839E2B0ED"]
 			description: [
-				"Seque cevada no silo do Farm & Charm. A cerveja de cevada leva lúpulo, cevada seca e fermento na Wooden Brewing Station."
+				"Seque cevada no silo do Farm \\& Charm. A cerveja de cevada leva lúpulo, cevada seca e fermento na Wooden Brewing Station."
 				"Durante o preparo, panela, forno, relógio e apito pedem atenção. Atenda cada aviso: é isso que define a qualidade da cerveja."
 				"Cobre melhora a estação por uma mesa de ferraria. Não exagere no consumo: o efeito começa útil e termina com você caindo."
 			]

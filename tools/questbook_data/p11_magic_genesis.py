@@ -88,7 +88,7 @@ def build_p11_magic_genesis() -> list[dict]:
                  "A forja nasce de uma base de Darkstone: 45 blocos polidos, 9 dourados e 4 Chiseled Arcane Polished Darkstone. No centro vai uma Smithing Table, e o Mundabitur Dust completa a transformação.",
                  "Darkstone Pedestals em volta seguram os itens do ritual. Arcane Crystal Obelisks nos mesmos lugares geram Aureal sozinhos.",
                  "A animação do Ponder mostra a planta completa. Deixe a área acima livre antes de transformar.",
-                 item=[("forbidden_arcanus:deorum_ingot", 2), ("forbidden_arcanus:darkstone_pedestal", 4), ("forbidden_arcanus:chiseled_arcane_polished_darkstone", 4)], icon="forbidden_arcanus:hephaestus_forge", xp=90, deps=["p11mb_00", "mg_forbidden"]),
+                 item=[("forbidden_arcanus:deorum_ingot", 2), ("forbidden_arcanus:darkstone_pedestal", 4), ("forbidden_arcanus:chiseled_arcane_polished_darkstone", 4)], icon="forbidden_arcanus:hephaestus_forge_tier_1", xp=90, deps=["p11mb_00", "mg_forbidden"]),
             step("p11mb_06", "EvilCraft: extrair e guardar sangue", "Extractor e Dark Tank",
                  "O Blood Extractor recolhe o sangue das criaturas que você derrota com ele no inventário.",
                  "O Dark Tank guarda dezesseis baldes e funciona até dentro da mochila. Junte vários na bancada para aumentar a capacidade sem perder o conteúdo.",

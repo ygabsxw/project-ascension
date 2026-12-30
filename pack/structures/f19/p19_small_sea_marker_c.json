@@ -1,0 +1,52 @@
+{
+  "id": "p19_small_sea_marker_c",
+  "title": "Balsa de medição",
+  "kind": "piece",
+  "category": "Mar aberto",
+  "function": "catamarã com pórtico de sonda",
+  "organization": "Aether Institute",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean",
+    "minecraft:cold_ocean"
+  ],
+  "equipment": [
+    "create:rope_pulley",
+    "create_submarine:barometer",
+    "create_submarine:sonar",
+    "refurbished_furniture:blue_cooler",
+    "refurbished_furniture:computer"
+  ],
+  "decoration": [
+    "immersiveengineering:steel_post",
+    "createdeco:red_industrial_iron_lamp",
+    "hybrid_aquatic:buoy",
+    "refurbished_furniture:spruce_chair",
+    "supplementaries:jar"
+  ],
+  "recoverable": [
+    "create:rope_pulley",
+    "create_submarine:barometer",
+    "create_submarine:sonar",
+    "refurbished_furniture:blue_cooler",
+    "refurbished_furniture:computer"
+  ],
+  "recovery": "Leve sonar, polia de corda, computador e barômetro.",
+  "manual": [
+    "Embarque pela ponte da popa, entre os dois flutuadores.",
+    "O sonar fica pendurado no vão central. A polia está sem força."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Convés",
+      14,
+      19,
+      17
+    ]
+  ]
+}

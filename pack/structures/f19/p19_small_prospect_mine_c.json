@@ -1,0 +1,44 @@
+{
+  "id": "p19_small_prospect_mine_c",
+  "title": "Lavra de prospecção: acampamento de sondagem",
+  "kind": "piece",
+  "category": "mineração",
+  "function": "Procura e retira amostras de minério",
+  "organization": "Independente",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "advancedperipherals:geo_scanner",
+    "computercraft:computer_normal",
+    "create:fluid_tank",
+    "create:mechanical_drill",
+    "create:mechanical_pump"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "create:fluid_pipe"
+  ],
+  "recoverable": [
+    "advancedperipherals:geo_scanner",
+    "computercraft:computer_normal",
+    "create:fluid_tank",
+    "create:mechanical_drill",
+    "create:mechanical_pump"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "A broca e a manivela do Create são reais e estão paradas.",
+    "O geo scanner funciona ligado a um computador."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Sonda e barraca",
+      3,
+      8,
+      4
+    ]
+  ]
+}

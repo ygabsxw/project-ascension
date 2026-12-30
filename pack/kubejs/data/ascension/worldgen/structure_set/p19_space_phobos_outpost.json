@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:p19_space_phobos_outpost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 80,
+    "separation": 40,
+    "salt": 1832202458
+  }
+}

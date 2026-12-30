@@ -166,7 +166,7 @@
 					type: "item"
 				}
 			]
-			title: "Shaft, Cogwheel & Gearbox"
+			title: "Shaft, Cogwheel \\& Gearbox"
 			x: 6.0d
 			y: 6.0d
 		}
@@ -237,7 +237,7 @@
 					type: "item"
 				}
 			]
-			title: "Fluidos no Basin: Spout & Item Drain"
+			title: "Fluidos no Basin: Spout \\& Item Drain"
 			x: 8.0d
 			y: 0.0d
 		}
@@ -340,7 +340,7 @@
 					type: "item"
 				}
 			]
-			title: "Mechanical Belt & Funnels"
+			title: "Mechanical Belt \\& Funnels"
 			x: 8.0d
 			y: 6.75d
 		}
@@ -378,7 +378,7 @@
 					type: "item"
 				}
 			]
-			title: "Tunnels & Smart Chutes"
+			title: "Tunnels \\& Smart Chutes"
 			x: 14.0d
 			y: 4.5d
 		}
@@ -519,7 +519,7 @@
 					type: "item"
 				}
 			]
-			title: "Deployer & Mechanical Arm"
+			title: "Deployer \\& Mechanical Arm"
 			x: 14.0d
 			y: 1.5d
 		}
@@ -621,7 +621,7 @@
 					type: "item"
 				}
 			]
-			title: "Item Vault, Fluid Tank & Hose Pulley"
+			title: "Item Vault, Fluid Tank \\& Hose Pulley"
 			x: 10.0d
 			y: 7.5d
 		}
@@ -692,7 +692,7 @@
 					type: "item"
 				}
 			]
-			title: "Packager & Repackager"
+			title: "Packager \\& Repackager"
 			x: 14.0d
 			y: 0.0d
 		}
@@ -727,7 +727,7 @@
 					type: "item"
 				}
 			]
-			title: "Stock Link & Stock Ticker"
+			title: "Stock Link \\& Stock Ticker"
 			x: 16.0d
 			y: 0.0d
 		}
@@ -763,7 +763,7 @@
 					type: "item"
 				}
 			]
-			title: "Frogport & Chain Conveyor"
+			title: "Frogport \\& Chain Conveyor"
 			x: 18.0d
 			y: 0.0d
 		}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#ascension:has_structure/p19_directorate_site_zero",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "start_pool": "ascension:p19_directorate_site_zero",
+  "size": 3,
+  "start_height": {
+    "absolute": -29
+  },
+  "terrain_adaptation": "none",
+  "max_distance_from_center": 112,
+  "use_expansion_hack": false,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+}

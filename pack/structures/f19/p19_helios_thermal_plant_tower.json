@@ -1,0 +1,45 @@
+{
+  "id": "p19_helios_thermal_plant_tower",
+  "title": "Torre de resfriamento",
+  "kind": "piece",
+  "category": "energia",
+  "function": "Torre hiperbólica seca com passarela e calhas",
+  "organization": "Helios Energy",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "create:fluid_valve",
+    "create:mechanical_pump"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_colored_orange",
+    "create:metal_girder"
+  ],
+  "recoverable": [
+    "create:fluid_valve",
+    "create:mechanical_pump"
+  ],
+  "recovery": "Alternadores, volante, bomba, ventilador, capacitores, medidores e queimadores saem com picareta, Wrench ou martelo. Casca, turbina e esteiras são de concreto e chapa.",
+  "manual": [
+    "Usina desligada e esvaziada pela Helios: sem energia, sem água e só com restos de carvão no pátio.",
+    "A passarela cruza a bacia. A escada da coluna leva às calhas de distribuição."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Bacia",
+      5,
+      9,
+      7
+    ],
+    [
+      "Calhas",
+      13,
+      20,
+      17
+    ]
+  ]
+}

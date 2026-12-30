@@ -1,0 +1,58 @@
+{
+  "id": "p19_small_diver_cache_c",
+  "title": "Minissubmersível encalhado",
+  "kind": "piece",
+  "category": "Fundo do mar",
+  "function": "submersível de pesquisa naufragado",
+  "organization": "Abyssal Research",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean",
+    "minecraft:cold_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "equipment": [
+    "create_submarine:barometer",
+    "create_submarine:sonar",
+    "create_submarine:submarine_propeller",
+    "create_submarine:water_thruster"
+  ],
+  "decoration": [
+    "hybrid_aquatic:sun_coral_wall_fan",
+    "hybrid_aquatic:lophelia_coral",
+    "hybrid_aquatic:lophelia_coral_fan",
+    "hybrid_aquatic:lophelia_coral_wall_fan",
+    "hybrid_aquatic:sun_coral",
+    "upgrade_aquatic:chrome_coral_wall_fan",
+    "upgrade_aquatic:petal_coral_wall_fan",
+    "upgrade_aquatic:pillow_coral",
+    "upgrade_aquatic:pillow_coral_wall_fan",
+    "upgrade_aquatic:star_coral"
+  ],
+  "recoverable": [
+    "create_submarine:barometer",
+    "create_submarine:sonar",
+    "create_submarine:submarine_propeller",
+    "create_submarine:water_thruster"
+  ],
+  "recovery": "Leve hélice, sonar, propulsores e barômetro.",
+  "manual": [
+    "O rombo no lado leste dá acesso à cabine alagada.",
+    "O casco é feito de blocos e não navega."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Cabine",
+      3,
+      9,
+      7
+    ]
+  ]
+}

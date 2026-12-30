@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:stony_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:savanna_plateau",
+    "biomesoplenty:rocky_shrubland",
+    "biomesoplenty:highland",
+    "regions_unexplored:rocky_meadow"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "p19_small_water_works",
+  "title": "Obra de água: caixa-d'água",
+  "kind": "natural",
+  "category": "infraestrutura",
+  "function": "Capta, guarda ou limpa água em terra seca",
+  "organization": "Independente",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "biomesoplenty:dryland",
+    "regions_unexplored:joshua_desert"
+  ],
+  "equipment": [
+    "create:fluid_tank",
+    "create:hand_crank",
+    "create:mechanical_pump"
+  ],
+  "decoration": [
+    "create:fluid_pipe",
+    "supplementaries:wind_vane"
+  ],
+  "recoverable": [
+    "create:fluid_tank",
+    "create:hand_crank",
+    "create:mechanical_pump"
+  ],
+  "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
+  "manual": [
+    "A bomba, os tanques e os canos do Create são reais e estão desligados.",
+    "A água dos leitos é comum: serve para encher balde."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Casa de válvulas",
+      2,
+      6,
+      4
+    ],
+    [
+      "Passarela do tanque",
+      10,
+      18,
+      12
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 2,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 32
+  }
+}

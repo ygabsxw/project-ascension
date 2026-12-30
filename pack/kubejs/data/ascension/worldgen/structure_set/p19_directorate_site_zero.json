@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "ascension:p19_directorate_site_zero",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 96,
+    "separation": 48,
+    "salt": 733424096,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 8
+    }
+  }
+}

@@ -70,15 +70,33 @@ def wait_memory(floor=4.0, limit=600):
     start = time.time()
     while free_gb() < floor:
         if time.time() - start > limit:
-            sys.exit(f"menos de {floor} GB livres, fotos adiadas")
+            sys.exit(f"menos de {floor} GB livres, tarefa adiada")
         time.sleep(5)
 
 
+def game_running():
+    """The test client (javaw) or the test server (java) is open on this PC."""
+    if os.name != "nt":
+        return False
+    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq java*", "/NH"], capture_output=True, text=True, errors="replace").stdout
+    return "java" in out.lower()
+
+
 @contextlib.contextmanager
-def heavy(name="chrome"):
+def generation():
+    """While the game is open, one make.py at a time and only with 4 GB free."""
+    if not game_running():
+        yield
+        return
+    with heavy("make", pausable=False):
+        yield
+
+
+@contextlib.contextmanager
+def heavy(name="chrome", pausable=True):
     """Machine-wide turn: only one heavy process of this phase runs at a time."""
     OUT.mkdir(parents=True, exist_ok=True)
-    if (OUT / "PAUSA").exists():
+    if pausable and (OUT / "PAUSA").exists():
         sys.exit("dist/p19/PAUSA existe: servidor de teste no ar, fotos adiadas")
     fh = open(OUT / "heavy.lock", "a+")
     if os.name == "nt":

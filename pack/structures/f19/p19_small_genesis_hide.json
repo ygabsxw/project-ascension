@@ -1,0 +1,65 @@
+{
+  "id": "p19_small_genesis_hide",
+  "title": "Esconderijo de observação",
+  "kind": "natural",
+  "category": "Genesis",
+  "function": "abrigo camuflado para observar animais",
+  "organization": "Genesis Corporation",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "biomesoplenty:rocky_rainforest",
+    "biomesoplenty:rainforest"
+  ],
+  "equipment": [
+    "jurassicreborn:security_camera",
+    "minecraft:cartography_table",
+    "refurbished_furniture:computer"
+  ],
+  "decoration": [
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:araucaria_planks",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:gypsum_pathway",
+    "jurassicreborn:scaly_tree_fern",
+    "jurassicreborn:serenna_veriformans",
+    "jurassicreborn:woolly_stalked_begonia",
+    "jurassicreborn:araucaria_slab",
+    "regions_unexplored:bladed_grass",
+    "jurassicreborn:dicroidium_zuberi",
+    "jurassicreborn:encephalartos",
+    "jurassicreborn:small_chain_fern",
+    "jurassicreborn:small_royal_fern",
+    "jurassicreborn:araucaria_log"
+  ],
+  "recoverable": [
+    "jurassicreborn:security_camera",
+    "minecraft:cartography_table",
+    "refurbished_furniture:computer"
+  ],
+  "recovery": "Leve câmera, computador e mesa de cartografia.",
+  "manual": [
+    "Entre pela vala ao sul. A fresta norte dá para o bebedouro.",
+    "A câmera e o computador saem sem ligação."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Abrigo",
+      3,
+      7,
+      5
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 3,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 20
+  }
+}

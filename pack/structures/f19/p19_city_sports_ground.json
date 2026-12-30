@@ -1,0 +1,71 @@
+{
+  "id": "p19_city_sports_ground",
+  "title": "Praça de Esportes do Vale",
+  "kind": "natural",
+  "category": "lazer",
+  "function": "Jogos de quadra, natação e vestiários",
+  "organization": "Independente",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:meadow",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "regions_unexplored:deciduous_forest"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "create:mechanical_pump",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "simplylight:illuminant_panel",
+    "create:fluid_tank"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "computercraft:wireless_modem_advanced",
+    "create:mechanical_pump",
+    "extended_industrialization:lv_solar_panel",
+    "immersiveengineering:capacitor_lv"
+  ],
+  "recovery": "Computadores, capacitores e painéis solares saem com picareta.",
+  "manual": [
+    "Os vestiários ficam sob a arquibancada; o túnel central leva à quadra.",
+    "A piscina está vazia e tem escada: cabe água nela.",
+    "O placar é um painel sem texto. Os refletores estão apagados."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Quadra, piscina e vestiários",
+      1,
+      9,
+      8
+    ],
+    [
+      "Degraus e cabine",
+      10,
+      14,
+      11
+    ],
+    [
+      "Cobertura dobrada",
+      15,
+      23,
+      18
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 5,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 56
+  }
+}

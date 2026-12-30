@@ -247,7 +247,8 @@ END_LOOT = {
          placement=place("land", 11, 84, 1, 52), loot=END_LOOT, validation="visual",
          floors=[("Claustro e praça", 11, 17, 14), ("Interior da esfera", 15, 27, 19)],
          manual=["A esfera está aberta e vazia. As correntes são só estrutura.",
-                 "Mesa, pedestais e braseiro voltam a funcionar com fonte trazida pelo jogador; os computadores ligam isolados."],
+                 "Mesa, pedestais e braseiro voltam a funcionar com fonte trazida pelo jogador; os computadores ligam isolados.",
+                 "Os alojamentos têm esteiras: cama explode no End."],
          recovery="Pedestais, braseiro ritual, mesa do escriba e computadores saem com picareta.", compatibility="Core · sem alimentação · com Directorate")
 def end_containment():
     rng = random.Random(1950)
@@ -420,12 +421,13 @@ def end_containment():
         k.put(c, x + 1, g + 1, z, k.stair("minecraft:dark_oak_stairs", "east"))
     x, z = at(22, 20)
     chest(c, x, g + 1, z, "p19_end_containment_log", "west")
-    # Sleeping cells at both ends of the horseshoe, beds made.
+    # Sleeping cells at both ends of the horseshoe, mats laid out.
     for deg, col in ((140, "cyan"), (42, "gray")):
         x, z = at(deg, 19.4)
-        r = Room(c, x - 3, z - 3, x + 3, z + 3, g + 1, 4, rng=rng)
-        from structures_p12.interiors import bed
-        bed(r, x, z, "west" if deg == 140 else "east", col)
+        head = -1 if deg == 140 else 1
+        for px, tone in ((x, col), (x + head, "white")):  # esteiras: cama explode no End
+            if k.is_air(c, px, g + 1, z):
+                k.put(c, px, g + 1, z, f"minecraft:{tone}_carpet")
         x, z = at(deg + (6 if deg == 140 else -6), 17)
         k.put(c, x, g + 1, z, S("minecraft:barrel", facing="up", open=False))
     for deg in range(135, 410, 18):

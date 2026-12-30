@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "biomesoplenty:woodland",
+    "regions_unexplored:deciduous_forest",
+    "bloomingnature:aspen_forest"
+  ]
+}

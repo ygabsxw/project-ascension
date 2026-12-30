@@ -1,0 +1,79 @@
+{
+  "id": "p19_space_venus_vault",
+  "title": "Casa-forte de Vênus",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Abrigo de pressão e coleta de ácido da névoa",
+  "organization": "Aurora Space Agency",
+  "era": 8,
+  "dimension": "ad_astra:venus",
+  "biomes": [
+    "ad_astra:venus_wastelands",
+    "ad_astra:infernal_venus_barrens"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:etrionic_blast_furnace",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:water_pump",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator"
+  ],
+  "decoration": [
+    "ad_astra:venus_stone",
+    "ad_astra:venus_sandstone",
+    "ad_astra:venus_stone_bricks",
+    "ad_astra:venus_sand",
+    "ad_astra:calorite_plating",
+    "ad_astra:venus_cobblestone",
+    "ad_astra:iron_panel",
+    "immersiveengineering:sheetmetal_steel",
+    "ad_astra:iron_plating_slab",
+    "ad_astra:calorite_pillar",
+    "ad_astra:venus_stone_brick_stairs",
+    "immersiveengineering:steel_scaffolding_standard",
+    "ad_astra:small_white_industrial_lamp",
+    "immersiveengineering:steel_scaffolding_grate_top"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:etrionic_blast_furnace",
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:water_pump",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump",
+    "mekanism:electrolytic_separator"
+  ],
+  "recovery": "Máquinas vazias com picareta. Funis e nervuras são da estrutura.",
+  "manual": [
+    "Os domos ficam enterrados: desça a rampa ao sul e passe pela eclusa.",
+    "Traje térmico completo é obrigatório. O casco não retém ar sem distribuidor alimentado.",
+    "Os funis de névoa são construção e não produzem ácido."
+  ],
+  "compatibility": "Ad Astra + Mekanism + Create",
+  "validation": "visual",
+  "floors": [
+    [
+      "Domos enterrados",
+      8,
+      14,
+      11
+    ],
+    [
+      "Superfície e coletores",
+      14,
+      20,
+      17
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 14,
+    "spacing": 96,
+    "depth": 1,
+    "radius": 44
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "p19_small_downed_aircraft",
+  "title": "Aeronave pousada de emergência",
+  "kind": "natural",
+  "category": "aviação",
+  "function": "Avião de mato de barriga no chão, com abrigo e recado de pedras",
+  "organization": "Aether Institute",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "minecraft:windswept_forest"
+  ],
+  "equipment": [
+    "simulated:altitude_sensor",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever",
+    "simulated:yellow_portable_engine"
+  ],
+  "decoration": [
+    "regions_unexplored:yellow_painted_planks",
+    "simulated:yellow_symmetric_sail",
+    "regions_unexplored:yellow_painted_slab",
+    "regions_unexplored:white_painted_planks",
+    "simulated:white_symmetric_sail",
+    "regions_unexplored:black_painted_slab",
+    "create:brown_seat",
+    "createdeco:zinc_door",
+    "create:andesite_bars",
+    "create:andesite_ladder",
+    "create:industrial_iron_block",
+    "create:rose_quartz_lamp",
+    "regions_unexplored:black_painted_planks"
+  ],
+  "recoverable": [
+    "simulated:altitude_sensor",
+    "simulated:steering_wheel",
+    "simulated:throttle_lever",
+    "simulated:yellow_portable_engine"
+  ],
+  "recovery": "Motor e instrumentos saem com picareta ou Wrench, vazios. O resto é madeira, vela e lona comum.",
+  "manual": [
+    "A tripulação saiu a pé e levou o que podia: não há ninguém no local.",
+    "Motor e painel são reais e estão desligados. A aeronave não voa: faltam peças e cola."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Avião e abrigo",
+      1,
+      6,
+      4
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 1,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 40
+  }
+}

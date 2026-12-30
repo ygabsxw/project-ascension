@@ -1,5 +1,36 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Primeiro teste no jogo: servidor dedicado
+
+Servidor descartável no Windows, perfil `core` (338 mods), NeoForge 21.1.269, heap de 6 GB, mundo novo e só em `127.0.0.1`.
+
+| Verificação | Resultado |
+|---|---|
+| Abrir, parar e reabrir | Aprovado: 95 s com mundo novo, 46 s ao reabrir, saída limpa |
+| KubeJS | 0 erros. 70 receitas novas, 17 removidas, 14 alteradas, 0 falhas |
+| Receitas do pack | 81 de 81 carregadas |
+| Livro de quests | 121 capítulos, 1.336 quests e 7 tabelas carregadas |
+| Loot | 218 de 218 tabelas geram itens; documentos em 10 de 10 tabelas |
+| Programas Lua | 23 de 23 conferências em um computador real do CC: Tweaked |
+| Estruturas | 54 de 54 localizadas e 11 de 11 colocadas; placas, estandartes e loot presentes, nenhum bloco de encaixe sobrando |
+| Desempenho parado | 20 TPS, cerca de 6,7 ms por tick, pico de 7,7 GB de RAM |
+| `tests/phase19` (`audit`, `check` e `save`) | Aprovados com o registro real deste servidor |
+| `audit_progression.py` e `audit_structures.py` | Aprovados com o mesmo registro |
+
+O registro em `dist/p19/` agora sai deste pacote e não depende mais do Mac do Viana.
+
+### Corrigido
+
+- **O servidor caía logo após abrir.** O Every Compat repetia os itens em todas as abas criativas e o CC: Tweaked montava essas abas em um único tick, acima do limite de 60 s. `pack/config/everycomp-common.toml` desliga a repetição (`no_mod_creative_tab = true`). Os blocos continuam na aba do próprio Every Compat. A espera caiu de 91 s para 49 s; um PC mais lento ainda pode passar do limite.
+- **Ícone inválido** na quest da Hephaestus Forge: agora usa `hephaestus_forge_tier_1`.
+
+### Erros dos mods, não do pack
+
+- 30 receitas de integração obsoleta, as mesmas da tabela da seção seguinte.
+- 291 tabelas de loot de mods citam itens não registrados. Nenhuma é nossa.
+- O Jurassic Reborn lista 7 quadros que não existem. Por isso o jogo descarta a lista de quadros que podem ser pendurados.
+- Avisos de `mastic_resin` do Garnished: as receitas carregam mesmo assim.
+
 ## 30/12/2026 — Integração da fase 18 com a base da fase 19
 
 Branch `fase19-integracao`: `fase-18` (`5dfe64c`) mais a `main` (`18a4fb5`), por merge. A `main` não foi alterada. O jogo não foi aberto.

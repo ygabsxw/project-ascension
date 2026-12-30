@@ -1,0 +1,49 @@
+{
+  "id": "p19_small_fishing_pier_c",
+  "title": "Plataforma da rede",
+  "kind": "piece",
+  "category": "costa",
+  "function": "plataforma de estacas com rede de alavanca",
+  "organization": "",
+  "era": 1,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:beach",
+    "regions_unexplored:grassy_beach",
+    "biomesoplenty:dune_beach",
+    "minecraft:stony_shore",
+    "biomesoplenty:gravel_beach",
+    "regions_unexplored:gravel_beach"
+  ],
+  "equipment": [
+    "create:rope_pulley",
+    "minecraft:cauldron",
+    "minecraft:crafting_table",
+    "minecraft:smoker"
+  ],
+  "decoration": [
+    "supplementaries:rope",
+    "hybrid_aquatic:oak_crate"
+  ],
+  "recoverable": [
+    "create:rope_pulley",
+    "minecraft:cauldron",
+    "minecraft:crafting_table",
+    "minecraft:smoker"
+  ],
+  "recovery": "Leve defumador, polia de corda e barris.",
+  "manual": [
+    "A passarela curta liga a areia à plataforma.",
+    "A rede suspensa é cenário. Defumador, caldeirão e bancada ficam nas laterais."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Plataforma",
+      8,
+      15,
+      11
+    ]
+  ]
+}

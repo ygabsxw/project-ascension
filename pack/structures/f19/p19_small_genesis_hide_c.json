@@ -1,0 +1,62 @@
+{
+  "id": "p19_small_genesis_hide_c",
+  "title": "Posto de amostras",
+  "kind": "piece",
+  "category": "Genesis",
+  "function": "triagem de plantas e fósseis",
+  "organization": "Genesis Corporation",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "biomesoplenty:rocky_rainforest",
+    "biomesoplenty:rainforest"
+  ],
+  "equipment": [
+    "jurassicreborn:fossil_grinder",
+    "minecraft:brewing_stand",
+    "minecraft:cauldron",
+    "refurbished_furniture:blue_cooler",
+    "refurbished_furniture:computer"
+  ],
+  "decoration": [
+    "jurassicreborn:araucaria_planks",
+    "regions_unexplored:palm_leaves",
+    "jurassicreborn:gypsum_pathway",
+    "jurassicreborn:stripped_araucaria_log",
+    "jurassicreborn:rhacophyton",
+    "jurassicreborn:cinnamon_fern",
+    "mcwfurnitures:jungle_counter",
+    "jurassicreborn:bennettitalean_cycadeoidea",
+    "jurassicreborn:cry_pansy",
+    "jurassicreborn:cycad_zamites",
+    "jurassicreborn:raphaelia",
+    "jurassicreborn:ladinia_simplex",
+    "jurassicreborn:largestipule_leather_root",
+    "jurassicreborn:dicksonia"
+  ],
+  "recoverable": [
+    "jurassicreborn:fossil_grinder",
+    "minecraft:brewing_stand",
+    "minecraft:cauldron",
+    "refurbished_furniture:blue_cooler",
+    "refurbished_furniture:computer"
+  ],
+  "recovery": "Leve moedor de fóssil, suporte de poções, caixa térmica e caldeirão.",
+  "manual": [
+    "A bancada fica sob a lona. A barraca ao lado é o dormitório.",
+    "O canteiro demarcado por estacas é a parcela de coleta."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Acampamento",
+      3,
+      9,
+      5
+    ]
+  ]
+}

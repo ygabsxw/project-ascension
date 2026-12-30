@@ -345,11 +345,11 @@
 					type: "item"
 				}
 			]
-			title: "Compact Machines & Trash Cans"
+			title: "Compact Machines \\& Trash Cans"
 			x: 2.0d
 			y: 10.5d
 		}
 	]
 	subtitle: ["Pipez, roteadores, lógica, programas e acesso à distância"]
-	title: "Logística Avançada · XNet, LaserIO, SFM & Compactação"
+	title: "Logística Avançada · XNet, LaserIO, SFM \\& Compactação"
 }

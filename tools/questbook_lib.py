@@ -40,6 +40,11 @@ def snbt_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
+def snbt_text(s: str) -> str:
+    """Texto visível: o FTB Quests lê & como código de cor, então o & literal sai escapado."""
+    return snbt_str(s.replace("&", "\\&"))
+
+
 def make_item_task(key: str, item: str, count: int = 1, title: str | None = None) -> dict:
     t = {"id": fid(f"t.{key}"), "type": "item", "item": item, "count": count}
     if title:
@@ -213,7 +218,7 @@ def render_task(t: dict) -> str:
     if t.get("optional"):
         lines.append("\t\t\t\t\toptional_task: true")
     if t.get("title"):
-        lines.append(f'\t\t\t\t\ttitle: {snbt_str(t["title"])}')
+        lines.append(f'\t\t\t\t\ttitle: {snbt_text(t["title"])}')
     lines.append(f'\t\t\t\t\ttype: "{ttype}"')
     lines.append("\t\t\t\t}")
     return "\n".join(lines)
@@ -282,7 +287,7 @@ def render_chapter(ch: dict, group_id: str, order_index: int) -> str:
         if q.get("desc"):
             lines.append("\t\t\tdescription: [")
             for p in q["desc"]:
-                lines.append(f"\t\t\t\t{snbt_str(p)}")
+                lines.append(f"\t\t\t\t{snbt_text(p)}")
             lines.append("\t\t\t]")
         for flag in ("hide_text_until_complete", "hide_until_deps_complete", "hide_details_until_startable"):
             if q.get(flag):
@@ -301,11 +306,11 @@ def render_chapter(ch: dict, group_id: str, order_index: int) -> str:
         if q.get("size", 1.0) != 1.0:
             lines.append(f'\t\t\tsize: {q["size"]}d')
         if q.get("subtitle"):
-            lines.append(f'\t\t\tsubtitle: {snbt_str(q["subtitle"])}')
+            lines.append(f'\t\t\tsubtitle: {snbt_text(q["subtitle"])}')
         lines.append("\t\t\ttasks: [")
         lines.extend(render_task(t) for t in q["tasks"])
         lines.append("\t\t\t]")
-        lines.append(f'\t\t\ttitle: {snbt_str(q["title"])}')
+        lines.append(f'\t\t\ttitle: {snbt_text(q["title"])}')
         lines.append(f'\t\t\tx: {q["x"]}d')
         lines.append(f'\t\t\ty: {q["y"]}d')
         lines.append("\t\t}")
@@ -318,7 +323,7 @@ def render_chapter(ch: dict, group_id: str, order_index: int) -> str:
 
     subtitle_line = ""
     if ch.get("subtitle"):
-        subtitle_line = "\tsubtitle: [" + snbt_str(ch["subtitle"]) + "]\n"
+        subtitle_line = "\tsubtitle: [" + snbt_text(ch["subtitle"]) + "]\n"
 
     return (
         "{\n"
@@ -335,7 +340,7 @@ def render_chapter(ch: dict, group_id: str, order_index: int) -> str:
         + "\n".join(q_blocks)
         + "\n\t]\n"
         + subtitle_line
-        + f'\ttitle: {snbt_str(ch["title"])}\n'
+        + f'\ttitle: {snbt_text(ch["title"])}\n'
         "}\n"
     )
 
@@ -361,6 +366,6 @@ def render_reward_table(rt: dict) -> str:
         "\trewards: [\n"
         + "\n".join(r_blocks)
         + "\n\t]\n"
-        f'\ttitle: {snbt_str(rt["title"])}\n'
+        f'\ttitle: {snbt_text(rt["title"])}\n'
         "}\n"
     )

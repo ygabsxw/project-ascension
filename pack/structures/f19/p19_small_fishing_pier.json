@@ -1,0 +1,59 @@
+{
+  "id": "p19_small_fishing_pier",
+  "title": "Píer de pesca",
+  "kind": "natural",
+  "category": "costa",
+  "function": "píer com casa de isca",
+  "organization": "",
+  "era": 1,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:beach",
+    "regions_unexplored:grassy_beach",
+    "biomesoplenty:dune_beach",
+    "minecraft:stony_shore",
+    "biomesoplenty:gravel_beach",
+    "regions_unexplored:gravel_beach"
+  ],
+  "equipment": [
+    "minecraft:loom",
+    "minecraft:smoker",
+    "refurbished_furniture:light_freezer"
+  ],
+  "decoration": [
+    "mcwdoors:spruce_classic_door",
+    "supplementaries:rope",
+    "hybrid_aquatic:oak_crate",
+    "mcwfurnitures:spruce_counter",
+    "cluttered:assorted_glass_jars",
+    "hybrid_aquatic:buoy",
+    "supplementaries:jar"
+  ],
+  "recoverable": [
+    "minecraft:loom",
+    "minecraft:smoker",
+    "refurbished_furniture:light_freezer"
+  ],
+  "recovery": "Leve defumador, tear, congelador e barris.",
+  "manual": [
+    "A casa de isca fica na areia. O píer sai da porta norte e termina em cruz.",
+    "O varal de rede e as caixas ficam na ponta."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Casa e píer",
+      7,
+      12,
+      10
+    ]
+  ],
+  "placement": {
+    "mode": "coast",
+    "ground": 6,
+    "spacing": 40,
+    "depth": 1,
+    "radius": 24
+  }
+}

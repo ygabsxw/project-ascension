@@ -34,7 +34,7 @@
 					type: "item"
 				}
 			]
-			title: "Guia: IE & PneumaticCraft"
+			title: "Guia: IE \\& PneumaticCraft"
 			x: 0.0d
 			y: 0.0d
 		}
@@ -71,7 +71,7 @@
 					type: "item"
 				}
 			]
-			title: "IE · Coke Oven & Blast Furnace"
+			title: "IE · Coke Oven \\& Blast Furnace"
 			x: 2.0d
 			y: 3.0d
 		}
@@ -113,7 +113,7 @@
 					type: "item"
 				}
 			]
-			title: "IE · Energia, Fios & Garden Cloche"
+			title: "IE · Energia, Fios \\& Garden Cloche"
 			x: 2.0d
 			y: 4.5d
 		}
@@ -318,11 +318,11 @@
 					type: "item"
 				}
 			]
-			title: "PNC · Drones & Amadron"
+			title: "PNC · Drones \\& Amadron"
 			x: 6.0d
 			y: 1.5d
 		}
 	]
 	subtitle: ["Multiblocos de aço, fios de energia, ar comprimido, placas de circuito e drones"]
-	title: "Immersive Engineering & PneumaticCraft (Guia Completo)"
+	title: "Immersive Engineering \\& PneumaticCraft (Guia Completo)"
 }

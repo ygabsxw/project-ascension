@@ -1,0 +1,54 @@
+{
+  "id": "p19_small_downed_aircraft_b",
+  "title": "Helicóptero na clareira",
+  "kind": "piece",
+  "category": "aviação",
+  "function": "Helicóptero amarrado em pátio de toras, com lona e tambores",
+  "organization": "Aether Institute",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [],
+  "equipment": [
+    "simulated:altitude_sensor",
+    "simulated:red_portable_engine",
+    "simulated:rope_winch",
+    "simulated:steering_wheel"
+  ],
+  "decoration": [
+    "regions_unexplored:red_painted_planks",
+    "regions_unexplored:red_painted_slab",
+    "regions_unexplored:white_painted_planks",
+    "simulated:black_symmetric_sail",
+    "regions_unexplored:gray_painted_slab",
+    "simulated:red_symmetric_sail",
+    "createdeco:zinc_door",
+    "create:black_seat",
+    "regions_unexplored:white_painted_slab",
+    "simulated:white_symmetric_sail",
+    "simulated:yellow_symmetric_sail",
+    "create:andesite_casing",
+    "create:andesite_ladder",
+    "create:industrial_iron_block"
+  ],
+  "recoverable": [
+    "simulated:altitude_sensor",
+    "simulated:red_portable_engine",
+    "simulated:rope_winch",
+    "simulated:steering_wheel"
+  ],
+  "recovery": "Motor e instrumentos saem com picareta ou Wrench, vazios. O resto é madeira, vela e lona comum.",
+  "manual": [
+    "A tripulação saiu a pé e levou o que podia: não há ninguém no local.",
+    "O helicóptero foi deixado amarrado, sem duas pás. Rotor e cauda são cenário."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Clareira e cabine",
+      1,
+      6,
+      4
+    ]
+  ]
+}

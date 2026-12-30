@@ -1,0 +1,52 @@
+{
+  "id": "p19_small_fishing_pier_b",
+  "title": "Rampa de pesca",
+  "kind": "piece",
+  "category": "costa",
+  "function": "rampa de barco com galpão aberto",
+  "organization": "",
+  "era": 1,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:beach",
+    "regions_unexplored:grassy_beach",
+    "biomesoplenty:dune_beach",
+    "minecraft:stony_shore",
+    "biomesoplenty:gravel_beach",
+    "regions_unexplored:gravel_beach"
+  ],
+  "equipment": [
+    "create:rope_pulley",
+    "minecraft:cauldron",
+    "minecraft:crafting_table",
+    "minecraft:grindstone",
+    "minecraft:smithing_table"
+  ],
+  "decoration": [
+    "supplementaries:rope",
+    "hybrid_aquatic:oak_crate",
+    "mcwdoors:spruce_classic_door"
+  ],
+  "recoverable": [
+    "create:rope_pulley",
+    "minecraft:cauldron",
+    "minecraft:crafting_table",
+    "minecraft:grindstone",
+    "minecraft:smithing_table"
+  ],
+  "recovery": "Leve polia de corda, bancada de ferraria e caldeirão.",
+  "manual": [
+    "O bote no berço é cenário feito de blocos.",
+    "A polia do galpão é real, mas está sem força: ligue uma fonte de rotação do Create."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Rampa e galpão",
+      6,
+      12,
+      10
+    ]
+  ]
+}
