@@ -1,5 +1,36 @@
 # Estado do desenvolvimento
 
+## 29/12/2026 — Fase 17 · Integração espacial, expansão orbital e Lote 3 · 0.9.0
+
+**Fase 17 concluída localmente (sem commit/push automático; nenhuma fase seguinte iniciada).** Todo o conteúdo das Fases 0–16 e o hotfix `Botania Revived 3.0.10 × Productive Bees 1.21.1-13.14.0` foram preservados (`dist/p17/baseline_quest_ids.json`: `71` capítulos, `610` quests, `14` links). Relatório completo em [docs/phase17-expansion-space.md](../docs/phase17-expansion-space.md).
+
+### Totais finais da versão `0.9.0`
+
+- **Mods externos (`pack/lock.json`):** **`374`** (`+13`: `3` espaciais + `10` Lote 3) · **Catálogo:** **`425`** entradas (`374` resolvidas, `51` rejeitadas/adiadas).
+- **Perfis (cliente / servidor / índice `.mrpack`):** `core` (`369/338/371`) · `visual` (`372/338/374`) · `fallback` (`368/337/370`) · `cosmonautics` lab (`21/19/21`).
+- **Conteúdo:** **`49` estruturas naturais** (`174` templates, `49/49` recuperáveis), **`48` schematics Create**, **`204` tabelas de loot**, **`221` construções no visualizador**, **`9` grupos (`10` runtime) / `78` capítulos / `702` quests PT-BR**, **`106` exclusões EMC (`42` positivos)**.
+
+### Entrega dos Lotes 1–3 e correções
+
+- **Lotes 1–2 (Integração Espacial):** `Create Cosmonautics 26.12.310` (`micg1iTH`/`ra9FEsE4`) + `Ad Astranautics 0.2.1-beta` (CF `1837667`/`10117337`, Rapier f64 nativo ARM64) + `Cosmonautics: Warp Drive 1.2.1-beta.1` (`hS575ieU`/`ZvosD2qK`, MIT); configs `ad_astranautics-server.toml`/`rocketnautics-server.toml`; laboratório de `21` mods preservado. `04_ascension_phase17_space.js` (`8` receitas `ascension:p17_*`, tags `rocketnautics:rocket_fuel`/`oxidizer`), `+9` exclusões `emc: 0`, `+6` estruturas espaciais (`ORBITAL_BIOMES = ["ad_astra:orbit"]` para evitar `ILootrBlockEntity` em `ad_astranautics:space`), `+12` loot tables, `+12` schematics, `+7` capítulos / `+92` quests (`SputnikPeripheral` + `ThrusterMethods` + 14 megaprojetos).
+- **Lote 3 (Biomas, Fauna, Performance & Shaders):** `[Let's Do] BloomingNature 1.1.15`, `Biolith 3.0.14` (`side_override_reason` client+server), `Biomes O' Plenty 21.1.0.15`, `Unusual Prehistory 2 2.0.0-beta4`, `Sinew 1.5.0`, `Lithium 0.15.4` (Sable desabilita mixins conflitantes nativamente), `ImmediatelyFast 1.6.16` (safe no Apple M5 + compat Ad Astranautics), `ServerCore 1.5.19` (`server-only`), e `Iris 1.8.14-beta.1` + `Iris & Oculus Flywheel Compat 2.4.0` exclusivos do perfil `visual`. `Terralith`, `Incendium` (`5.4.4` alpha), `Blood Magic`, `Blue Skies`, `Thermal Expansion` e `MineJurassic: Hammond's Legacy` (`355,02 MB`) mantidos fora com justificativas atualizadas em `pack/catalog.json`; `Decorative Blocks Reborn 6.0.3` já estava `resolved`.
+- **Correções descobertas nos testes reais:** (1) `rocketnautics:fluid_hose` (não registrado em runtime na `26.12.310`) substituído por `rocketnautics:hose_anchor` em `p17_space_program.py` e `space_p17.py` (`0` ocorrências restantes); (2) `Biolith 3.0.14` promovido a `client+server` com `side_override_reason` após `NoClassDefFoundError` em `WorldgenRegistry.init()` do `BloomingNature` no cliente.
+
+### Evidências reais desta rodada
+
+- **Offline:** `pack.py check` (4 perfis), `audit_progression.py` (`PASSED`, `78` cap. / `702` quests / `737` itens / `106` EMC / `0` erros), `audit_structures.py` (`PASSED`, `49/49` recuperáveis / `0` erros) e `tests/release.py` (`OK`).
+- **Lotes 1–2 (servidor):** `test_both.log` (`exit 0`, `Done 94.2s`, `6/6` dimensões, `20.0 TPS`); `server_lote2.log` (`exit 0`, `Done 84.6s`, `6/6 /loot spawn`, `6/6 /place structure`, `*20.0` TPS, `0` erros `LootrAPI`/`Watchdog`); `server_lote2_reopen.log` (`exit 0`, `Done 57.4s`, `20.0 TPS`, `0` erros).
+- **Servidor final combinado (`dist/p17/final/`, `338` JARs, Overworld normal):** `server_p17_final.log` (`exit 0`, `Done 100.9s`, `Biolith`+`TerraBlender`, Chunky **`289` chunks em `16s`**, `4/4` abelhas `AscensionBeeTest` em `flower_pos [7, 181, 4]` sem `ClassCastException`, `5/5` KubeJS `0` erros / `63` add / `0` fail, `78` cap. / `702` quests, `20.0/*20.0 TPS`); `server_p17_reopen.log` (`exit 0`, `Done 64.9s`, `20.0 TPS`, `0` erros pós-boot).
+- **Cliente gráfico Apple M5 (`dist/p17/final/client_core.log`, `core`, `369` JARs, `9 GiB`):** `exit 0`, `GL info: Apple M5 GL version 4.1 Metal - 91.7`, `2/2` KubeJS startup + `2/2` client `0` erros, `Sound engine started` em **`129.5s`**, `alive_after_10s=True`, **`0` `FATAL`, `0` `OutOfMemoryError`, `0` `CrashReport`, `0` `MixinApplyError`, `0` `fluid_hose`**, `0` processos Java do jogo residuais.
+- **Documentação atualizada:** [docs/phase17-expansion-space.md](../docs/phase17-expansion-space.md), [docs/lista-de-mods.md](../docs/lista-de-mods.md), [README.md](../README.md) e [CHANGELOG.md](../CHANGELOG.md).
+
+### Pendências manuais antes de declarar release estável
+
+1. Voo físico real (`Cosmonautics` + `Ad Astranautics`), acoplamento, salto de dobra (`Cosmowarp`) e scripts Lua (`SputnikPeripheral` / `ThrusterMethods`) in-game.
+2. Montagem prática dos schematics espaciais e inspeção visual das 6 estruturas em `ad_astra:earth_orbit` / Lua.
+3. Sessão gráfica do perfil `visual` (`Iris` + `Iris Flywheel Compat` + `Distant Horizons` + veículos em movimento).
+4. Multiplayer real com 2+ contas (FTB Teams, AeroClaims em órbita, Lootr, Simple Voice Chat, reconexão), Windows 16 GB e importação gráfica no Prism Launcher.
+
 ## 29/12/2026 — Hotfix Fase 16 · Compatibilidade Botania Revived × Productive Bees · 0.9.0
 
 **Bloqueador de estabilidade da Fase 16 resolvido permanentemente (sem commit/push automático, ambos os mods preservados, `361` mods mantidos e nenhum JAR de terceiro modificado).**

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#ascension:has_structure/deep_space_observatory",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "ascension:deep_space_observatory",
+  "size": 1,
+  "start_height": {
+    "absolute": 160
+  },
+  "max_distance_from_center": 48,
+  "use_expansion_hack": false
+}

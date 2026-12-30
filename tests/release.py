@@ -80,7 +80,7 @@ def check_cosmonautics_profile():
     chapter = "config/ftbquests/quests/chapters/laboratorio_orbital.snbt"
     with ZipFile(str(base) + ".mrpack") as client, ZipFile(str(base) + "-server.zip") as server:
         index = json.loads(client.read("modrinth.index.json"))
-        assert "micg1iTH" not in main_projects
+        assert {"micg1iTH", "1837667", "hS575ieU"} <= main_projects
         assert len(index["files"]) == len(pack.EXPERIMENTAL_MODS) + 1
         assert any("cosmonautics-" in mod["path"] for mod in index["files"])
         assert not any("adastra" in mod["path"] for mod in index["files"])

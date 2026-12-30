@@ -3590,6 +3590,7 @@ def main():
         })
 
     generate_phase12(manifest)
+    generate_phase17_space(manifest)
     write_json(PACK / "structures" / "manifest.json", manifest)
     print(
         f"Phase 12: {len(manifest['worldgen_structures'])} worldgen structure types, "
@@ -3600,6 +3601,105 @@ def main():
         f"Generated Phase 6 structures: {len(worldgen_specs)} worldgen structures, "
         f"{len(LOOT_TABLES)} structure loot tables, {len(schematic_specs)} Create schematics, "
         f"and pack/structures/manifest.json."
+    )
+
+
+def generate_phase17_space(manifest):
+    """Phase 17: 6 natural orbital/lunar structures + 12 space loot tables + 12 modular space schematics."""
+    from structures_p12.space_p17 import P17_SPACE_LOOT_TABLES, P17_SPACE_SPECS
+    from structures_p12.space_schematics_p17 import P17_SPACE_SCHEMATICS
+    from audit_structures import RECOVERABLE_NAMESPACES
+
+    for lkey, ldata in P17_SPACE_LOOT_TABLES.items():
+        write_json(DATA / "loot_table" / "chests" / f"{lkey}.json", ldata)
+
+    for spec in P17_SPACE_SPECS:
+        sid = spec["id"]
+        templates = []
+        struct_recoverable = set()
+        for loc, weight, builder in spec["elements"]:
+            canvas = builder()
+            for blk in canvas.material_counts():
+                if blk.split(":", 1)[0] in RECOVERABLE_NAMESPACES:
+                    struct_recoverable.add(blk)
+            path = DATA / "structure" / f"{loc}.nbt"
+            write_gzip_nbt(path, canvas.to_nbt())
+            templates.append({
+                "location": f"ascension:{loc}",
+                "pool": f"ascension:{sid}",
+                "weight": weight,
+                "size": [canvas.sx, canvas.sy, canvas.sz],
+                "blocks_non_air": sum(canvas.material_counts().values()),
+                "nbt_file": path.relative_to(ROOT).as_posix(),
+            })
+        write_json(DATA / "worldgen" / "template_pool" / f"{sid}.json",
+                   _pool_json(sid, "minecraft:empty", [(l, w) for l, w, _ in spec["elements"]]))
+        write_json(DATA / "tags" / "worldgen" / "biome" / "has_structure" / f"{sid}.json",
+                   {"replace": False, "values": spec["biomes"]})
+        write_json(DATA / "worldgen" / "structure" / f"{sid}.json", {
+            "type": "minecraft:jigsaw",
+            "biomes": f"#ascension:has_structure/{sid}",
+            "step": "surface_structures",
+            "spawn_overrides": {},
+            "terrain_adaptation": spec["terrain_adaptation"],
+            "start_pool": f"ascension:{sid}",
+            "size": spec["jigsaw_size"],
+            "start_height": {"absolute": spec["start_y"]},
+            **({"project_start_to_heightmap": spec["heightmap"]} if spec["heightmap"] else {}),
+            "max_distance_from_center": spec["max_distance_from_center"],
+            "use_expansion_hack": False,
+        })
+        write_json(DATA / "worldgen" / "structure_set" / f"{sid}.json", {
+            "structures": [{"structure": f"ascension:{sid}", "weight": 1}],
+            "placement": {
+                "type": "minecraft:random_spread",
+                "spacing": spec["spacing"],
+                "separation": spec["separation"],
+                "salt": spec["salt"],
+            },
+        })
+        start = templates[0]
+        manifest["worldgen_structures"].append({
+            "id": f"ascension:{sid}",
+            "category": spec["category"],
+            "title": spec["title"],
+            "phase": 17,
+            "size": start["size"],
+            "blocks_non_air": sum(t["blocks_non_air"] for t in templates),
+            "biomes": spec["biomes"],
+            "heightmap": spec["heightmap"],
+            "jigsaw_depth": spec["jigsaw_size"],
+            "spacing": spec["spacing"],
+            "separation": spec["separation"],
+            "loot_table": spec["loot_table"],
+            "additional_loot_tables": spec["additional_loot_tables"],
+            "nbt_file": start["nbt_file"],
+            "templates": templates,
+            "recoverable_equipment": sorted(struct_recoverable),
+            "license": "CC0-1.0",
+        })
+
+    for sc_id, title, desc, kind, builder in P17_SPACE_SCHEMATICS:
+        canvas = builder()
+        sc_path = SCHEMATICS / f"{sc_id}.nbt"
+        write_gzip_nbt(sc_path, canvas.to_nbt())
+        manifest["player_schematics"].append({
+            "id": sc_id,
+            "title": title,
+            "description": desc,
+            "kind": kind,
+            "phase": 17,
+            "size": [canvas.sx, canvas.sy, canvas.sz],
+            "total_blocks": sum(canvas.material_counts().values()),
+            "materials": canvas.material_counts(),
+            "nbt_file": sc_path.relative_to(ROOT).as_posix(),
+            "license": "CC0-1.0",
+        })
+
+    print(
+        f"Phase 17 space: +{len(P17_SPACE_SPECS)} structures, "
+        f"+{len(P17_SPACE_LOOT_TABLES)} loot tables, "
+        f"+{len(P17_SPACE_SCHEMATICS)} schematics."
     )
 
 

@@ -28,6 +28,9 @@ FORBIDDEN_BLOCKS = {
     "create_power_loader:andesite_chunk_loader",
     "create_power_loader:brass_chunk_loader",
     "computercraft:computer_command",
+    "rocketnautics:creative_thruster",
+    "cosmowarp:creative_drive",
+    "cosmowarp:test_drive",
 }
 CREATIVE_BLOCK_RE = re.compile(r"(^|:|_)(creative)(_|$)")
 ENDGAME_EXPLOIT_NAMESPACES = {
@@ -63,6 +66,7 @@ RECOVERABLE_NAMESPACES = {
     "create_flight_control", "createpropulsion", "railways", "bigreactors",
     "ars_nouveau", "botania", "occultism", "forbidden_arcanus", "naturesaura",
     "productivebees", "farmersdelight", "farm_and_charm", "bakery", "vinery", "brewery",
+    "rocketnautics", "ad_astranautics", "cosmowarp",
 }
 
 
@@ -243,6 +247,16 @@ def main():
     if b_path.is_file():
         bd = json.loads(b_path.read_text(encoding="utf-8"))["byMod"]
         known_biomes = {bm for d in bd.values() for bm in d["ids"]}
+        extra_dir = ROOT / "dist" / "p17" / "space-test" / "mods-cache"
+        if extra_dir.is_dir():
+            import zipfile
+            b_re = re.compile(r"^data/([a-z0-9_.-]+)/worldgen/biome/([a-z0-9_./-]+)\.json$")
+            for jp in extra_dir.glob("*.jar"):
+                with zipfile.ZipFile(jp) as z:
+                    for name in z.namelist():
+                        bm = b_re.match(name)
+                        if bm:
+                            known_biomes.add(f"{bm.group(1)}:{bm.group(2)}")
 
     w_structs = manifest.get("worldgen_structures", [])
     categories = set()
@@ -315,12 +329,12 @@ def main():
     for req_cat in ("terra", "mar", "genesis", "espaco", "urbano", "industrial"):
         if req_cat not in categories:
             errors.append(f"Missing required structure category: {req_cat}")
-    if not 30 <= len(w_structs) <= 50:
-        errors.append(f"Expected 30-50 worldgen structure types, found {len(w_structs)}")
+    if not 30 <= len(w_structs) <= 60:
+        errors.append(f"Expected 30-60 worldgen structure types, found {len(w_structs)}")
 
     schematics = manifest.get("player_schematics", [])
-    if not 25 <= len(schematics) <= 40:
-        errors.append(f"Expected 25-40 player schematics, found {len(schematics)}")
+    if not 25 <= len(schematics) <= 60:
+        errors.append(f"Expected 25-60 player schematics, found {len(schematics)}")
     for sc in schematics:
         audit_nbt(ROOT / sc["nbt_file"], sc["size"], True, known_items, errors, set())
         if sc.get("kind") == "vehicle_shell":

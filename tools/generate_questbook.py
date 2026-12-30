@@ -42,6 +42,7 @@ from questbook_data.p11_magic_genesis import build_p11_magic_genesis
 from questbook_data.p11_farm_deco_endgame import build_p11_farm_deco_endgame
 from questbook_data.p14_endgame_integration import build_p14_endgame_integration
 from questbook_data.p16_salvage_recovery import build_p16_salvage_recovery
+from questbook_data.p17_space_program import build_p17_space_program
 
 
 def build_reward_tables() -> list[dict]:
@@ -168,6 +169,7 @@ def generate_questbook():
     p11_fde = build_p11_farm_deco_endgame()
     p14_eg = build_p14_endgame_integration()
     p16_sr = build_p16_salvage_recovery()
+    p17_sp = build_p17_space_program()
 
     # Split Phase 11 chapters cleanly into preserved 6 groups + 3 new thematic groups (9 total)
     groups = [
@@ -176,7 +178,7 @@ def generate_questbook():
         ("group.create_vehicles", "Engenharia Create & Veículos", build_group_03_create() + p11_create + [vehicle_chapter()]),
         ("group.tech_endgame", "Tecnologia, Indústria & Endgame", build_group_04_tech() + p11_mmo + p11_tars[:3] + p11_fde[2:4] + p14_eg),
         ("group.ae_rs_logistics", "AE2, RS2, Logística & Computação", p11_tars[3:]),
-        ("group.space_exploration", "Espaço & Exploração", build_group_05_space_exploration() + p11_sp + [expeditions()] + p16_sr),
+        ("group.space_exploration", "Espaço & Exploração", build_group_05_space_exploration() + p11_sp + [expeditions()] + p16_sr + p17_sp),
         ("group.magic_genesis_projects", "Magia & Dimensões", build_group_06_magic_genesis_projects() + p11_mg[:3]),
         ("group.genesis_colonies", "Genesis, Fazenda & Colônias", p11_mg[3:] + p11_fde[:2]),
         ("group.building_qol", "Construção, Economia & QoL", p11_fde[4:]),

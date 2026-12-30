@@ -18,10 +18,12 @@ PACK = ROOT / "pack"
 DIST = ROOT / "dist"
 DISTANT_HORIZONS = "uCdwusMi"
 SSRD = "fJ183v3D"
+IRIS = "YL57xq9U"
+IRIS_FLW = "ndHYMY2K"
 PROFILES = {
-    "core": {DISTANT_HORIZONS},
+    "core": {DISTANT_HORIZONS, IRIS, IRIS_FLW},
     "visual": set(),
-    "fallback": {DISTANT_HORIZONS, SSRD},
+    "fallback": {DISTANT_HORIZONS, SSRD, IRIS, IRIS_FLW},
 }
 EXPERIMENTAL_PROFILE = "cosmonautics"
 EXPERIMENTAL_MODS = {

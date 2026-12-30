@@ -390,6 +390,42 @@
       "emc": 0
     },
     {
+      "id": "ad_astranautics:steel_engine",
+      "emc": 0
+    },
+    {
+      "id": "rocketnautics:sputnik",
+      "emc": 0
+    },
+    {
+      "id": "rocketnautics:rocket_thruster",
+      "emc": 0
+    },
+    {
+      "id": "rocketnautics:booster_thruster",
+      "emc": 0
+    },
+    {
+      "id": "rocketnautics:vector_thruster",
+      "emc": 0
+    },
+    {
+      "id": "rocketnautics:magnetic_stabilizer",
+      "emc": 0
+    },
+    {
+      "id": "rocketnautics:titanium_alloy",
+      "emc": 0
+    },
+    {
+      "id": "cosmowarp:warp_drive",
+      "emc": 0
+    },
+    {
+      "id": "cosmowarp:hyper_drive",
+      "emc": 0
+    },
+    {
       "id": "minecraft:stone",
       "emc": 1
     },

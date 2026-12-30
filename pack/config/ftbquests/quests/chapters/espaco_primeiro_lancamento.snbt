@@ -1,0 +1,404 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "espaco_primeiro_lancamento"
+	group: "5A31534C146836A1"
+	icon: { id: "ad_astra:launch_pad" }
+	id: "601D573F14D8090F"
+	order_index: 12
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Antes de decolar, confirme: combustível de ida e volta, reserva de oxigênio, traje selado, bateria carregada e ponto de retorno registrado."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:launch_pad" }
+			id: "5882CBAEEAA774D4"
+			optional: true
+			rewards: [
+				{
+					id: "68B150BDB7159BF7"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Planejamento evita perder a nave"
+			tasks: [
+				{
+					id: "29C5DA064B2A84AA"
+					item: { count: 1, id: "ad_astra:launch_pad" }
+					type: "item"
+				}
+			]
+			title: "Checklist Pré-Voo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5882CBAEEAA774D4"]
+			description: [
+				"Processe óleo com a Fuel Refinery do Ad Astra (ou integre diesel/gasolina na taxa 1:1 da Fase 14)."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:fuel_refinery" }
+			id: "5326AC640E32A1FF"
+			optional: true
+			rewards: [
+				{
+					id: "73FD1324CB1ACA4A"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transforme petróleo em propelente"
+			tasks: [
+				{
+					id: "62B5BF6E30943A75"
+					item: { count: 1, id: "ad_astra:fuel_refinery" }
+					type: "item"
+				}
+			]
+			title: "Refinaria de Combustível"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5882CBAEEAA774D4"]
+			description: [
+				"O oxygen_loader abastece seus tanques portáteis e trajes com oxigênio extraído da água."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:oxygen_loader" }
+			id: "5AD7F23658FF3DCF"
+			optional: true
+			rewards: [
+				{
+					id: "5E1EB37343AB6579"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Suporte à vida básico"
+			tasks: [
+				{
+					id: "383BCF67CE45F54A"
+					item: { count: 1, id: "ad_astra:oxygen_loader" }
+					type: "item"
+				}
+			]
+			title: "Carregador de Oxigênio"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5326AC640E32A1FF"]
+			description: [
+				"O Fuel Loader do Giselle Addon abastece foguetes estacionados diretamente pela rede de fluidos."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra_giselle_addon:fuel_loader" }
+			id: "363DA05EC2B59726"
+			optional: true
+			rewards: [
+				{
+					id: "1402319D2A1C7059"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Logística prática de plataforma"
+			tasks: [
+				{
+					id: "5207DA75AF016E29"
+					item: { count: 1, id: "ad_astra_giselle_addon:fuel_loader" }
+					type: "item"
+				}
+			]
+			title: "Abastecimento Automático (Giselle)"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5AD7F23658FF3DCF"]
+			description: [
+				"Leve sempre uma oxygen_can reserva caso fique longe da estação ou do foguete."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra_giselle_addon:oxygen_can" }
+			id: "17737CDF48E82325"
+			optional: true
+			rewards: [
+				{
+					id: "4FB4623A1464F98E"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Margem de segurança extra"
+			tasks: [
+				{
+					id: "22C1257B59207E70"
+					item: { count: 1, id: "ad_astra_giselle_addon:oxygen_can" }
+					type: "item"
+				}
+			]
+			title: "Lata de Oxigênio Reserva"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["363DA05EC2B59726"]
+			description: [
+				"Use o hose_anchor do Cosmonautics junto com Fluid Pipes e Fluid Tanks do Create para equalizar combustível entre a estação e o foguete."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:hose_anchor" }
+			id: "6289618108C96432"
+			optional: true
+			rewards: [
+				{
+					id: "181D1C434D04AA64"
+					xp: 70
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Abasteça naves e estações"
+			tasks: [
+				{
+					id: "39B8EF9FBCB7491A"
+					item: { count: 1, id: "rocketnautics:hose_anchor" }
+					type: "item"
+				}
+			]
+			title: "Conexões de Fluidos e Âncoras"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5882CBAEEAA774D4"]
+			description: [
+				"Use o schematic ascension_space_starter_rocket na Schematic Table para montar seu primeiro foguete físico em poucos minutos."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "create:schematic" }
+			id: "596F7FA999E6C639"
+			optional: true
+			rewards: [
+				{
+					id: "5ACAE235CF13D25B"
+					xp: 85
+					type: "xp"
+				}
+				{
+					id: "3F2B593BA6EAC3BC"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Plantas prontas no Create"
+			tasks: [
+				{
+					id: "4DE3F843FD264C85"
+					title: "[Checklist manual] Abri ou montei o schematic ascension_space_starter_rocket."
+					type: "checkmark"
+				}
+			]
+			title: "Schematic: Foguete Inicial"
+			x: 12.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["596F7FA999E6C639"]
+			description: [
+				"Ao subir além do limite atmosférico com uma nave física, Ad Astranautics transiciona para ad_astranautics:space mantendo geometria, inventários e passageiros."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astranautics:steel_engine" }
+			id: "17B4D0B27F8AC647"
+			optional: true
+			rewards: [
+				{
+					id: "27C10281798FCCB6"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "6D842CBDCC7B70BB"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Subida contínua para o espaço"
+			tasks: [
+				{
+					id: "198CD6BEB230C4D6"
+					title: "[Checklist manual] Cheguei em ad_astranautics:space ou ad_astra:earth_orbit."
+					type: "checkmark"
+				}
+			]
+			title: "Primeira Órbita (Ad Astranautics)"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["17B4D0B27F8AC647"]
+			description: [
+				"A campanha principal usa ad_astra:moon (Desh, minérios e dungeons). O Cosmonautics também mantém rocketnautics:moon para exploração física."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:raw_desh" }
+			id: "4E76D2D4CB007763"
+			optional: true
+			rewards: [
+				{
+					id: "2F7BCEE91053DF56"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "18230493971CA892"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ad Astra ou Cosmonautics"
+			tasks: [
+				{
+					id: "3F8D691324CCCBED"
+					title: "[Checklist manual] Pousei na Lua e coletei amostras lunares."
+					type: "checkmark"
+				}
+			]
+			title: "Primeira Alunissagem (Lua)"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["4E76D2D4CB007763"]
+			description: [
+				"A nova estrutura lunar_emergency_bunker gera na Lua com O2, carregador, combustível, peças de foguete e loot temático."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:lunar_regolith_brick" }
+			id: "25BE1CB12AA1D533"
+			optional: true
+			rewards: [
+				{
+					id: "6BD250B7796B0137"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "62AED23068D44205"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Procure socorro na superfície"
+			tasks: [
+				{
+					id: "379C4632CF7C6E8C"
+					title: "[Checklist manual] Localizei ou explorei um lunar_emergency_bunker."
+					type: "checkmark"
+				}
+			]
+			title: "Abrigo de Emergência Lunar"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["4E76D2D4CB007763"]
+			description: [
+				"Use freios RCS/retrógrados ao retornar para o planeta — PlanetApproach aplica desaceleração automática em aproximações de Ad Astranautics."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:desh_plate" }
+			id: "40ECE6CC608E7A0D"
+			optional: true
+			rewards: [
+				{
+					id: "2558B3F40FA24851"
+					xp: 110
+					type: "xp"
+				}
+				{
+					id: "1F3FC2984C270E34"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Controle velocidade no pouso"
+			tasks: [
+				{
+					id: "497DCECC92DE24C8"
+					title: "[Checklist manual] Retornei da órbita/Lua ao Overworld em segurança."
+					type: "checkmark"
+				}
+			]
+			title: "Procedimento de Reentrada"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["40ECE6CC608E7A0D"]
+			description: [
+				"Plante bandeiras do Ad Astra em suas bases: o Ad Astranautics transforma bandeiras em waypoints orbitais visíveis na reentrada."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:iron_plating" }
+			id: "138C9531FCF4AD40"
+			optional: true
+			rewards: [
+				{
+					id: "1885E0A440893778"
+					xp: 80
+					type: "xp"
+				}
+				{
+					id: "31DFE8043DAADA0C"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Waypoints no céu"
+			tasks: [
+				{
+					id: "2D89422414510FA8"
+					title: "[Checklist manual] Marquei minha plataforma principal com uma bandeira/waypoint."
+					type: "checkmark"
+				}
+			]
+			title: "Sinalização de Pouso & Bandeiras"
+			x: 0.0d
+			y: 1.9d
+		}
+	]
+	subtitle: ["Da plataforma terrestre à órbita e retorno seguro ao Overworld"]
+	title: "Programa Espacial · 2. Primeiro Lançamento"
+}

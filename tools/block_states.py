@@ -24,6 +24,7 @@ CACHE = ROOT / "dist/p12/blockstates.json"
 ITEM_CACHE = ROOT / "dist/p16/item_registry.json"
 VANILLA = Path.home() / "Documents/curseforge/minecraft/Install/versions/1.21.1/1.21.1.jar"
 MOD_DIR_CANDIDATES = (ROOT / "dist/p15/client/mods", ROOT / "dist/0.9.0-core/client/mods")
+EXTRA_MOD_DIRS = (ROOT / "dist/p17/space-test/mods-cache",)
 NAME = re.compile(r"^assets/([a-z0-9_.-]+)/blockstates/([a-z0-9_./-]+)\.json$")
 ITEM_NAME = re.compile(r"^assets/([a-z0-9_.-]+)/models/item/([a-z0-9_./-]+)\.json$")
 
@@ -71,7 +72,10 @@ def jars():
     for directory in MOD_DIR_CANDIDATES:
         if directory.is_dir():
             yield from sorted(directory.glob("*.jar"))
-            return
+            break
+    for directory in EXTRA_MOD_DIRS:
+        if directory.is_dir():
+            yield from sorted(directory.glob("*.jar"))
 
 
 def _scan_archive(archive: ZipFile, states: dict, items: dict[str, set[str]], depth: int = 0):

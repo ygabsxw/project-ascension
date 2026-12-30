@@ -1,0 +1,575 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "espaco_civilizacao_megaprojetos"
+	group: "5A31534C146836A1"
+	icon: { id: "ascension:quantum_core" }
+	id: "2785CF632544E56F"
+	order_index: 17
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Nenhum destes megaprojetos é obrigatório para zerar a campanha. Eles oferecem metas criativas e cooperativas das Eras VII a X."
+				"Dica multiplayer: proteja grandes estações com FTB Chunks/AeroClaims e evite carregar permanentemente dezenas de chunks vazios."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ascension:orbital_beacon" }
+			id: "7E9ED8CFF1E4E8E8"
+			optional: true
+			rewards: [
+				{
+					id: "61B42CC85874BC4B"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.2d
+			subtitle: "Engenharia de civilização espacial"
+			tasks: [
+				{
+					id: "5C6FC7D87B465940"
+					item: { count: 1, id: "ascension:orbital_beacon" }
+					type: "item"
+				}
+			]
+			title: "Guia: 14 Megaprojetos Orbitais (Opcionais)"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7E9ED8CFF1E4E8E8"]
+			description: [
+				"Combine o schematic ascension_space_orbital_station com O2, energia solar e baús de emergência."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:iron_plating" }
+			id: "1D9AF6B913CB051B"
+			optional: true
+			rewards: [
+				{
+					id: "6484DD7FD468BA67"
+					xp: 100
+					type: "xp"
+				}
+				{
+					id: "2DDD669C7DA7CDB8"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Primeira base habitável"
+			tasks: [
+				{
+					id: "759A1BB24F8FACE8"
+					title: "[Checklist manual] Concluí a Estação Orbital Inicial."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 1 · Estação Inicial"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D9AF6B913CB051B"]
+			description: [
+				"Conecte módulos distintos por equipe (habitat, pesquisa, energia e acoplamento) com vias de acesso compartilhadas."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:steel_plating" }
+			id: "3F97918DFB56710A"
+			optional: true
+			rewards: [
+				{
+					id: "7D8C26E704CE5548"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "7EEA8569F1916558"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Base modular cooperativa"
+			tasks: [
+				{
+					id: "37FF3FD48DD3C56C"
+					title: "[Checklist manual] Concluí a Estação Internacional modular."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 2 · Estação Internacional"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D9AF6B913CB051B"]
+			description: [
+				"Erga uma doca espacial aberta com guindastes Create, bancadas de peças e abastecimento de combustível."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astranautics:steel_engine" }
+			id: "156D0C391EFEBB9C"
+			optional: true
+			rewards: [
+				{
+					id: "26D8ECDA3A68D0AC"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "69275286CF5D4E1E"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Construção e manutenção de naves"
+			tasks: [
+				{
+					id: "67603E9B1295EF21"
+					title: "[Checklist manual] Concluí o Estaleiro Orbital."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 3 · Estaleiro Orbital"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D9AF6B913CB051B"]
+			description: [
+				"Automatize a produção de ad_astra:fuel, cryo_fuel e oxigênio em tanques orbitais interligados."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:fuel_refinery" }
+			id: "3A27BF50BA8C6EFC"
+			optional: true
+			rewards: [
+				{
+					id: "2D7E56A9E3F432DA"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "2B9D4F12A79D21EB"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Processamento de propelentes"
+			tasks: [
+				{
+					id: "49642E772610D6CA"
+					title: "[Checklist manual] Concluí a Refinaria Orbital."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 4 · Refinaria Orbital"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3A27BF50BA8C6EFC"]
+			description: [
+				"Ofereça docas de mangueiras (hose_anchor) e carregamento elétrico (energizer) para frotas inteiras."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:hose_anchor" }
+			id: "2F8F9FDBC01A054C"
+			optional: true
+			rewards: [
+				{
+					id: "2102CAC4F1D1C23B"
+					xp: 120
+					type: "xp"
+				}
+				{
+					id: "5D90B5D829345254"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Posto de gasolina interplanetário"
+			tasks: [
+				{
+					id: "4A0214EB23FE8FD9"
+					title: "[Checklist manual] Concluí a Estação de Abastecimento."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 5 · Estação de Abastecimento"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["156D0C391EFEBB9C"]
+			description: [
+				"Centralize o processamento de titânio, desh, ostrum e cristais lunares coletados por naves mineradoras."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "create:mechanical_drill" }
+			id: "3A623F0C29D2ECC9"
+			optional: true
+			rewards: [
+				{
+					id: "49E486DAF00392A0"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "55B4D730C3A91B6D"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Extração de asteroides"
+			tasks: [
+				{
+					id: "1092A573F4F47C27"
+					title: "[Checklist manual] Concluí a Estação de Mineração de Asteroides."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 6 · Estação de Mineração"
+			x: 12.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["3F97918DFB56710A"]
+			description: [
+				"Monte mesa holográfica, Geo Scanners, genética ou magia integrada em uma cúpula panorâmica."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:hologram_block" }
+			id: "6584A3B647BD768F"
+			optional: true
+			rewards: [
+				{
+					id: "7CC5EDCB74C8EC8C"
+					xp: 125
+					type: "xp"
+				}
+				{
+					id: "7F5C8E195F0CD9E4"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ciência em cúpula de vidro"
+			tasks: [
+				{
+					id: "45A418B909B5FA03"
+					title: "[Checklist manual] Concluí o Laboratório e Observatório Orbital."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 7 · Laboratório & Observatório"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["6584A3B647BD768F"]
+			description: [
+				"Reúna monitores CC: Tweaked, modems Rednet e mesa holográfica para monitorar toda a frota."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "computercraft:monitor_advanced" }
+			id: "209A5C1519BF2D1A"
+			optional: true
+			rewards: [
+				{
+					id: "1DBF0E515D827CF8"
+					xp: 125
+					type: "xp"
+				}
+				{
+					id: "2A2BFA6AD1807CA8"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Telemetria e missões"
+			tasks: [
+				{
+					id: "1EB8C4784FF37A40"
+					title: "[Checklist manual] Concluí o Centro de Controle de Missões."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 8 · Centro de Controle"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["3F97918DFB56710A"]
+			description: [
+				"Construa áreas residenciais, jardins hidropônicos (Farmer's Delight), lojas e gravidade artificial (Era VIII+)."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra_giselle_addon:gravity_normalizer" }
+			id: "4CF0AE05D6104267"
+			optional: true
+			rewards: [
+				{
+					id: "583FC82BA7B9D52D"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "18CC78A0CAA53FF7"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Habitação permanente"
+			tasks: [
+				{
+					id: "631DED9DAC2C29DD"
+					title: "[Checklist manual] Concluí uma Colônia Espacial habitável."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 9 · Colônia Espacial"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["156D0C391EFEBB9C"]
+			description: [
+				"Construa ou adapte uma cargueira com motores pesados, Warp Drive e grande capacidade de carga."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "cosmowarp:warp_drive" }
+			id: "7B12DC28E57E3FF5"
+			optional: true
+			rewards: [
+				{
+					id: "221E2B42A6248C0B"
+					xp: 150
+					type: "xp"
+				}
+				{
+					id: "5D31D36AA4F39F53"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Logística interplanetária"
+			tasks: [
+				{
+					id: "1495283589E48D0A"
+					title: "[Checklist manual] Construí minha Nave Cargueira Interplanetária."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 10 · Nave Cargueira"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["7B12DC28E57E3FF5"]
+			description: [
+				"Equipe uma nave científica com Sputnik, estoque AE2, O2, quartos e Hyper Drive."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "cosmowarp:hyper_drive" }
+			id: "4501421866D1C191"
+			optional: true
+			rewards: [
+				{
+					id: "3703C8496AB5FAA1"
+					xp: 160
+					type: "xp"
+				}
+				{
+					id: "5BA1E61D8DF1D9A3"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Expedições distantes"
+			tasks: [
+				{
+					id: "16E97D20E5B6915B"
+					title: "[Checklist manual] Construí minha Nave de Exploração de Longo Alcance."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 11 · Nave de Exploração"
+			x: 0.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["209A5C1519BF2D1A"]
+			description: [
+				"Implante 4+ satélites de comunicação/Sputnik em órbita para cobertura de telemetria."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:sputnik" }
+			id: "361F4C8634BE7374"
+			optional: true
+			rewards: [
+				{
+					id: "633F8378B6BDE162"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "30970BEE3EB389B3"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Comunicação e GPS"
+			tasks: [
+				{
+					id: "469654B16763B94E"
+					title: "[Checklist manual] Implantei uma constelação de pelo menos 4 satélites."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 12 · Constelação de Satélites"
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["4CF0AE05D6104267"]
+			description: [
+				"Use mobiliário Refurbished Furniture, janelas panorâmicas e iluminação Simply Light para um hotel espacial."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "simplylight:illuminant_panel" }
+			id: "673079BEFD302DAF"
+			optional: true
+			rewards: [
+				{
+					id: "7B16E622904CC735"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "3E94DD0B3D557B58"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Construção e decoração"
+			tasks: [
+				{
+					id: "6DEC0C53B25A6092"
+					title: "[Checklist manual] Concluí a Estação Turística Orbital."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 13 · Estação Turística"
+			x: 2.4d
+			y: 3.8d
+		}
+		{
+			dependencies: [
+				"3A623F0C29D2ECC9"
+				"4501421866D1C191"
+			]
+			description: [
+				"Una Create, Mekanism, MI, Oritech, AE2/RS2, Powah e Extreme Reactors em uma superestação estática."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ascension:quantum_core" }
+			id: "30F17E0C212AD661"
+			optional: true
+			rewards: [
+				{
+					id: "257D0094F673D584"
+					xp: 180
+					type: "xp"
+				}
+				{
+					id: "35ECF5D2E1BCD4F5"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Automação espacial máxima"
+			tasks: [
+				{
+					id: "3A17087446EB885B"
+					title: "[Checklist manual] Concluí o Megacomplexo Industrial Orbital."
+					type: "checkmark"
+				}
+			]
+			title: "Megaprojeto 14 · Megacomplexo Industrial"
+			x: 4.8d
+			y: 3.8d
+		}
+		{
+			dependencies: [
+				"361F4C8634BE7374"
+				"30F17E0C212AD661"
+			]
+			description: [
+				"Sua civilização conecta Terra, Lua, Marte, planetas externos e o espaço profundo — siga para o Núcleo da Ascensão quando quiser."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ascension:ascension_core" }
+			id: "29E9EDC491DB7060"
+			optional: true
+			rewards: [
+				{
+					id: "629A3249B92CBEC8"
+					xp: 200
+					type: "xp"
+				}
+				{
+					id: "642FE648C70427E6"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Era X — Ascensão"
+			tasks: [
+				{
+					id: "23DC586F609E06FD"
+					title: "[Checklist manual] Estabeleci rotas estáveis entre pelo menos 3 corpos celestes."
+					type: "checkmark"
+				}
+			]
+			title: "Legado Multiplanetário"
+			x: 7.2d
+			y: 3.8d
+		}
+	]
+	subtitle: ["Os 14 megaprojetos orbitais opcionais para uma civilização multiplanetária"]
+	title: "Programa Espacial · 7. Civilização & Megaprojetos"
+}

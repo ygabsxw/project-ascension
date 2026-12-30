@@ -38,23 +38,23 @@ def main():
                 if sd["restrictions"]["dropFromInventory"] or sd["restrictions"]["preventPickup"] or sd["restrictions"]["hideInJei"]:
                     errors.append(f"Anti-frustration flag violated in {era['id']}")
 
-    # 2. Check DAG of milestone crafting recipes in 01_ascension_progression.js + 03_ascension_phase14_integration.js
+    # 2. Check DAG of milestone crafting recipes in 01_ascension_progression.js + 03_ascension_phase14_integration.js + 04_ascension_phase17_space.js
     recipe_js = (KUBEJS / "server_scripts" / "01_ascension_progression.js").read_text(encoding="utf-8")
     p14_js_path = KUBEJS / "server_scripts" / "03_ascension_phase14_integration.js"
-    if p14_js_path.is_file():
-        p14_js = p14_js_path.read_text(encoding="utf-8")
-    else:
-        p14_js = ""
+    p14_js = p14_js_path.read_text(encoding="utf-8") if p14_js_path.is_file() else ""
+    p17_js_path = KUBEJS / "server_scripts" / "04_ascension_phase17_space.js"
+    p17_js = p17_js_path.read_text(encoding="utf-8") if p17_js_path.is_file() else ""
     recipe_pat = r'event\.shaped\(\s*"([^"]+)"\s*,\s*\[[^\]]+\]\s*,\s*\{([^}]+)\}\s*\)(?:\.keepIngredient\([^)]+\))?\.id\(\s*"([^"]+)"\s*\)'
     recipe_blocks = re.findall(recipe_pat, recipe_js, re.S)
     p14_blocks = re.findall(recipe_pat, p14_js, re.S)
-    print(f"Parsed {len(recipe_blocks)} progression recipes in 01_ascension_progression.js + {len(p14_blocks)} in 03_ascension_phase14_integration.js")
+    p17_blocks = re.findall(recipe_pat, p17_js, re.S)
+    print(f"Parsed {len(recipe_blocks)} progression recipes in 01_ascension_progression.js + {len(p14_blocks)} in 03_ascension_phase14_integration.js + {len(p17_blocks)} in 04_ascension_phase17_space.js")
     if len(recipe_blocks) < 20:
         errors.append(f"Expected >=20 progression recipes, found {len(recipe_blocks)}")
 
     routes_by_output = {}
     recipe_inputs = {}
-    for out_raw, map_body, rid in recipe_blocks + p14_blocks:
+    for out_raw, map_body, rid in recipe_blocks + p14_blocks + p17_blocks:
         out_id = out_raw.split()[-1]
         inputs = re.findall(r'"([^"]+)"', map_body)
         routes_by_output.setdefault(out_id, []).append(rid)
@@ -314,6 +314,10 @@ def main():
         if p10_index_path.is_file():
             p10_idx = json.loads(p10_index_path.read_text(encoding="utf-8"))
             known_items.update(it for arr in p10_idx.values() for it in arr)
+        p16_reg_path = ROOT / "dist" / "p16" / "item_registry.json"
+        if p16_reg_path.is_file():
+            p16_idx = json.loads(p16_reg_path.read_text(encoding="utf-8"))
+            known_items.update(it for arr in p16_idx.values() for it in arr)
         # Note: vanilla minecraft items aren't in mod JARs; check non-minecraft items strictly!
         for it in sorted(referenced_items):
             if it.startswith("minecraft:"):
@@ -337,7 +341,7 @@ def main():
                 errors.append(f"Unknown dimension ID in FTB Quests: {d}")
 
     # Verify baseline quest IDs and quest links are 100% preserved (latest baseline first)
-    for b_rel in ("dist/p11/baseline_quest_ids.json", "dist/p14/baseline_quest_ids.json", "dist/p16/baseline_quest_ids.json"):
+    for b_rel in ("dist/p11/baseline_quest_ids.json", "dist/p14/baseline_quest_ids.json", "dist/p16/baseline_quest_ids.json", "dist/p17/baseline_quest_ids.json"):
         baseline_path = ROOT / b_rel
         if baseline_path.is_file():
             base = json.loads(baseline_path.read_text(encoding="utf-8"))

@@ -1,0 +1,464 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "espaco_infraestrutura_orbital"
+	group: "5A31534C146836A1"
+	icon: { id: "ad_astra:oxygen_distributor" }
+	id: "51956BB829E6AD57"
+	order_index: 13
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Estações orbitais recebem mais energia solar (solar_power 32 em ad_astranautics:space), não têm tempestades e servem como hub logístico interplanetário."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:solar_panel" }
+			id: "1E3002D886C0DB22"
+			optional: true
+			rewards: [
+				{
+					id: "4C9CE7A63513C14F"
+					xp: 65
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "O espaço é uma base permanente"
+			tasks: [
+				{
+					id: "238FA093ECA32AC8"
+					item: { count: 1, id: "ad_astra:solar_panel" }
+					type: "item"
+				}
+			]
+			title: "Por que construir em órbita?"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E3002D886C0DB22"]
+			description: [
+				"Use o oxygen_distributor em salas fechadas com blocos sólidos e quartz_glass para respirar sem capacete."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:oxygen_distributor" }
+			id: "4B62BDE84DFAF2E6"
+			optional: true
+			rewards: [
+				{
+					id: "55A2703BBB030A55"
+					xp: 85
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sele cada ambiente"
+			tasks: [
+				{
+					id: "70206D3D7FE78035"
+					item: { count: 1, id: "ad_astra:oxygen_distributor" }
+					type: "item"
+				}
+			]
+			title: "Pressurização de Módulos"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E3002D886C0DB22"]
+			description: [
+				"O energizer armazena energia solar e carrega baterias, trajes e ferramentas."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:energizer" }
+			id: "6655633E496DB3BA"
+			optional: true
+			rewards: [
+				{
+					id: "6CCCAFCB4F957C27"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Carregue equipamentos e naves"
+			tasks: [
+				{
+					id: "4BD4384F635AA39D"
+					item: { count: 1, id: "ad_astra:energizer" }
+					type: "item"
+				}
+			]
+			title: "Energizador Orbital"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E3002D886C0DB22"]
+			description: [
+				"Revestimentos iron_plating e steel_plating garantem estética espacial limpa e ótima resistência."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:steel_plating" }
+			id: "75D510913C50625A"
+			optional: true
+			rewards: [
+				{
+					id: "27D3706F7888EA8D"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Blindagem de estações"
+			tasks: [
+				{
+					id: "1AC8E7BFEB134A7D"
+					item: { count: 1, id: "ad_astra:steel_plating" }
+					type: "item"
+				}
+			]
+			title: "Placas de Ferro & Aço"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4B62BDE84DFAF2E6"]
+			description: [
+				"Use ae2:quartz_glass para cúpulas de observação sem quebrar a selagem de oxigênio."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ae2:quartz_glass" }
+			id: "4609B4E32709F68C"
+			optional: true
+			rewards: [
+				{
+					id: "4B4DA40943FA30B1"
+					xp: 60
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Janelas panorâmicas orbitais"
+			tasks: [
+				{
+					id: "157DBBC768570481"
+					item: { count: 1, id: "ae2:quartz_glass" }
+					type: "item"
+				}
+			]
+			title: "Vidro de Quartzo Blindado"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["75D510913C50625A"]
+			description: [
+				"Painéis simplylight:illuminant_block_on deixam corredores e hangares bem iluminados e modernos."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "simplylight:illuminant_block_on" }
+			id: "24CC7753296F55F1"
+			optional: true
+			rewards: [
+				{
+					id: "3D088BEC716E9944"
+					xp: 55
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Painéis limpos sem tochas"
+			tasks: [
+				{
+					id: "254DF9F990204879"
+					item: { count: 1, id: "simplylight:illuminant_block_on" }
+					type: "item"
+				}
+			]
+			title: "Iluminação de Estação"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6655633E496DB3BA"]
+			description: [
+				"Instale um AE2 Drive e Crafting Unit na estação para centralizar minérios espaciais e peças de reposição."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ae2:drive" }
+			id: "18A8976F0DEB44F6"
+			optional: true
+			rewards: [
+				{
+					id: "47F13CF03783BBD7"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Estoque compartilhado em órbita"
+			tasks: [
+				{
+					id: "67FFCEBC00941029"
+					item: { count: 1, id: "ae2:drive" }
+					type: "item"
+				}
+			]
+			title: "Rede Digital Orbital (AE2)"
+			x: 12.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["75D510913C50625A"]
+			description: [
+				"Posicione hose_anchor na saída do corredor de acoplamento para transferir combustível para naves visitantes."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:hose_anchor" }
+			id: "4B19802863C633F7"
+			optional: true
+			rewards: [
+				{
+					id: "2DEE6848FFF34745"
+					xp: 75
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Docking físico e fluídico"
+			tasks: [
+				{
+					id: "66D87DEF653DA871"
+					item: { count: 1, id: "rocketnautics:hose_anchor" }
+					type: "item"
+				}
+			]
+			title: "Âncoras de Acoplamento"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["4B19802863C633F7"]
+			description: [
+				"Adicione um magnetic_stabilizer no núcleo central caso converta a estação em sublevel móvel."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:magnetic_stabilizer" }
+			id: "6A80AF36FE9472FC"
+			optional: true
+			rewards: [
+				{
+					id: "1A2D42B2D25F0362"
+					xp: 90
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Mantenha alinhamento perfeito"
+			tasks: [
+				{
+					id: "7EEFFDC094F12D7B"
+					item: { count: 1, id: "rocketnautics:magnetic_stabilizer" }
+					type: "item"
+				}
+			]
+			title: "Estabilidade da Estação"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["4B62BDE84DFAF2E6"]
+			description: [
+				"Monte ascension_space_module_habitat para expandir a capacidade da tripulação."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "refurbished_furniture:light_gray_sofa" }
+			id: "19D17D7336656F82"
+			optional: true
+			rewards: [
+				{
+					id: "52AA6F58C0A54B6F"
+					xp: 85
+					type: "xp"
+				}
+				{
+					id: "72DB2C8B49D66BB2"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Dormitório e suporte à vida"
+			tasks: [
+				{
+					id: "145EF54D9259F1BF"
+					title: "[Checklist manual] Montei um módulo habitacional pressurizado."
+					type: "checkmark"
+				}
+			]
+			title: "Schematic: Módulo Habitat"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["18A8976F0DEB44F6"]
+			description: [
+				"Use ascension_space_module_research com mesa holográfica, Sputnik e AE2 Drive."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:hologram_block" }
+			id: "6091923B96EB212F"
+			optional: true
+			rewards: [
+				{
+					id: "10287CB002FABA5A"
+					xp: 90
+					type: "xp"
+				}
+				{
+					id: "30577907F47B7A58"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Laboratório holográfico"
+			tasks: [
+				{
+					id: "3D094691F65F39DE"
+					title: "[Checklist manual] Montei um módulo de pesquisa em órbita."
+					type: "checkmark"
+				}
+			]
+			title: "Schematic: Módulo de Pesquisa"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["6655633E496DB3BA"]
+			description: [
+				"Adicione ascension_space_module_power para ampliar a geração solar sem reator."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:solar_panel" }
+			id: "2D315210BD759E22"
+			optional: true
+			rewards: [
+				{
+					id: "7B6A391F37DDB0CD"
+					xp: 85
+					type: "xp"
+				}
+				{
+					id: "241CE429028DE991"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Asas solares simétricas"
+			tasks: [
+				{
+					id: "772667CD0DCABDCC"
+					title: "[Checklist manual] Adicionei um módulo solar à estação."
+					type: "checkmark"
+				}
+			]
+			title: "Schematic: Módulo de Energia"
+			x: 0.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["4B19802863C633F7"]
+			description: [
+				"Conecte módulos em qualquer direção usando ascension_space_module_docking."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "rocketnautics:hose_anchor" }
+			id: "51DC82A5B6DE6692"
+			optional: true
+			rewards: [
+				{
+					id: "6F6301E7F2FBE12E"
+					xp: 85
+					type: "xp"
+				}
+				{
+					id: "6B758C9B580781D7"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Cruzamento de 4 vias"
+			tasks: [
+				{
+					id: "49EEE8F113CC94CB"
+					title: "[Checklist manual] Conectei módulos usando um nó de acoplamento."
+					type: "checkmark"
+				}
+			]
+			title: "Schematic: Nó de Acoplamento"
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: [
+				"19D17D7336656F82"
+				"6091923B96EB212F"
+				"2D315210BD759E22"
+				"51DC82A5B6DE6692"
+			]
+			description: [
+				"Integre tudo com o schematic ascension_space_orbital_station — base estática recomendada para máquinas pesadas de Mekanism, MI e Oritech."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:steel_factory_block" }
+			id: "2F13E684C109A709"
+			optional: true
+			rewards: [
+				{
+					id: "5BC3223E036B0435"
+					xp: 130
+					type: "xp"
+				}
+				{
+					id: "50292AE116789EF3"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sua primeira base espacial"
+			tasks: [
+				{
+					id: "214EF160F25616AD"
+					title: "[Checklist manual] Estabeleci uma estação orbital habitável e protegida com FTB Chunks."
+					type: "checkmark"
+				}
+			]
+			title: "Estação Orbital Inicial"
+			x: 2.4d
+			y: 3.8d
+		}
+	]
+	subtitle: ["Estações habitáveis, energia solar, oxigênio, armazenamento e acoplamento"]
+	title: "Programa Espacial · 3. Infraestrutura Orbital"
+}

@@ -2123,7 +2123,7 @@
       "license": "CoFH",
       "priority": "P2",
       "status": "rejected",
-      "reason": "Sem release oficial identificada para Minecraft 1.21.1 NeoForge."
+      "reason": "Fase 17: reavaliado. Sem release oficial TeamCoFH para 1.21.1 NeoForge; papel técnico coberto por Mekanism, Modern Industrialization, Oritech, Ender IO e Industrial Foregoing."
     },
     {
       "name": "Lithium",
@@ -2132,9 +2132,9 @@
       "project_id": "gvQqBUqZ",
       "mod_id": "lithium",
       "license": "LGPL-3.0-only",
-      "priority": "P2",
-      "status": "rejected",
-      "reason": "Risco de regressão de física/colisão com Sable/Rapier."
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: reavaliado e integrado para otimização de lógica/AI/chunks (mc1.21.1-0.15.4-neoforge); validado em servidor real junto a Sable/Rapier f64, Cosmonautics e Ad Astranautics."
     },
     {
       "name": "ImmediatelyFast",
@@ -2142,10 +2142,10 @@
       "provider": "modrinth",
       "project_id": "5ZwdcRci",
       "mod_id": "immediatelyfast",
-      "license": "LGPL-3.0-only",
-      "priority": "P2",
-      "status": "rejected",
-      "reason": "Histórico de conflito com Flywheel/Distant Horizons e Metal no Apple Silicon."
+      "license": "LGPL-3.0-or-later",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: reavaliado e integrado no cliente (1.6.16+1.21.1-neoforge); Ad Astranautics inclui compat mix-in opcional. Validado no cliente gráfico Apple M5."
     },
     {
       "name": "Biomes O' Plenty",
@@ -2153,10 +2153,10 @@
       "provider": "modrinth",
       "project_id": "HXF82T3G",
       "mod_id": "biomesoplenty",
-      "license": "ARR",
+      "license": "LicenseRef-All-Rights-Reserved",
       "priority": "P1",
-      "status": "rejected",
-      "reason": "Não empilhado para evitar conflito de worldgen com Regions Unexplored."
+      "status": "resolved",
+      "reason": "Fase 17: reavaliado e integrado via TerraBlender junto a Regions Unexplored (mais biomas temperados, florestas, pântanos, áreas áridas e Nether variado); testado em Overworld real."
     },
     {
       "name": "Terralith",
@@ -2167,7 +2167,7 @@
       "license": "ARR",
       "priority": "P1",
       "status": "rejected",
-      "reason": "Não empilhado para evitar conflito de worldgen com Regions Unexplored."
+      "reason": "Fase 17: reavaliado (v2.6.2 release). Mantido fora porque altera drasticamente relevo/elevação (penhascos e transições abruptas) e dilui Regions Unexplored + Biomes O' Plenty, prejudicando encaixe de estruturas planas, aeroportos e cidades."
     },
     {
       "name": "Incendium",
@@ -2178,7 +2178,7 @@
       "license": "ARR",
       "priority": "P2",
       "status": "rejected",
-      "reason": "Sem arquivo NeoForge 1.21.1 disponível no Modrinth."
+      "reason": "Fase 17: reavaliado (Modrinth Incendium Legacy ZVzW5oNS v5.4.4 está em alpha após 5.4.3 UNSUPPORTED_PORT). Nether já diversificado por Regions Unexplored + Biomes O' Plenty sem risco de alpha."
     },
     {
       "name": "[Let's Do] BloomingNature",
@@ -2186,10 +2186,10 @@
       "provider": "modrinth",
       "project_id": "4Vno77MY",
       "mod_id": "bloomingnature",
-      "license": "Custom",
+      "license": "LicenseRef-Custom",
       "priority": "P1",
-      "status": "rejected",
-      "reason": "Não empilhado para evitar duplicação de biomas com Regions Unexplored."
+      "status": "resolved",
+      "reason": "Fase 17: reavaliado e integrado com Biolith 3.0.14 (coexistência nativa com TerraBlender/Regions Unexplored), ampliando florestas, flores e madeiras do ecossistema [Let's Do] já instalado."
     },
     {
       "name": "Decorative Blocks",
@@ -2605,9 +2605,9 @@
       "project_id": "micg1iTH",
       "mod_id": "rocketnautics",
       "license": "GPL-3.0-or-later",
-      "priority": "P2",
-      "status": "sandbox",
-      "reason": "Validado em sandbox separado (dist/p3-cosmonautics/); mantido fora do lock principal por ausência de ponte com Ad Astra."
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: integrado aos perfis principais (coexistência real validada no servidor dedicado core com Ad Astranautics 0.2.1-beta, Ad Astra + Planets, Sable Rapier f64 e 6 planetas carregados; laboratório de 21 mods preservado para diagnóstico)."
     },
     {
       "name": "Jurassic Revived",
@@ -2626,10 +2626,10 @@
       "provider": "modrinth",
       "project_id": "KwCqEdeN",
       "mod_id": "unusual_prehistory",
-      "license": "ARR",
-      "priority": "P2",
-      "status": "rejected",
-      "reason": "Reserva beta; evitada duplicação de fósseis/dinossauros com Jurassic Reborn."
+      "license": "LicenseRef-All-Rights-Reserved",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: reavaliado e integrado com Sinew 1.5.0 como trilha complementar a Jurassic Reborn (criaturas e fósseis pré-históricos distintos para o Projeto Genesis)."
     },
     {
       "name": "Mekanism: More Machine",
@@ -3454,7 +3454,7 @@
       "license": "LicenseRef-All-Rights-Reserved",
       "priority": "P0",
       "status": "rejected",
-      "reason": "Fase 10: removido por bloat extremo (JAR de 355 MB), texturas 526x526 não-potência-de-2 degradando mipmaps (2->1) e empurrando atlas Metal para 16384x16384, além de caminhos inválidos com maiúsculas/espaço (personagens protegidos). Decoração de parques coberta nativamente por Jurassic Reborn, Domum Ornamentum, FramedBlocks, Decorative Blocks Reborn, Supplementaries Squared e Simply Light."
+      "reason": "Fase 17: reavaliado (v1.1.0 ainda com 355,02 MB). Mantido rejeitado por bloat extremo, texturas 526x526 não-potência-de-2 degradando mipmaps (2->1) e empurrando atlas Metal para 16384x16384."
     },
     {
       "name": "Macaw's Holidays",
@@ -4059,7 +4059,7 @@
       "license": "CC-BY-4.0",
       "priority": "P1",
       "status": "rejected",
-      "reason": "Fase 10: sem release oficial 1.21.1 NeoForge; coberto por Neo Vitae já presente no lock."
+      "reason": "Fase 17: reavaliado. Sem release oficial WayofTime para 1.21.1 NeoForge (apenas ports comunitários não oficiais); essência vital e rituais cobertos por Neo Vitae já presente no lock."
     },
     {
       "name": "Blue Skies",
@@ -4070,7 +4070,7 @@
       "license": "LicenseRef-All-Rights-Reserved",
       "priority": "P1",
       "status": "rejected",
-      "reason": "Fase 10: sem release oficial 1.21.1 NeoForge."
+      "reason": "Fase 17: reavaliado. Sem release oficial 1.21.1 NeoForge da equipe ModdingLegacy (estacionado em 1.20.1/1.20.4)."
     },
     {
       "name": "Aether: Lost Content",
@@ -4503,22 +4503,6 @@
       "project_id": "p15-eval-noisium"
     },
     {
-      "name": "ServerCore",
-      "priority": "P2",
-      "status": "rejected",
-      "reason": "Fase 15: Adiado: altera spawn/ativação de entidades; validar somente com carga multiplayer real.",
-      "slug": "servercore",
-      "project_id": "p15-eval-servercore"
-    },
-    {
-      "name": "Iris",
-      "priority": "P2",
-      "status": "rejected",
-      "reason": "Fase 15: Adiado para perfil visual futuro: conflitos documentados com Aeronautics/SSRD/Metal/DH.",
-      "slug": "iris",
-      "project_id": "p15-eval-iris"
-    },
-    {
       "name": "Observable",
       "priority": "P2",
       "status": "rejected",
@@ -4581,6 +4565,83 @@
       "reason": "Fase 15: Adiado: exige lista manual estrita para não remover pets, dinossauros, NPCs e veículos.",
       "slug": "let-me-despawn",
       "project_id": "p15-eval-let-me-despawn"
+    },
+    {
+      "name": "Ad Astranautics",
+      "slug": "ad-astranautics",
+      "provider": "curseforge",
+      "project_id": "1837667",
+      "mod_id": "ad_astranautics",
+      "license": "LicenseRef-Ad-Astranautics-Mixed",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: ponte física Ad Astra + Create Aeronautics + Sable (Rapier f64 nativo ARM64/x64, dimensão espacial contínua ad_astranautics:space, Steel Engine e trânsito orbital). Validado em coexistência real com Cosmonautics 26.12.310."
+    },
+    {
+      "name": "Cosmonautics: Warp Drive",
+      "slug": "cosmonautics-warp-drive",
+      "provider": "modrinth",
+      "project_id": "hS575ieU",
+      "mod_id": "cosmowarp",
+      "license": "MIT",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: addon de dobra espacial para naves e estações Sable + Cosmonautics (hyper_drive, warp_drive, dimensões hyperspace e suporte opcional a CC:Tweaked)."
+    },
+    {
+      "name": "Biolith",
+      "slug": "biolith",
+      "provider": "modrinth",
+      "project_id": "iGEl6Crx",
+      "mod_id": "biolith",
+      "license": "LGPL-3.0-only",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: biblioteca de biomas exigida por [Let's Do] BloomingNature 1.1.15; coexiste com TerraBlender 4.1.x em NeoForge 1.21.1. Instalada em client+server (side_override_reason no lock) porque BloomingNature referencia BiolithSurfaceBuilder em commonSetup no cliente."
+    },
+    {
+      "name": "Sinew",
+      "slug": "sinew",
+      "provider": "modrinth",
+      "project_id": "iBgzSrdT",
+      "mod_id": "sinew",
+      "license": "MIT",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: dependência obrigatória de Unusual Prehistory 2 2.0.0-beta4 em NeoForge 1.21.1."
+    },
+    {
+      "name": "ServerCore",
+      "slug": "servercore",
+      "provider": "modrinth",
+      "project_id": "4WWQxlQP",
+      "mod_id": "servercore",
+      "license": "MIT",
+      "priority": "P1",
+      "status": "resolved",
+      "reason": "Fase 17: reavaliado e integrado (server-only 1.5.19+1.21.1) para otimização de ativação/spawn/tick de servidor dedicado."
+    },
+    {
+      "name": "Iris Shaders",
+      "slug": "iris",
+      "provider": "modrinth",
+      "project_id": "YL57xq9U",
+      "mod_id": "iris",
+      "license": "LGPL-3.0-only",
+      "priority": "P2",
+      "status": "resolved",
+      "reason": "Fase 17: integrado apenas ao perfil visual (1.8.14-beta.1+1.21.1-neoforge, client-only) para shaders opcionais com Sodium 0.8.15; excluído de core/fallback para estabilidade com Metal/Sable."
+    },
+    {
+      "name": "Iris & Oculus Flywheel Compat",
+      "slug": "iris-flw-compat",
+      "provider": "modrinth",
+      "project_id": "ndHYMY2K",
+      "mod_id": "irisflw",
+      "license": "CC0-1.0",
+      "priority": "P2",
+      "status": "resolved",
+      "reason": "Fase 17: integrado apenas ao perfil visual (1.21.1+2.4.0-release, client-only) para compatibilidade Flywheel/Create com Iris Shaders."
     }
   ]
 }

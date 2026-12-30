@@ -4670,6 +4670,350 @@
         "mekanism:basic_chemical_tank"
       ],
       "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:orbital_relay_satellite",
+      "category": "espaco",
+      "title": "Satélite de Relé Orbital",
+      "phase": 17,
+      "size": [
+        25,
+        13,
+        19
+      ],
+      "blocks_non_air": 312,
+      "biomes": [
+        "ad_astra:orbit"
+      ],
+      "heightmap": null,
+      "jigsaw_depth": 1,
+      "spacing": 24,
+      "separation": 10,
+      "loot_table": "ascension:chests/p17_orbital_comms",
+      "additional_loot_tables": [
+        "ascension:chests/p17_orbital_comms_vault"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/orbital_relay_satellite.nbt",
+      "templates": [
+        {
+          "location": "ascension:orbital_relay_satellite",
+          "pool": "ascension:orbital_relay_satellite",
+          "weight": 1,
+          "size": [
+            25,
+            13,
+            19
+          ],
+          "blocks_non_air": 312,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_relay_satellite.nbt"
+        }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:solar_panel",
+        "ad_astra:steel_factory_block",
+        "ad_astra:steel_pillar",
+        "ae2:drive",
+        "ae2:quartz_glass",
+        "computercraft:computer_advanced",
+        "computercraft:disk_drive",
+        "rocketnautics:magnetic_stabilizer",
+        "rocketnautics:rcs_thruster",
+        "rocketnautics:sputnik",
+        "rocketnautics:titanium_casing"
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:orbital_shipyard_berth",
+      "category": "espaco",
+      "title": "Estaleiro Orbital Abandonado",
+      "phase": 17,
+      "size": [
+        33,
+        17,
+        25
+      ],
+      "blocks_non_air": 769,
+      "biomes": [
+        "ad_astra:orbit"
+      ],
+      "heightmap": null,
+      "jigsaw_depth": 1,
+      "spacing": 32,
+      "separation": 14,
+      "loot_table": "ascension:chests/p17_shipyard_tech",
+      "additional_loot_tables": [
+        "ascension:chests/p17_shipyard_vault"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/orbital_shipyard_berth.nbt",
+      "templates": [
+        {
+          "location": "ascension:orbital_shipyard_berth",
+          "pool": "ascension:orbital_shipyard_berth",
+          "weight": 1,
+          "size": [
+            33,
+            17,
+            25
+          ],
+          "blocks_non_air": 769,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_shipyard_berth.nbt"
+        }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:energizer",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:iron_plating_slab",
+        "ad_astra:oxygen_loader",
+        "ad_astra:steel_factory_block",
+        "ad_astra:steel_pillar",
+        "ad_astra:steel_plating",
+        "ad_astranautics:steel_engine",
+        "ae2:crafting_unit",
+        "ae2:quartz_glass",
+        "computercraft:computer_advanced",
+        "mekanism:metallurgic_infuser",
+        "rocketnautics:hologram_block",
+        "rocketnautics:rcs_thruster",
+        "rocketnautics:rocket_thruster",
+        "rocketnautics:thruster_mount"
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:orbital_fuel_refinery",
+      "category": "espaco",
+      "title": "Refinaria Orbital de Propelente",
+      "phase": 17,
+      "size": [
+        29,
+        15,
+        21
+      ],
+      "blocks_non_air": 922,
+      "biomes": [
+        "ad_astra:orbit"
+      ],
+      "heightmap": null,
+      "jigsaw_depth": 1,
+      "spacing": 30,
+      "separation": 12,
+      "loot_table": "ascension:chests/p17_refinery_tech",
+      "additional_loot_tables": [
+        "ascension:chests/p17_refinery_vault"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/orbital_fuel_refinery.nbt",
+      "templates": [
+        {
+          "location": "ascension:orbital_fuel_refinery",
+          "pool": "ascension:orbital_fuel_refinery",
+          "weight": 1,
+          "size": [
+            29,
+            15,
+            21
+          ],
+          "blocks_non_air": 922,
+          "nbt_file": "pack/kubejs/data/ascension/structure/orbital_fuel_refinery.nbt"
+        }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:cryo_freezer",
+        "ad_astra:desh_fluid_pipe",
+        "ad_astra:fuel_refinery",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:steel_factory_block",
+        "ad_astra:steel_pillar",
+        "ad_astra:steel_plating",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ae2:quartz_glass",
+        "mekanism:electrolytic_separator",
+        "rocketnautics:engine_nozzle",
+        "rocketnautics:engine_pipes",
+        "rocketnautics:hose_anchor",
+        "rocketnautics:magnetic_stabilizer",
+        "rocketnautics:titanium_block"
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:asteroid_mining_rig",
+      "category": "espaco",
+      "title": "Complexo de Mineração de Asteroide",
+      "phase": 17,
+      "size": [
+        25,
+        19,
+        25
+      ],
+      "blocks_non_air": 1136,
+      "biomes": [
+        "ad_astra:orbit"
+      ],
+      "heightmap": null,
+      "jigsaw_depth": 1,
+      "spacing": 28,
+      "separation": 12,
+      "loot_table": "ascension:chests/p17_asteroid_common",
+      "additional_loot_tables": [
+        "ascension:chests/p17_asteroid_vault"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/asteroid_mining_rig.nbt",
+      "templates": [
+        {
+          "location": "ascension:asteroid_mining_rig",
+          "pool": "ascension:asteroid_mining_rig",
+          "weight": 1,
+          "size": [
+            25,
+            19,
+            25
+          ],
+          "blocks_non_air": 1136,
+          "nbt_file": "pack/kubejs/data/ascension/structure/asteroid_mining_rig.nbt"
+        }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:moon_desh_ore",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:steel_factory_block",
+        "ad_astra:steel_plating",
+        "ae2:drive",
+        "ae2:quartz_glass",
+        "computercraft:computer_normal",
+        "cosmowarp:moon_crystal_ore",
+        "mekanism:enrichment_chamber",
+        "rocketnautics:lunar_aged_basalt",
+        "rocketnautics:lunar_regolith",
+        "rocketnautics:rcs_thruster",
+        "rocketnautics:sputnik",
+        "rocketnautics:titanium_casing",
+        "rocketnautics:titanium_ore"
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:deep_space_observatory",
+      "category": "espaco",
+      "title": "Observatório do Espaço Profundo",
+      "phase": 17,
+      "size": [
+        27,
+        16,
+        27
+      ],
+      "blocks_non_air": 1036,
+      "biomes": [
+        "ad_astra:orbit"
+      ],
+      "heightmap": null,
+      "jigsaw_depth": 1,
+      "spacing": 34,
+      "separation": 14,
+      "loot_table": "ascension:chests/p17_observatory_tech",
+      "additional_loot_tables": [
+        "ascension:chests/p17_observatory_vault"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/deep_space_observatory.nbt",
+      "templates": [
+        {
+          "location": "ascension:deep_space_observatory",
+          "pool": "ascension:deep_space_observatory",
+          "weight": 1,
+          "size": [
+            27,
+            16,
+            27
+          ],
+          "blocks_non_air": 1036,
+          "nbt_file": "pack/kubejs/data/ascension/structure/deep_space_observatory.nbt"
+        }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:desh_plating",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:solar_panel",
+        "ad_astra:steel_factory_block",
+        "ad_astra:steel_plating",
+        "ae2:crafting_unit",
+        "ae2:drive",
+        "ae2:quartz_glass",
+        "computercraft:computer_advanced",
+        "computercraft:monitor_advanced",
+        "cosmowarp:crystal_driver",
+        "rocketnautics:hologram_block",
+        "rocketnautics:magnetic_stabilizer",
+        "rocketnautics:sputnik"
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension:lunar_emergency_bunker",
+      "category": "espaco",
+      "title": "Abrigo de Emergência Lunar",
+      "phase": 17,
+      "size": [
+        23,
+        12,
+        19
+      ],
+      "blocks_non_air": 1310,
+      "biomes": [
+        "ad_astra:lunar_wastelands",
+        "rocketnautics:lunar_highlands",
+        "rocketnautics:lunar_maria"
+      ],
+      "heightmap": "WORLD_SURFACE_WG",
+      "jigsaw_depth": 1,
+      "spacing": 26,
+      "separation": 11,
+      "loot_table": "ascension:chests/p17_lunar_bunker_common",
+      "additional_loot_tables": [
+        "ascension:chests/p17_lunar_bunker_vault"
+      ],
+      "nbt_file": "pack/kubejs/data/ascension/structure/lunar_emergency_bunker.nbt",
+      "templates": [
+        {
+          "location": "ascension:lunar_emergency_bunker",
+          "pool": "ascension:lunar_emergency_bunker",
+          "weight": 1,
+          "size": [
+            23,
+            12,
+            19
+          ],
+          "blocks_non_air": 1310,
+          "nbt_file": "pack/kubejs/data/ascension/structure/lunar_emergency_bunker.nbt"
+        }
+      ],
+      "recoverable_equipment": [
+        "ad_astra:energizer",
+        "ad_astra:iron_pillar",
+        "ad_astra:iron_plating",
+        "ad_astra:oxygen_distributor",
+        "ad_astra:oxygen_loader",
+        "ad_astra:solar_panel",
+        "ad_astra:steel_factory_block",
+        "ad_astra:steel_plating",
+        "ad_astra_giselle_addon:fuel_loader",
+        "ad_astranautics:steel_engine",
+        "ae2:quartz_glass",
+        "computercraft:computer_normal",
+        "rocketnautics:booster_thruster",
+        "rocketnautics:lunar_regolith_brick",
+        "rocketnautics:sputnik",
+        "rocketnautics:titanium_casing"
+      ],
+      "license": "CC0-1.0"
     }
   ],
   "player_schematics": [
@@ -5996,6 +6340,311 @@
         "seguranca": "Voe baixo em área livre. Limite altitude, recuse aproximação com perda de controle e leve equipamento de resgate.",
         "desmontagem": "Pouse, isole propulsão e alimentação e desmonte depois de imobilizar o aparelho."
       }
+    },
+    {
+      "id": "ascension_space_starter_rocket",
+      "title": "Foguete Inicial (Cosmonautics)",
+      "description": "Foguete compacto de primeiro lançamento com tanque, bocal e Sputnik.",
+      "kind": "space_vehicle",
+      "phase": 17,
+      "size": [
+        9,
+        17,
+        9
+      ],
+      "total_blocks": 128,
+      "materials": {
+        "rocketnautics:titanium_casing": 82,
+        "ad_astra:steel_pillar": 20,
+        "ae2:quartz_glass": 18,
+        "create:fluid_tank": 2,
+        "ad_astra:desh_plating": 1,
+        "minecraft:end_rod": 1,
+        "minecraft:orange_concrete": 1,
+        "rocketnautics:engine_nozzle": 1,
+        "rocketnautics:rocket_thruster": 1,
+        "rocketnautics:sputnik": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_starter_rocket.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_explorer_rocket",
+      "title": "Foguete Explorador",
+      "description": "Foguete com boosters laterais, Steel Engine e estabilizador magnético.",
+      "kind": "space_vehicle",
+      "phase": 17,
+      "size": [
+        11,
+        21,
+        11
+      ],
+      "total_blocks": 170,
+      "materials": {
+        "rocketnautics:titanium_casing": 114,
+        "ad_astra:steel_pillar": 24,
+        "ae2:quartz_glass": 18,
+        "rocketnautics:booster_thruster": 4,
+        "create:fluid_tank": 2,
+        "rocketnautics:rcs_thruster": 2,
+        "ad_astranautics:steel_engine": 1,
+        "minecraft:end_rod": 1,
+        "minecraft:orange_concrete": 1,
+        "rocketnautics:magnetic_stabilizer": 1,
+        "rocketnautics:sputnik": 1,
+        "rocketnautics:titanium_block": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_explorer_rocket.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_cargo_ship",
+      "title": "Nave Cargueira Orbital",
+      "description": "Cargueiro leve com baús/barris, propulsores duplos e computador avançado.",
+      "kind": "space_vehicle",
+      "phase": 17,
+      "size": [
+        15,
+        9,
+        25
+      ],
+      "total_blocks": 507,
+      "materials": {
+        "ad_astra:steel_plating": 323,
+        "ad_astra:steel_factory_block": 105,
+        "rocketnautics:titanium_block": 40,
+        "ae2:quartz_glass": 20,
+        "minecraft:barrel": 8,
+        "ad_astra:steel_pillar": 6,
+        "rocketnautics:rocket_thruster": 2,
+        "computercraft:computer_advanced": 1,
+        "rocketnautics:magnetic_stabilizer": 1,
+        "simplylight:illuminant_block_on": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_cargo_ship.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_mining_vessel",
+      "title": "Nave Mineradora de Asteroides",
+      "description": "Veículo de mineração com trio de brocas Create e RCS lateral.",
+      "kind": "space_vehicle",
+      "phase": 17,
+      "size": [
+        13,
+        9,
+        17
+      ],
+      "total_blocks": 248,
+      "materials": {
+        "rocketnautics:titanium_casing": 180,
+        "ad_astra:steel_factory_block": 40,
+        "ae2:quartz_glass": 10,
+        "ad_astra:steel_pillar": 9,
+        "create:mechanical_drill": 3,
+        "minecraft:barrel": 2,
+        "rocketnautics:rcs_thruster": 2,
+        "ad_astranautics:steel_engine": 1,
+        "simplylight:illuminant_block_on": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_mining_vessel.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_passenger_shuttle",
+      "title": "Ônibus Espacial de Passageiros",
+      "description": "Shuttle pressurizado com 6 assentos e propulsores traseiros.",
+      "kind": "space_vehicle",
+      "phase": 17,
+      "size": [
+        11,
+        7,
+        17
+      ],
+      "total_blocks": 300,
+      "materials": {
+        "ad_astra:iron_plating": 211,
+        "ad_astra:steel_factory_block": 55,
+        "ae2:quartz_glass": 24,
+        "refurbished_furniture:oak_chair": 6,
+        "rocketnautics:rocket_thruster": 2,
+        "computercraft:computer_normal": 1,
+        "simplylight:illuminant_block_on": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_passenger_shuttle.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_probe_sputnik",
+      "title": "Sonda Sputnik Compacta",
+      "description": "Sonda leve não tripulada programável em Lua via CC:Tweaked.",
+      "kind": "space_satellite",
+      "phase": 17,
+      "size": [
+        7,
+        7,
+        7
+      ],
+      "total_blocks": 12,
+      "materials": {
+        "minecraft:blue_stained_glass": 4,
+        "rocketnautics:titanium_casing": 4,
+        "ad_astra:solar_panel": 1,
+        "minecraft:end_rod": 1,
+        "rocketnautics:rcs_thruster": 1,
+        "rocketnautics:sputnik": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_probe_sputnik.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_comm_satellite",
+      "title": "Satélite de Comunicação",
+      "description": "Relé orbital com modem avançado sem fio e asas solares.",
+      "kind": "space_satellite",
+      "phase": 17,
+      "size": [
+        15,
+        7,
+        7
+      ],
+      "total_blocks": 110,
+      "materials": {
+        "rocketnautics:titanium_casing": 73,
+        "minecraft:blue_stained_glass": 24,
+        "ad_astra:steel_factory_block": 9,
+        "computercraft:computer_advanced": 1,
+        "computercraft:wireless_modem_advanced": 1,
+        "minecraft:end_rod": 1,
+        "rocketnautics:sputnik": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_comm_satellite.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_module_habitat",
+      "title": "Módulo Orbital: Habitat",
+      "description": "Módulo habitacional modular com distribuidor de O2 e sala de descanso.",
+      "kind": "space_module",
+      "phase": 17,
+      "size": [
+        13,
+        7,
+        13
+      ],
+      "total_blocks": 349,
+      "materials": {
+        "ad_astra:iron_plating": 255,
+        "ad_astra:steel_factory_block": 81,
+        "ae2:quartz_glass": 8,
+        "minecraft:barrel": 2,
+        "ad_astra:oxygen_distributor": 1,
+        "refurbished_furniture:light_gray_sofa": 1,
+        "simplylight:illuminant_block_on": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_module_habitat.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_module_research",
+      "title": "Módulo Orbital: Pesquisa",
+      "description": "Módulo científico com mesa holográfica, AE2 drive e Sputnik.",
+      "kind": "space_module",
+      "phase": 17,
+      "size": [
+        13,
+        7,
+        13
+      ],
+      "total_blocks": 368,
+      "materials": {
+        "ad_astra:desh_plating": 267,
+        "ad_astra:steel_factory_block": 81,
+        "ae2:quartz_glass": 14,
+        "ae2:crafting_unit": 1,
+        "ae2:drive": 1,
+        "computercraft:computer_advanced": 1,
+        "rocketnautics:hologram_block": 1,
+        "rocketnautics:sputnik": 1,
+        "simplylight:illuminant_block_on": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_module_research.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_module_power",
+      "title": "Módulo Orbital: Energia Solar",
+      "description": "Viga com asas fotovoltaicas, painel solar Ad Astra e energizador.",
+      "kind": "space_module",
+      "phase": 17,
+      "size": [
+        21,
+        5,
+        9
+      ],
+      "total_blocks": 165,
+      "materials": {
+        "minecraft:blue_stained_glass": 80,
+        "ad_astra:steel_plating": 73,
+        "ad_astra:steel_factory_block": 9,
+        "ad_astra:energizer": 1,
+        "ad_astra:solar_panel": 1,
+        "simplylight:illuminant_block_on": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_module_power.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_module_docking",
+      "title": "Módulo Orbital: Acoplamento",
+      "description": "Nó de acoplamento de 4 vias com âncora de mangueira.",
+      "kind": "space_module",
+      "phase": 17,
+      "size": [
+        9,
+        7,
+        9
+      ],
+      "total_blocks": 64,
+      "materials": {
+        "ad_astra:steel_plating": 53,
+        "minecraft:orange_concrete": 9,
+        "rocketnautics:hose_anchor": 1,
+        "simplylight:illuminant_block_on": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_module_docking.nbt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ascension_space_orbital_station",
+      "title": "Estação Orbital Inicial",
+      "description": "Estação completa com hub central, alas de suporte à vida e pesquisa.",
+      "kind": "space_station",
+      "phase": 17,
+      "size": [
+        27,
+        9,
+        19
+      ],
+      "total_blocks": 448,
+      "materials": {
+        "ad_astra:steel_plating": 117,
+        "ad_astra:desh_plating": 100,
+        "ad_astra:iron_plating": 100,
+        "ad_astra:steel_factory_block": 61,
+        "minecraft:blue_stained_glass": 50,
+        "ae2:quartz_glass": 12,
+        "ad_astra:oxygen_distributor": 1,
+        "ad_astra:oxygen_loader": 1,
+        "ae2:drive": 1,
+        "computercraft:computer_advanced": 1,
+        "rocketnautics:hologram_block": 1,
+        "rocketnautics:magnetic_stabilizer": 1,
+        "rocketnautics:sputnik": 1,
+        "simplylight:illuminant_block_on": 1
+      },
+      "nbt_file": "pack/schematics/ascension_space_orbital_station.nbt",
+      "license": "CC0-1.0"
     }
   ]
 }

@@ -580,6 +580,15 @@
     "ad_astra_giselle_addon:gravity_normalizer",
     "create_mechanical_extruder:mechanical_extruder",
     "create_mechanical_extruder:mechanical_brass_extruder",
-    "createbigcannons:nethersteel_ingot"
+    "createbigcannons:nethersteel_ingot",
+    "ad_astranautics:steel_engine",
+    "rocketnautics:sputnik",
+    "rocketnautics:rocket_thruster",
+    "rocketnautics:booster_thruster",
+    "rocketnautics:vector_thruster",
+    "rocketnautics:magnetic_stabilizer",
+    "rocketnautics:titanium_alloy",
+    "cosmowarp:warp_drive",
+    "cosmowarp:hyper_drive"
   ]
 }

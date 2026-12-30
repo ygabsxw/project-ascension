@@ -1,0 +1,467 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "espaco_exploracao_interplanetaria"
+	group: "5A31534C146836A1"
+	icon: { id: "cosmowarp:warp_drive" }
+	id: "27AC314AF7070497"
+	order_index: 16
+	quest_links: []
+	quests: [
+		{
+			description: [
+				"Com desh, ostrum e motores avançados, você pode viajar por todo o sistema solar do Ad Astra e pelos planetas/luas extras do Ad Astra: Planets."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:ostrum_plate" }
+			id: "6441E491E8C04272"
+			optional: true
+			rewards: [
+				{
+					id: "252D8B3194654215"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "gear"
+			size: 1.15d
+			subtitle: "Era VIII — Interplanetária"
+			tasks: [
+				{
+					id: "67D2F12A8E7D8294"
+					item: { count: 1, id: "ad_astra:ostrum_plate" }
+					type: "item"
+				}
+			]
+			title: "Além do Sistema Terra-Lua"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6441E491E8C04272"]
+			description: [
+				"Estabeleça um posto em Marte e procure a estrutura mars_biosphere e mars_colony_outpost."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:ostrum_engine" }
+			id: "1AF4ED8A477BD3E5"
+			optional: true
+			rewards: [
+				{
+					id: "3371DFE63AE4F94B"
+					xp: 110
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ostrum e biosfera"
+			tasks: [
+				{
+					id: "38385CD9B137ED6F"
+					item: { count: 1, id: "ad_astra:ostrum_engine" }
+					type: "item"
+				}
+			]
+			title: "Marte — Base Vermelha"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1AF4ED8A477BD3E5"]
+			description: [
+				"Prepare traje resistente a calor extremo (464 °C) antes de explorar venus_atmospheric_lab."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:calorite_plate" }
+			id: "7286629776536DD6"
+			optional: true
+			rewards: [
+				{
+					id: "381711C477C37894"
+					xp: 115
+					type: "xp"
+				}
+				{
+					id: "12A8467C1AFDBDE6"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Laboratório atmosférico"
+			tasks: [
+				{
+					id: "6AA2FDE11EDEE53D"
+					title: "[Checklist manual] Pousei em Vênus com proteção térmica adequada."
+					type: "checkmark"
+				}
+			]
+			title: "Vênus — Atmosfera Extrema"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1AF4ED8A477BD3E5"]
+			description: [
+				"Mercúrio oferece o maior rendimento solar do sistema solar — ideal para fábricas de energia perto de mercury_solar_observatory."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:solar_panel" }
+			id: "3BF69ACE015B3270"
+			optional: true
+			rewards: [
+				{
+					id: "240333B8CFE34F8C"
+					xp: 115
+					type: "xp"
+				}
+				{
+					id: "593372A253C45DC1"
+					table_id: 2127919012522987105L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "solar_power 64!"
+			tasks: [
+				{
+					id: "32F7E8057DB388BA"
+					title: "[Checklist manual] Pousei em Mercúrio e instalei painéis solares."
+					type: "checkmark"
+				}
+			]
+			title: "Mercúrio — Energia Solar Suprema"
+			x: 7.2d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7286629776536DD6"
+				"3BF69ACE015B3270"
+			]
+			description: [
+				"Explore glacio_cryo_outpost e aproveite a atmosfera com oxigênio natural de Glacio."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:cryo_freezer" }
+			id: "767B5436822B1CE0"
+			optional: true
+			rewards: [
+				{
+					id: "7FDECDB6E32A0D80"
+					xp: 125
+					type: "xp"
+				}
+				{
+					id: "142766E567137515"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Sistema Proxima Centauri"
+			tasks: [
+				{
+					id: "1A509237AF3A56ED"
+					title: "[Checklist manual] Cheguei a Glacio (Proxima Centauri)."
+					type: "checkmark"
+				}
+			]
+			title: "Glacio — Posto Criogênico"
+			x: 9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6441E491E8C04272"]
+			description: [
+				"A nova estrutura natural deep_space_observatory oferece mesa holográfica, monitores avançados, crystal_driver e cofres cósmicos."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "cosmowarp:crystal_driver" }
+			id: "44205F8918788D10"
+			optional: true
+			rewards: [
+				{
+					id: "102A66F73E60D7E5"
+					xp: 115
+					type: "xp"
+				}
+				{
+					id: "14CBFBFDA0F30946"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Ciência e cristais de dobra"
+			tasks: [
+				{
+					id: "4592C8F96777EBBA"
+					title: "[Checklist manual] Explorei um deep_space_observatory."
+					type: "checkmark"
+				}
+			]
+			title: "Observatório do Espaço Profundo"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6441E491E8C04272"]
+			description: [
+				"Use cosmowarp:memory_card para salvar posições de estações, planetas e asteroides."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "cosmowarp:memory_card" }
+			id: "2D22A486C0D7D754"
+			optional: true
+			rewards: [
+				{
+					id: "2AB228CFFD96B9D3"
+					xp: 80
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Grave coordenadas de salto"
+			tasks: [
+				{
+					id: "277F64D1481B1B19"
+					item: { count: 1, id: "cosmowarp:memory_card" }
+					type: "item"
+				}
+			]
+			title: "Cartão de Memória (Cosmowarp)"
+			x: 12.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2D22A486C0D7D754"]
+			description: [
+				"O crystal_driver concentra energia para o motor de dobra espacial."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "cosmowarp:crystal_driver" }
+			id: "186F8639A2A15764"
+			optional: true
+			rewards: [
+				{
+					id: "1C7A8298F6841F19"
+					xp: 95
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Prepara saltos estáveis"
+			tasks: [
+				{
+					id: "468918681DDDC5ED"
+					item: { count: 1, id: "cosmowarp:crystal_driver" }
+					type: "item"
+				}
+			]
+			title: "Acionador de Cristal (Crystal Driver)"
+			x: 9.6d
+			y: 1.9d
+		}
+		{
+			dependencies: ["186F8639A2A15764"]
+			description: [
+				"Refine moon_crystal em warp_crystal ou recupere em cofres de observatórios e asteroides."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "cosmowarp:warp_crystal" }
+			id: "215A66E5181D5614"
+			optional: true
+			rewards: [
+				{
+					id: "2E8B82AC77184906"
+					xp: 100
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Componente raro de salto"
+			tasks: [
+				{
+					id: "17D6C27CA1BD58BF"
+					item: { count: 1, id: "cosmowarp:warp_crystal" }
+					type: "item"
+				}
+			]
+			title: "Cristal de Dobra (Warp Crystal)"
+			x: 7.2d
+			y: 1.9d
+		}
+		{
+			dependencies: ["215A66E5181D5614"]
+			description: [
+				"O cosmowarp:warp_drive dobra naves físicas para qualquer coordenada salva em qualquer dimensão usando energia armazenada."
+				"Receita alternativa Era VIII+: ascension:p17_warp_drive_alt (reutiliza Quantum Core!)."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "cosmowarp:warp_drive" }
+			id: "2B25DECD81E2A28C"
+			optional: true
+			rewards: [
+				{
+					id: "208A2A604B0D982F"
+					xp: 140
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Salte naves Sable entre dimensões!"
+			tasks: [
+				{
+					id: "15DD7CC832FF5D20"
+					item: { count: 1, id: "cosmowarp:warp_drive" }
+					type: "item"
+				}
+			]
+			title: "Motor de Dobra (Warp Drive)"
+			x: 4.8d
+			y: 1.9d
+		}
+		{
+			dependencies: ["2B25DECD81E2A28C"]
+			description: [
+				"O cosmowarp:hyper_drive (Era VIII+/IX) abre acesso às dimensões cosmowarp:hyperspace e cosmowarp:hyperspace_deep."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "cosmowarp:hyper_drive" }
+			id: "409432CC8AE9B463"
+			optional: true
+			rewards: [
+				{
+					id: "6A2835BB746F1014"
+					xp: 160
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Viagens ao hiperespaço profundo"
+			tasks: [
+				{
+					id: "13FDFFEE7ABE7098"
+					item: { count: 1, id: "cosmowarp:hyper_drive" }
+					type: "item"
+				}
+			]
+			title: "Motor Hiperespacial (Hyper Drive)"
+			x: 2.4d
+			y: 1.9d
+		}
+		{
+			dependencies: ["767B5436822B1CE0"]
+			description: [
+				"Ad Astra: Planets expande o sistema com dezenas de órbitas e luas exploráveis e santuários (outer_planets_sanctuary)."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra:calorite_engine" }
+			id: "15E6D09C611135C2"
+			optional: true
+			rewards: [
+				{
+					id: "382CB69776F1FE2D"
+					xp: 140
+					type: "xp"
+				}
+				{
+					id: "292A01E4E5F9E64B"
+					table_id: 1291970466400124091L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Júpiter, Saturno, Urano, Netuno, Plutão"
+			tasks: [
+				{
+					id: "6D85D84ABE99152B"
+					title: "[Checklist manual] Visitei pelo menos um planeta/lua de Ad Astra: Planets."
+					type: "checkmark"
+				}
+			]
+			title: "Planetas Externos & Luas"
+			x: 0.0d
+			y: 1.9d
+		}
+		{
+			dependencies: ["1AF4ED8A477BD3E5"]
+			description: [
+				"Monte ascension_space_passenger_shuttle com 6 assentos pressurizados para viagens cooperativas."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "refurbished_furniture:oak_chair" }
+			id: "64526D95EBEEDD28"
+			optional: true
+			rewards: [
+				{
+					id: "51CE700A842750D9"
+					xp: 95
+					type: "xp"
+				}
+				{
+					id: "4D6A713F14B4C4A7"
+					table_id: 7596165059608836693L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			subtitle: "Transporte sua equipe inteira"
+			tasks: [
+				{
+					id: "680633698578CD8F"
+					title: "[Checklist manual] Montei um ônibus espacial para a equipe."
+					type: "checkmark"
+				}
+			]
+			title: "Schematic: Ônibus de Passageiros"
+			x: 0.0d
+			y: 3.8d
+		}
+		{
+			dependencies: ["767B5436822B1CE0"]
+			description: [
+				"O gravity_normalizer do Giselle Addon (bloqueado até a Era VIII) permite andar normalmente em estações espaciais."
+				"Consulte o JEI (R/U) e o Ponder (W) para receitas e montagem."
+				"Dica: opcional para a campanha principal; use como guia ou referência."
+			]
+			icon: { id: "ad_astra_giselle_addon:gravity_normalizer" }
+			id: "1EE5E9AC977D5E96"
+			optional: true
+			rewards: [
+				{
+					id: "58284966E1D3B0C2"
+					xp: 130
+					type: "xp"
+				}
+			]
+			shape: "circle"
+			subtitle: "Conforto terrestre em órbita"
+			tasks: [
+				{
+					id: "6878017B547B9075"
+					item: { count: 1, id: "ad_astra_giselle_addon:gravity_normalizer" }
+					type: "item"
+				}
+			]
+			title: "Normalizador de Gravidade (Era VIII)"
+			x: 2.4d
+			y: 3.8d
+		}
+	]
+	subtitle: ["Marte, Vênus, Mercúrio, Glacio, Ad Astra: Planets e dobra espacial (Cosmowarp)"]
+	title: "Programa Espacial · 6. Exploração Interplanetária"
+}
