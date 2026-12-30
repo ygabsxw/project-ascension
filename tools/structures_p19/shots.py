@@ -36,6 +36,44 @@ def low_priority():
         ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
 
 
+# mekanism.api.text.EnumColor, read from the JAR: the game tints these white textures.
+PLASTIC = dict(black="#404040", blue="#366bd0", green="#59c15f", cyan="#00f3d0", dark_red="#c9071f", purple="#a460d9",
+               orange="#ffa160", light_gray="#cfcfcf", gray="#7a7a7a", light_blue="#559eff", lime="#75ff89", aqua="#30fff9",
+               red="#ff383c", magenta="#d55ecb", yellow="#ffdd4f", white="#ffffff", brown="#a17649", pink="#ffbcc4")
+
+
+def tint_plastic(html):
+    """Only in this disposable copy of the page; the shared template stays untouched."""
+    page = html.read_text(encoding="utf-8")
+    mark = "if(/grass_block/.test(s))tint='#79c05a';"
+    if mark not in page:
+        return print("aviso: gancho de cor mudou no visualizador, plástico sai branco")
+    rule = f"{{const q=/^mekanismadditions:(\\w+?)_(?:slick_|reinforced_|glow_)?plastic/.exec(s);if(q)tint=({json.dumps(PLASTIC)})[q[1]]||null;}}"
+    html.write_text(page.replace(mark, mark + rule), encoding="utf-8")
+
+
+def free_gb():
+    """Physical memory available on Windows; elsewhere assume there is enough."""
+    if os.name != "nt":
+        return 99.0
+    import ctypes
+
+    class Status(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [
+            (n, ctypes.c_ulonglong) for n in ("total", "avail", "page", "page_free", "virtual", "virtual_free", "extended")]
+    m = Status(length=ctypes.sizeof(Status))
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.avail / 2 ** 30
+
+
+def wait_memory(floor=4.0, limit=600):
+    start = time.time()
+    while free_gb() < floor:
+        if time.time() - start > limit:
+            sys.exit(f"menos de {floor} GB livres, fotos adiadas")
+        time.sleep(5)
+
+
 @contextlib.contextmanager
 def heavy(name="chrome"):
     """Machine-wide turn: only one heavy process of this phase runs at a time."""
@@ -55,6 +93,7 @@ def heavy(name="chrome"):
                 if time.time() - start > 900:
                     raise TimeoutError("outra tarefa pesada não liberou a vez")
                 time.sleep(1)
+    wait_memory()
     try:
         yield
     finally:
@@ -125,6 +164,7 @@ def photograph(items, name, size=(1000, 720), cols=2):
     html = OUT / f"view_{name}_{os.getpid()}.html"
     with contextlib.redirect_stdout(io.StringIO()):
         vis.write([i for i, _ in items], html)
+        tint_plastic(html)
     SHOTS.mkdir(parents=True, exist_ok=True)
     written = []
     try:

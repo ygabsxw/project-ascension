@@ -55,6 +55,7 @@ Registro real (30/12): os arquivos exportados pelo servidor (82.360 blocos) fora
 | Lote | Peças | Validação | Commit |
 |---|---|---|---|
 | 0 | p19_survey_camp (posto de topografia, 25×15×23, Era I) | check sem erro nem aviso, foto revista | este |
+| 1 | `p19_space_europa_drill` (Estação subglacial de Europa, era 8); `p19_space_lunar_heritage` (Sítio do primeiro pouso, era 7); `p19_space_orbit_ring` (Colônia orbital em anel, era 9); `p19_space_plan_heavy_lifter` (Foguete pesado de dois estágios, era 7); `p19_space_plan_crew_shuttle` (Ônibus espacial tripulado, era 7); `p19_space_plan_station_core` (Núcleo de estação, era 8); `p19_space_plan_station_habitat` (Módulo inflável de habitação, era 8) | check sem erro, registro real, foto revista | espaço, primeira amostra |
 
 ## Pendente em jogo
 

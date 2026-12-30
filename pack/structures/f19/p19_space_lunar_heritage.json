@@ -1,0 +1,66 @@
+{
+  "id": "p19_space_lunar_heritage",
+  "title": "Sítio do primeiro pouso",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Memória de missão antiga com abrigo de visita",
+  "organization": "Atlas Aerospace",
+  "era": 7,
+  "dimension": "ad_astra:moon",
+  "biomes": [
+    "ad_astra:lunar_wastelands"
+  ],
+  "equipment": [
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:radio",
+    "advancedperipherals:environment_detector",
+    "computercraft:computer_normal"
+  ],
+  "decoration": [
+    "ad_astra:moon_stone",
+    "ad_astra:moon_sand",
+    "rocketnautics:lunar_loose_regolith",
+    "ad_astra:moon_stone_bricks",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "ad_astra:moon_cobblestone",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "rocketnautics:lunar_fragmented_rock",
+    "createdeco:brass_sheet_metal",
+    "immersiveengineering:alu_fence",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:alu_scaffolding_standard"
+  ],
+  "recoverable": [
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_loader",
+    "ad_astra:radio",
+    "advancedperipherals:environment_detector",
+    "computercraft:computer_normal"
+  ],
+  "recovery": "Carregador e distribuidor de oxigênio, rádio e computador saem com picareta de ferro. Recomenda-se deixar o módulo antigo no lugar.",
+  "manual": [
+    "Entrar pela passarela sul; o anel elevado existe para não pisar nas pegadas originais.",
+    "O estágio de descida ficou; o de subida partiu. O abrigo só retém ar com o carregador e o distribuidor ligados.",
+    "O jipe é cênico e não monta como veículo."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Sítio e abrigo",
+      6,
+      11,
+      8
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 6,
+    "spacing": 80,
+    "depth": 1,
+    "radius": 40
+  }
+}

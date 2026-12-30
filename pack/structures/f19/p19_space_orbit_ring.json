@@ -1,0 +1,87 @@
+{
+  "id": "p19_space_orbit_ring",
+  "title": "Colônia orbital em anel",
+  "kind": "natural",
+  "category": "espaço",
+  "function": "Moradia permanente com estufa e doca central",
+  "organization": "Atlas Aerospace",
+  "era": 9,
+  "dimension": "ad_astra:earth_orbit",
+  "biomes": [
+    "ad_astra:orbit"
+  ],
+  "equipment": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_loader",
+    "ad_astra:water_pump",
+    "computercraft:computer_advanced",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv",
+    "mekanism:basic_chemical_tank",
+    "mekanism:electrolytic_separator"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_aluminum",
+    "ad_astra:iron_plating",
+    "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:slab_sheetmetal_colored_blue",
+    "immersiveengineering:slab_sheetmetal_iron",
+    "immersiveengineering:alu_scaffolding_standard",
+    "ad_astra:small_white_industrial_lamp",
+    "mcwdoors:metal_windowed_door",
+    "simplylight:illuminant_light_blue_block_on",
+    "ad_astra:steel_pillar",
+    "ad_astra:iron_panel",
+    "factory_blocks:metalbox"
+  ],
+  "recoverable": [
+    "ad_astra:energizer",
+    "ad_astra:oxygen_loader",
+    "ad_astra:water_pump",
+    "computercraft:computer_advanced",
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal",
+    "immersiveengineering:capacitor_mv",
+    "mekanism:basic_chemical_tank",
+    "mekanism:electrolytic_separator"
+  ],
+  "recovery": "Suporte à vida, computadores, bombas e baterias saem com picareta de ferro, vazios. A estufa perde as plantas se o arco despressurizar.",
+  "manual": [
+    "Entrada pela plataforma de atividade externa no extremo leste, no nível do piso do anel.",
+    "Quatro junções (comando, refeitório, clínica, oficina) e quatro arcos (dormitórios, estufa, convívio, depósito).",
+    "O anel é estático. A gravidade depende de gravity_normalizer instalado pelo jogador.",
+    "Volume de ar grande: usar um distribuidor por arco e manter as portas de junção fechadas."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Doca inferior",
+      3,
+      11,
+      5
+    ],
+    [
+      "Anel e núcleo",
+      12,
+      18,
+      14
+    ],
+    [
+      "Observatório do núcleo",
+      19,
+      27,
+      21
+    ]
+  ],
+  "placement": {
+    "mode": "orbit",
+    "ground": 118,
+    "spacing": 160,
+    "depth": 1,
+    "radius": 40
+  }
+}
