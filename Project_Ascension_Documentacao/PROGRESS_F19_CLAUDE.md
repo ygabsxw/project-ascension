@@ -4,6 +4,8 @@ Branch `fase19-structures`, a partir de 18a4fb5, com `fase19-integracao` (6755e9
 
 ## Próxima ação
 
+As seis bases espaciais antigas ganharam forma própria no branch `bases-espaciais` (seção "Bases espaciais com forma própria"). Falta o teste em jogo delas.
+
 Produção encerrada às 03:40 de 30/12. Todas as metas da FASE_19.md estão na faixa e nada ficou sem revisão. Branch com `fase19-integracao` c79a1bc mesclada.
 
 Falta: (1) o integrador registrar as seis naturais do ponto 7; (2) teste no servidor, lista em "Pendente em jogo"; (3) corrigir aqui as peças que falharem lá. A fase só fecha depois do teste em jogo.
@@ -28,7 +30,7 @@ Fotografados 54 tipos naturais e 59 plantas no visualizador (`shots.py --legacy 
 | Situação | Peças | Decisão |
 |---|---|---|
 | Boas por fora, manter | field_lab, aeronautics_hangar, rail_depot, abandoned_port, ocean_platform, genesis_digsite_lab, lunar_crashed_probe, residential_suburb, abandoned_nuclear_plant, hydroelectric_dam, cargo_shipwreck, coastal_lighthouse_drydock, genesis_visitor_center, genesis_aviary_dome | Só recebem ligação e identidade |
-| Mesmo prédio repetido | lunar_mining_colony, venus_atmospheric_lab, mercury_solar_observatory, glacio_cryo_outpost, mars_biosphere, orbital_derelict (o mesmo bloco de três andares com cúpula e tanques) | A frente de espaço cria peças de forma própria. A troca do prédio antigo fica proposta à integração |
+| Mesmo prédio repetido | lunar_mining_colony, venus_atmospheric_lab, mercury_solar_observatory, glacio_cryo_outpost, mars_biosphere, orbital_derelict (o mesmo bloco de três andares com cúpula e tanques) | Trocadas em 30/12 por 13 modelos de forma própria (seção "Bases espaciais com forma própria") |
 | Caixas simples | orbital_relay_satellite, orbital_shipyard_berth, orbital_fuel_refinery, asteroid_mining_rig, deep_space_observatory, lunar_emergency_bunker | Idem |
 | Pouca leitura | crashed_submarine (casco cinza em degraus), genesis_aquatic_lagoon (tanque sem ambiente), abandoned_data_center (dois blocos iguais) | Alternativas novas em mar e Genesis |
 | Plantas em caixa | space_cargo_ship, mining_vessel, passenger_shuttle, módulos habitat, research, power e docking, orbital_station, comm_satellite, logistics_warehouse, research_lab, modular_factory, aquarium | Versões novas com prefixo `p19_`, sem apagar as antigas |
@@ -37,6 +39,38 @@ Fotografados 54 tipos naturais e 59 plantas no visualizador (`shots.py --legacy 
 A vistoria foi externa; interiores antigos seguem cobertos só por `audit_structures.py`.
 
 Lacunas: Aether Institute e Ascension Directorate sem sede, biomas frios quase vazios, Nether e End sem peça própria, nenhum helicóptero, locomotiva ou nave com forma própria.
+
+## Bases espaciais com forma própria (30/12/2026)
+
+Branch `bases-espaciais`, a partir de bb4c325. Mesmos IDs, conjuntos, salts, espaçamento, biomas, eras, loot e quantidade de baús. Só mudam os moldes, os seis pools e o manifesto.
+
+| Construção | Modelos novos | Antes (X×Y×Z, altura ocupada) | Depois |
+|---|---|---|---|
+| `lunar_mining_colony` | `_f19a` escavadeira de roda de caçambas; `_f19b` catapulta eletromagnética; `_f19c` pórtico e fornos de sinterização | 59×30×49 (21/18/16) | 59×30×59 (29/30/30) |
+| `venus_atmospheric_lab` | `_f19a` balão ancorado; `_f19b` dirigível no mastro | 59×30×49 (27/27) | 59×30×59 (30/30) |
+| `mercury_solar_observatory` | `_f19a` telescópio solar inclinado; `_f19b` coronógrafo em meia-lua | 59×30×49 (22/22) | 59×30×59 (30/30) |
+| `glacio_cryo_outpost` | `_f19a` comboio sobre pernas; `_f19b` cristal de três braços | 59×30×49 (23/23) | 59×30×59 (28/27) |
+| `mars_biosphere` | `_f19a` pirâmide de vidro; `_f19b` estufa na encosta | 59×30×49 (23/23) | 59×30×59 (30/30) |
+| `orbital_derelict` | `orbital_derelict_station_f19` libélula; `orbital_derelict_freighter_f19` casco duplo | 75×31×55 (20/31) | 75×31×75 (31) e 75×31×49 (31) |
+
+- Mundos antigos: os 13 `.nbt` antigos saíram dos pools, mas continuam no pack sem alteração (`legacy_templates` no manifesto, exigidos por `audit_structures.py`). Uma construção gerada pela metade termina com o molde antigo. **Não apague esses arquivos.**
+- Alcance do espaçamento igual (29 na superfície, 37 em órbita): X não mudou e Z cabe no mesmo raio. O encaixe `ascension:centro` continua no centro, em Y=0 no chão e Y=10 em órbita.
+- Código: `tools/structures_p19/bases.py` (limites, montagem, conferidor) e um `bases_<lugar>.py` por família. `structures_p12/space.py` só declara as fichas.
+- Para corrigir: edite o módulo, rode `python tools/structures_p19/bases.py <nome> --shots`, depois `python tools/generate_structures.py --only <id>` e `python tools/structures_p19/bases.py <nome> --pack`.
+- Avisos aceitos: topos sem acesso a pé na roda e no pórtico da Lua e em copas de árvore de Marte (a).
+
+| Conferência (30/12, 14:20 a 14:50) | Resultado |
+|---|---|
+| `bases.py --pack` | 13 de 13, 0 erro |
+| `check.py` | 196 de 196, 0 erro |
+| `real.py` (inclui os 13 `_f19`) | 209 modelos, 0 divergência |
+| `catalog.py` e `spacing.py` | aceitos, 621 registros sem mudança |
+| `audit_structures.py` completo (4 partes) | 0 erro |
+| `audit_progression.py` e `tests/release.py` | aprovados |
+| Referências contra bb4c325 | 0 arquivo removido; 444 `.nbt` idênticos; 325 referências de pool, 0 sem arquivo |
+
+- `block_states.py` ganhou `SERVER_PROPS`: propriedades que o registro exportado do servidor tem e os JARs omitem. Só vale para os blocos listados.
+- `generate_structures.py` completo leva uns 7 minutos e deixa o espaçamento de construções da Terra num estado intermediário. Rode `python tools/f19/spacing.py --write` em seguida; com isso a árvore volta idêntica à gravada. Com `--only <id>` isso não acontece.
 
 ## Base comum
 
@@ -139,5 +173,7 @@ Nada desta frente foi testado no jogo. Ordem sugerida:
 8. `p19_plan_airfield_module` e `p19_plan_container_quay`: colar duas cópias e ver se as bordas casam.
 9. Veículos: montagem, massa, flutuação, controle e persistência. Hoje são plantas estáticas.
 10. Pressão e oxigênio nas bases espaciais e submarinas.
+11. As 13 bases novas em chunk novo: encaixe no terreno, luz azul acesa, camas de duas metades, água de Marte contida, areia da Lua e de Marte parada, baús pelo Lootr.
+12. Mundo criado em bb4c325: abrir, visitar uma base antiga já gerada e uma cortada na borda dos chunks gerados.
 
-Propostas à integração: trocar o prédio repetido das seis estações antigas (tabela da 19.1) e decidir se o teto de 64 equipamentos por ficha sobe (o data center tem 70 drives, fora da lista).
+Proposta à integração: decidir se o teto de 64 equipamentos por ficha sobe (o data center tem 70 drives, fora da lista).
