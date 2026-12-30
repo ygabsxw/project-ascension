@@ -1,0 +1,99 @@
+{
+  "id": "p19_helios_thermal_plant",
+  "title": "Termelétrica Helios",
+  "kind": "natural",
+  "category": "energia",
+  "function": "Geração a vapor com carvão, desativada",
+  "organization": "Helios Energy",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:taiga",
+    "minecraft:meadow",
+    "minecraft:flower_forest"
+  ],
+  "equipment": [
+    "create:analog_lever",
+    "create:blaze_burner",
+    "create:encased_fan",
+    "create:fluid_tank",
+    "create:flywheel",
+    "create:gearbox",
+    "create:hand_crank",
+    "create:rope_pulley",
+    "create:speedometer",
+    "create:stressometer",
+    "createaddition:alternator",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:capacitor_mv"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_colored_white",
+    "create:industrial_iron_block",
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_colored_orange",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "create:metal_girder",
+    "create:shaft",
+    "create:andesite_casing"
+  ],
+  "recoverable": [
+    "create:analog_lever",
+    "create:blaze_burner",
+    "create:encased_fan",
+    "create:fluid_tank",
+    "create:flywheel",
+    "create:gearbox",
+    "create:hand_crank",
+    "create:rope_pulley",
+    "create:speedometer",
+    "create:stressometer",
+    "createaddition:alternator",
+    "immersiveengineering:capacitor_lv",
+    "immersiveengineering:capacitor_mv"
+  ],
+  "recovery": "Alternadores, volante, bomba, ventilador, capacitores, medidores e queimadores saem com picareta, Wrench ou martelo. Casca, turbina e esteiras são de concreto e chapa.",
+  "manual": [
+    "Três peças no mesmo nível: caldeira e turbinas no centro, torre de resfriamento a oeste e pátio de carvão a leste.",
+    "Usina desligada e esvaziada pela Helios: sem energia, sem água e só com restos de carvão no pátio.",
+    "Conjunto de turbina, caldeira e galeria são cenário. Os equipamentos reais estão vazios e sem ligação: servem para retirar, não para gerar energia no lugar."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Térreo",
+      5,
+      9,
+      7
+    ],
+    [
+      "Sala de controle e fornalha",
+      10,
+      16,
+      13
+    ],
+    [
+      "Caldeira",
+      20,
+      27,
+      23
+    ],
+    [
+      "Chegada da galeria",
+      28,
+      35,
+      30
+    ]
+  ],
+  "placement": {
+    "mode": "land",
+    "ground": 4,
+    "spacing": 120,
+    "depth": 1,
+    "radius": 96
+  }
+}
