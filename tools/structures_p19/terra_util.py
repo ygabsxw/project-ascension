@@ -221,7 +221,7 @@ def wide_door(c, x, y, z, door, facing, dx, dz):
     opening(c, x + dx, y, z + dz, door, facing, "right" if facing in ("north", "east") else "left")
 
 
-def wash(c, rng, amount=.2, box=None):
+def wash(c, rng, amount=.2, box=None, metal_amount=1.2):
     """Desgaste leve do tempo em manchas: material envelhecido, sem ruína nem buraco. Chapa enferruja em poucos focos."""
     x1, y1, z1, x2, y2, z2 = box or (0, 0, 0, c.sx - 1, c.sy - 1, c.sz - 1)
     prot = k.protected(c)
@@ -230,7 +230,7 @@ def wash(c, rng, amount=.2, box=None):
             continue
         stain = noise(77, p[0] + p[1] * .7, p[2] - p[1] * .4, 4)
         metal = "sheetmetal" in name or "iron_block" in name
-        if stain > (.8 if metal else .55) and rng.random() < amount * (1.2 if metal else 2):
+        if stain > (.8 if metal else .55) and rng.random() < amount * (metal_amount if metal else 2):
             c.blocks[p] = (rng.choices([a for a, _ in k.DECAY[name]], [b for _, b in k.DECAY[name]])[0], (), None)
 
 

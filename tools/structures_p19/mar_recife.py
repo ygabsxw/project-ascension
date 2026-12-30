@@ -20,7 +20,7 @@ LOOT = {
                  "Não quebre os vidros da sala: não há bomba de esgoto ligada.",
                  "Os viveiros do lado oeste ficam na linha d'água, já com corais presos nas balsas."],
          recovery="Leve a bomba mecânica, os dois tanques e o computador. Os corais cultivados podem ser colhidos com toque suave.",
-         floors=[("Sala submersa", 5, 9, 8), ("Deque e laboratório", 16, 20, 19)], placement=place("coast", G, 48, 6, 30), loot=LOOT)
+         floors=[("Sala submersa", 4, 9, 7), ("Deque e laboratório", 15, 20, 18)], placement=place("coast", G, 48, 6, 30), loot=LOOT)
 def reef_station():
     """Cabana octogonal sobre pilares, tubo de descida, sala redonda de vidro no fundo e jardins de coral em volta."""
     rng, g = random.Random(808), G

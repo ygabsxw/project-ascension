@@ -171,6 +171,69 @@ def engine(s, inside, rng):
     chest(s, CX + 6, 8, 60, SLUG + "_tech", "west", waterlogged=True)
 
 
+def cabins(s, y):
+    """Mobília do castelo: refeitório e cozinha, quatro camarotes, rádio e camarote do capitão."""
+    F_ = "refurbished_furniture:"
+    put = lambda x, v, z, b_, **kw: k.put(s, CX + x, v, z, S(b_, **kw) if kw else b_, keep=True)
+
+    def bunk(x, v, z, color, facing="south"):
+        dz = 1 if facing == "south" else -1
+        for part, zz in (("foot", z), ("head", z + dz)):
+            k.put(s, CX + x, v, zz, S(f"minecraft:{color}_bed", facing=facing, part=part, occupied=False))
+    # Convés principal: paiol à frente, refeitório a bombordo e cozinha a boreste
+    for x, b_ in ((-6, "minecraft:barrel"), (-5, "minecraft:barrel"), (-4, WHITE), (4, "minecraft:barrel"), (5, "factory_blocks:metalbox")):
+        put(x, y, 58, b_)
+    put(-6, y + 1, 58, "minecraft:barrel")
+    for z in (64, 68, 71):
+        for x in (-4, -3):
+            put(x, y, z, F_ + "spruce_table")
+        put(-5, y, z, F_ + "spruce_chair", facing="east", tucked=False)
+        put(-2, y, z, F_ + "spruce_chair", facing="west", tucked=False)
+    for z in range(62, 72):
+        b_ = {62: (F_ + "light_fridge", {}), 63: (F_ + "light_fridge", {}), 65: (F_ + "light_stove", dict(facing="west", open=False)), 68: ("minecraft:cauldron", {})}.get(z)
+        if z in (62, 63):
+            put(6, y, z, "minecraft:white_concrete")
+            put(6, y + 1, z, "minecraft:iron_block")
+        elif b_:
+            put(6, y, z, b_[0], **b_[1])
+        else:
+            put(6, y, z, "minecraft:smooth_stone")
+        if z % 3 == 0 and z > 63:
+            put(6, y + 2, z, "minecraft:spruce_planks")
+    for z in range(67, 71):
+        put(4, y, z, "minecraft:smooth_stone_slab", type="top", waterlogged=False)
+    # Segundo andar: dois camarotes por bordo e lavanderia a ré
+    v = y + 4
+    for z in (66, 69):
+        for x in (-5, -4, -3, 4, 5):
+            for h in range(3):
+                put(x, v + h, z, CREAM)
+    for (z, a, b_) in ((63, "blue", "red"), (67, "gray", "blue")):
+        bunk(-5, v, z, a)
+        bunk(5, v, z, b_)
+        put(-3 if z > 63 else -4, v, z + 1, "minecraft:barrel" if z == 67 else F_ + "spruce_drawer", **({} if z == 67 else dict(facing="east", open=False)))
+        put(4, v, z, "minecraft:spruce_slab", type="top", waterlogged=False)
+    for x, b_ in ((-5, "minecraft:cauldron"), (-4, "minecraft:cauldron"), (4, "minecraft:barrel"), (5, "minecraft:barrel")):
+        put(x, v, 71, b_)
+    put(5, v + 1, 71, "minecraft:white_wool")
+    for x in (-4, -3, 3, 4):
+        put(x, v, 59, F_ + "spruce_table" if abs(x) == 4 else "minecraft:bookshelf")
+    put(-4, v, 60, F_ + "spruce_chair", facing="north", tucked=False)
+    # Terceiro andar: rádio à frente, camarote do capitão a ré
+    v = y + 8
+    for x in (-4, -3, 2, 3, 4):
+        put(x, v, 59, "factory_blocks:metalbox" if x % 2 else "factory_blocks:circuit")
+        put(x, v + 1, 59, "factory_blocks:circuit" if x % 2 else "factory_blocks:wireframe")
+    put(-3, v, 60, F_ + "spruce_chair", facing="north", tucked=False)
+    bunk(-4, v, 66, "green")
+    put(-4, v, 65, "minecraft:bookshelf")
+    put(-4, v + 1, 65, "minecraft:bookshelf")
+    for x in (3, 4):
+        put(x, v, 66, F_ + "spruce_table")
+    put(3, v, 67, F_ + "spruce_chair", facing="north", tucked=False)
+    put(4, v, 68, "minecraft:barrel")
+
+
 def castle(s, rng):
     """Castelo de popa em quatro andares recuados, passadiço com asas, chaminé e baleeiras."""
     y = D + 1
@@ -201,11 +264,7 @@ def castle(s, rng):
     k.fill(s, CX - 6, D, 68, CX - 6, D + 2, 69, AIR)
     ladder(s, CX - 6, D, D, 69, "north")
     # Camarotes, refeitório e passadiço
-    for i, (dx, dz) in enumerate(((-5, 59), (-5, 64), (-5, 67), (4, 66), (4, 69))):
-        r = Room(s, CX + dx - 1, dz, CX + dx + 1, dz + 1, y + (4 if i < 3 else 0), 3, rng=rng)
-        bed(r, CX + dx, dz + (1 if i < 3 else 0), "south" if i < 3 else "north", ["blue", "red", "gray"][i % 3])
-    k.put(s, CX + 5, y, 60, S("refurbished_furniture:light_stove", facing="west", open=False))
-    k.put(s, CX + 5, y, 61, S("refurbished_furniture:white_kitchen_sink", facing="west") if "refurbished_furniture:white_kitchen_sink" in states() else "minecraft:cauldron")
+    cabins(s, y)
     p = y + 12
     for x in range(CX - 3, CX + 4):
         k.put(s, x, p, 59, "factory_blocks:pgcircuit" if x % 2 else "factory_blocks:metalbox")
@@ -245,7 +304,7 @@ def castle(s, rng):
                  "Na popa, passe da casa de bombas para a praça de máquinas. A escada de bombordo sobe ao castelo.",
                  "Os tanques estão lavados e vazios. A mancha escura no leito é só resíduo sólido."],
          recovery="As três bombas mecânicas, os tanques, os alternadores e os capacitores saem com chave ou picareta e voltam a funcionar secos.",
-         floors=[("Praça de máquinas e leito", 7, 13, 12), ("Convés e castelo", 17, 23, 21)],
+         floors=[("Praça de máquinas e leito", 5, 13, 9), ("Refeitório e convés", 15, 19, 18), ("Camarotes", 19, 23, 22), ("Rádio e capitão", 23, 27, 26)],
          placement=place("seabed", 6, 64, 3, 50), loot=LOOT, validation="visual")
 def tanker():
     """Duas metades adernadas em lados opostos, rasgo irregular, tubulação derramada e leito revolvido."""

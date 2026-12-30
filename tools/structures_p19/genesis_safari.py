@@ -93,7 +93,7 @@ def suite(c, x, z, y, rng, color):
                  "A oficina da garagem guarda bancada, tanque e gerador. A cozinha tem fogões elétricos sem ligação.",
                  "Suba a torre de escada em caracol para ver o bebedouro, as suítes de lona e a pista."],
          recovery="Leve o comedouro automático, as câmeras, o computador do guarda, o tanque e o gerador da garagem.",
-         floors=[("Térreo", 5, 9, 8), ("Galeria e quartos", 10, 14, 13), ("Mirante da torre", 19, 24, 22)],
+         floors=[("Térreo", 4, 9, 7), ("Galeria e quartos", 9, 14, 12), ("Mirante da torre", 18, 24, 21)],
          placement=place("land", 3, 56, 1, 46), loot=LOOT, validation="visual")
 def lodge(slug="p19_genesis_safari_lodge"):
     """Casa grande de adobe e sapê, rotunda de jantar, suítes de lona, torre e garagem em volta de um bebedouro."""

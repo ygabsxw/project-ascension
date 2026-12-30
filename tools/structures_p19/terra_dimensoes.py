@@ -81,7 +81,6 @@ def geothermal():
                 k.put(c, 6, y, z, "minecraft:magma_block" if y < 3 else "minecraft:gray_concrete")
         eq(c, 6, g + 5, z, "tfmg:steel_mechanical_pump", facing="up")
         pipe(c, [(6, g + 6, z), (6, g + 7, z), (11, g + 7, z)], "tfmg:steel_pipe", ("down",))
-        k.put(c, 8, g + 1, z, k.S("immersiveengineering:warning_sign_hot", facing="east")) if False else None
     pipe(c, [(11, g + 7, 12), (11, g + 7, 24)], "tfmg:steel_pipe")
     pipe(c, [(11, g + 7, 18), (15, g + 7, 18)], "tfmg:steel_pipe", (None, "east"))
 
@@ -217,7 +216,7 @@ def geothermal():
             k.fill(c, x, g + 1, z, x, g + 3, z, STEEL, keep=True)
     for x in range(28, 34):
         for y in (1, 2, 3):
-            k.put(c, x, g + y, 35, S("immersiveengineering:radiator") if False else "factory_blocks:gvent" if y < 3 else COOL)
+            k.put(c, x, g + y, 35, "factory_blocks:gvent" if y < 3 else COOL)
     pipe(c, [(27, g + 1, 35), (27, g + 1, 34)], "tfmg:steel_pipe", ("east",))
     # Lookout pier with a rail gap closed by chain.
     chest(c, 34, g + 1, 28, "p19_nether_geothermal", "west", barrel=True)

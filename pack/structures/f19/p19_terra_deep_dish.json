@@ -55,7 +55,7 @@
     "O gerador do anexo está sem combustível e desligado do quadro."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Controle e alojamento",

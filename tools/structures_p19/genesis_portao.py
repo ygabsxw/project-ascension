@@ -57,7 +57,7 @@ def wall_line(c, x1, z1, x2, z2, g, h=5):
               "A garagem leste tem fosso, carregador, tanque e bancada. O capacitor da parede está vazio e sem cabo: ligue-o você mesmo a uma rede LV.",
               "Troque a lã amarela pelas saídas da cerca elétrica do recinto ao lado."],
       recovery="Todos os equipamentos podem ser retirados com a mão ou picareta. Câmeras e capacitor guardam a configuração vazia.",
-      floors=[("Pátio e garagem", 3, 7, 6), ("Sala de controle", 10, 14, 13)], loot={})
+      floors=[("Pátio e garagem", 2, 7, 5), ("Sala de controle", 9, 14, 12)], loot={}, validation="visual")
 def safari_gate():
     """Pórtico externo monumental, eclusa, ponte de controle sobre a pista e apoio dos dois lados."""
     rng, g = random.Random(1916), 2

@@ -42,13 +42,13 @@
     "A cerca tem cinco fios de altura sobre o muro. Para subir mais, empilhe polos e fios do mesmo tipo."
   ],
   "compatibility": "Core · impressão e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Galeria e fosso",
-      5,
+      4,
       9,
-      8
+      7
     ]
   ]
 }

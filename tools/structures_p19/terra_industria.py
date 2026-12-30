@@ -140,8 +140,6 @@ def oil_terminal():
         disc(c, tx, g, tz, r + 1.3, "immersiveengineering:concrete_reinforced")
         tank_round(c, tx, g + 1, tz, r, h, wall, YEL if i == 0 else IRON, IRON, ladder_side="west")
         k.put(c, tx - r - 1, g + 1, tz, S("minecraft:ladder", facing="west", waterlogged=False))
-        for a in range(-1, 2):                   # numbered band, drawn with bars of colour
-            k.put(c, tx + a * 2, g + h - 1, tz + r, "minecraft:red_concrete" if a <= i - 1 else wall)
     pipe(c, [(58, g + 1, 37), (58, g + 1, 34), (58, g + 4, 34), (58, g + 4, 33)], "tfmg:steel_pipe", ("south", "north"))
     pipe(c, [(50, g + 2, 45), (51, g + 2, 45), (51, g + 2, 34), (54, g + 2, 34), (54, g + 2, 32)], "tfmg:steel_pipe", ("west", "north"))
     pipe(c, [(50, g + 3, 32), (51, g + 3, 32)], "tfmg:steel_pipe", ("west", "east"))
@@ -199,9 +197,9 @@ def oil_terminal():
         k.put(c, x, g + 3, T3 - 4, st("create:large_cogwheel", axis="z"))
     k.fill(c, 4, g + 7, T3, 23, g + 7, T3, YEL)
     k.fill(c, 12, g + 4, T3, 12, g + 6, T3, S("minecraft:chain", axis="y", waterlogged=False))
-    k.put(c, 12, g + 3, T3, "minecraft:iron_block") if False else k.put(c, 12, g + 3, T3, "create:industrial_iron_block")
+    k.put(c, 12, g + 3, T3, "create:industrial_iron_block")
     room(c, 8, 41, 23, 46, g + 1, 6, "workshop", None, [(4, 43)], 14, "spruce", loot="p19_industry_oil_rail")
-    eq(c, 22, g + 1, 33, "create:mechanical_press", facing="south") if False else eq(c, 22, g + 3, 33, "create:mechanical_press", facing="west")
+    eq(c, 22, g + 3, 33, "create:mechanical_press", facing="west")
     k.fill(c, 22, g + 3, 32, 22, g + 3, 32, "create:andesite_casing")
     k.fill(c, 22, g + 1, 32, 22, g + 2, 32, "create:andesite_casing")
     eq(c, 22, g + 1, 33, "create:depot")
@@ -257,12 +255,11 @@ def oil_terminal():
     for x, z in ((29, 24), (30, 24), (29, 25), (34, 25)):
         k.put(c, x, g + 1, z, st("createdieselgenerators:oil_barrel", axis="y", color="yellow" if x < 34 else "black"))
     shipping(c, 27, g + 1, 47, "x", "yellow", 2)
-    shipping(c, 27, g + 3, 47, "x", "gray", 2) if False else None
     k.crate_stack(c, 35, g + 1, 47, rng, 2)
     for x in (12, 28, 44, 60):
         k.fill(c, x, g + 1, 6, x, g + 6, 6, "create:industrial_iron_block")
         k.fill(c, x, g + 6, 6, x, g + 6, 8, STEEL)
         k.put(c, x, g + 5, 8, LAMP)
     k.scatter_plants(c, 1, 1, 69, 55, rng, .13, None, g + 1)
-    wash(c, rng, .35)
+    wash(c, rng, .3, metal_amount=.3)
     return c

@@ -16,7 +16,7 @@ ROCKS = ("minecraft:stone", "minecraft:andesite", "minecraft:mossy_cobblestone",
               "Entre no recinto só pela eclusa de duas portas. Feche a primeira antes de abrir a segunda.",
               "A cerca tem cinco fios de altura sobre o muro. Para subir mais, empilhe polos e fios do mesmo tipo."],
       recovery="Cerca, comedouro e câmera saem com picareta. Desligue a alavanca antes de desmontar.",
-      floors=[("Galeria e fosso", 5, 9, 8)], loot={})
+      floors=[("Galeria e fosso", 4, 9, 7)], loot={}, validation="visual")
 def paddock():
     """Corte completo: estrada de serviço, galeria coberta, passarela, cerca eletrificada, fosso seco e habitat."""
     rng, g = random.Random(1917), 4
@@ -129,7 +129,7 @@ def paddock():
               "A casa de filtros tem bomba, tanques e capacitor soltos, sem tubo nem cabo: a ligação é sua.",
               "Suba à borda pela escada oeste da arquibancada ou pela escada de mão do tanque menor."],
       recovery="Bomba, tanques, comedouro, câmeras e capacitor saem com picareta, vazios.",
-      floors=[("Galeria submersa", 3, 7, 6), ("Borda e arquibancada", 11, 17, 14)], loot={})
+      floors=[("Galeria submersa", 2, 7, 5), ("Borda e arquibancada", 10, 17, 13)], loot={}, validation="visual")
 def lagoon():
     """Tanque oval elevado com rochas, galeria envidraçada em arco, arquibancada de madeira e pórtico de trato."""
     rng, g = random.Random(1918), 2
@@ -352,7 +352,7 @@ def filters(c, y, g, top, rng):
               "O lago aceita peixe. A cascata é só uma fonte: retire-a se quiser menos ruído.",
               "O pé-direito livre do jardim é cortado pela árvore e pelas passarelas: pense nisso ao escolher a espécie."],
       recovery="Incubadoras, comedouros, câmeras e computador saem com picareta.",
-      floors=[("Jardim e berçário", 3, 10, 8), ("Passarela de copa", 11, 16, 14)], loot={})
+      floors=[("Jardim e berçário", 2, 10, 6), ("Passarela de copa", 10, 16, 13)], loot={})
 def hatchery():
     """Cúpula geodésica de 37 blocos com árvore emergente, cascata em rocha, berçário de vidro e três ninhos suspensos."""
     rng, g = random.Random(1919), 2

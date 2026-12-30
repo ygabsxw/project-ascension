@@ -32,9 +32,9 @@
     "createdeco:zinc_door",
     "regions_unexplored:red_painted_planks",
     "create:piston_extension_pole",
-    "createdeco:zinc_trapdoor",
     "create:andesite_bars",
-    "create:rose_quartz_lamp"
+    "create:rose_quartz_lamp",
+    "bellsandwhistles:headlight"
   ],
   "recoverable": [],
   "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
@@ -59,7 +59,7 @@
     "Peça manual · 5,13,0 · create:rope_pulley · 1 · eixo leste-oeste · opcional, na ponta da lança, no lugar da primeira corrente · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Cabine e plataforma",

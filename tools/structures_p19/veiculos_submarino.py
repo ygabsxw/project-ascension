@@ -25,7 +25,7 @@ def dive_text(v, craft, drive, control, extra="", mass="", safety="", pend=""):
     }
 
 
-@vehicle("p19_vehicle_micro_submersible", title="Submersível de observação", category="submarino", era=5, organization="Abyssal Research",
+@vehicle("p19_vehicle_micro_submersible", validation="visual", title="Submersível de observação", category="submarino", era=5, organization="Abyssal Research",
          function="Mergulho de pesquisa para dois, com bolha frontal e lastro lateral")
 def micro_submersible():
     v = V(8, 14, 20)
@@ -91,7 +91,7 @@ def micro_submersible():
     return v
 
 
-@vehicle("p19_vehicle_cargo_submarine", title="Submarino cargueiro", category="submarino", era=7, organization="Abyssal Research",
+@vehicle("p19_vehicle_cargo_submarine", validation="visual", title="Submarino cargueiro", category="submarino", era=7, organization="Abyssal Research",
          function="Abastecimento de bases submersas com porão central e escotilhas largas")
 def cargo_submarine():
     v = V(12, 26, 62)

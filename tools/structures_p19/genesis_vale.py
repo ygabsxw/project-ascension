@@ -105,7 +105,7 @@ def close(c, g, rng, density=.45):
 
 @natural(SLUG, title="Reserva do vale Genesis", category="Genesis", function="monitoramento da reserva, garagem e início da passarela", era=5,
          organization="Genesis Corporation", biomes=VALE, placement=place("land", G, 60, 1, 88), loot=LOOT, pools={},
-         floors=[("Garagem sob o deque", 5, 9, 8), ("Salão do posto", 10, 16, 13), ("Cabine de vigia", 18, 24, 20)],
+         floors=[("Garagem sob o deque", 4, 9, 7), ("Salão do posto", 9, 16, 12), ("Cabine de vigia", 17, 24, 20)],
          manual=["Suba pela escadaria sul. O salão tem triagem, estar e a escada em caracol da cabine de vigia.",
                  "A passarela sai do deque: norte para a mata, leste para o recinto do campo, oeste para o recinto da rocha.",
                  "Os recintos estão vazios. O fosso e o muro seguram o terreno, mas não há cerca elétrica montada.",
@@ -284,7 +284,7 @@ def garage(c, cx, cz, g, rng):
 @piece(SLUG + "_walk", title="Reserva do vale · passarela da mata", category="Genesis", function="passarela elevada, plataforma na árvore e mirante", era=5,
        organization="Genesis Corporation", biomes=VALE, pool=[(SLUG + "_walk", 1)], recovery=REC,
        manual=["A ponte pênsil desce um bloco no meio. Do anel da árvore sai a escada da plataforma alta."],
-       floors=[("Passarela", 9, 14, 12), ("Plataforma alta", 15, 20, 18)])
+       floors=[("Passarela", 8, 14, 11), ("Plataforma alta", 14, 20, 17)])
 def walk():
     """Da borda sul a um anel em volta da árvore, ponte pênsil sobre o riacho e mirante no lago."""
     rng, g = random.Random(1931), G
@@ -425,7 +425,7 @@ def enclosure(c, f, H, rng, seed, high=4, wall=RBRICK):
        organization="Genesis Corporation", biomes=VALE, pool=[(SLUG + "_field", 1)], recovery=REC,
        manual=["O tratador entra pela casa ao sul: duas portas de aço e uma ponte sobre o fosso.",
                "Ponha comida no jurassicreborn:feeder do abrigo. O bebedouro já tem água."],
-       floors=[("Casa do tratador e campo", 5, 9, 8), ("Mirante", 10, 14, 12)])
+       floors=[("Casa do tratador e campo", 4, 9, 7), ("Mirante", 9, 14, 12)])
 def field():
     """Campo de 40 blocos em leve encosta, cercado por muro curvo e fosso, com mirante de palha sobre a borda."""
     rng, g = random.Random(1932), G
@@ -549,7 +549,7 @@ def keeper(c, g, rng, f):
        organization="Genesis Corporation", biomes=VALE, pool=[(SLUG + "_rock", 1)], recovery=REC,
        manual=["Do mirante, desça a escada até a galeria. O vidro olha para a poça e para as duas tocas.",
                "A porta de aço no fim da galeria dá no recinto. Mantenha fechada."],
-       floors=[("Galeria e recinto", 5, 9, 8), ("Mirante", 10, 15, 12)])
+       floors=[("Galeria e recinto", 4, 9, 7), ("Mirante", 9, 15, 12)])
 def rock():
     """Anfiteatro de rocha: paredão curvo com tocas e cascata, poça ao centro e galeria de vidro sob o mirante."""
     rng, g = random.Random(1933), G

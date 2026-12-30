@@ -53,10 +53,10 @@
   "validation": "visual",
   "floors": [
     [
-      "Atendimento",
-      3,
+      "Atendimento e alas",
+      2,
       9,
-      7
+      5
     ]
   ]
 }

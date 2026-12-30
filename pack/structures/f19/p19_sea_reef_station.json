@@ -50,15 +50,15 @@
   "floors": [
     [
       "Sala submersa",
-      5,
+      4,
       9,
-      8
+      7
     ],
     [
       "Deque e laboratório",
-      16,
+      15,
       20,
-      19
+      18
     ]
   ],
   "placement": {

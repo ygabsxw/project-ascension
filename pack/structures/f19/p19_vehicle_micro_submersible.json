@@ -52,7 +52,7 @@
     "Peça manual · 7,2,6 · create:fluid_pipe · 8 · do ballast_vent aos dois lados, sob o piso · rede de lastro · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Cabine",

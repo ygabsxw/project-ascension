@@ -1,0 +1,66 @@
+{
+  "id": "p19_sea_dome_settlement_farm",
+  "title": "Assentamento das cúpulas · fazenda de algas",
+  "kind": "piece",
+  "category": "agricultura",
+  "function": "Cultivo de kelp em tanques e secagem",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "equipment": [
+    "create:basin",
+    "create:depot",
+    "create:mechanical_mixer",
+    "create:mechanical_press",
+    "create:millstone",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump"
+  ],
+  "decoration": [
+    "factory_blocks:grate",
+    "immersiveengineering:steel_scaffolding_standard",
+    "createdeco:industrial_iron_catwalk_railing",
+    "immersiveengineering:sheetmetal_steel",
+    "create:industrial_iron_block",
+    "create:shaft",
+    "hybrid_aquatic:sun_coral_wall_fan",
+    "factory_blocks:rust_plates",
+    "hybrid_aquatic:rose_coral_wall_fan",
+    "mcwdoors:metal_reinforced_door",
+    "refurbished_furniture:cherry_table",
+    "supplementaries:jar",
+    "upgrade_aquatic:chrome_coral_fan",
+    "upgrade_aquatic:chrome_coral_wall_fan"
+  ],
+  "recoverable": [
+    "create:basin",
+    "create:depot",
+    "create:mechanical_mixer",
+    "create:mechanical_press",
+    "create:millstone",
+    "mekanism:basic_fluid_tank",
+    "mekanism:electric_pump"
+  ],
+  "recovery": "Bombas, tanques e compressores saem com chave do Create; o resto, com picareta de ferro. Antes de tirar vidro, feche a porta estanque da ala.",
+  "manual": [
+    "O interior fica seco enquanto a casca estiver inteira. Entre pelo poço da praça ou pelo poço de carga do mercado, subindo por baixo.",
+    "Seis tanques de vidro cultivam kelp dentro da estufa. Do lado de fora há mais seis linhas no leito.",
+    "O fundo da estufa lava, seca e enfarda. As máquinas estão paradas e sem ligação."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Tanques e beneficiamento",
+      9,
+      21,
+      14
+    ]
+  ]
+}

@@ -37,7 +37,8 @@ def orbital_shipyard():
         for u, v in ((R, 5), (R, -5), (-R, 5), (-R, -5), (5, R), (-5, R), (5, -R), (-5, -R)):
             k.put(c, cx + u, cy + v, z, STEELSCAF, keep=True)
             if z % 10 in (7, 8, 9) and abs(u) == R:  # side bracing
-                k.put(c, cx + u, cy + (v - (z % 10 - 6) if v > 0 else v + (z % 10 - 6)), z, ALUFENCE, keep=True)
+                for w in (z % 10 - 7, z % 10 - 6):  # two steps per slice keep the brace continuous
+                    k.put(c, cx + u, cy + (v - w if v > 0 else v + w), z, ALUFENCE, keep=True)
     for z in frames:  # beacon and flood lights
         for u, v in ((R + 2, 0), (-R - 2, 0)):
             k.put(c, cx + u, cy + v, z, BLUE)
@@ -308,13 +309,11 @@ def launch_pad():
         k.fill(c, wx + u, 1, wz + v, wx + u, 20, wz + v, IRON)
     W = Hull(c).ball(wx, 26, wz, 5)
     W.shell(lambda x, y, z: ORANGE if y == 26 else WHITE)
-    for x, z in ((8, 30), (54, 53)):
-        if x == 8:
-            continue
-        lattice(c, x, z, 1, 50, 2, 1, STEELSCAF, GUARD, 7)
+    for x, z in ((54, 53),):
+        lattice(c, x, z, 1, 50, 2, 1, STEELSCAF, GUARD, 7, tight=True)
         k.fill(c, x - 3, 0, z - 3, x + 3, 0, z + 3, AND)
         k.fill(c, x, 50, z, x, 56, z, S("minecraft:lightning_rod", facing="up", powered=False, waterlogged=False))
-    lattice(c, 18, 54, 1, 50, 2, 1, STEELSCAF, GUARD, 7)
+    lattice(c, 18, 54, 1, 50, 2, 1, STEELSCAF, GUARD, 7, tight=True)
     k.fill(c, 15, 0, 51, 21, 0, 57, AND)
     k.fill(c, 18, 50, 54, 18, 56, 54, S("minecraft:lightning_rod", facing="up", powered=False, waterlogged=False))
     # Electrical board and flood lights.

@@ -48,7 +48,7 @@
     "Peça manual · 0,1,21 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Salão",

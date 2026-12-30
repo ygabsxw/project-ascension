@@ -47,19 +47,19 @@
     "Troque a lã amarela pelas saídas da cerca elétrica do recinto ao lado."
   ],
   "compatibility": "Core · impressão e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Pátio e garagem",
-      3,
+      2,
       7,
-      6
+      5
     ],
     [
       "Sala de controle",
-      10,
+      9,
       14,
-      13
+      12
     ]
   ]
 }

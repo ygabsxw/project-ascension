@@ -16,9 +16,9 @@
     "rocketnautics:hose_anchor"
   ],
   "decoration": [
+    "immersiveengineering:steel_fence",
     "immersiveengineering:steel_scaffolding_standard",
     "immersiveengineering:sheetmetal_steel",
-    "immersiveengineering:steel_fence",
     "immersiveengineering:steel_scaffolding_grate_top",
     "create:industrial_iron_block",
     "immersiveengineering:alu_fence",

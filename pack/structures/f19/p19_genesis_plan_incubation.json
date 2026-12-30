@@ -59,13 +59,13 @@
     "Prepare o recinto antes de chocar o ovo. O capacitor e o cubo de energia da sala sudoeste estão vazios e sem cabo."
   ],
   "compatibility": "Core · impressão e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
-      "Laboratório e rotunda",
-      3,
+      "Laboratório, salão e rotunda",
+      2,
       8,
-      7
+      5
     ]
   ]
 }

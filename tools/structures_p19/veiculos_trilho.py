@@ -147,7 +147,7 @@ def steam_locomotive():
     return v
 
 
-@vehicle("p19_vehicle_diesel_locomotive", title="Locomotiva diesel de linha", category="ferrovia", era=6, organization="Ascension Industries",
+@vehicle("p19_vehicle_diesel_locomotive", validation="visual", title="Locomotiva diesel de linha", category="ferrovia", era=6, organization="Ascension Industries",
          function="Tração de cargueiros longos com cabine elevada e casa de motores")
 def diesel_locomotive():
     v = base(2, 27, (6, 23), bogey="create:large_bogey")

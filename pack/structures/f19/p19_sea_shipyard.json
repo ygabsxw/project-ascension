@@ -1,0 +1,105 @@
+{
+  "id": "p19_sea_shipyard",
+  "title": "Estaleiro da carreira única",
+  "kind": "natural",
+  "category": "indústria naval",
+  "function": "construção de cascos de aço em carreira",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:stony_shore",
+    "minecraft:beach",
+    "biomesoplenty:gravel_beach",
+    "regions_unexplored:gravel_beach",
+    "minecraft:snowy_beach"
+  ],
+  "equipment": [
+    "computercraft:computer_normal",
+    "create:depot",
+    "create:item_vault",
+    "create:mechanical_press",
+    "create:mechanical_saw",
+    "create:rope_pulley",
+    "createaddition:alternator",
+    "createaddition:electric_motor",
+    "createaddition:rolling_mill",
+    "createdieselgenerators:large_diesel_engine",
+    "immersiveengineering:capacitor_mv",
+    "mekanism:basic_fluid_tank",
+    "simulated:rope_winch"
+  ],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "create:industrial_iron_block",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "immersiveengineering:sheetmetal_steel",
+    "jurassicreborn:corrugated_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:concrete_brick_cracked",
+    "immersiveengineering:steel_post",
+    "factory_blocks:grate",
+    "immersiveengineering:slab_sheetmetal_steel",
+    "factory_blocks:rust_plates",
+    "createdeco:industrial_iron_catwalk_railing",
+    "immersiveengineering:sheetmetal_iron",
+    "mcwfurnitures:spruce_wardrobe"
+  ],
+  "recoverable": [
+    "computercraft:computer_normal",
+    "create:depot",
+    "create:item_vault",
+    "create:mechanical_press",
+    "create:mechanical_saw",
+    "create:rope_pulley",
+    "createaddition:alternator",
+    "createaddition:electric_motor",
+    "createaddition:rolling_mill",
+    "createdieselgenerators:large_diesel_engine",
+    "immersiveengineering:capacitor_mv",
+    "mekanism:basic_fluid_tank",
+    "simulated:rope_winch"
+  ],
+  "recovery": "Leve laminadora, serras, prensa, furadeiras, motores, tanques e guinchos com a chave do Create. O casco é chapa e concreto comuns: sai com picareta.",
+  "manual": [
+    "O casco está pronto da popa à meia-nau. Na proa só há quilha e cavernas: entre por ali, pela prancha do lado oeste.",
+    "A torre de andaime a oeste leva ao convés. Dentro do casco há uma escada do fundo ao convés.",
+    "O bloco de proa está pendurado no pórtico. A cabine do operador fica no alto da perna oeste, com escada de marinheiro.",
+    "O galpão a leste corta e curva chapas. A sala de risco fica no andar de cima do prédio de tijolos."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "visual",
+  "floors": [
+    [
+      "Pátio, galpão e fundo do casco",
+      10,
+      17,
+      14
+    ],
+    [
+      "Sala de risco",
+      15,
+      19,
+      18
+    ],
+    [
+      "Convés",
+      20,
+      26,
+      22
+    ],
+    [
+      "Cabine do pórtico",
+      35,
+      40,
+      38
+    ]
+  ],
+  "placement": {
+    "mode": "coast",
+    "ground": 7,
+    "spacing": 64,
+    "depth": 3,
+    "radius": 50
+  }
+}

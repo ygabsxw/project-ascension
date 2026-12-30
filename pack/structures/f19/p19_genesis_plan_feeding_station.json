@@ -26,8 +26,8 @@
     "immersiveengineering:sheetmetal_iron",
     "immersiveengineering:sheetmetal_steel",
     "jurassicreborn:clear_glass",
-    "immersiveengineering:concrete",
     "jurassicreborn:corrugated_steel_slab",
+    "immersiveengineering:concrete",
     "jurassicreborn:araucaria_leaves",
     "jurassicreborn:araucaria_log",
     "jurassicreborn:clear_glass_pane",
@@ -49,15 +49,15 @@
   "floors": [
     [
       "Preparo e silos",
-      3,
-      8,
-      6
+      2,
+      7,
+      5
     ],
     [
       "Mezanino de fardos",
-      8,
+      7,
       12,
-      11
+      10
     ]
   ]
 }

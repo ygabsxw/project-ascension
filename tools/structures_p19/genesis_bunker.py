@@ -61,7 +61,7 @@ def gate(c, x, y, z, axis, door="mcwdoors:metal_reinforced_door", w=1):
                  "O laboratório segue a ordem atual das máquinas. Leve água e insumos; não há energia nem fluido nos tanques.",
                  "As celas foram esvaziadas na evacuação. Nada vivo ficou no complexo."],
          recovery="Leve a linha genética, os computadores, os cubos de energia, os tanques e as câmeras. Retire vazio e confira no Jade.",
-         floors=[("Complexo", F, F + 7, F + 5), ("Superfície", G + 1, G + 8, G + 5)],
+         floors=[("Complexo", F - 1, F + 7, F + 2), ("Superfície", G + 1, G + 8, G + 5)],
          placement=place("land", G, 80, 1, 42), loot=LOOT)
 def bunker():
     """Terreno de selva com morro, portal e respiros; átrio octogonal com hélice, laboratório, dados, contenção e força."""

@@ -43,7 +43,7 @@ def station(c, x, y, z, name, rng, side="south"):
               "Os blocos dna_extractor, dna_sequencer, dna_synthesizer e embryonic_machine são kits antigos e não processam nada. Não os use.",
               "Prepare o recinto antes de chocar o ovo. O capacitor e o cubo de energia da sala sudoeste estão vazios e sem cabo."],
       recovery="As máquinas do Jurassic Reborn saem com picareta e mantêm a função. Esvazie os tanques antes.",
-      floors=[("Laboratório e rotunda", 3, 8, 7)], loot={}, validation="visual")
+      floors=[("Laboratório, salão e rotunda", 2, 8, 5)], loot={}, validation="visual")
 def incubation():
     """Pavilhão linear com telhado em dentes, galeria de visita envidraçada e rotunda de incubação."""
     rng, g = random.Random(1913), 2

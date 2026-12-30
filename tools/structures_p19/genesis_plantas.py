@@ -28,7 +28,7 @@ def portal(c, x1, x2, z, y, h, f="north", leaf=True):
               "O capacitor da ala leste está vazio e sem cabo: a ligação à rede LV é sua.",
               "O plantão tem duas camas para marcar o ponto de reaparecimento."],
       recovery="Máquinas, geladeiras, tanque, capacitor e comedouros saem com picareta, vazios.",
-      floors=[("Atendimento", 3, 9, 7)], loot={}, validation="visual")
+      floors=[("Atendimento e alas", 2, 9, 5)], loot={}, validation="visual")
 def vet():
     """Nave central alta com lanternim para animais grandes e duas alas baixas com varandas."""
     rng, g = random.Random(1914), 2
@@ -227,7 +227,7 @@ def wing_e(c, y, rng):
               "Carne vai na câmara fria. As geladeiras e o congelador saem sem ligação elétrica.",
               "A estufa a oeste já vem plantada e tem porta para o celeiro."],
       recovery="Comedouros, funis, geladeiras, tanques e bomba saem com picareta. Retire a comida antes.",
-      floors=[("Preparo e silos", 3, 8, 6), ("Mezanino de fardos", 8, 12, 11)], loot={})
+      floors=[("Preparo e silos", 2, 7, 5), ("Mezanino de fardos", 7, 12, 10)], loot={})
 def feeding():
     """Celeiro de madeira com mezanino, dois silos com faixa de vidro, estufa e frente de comedouros."""
     rng, g = random.Random(1915), 2
@@ -286,6 +286,24 @@ def feeding():
     k.put(c, x1 + 1, y, 18, "minecraft:cauldron")
     for i, n in enumerate(("carnivore", "herbivore", "omnivore", "sauropod", "insectivore", "aquatic")):
         k.put(c, x2 - 1, y + i % 2, 10 + i // 2 * 2, JR + "food_crate_" + n)
+    # Pilhas, sacaria, carrinho e faixa de circulação no piso
+    for z in range(z1 + 1, z2):
+        for x in (19, 23):
+            if z % 3:
+                k.put(c, x, g, z, "minecraft:yellow_concrete")
+    for x, z, n, b_ in ((16, 20, 3, "paleo_bale_fern"), (17, 20, 2, "paleo_bale_cycad"), (16, 21, 2, "paleo_bale_other"), (17, 22, 1, "paleo_bale_fern"), (25, 9, 2, "paleo_bale_cycad"), (26, 9, 1, "paleo_bale_other")):
+        for v in range(n):
+            k.put(c, x, y + v, z, S(JR + b_, axis="xzy"[v]), keep=True)
+    for x, z in ((25, 16), (25, 17), (25, 18)):
+        k.put(c, x, y, z, S("supplementaries:sack", open=False), keep=True)
+    k.put(c, 25, y + 1, 17, S("supplementaries:sack", open=False), keep=True)
+    for x in (20, 21):  # carrinho de trato
+        for z in (19, 20):
+            k.put(c, x, y, z, S("minecraft:jungle_trapdoor", facing="north", half="top", open=False, powered=False, waterlogged=False))
+            k.put(c, x, y + 1, z, JR + "food_crate_" + ("herbivore", "sauropod", "omnivore", "carnivore")[(x + z) % 4])
+    k.put(c, 22, y, 19, S("minecraft:grindstone", face="floor", facing="west"))
+    for x in (17, 20, 23, 26):
+        k.put(c, x, y, z2 - 1, BARREL)
     # Frente dos comedouros: calhas no muro sul
     for x in (17, 20, 23, 26):
         k.fill(c, x - 1, g, z2 + 1, x + 1, g, z2 + 3, RSTONE)

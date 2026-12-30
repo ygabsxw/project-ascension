@@ -446,7 +446,7 @@ def sky_observatory():
     k.put(c, 40, g + 1, 42, BARREL)
     k.fill(c, 34, g + 1, 34, 37, g + 1, 34, "aether:skyroot_bookshelf")
     k.put(c, 35, g + 2, 34, "minecraft:potted_oxeye_daisy")
-    k.put(c, 40, g + 1, 35, S("minecraft:campfire", facing="south", lit=False, signal_fire=False, waterlogged=False)) if False else k.put(c, 40, g + 1, 35, st("minecraft:smoker", facing="south", lit=False))
+    k.put(c, 40, g + 1, 35, st("minecraft:smoker", facing="south", lit=False))
     k.put(c, 41, g + 1, 35, "minecraft:cauldron")
     k.put(c, 35, g + 1, 38, st("handcrafted:birch_table"))
     k.put(c, 35, g + 1, 39, k.stair("aether:skyroot_stairs", "south"))
@@ -455,7 +455,6 @@ def sky_observatory():
     k.fill(c, 32, g + 5, 38, 41, g + 5, 38, st("aether:stripped_skyroot_log", axis="x"))
     k.put(c, 36, g + 4, 38, st("deep_aether:skyjade_lantern", hanging=True))
     # Court, path, trees and two small clouds caught on the edge.
-    path(c, [(cx, 36), (22, 40), (18, 46)], 3, rng, [HS, HB, "aether:mossy_holystone"], g) if False else None
     for i in range(60):
         z = 35 + i * 11 / 60
         for dx in (-1, 0, 1):

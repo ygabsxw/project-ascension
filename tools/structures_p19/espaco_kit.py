@@ -524,7 +524,7 @@ def hang(c, x1, z1, x2, z2, y, light=CEIL, step=4):
                 k.put(c, x, v, z, light)
 
 
-def lattice(c, cx, cz, y1, y2, r1, r2, leg=STEELSCAF, brace=ALUFENCE, every=6):
+def lattice(c, cx, cz, y1, y2, r1, r2, leg=STEELSCAF, brace=ALUFENCE, every=6, tight=False):
     """Torre treliçada de quatro pernas inclinadas, com anéis e contraventos em X."""
     H = y2 - y1
     rad = lambda y: round(r1 + (r2 - r1) * (y - y1) / H)  # noqa: E731
@@ -543,7 +543,7 @@ def lattice(c, cx, cz, y1, y2, r1, r2, leg=STEELSCAF, brace=ALUFENCE, every=6):
                     k.put(c, cx + p[0], y, cz + p[1], leg)
         else:
             s0, s = -r + round(2 * r * (i - 1) / every), -r + round(2 * r * i / every)
-            for w in range(s0 + (i > 1), s + 1):
+            for w in range(s0 + (i > 1 and not tight), s + 1):
                 if abs(w) >= r:
                     continue
                 for t in (w, -w):

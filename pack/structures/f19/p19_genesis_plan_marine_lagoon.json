@@ -44,19 +44,19 @@
     "Suba à borda pela escada oeste da arquibancada ou pela escada de mão do tanque menor."
   ],
   "compatibility": "Core · impressão e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Galeria submersa",
-      3,
+      2,
       7,
-      6
+      5
     ],
     [
       "Borda e arquibancada",
-      11,
+      10,
       17,
-      14
+      13
     ]
   ]
 }

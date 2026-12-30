@@ -1,0 +1,58 @@
+{
+  "id": "p19_sea_dome_settlement_market",
+  "title": "Assentamento das cúpulas · mercado",
+  "kind": "piece",
+  "category": "comércio",
+  "function": "Bancas, cozinha e poço de carga",
+  "organization": "Abyssal Research",
+  "era": 6,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "equipment": [
+    "create:copper_backtank",
+    "create:rope_pulley",
+    "create_submarine:submarine_propeller"
+  ],
+  "decoration": [
+    "immersiveengineering:sheetmetal_steel",
+    "immersiveengineering:steel_scaffolding_standard",
+    "create:industrial_iron_block",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "refurbished_furniture:cherry_chair",
+    "factory_blocks:metalbox",
+    "factory_blocks:rust_plates",
+    "refurbished_furniture:cherry_table",
+    "another_furniture:orange_tall_stool",
+    "hybrid_aquatic:sun_coral_wall_fan",
+    "ad_astra:small_white_industrial_lamp",
+    "mcwdoors:metal_reinforced_door",
+    "upgrade_aquatic:petal_coral_fan",
+    "factory_blocks:gears"
+  ],
+  "recoverable": [
+    "create:copper_backtank",
+    "create:rope_pulley",
+    "create_submarine:submarine_propeller"
+  ],
+  "recovery": "Bombas, tanques e compressores saem com chave do Create; o resto, com picareta de ferro. Antes de tirar vidro, feche a porta estanque da ala.",
+  "manual": [
+    "O interior fica seco enquanto a casca estiver inteira. Entre pelo poço da praça ou pelo poço de carga do mercado, subindo por baixo.",
+    "A cúpula do fundo é o poço de carga. O submersível parado nele é cenário: para navegar, monte o seu com as peças do Deep Seas.",
+    "O quiosque central serve comida; as bancas são de peixe, tecido, plantas, ferragens, livros e louça."
+  ],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "floors": [
+    [
+      "Bancas e poço de carga",
+      9,
+      23,
+      13
+    ]
+  ]
+}

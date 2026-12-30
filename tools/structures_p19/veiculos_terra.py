@@ -56,7 +56,7 @@ def fenders(v, x, y, zs, fam):
         v.put(x, y, z + 1, fam.sl())
 
 
-@vehicle("p19_vehicle_scout_car", title="Carro batedor", function="Reconhecimento leve de dois lugares fora de estrada", era=3)
+@vehicle("p19_vehicle_scout_car", validation="visual", title="Carro batedor", function="Reconhecimento leve de dois lugares fora de estrada", era=3)
 def scout_car():
     v, body, dark = V(5, 9, 16), painted("green"), painted("black")
     v.body([(1, 1), (1, 2.6), (1.5, 3), (5, 4), (6, 4), (6, 3), (13, 3), (13, 1.5), (12.6, 1)], 2.5, body)
@@ -98,7 +98,7 @@ def scout_car():
     return v
 
 
-@vehicle("p19_vehicle_safari_jeep", title="Jipe de safári", function="Passeio e observação com três fileiras elevadas para o Genesis",
+@vehicle("p19_vehicle_safari_jeep", validation="visual", title="Jipe de safári", function="Passeio e observação com três fileiras elevadas para o Genesis",
          era=4, organization="Genesis Corporation")
 def safari_jeep():
     v, tan, green, dark = V(6, 14, 22), wood("birch"), painted("green"), painted("black")
@@ -159,7 +159,7 @@ def safari_jeep():
     return v
 
 
-@vehicle("p19_vehicle_pickup", title="Picape de serviço", function="Transporte de ferramentas e carga curta entre oficinas", era=4,
+@vehicle("p19_vehicle_pickup", validation="visual", title="Picape de serviço", function="Transporte de ferramentas e carga curta entre oficinas", era=4,
          organization="Ascension Industries")
 def pickup():
     v, red, white, dark = V(6, 10, 22), painted("red"), painted("white"), painted("black")

@@ -34,8 +34,8 @@
     "regions_unexplored:white_painted_stairs",
     "create:andesite_ladder",
     "createdeco:zinc_door",
-    "createdeco:zinc_trapdoor",
-    "create:andesite_bars"
+    "create:andesite_bars",
+    "create:rose_quartz_lamp"
   ],
   "recoverable": [],
   "recovery": "Construção com materiais próprios. Desmontar o veículo antes de recolher os blocos.",
@@ -57,7 +57,7 @@
     "Peça manual · 0,1,21 · offroad:large_tire · 1 · encaixar na face oeste do wheel_mount · no lugar do gabarito preto · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Cabine e laboratório",

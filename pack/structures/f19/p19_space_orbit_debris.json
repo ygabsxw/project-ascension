@@ -28,8 +28,8 @@
     "createdeco:cyan_shipping_container",
     "createdeco:gray_shipping_container",
     "immersiveengineering:slab_sheetmetal_iron",
-    "immersiveengineering:steel_scaffolding_grate_top",
-    "immersiveengineering:alu_fence"
+    "immersiveengineering:alu_fence",
+    "immersiveengineering:steel_scaffolding_grate_top"
   ],
   "recoverable": [
     "computercraft:computer_normal",

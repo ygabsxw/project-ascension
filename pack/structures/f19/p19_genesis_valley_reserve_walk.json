@@ -41,15 +41,15 @@
   "floors": [
     [
       "Passarela",
-      9,
+      8,
       14,
-      12
+      11
     ],
     [
       "Plataforma alta",
-      15,
+      14,
       20,
-      18
+      17
     ]
   ]
 }

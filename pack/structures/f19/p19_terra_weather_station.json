@@ -30,14 +30,14 @@
     "mcwfurnitures:spruce_wardrobe",
     "immersiveengineering:sheetmetal_aluminum",
     "mcwfurnitures:birch_modern_desk",
-    "factory_blocks:rust_plates",
     "mcwdoors:metal_windowed_door",
     "refurbished_furniture:birch_chair",
     "another_furniture:orange_sofa",
     "handcrafted:kitchen_hood",
     "factory_blocks:exhaust",
     "mcwfurnitures:birch_bookshelf",
-    "refurbished_furniture:white_kitchen_drawer"
+    "refurbished_furniture:white_kitchen_drawer",
+    "refurbished_furniture:white_kitchen_sink"
   ],
   "recoverable": [
     "computercraft:computer_normal",

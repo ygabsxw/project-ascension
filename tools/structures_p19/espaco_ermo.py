@@ -248,7 +248,7 @@ def phobos():
     for dx, dz in ((5, 3), (-5, 3), (5, -3), (-5, -3), (3, 5), (-3, 5), (3, -5), (-3, -5)):
         k.fill(c, sx + dx, g - 2, sz + dz, sx + dx, g + 2, sz + dz, "create:industrial_iron_block")
     for dx, dz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
-        line(c, (sx + 3 * dx, g + 7, sz + 3 * dz), (sx + 9 * dx, g + 1, sz + 9 * dz), S("minecraft:iron_bars", waterlogged=False), keep=True)
+        strut(c, (sx + 3 * dx, g + 7, sz + 3 * dz), (sx + 9 * dx, g + 1, sz + 9 * dz), S("minecraft:iron_bars", waterlogged=False), keep=True)
         k.put(c, sx + 9 * dx, g + 1, sz + 9 * dz, YELLOW)
     airlock(c, sx + 6, fy, sz, "east", 3, 2, 3, IRON, "minecraft:polished_tuff", stripe=YELLOW)
     k.fill(c, sx + 5, fy, sz, sx + 5, fy + 1, sz, AIR)

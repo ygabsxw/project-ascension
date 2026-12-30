@@ -22,7 +22,7 @@ LOOT = {
                  "O posto fica no flutuante do norte. A tubulação sob o píer é cenário: para usar as bombas, ligue-as você mesmo ao tanque em terra.",
                  "Na oficina há um veleiro sem mastro no berço, na cabeceira da rampa."],
          recovery="Leve tanques, bombas mecânicas, polia de mangueira, fogão, geladeira e computador do clube.",
-         floors=[("Clube e píeres", 9, 13, 12)], placement=place("coast", G, 56, 3, 44), loot=LOOT)
+         floors=[("Clube e píeres", 8, 13, 11)], placement=place("coast", G, 56, 3, 44), loot=LOOT)
 def marina():
     """Clube em L com torre listrada em terra; espinha de píer com dedos e barcos sobre a água."""
     rng, g = random.Random(301), G

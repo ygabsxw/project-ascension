@@ -58,7 +58,7 @@
     "Peça manual · 7,10,25 · create:industrial_iron_block · 16 · em cada retângulo de alçapões · vedação para mergulho · custo a conferir no JEI"
   ],
   "compatibility": "Core · planta estática · montagem, física e operação pendentes",
-  "validation": "pendente",
+  "validation": "visual",
   "floors": [
     [
       "Piso único",
