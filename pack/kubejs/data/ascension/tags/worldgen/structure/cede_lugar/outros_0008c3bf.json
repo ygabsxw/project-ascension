@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dungeons_arise:mushroom_village",
+      "required": false
+    }
+  ]
+}

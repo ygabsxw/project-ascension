@@ -36,6 +36,12 @@
   - **Menu:** a barra de edição e o aviso do FancyMenu não aparecem mais para o jogador.
   - **Servidor:** gerar terreno podia travar o jogo por mais de 60 s e derrubar o servidor. O conversor de mundos antigos do Steam 'n' Rails agora fica desligado (`pack/config/railways-common.toml`). Não use esta versão em mundo com monobogeys anteriores ao Create 0.5.1.
   - **Teste no jogo:** servidor e cliente do perfil `core` abertos em 30/12. O que falta está em `docs/phase18-petroleum-science-legacy.md`.
+- **Construções afastadas umas das outras:**
+  - A construção menor cede lugar à maior. Os 12 pares que se cruzavam no mundo de teste sumiram, e a quantidade das nossas por área ficou igual. Ainda há cruzamentos com estruturas de outros mods, menos que antes, e raramente entre as nossas.
+  - Algumas estruturas de outros mods ficam um pouco mais raras perto das nossas: de 4% a 9% menos no total medido.
+  - **Mundos existentes: faça backup antes de atualizar.** As posições mudam em áreas novas. O que já foi gerado fica onde está, mas `/locate` e coordenadas anotadas de lugares não visitados deixam de valer, e na divisa com a área antiga ainda pode haver cruzamento.
+  - `/place structure` centra a construção no ponto pedido e pode falhar perto de onde uma maior nasceria.
+  - Detalhes e como medir: `Project_Ascension_Documentacao/PROGRESS.md`.
 
 - **Servidor web do KubeJS desligado (30/12/2026):** ele é uma ferramenta de quem edita o pack e ocupava quase um núcleo do processador com o jogo aberto. Scripts, receitas e quests não dependem dele. Para religar, use `"enabled": true` em `kubejs/config/web_server.json`.
 

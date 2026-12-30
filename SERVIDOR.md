@@ -38,6 +38,8 @@ Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no
 
 Antes de atualizar, abra o mundo na versão antiga, esvazie esses móveis e troque as peças. O ID delas começa com `everycomp:af/`, `everycomp:ch/`, `everycomp:hc/` ou `everycomp:rcd/`. Para ver o ID na dica do item, use F3+H.
 
+**As construções mudam de lugar em área nova.** O que já foi gerado fica onde está. Coordenadas anotadas de lugares ainda não visitados deixam de valer, e na divisa com a área antiga duas construções podem ficar próximas.
+
 O arquivo `config/everycomp-hazardous.toml` precisa ser igual no servidor e em todos os clientes.
 
 Se faltar memória, reduza distâncias e chunks ativos. No teste em Windows, com `-Xmx6G`, o processo chegou a 7,7 GB de RAM.

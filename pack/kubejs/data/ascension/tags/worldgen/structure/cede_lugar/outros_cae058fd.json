@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "repurposed_structures:village_giant_taiga",
+      "required": false
+    }
+  ]
+}

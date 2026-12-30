@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "adastraplanets:europa/ice_cave",
+      "required": false
+    }
+  ]
+}

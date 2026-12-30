@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nova_structures:tavern_spruce",
+      "required": false
+    },
+    {
+      "id": "underwater_village:temple_broken",
+      "required": false
+    },
+    {
+      "id": "underwater_village:temple_ruins",
+      "required": false
+    }
+  ]
+}

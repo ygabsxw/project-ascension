@@ -29,7 +29,7 @@ def load_template(location: str) -> dict:
     if location not in _cache:
         nbt = read_gzip_nbt(DATA / "structure" / f"{location.split(':', 1)[1]}.nbt")
         palette = nbt["palette"]
-        blocks, jigsaws = [], []
+        blocks, jigsaws, centro = [], [], None
         for b in nbt["blocks"]:
             entry = palette[b["state"]]
             name = entry["Name"]
@@ -37,13 +37,18 @@ def load_template(location: str) -> dict:
             x, y, z = b["pos"]
             if name == "minecraft:jigsaw":
                 data = b.get("nbt", {})
+                if data.get("name") == "ascension:centro":  # eixo de rotação, não liga peça; ver tools/f19/spacing.py
+                    centro = (x, y, z)
+                    name, _, rest = data["final_state"].partition("[")
+                    blocks.append((x, y, z, name, dict(p.split("=") for p in rest[:-1].split(",")) if rest else {}))
+                    continue
                 jigsaws.append(dict(pos=(x, y, z), front=props.get("orientation", "north_up").split("_")[0],
                                     name=data.get("name", ""), target=data.get("target", ""),
                                     pool=data.get("pool", "minecraft:empty"),
                                     final=data.get("final_state", "minecraft:air")))
                 continue
             blocks.append((x, y, z, name, props))
-        _cache[location] = dict(size=tuple(nbt["size"]), blocks=blocks, jigsaws=jigsaws,
+        _cache[location] = dict(size=tuple(nbt["size"]), blocks=blocks, jigsaws=jigsaws, centro=centro,
                                 loot={b["nbt"]["LootTable"] for b in nbt["blocks"] if "LootTable" in b.get("nbt", {})})
     return _cache[location]
 
@@ -129,7 +134,7 @@ def weighted_elements(pool_data: dict, rng: random.Random) -> list[str]:
     return items
 
 
-def assemble(structure_id: str, seed: int = 1, spec=None) -> dict:
+def assemble(structure_id: str, seed: int = 1, spec=None, blocks_too=True) -> dict:
     sid = structure_id.split(":", 1)[1]
     sdef = spec or json.loads((DATA / "worldgen/structure" / f"{sid}.json").read_text(encoding="utf-8"))
     rng = random.Random(seed)
@@ -143,6 +148,7 @@ def assemble(structure_id: str, seed: int = 1, spec=None) -> dict:
     pieces = [root]
     queue = [root]
     dangling = []
+    eixo = load_template(start_loc)["centro"]
     while queue:
         piece = queue.pop(0)
         for j in piece.jigsaws():
@@ -201,13 +207,14 @@ def assemble(structure_id: str, seed: int = 1, spec=None) -> dict:
     maxy = max(p.box[4] for p in pieces)
     maxz = max(p.box[5] for p in pieces)
     blocks = {}
-    for p in pieces:
+    for p in pieces if blocks_too else ():
         t = load_template(p.location)
         for x, y, z, name, props in t["blocks"]:
             wx, wy, wz = p.world(x, y, z)
             blocks[(wx - minx, wy - miny, wz - minz)] = (name, rot_props(props, p.rotation))
     return dict(size=[maxx - minx + 1, maxy - miny + 1, maxz - minz + 1], blocks=blocks,
-                pieces=[(p.location, p.rotation, p.depth) for p in pieces], dangling=dangling)
+                pieces=[(p.location, p.rotation, p.depth) for p in pieces], dangling=dangling,
+                boxes=[p.box for p in pieces], centro=eixo and root.world(*eixo)[::2])
 
 
 if __name__ == "__main__":

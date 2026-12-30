@@ -14,6 +14,7 @@ import block_states
 from nbt_lib import read_gzip_nbt
 from structures_p12 import jigsaw_preview as preview
 from f19.kit import roles
+from f19 import spacing
 
 DATA = policy.DATA
 RECORDS = ROOT/'pack/structures/f19'
@@ -135,6 +136,11 @@ def inspect(m,reg,states):
         state = n['palette'][cell['state']]
         b = seen[pos] = state['Name']
         tag = cell.get('nbt',{})
+        if tag.get('name')==spacing.CENTRO:
+            b = seen[pos] = tag['final_state'].partition('[')[0]  # ao nascer, o encaixe central volta a ser este bloco
+            require(not plan and tag['pool']==EMPTY and state['Properties']=={'orientation':'up_north'}
+                    and b in reg['minecraft:block'] and not unsafe(b),slug,pos,tag)
+            tag = {}
         if b=='minecraft:jigsaw':
             require(not plan and set(tag)=={'id','pool','name','target','final_state','joint'} and
                     tag['id']==b and tag['final_state']==AIR and tag['joint']=='aligned',slug,pos,tag)
@@ -192,6 +198,7 @@ def compile_records(write=False,inventory=False):
     if inventory:
         save(OUT/'blocks.json',{b:dict(item=items[b],asset=b in assets,roles=roles(b),states=states[b],
             restricted=bool(unsafe(b) or b in policy.LATE_GATED_ITEMS)) for b in sorted(reg['minecraft:block'])})
+    finais=spacing.tudo(write)  # espaçamento final e regras de distância; registration() dá os nominais
     models,links,outputs={},{},{}
     salts={read(p)['placement']['salt'] for p in (DATA/'worldgen/structure_set').glob('*.json') if not p.stem.startswith('p19_')}
     for path in sorted(RECORDS.glob('*.json')):
@@ -206,6 +213,7 @@ def compile_records(write=False,inventory=False):
             require(salt not in salts,slug,'salt')
             salts.add(salt)
             outputs.update(files)
+    outputs.update(finais)
     pools={}
     for path in (DATA/'worldgen/template_pool').glob('p19_*.json'):
         pool=read(path)

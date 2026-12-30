@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:siren_island",
+      "required": false
+    }
+  ]
+}

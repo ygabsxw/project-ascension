@@ -1,0 +1,15 @@
+{
+  "type": "lithostitched:shift",
+  "input": {
+    "type": "lithostitched:cellular",
+    "grid_dimensions": {
+      "horizontal": 158
+    },
+    "jitter": 0.496835,
+    "return_type": "distance_1",
+    "salt": 1913278047
+  },
+  "shift_x": "ascension:espaco/chunk_x",
+  "shift_y": 0.0,
+  "shift_z": "ascension:espaco/chunk_z"
+}

@@ -25,6 +25,79 @@ Decisão do Cauê, para o jogo abrir mais rápido e usar menos memória. O Every
 - **Mundo existente:** as variantes já colocadas ou guardadas somem. O aviso está no `README.md`, no `SERVIDOR.md` e no guia de migração (`docs/phase15-qa-release.md`).
 - **Falta testar:** abrir servidor e cliente com a poda, e medir memória, tempo até o menu e FPS contra a base sem ela. Também não foi testado abrir um mundo antigo que tenha essas peças.
 
+## 30/12/2026 — Construções afastadas umas das outras (`ajuste-espacamento`)
+
+**Causa.** O jogo sorteia cada conjunto de estruturas numa grade própria, com sal próprio, sem olhar os outros. Não havia sal repetido. Uma `exclusion_zone` só aceita um conjunto e não sabe se o vizinho vai mesmo nascer naquele bioma, então usá-la aqui cortaria muito mais do que o necessário. Agravava o problema a peça inicial girar em torno do canto: a construção podia cair em qualquer um dos quatro lados do ponto sorteado.
+
+**Correção**, em `tools/f19/spacing.py`, com o Lithostitched, que já estava no pack:
+
+1. A peça inicial gira em torno de um encaixe central. Isso mudou 185 arquivos `.nbt`: em cada um, um único bloco virou encaixe e volta a ser o mesmo bloco ao nascer. Comparação dos 10.763.088 blocos com a `main`: nenhuma outra diferença.
+2. A construção menor cede lugar à maior quando a maior nasce perto.
+3. Quem cede ganha espaçamento menor, na medida do que perde, para a quantidade por área continuar igual. As fichas guardam o valor nominal; o final está em `pack/structures/spacing.json`.
+4. Estruturas de outros mods que cruzavam as nossas também cedem. No Nether, as nossas cedem à fortaleza. As cavernas do Alex's Caves não cedem.
+
+### Os 12 pares da medição anterior
+
+Semente 19001918, os mesmos 58.271 chunks do Overworld. Nenhum deles existe mais.
+
+| Construção | Outra | Chunks entre as duas | Tamanhos (blocos) |
+|---|---|---|---|
+| `genesis_island_complex` | `genesis_monorail_quarantine` | 7 | 195×195 e 51×63 |
+| `abandoned_nuclear_plant` | `oil_refinery_complex` | 2 | 108×124 e 86×100 |
+| `genesis_research_paddock` | `p19_link_rural` | 4 | 81×97 e 89×83 |
+| `automotive_factory` | `residential_suburb` | 8 | 96×92 e 44×54 |
+| `residential_suburb` | `field_lab` | 4 | 44×54 e 73×91 |
+| `p19_sea_tanker_wreck` | `p19_sea_abyssal_lab` | 1 | 64×96 e 124×99 |
+| `aeronautics_hangar` | `metro_station_ruin` | 3 | 43×73 e 64×40 |
+| `p19_small_rail_halt` | `industrial_village` | 3 | 20×25 e 55×49 |
+| `p19_sea_shipyard` | `p19_sea_marina` | 6 | 82×78 e 66×74 |
+| `p19_helios_collider` | `genesis_digsite_lab` | 7 | 64×128 e 65×89 |
+| `p19_sea_abyssal_lab` | `p19_sea_dome_settlement` | 1 | 124×99 e 148×133 |
+| `p19_genesis_valley_reserve` | `p19_aether_rift_observatory` | 2 | 159×100 e 45×45 |
+
+Todos têm a mesma causa: grades independentes. Nos que estavam a 4 chunks ou mais, pesou também o tamanho ou o giro pelo canto. A contagem de 12 olhava só pares entre nossas no Overworld. Com outros mods eram mais 45, e em órbita e na Lua mais 3.
+
+### Resultado
+
+Medição em servidor, antes e depois, no perfil do teste. "Área comum" são os 58.271 chunks do Overworld da rodada completa; "grade" é um quadrado de 1 milhão de chunks só com as nossas.
+
+| Medida | Semente 19001918 | Semente 20261230 |
+|---|---|---|
+| Pares entre nossas, área comum | 12 → 0 | 8 → 0 |
+| Pares entre nossas, grade do Overworld | 13 (em 90 mil chunks) → 7 (em 1 milhão) | 148 → 0 |
+| Pares entre nossas, órbita, Lua e Marte (160 mil chunks cada) | sem comparação no mesmo tamanho → 0 | 92 → 0 |
+| Pares de nossas com outros mods, área comum | 45 → 11 | 71 → 42 |
+| Nossas, Overworld, mesma grade | 151 → 155 (90 mil chunks) | 1.692 → 1.697 (1 milhão) |
+| De outros mods, área comum | 1.894 → 1.816 (−4%) | 2.315 → 2.100 (−9%) |
+| Tempo para sortear a área comum | 223 → 218 s | 248 → 263 s |
+
+- **Raridade das nossas.** Na semente 20261230, somando todas as áreas, 3.773 → 3.759. Na área comum da 19001918 caem de 171 para 95, mas esse 171 era alto porque a área foi escolhida em volta das construções antigas. A outra semente, sem esse viés, tem 89 → 93.
+- **Outros mods.** Quase metade da queda na 20261230 é de `minecraft:nether_fossil` (225 → 121). Também cedem mais: `mineshaft_overgrown` (60 → 38 nas duas sementes), `ae2:meteorite` (61 → 38) e `nova_structures:bunker` (14 → 5).
+- **Tempo.** A diferença fica dentro do ruído: −2% numa semente e +6% na outra, que rodou junto com os auditores. É o tempo do sorteio das estruturas, não o de gerar o terreno completo.
+
+### O que sobrou
+
+- **7 pares entre nossas** em 1.712, na grade da 19001918. Quatro ficam no mesmo ponto, perto de X −6330, Z −4650. Causa não encontrada.
+- **Cavernas do Alex's Caves.** 17 dos 42 pares da 20261230 são com `alexscaves:dino_bowl`. Numa versão anterior ela também cedia, e um bioma inteiro perdeu as 22 cavernas, porque a caverna e a nossa cediam uma à outra. Agora as seis cavernas do mod ficam como na `main`, e as nossas podem nascer dentro delas. O ajuste que deveria fazer as nossas cederem ali não funcionou.
+- **Os demais** (11 e 25) são com ruínas, minas e torres que raramente cruzam as nossas. Fazer todas cederem zera quase tudo (sobravam 4 na 20261230), mas tira 18% das estruturas dos outros mods.
+- **Nether.** As nossas foram de 5 para 1, somando as duas sementes, em 9.332 chunks. A amostra é pequena demais para dizer se ficaram mais raras.
+- **Sem medir.** A semente 777. A última mudança (cavernas sem ceder) não foi medida no servidor: os números acima juntam a medição final com as cavernas da medição de antes, já que o sorteio delas voltou a ser o da `main`. Falta também ver as construções no jogo e a rodada completa, que será feita na `integracao-final`.
+
+### Como repetir
+
+```
+python tests/phase19/spacing.py medir --servidor <servidor de teste> --saida <pasta>
+python tests/phase19/spacing.py comparar <pasta> [<pasta do antes>] --detalhes
+```
+
+Liga o servidor de teste em segundo plano, um por vez, com os dados deste repositório, e devolve tudo ao que era. Leva cerca de 9 minutos por semente e termina com erro se sobrar par com construção nossa, o que hoje ainda acontece. O sorteio usa o gerador do próprio jogo, sem criar terreno: na semente 19001918 ele repetiu os mesmos 12 e 45 pares do mundo gerado de verdade.
+
+### Atenção ao atualizar um mundo
+
+**Faça backup antes.** As posições das construções mudam. O que já foi gerado continua no lugar, mas áreas novas seguem o sorteio novo, `/locate` aponta para outros pontos, e na divisa entre área antiga e nova uma construção pode nascer perto de outra antiga. Mapas e coordenadas anotadas de lugares ainda não visitados deixam de valer.
+
+`/place structure` também respeita a regra: perto de onde uma maior nasceria, responde que falhou.
+
 ## 30/12/2026 — Quedas do servidor pelo Watchdog: causa e correção
 
 O servidor caiu quatro vezes com a fase 19 junta: 03:06:54, 03:23:46, 03:39:55 e 03:59:34. Todas aconteceram dentro de um `/forceload` do roteiro de teste.
@@ -84,9 +157,9 @@ Entre as ilhas, a altura do terreno mede 0. O `p19_aether_sky_observatory` coloc
 
 As três agora exigem terra no centro e nos quatro lados (`lithostitched/worldgen_modifier`, gerado por `tools/f19/catalog.py`). O Lithostitched já estava no pack. Depois da mudança, 12 de 12 nasceram em terra firme, com os baús.
 
-### Para decidir: construções que se sobrepõem
+### Decidido: construções que se sobrepõem
 
-No mundo da rodada completa, 12 pares se cruzam em 178 construções nossas, cerca de uma em cada oito. Acontece também entre estruturas antigas, como a refinaria e a usina nuclear. Um caso visto de perto foi o `p19_sea_abyssal_lab`: a `p19_sea_dome_settlement` nasceu a um chunk dele, encheu salas de areia e deixou entrar água. A peça em si está vedada. O remédio é afastar os conjuntos uns dos outros, o que muda onde tudo nasce.
+Eram 12 pares em 178 construções nossas. Corrigido em "Construções afastadas umas das outras", no alto deste arquivo.
 
 ## 30/12/2026 — Cliente com a fase 19 completa
 

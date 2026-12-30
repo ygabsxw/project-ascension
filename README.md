@@ -43,6 +43,8 @@ O ModernFix carrega modelos sob demanda. O Every Compat guarda os recursos gerad
 
 Antes de atualizar, abra o mundo na versão antiga, esvazie esses móveis e troque as peças. O ID delas começa com `everycomp:af/`, `everycomp:ch/`, `everycomp:hc/` ou `everycomp:rcd/`. Para ver o ID na dica do item, use F3+H.
 
+**As construções mudam de lugar em área nova.** O que já foi gerado fica onde está. Coordenadas anotadas de lugares ainda não visitados deixam de valer, e na divisa com a área antiga duas construções podem ficar próximas.
+
 Em servidor dedicado, siga a seção de backup do [manual do servidor](SERVIDOR.md).
 
 ## Servidor e recuperação

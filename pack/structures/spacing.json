@@ -1,0 +1,4785 @@
+{
+  "antigas": {
+    "abandoned_data_center": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 72,
+        "separation": 30,
+        "salt": 120206,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "abandoned_hospital": {
+      "start_y": -6,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 74,
+        "separation": 32,
+        "salt": 120103,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "abandoned_modern_city": {
+      "start_y": -1,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 84,
+        "separation": 38,
+        "salt": 120101,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 8
+        }
+      }
+    },
+    "abandoned_nuclear_plant": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 82,
+        "separation": 36,
+        "salt": 120201,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "abandoned_port": {
+      "start_y": -5,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 50,
+        "separation": 22,
+        "salt": 160203
+      }
+    },
+    "abyssal_research_station": {
+      "start_y": 0,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 40,
+        "separation": 16,
+        "salt": 160201
+      }
+    },
+    "aeronautics_hangar": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 46,
+        "separation": 20,
+        "salt": 160103
+      }
+    },
+    "asteroid_mining_rig": {
+      "start_y": 125,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 28,
+        "separation": 12,
+        "salt": 170104
+      }
+    },
+    "automotive_factory": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 76,
+        "separation": 34,
+        "salt": 120203,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "cargo_shipwreck": {
+      "start_y": -5,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 58,
+        "separation": 24,
+        "salt": 120302
+      }
+    },
+    "coastal_lighthouse_drydock": {
+      "start_y": -10,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 64,
+        "separation": 28,
+        "salt": 120305
+      }
+    },
+    "crashed_submarine": {
+      "start_y": -6,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 62,
+        "separation": 26,
+        "salt": 120304
+      }
+    },
+    "deep_mining_shaft": {
+      "start_y": -35,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 64,
+        "separation": 28,
+        "salt": 120204,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "deep_space_observatory": {
+      "start_y": 160,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 34,
+        "separation": 14,
+        "salt": 170105
+      }
+    },
+    "field_lab": {
+      "start_y": -4,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 34,
+        "separation": 14,
+        "salt": 160101
+      }
+    },
+    "genesis_aquatic_lagoon": {
+      "start_y": -8,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 70,
+        "separation": 30,
+        "salt": 120404,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "genesis_aviary_dome": {
+      "start_y": -4,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 70,
+        "separation": 30,
+        "salt": 120403,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "genesis_digsite_lab": {
+      "start_y": -7,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 38,
+        "separation": 16,
+        "salt": 160301
+      }
+    },
+    "genesis_island_complex": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 80,
+        "separation": 36,
+        "salt": 120401,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 8
+        }
+      }
+    },
+    "genesis_monorail_quarantine": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 74,
+        "separation": 32,
+        "salt": 120405,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "genesis_predator_isles": {
+      "start_y": -22,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 92,
+        "separation": 42,
+        "salt": 120406,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "genesis_research_paddock": {
+      "start_y": -4,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 46,
+        "separation": 20,
+        "salt": 160302
+      }
+    },
+    "genesis_visitor_center": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 72,
+        "separation": 32,
+        "salt": 120402,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "glacio_cryo_outpost": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 38,
+        "separation": 16,
+        "salt": 120505
+      }
+    },
+    "hydroelectric_dam": {
+      "start_y": -11,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 68,
+        "separation": 30,
+        "salt": 120205,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "industrial_bunker": {
+      "start_y": -28,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 42,
+        "separation": 18,
+        "salt": 160102
+      }
+    },
+    "industrial_village": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 68,
+        "separation": 28,
+        "salt": 120107,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "lunar_crashed_probe": {
+      "start_y": -8,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 26,
+        "separation": 10,
+        "salt": 160401
+      }
+    },
+    "lunar_emergency_bunker": {
+      "start_y": 0,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 26,
+        "separation": 11,
+        "salt": 170106
+      }
+    },
+    "lunar_mining_colony": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 38,
+        "separation": 16,
+        "salt": 120502
+      }
+    },
+    "mars_biosphere": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 76,
+        "separation": 34,
+        "salt": 120508
+      }
+    },
+    "mars_colony_outpost": {
+      "start_y": -4,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 30,
+        "separation": 12,
+        "salt": 160402
+      }
+    },
+    "medieval_hamlet": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 62,
+        "separation": 26,
+        "salt": 120106,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "mercury_solar_observatory": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 36,
+        "separation": 16,
+        "salt": 120504
+      }
+    },
+    "metro_station_ruin": {
+      "start_y": -23,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 70,
+        "separation": 30,
+        "salt": 120105,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "ocean_platform": {
+      "start_y": -5,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 44,
+        "separation": 18,
+        "salt": 160202
+      }
+    },
+    "oil_refinery_complex": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 74,
+        "separation": 32,
+        "salt": 120202,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "orbital_derelict": {
+      "start_y": 144,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 72,
+        "separation": 36,
+        "salt": 120507
+      }
+    },
+    "orbital_fuel_refinery": {
+      "start_y": 135,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 30,
+        "separation": 12,
+        "salt": 170103
+      }
+    },
+    "orbital_relay_satellite": {
+      "start_y": 140,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 24,
+        "separation": 10,
+        "salt": 170101
+      }
+    },
+    "orbital_shipyard_berth": {
+      "start_y": 150,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 32,
+        "separation": 14,
+        "salt": 170102
+      }
+    },
+    "outer_planets_sanctuary": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 36,
+        "separation": 16,
+        "salt": 120506
+      }
+    },
+    "rail_depot": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 44,
+        "separation": 18,
+        "salt": 160104
+      }
+    },
+    "research_vessel_wreck": {
+      "start_y": -5,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 64,
+        "separation": 28,
+        "salt": 120303
+      }
+    },
+    "residential_suburb": {
+      "start_y": -6,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 66,
+        "separation": 28,
+        "salt": 120102,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "shopping_arcade": {
+      "start_y": -6,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 72,
+        "separation": 32,
+        "salt": 120104,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "submerged_atlantis_district": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 76,
+        "separation": 34,
+        "salt": 120301
+      }
+    },
+    "terrestrial_launch_center": {
+      "start_y": -3,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 78,
+        "separation": 34,
+        "salt": 120501,
+        "exclusion_zone": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 5
+        }
+      }
+    },
+    "venus_atmospheric_lab": {
+      "start_y": -2,
+      "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 36,
+        "separation": 16,
+        "salt": 120503
+      }
+    }
+  },
+  "alcance": {
+    "abandoned_data_center": [
+      27,
+      [
+        0
+      ]
+    ],
+    "abandoned_hospital": [
+      30,
+      [
+        0
+      ]
+    ],
+    "abandoned_modern_city": [
+      108,
+      [
+        9
+      ]
+    ],
+    "abandoned_nuclear_plant": [
+      64,
+      [
+        0
+      ]
+    ],
+    "abandoned_port": [
+      42,
+      [
+        6
+      ]
+    ],
+    "abyssal_research_station": [
+      41,
+      [
+        4
+      ]
+    ],
+    "aeronautics_hangar": [
+      36,
+      [
+        0
+      ]
+    ],
+    "asteroid_mining_rig": [
+      12,
+      [
+        5
+      ]
+    ],
+    "automotive_factory": [
+      52,
+      [
+        0
+      ]
+    ],
+    "cargo_shipwreck": [
+      56,
+      [
+        0,
+        4
+      ]
+    ],
+    "coastal_lighthouse_drydock": [
+      29,
+      [
+        0
+      ]
+    ],
+    "crashed_submarine": [
+      35,
+      [
+        2,
+        3
+      ]
+    ],
+    "deep_mining_shaft": [
+      40,
+      [
+        7,
+        12
+      ]
+    ],
+    "deep_space_observatory": [
+      13,
+      [
+        4
+      ]
+    ],
+    "field_lab": [
+      45,
+      [
+        0
+      ]
+    ],
+    "genesis_aquatic_lagoon": [
+      31,
+      [
+        0,
+        5
+      ]
+    ],
+    "genesis_aviary_dome": [
+      43,
+      [
+        0
+      ]
+    ],
+    "genesis_digsite_lab": [
+      44,
+      [
+        0
+      ]
+    ],
+    "genesis_island_complex": [
+      120,
+      [
+        0
+      ]
+    ],
+    "genesis_monorail_quarantine": [
+      31,
+      [
+        0
+      ]
+    ],
+    "genesis_predator_isles": [
+      40,
+      [
+        0
+      ]
+    ],
+    "genesis_research_paddock": [
+      48,
+      [
+        0
+      ]
+    ],
+    "genesis_visitor_center": [
+      31,
+      [
+        0
+      ]
+    ],
+    "glacio_cryo_outpost": [
+      29,
+      [
+        0
+      ]
+    ],
+    "hydroelectric_dam": [
+      46,
+      [
+        1,
+        4
+      ]
+    ],
+    "industrial_bunker": [
+      39,
+      [
+        0
+      ]
+    ],
+    "industrial_village": [
+      27,
+      [
+        0
+      ]
+    ],
+    "lunar_crashed_probe": [
+      46,
+      [
+        3
+      ]
+    ],
+    "lunar_emergency_bunker": [
+      11,
+      [
+        0
+      ]
+    ],
+    "lunar_mining_colony": [
+      29,
+      [
+        0
+      ]
+    ],
+    "mars_biosphere": [
+      29,
+      [
+        0
+      ]
+    ],
+    "mars_colony_outpost": [
+      49,
+      [
+        0
+      ]
+    ],
+    "medieval_hamlet": [
+      27,
+      [
+        0
+      ]
+    ],
+    "mercury_solar_observatory": [
+      29,
+      [
+        0
+      ]
+    ],
+    "metro_station_ruin": [
+      32,
+      [
+        0
+      ]
+    ],
+    "ocean_platform": [
+      37,
+      [
+        13
+      ]
+    ],
+    "oil_refinery_complex": [
+      50,
+      [
+        0
+      ]
+    ],
+    "orbital_derelict": [
+      37,
+      [
+        10
+      ]
+    ],
+    "orbital_fuel_refinery": [
+      14,
+      [
+        4
+      ]
+    ],
+    "orbital_relay_satellite": [
+      12,
+      [
+        10
+      ]
+    ],
+    "orbital_shipyard_berth": [
+      16,
+      [
+        3
+      ]
+    ],
+    "outer_planets_sanctuary": [
+      27,
+      [
+        0
+      ]
+    ],
+    "p19_aether_rift_observatory": [
+      22,
+      [
+        0
+      ]
+    ],
+    "p19_aether_sky_observatory": [
+      23,
+      [
+        16
+      ]
+    ],
+    "p19_city_mangrove_clinic": [
+      27,
+      [
+        14
+      ]
+    ],
+    "p19_city_rail_viaduct": [
+      94,
+      [
+        32
+      ]
+    ],
+    "p19_city_rescue_hq": [
+      34,
+      [
+        0
+      ]
+    ],
+    "p19_city_sports_ground": [
+      29,
+      [
+        0
+      ]
+    ],
+    "p19_city_steel_mill": [
+      48,
+      [
+        4
+      ]
+    ],
+    "p19_desert_oasis": [
+      31,
+      [
+        0
+      ]
+    ],
+    "p19_directorate_site_zero": [
+      102,
+      [
+        25
+      ]
+    ],
+    "p19_end_containment": [
+      27,
+      [
+        0
+      ]
+    ],
+    "p19_end_outpost": [
+      20,
+      [
+        1
+      ]
+    ],
+    "p19_genesis_coast_labs": [
+      33,
+      [
+        3
+      ]
+    ],
+    "p19_genesis_safari_lodge": [
+      35,
+      [
+        0
+      ]
+    ],
+    "p19_genesis_secret_bunker": [
+      37,
+      [
+        6
+      ]
+    ],
+    "p19_genesis_valley_reserve": [
+      81,
+      [
+        0
+      ]
+    ],
+    "p19_helios_collider": [
+      101,
+      [
+        22
+      ]
+    ],
+    "p19_helios_thermal_plant": [
+      67,
+      [
+        1
+      ]
+    ],
+    "p19_helios_wind_ridge": [
+      31,
+      [
+        0
+      ]
+    ],
+    "p19_industry_oil_rail_terminal": [
+      35,
+      [
+        0
+      ]
+    ],
+    "p19_industry_quarry": [
+      37,
+      [
+        0
+      ]
+    ],
+    "p19_industry_recycling_yard": [
+      30,
+      [
+        0
+      ]
+    ],
+    "p19_link_coast": [
+      44,
+      [
+        0
+      ]
+    ],
+    "p19_link_genesis": [
+      44,
+      [
+        0
+      ]
+    ],
+    "p19_link_industrial": [
+      44,
+      [
+        0
+      ]
+    ],
+    "p19_link_rural": [
+      44,
+      [
+        0
+      ]
+    ],
+    "p19_link_science": [
+      44,
+      [
+        0
+      ]
+    ],
+    "p19_nether_basalt_relay": [
+      29,
+      [
+        0
+      ]
+    ],
+    "p19_nether_geothermal": [
+      25,
+      [
+        13
+      ]
+    ],
+    "p19_nexus_archive_library": [
+      27,
+      [
+        5
+      ]
+    ],
+    "p19_nexus_automation_foundry": [
+      30,
+      [
+        0
+      ]
+    ],
+    "p19_polar_seed_vault": [
+      31,
+      [
+        0
+      ]
+    ],
+    "p19_sea_abyssal_lab": [
+      63,
+      [
+        1
+      ]
+    ],
+    "p19_sea_abyssal_ruins": [
+      31,
+      [
+        2
+      ]
+    ],
+    "p19_sea_dome_settlement": [
+      74,
+      [
+        1
+      ]
+    ],
+    "p19_sea_icebreaker": [
+      46,
+      [
+        2
+      ]
+    ],
+    "p19_sea_marina": [
+      37,
+      [
+        8
+      ]
+    ],
+    "p19_sea_nodule_mine": [
+      33,
+      [
+        0
+      ]
+    ],
+    "p19_sea_passenger_ferry": [
+      36,
+      [
+        3
+      ]
+    ],
+    "p19_sea_reef_station": [
+      23,
+      [
+        0
+      ]
+    ],
+    "p19_sea_shipyard": [
+      41,
+      [
+        11
+      ]
+    ],
+    "p19_sea_tanker_wreck": [
+      48,
+      [
+        2
+      ]
+    ],
+    "p19_small_diver_cache": [
+      11,
+      [
+        0,
+        1
+      ]
+    ],
+    "p19_small_downed_aircraft": [
+      14,
+      [
+        1,
+        9
+      ]
+    ],
+    "p19_small_fishing_pier": [
+      12,
+      [
+        3,
+        7,
+        8
+      ]
+    ],
+    "p19_small_genesis_hide": [
+      10,
+      [
+        0
+      ]
+    ],
+    "p19_small_prospect_mine": [
+      10,
+      [
+        0
+      ]
+    ],
+    "p19_small_radio_hut": [
+      9,
+      [
+        0
+      ]
+    ],
+    "p19_small_rail_halt": [
+      14,
+      [
+        0,
+        1
+      ]
+    ],
+    "p19_small_ranger_post": [
+      9,
+      [
+        0
+      ]
+    ],
+    "p19_small_sea_marker": [
+      10,
+      [
+        7,
+        14,
+        17
+      ]
+    ],
+    "p19_small_stranded_convoy": [
+      14,
+      [
+        1
+      ]
+    ],
+    "p19_small_trail_shelter": [
+      9,
+      [
+        0
+      ]
+    ],
+    "p19_small_water_works": [
+      10,
+      [
+        0
+      ]
+    ],
+    "p19_space_europa_drill": [
+      31,
+      [
+        5
+      ]
+    ],
+    "p19_space_glacio_shaft": [
+      31,
+      [
+        3
+      ]
+    ],
+    "p19_space_io_forge": [
+      33,
+      [
+        14
+      ]
+    ],
+    "p19_space_lunar_farside": [
+      39,
+      [
+        5
+      ]
+    ],
+    "p19_space_lunar_heritage": [
+      31,
+      [
+        0
+      ]
+    ],
+    "p19_space_mars_ice_mine": [
+      33,
+      [
+        0
+      ]
+    ],
+    "p19_space_mars_spaceport": [
+      90,
+      [
+        12
+      ]
+    ],
+    "p19_space_mercury_crawler": [
+      33,
+      [
+        18
+      ]
+    ],
+    "p19_space_orbit_debris": [
+      37,
+      [
+        13,
+        14
+      ]
+    ],
+    "p19_space_orbit_ring": [
+      33,
+      [
+        4
+      ]
+    ],
+    "p19_space_orbit_solar_array": [
+      32,
+      [
+        7
+      ]
+    ],
+    "p19_space_phobos_outpost": [
+      23,
+      [
+        8
+      ]
+    ],
+    "p19_space_titan_extractor": [
+      35,
+      [
+        5
+      ]
+    ],
+    "p19_space_venus_vault": [
+      32,
+      [
+        8
+      ]
+    ],
+    "p19_survey_camp": [
+      12,
+      [
+        0
+      ]
+    ],
+    "p19_terra_alpine_village": [
+      31,
+      [
+        0
+      ]
+    ],
+    "p19_terra_deep_dish": [
+      31,
+      [
+        0
+      ]
+    ],
+    "p19_terra_roadside_stop": [
+      31,
+      [
+        0
+      ]
+    ],
+    "p19_terra_rural_airfield": [
+      39,
+      [
+        0
+      ]
+    ],
+    "p19_terra_university": [
+      86,
+      [
+        0
+      ]
+    ],
+    "p19_terra_weather_station": [
+      25,
+      [
+        0
+      ]
+    ],
+    "rail_depot": [
+      38,
+      [
+        0
+      ]
+    ],
+    "research_vessel_wreck": [
+      38,
+      [
+        1,
+        7
+      ]
+    ],
+    "residential_suburb": [
+      27,
+      [
+        0
+      ]
+    ],
+    "shopping_arcade": [
+      31,
+      [
+        0
+      ]
+    ],
+    "submerged_atlantis_district": [
+      104,
+      [
+        0
+      ]
+    ],
+    "terrestrial_launch_center": [
+      33,
+      [
+        0
+      ]
+    ],
+    "venus_atmospheric_lab": [
+      29,
+      [
+        0
+      ]
+    ]
+  },
+  "final": {
+    "abandoned_data_center": {
+      "nominal": 72,
+      "spacing": 57,
+      "separation": 24,
+      "perda": 0.476,
+      "cede": 71
+    },
+    "abandoned_hospital": {
+      "nominal": 74,
+      "spacing": 53,
+      "separation": 23,
+      "perda": 0.662,
+      "cede": 66
+    },
+    "abandoned_modern_city": {
+      "nominal": 84,
+      "spacing": 83,
+      "separation": 37,
+      "perda": 0.027,
+      "cede": 4
+    },
+    "abandoned_nuclear_plant": {
+      "nominal": 82,
+      "spacing": 79,
+      "separation": 35,
+      "perda": 0.077,
+      "cede": 13
+    },
+    "abandoned_port": {
+      "nominal": 50,
+      "spacing": 45,
+      "separation": 20,
+      "perda": 0.201,
+      "cede": 31
+    },
+    "abyssal_research_station": {
+      "nominal": 40,
+      "spacing": 33,
+      "separation": 13,
+      "perda": 0.37,
+      "cede": 34
+    },
+    "aeronautics_hangar": {
+      "nominal": 46,
+      "spacing": 33,
+      "separation": 14,
+      "perda": 0.672,
+      "cede": 44
+    },
+    "asteroid_mining_rig": {
+      "nominal": 28,
+      "spacing": 27,
+      "separation": 11,
+      "perda": 0.102,
+      "cede": 7
+    },
+    "automotive_factory": {
+      "nominal": 76,
+      "spacing": 72,
+      "separation": 32,
+      "perda": 0.104,
+      "cede": 16
+    },
+    "cargo_shipwreck": {
+      "nominal": 58,
+      "spacing": 52,
+      "separation": 21,
+      "perda": 0.227,
+      "cede": 17
+    },
+    "coastal_lighthouse_drydock": {
+      "nominal": 64,
+      "spacing": 60,
+      "separation": 26,
+      "perda": 0.119,
+      "cede": 69
+    },
+    "crashed_submarine": {
+      "nominal": 62,
+      "spacing": 46,
+      "separation": 19,
+      "perda": 0.587,
+      "cede": 48
+    },
+    "deep_mining_shaft": {
+      "nominal": 64,
+      "spacing": 61,
+      "separation": 27,
+      "perda": 0.09,
+      "cede": 36
+    },
+    "deep_space_observatory": {
+      "nominal": 34,
+      "spacing": 33,
+      "separation": 13,
+      "perda": 0.079,
+      "cede": 6
+    },
+    "field_lab": {
+      "nominal": 34,
+      "spacing": 31,
+      "separation": 13,
+      "perda": 0.214,
+      "cede": 24
+    },
+    "genesis_aquatic_lagoon": {
+      "nominal": 70,
+      "spacing": 66,
+      "separation": 28,
+      "perda": 0.117,
+      "cede": 55
+    },
+    "genesis_aviary_dome": {
+      "nominal": 70,
+      "spacing": 61,
+      "separation": 26,
+      "perda": 0.285,
+      "cede": 30
+    },
+    "genesis_digsite_lab": {
+      "nominal": 38,
+      "spacing": 31,
+      "separation": 13,
+      "perda": 0.404,
+      "cede": 25
+    },
+    "genesis_island_complex": {
+      "nominal": 80,
+      "spacing": 79,
+      "separation": 36,
+      "perda": 0.027,
+      "cede": 3
+    },
+    "genesis_monorail_quarantine": {
+      "nominal": 74,
+      "spacing": 62,
+      "separation": 27,
+      "perda": 0.367,
+      "cede": 55
+    },
+    "genesis_predator_isles": {
+      "nominal": 92,
+      "spacing": 87,
+      "separation": 40,
+      "perda": 0.105,
+      "cede": 37
+    },
+    "genesis_research_paddock": {
+      "nominal": 46,
+      "spacing": 43,
+      "separation": 19,
+      "perda": 0.145,
+      "cede": 20
+    },
+    "genesis_visitor_center": {
+      "nominal": 72,
+      "spacing": 61,
+      "separation": 27,
+      "perda": 0.334,
+      "cede": 56
+    },
+    "glacio_cryo_outpost": {
+      "nominal": 38,
+      "spacing": 38,
+      "separation": 16,
+      "perda": 0.009,
+      "cede": 1
+    },
+    "hydroelectric_dam": {
+      "nominal": 68,
+      "spacing": 67,
+      "separation": 30,
+      "perda": 0.027,
+      "cede": 22
+    },
+    "industrial_bunker": {
+      "nominal": 42,
+      "spacing": 34,
+      "separation": 15,
+      "perda": 0.398,
+      "cede": 38
+    },
+    "industrial_village": {
+      "nominal": 68,
+      "spacing": 60,
+      "separation": 25,
+      "perda": 0.265,
+      "cede": 71
+    },
+    "lunar_crashed_probe": {
+      "nominal": 26,
+      "spacing": 26,
+      "separation": 10,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "lunar_emergency_bunker": {
+      "nominal": 26,
+      "spacing": 24,
+      "separation": 10,
+      "perda": 0.165,
+      "cede": 4
+    },
+    "lunar_mining_colony": {
+      "nominal": 38,
+      "spacing": 35,
+      "separation": 15,
+      "perda": 0.188,
+      "cede": 3
+    },
+    "mars_biosphere": {
+      "nominal": 76,
+      "spacing": 70,
+      "separation": 31,
+      "perda": 0.155,
+      "cede": 3
+    },
+    "mars_colony_outpost": {
+      "nominal": 30,
+      "spacing": 30,
+      "separation": 12,
+      "perda": 0.022,
+      "cede": 1
+    },
+    "medieval_hamlet": {
+      "nominal": 62,
+      "spacing": 54,
+      "separation": 23,
+      "perda": 0.277,
+      "cede": 73
+    },
+    "mercury_solar_observatory": {
+      "nominal": 36,
+      "spacing": 36,
+      "separation": 16,
+      "perda": 0.009,
+      "cede": 1
+    },
+    "metro_station_ruin": {
+      "nominal": 70,
+      "spacing": 52,
+      "separation": 22,
+      "perda": 0.591,
+      "cede": 55
+    },
+    "ocean_platform": {
+      "nominal": 44,
+      "spacing": 37,
+      "separation": 15,
+      "perda": 0.32,
+      "cede": 40
+    },
+    "oil_refinery_complex": {
+      "nominal": 74,
+      "spacing": 69,
+      "separation": 30,
+      "perda": 0.133,
+      "cede": 17
+    },
+    "orbital_derelict": {
+      "nominal": 72,
+      "spacing": 72,
+      "separation": 36,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "orbital_fuel_refinery": {
+      "nominal": 30,
+      "spacing": 29,
+      "separation": 12,
+      "perda": 0.049,
+      "cede": 5
+    },
+    "orbital_relay_satellite": {
+      "nominal": 24,
+      "spacing": 22,
+      "separation": 9,
+      "perda": 0.136,
+      "cede": 8
+    },
+    "orbital_shipyard_berth": {
+      "nominal": 32,
+      "spacing": 32,
+      "separation": 14,
+      "perda": 0.024,
+      "cede": 4
+    },
+    "outer_planets_sanctuary": {
+      "nominal": 36,
+      "spacing": 36,
+      "separation": 16,
+      "perda": 0.003,
+      "cede": 3
+    },
+    "p19_aether_rift_observatory": {
+      "nominal": 56,
+      "spacing": 55,
+      "separation": 27,
+      "perda": 0.041,
+      "cede": 79
+    },
+    "p19_aether_sky_observatory": {
+      "nominal": 56,
+      "spacing": 56,
+      "separation": 28,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "p19_city_mangrove_clinic": {
+      "nominal": 48,
+      "spacing": 47,
+      "separation": 23,
+      "perda": 0.054,
+      "cede": 74
+    },
+    "p19_city_rail_viaduct": {
+      "nominal": 88,
+      "spacing": 86,
+      "separation": 43,
+      "perda": 0.04,
+      "cede": 9
+    },
+    "p19_city_rescue_hq": {
+      "nominal": 64,
+      "spacing": 62,
+      "separation": 31,
+      "perda": 0.048,
+      "cede": 49
+    },
+    "p19_city_sports_ground": {
+      "nominal": 96,
+      "spacing": 91,
+      "separation": 45,
+      "perda": 0.113,
+      "cede": 69
+    },
+    "p19_city_steel_mill": {
+      "nominal": 72,
+      "spacing": 68,
+      "separation": 34,
+      "perda": 0.128,
+      "cede": 19
+    },
+    "p19_desert_oasis": {
+      "nominal": 56,
+      "spacing": 46,
+      "separation": 23,
+      "perda": 0.387,
+      "cede": 57
+    },
+    "p19_directorate_site_zero": {
+      "nominal": 96,
+      "spacing": 95,
+      "separation": 47,
+      "perda": 0.027,
+      "cede": 8
+    },
+    "p19_end_containment": {
+      "nominal": 84,
+      "spacing": 84,
+      "separation": 42,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "p19_end_outpost": {
+      "nominal": 72,
+      "spacing": 72,
+      "separation": 36,
+      "perda": 0.005,
+      "cede": 1
+    },
+    "p19_genesis_coast_labs": {
+      "nominal": 64,
+      "spacing": 61,
+      "separation": 31,
+      "perda": 0.085,
+      "cede": 51
+    },
+    "p19_genesis_safari_lodge": {
+      "nominal": 56,
+      "spacing": 45,
+      "separation": 23,
+      "perda": 0.421,
+      "cede": 47
+    },
+    "p19_genesis_secret_bunker": {
+      "nominal": 80,
+      "spacing": 75,
+      "separation": 38,
+      "perda": 0.121,
+      "cede": 42
+    },
+    "p19_genesis_valley_reserve": {
+      "nominal": 60,
+      "spacing": 58,
+      "separation": 29,
+      "perda": 0.066,
+      "cede": 10
+    },
+    "p19_helios_collider": {
+      "nominal": 80,
+      "spacing": 77,
+      "separation": 39,
+      "perda": 0.067,
+      "cede": 9
+    },
+    "p19_helios_thermal_plant": {
+      "nominal": 120,
+      "spacing": 113,
+      "separation": 56,
+      "perda": 0.122,
+      "cede": 12
+    },
+    "p19_helios_wind_ridge": {
+      "nominal": 60,
+      "spacing": 57,
+      "separation": 28,
+      "perda": 0.112,
+      "cede": 58
+    },
+    "p19_industry_oil_rail_terminal": {
+      "nominal": 60,
+      "spacing": 49,
+      "separation": 25,
+      "perda": 0.385,
+      "cede": 48
+    },
+    "p19_industry_quarry": {
+      "nominal": 64,
+      "spacing": 61,
+      "separation": 31,
+      "perda": 0.091,
+      "cede": 44
+    },
+    "p19_industry_recycling_yard": {
+      "nominal": 96,
+      "spacing": 93,
+      "separation": 46,
+      "perda": 0.072,
+      "cede": 66
+    },
+    "p19_link_coast": {
+      "nominal": 76,
+      "spacing": 75,
+      "separation": 37,
+      "perda": 0.027,
+      "cede": 25
+    },
+    "p19_link_genesis": {
+      "nominal": 96,
+      "spacing": 84,
+      "separation": 42,
+      "perda": 0.262,
+      "cede": 26
+    },
+    "p19_link_industrial": {
+      "nominal": 78,
+      "spacing": 60,
+      "separation": 30,
+      "perda": 0.533,
+      "cede": 27
+    },
+    "p19_link_rural": {
+      "nominal": 60,
+      "spacing": 47,
+      "separation": 24,
+      "perda": 0.469,
+      "cede": 28
+    },
+    "p19_link_science": {
+      "nominal": 86,
+      "spacing": 77,
+      "separation": 38,
+      "perda": 0.225,
+      "cede": 29
+    },
+    "p19_nether_basalt_relay": {
+      "nominal": 48,
+      "spacing": 39,
+      "separation": 20,
+      "perda": 0.401,
+      "cede": 1
+    },
+    "p19_nether_geothermal": {
+      "nominal": 48,
+      "spacing": 40,
+      "separation": 20,
+      "perda": 0.345,
+      "cede": 2
+    },
+    "p19_nexus_archive_library": {
+      "nominal": 128,
+      "spacing": 123,
+      "separation": 62,
+      "perda": 0.072,
+      "cede": 75
+    },
+    "p19_nexus_automation_foundry": {
+      "nominal": 60,
+      "spacing": 50,
+      "separation": 25,
+      "perda": 0.356,
+      "cede": 67
+    },
+    "p19_polar_seed_vault": {
+      "nominal": 52,
+      "spacing": 51,
+      "separation": 25,
+      "perda": 0.041,
+      "cede": 60
+    },
+    "p19_sea_abyssal_lab": {
+      "nominal": 64,
+      "spacing": 61,
+      "separation": 30,
+      "perda": 0.104,
+      "cede": 16
+    },
+    "p19_sea_abyssal_ruins": {
+      "nominal": 56,
+      "spacing": 47,
+      "separation": 24,
+      "perda": 0.346,
+      "cede": 62
+    },
+    "p19_sea_dome_settlement": {
+      "nominal": 72,
+      "spacing": 69,
+      "separation": 34,
+      "perda": 0.098,
+      "cede": 13
+    },
+    "p19_sea_icebreaker": {
+      "nominal": 56,
+      "spacing": 55,
+      "separation": 28,
+      "perda": 0.027,
+      "cede": 23
+    },
+    "p19_sea_marina": {
+      "nominal": 56,
+      "spacing": 54,
+      "separation": 27,
+      "perda": 0.067,
+      "cede": 44
+    },
+    "p19_sea_nodule_mine": {
+      "nominal": 56,
+      "spacing": 48,
+      "separation": 24,
+      "perda": 0.326,
+      "cede": 53
+    },
+    "p19_sea_passenger_ferry": {
+      "nominal": 64,
+      "spacing": 61,
+      "separation": 30,
+      "perda": 0.109,
+      "cede": 46
+    },
+    "p19_sea_reef_station": {
+      "nominal": 48,
+      "spacing": 47,
+      "separation": 24,
+      "perda": 0.03,
+      "cede": 78
+    },
+    "p19_sea_shipyard": {
+      "nominal": 64,
+      "spacing": 62,
+      "separation": 31,
+      "perda": 0.053,
+      "cede": 34
+    },
+    "p19_sea_tanker_wreck": {
+      "nominal": 64,
+      "spacing": 59,
+      "separation": 29,
+      "perda": 0.179,
+      "cede": 22
+    },
+    "p19_small_diver_cache": {
+      "nominal": 40,
+      "spacing": 36,
+      "separation": 18,
+      "perda": 0.216,
+      "cede": 86
+    },
+    "p19_small_downed_aircraft": {
+      "nominal": 40,
+      "spacing": 39,
+      "separation": 19,
+      "perda": 0.075,
+      "cede": 79
+    },
+    "p19_small_fishing_pier": {
+      "nominal": 40,
+      "spacing": 38,
+      "separation": 19,
+      "perda": 0.098,
+      "cede": 83
+    },
+    "p19_small_genesis_hide": {
+      "nominal": 40,
+      "spacing": 38,
+      "separation": 19,
+      "perda": 0.129,
+      "cede": 85
+    },
+    "p19_small_prospect_mine": {
+      "nominal": 40,
+      "spacing": 38,
+      "separation": 19,
+      "perda": 0.082,
+      "cede": 86
+    },
+    "p19_small_radio_hut": {
+      "nominal": 44,
+      "spacing": 42,
+      "separation": 21,
+      "perda": 0.079,
+      "cede": 89
+    },
+    "p19_small_rail_halt": {
+      "nominal": 44,
+      "spacing": 42,
+      "separation": 21,
+      "perda": 0.098,
+      "cede": 80
+    },
+    "p19_small_ranger_post": {
+      "nominal": 40,
+      "spacing": 39,
+      "separation": 19,
+      "perda": 0.067,
+      "cede": 90
+    },
+    "p19_small_sea_marker": {
+      "nominal": 40,
+      "spacing": 38,
+      "separation": 19,
+      "perda": 0.109,
+      "cede": 88
+    },
+    "p19_small_stranded_convoy": {
+      "nominal": 44,
+      "spacing": 41,
+      "separation": 21,
+      "perda": 0.122,
+      "cede": 81
+    },
+    "p19_small_trail_shelter": {
+      "nominal": 40,
+      "spacing": 39,
+      "separation": 19,
+      "perda": 0.067,
+      "cede": 91
+    },
+    "p19_small_water_works": {
+      "nominal": 40,
+      "spacing": 36,
+      "separation": 18,
+      "perda": 0.218,
+      "cede": 88
+    },
+    "p19_space_europa_drill": {
+      "nominal": 96,
+      "spacing": 96,
+      "separation": 48,
+      "perda": 0.0,
+      "cede": 2
+    },
+    "p19_space_glacio_shaft": {
+      "nominal": 96,
+      "spacing": 96,
+      "separation": 48,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "p19_space_io_forge": {
+      "nominal": 96,
+      "spacing": 96,
+      "separation": 48,
+      "perda": 0.0,
+      "cede": 1
+    },
+    "p19_space_lunar_farside": {
+      "nominal": 96,
+      "spacing": 88,
+      "separation": 44,
+      "perda": 0.179,
+      "cede": 1
+    },
+    "p19_space_lunar_heritage": {
+      "nominal": 80,
+      "spacing": 73,
+      "separation": 36,
+      "perda": 0.189,
+      "cede": 2
+    },
+    "p19_space_mars_ice_mine": {
+      "nominal": 96,
+      "spacing": 90,
+      "separation": 45,
+      "perda": 0.134,
+      "cede": 2
+    },
+    "p19_space_mars_spaceport": {
+      "nominal": 104,
+      "spacing": 104,
+      "separation": 52,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "p19_space_mercury_crawler": {
+      "nominal": 96,
+      "spacing": 96,
+      "separation": 48,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "p19_space_orbit_debris": {
+      "nominal": 84,
+      "spacing": 83,
+      "separation": 42,
+      "perda": 0.023,
+      "cede": 1
+    },
+    "p19_space_orbit_ring": {
+      "nominal": 160,
+      "spacing": 158,
+      "separation": 79,
+      "perda": 0.027,
+      "cede": 2
+    },
+    "p19_space_orbit_solar_array": {
+      "nominal": 92,
+      "spacing": 91,
+      "separation": 45,
+      "perda": 0.031,
+      "cede": 3
+    },
+    "p19_space_phobos_outpost": {
+      "nominal": 80,
+      "spacing": 80,
+      "separation": 40,
+      "perda": 0.0,
+      "cede": 4
+    },
+    "p19_space_titan_extractor": {
+      "nominal": 88,
+      "spacing": 88,
+      "separation": 44,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "p19_space_venus_vault": {
+      "nominal": 96,
+      "spacing": 96,
+      "separation": 48,
+      "perda": 0.0,
+      "cede": 0
+    },
+    "p19_survey_camp": {
+      "nominal": 34,
+      "spacing": 32,
+      "separation": 16,
+      "perda": 0.111,
+      "cede": 83
+    },
+    "p19_terra_alpine_village": {
+      "nominal": 64,
+      "spacing": 63,
+      "separation": 31,
+      "perda": 0.042,
+      "cede": 62
+    },
+    "p19_terra_deep_dish": {
+      "nominal": 60,
+      "spacing": 58,
+      "separation": 29,
+      "perda": 0.061,
+      "cede": 62
+    },
+    "p19_terra_roadside_stop": {
+      "nominal": 40,
+      "spacing": 31,
+      "separation": 16,
+      "perda": 0.508,
+      "cede": 63
+    },
+    "p19_terra_rural_airfield": {
+      "nominal": 64,
+      "spacing": 50,
+      "separation": 25,
+      "perda": 0.508,
+      "cede": 37
+    },
+    "p19_terra_university": {
+      "nominal": 80,
+      "spacing": 76,
+      "separation": 38,
+      "perda": 0.113,
+      "cede": 9
+    },
+    "p19_terra_weather_station": {
+      "nominal": 44,
+      "spacing": 42,
+      "separation": 21,
+      "perda": 0.074,
+      "cede": 77
+    },
+    "rail_depot": {
+      "nominal": 44,
+      "spacing": 33,
+      "separation": 14,
+      "perda": 0.567,
+      "cede": 40
+    },
+    "research_vessel_wreck": {
+      "nominal": 64,
+      "spacing": 51,
+      "separation": 22,
+      "perda": 0.452,
+      "cede": 41
+    },
+    "residential_suburb": {
+      "nominal": 66,
+      "spacing": 48,
+      "separation": 20,
+      "perda": 0.634,
+      "cede": 76
+    },
+    "shopping_arcade": {
+      "nominal": 72,
+      "spacing": 52,
+      "separation": 23,
+      "perda": 0.634,
+      "cede": 65
+    },
+    "submerged_atlantis_district": {
+      "nominal": 76,
+      "spacing": 75,
+      "separation": 34,
+      "perda": 0.027,
+      "cede": 7
+    },
+    "terrestrial_launch_center": {
+      "nominal": 78,
+      "spacing": 59,
+      "separation": 26,
+      "perda": 0.566,
+      "cede": 53
+    },
+    "venus_atmospheric_lab": {
+      "nominal": 36,
+      "spacing": 36,
+      "separation": 16,
+      "perda": 0.009,
+      "cede": 1
+    }
+  },
+  "altura": {
+    "abandoned_data_center": [
+      50,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "abandoned_hospital": [
+      56,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "abandoned_modern_city": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "abandoned_nuclear_plant": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "abandoned_port": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "abyssal_research_station": [
+      -4,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "aeronautics_hangar": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "asteroid_mining_rig": [
+      124,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "automotive_factory": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "cargo_shipwreck": [
+      -11,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "coastal_lighthouse_drydock": [
+      52,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "crashed_submarine": [
+      -9,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "deep_mining_shaft": [
+      27,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "deep_space_observatory": [
+      159,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "field_lab": [
+      48,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "genesis_aquatic_lagoon": [
+      54,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "genesis_aviary_dome": [
+      60,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "genesis_digsite_lab": [
+      55,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "genesis_island_complex": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "genesis_monorail_quarantine": [
+      60,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "genesis_predator_isles": [
+      40,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "genesis_research_paddock": [
+      44,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "genesis_visitor_center": [
+      60,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "glacio_cryo_outpost": [
+      99,
+      [
+        "ad_astra:glacio"
+      ]
+    ],
+    "hydroelectric_dam": [
+      51,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "industrial_bunker": [
+      34,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "industrial_village": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "lunar_crashed_probe": [
+      63,
+      [
+        "ad_astra:moon"
+      ]
+    ],
+    "lunar_emergency_bunker": [
+      39,
+      [
+        "ad_astra:moon"
+      ]
+    ],
+    "lunar_mining_colony": [
+      49,
+      [
+        "ad_astra:moon"
+      ]
+    ],
+    "mars_biosphere": [
+      96,
+      [
+        "ad_astra:mars"
+      ]
+    ],
+    "mars_colony_outpost": [
+      84,
+      [
+        "ad_astra:mars"
+      ]
+    ],
+    "medieval_hamlet": [
+      47,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "mercury_solar_observatory": [
+      98,
+      [
+        "ad_astra:mercury"
+      ]
+    ],
+    "metro_station_ruin": [
+      39,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "ocean_platform": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "oil_refinery_complex": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "orbital_derelict": [
+      143,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "orbital_fuel_refinery": [
+      134,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "orbital_relay_satellite": [
+      139,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "orbital_shipyard_berth": [
+      149,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "outer_planets_sanctuary": [
+      67,
+      [
+        "adastraplanets:europa",
+        "adastraplanets:titan"
+      ]
+    ],
+    "p19_aether_rift_observatory": [
+      51,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_city_mangrove_clinic": [
+      51,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_city_rail_viaduct": [
+      49,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_city_rescue_hq": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_city_sports_ground": [
+      83,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_city_steel_mill": [
+      66,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_desert_oasis": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_directorate_site_zero": [
+      27,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_end_containment": [
+      30,
+      [
+        "minecraft:the_end"
+      ]
+    ],
+    "p19_end_outpost": [
+      151,
+      [
+        "minecraft:the_end"
+      ]
+    ],
+    "p19_genesis_coast_labs": [
+      54,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_genesis_safari_lodge": [
+      119,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_genesis_secret_bunker": [
+      46,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_genesis_valley_reserve": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_helios_collider": [
+      36,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_helios_thermal_plant": [
+      58,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_helios_wind_ridge": [
+      75,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_industry_oil_rail_terminal": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_industry_quarry": [
+      43,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_industry_recycling_yard": [
+      58,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_link_coast": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_link_genesis": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_link_industrial": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_link_rural": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_link_science": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_nether_basalt_relay": [
+      30,
+      [
+        "minecraft:the_nether"
+      ]
+    ],
+    "p19_nether_geothermal": [
+      30,
+      [
+        "minecraft:the_nether"
+      ]
+    ],
+    "p19_nexus_archive_library": [
+      49,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_nexus_automation_foundry": [
+      62,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_polar_seed_vault": [
+      49,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_abyssal_lab": [
+      -43,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_abyssal_ruins": [
+      -56,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_dome_settlement": [
+      -8,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_icebreaker": [
+      53,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_marina": [
+      54,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_nodule_mine": [
+      -45,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_passenger_ferry": [
+      54,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_reef_station": [
+      48,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_shipyard": [
+      54,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_sea_tanker_wreck": [
+      -22,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_diver_cache": [
+      -12,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_downed_aircraft": [
+      60,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_fishing_pier": [
+      52,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_genesis_hide": [
+      58,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_prospect_mine": [
+      60,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_radio_hut": [
+      71,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_rail_halt": [
+      60,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_ranger_post": [
+      58,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_sea_marker": [
+      48,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_stranded_convoy": [
+      65,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_trail_shelter": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_small_water_works": [
+      59,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_space_europa_drill": [
+      49,
+      [
+        "adastraplanets:europa"
+      ]
+    ],
+    "p19_space_glacio_shaft": [
+      76,
+      [
+        "ad_astra:glacio"
+      ]
+    ],
+    "p19_space_io_forge": [
+      59,
+      [
+        "adastraplanets:io"
+      ]
+    ],
+    "p19_space_lunar_farside": [
+      67,
+      [
+        "ad_astra:moon"
+      ]
+    ],
+    "p19_space_lunar_heritage": [
+      92,
+      [
+        "ad_astra:moon"
+      ]
+    ],
+    "p19_space_mars_ice_mine": [
+      79,
+      [
+        "ad_astra:mars"
+      ]
+    ],
+    "p19_space_mars_spaceport": [
+      86,
+      [
+        "ad_astra:mars"
+      ]
+    ],
+    "p19_space_mercury_crawler": [
+      96,
+      [
+        "ad_astra:mercury"
+      ]
+    ],
+    "p19_space_orbit_debris": [
+      103,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "p19_space_orbit_ring": [
+      117,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "p19_space_orbit_solar_array": [
+      127,
+      [
+        "ad_astra:earth_orbit"
+      ]
+    ],
+    "p19_space_phobos_outpost": [
+      59,
+      [
+        "adastraplanets:phobos"
+      ]
+    ],
+    "p19_space_titan_extractor": [
+      67,
+      [
+        "adastraplanets:titan"
+      ]
+    ],
+    "p19_space_venus_vault": [
+      86,
+      [
+        "ad_astra:venus"
+      ]
+    ],
+    "p19_survey_camp": [
+      58,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_terra_alpine_village": [
+      56,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_terra_deep_dish": [
+      65,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_terra_roadside_stop": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_terra_rural_airfield": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_terra_university": [
+      57,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "p19_terra_weather_station": [
+      52,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "rail_depot": [
+      44,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "research_vessel_wreck": [
+      -8,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "residential_suburb": [
+      56,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "shopping_arcade": [
+      56,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "submerged_atlantis_district": [
+      -5,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "terrestrial_launch_center": [
+      53,
+      [
+        "minecraft:overworld"
+      ]
+    ],
+    "venus_atmospheric_lab": [
+      99,
+      [
+        "ad_astra:venus"
+      ]
+    ]
+  },
+  "terceiros": {
+    "ad_astra:moon_dungeon": {
+      "alcance": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "dims": [
+        "ad_astra:moon"
+      ]
+    },
+    "ad_astra:oil_well": {
+      "alcance": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "adastraplanets:europa/abandoned_camp": {
+      "alcance": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "dims": [
+        "adastraplanets:europa"
+      ]
+    },
+    "adastraplanets:europa/alien_ruin": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "adastraplanets:europa"
+      ]
+    },
+    "adastraplanets:europa/crashed_probe": {
+      "alcance": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "dims": [
+        "adastraplanets:europa"
+      ]
+    },
+    "adastraplanets:europa/ice_cave": {
+      "alcance": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "dims": [
+        "adastraplanets:europa"
+      ]
+    },
+    "adastraplanets:europa/meteorite_crater": {
+      "alcance": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "dims": [
+        "adastraplanets:europa"
+      ]
+    },
+    "ae2:meteorite": {
+      "alcance": [
+        79,
+        79,
+        79,
+        79,
+        79,
+        79
+      ],
+      "dims": [
+        "adastraplanets:europa",
+        "minecraft:overworld"
+      ]
+    },
+    "ars_nouveau:guardian_wilden_den": {
+      "alcance": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "ars_nouveau:hunter_wilden_den": {
+      "alcance": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "ars_nouveau:stalker_wilden_den": {
+      "alcance": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "betterdeserttemples:desert_temple": {
+      "alcance": [
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "betterjungletemples:jungle_temple": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_acacia": {
+      "alcance": [
+        151,
+        142,
+        142,
+        142,
+        74,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_desert": {
+      "alcance": [
+        136,
+        131,
+        125,
+        124,
+        27,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_dripstone": {
+      "alcance": [
+        148,
+        133,
+        133,
+        128,
+        27,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_ice": {
+      "alcance": [
+        151,
+        142,
+        142,
+        142,
+        74,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_jungle": {
+      "alcance": [
+        130,
+        130,
+        130,
+        130,
+        27,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_lush": {
+      "alcance": [
+        134,
+        119,
+        96,
+        27,
+        27,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_mesa": {
+      "alcance": [
+        151,
+        142,
+        142,
+        142,
+        74,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_mushroom": {
+      "alcance": [
+        151,
+        142,
+        142,
+        142,
+        74,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_oak": {
+      "alcance": [
+        150,
+        141,
+        131,
+        131,
+        27,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_overgrown": {
+      "alcance": [
+        151,
+        140,
+        140,
+        139,
+        27,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_red_desert": {
+      "alcance": [
+        119,
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_spruce": {
+      "alcance": [
+        147,
+        142,
+        142,
+        142,
+        74,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bettermineshafts:mineshaft_spruce_snowy": {
+      "alcance": [
+        138,
+        138,
+        113,
+        27,
+        27,
+        27
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "betteroceanmonuments:ocean_monument": {
+      "alcance": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "bloomingnature:little_house": {
+      "alcance": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "botania:exploration_lake": {
+      "alcance": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "botania:exploration_mushroom": {
+      "alcance": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "botania:exploration_plant": {
+      "alcance": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "botania:exploration_ruin": {
+      "alcance": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeoncrawl:dungeon": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:aviary": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:bandit_towers": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:bandit_village": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:ceryneian_hind": {
+      "alcance": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:coliseum": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:foundry": {
+      "alcance": [
+        119,
+        119,
+        113,
+        108,
+        0,
+        0
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:greenwood_pub": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:heavenly_challenger": {
+      "alcance": [
+        82,
+        82,
+        82,
+        82,
+        82,
+        82
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:heavenly_conqueror": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:heavenly_rider": {
+      "alcance": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:illager_campsite": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:illager_corsair": {
+      "alcance": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:illager_fort": {
+      "alcance": [
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:illager_galley": {
+      "alcance": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:illager_windmill": {
+      "alcance": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:infested_temple": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:keep_kayra": {
+      "alcance": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:kisegi_sanctuary": {
+      "alcance": [
+        124,
+        124,
+        124,
+        124,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:mechanical_nest": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:merchant_campsite": {
+      "alcance": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:mining_complex": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        56,
+        56
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:monastery": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:mushroom_house": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:mushroom_mines": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:mushroom_village": {
+      "alcance": [
+        55,
+        55,
+        55,
+        55,
+        55,
+        55
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:plague_asylum": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:scorched_mines": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:shiraz_palace": {
+      "alcance": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:small_blimp": {
+      "alcance": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:thornborn_towers": {
+      "alcance": [
+        131,
+        131,
+        131,
+        131,
+        124,
+        124
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:typhon": {
+      "alcance": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "dungeons_arise:undead_pirate_ship": {
+      "alcance": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "hybrid_aquatic:whale_fall": {
+      "alcance": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "iceandfire:fire_dragon_cave": {
+      "alcance": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "dims": [
+        "minecraft:overworld",
+        "minecraft:the_nether"
+      ]
+    },
+    "iceandfire:lightning_dragon_cave": {
+      "alcance": [
+        39,
+        39,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "iceandfire:siren_island": {
+      "alcance": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "jurassicreborn:abandoned_paddock": {
+      "alcance": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "minecolonies:barbarian_camp": {
+      "alcance": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "minecraft:buried_treasure": {
+      "alcance": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "minecraft:nether_fossil": {
+      "alcance": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        20
+      ],
+      "dims": [
+        "minecraft:overworld",
+        "minecraft:the_nether"
+      ]
+    },
+    "minecraft:shipwreck": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "minecraft:shipwreck_beached": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "minecraft:trail_ruins": {
+      "alcance": [
+        41,
+        41,
+        41,
+        41,
+        41,
+        39
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:bunker": {
+      "alcance": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:desert_ruins": {
+      "alcance": [
+        122,
+        122,
+        122,
+        122,
+        122,
+        122
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:illager_camp": {
+      "alcance": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:ruin_town": {
+      "alcance": [
+        79,
+        79,
+        79,
+        79,
+        79,
+        79
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_acacia": {
+      "alcance": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_birch": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_cherry": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_dark_oak": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_desert": {
+      "alcance": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_jungle": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_mangrove": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_oak": {
+      "alcance": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_snowy": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_spruce": {
+      "alcance": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:tavern_swamp": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:village_birch": {
+      "alcance": [
+        82,
+        82,
+        82,
+        82,
+        82,
+        82
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "nova_structures:wild_ruin": {
+      "alcance": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_badlands": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_birch": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_desert": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_giant_tree_taiga": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_icy": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_jungle": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_mangrove": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_oak": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_savanna": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_snowy": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:outpost_taiga": {
+      "alcance": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:pyramid_badlands": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:pyramid_dark_forest": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:pyramid_flower_forest": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:pyramid_giant_tree_taiga": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:pyramid_icy": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:pyramid_jungle": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:pyramid_ocean": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:pyramid_snowy": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:ruins_land_cold": {
+      "alcance": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:ruins_land_hot": {
+      "alcance": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:ruins_land_icy": {
+      "alcance": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:ruins_land_warm": {
+      "alcance": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_badlands": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_bamboo": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_birch": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_cherry": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_dark_forest": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_giant_taiga": {
+      "alcance": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_jungle": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_mountains": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_oak": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_ocean": {
+      "alcance": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "repurposed_structures:village_swamp": {
+      "alcance": [
+        77,
+        77,
+        77,
+        77,
+        77,
+        77
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "supplementaries:road_sign": {
+      "alcance": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:cold_broken_house": {
+      "alcance": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:library": {
+      "alcance": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:ruins": {
+      "alcance": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:shrine": {
+      "alcance": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:small_gate": {
+      "alcance": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:temple_broken": {
+      "alcance": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:temple_ruins": {
+      "alcance": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:tower": {
+      "alcance": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    },
+    "underwater_village:warm_gate": {
+      "alcance": [
+        12,
+        12,
+        12,
+        12,
+        0,
+        0
+      ],
+      "dims": [
+        "minecraft:overworld"
+      ]
+    }
+  },
+  "acima": {
+    "betterfortresses:fortress": {
+      "slug": "fortress",
+      "dims": [
+        "nether"
+      ],
+      "alcance": [
+        116,
+        116,
+        116,
+        116,
+        116,
+        116
+      ],
+      "perda": 0.511,
+      "placement": {
+        "spacing": 30,
+        "separation": 20,
+        "salt": 784827271
+      }
+    },
+    "alexscaves:dino_bowl": {
+      "slug": "dino_bowl",
+      "dims": [
+        "terra"
+      ],
+      "alcance": [
+        111,
+        111,
+        111,
+        111,
+        111,
+        111
+      ],
+      "perda": 0.023,
+      "placement": {
+        "spacing": 4,
+        "separation": 2,
+        "salt": 1
+      }
+    },
+    "alexscaves:ferrocave": {
+      "slug": "ferrocave",
+      "dims": [
+        "terra"
+      ],
+      "alcance": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "perda": 0.004,
+      "placement": {
+        "spacing": 6,
+        "separation": 3,
+        "salt": 3
+      }
+    },
+    "alexscaves:acid_pit": {
+      "slug": "acid_pit",
+      "dims": [
+        "terra"
+      ],
+      "alcance": [
+        111,
+        111,
+        111,
+        111,
+        95,
+        0
+      ],
+      "perda": 0,
+      "placement": {
+        "spacing": 6,
+        "separation": 3,
+        "salt": 2
+      }
+    },
+    "alexscaves:cake_cave": {
+      "slug": "cake_cave",
+      "dims": [
+        "terra"
+      ],
+      "alcance": [
+        111,
+        111,
+        111,
+        111,
+        0,
+        0
+      ],
+      "perda": 0,
+      "placement": {
+        "spacing": 6,
+        "separation": 5,
+        "salt": 3
+      }
+    },
+    "alexscaves:ocean_trench": {
+      "slug": "ocean_trench",
+      "dims": [
+        "terra"
+      ],
+      "alcance": [
+        159,
+        159,
+        159,
+        159,
+        159,
+        159
+      ],
+      "perda": 0,
+      "placement": {
+        "spacing": 2,
+        "separation": 1,
+        "salt": 2
+      }
+    }
+  }
+}

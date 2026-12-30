@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "botania:exploration_plant",
+      "required": false
+    }
+  ]
+}
