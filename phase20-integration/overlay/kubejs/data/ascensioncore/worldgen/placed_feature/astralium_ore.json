@@ -1,0 +1,33 @@
+{
+  "feature": "ascensioncore:astralium_ore",
+  "placement": [
+    {
+      "type": "ascensioncore:in_dimension",
+      "dimensions": [
+        "adastraplanets:phobos"
+      ]
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": -36
+        },
+        "max_inclusive": {
+          "absolute": 24
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}
