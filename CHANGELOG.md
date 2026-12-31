@@ -1,5 +1,9 @@
 # Histórico do Project Ascension
 
+## 0.9.1 · 31/12/2026 · Atualização integrada
+
+- **Inventário mais limpo (só no cliente).** Saíram os botões de criativo, dia, noite, chuva e a lixeira duplicada, a barra de perfis e os botões de edição do Inventory Profiles. O minimapa some com o inventário ou um baú aberto. As teclas não mudaram.
+
 ## 0.9.0 · 31/12/2026 · Desempenho do cliente e shaders
 
 - **Abertura e JEI mais rápidos.** Um script de cliente evita contas repetidas de três mods: Lightman's Currency (modelos), Farmer's Delight (receitas da tábua) e Every Compat (abas do criativo). Nenhum item, receita ou tag muda. Medições em `docs/otimizacao-resultado.md`.

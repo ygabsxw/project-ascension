@@ -13,9 +13,15 @@ import backup
 import pack
 
 
+# Configurações do inventário e do minimapa: só no cliente.
+CLIENT_ONLY = (
+    "config/inventoryprofilesnext/inventoryprofiles.json",
+    "config/ftblibrary-client.snbt",
+    "journeymap/config/6.0/journeymap.core.config",
+)
 # Um shader por nível: leve, equilibrado e bonito.
 SHADERS = {"izsIPI7a", "HVnmMxH1", "R6NEzAwj"}
-# Impressão da lista de mods do servidor de c135a3a. Enquanto não mudar, o servidor em uso não precisa ser reinstalado.
+# Impressão da lista de mods do servidor desde a saída do SSRD. Se mudar, o servidor precisa ser atualizado.
 SERVER_MODS = {
     "core": "ca6dcfad9f575a41800764545b4aa9e94632996a7f8af8fb843c091d273b42fa",
     "fallback": "ca6dcfad9f575a41800764545b4aa9e94632996a7f8af8fb843c091d273b42fa",
@@ -96,6 +102,9 @@ def check_profiles():
                 for name in ("options.txt", "config/sodium-options.json"):
                     assert f"overrides/ajustes/{system}/{name}" in client.namelist()
             assert not any(n.startswith("ajustes/") for n in server.namelist())
+            for name in CLIENT_ONLY:
+                assert "overrides/" + name in client.namelist(), f"{name} fora do cliente"
+                assert name not in server.namelist(), f"{name} não vai ao servidor"
             for config in ("config/modernfix-mixins.properties", "config/everycomp-client.toml",
                            "config/fancymenu/options.txt", "config/jei/client/default/jei-client.ini",
                            "options.txt", "config/sodium-options.json"):
