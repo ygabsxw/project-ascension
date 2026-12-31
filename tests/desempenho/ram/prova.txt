@@ -1,0 +1,20 @@
+gamerule doDaylightCycle false
+time set 6000
+gamerule doFireTick false
+fill -14 115 -2 20 115 5 minecraft:smooth_stone
+fill -14 116 6 20 130 6 minecraft:white_concrete
+fill -14 116 -2 20 130 5 minecraft:air
+summon minecraft:painting -8 122 5 {facing:2b,variant:"jurassicreborn:ankylosaurus"}
+summon minecraft:painting -1 122 5 {facing:2b,variant:"jurassicreborn:apatosaurus"}
+summon minecraft:painting 6 122 5 {facing:2b,variant:"jurassicreborn:ankylodocus"}
+summon minecraft:painting 12 122 5 {facing:2b,variant:"jurassicreborn:asteroceras"}
+summon minecraft:painting 17 122 5 {facing:2b,variant:"minecraft:skull_and_roses"}
+setblock -9 116 4 minecraft:magma_block
+setblock -6 116 4 minecraft:sea_lantern
+setblock -3 116 4 minecraft:soul_campfire
+setblock 0 116 4 minecraft:campfire
+setblock 3 116 4 minecraft:water
+setblock 9 116 4 minecraft:lava
+setblock 13 116 4 minecraft:nether_portal
+setblock 16 116 4 minecraft:fire
+tp Sonda 3 118 -8 0 -5

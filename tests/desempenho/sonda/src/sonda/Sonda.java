@@ -49,6 +49,9 @@ public final class Sonda {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::desenhada);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
             marca("entrou_no_servidor", 0);
+            // Cliente e servidor apertados na mesma máquina podem ficar mudos por mais de 30 s.
+            var tubo = e.getConnection().channel().pipeline();
+            if (tubo.get("timeout") != null) tubo.remove("timeout");
             noMundo = 0;
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
@@ -96,6 +99,7 @@ public final class Sonda {
         espera = 20;
         if (passo.startsWith("shader:")) shader(passo.substring(7));
         else if (passo.startsWith("dorme:")) dormeAte = System.currentTimeMillis() + 1000L * Long.parseLong(passo.substring(6));
+        else if (passo.startsWith("mipmap:")) mipmap(mc, Integer.parseInt(passo.substring(7)));
         else if (passo.startsWith("marca:")) marca(passo.substring(6), 0);
         else if (passo.startsWith("proc:")) processo(passo.substring(5));
         else if (passo.startsWith("comando:")) comando(mc, passo.substring(8));
@@ -177,6 +181,13 @@ public final class Sonda {
         for (KeyMapping k : mc.options.keyMappings) {
             if (!k.isUnbound()) LOG.info("[SONDA] tecla {} {} {}", k.saveString(), k.getName(), k.getKeyModifier());
         }
+    }
+
+    /** O mesmo que mudar "Níveis de mipmap" no menu de vídeo. */
+    private static void mipmap(Minecraft mc, int niveis) {
+        mc.options.mipmapLevels().set(niveis);
+        mc.updateMaxMipLevel(niveis);
+        mc.delayTextureReload();
     }
 
     /** Lê o processo sem forçar coleta: a coleta mudaria o tamanho do heap. */

@@ -1,0 +1,20 @@
+base
+razoes --jvm="-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30"
+periodica --jvm="-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30 -XX:G1PeriodicGCInterval=60000"
+base
+razoes --jvm="-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30"
+periodica --jvm="-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30 -XX:G1PeriodicGCInterval=60000"
+menu-base --plano menu
+menu-razoes --plano menu --jvm="-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30"
+menu-base --plano menu
+menu-razoes --plano menu --jvm="-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30"
+menu-7168 --plano menu --xmx 7168
+menu-7168 --plano menu --xmx 7168
+menu-6144 --plano menu --xmx 6144
+menu-6144 --plano menu --xmx 6144
+menu-5120 --plano menu --xmx 5120
+menu-5120 --plano menu --xmx 5120
+diag --nmt --lwjgl
+menu-pinturas --plano menu --extra pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js
+menu-pinturas --plano menu --extra pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js
+prova --plano prova --xmx 6144 --extra pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js

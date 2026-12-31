@@ -1,0 +1,2 @@
+nome,xmx,jvm,extra,plano,ok,menu_s,entrada_s,menu_rss,menu_reservado,mundo_rss,mundo_reservado,mundo_usado,parado_rss,parado_reservado,pico_rss,vivo,pos_gc_rss,pos_gc_reservado,menu_swap,mundo_swap,parado_swap,recarga_rss,recarga_reservado,recarga_s,movimentos,carga_max_ms,carga_soma_ms,carga_n,entrada_max_ms,entrada_soma_ms,entrada_n,jogando_max_ms,jogando_soma_ms,jogando_n,stalls
+base,9216,,,jogo,1,241.0,255.9,12277,8200,14091,9216,5411,14238,9216,14293,4666,14223,9216,2123,5901,6311,,,,145,1364,14005,149,3680,42434,92,576,2273,18,0

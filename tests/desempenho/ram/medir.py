@@ -1,6 +1,7 @@
 """Uma rodada: sobe o servidor local, abre o cliente e grava uma linha em resultados.csv. Linux, como root.
 
-"Processo" é RSS + swap (MiB). O servidor é paginado primeiro (swappiness 100, o cliente 1).
+"Processo" é RSS + swap (MiB). Cliente e servidor juntos passam do limite da sessão, então no plano "jogo"
+há paginação: a memória vale, os tempos e as pausas não. O plano "menu" roda sem servidor.
 
 Uso: python3 tests/desempenho/ram/medir.py NOME [--xmx 9216] [--jvm "-XX:..."] [--extra origem=destino]
      [--plano jogo|menu] [--nmt] [--lwjgl] [--aquecer]
@@ -30,13 +31,15 @@ SAIDA = DIST / "rodadas"
 PLANOS = {
     "jogo": "dorme:30,proc:menu,conectar,mundo,dorme:60,proc:mundo,marca:jogando_inicio,dorme:150,"
             "marca:jogando_fim,dorme:90,proc:parado,memoria,sair",
-    "menu": "dorme:60,proc:menu,memoria,sair",
+    # Só para conferir a imagem: pinturas e blocos animados antes e depois de recarregar e trocar o mipmap.
+    "prova": "conectar,mundo,dorme:30,foto,dorme:5,recarga,dorme:30,foto,dorme:5,mipmap:2,dorme:150,foto,dorme:10,sair",
+    "menu": "dorme:30,proc:menu,recarga,dorme:30,proc:recarga,dorme:90,proc:parado,memoria,sair",
 }
 FASES = ("carga", "entrada", "jogando")
 CAMPOS = ["nome", "xmx", "jvm", "extra", "plano", "ok", "menu_s", "entrada_s",
           "menu_rss", "menu_reservado", "mundo_rss", "mundo_reservado", "mundo_usado",
           "parado_rss", "parado_reservado", "pico_rss", "vivo", "pos_gc_rss", "pos_gc_reservado",
-          "menu_swap", "mundo_swap", "parado_swap",
+          "menu_swap", "mundo_swap", "parado_swap", "recarga_rss", "recarga_reservado", "recarga_s", "movimentos",
           *[f"{f}_{m}" for f in FASES for m in ("max_ms", "soma_ms", "n")], "stalls"]
 
 
@@ -149,7 +152,7 @@ def prepara_memoria():
     atual = next(l.split(":", 2)[2] for l in Path("/proc/self/cgroup").read_text().splitlines()
                  if l.split(":")[1] == "memory")
     grupos = {}
-    for lado, valor in (("cliente", "1"), ("servidor", "100")):
+    for lado, valor in (("cliente", "60"), ("servidor", "60")):
         grupo = Path("/sys/fs/cgroup/memory") / atual.strip("/") / f"ram_{lado}"
         grupo.mkdir(exist_ok=True)
         (grupo / "memory.swappiness").write_text(valor)
@@ -289,7 +292,7 @@ def principal():
         jvm.append("-Dorg.lwjgl.util.DebugAllocator=true")
 
     linha = {"nome": a.nome, "xmx": a.xmx, "jvm": a.jvm, "extra": " ".join(a.extra), "plano": a.plano, "ok": 0}
-    servidor = servidor_sobe(saida, a.aquecer, grupos["servidor"]) if a.plano == "jogo" else None
+    servidor = servidor_sobe(saida, a.aquecer, grupos["servidor"]) if a.plano != "menu" else None
     env = ambiente_java() | {"DISPLAY": ":99", "LIBGL_ALWAYS_SOFTWARE": "1"}
     cliente = Processo(comando_cliente(pasta, jvm), pasta, saida / "cliente.log", env,
                        preexec=entra(grupos["cliente"]))
@@ -317,9 +320,12 @@ def principal():
                 break
             if nome == "primeiro_tick_no_mundo" and servidor and not entrou:
                 entrou = True
-                for c in (f"gamemode spectator {NOME_JOGADOR}", f"tp {NOME_JOGADOR} 0 120 0 -90 20",
-                          "gamerule doDaylightCycle false", "gamerule doWeatherCycle false",
-                          "time set 6000", "weather clear"):
+                comandos = [f"gamemode spectator {NOME_JOGADOR}", f"tp {NOME_JOGADOR} 0 120 0 -90 20",
+                            "gamerule doDaylightCycle false", "gamerule doWeatherCycle false",
+                            "time set 6000", "weather clear"]
+                if a.plano == "prova":
+                    comandos += (AQUI / "prova.txt").read_text().splitlines()
+                for c in comandos:
                     servidor.diz(c)
             if nome == "jogando_inicio":
                 threading.Thread(target=passeio, args=(servidor, 144), daemon=True).start()
@@ -373,7 +379,9 @@ def principal():
         mundo_swap=v("mundo_VmSwap_mib"), parado_rss=total("parado"),
         parado_reservado=v("parado_heap_reservado_mib"), parado_swap=v("parado_VmSwap_mib"),
         pico_rss=round(pico[0]), vivo=v("heap_vivo_mib"), pos_gc_rss=total("pos_gc"),
-        pos_gc_reservado=v("heap_reservado_pos_gc_mib"))
+        pos_gc_reservado=v("heap_reservado_pos_gc_mib"), recarga_rss=total("recarga"),
+        recarga_reservado=v("recarga_heap_reservado_mib"), recarga_s=v("recarga_s"),
+        movimentos=(saida / "servidor.log").read_text(errors="replace").count("Teleported ") if servidor else "")
     if (saida / "gc.log").is_file():
         janelas = {"carga": (0, t("menu") or 1e9)}
         if "mundo_estavel" in marcas:
@@ -383,7 +391,9 @@ def principal():
         linha.update(pausas(saida / "gc.log", janelas, (t("gc_sonda_inicio") or -9, t("gc_sonda_fim") or -9)))
     (saida / "marcas.json").write_text(json.dumps(marcas))
 
-    if a.aquecer:
+    if a.plano == "prova":
+        shutil.copytree(pasta / "screenshots", saida / "fotos", dirs_exist_ok=True)
+    elif a.aquecer:
         if linha["ok"]:
             shutil.rmtree(DIST / "mundo-base", ignore_errors=True)
             shutil.copytree(DIST / "servidor-base" / "world", DIST / "mundo-base")
