@@ -151,7 +151,7 @@ def inspect(sid, path, authored):
             name = names[idx]
             if name in TRACKED and expected.get(pos) != name:
                 raise ValueError(f"{loc} {pos}: {name} fora da bancada prevista")
-    count = sum(names[i] not in {"minecraft:air", "minecraft:structure_void"} for i in grid.values())
+    count = sum(names[i] not in {"minecraft:air", "minecraft:cave_air", "minecraft:structure_void"} for i in grid.values())
     return present, count
 
 

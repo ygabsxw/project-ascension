@@ -438,7 +438,7 @@ def _scan_nbt_worker(args: tuple[str, dict]):
         pos = tuple(x.value for x in bd["pos"].value)
         if has_barrel:
             pos_to_name[pos] = bname
-        if bname not in ("minecraft:air", "minecraft:structure_void"):
+        if bname not in ("minecraft:air", "minecraft:cave_air", "minecraft:structure_void"):
             non_air += 1
             if bname.partition(":")[0] in RECOVERABLE_NS or bname == "create:track_signal":
                 rec_blocks.add(bname)
@@ -507,7 +507,7 @@ def _apply_nbt_worker(args: tuple[str, dict, dict, dict, bool]):
         bd = btag.value
         pos = tuple(x.value for x in bd["pos"].value)
         bname, bprops = old_pal[bd["state"].value]
-        if bname not in ("minecraft:air", "minecraft:structure_void"):
+        if bname not in ("minecraft:air", "minecraft:cave_air", "minecraft:structure_void"):
             old_non_air += 1
         if bname in ("minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest", "minecraft:jigsaw") or bname.endswith("_door"):
             lt = None
@@ -591,7 +591,7 @@ def _apply_nbt_worker(args: tuple[str, dict, dict, dict, bool]):
             if "nbt" in bd and "LootTable" in bd["nbt"].value:
                 final_lt = bd["nbt"].value["LootTable"].value
 
-        if final_name not in ("minecraft:air", "minecraft:structure_void"):
+        if final_name not in ("minecraft:air", "minecraft:cave_air", "minecraft:structure_void"):
             counts_after[final_name] += 1
         if final_name in ("minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest", "minecraft:jigsaw") or final_name.endswith("_door"):
             new_protected[pos] = (final_name, final_props, final_lt)

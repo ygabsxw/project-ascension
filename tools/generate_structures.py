@@ -447,6 +447,14 @@ def bunker_gallery(c, floor, color):
     c.fill(54, floor + 3, 27, 54, floor + 5, 27, "minecraft:chain")
 
 
+# No alto de cada pilha de estoque vai um objeto do lugar, não um cubo de cor solto.
+BUNKER_TOPOS = {
+    "archive": ("supplementaries:book_pile", {"books": "3", "waterlogged": "false"}),
+    "supplies": ("refurbished_furniture:spruce_crate", {"open": "false"}),
+    "freight": ("refurbished_furniture:spruce_crate", {"open": "false"}),
+}
+
+
 def bunker_room(c, x, floor, z, color, role):
     """Two entrances per room keep both sides of the gallery traversable."""
     y = floor + 1
@@ -491,7 +499,7 @@ def bunker_room(c, x, floor, z, color, role):
                 c.fill(a, y, b, a, y + 3, b + 3, material)
                 c.fill(a, y + 2, b, a, y + 2, b + 3, "minecraft:polished_deepslate")
                 c.set(a, y, b + 1, "minecraft:barrel")
-                c.set(a, y + 4, b + 3, color)
+                c.set(a, y + 4, b + 3, *BUNKER_TOPOS[role])
         c.fill(x - 7, y, z + 3, x - 7, y + 4, z + 5, "minecraft:air")
         c.fill(x - 7, y, z + 4, x - 4, y, z + 4, "minecraft:cracked_stone_bricks")
         if role == "freight":
@@ -3552,8 +3560,9 @@ def main():
         eq = integrate_structure(sid, sid, canvas, p16_states)
         apply_identity(sid, sid, canvas)
         if sid == "industrial_bunker":
-            from structures_p12.mobilia import bunker
+            from structures_p12.mobilia import bunker, sem_vegetacao
             bunker(canvas)
+            sem_vegetacao(canvas)
         elif sid == "field_lab":
             from structures_p12.mobilia import laboratorio
             laboratorio(canvas)

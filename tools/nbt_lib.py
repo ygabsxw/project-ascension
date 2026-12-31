@@ -244,7 +244,7 @@ class StructureCanvas:
     def material_counts(self) -> dict[str, int]:
         counts = Counter()
         for block, _, _ in self.blocks.values():
-            if block not in ("minecraft:air", "minecraft:structure_void"):
+            if block not in ("minecraft:air", "minecraft:cave_air", "minecraft:structure_void"):
                 counts[block] += 1
         return dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
 

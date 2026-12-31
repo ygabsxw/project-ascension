@@ -205,6 +205,14 @@ def bunker(c):
     l(66, 53, "north", "composter balcao+potted_bamboo")
 
 
+def sem_vegetacao(c):
+    """Interior em cave_air. O Biomes O' Plenty (sprouts_undergrowth) sorteia brotos em qualquer altura, depois da
+    estrutura, em todo bloco que seja minecraft:air; cave_air é ar para o jogo e não passa nesse filtro."""
+    for pos, (nome, props, dados) in list(c.blocks.items()):
+        if nome == "minecraft:air":
+            c.blocks[pos] = "minecraft:cave_air", props, dados
+
+
 def laboratorio(c):
     # Térreo do pavilhão central. Bancadas encostadas nos vidros, fora dos
     # eixos de entrada x=44..46 e de travessia z=26..28. Estufas intactas.

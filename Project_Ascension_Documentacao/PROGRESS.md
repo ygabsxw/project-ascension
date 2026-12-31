@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Bunker sem cubo solto e sem broto
+
+Os 21 cubos de cor sobre estantes, tábuas e toras saíram (`BUNKER_TOPOS`). O broto visto pelo Dev Mine é `biomesoplenty:sprout`: a feature `sprouts_undergrowth` sorteia em toda a altura do mundo, depois da estrutura, em qualquer `minecraft:air`. `sem_vegetacao` grava o interior como `cave_air`, que o filtro dela não aceita. Outras construções com interior em biomas com essa feature têm a mesma exposição. Falta confirmar em jogo.
+
 ## 31/12/2026 — Versão 0.9.1 e colisão da usina
 
 Na branch `integracao/atualizacao-0.9.1`, a Nexus Tower e os fósseis de planície e de penhasco passam a ceder lugar às 11 construções grandes, a usina entre elas, e o teste de geração conta os blocos do molde perdidos dentro das peças e sorteia em uma thread, conferido em ordem inversa (trazido de `01c3322`). O lock, os pacotes, as pastas `dist/` e o nome do servidor passam a `0.9.1`. Órbita e Lua receberam o espaçamento de `d212de4` sem os conjuntos do Ad Astra (travavam em "Saving worlds"); falta o Dev Mine fechar um mundo com o conjunto integrado. Falta a nuvem repetir a seed 20261230 nas usinas A em (5656, 3112) e (−1992, 4440), somar pelo menos 10 usinas nas duas seeds e compilar o `Medicao.java`. Nada testado em jogo.

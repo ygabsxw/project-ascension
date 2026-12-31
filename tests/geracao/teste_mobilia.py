@@ -91,7 +91,9 @@ def conferir(sid):
         if nome == "minecraft:chest":
             assert b["nbt"]["LootTable"].startswith("ascension:chests/")
             baus.append(p)
-        mundo[p] = nome
+        if sid == "industrial_bunker":
+            assert nome != "minecraft:air", f"{p}: ar comum deixa nascer broto dentro"
+        mundo[p] = "minecraft:air" if nome == "minecraft:cave_air" else nome
     assert (len(baus), len(portas), len(ancoras)) == (total_baus, 1, 1)
     if sid == "industrial_bunker":
         # A porta de ferro não abre por clique. Botões nas duas faces do batente.
