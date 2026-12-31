@@ -27,7 +27,7 @@ Ordem: **servidor primeiro, com backup; jogadores depois.**
 **Construções e loot**
 
 - A usina nuclear passa a acompanhar o relevo, e a Nexus Tower e os fósseis de planície e de penhasco deixam de nascer em cima dela e das outras construções grandes.
-- O bunker industrial e o laboratório de campo ganham mobília. No bunker, os cubos de cor no alto das estantes viram livros e caixotes, e não nasce mais broto do Biomes O' Plenty no piso.
+- O bunker industrial e o laboratório de campo ganham mobília. No bunker, os cubos de cor no alto das estantes viram livros e caixotes, e não nasce mais broto do Biomes O' Plenty no piso, o que passa a valer para os cômodos com teto das outras construções.
 - Seis construções do espaço foram redesenhadas.
 - Em órbita e na Lua, as nossas construções ficam mais raras e afastadas entre si: ao menos 18,5 chunks (296 blocos) de um ponto sorteado ao outro. Esse afastamento não vale para as do Ad Astra ([detalhes](#órbita-e-lua)).
 - Máquinas acima da era de cada lugar viraram blocos decorativos.

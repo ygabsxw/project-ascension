@@ -2411,7 +2411,7 @@ def build_shopping_arcade_b() -> StructureCanvas:
     # saguão: bilheteria, bombonière, mural de avisos, sacos de dormir
     for x in range(30, 37):
         put(c, x, y0, 12, S("mcwfurnitures:dark_oak_counter", facing="south"))
-    put(c, 31, y0 + 1, 12, "minecraft:yellow_wool")
+    put(c, 31, y0 + 1, 12, S("supplementaries:jar"))        # pote de doces da bombonière
     put(c, 34, y0 + 1, 12, S("refurbished_furniture:computer", facing="south", powered=False))
     for x in (18, 19):
         put(c, x, y0 + 1, 11, S("cluttered:bulletin_board_cluttered", facing="south", part="1" if x == 18 else "2"))
