@@ -4477,11 +4477,11 @@
       "title": "Complexo de Mineração de Asteroide",
       "phase": 17,
       "size": [
-        25,
-        19,
-        25
+        37,
+        27,
+        37
       ],
-      "blocks_non_air": 1145,
+      "blocks_non_air": 2047,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4500,30 +4500,38 @@
           "pool": "ascension:asteroid_mining_rig",
           "weight": 1,
           "size": [
-            25,
-            19,
-            25
+            37,
+            27,
+            37
           ],
-          "blocks_non_air": 1145,
+          "blocks_non_air": 2047,
           "nbt_file": "pack/kubejs/data/ascension/structure/asteroid_mining_rig.nbt"
         }
       ],
       "recoverable_equipment": [
         "ad_astra:moon_desh_ore",
+        "ad_astra:moon_stone",
         "ad_astra:oxygen_distributor",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
+        "ad_astra:steel_pillar",
         "ae2:drive",
-        "ae2:quartz_glass",
         "computercraft:computer_normal",
-        "cosmowarp:moon_crystal_ore",
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
         "mekanism:enrichment_chamber",
-        "rocketnautics:lunar_aged_basalt",
-        "rocketnautics:lunar_regolith",
-        "rocketnautics:rcs_thruster",
-        "rocketnautics:sputnik",
-        "rocketnautics:titanium_casing",
-        "rocketnautics:titanium_ore"
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },

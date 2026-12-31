@@ -566,9 +566,9 @@
       ]
     ],
     "asteroid_mining_rig": [
-      12,
+      18,
       [
-        5
+        7
       ]
     ],
     "automotive_factory": [
@@ -1330,8 +1330,8 @@
       "nominal": 28,
       "spacing": 26,
       "separation": 11,
-      "perda": 0.156,
-      "cede": 8
+      "perda": 0.185,
+      "cede": 7
     },
     "automotive_factory": {
       "nominal": 76,
@@ -1370,10 +1370,10 @@
     },
     "deep_space_observatory": {
       "nominal": 34,
-      "spacing": 32,
+      "spacing": 31,
       "separation": 13,
-      "perda": 0.132,
-      "cede": 7
+      "perda": 0.169,
+      "cede": 8
     },
     "field_lab": {
       "nominal": 34,

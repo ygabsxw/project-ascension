@@ -1367,47 +1367,288 @@ def build_orbital_fuel_refinery() -> StructureCanvas:
 
 
 def build_asteroid_mining_rig() -> StructureCanvas:
-    """Ore-rich artificial asteroid cluster anchored to an automated mining rig."""
-    c = StructureCanvas(25, 19, 25)
-    # Irregular asteroid core with real titanium & moon crystal ores
-    for x in range(4, 21):
-        for y in range(2, 11):
-            for z in range(4, 21):
-                dx, dy, dz = (x - 12) / 7.5, (y - 6) / 4.2, (z - 12) / 7.5
+    """Derelict orbital asteroid mining complex: sculpted organic asteroid with excavation crater (<=8 titanium & <=8 desh ores), 4 hydraulic anchor claws with RCS pods, pyramidal drilling derrick & drill shaft, north solar boom, and aft pressurized ore-processing & control module."""
+    import math
+
+    c = StructureCanvas(37, 27, 37)
+    cx, cz = 18, 18
+
+    WHITE = "immersiveengineering:sheetmetal_colored_white"
+    LGRAY = "immersiveengineering:sheetmetal_colored_light_gray"
+    IRON_SM = "immersiveengineering:sheetmetal_iron"
+    STEEL_SM = "immersiveengineering:sheetmetal_steel"
+    COPPER_SM = "immersiveengineering:sheetmetal_copper"
+    ORANGE_SM = "immersiveengineering:sheetmetal_colored_orange"
+    CASING = "tfmg:heavy_machinery_casing"
+    PLATES = "factory_blocks:large_plating"
+    LPIPES = "factory_blocks:large_pipes"
+    HAZARD = "factory_blocks:hazard"
+    VENT = "factory_blocks:vent"
+    MBOX = "factory_blocks:metalbox"
+    CIRC = "factory_blocks:circuit"
+    GCIRC = "factory_blocks:gcircuit"
+    SCAF = "immersiveengineering:steel_scaffolding_standard"
+    ASCAF = "immersiveengineering:alu_scaffolding_standard"
+    GRATE = "immersiveengineering:steel_scaffolding_grate_top"
+    AFENCE = "immersiveengineering:alu_fence"
+    CELL_B = "immersiveengineering:slab_sheetmetal_colored_blue"
+    CELL_K = "immersiveengineering:slab_sheetmetal_colored_black"
+    CELL_STEEL = "immersiveengineering:slab_sheetmetal_steel"
+    WIN = "minecraft:light_blue_stained_glass"
+    TINT = "minecraft:tinted_glass"
+    DOOR = "mcwdoors:metal_windowed_door"
+    LAMP = "ad_astra:small_white_industrial_lamp"
+    BLIGHT = "simplylight:illuminant_light_blue_block_on"
+    NW = {"waterlogged": "false"}
+    SLAB_B = {"type": "bottom", "waterlogged": "false"}
+
+    # ------------------------------------------------------------------ 1. Sculpted Organic Asteroid Core (X=8..28, Y=2..11, Z=8..28)
+    rock_cells: set[tuple[int, int, int]] = set()
+    for x in range(8, 29):
+        for y in range(2, 12):
+            for z in range(8, 29):
+                dx = (x - cx) / 9.2
+                dy = (y - 6.6) / 4.4
+                dz = (z - cz) / 9.2
+                # Deterministic organic lumpiness
+                bump = 0.14 * math.sin(x * 0.45 + z * 0.35) + 0.10 * math.cos(y * 0.65 - x * 0.4)
                 d = dx * dx + dy * dy + dz * dz
-                if d <= 0.92:
-                    if (x + y * 3 + z * 5) % 19 == 0:
-                        blk = "rocketnautics:titanium_ore"
-                    elif (x * 7 + y + z * 3) % 23 == 0:
-                        blk = "cosmowarp:moon_crystal_ore"
-                    elif (x + y + z) % 17 == 0:
-                        blk = "ad_astra:moon_desh_ore"
-                    elif (x * 2 + z) % 5 == 0:
-                        blk = "rocketnautics:lunar_aged_basalt"
-                    else:
-                        blk = "rocketnautics:lunar_regolith"
-                    c.set(x, y, z, blk)
-    # Drilling gantry mounted on top of asteroid
-    _hollow(c, 8, 10, 8, 16, 15, 16, TI_CASE, floor=FLOOR, roof=STEEL)
-    _box(c, 10, 12, 8, 14, 13, 8, GLASS)
-    _box(c, 10, 12, 16, 14, 13, 16, GLASS)
-    c.set(12, 14, 12, LIGHT)
-    # Vertical drill shaft down into asteroid
-    _box(c, 12, 5, 12, 12, 10, 12, "minecraft:iron_bars")
-    c.set(12, 11, 12, "create:mechanical_drill", {"facing": "down"})
-    # Side RCS stabilization thrusters
-    c.set(7, 12, 12, "rocketnautics:rcs_thruster", {"facing": "west"})
-    c.set(17, 12, 12, "rocketnautics:rcs_thruster", {"facing": "east"})
-    _antenna(c, 12, 16, 12, 1)
-    # Interior mining control & storage
-    c.set(9, 11, 14, "mekanism:enrichment_chamber", {"facing": "north"})
-    c.set(10, 11, 14, "ad_astra:oxygen_distributor", {"facing": "north"})
-    c.set(14, 11, 14, "computercraft:computer_normal", {"facing": "north"})
-    c.set(15, 11, 14, "ae2:drive", {"facing": "north"})
-    c.set(9, 11, 9, "create:millstone")
-    c.set(15, 11, 9, "rocketnautics:sputnik")
-    _chest(c, 11, 11, 9, "south", "p17_asteroid_common")
-    _chest(c, 13, 11, 9, "south", "p17_asteroid_vault")
+                if d <= 0.88 + bump:
+                    # Carve open mining crater on top around center (Y=8..11)
+                    crater_r = math.hypot(x - cx, z - cz)
+                    if y >= 9 and crater_r < 3.6:
+                        continue
+                    if y == 8 and crater_r < 2.2:
+                        continue
+                    rock_cells.add((x, y, z))
+
+    # Keep only the main 6-connected asteroid mass (guarantees zero floating pebbles!)
+    from collections import deque
+    seed_rock = (cx, 5, cz)
+    rock_cells.add(seed_rock)
+    seen_r = {seed_rock}
+    qr = deque([seed_rock])
+    while qr:
+        rx, ry, rz = qr.popleft()
+        for a, b, d_ in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            np = (rx + a, ry + b, rz + d_)
+            if np in rock_cells and np not in seen_r:
+                seen_r.add(np)
+                qr.append(np)
+    rock_cells = seen_r
+
+    # Place rock strata (strictly <= 8 titanium_ore, <= 8 moon_desh_ore, 0 moon_crystal_ore)
+    for x, y, z in sorted(rock_cells):
+        h = (x * 13 + y * 7 + z * 11) % 17
+        if y <= 4 or h in (0, 1, 2):
+            blk = "rocketnautics:lunar_aged_basalt"
+        elif h in (3, 4, 5):
+            blk = "minecraft:deepslate"
+        elif h in (6, 7, 8, 9):
+            blk = "ad_astra:moon_stone"
+        else:
+            blk = "rocketnautics:lunar_regolith"
+        c.set(x, y, z, blk)
+
+    # Curated ore veins exposed around the excavation crater (exactly 8 titanium, 8 desh, 6 decorative amethyst)
+    ti_veins = [(16, 8, 17), (16, 8, 19), (20, 8, 17), (20, 8, 19), (15, 9, 18), (21, 9, 18), (18, 7, 16), (18, 7, 20)]
+    desh_veins = [(17, 8, 16), (19, 8, 16), (17, 8, 20), (19, 8, 20), (18, 9, 15), (18, 9, 21), (16, 7, 18), (20, 7, 18)]
+    crystal_veins = [(17, 7, 17), (19, 7, 19), (17, 7, 19), (19, 7, 17), (18, 7, 17), (18, 7, 19)]
+    for p in ti_veins:
+        c.set(*p, "rocketnautics:titanium_ore")
+    for p in desh_veins:
+        c.set(*p, "ad_astra:moon_desh_ore")
+    for p in crystal_veins:
+        c.set(*p, "minecraft:amethyst_block")
+
+    # ------------------------------------------------------------------ 2. Elevated Ring Deck (Y=13) & 4 Hydraulic Anchor Claws
+    # Octagonal mining deck at Y=13 (X=12..24, Z=12..24) with open central drill shaft (16..20, 16..20)
+    for x in range(12, 25):
+        for z in range(12, 25):
+            dx, dz = abs(x - cx), abs(z - cz)
+            if dx + dz > 10:
+                continue
+            if dx <= 2 and dz <= 2:
+                continue  # open drill pit down to asteroid crater
+            on_pit = dx <= 3 and dz <= 3
+            on_edge = dx == 6 or dz == 6 or dx + dz == 10
+            blk = HAZARD if on_pit else STEEL_SM if on_edge else GRATE
+            c.set(x, 13, z, blk, NW if blk == GRATE else None)
+            if on_edge and not (z == 24 and 16 <= x <= 20) and not (x in (12, 24) and z in (12, 24)):
+                c.set(x, 14, z, AFENCE, NW)
+
+    # Central solid anchor near center for spacing.centralizar()
+    c.set(cx, 13, 21, FLOOR)
+
+    # Service ladder descending from mining deck (Y=13) into crater floor (Y=8) at (18, Y, 15)
+    for y in range(8, 14):
+        c.set(cx, y, 14, "ad_astra:steel_pillar", {"axis": "y"})
+        c.set(cx, y, 15, "minecraft:ladder", {"facing": "south", "waterlogged": "false"})
+    # Ensure walkable landing pad at base of ladder inside crater (Y=7)
+    for x in range(17, 20):
+        for z in range(15, 18):
+            c.set(x, 7, z, "ad_astra:moon_stone")
+            c.set(x, 8, z, AIR)
+            c.set(x, 9, z, AIR)
+
+    # 4 Hydraulic anchor claws gripping the asteroid flanks + RCS pods
+    for sx, sz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        # Upper shoulder at (cx + sx*5, 13, cz + sz*5) -> outer elbow (cx + sx*8, 11, cz + sz*8) -> foot embedded in asteroid (cx + sx*6, 6, cz + sz*6)
+        sh = (cx + sx * 5, 13, cz + sz * 5)
+        el = (cx + sx * 8, 11, cz + sz * 8)
+        ft = (cx + sx * 5, 6, cz + sz * 5)
+        _ref_strut(c, sh, el, STEEL_SM, keep=False)
+        _ref_strut(c, el, ft, SCAF, NW, keep=False)
+        _ref_strut(c, (cx + sx * 4, 12, cz + sz * 4), (cx + sx * 4, 8, cz + sz * 4), SCAF, NW, keep=True)
+        c.set(*el, CASING)
+        c.set(el[0], el[1] + 1, el[2], ORANGE_SM)
+        # Outward RCS attitude thruster on each claw elbow
+        rcs_face = "east" if sx > 0 else "west"
+        c.set(el[0] + sx, el[1], el[2], "rocketnautics:rcs_thruster", {"facing": rcs_face})
+
+    # ------------------------------------------------------------------ 3. Pyramidal Drilling Derrick & Central Drill Shaft (Y=14..25)
+    # 4 legs rising from (cx±4, 14, cz±4) tapering inward to crown at (cx±2, 22, cz±2)
+    for sx, sz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        _ref_strut(c, (cx + sx * 4, 14, cz + sz * 4), (cx + sx * 2, 22, cz + sz * 2), SCAF, NW, keep=False)
+        c.set(cx + sx * 4, 14, cz + sz * 4, CASING)
+        c.set(cx + sx * 3, 18, cz + sz * 3, ORANGE_SM)
+    # Mid-derrick cross braces at Y=18 and crown frame at Y=22..23
+    for y_br, rad in ((18, 3), (22, 2)):
+        for d in range(-rad, rad + 1):
+            c.set(cx + d, y_br, cz - rad, STEEL_SM if abs(d) == rad else SCAF, None if abs(d) == rad else NW)
+            c.set(cx + d, y_br, cz + rad, STEEL_SM if abs(d) == rad else SCAF, None if abs(d) == rad else NW)
+            c.set(cx - rad, y_br, cz + d, STEEL_SM if abs(d) == rad else SCAF, None if abs(d) == rad else NW)
+            c.set(cx + rad, y_br, cz + d, STEEL_SM if abs(d) == rad else SCAF, None if abs(d) == rad else NW)
+    # Crown motor housing (Y=22..24) + warning beacon (Y=25)
+    for x in range(cx - 1, cx + 2):
+        for z in range(cz - 1, cz + 2):
+            c.set(x, 22, z, ORANGE_SM if (x == cx or z == cz) else STEEL_SM)
+            c.set(x, 23, z, CASING if (x == cx and z == cz) else STEEL_SM)
+    c.set(cx, 24, cz, AFENCE, NW)
+    c.set(cx, 25, cz, "minecraft:red_stained_glass")
+
+    # Central vertical drill string descending into crater (Y=9..21)
+    for y in range(10, 22):
+        c.set(cx, y, cz, "ad_astra:steel_pillar" if y % 3 == 0 else "minecraft:iron_bars",
+              {"axis": "y"} if y % 3 == 0 else NW)
+    c.set(cx, 9, cz, "create:mechanical_drill", {"facing": "down", "waterlogged": "false"})
+    # Overhead ore-transfer pipe from drill head into South Processing Module (Z=19..24, Y=17)
+    c.set(cx, 18, cz + 1, LPIPES)
+    for z in range(cz + 2, 25):
+        c.set(cx, 18, z, "tfmg:steel_pipe")
+    c.set(cx, 17, 24, COPPER_SM)
+    c.set(cx, 16, 24, "tfmg:steel_pipe")
+
+    # ------------------------------------------------------------------ 4. North Solar Boom (Z=4..12, Y=15..16)
+    for z in range(4, 13):
+        c.set(cx, 15, z, SCAF, NW)
+        if z in (4, 8, 12):
+            c.set(cx, 16, z, CASING if z == 4 else STEEL_SM)
+    _ref_strut(c, (cx, 15, 8), (cx, 18, 15), SCAF, NW, keep=True)
+    # Two solar wings extending West (X=8..17) and East (X=19..28) at Z=4, Y=16
+    for sgn in (-1, 1):
+        for i in range(1, 11):
+            x = cx + sgn * i
+            c.set(x, 16, 4, ASCAF, NW)
+            if i in (1, 6):
+                continue
+            for dz in (-2, -1, 1, 2):
+                edge = abs(dz) == 2 or i in (2, 7, 10)
+                c.set(x, 16, 4 + dz, CELL_STEEL if edge else CELL_K if i in (4, 8) else CELL_B, SLAB_B)
+        c.set(cx + sgn * 10, 16, 4, STEEL_SM)
+
+    # ------------------------------------------------------------------ 5. South Pressurized Control & Ore-Processing Module (X=13..23, Y=13..19, Z=23..31)
+    mod_cells = set()
+    for x in range(13, 24):
+        for z in range(23, 32):
+            dx = abs(x - cx)
+            if dx == 5 and z in (23, 31):
+                continue
+            for y in range(13, 20):
+                if y == 19 and (dx > 4 or z in (23, 31)):
+                    continue
+                mod_cells.add((x, y, z))
+
+    n18 = [(a, b, d) for a in (-1, 0, 1) for b in (-1, 0, 1) for d in (-1, 0, 1) if 1 <= abs(a) + abs(b) + abs(d) <= 2]
+    for x, y, z in mod_cells:
+        on_skin = any((x + a, y + b, z + d) not in mod_cells for a, b, d in n18)
+        if not on_skin:
+            c.set(x, y, z, AIR)
+            continue
+        if y == 13:
+            blk = PLATES if (x + z) % 2 == 0 else STEEL_SM
+        elif y == 19:
+            blk = STEEL_SM if x in (15, 18, 21) else LGRAY
+        elif y == 18:
+            blk = ORANGE_SM if z in (23, 31) or x in (13, 23) else STEEL_SM
+        elif z == 23 and y in (15, 16) and x in (15, 16, 20, 21):
+            blk = WIN  # Panoramic window overlooking drill pit!
+        elif x in (13, 23) and y in (15, 16) and z in (26, 27, 28):
+            blk = TINT
+        elif x in (13, 23) and z in (24, 30):
+            blk = STEEL_SM
+        else:
+            blk = WHITE if y in (15, 16) else LGRAY
+        c.set(x, y, z, blk)
+
+    # Module floor at Y=13 (headroom Y=14..17)
+    for x, y, z in mod_cells:
+        if y == 13 and (x, 14, z) in mod_cells and c.blocks[(x, 14, z)][0] == AIR:
+            c.set(x, 13, z, "minecraft:light_gray_concrete" if x == cx else FLOOR)
+    # Under-module diagonal braces back to asteroid
+    _ref_strut(c, (15, 12, 27), (15, 9, 23), SCAF, NW, keep=True)
+    _ref_strut(c, (21, 12, 27), (21, 9, 23), SCAF, NW, keep=True)
+
+    # Two hand-openable doors: North to drill deck (Z=23) and South to EVA landing platform (Z=31)
+    for dz_door in (23, 31):
+        c.place_door(cx, 14, dz_door, DOOR, facing="south")
+        c.set(cx, 16, dz_door, WIN)
+        c.set(cx, 17, dz_door, BLIGHT)
+    for y in (14, 15, 16):
+        c.set(cx, y, 22, AIR)
+        c.set(cx, y, 24, AIR)
+        c.set(cx, y, 30, AIR)
+
+    # South EVA landing dock (Z=32..34, Y=13)
+    for z in range(32, 35):
+        for x in range(16, 21):
+            rim = x in (16, 20) or z == 34
+            c.set(x, 13, z, ORANGE_SM if (z == 34 and 17 <= x <= 19) else STEEL_SM if z == 34 else SCAF if rim else GRATE,
+                  None if z == 34 else NW)
+            if x in (16, 20) and z < 34:
+                c.set(x, 14, z, AFENCE, NW)
+        c.set(cx, 12, z, SCAF, NW)
+    _ref_strut(c, (cx, 12, 31), (cx, 12, 33), SCAF, NW, keep=True)
+
+    # ------------------------------------------------------------------ 6. Interior: Ore Processing (West) & Telemetry/Vault (East)
+    # West wall (X=14, Z=25..29): Enrichment Chamber, Millstone, Ore Chest
+    c.set(14, 14, 25, "mekanism:enrichment_chamber", {"facing": "east", "active": "false"})
+    c.set(14, 14, 26, "create:millstone")
+    c.set(14, 14, 27, "create:fluid_tank", {"bottom": "false", "top": "false", "shape": "plain"})
+    c.set(14, 15, 27, "create:fluid_tank", {"bottom": "false", "top": "false", "shape": "plain"})
+    c.set(14, 14, 28, "minecraft:barrel", {"facing": "up", "open": "false"})
+    _chest(c, 14, 14, 29, "east", "p17_asteroid_common")  # Chest 1 — clear lid!
+    # East wall (X=22, Z=25..29): Oxygen Distributor, AE2 Drive, Sputnik, Vault Chest
+    c.set(22, 14, 25, "ad_astra:oxygen_distributor", {"face": "floor", "facing": "west", "lit": "false", "powered": "false"})
+    c.set(22, 14, 26, "ae2:drive", {"facing": "west", "spin": "0"})
+    c.set(22, 15, 26, CIRC)
+    c.set(22, 14, 27, CASING)
+    c.set(22, 15, 27, "rocketnautics:sputnik")
+    c.set(22, 14, 28, "refurbished_furniture:birch_storage_cabinet", {"facing": "west", "hinge": "left", "open": "false"})
+    _chest(c, 22, 14, 29, "west", "p17_asteroid_vault")  # Chest 2 — clear lid!
+    # North monitoring consoles facing drill pit (Z=24, X=15..16 and X=20..21)
+    c.set(15, 14, 24, "minecraft:polished_andesite_stairs", {"facing": "north", "half": "top", "shape": "straight", "waterlogged": "false"})
+    c.set(15, 15, 24, "computercraft:computer_normal", {"facing": "south", "state": "off"})
+    c.set(21, 14, 24, "minecraft:polished_andesite_stairs", {"facing": "north", "half": "top", "shape": "straight", "waterlogged": "false"})
+    c.set(21, 15, 24, "computercraft:monitor_normal", {"facing": "south"})
+    c.set(16, 14, 26, "create:orange_seat", NW)
+    c.set(20, 14, 26, "create:light_blue_seat", NW)
+    # Ceiling lamps
+    for lx, lz in ((16, 26), (20, 26), (18, 28)):
+        if c.blocks.get((lx, 18, lz), (AIR,))[0] != AIR:
+            c.set(lx, 17, lz, LAMP, {"face": "ceiling", "facing": "north"})
+
+    _ref_connect_steel_pipes(c)
     return c
 
 
