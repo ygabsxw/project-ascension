@@ -213,7 +213,7 @@
 		}
 		{
 			description: [
-				"Explore o comando antes da contenção. Reatores e turbinas estão incompletos e podem ser desmontados."
+				"Explore o comando antes da contenção. O reator é cenográfico. Procure carcaças de turbina na casa de máquinas."
 				"Nada ali solta radiação. Leve picareta e o Configurator do Mekanism. Fica em planície, savana, deserto ou badlands."
 			]
 			icon: { id: "minecraft:compass" }
@@ -330,7 +330,7 @@
 		{
 			description: [
 				"Siga o conduto da casa de força até a tomada de água."
-				"A queda é longa: use Slow Falling ou elytra. As turbinas são recuperáveis. Fica à beira de rio."
+				"A queda é longa: use Slow Falling ou elytra. Há carcaças de turbina para recuperar na casa de força. Fica à beira de rio."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "1B7A7A2F1EFBEE54"
@@ -359,7 +359,7 @@
 		{
 			description: [
 				"Ande pelos corredores de gabinetes e confira o caminhão parado no pátio."
-				"Há peças de AE2, Refined Storage e CC: Tweaked. Os discos estão vazios. Fica em planície, savana, deserto ou badlands."
+				"Há peças de AE2, Refined Storage e CC: Tweaked. O drive vem sem discos. Fica em planície, savana, deserto ou badlands."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "7BA92A3FD3A14F9B"
@@ -649,7 +649,7 @@
 		{
 			description: [
 				"Compare as marcas na pista com os vagões. Ainda há bagagem a bordo."
-				"Trilho e semáforo podem ser recolhidos. Fica em selva ou savana."
+				"Procure o semáforo e o Train Signal nas salas de serviço. Fica em selva ou savana."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "77D9E07426F99C5B"
@@ -852,7 +852,7 @@
 		{
 			description: [
 				"Compare as ruínas com os registros do acampamento montado ao lado."
-				"Há tecnologia e relíquias mágicas no mesmo lugar. Fica em Europa, Titã ou Encélado."
+				"Procure o pedestal e o Source Jar nas ruínas, fora do acampamento. Fica em Europa, Titã ou Encélado."
 			]
 			icon: { id: "minecraft:compass" }
 			id: "4FE7C25E1C6B9FED"

@@ -1,5 +1,12 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Equipamento por sala nas ruínas
+
+**Validado offline em `construcoes-tematicas` sobre `c135a3a`.** A estufa sul do campo de pesquisa tinha seis equipamentos soltos. O gerador passou a usar bancadas com coordenadas e orientação por peça. Das 43 famílias originais, 37 usavam a distribuição automática e seis já tinham autoria manual. Mudaram 136 NBT, o inventário e os textos de quatro capítulos. As 1.336 missões continuam no livro.
+
+- [Tabela, seis cortes e instalação](../docs/cenarios-tematicos.md). `audit_scenarios.py` conferiu 164 arquivos ativos distintos. `compare_scenarios.py c135a3a` isolou as 1.969 posições alteradas e confirmou que casca, contêineres, portas, placas, jigsaws e distribuição ficaram intactos.
+- `audit_structures.py` e `audit_progression.py` passaram com os índices locais. Sem cliente, servidor ou CI. Ainda falta validar a rotação, a desmontagem e a sincronização das pistas em multiplayer. Aplicação só para geração nova, sem migração de chunks.
+
 ## 31/12/2026 — Hotfix de conexão com o Packet Fixer
 
 **Estado: mod no pacote; o erro de 21 bits não voltou, mas a entrada no servidor ainda não foi confirmada.** O jogador cai em "carregando terreno". Um registro anterior desta página dava a entrada como confirmada; estava errado. Antes, sem o mod, o Cauê caiu duas vezes em duas tentativas ao entrar no servidor hospedado, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O Viana enviou o hotfix com o Packet Fixer `3.3.1` para o cliente.

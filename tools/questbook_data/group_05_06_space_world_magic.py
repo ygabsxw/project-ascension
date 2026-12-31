@@ -610,7 +610,7 @@ def build_group_06_magic_genesis_projects() -> list[dict]:
                 [
                     "O Fossil Cleaner lava o bloco com gesso e entrega o osso. Basta água no tanque da esquerda.",
                     "O DNA Digitizer lê o material e grava em Storage Discs. Âmbar e carne entram na primeira coluna, tecido mole na segunda e discos vazios no centro.",
-                    "Tecido mole vem do Fossil Crusher. As versões antigas dessas máquinas, achadas em ruínas, não funcionam mais.",
+                    "Tecido mole vem do Fossil Crusher. Na escavação Genesis você pode recuperar o Fossil Cleaner e o DNA Processor.",
                 ],
                 [
                     make_item_task("gen_clean", "jurassicreborn:fossil_cleaner"),

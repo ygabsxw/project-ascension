@@ -146,6 +146,9 @@ def apply_identity(sid: str, loc: str, canvas: StructureCanvas) -> tuple[int, in
     signs = banners = 0
     used: list[tuple[int, int, int]] = []
     seen_rooms = set()
+    # Preserva as placas e os estandartes publicados quando as máquinas saem da frente.
+    reserved = {"aeronautics_hangar": (44, 4, 4), "industrial_village_b": (5, 10, 11),
+                "research_vessel_wreck_a": (56, 14, 10)}.get(loc)
 
     def free(pos, gap):
         return all(abs(pos[0] - u[0]) + abs(pos[1] - u[1]) + abs(pos[2] - u[2]) > gap for u in used)
@@ -157,7 +160,7 @@ def apply_identity(sid: str, loc: str, canvas: StructureCanvas) -> tuple[int, in
         room = room_name(table)
         if wood and signs < MAX_SIGNS and (room, chest[1]) not in seen_rooms:
             for pos, face in _near(chest, facing, 3):
-                if _wall_spot(canvas, pos, face) and free(pos, 1):
+                if pos != reserved and _wall_spot(canvas, pos, face) and free(pos, 1):
                     rule = rules[(index + sum(map(ord, loc))) % len(rules)]
                     canvas.set(*pos, f"minecraft:{wood}_wall_sign", {"facing": face, **wet(pos)},
                                _sign_nbt([SHORT[org], room, *rule], ink))
@@ -169,7 +172,7 @@ def apply_identity(sid: str, loc: str, canvas: StructureCanvas) -> tuple[int, in
             for pos, face in _near(chest, facing, 4):
                 below = (pos[0], pos[1] - 1, pos[2])
                 # estandarte não aceita água: só em ar, com o bloco de baixo livre para o pano
-                if (pos[1] == chest[1] + 2 and _name(canvas, pos) in OPEN[:2] and _name(canvas, below) in OPEN[:2]
+                if (pos != reserved and pos[1] == chest[1] + 2 and _name(canvas, pos) in OPEN[:2] and _name(canvas, below) in OPEN[:2]
                         and _wall_spot(canvas, pos, face) and free(pos, 1) and free(below, 0)):
                     canvas.set(*pos, f"minecraft:{cloth}_wall_banner", {"facing": face}, _banner_nbt(patterns))
                     used += [pos, below]

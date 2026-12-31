@@ -1,31 +1,10 @@
-#!/usr/bin/env python3
-"""Phase 16 — Selective real-mod architectural & recoverable equipment integration.
-
-Enhances all 43 natural structures (32 Phase 12 + 11 legacy expanded) deterministically
-without altering exterior silhouettes, roofs, stairs, doors, Jigsaw sockets, or chest access.
-
-Every placed block is:
-- Verified against dist/p12/blockstates.json (real ID + valid properties).
-- Single-block (no half-doors or broken multiblocks).
-- De-energized / empty (zero pre-loaded Items/Energy/Fluid/Fuel NBT).
-- Free of creative blocks, endgame exploit namespaces, active reactor controllers, and Era VI+ gated items.
-"""
+"""Recuperação temática nas peças legadas. O gerador da F19 coloca seu próprio equipamento."""
 from __future__ import annotations
 
-import hashlib
-import random
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT / "tools") not in sys.path:
-    sys.path.insert(0, str(ROOT / "tools"))
-
 import block_states
+from .scenarios import BALLAST, CLEAN, PROCESS, SCENES, SONAR
 
-H4 = ("north", "east", "south", "west")
 VEC = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
-OPP = {"north": "south", "south": "north", "east": "west", "west": "east"}
 
 # Namespaces tracked as recoverable mod equipment in manifest.json
 RECOVERABLE_NS = {
@@ -41,7 +20,8 @@ RECOVERABLE_NS = {
     "tfmg", "createdieselgenerators",
 }
 
-# Curated, verified 1x1 recoverable equipment kits per structure role.
+# Catálogo histórico para identificar equipamentos no visualizador e na auditoria.
+# Não é uma lista de colocação. Só SCENES pode introduzir máquinas.
 # (All IDs verified against dist/p12/blockstates.json; zero active reactor controllers / creative / Era VI+ gates.)
 KITS: dict[str, list[str]] = {
     "genesis_lab": [
@@ -366,144 +346,7 @@ KITS: dict[str, list[str]] = {
         "farmersdelight:cooking_pot",
         "simplylight:wall_lamp",
     ],
-    "research_mixed": [
-        "mekanism:enrichment_chamber",
-        "mekanism:energized_smelter",
-        "enderio:alloy_smelter",
-        "ae2:charger",
-        "ae2:drive",
-        "computercraft:computer_normal",
-        "computercraft:monitor_normal",
-        "advancedperipherals:environment_detector",
-        "jurassicreborn:fossil_cleaner",
-        "ars_nouveau:source_jar",
-        "ars_nouveau:scribes_table",
-        "botania:mana_pool",
-        "productivebees:centrifuge",
-        "farmersdelight:cooking_pot",
-    ],
 }
-
-# Mapping of every single one of the 43 natural structure IDs -> ordered kit names
-STRUCTURE_KITS: dict[str, list[str]] = {
-    # Legacy 11 expanded
-    "field_lab": ["research_mixed", "farm_culinary", "magic_sanctum"],
-    "industrial_bunker": ["industrial_heavy", "datacenter_tech"],
-    "aeronautics_hangar": ["aero_tech", "factory_auto"],
-    "rail_depot": ["rail_tech", "factory_auto"],
-    "abyssal_research_station": ["ocean_tech", "research_mixed"],
-    "abandoned_port": ["ocean_tech", "urban_commercial"],
-    "ocean_platform": ["petroleum_field", "oil_refinery", "ocean_tech"],
-    "genesis_digsite_lab": ["genesis_lab", "mining_tech"],
-    "genesis_research_paddock": ["genesis_paddock", "genesis_lab"],
-    "lunar_crashed_probe": ["space_tech", "datacenter_tech"],
-    "mars_colony_outpost": ["space_tech", "farm_culinary"],
-    # Urbano (7)
-    "abandoned_modern_city": ["urban_commercial", "datacenter_tech", "farm_culinary"],
-    "residential_suburb": ["farm_culinary", "urban_commercial"],
-    "abandoned_hospital": ["urban_hospital", "datacenter_tech"],
-    "shopping_arcade": ["urban_commercial", "farm_culinary"],
-    "metro_station_ruin": ["rail_tech", "urban_commercial"],
-    "medieval_hamlet": ["farm_culinary", "magic_sanctum"],
-    "industrial_village": ["factory_auto", "farm_culinary"],
-    # Industrial (6)
-    "abandoned_nuclear_plant": ["nuclear_incomplete", "industrial_heavy"],
-    "oil_refinery_complex": ["petroleum_field", "oil_refinery", "industrial_heavy"],
-    "automotive_factory": ["factory_auto", "aero_tech"],
-    "deep_mining_shaft": ["mining_tech", "industrial_heavy"],
-    "hydroelectric_dam": ["hydro_power", "industrial_heavy"],
-    "abandoned_data_center": ["datacenter_tech", "industrial_heavy"],
-    # Mar (5)
-    "submerged_atlantis_district": ["ocean_tech", "magic_sanctum"],
-    "cargo_shipwreck": ["ocean_tech", "urban_commercial"],
-    "research_vessel_wreck": ["ocean_tech", "research_mixed"],
-    "crashed_submarine": ["ocean_tech", "datacenter_tech"],
-    "coastal_lighthouse_drydock": ["ocean_tech", "factory_auto"],
-    # Genesis (6)
-    "genesis_island_complex": ["genesis_lab", "genesis_paddock"],
-    "genesis_visitor_center": ["genesis_lab", "genesis_paddock"],
-    "genesis_aviary_dome": ["genesis_paddock", "genesis_lab"],
-    "genesis_aquatic_lagoon": ["genesis_paddock", "ocean_tech"],
-    "genesis_monorail_quarantine": ["genesis_paddock", "rail_tech"],
-    "genesis_predator_isles": ["genesis_paddock", "genesis_lab"],
-    # Espaço (8)
-    "terrestrial_launch_center": ["space_tech", "aero_tech"],
-    "lunar_mining_colony": ["space_tech", "mining_tech"],
-    "venus_atmospheric_lab": ["space_tech", "oil_refinery"],
-    "mercury_solar_observatory": ["space_tech", "datacenter_tech"],
-    "glacio_cryo_outpost": ["space_tech", "research_mixed"],
-    "outer_planets_sanctuary": ["space_tech", "magic_sanctum"],
-    "orbital_derelict": ["space_tech", "datacenter_tech"],
-    "mars_biosphere": ["space_tech", "farm_culinary"],
-}
-
-# Fixed safe default properties for blocks that need explicit neutral/unformed/empty values
-SAFE_PROP_OVERRIDES: dict[str, dict[str, str]] = {
-    "ae2:crafting_unit": {"formed": "false"},
-    "ae2:crafting_monitor": {"formed": "false"},
-    "ars_nouveau:source_jar": {"fill": "0"},
-    "farm_and_charm:feeding_trough": {"type": "none", "size": "0"},
-    "bakery:cake_display": {"type": "none"},
-    "brewery:bar_counter": {"type": "none"},
-    "bigreactors:basic_reactorfuelrod": {"axis": "y"},
-    "create:track_signal": {"powered": "false", "type": "entry_signal"},
-    "create:track_observer": {"powered": "false"},
-    "create_submarine:pump_controller": {"seized": "false"},
-    "create_submarine:submarine_propeller": {"reversed": "false"},
-    "computercraft:computer_normal": {"state": "off"},
-    "computercraft:computer_advanced": {"state": "off"},
-    "createdieselgenerators:oil_barrel": {"color": "none"},
-    "createdieselgenerators:diesel_engine": {"powered": "false"},
-}
-
-
-def _safe_props(block_id: str, facing: str, states: dict) -> dict[str, str]:
-    known = states.get(block_id, {})
-    props: dict[str, str] = {}
-    for k, v in SAFE_PROP_OVERRIDES.get(block_id, {}).items():
-        if k in known and v in known[k]:
-            props[k] = v
-    if "facing" in known:
-        if facing in known["facing"]:
-            props["facing"] = facing
-        elif "north" in known["facing"]:
-            props["facing"] = "north"
-        else:
-            props["facing"] = known["facing"][0]
-    if "axis" in known and "axis" not in props:
-        props["axis"] = "y" if "y" in known["axis"] else known["axis"][0]
-    if "active" in known and "false" in known["active"]:
-        props["active"] = "false"
-    if "lit" in known and "false" in known["lit"]:
-        props["lit"] = "false"
-    if "waterlogged" in known and "false" in known["waterlogged"]:
-        props["waterlogged"] = "false"
-    if "type" in known and "type" not in props and "none" in known["type"]:
-        props["type"] = "none"
-    if "part" in known and "part" not in props:
-        # Never place a half of a multi-part block via generic helper
-        return {}
-    if "half" in known and "half" not in props:
-        return {}
-    if "bottom" in known and "bottom" not in props:
-        return {}
-    return props
-
-
-def _is_multi_part(block_id: str, states: dict) -> bool:
-    known = states.get(block_id, {})
-    return any(k in known for k in ("part", "half", "bottom"))
-
-
-def _is_solid_floor(block_id: str) -> bool:
-    if block_id in ("minecraft:air", "minecraft:cave_air", "minecraft:water", "minecraft:lava", "minecraft:structure_void", "minecraft:jigsaw"):
-        return False
-    bad_suffixes = ("_carpet", "_slab", "_stairs", "_fence", "_wall", "_door", "_trapdoor", "_pane", "_bars", "ladder", "rail", "chest", "bed", "button", "lever", "pressure_plate", "torch", "lantern", "sign", "glass", "leaves", "crop", "farmland", "wheat", "carrot", "potato", "beetroot", "azalea", "fern", "flower", "grass", "moss_carpet")
-    return not block_id.endswith(bad_suffixes) and "air" not in block_id and "water" not in block_id
-
-
-def _is_door_or_ladder(block_id: str) -> bool:
-    return any(k in block_id for k in ("door", "ladder", "stair", "jigsaw", "chest", "trapdoor"))
 
 
 def _upgrade_genesis_fences(canvas, sid: str, states: dict) -> list[str]:
@@ -550,130 +393,96 @@ def _upgrade_genesis_fences(canvas, sid: str, states: dict) -> list[str]:
     return [wire_id] if count else []
 
 
-def _upgrade_contextual_proxies(canvas, sid: str, states: dict) -> list[str]:
-    """Replace selected scenic vanilla stand-ins with authentic recoverable mod blocks."""
-    placed: list[str] = []
-    # Data center / server rooms: replace a subset of black_concrete racks with real AE2/RS2/CC blocks
-    if sid in ("abandoned_data_center", "field_lab", "industrial_bunker", "mercury_solar_observatory"):
-        rack_pool = ["ae2:drive", "refinedstorage:disk_drive", "computercraft:computer_normal", "computercraft:monitor_normal", "ae2:crafting_unit"]
-        rack_pool = [b for b in rack_pool if b in states]
-        hits = 0
-        for (x, y, z) in sorted(canvas.blocks.keys()):
-            bname, _, bnbt = canvas.blocks[(x, y, z)]
-            if bname != "minecraft:black_concrete" or bnbt:
-                continue
-            # Must have at least one horizontal air neighbor so front face is visible & accessible
-            adj = [(d, canvas.blocks.get((x + VEC[d][0], y, z + VEC[d][1]), ("minecraft:air", (), None))[0]) for d in H4]
-            open_dirs = [d for d, nb in adj if nb in ("minecraft:air", "minecraft:cave_air")]
-            if not open_dirs:
-                continue
-            # Keep chest lids untouched
-            if canvas.blocks.get((x, y - 1, z), ("", (), None))[0] == "minecraft:chest":
-                continue
-            if (x + y + z) % 3 == 0 and hits < 14:
-                bid = rack_pool[hits % len(rack_pool)]
-                props = _safe_props(bid, open_dirs[0], states)
-                if not block_states.check(bid, props, states):
-                    canvas.set(x, y, z, bid, props)
-                    placed.append(bid)
-                    hits += 1
-    return placed
+# Famílias opacas usadas nas bancadas. Não inferir solidez pela ausência de "air":
+# isso aceitaria máquinas, plantações, guarda-corpos e até a parede de uma estufa.
+SUPPORTS = {
+    "ad_astra:steel_block", "create:industrial_iron_block", "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_iron", "immersiveengineering:sheetmetal_steel",
+    "jurassicreborn:araucaria_planks", "jurassicreborn:gypsum_tiles", "jurassicreborn:refined_gypsum_panel",
+    "jurassicreborn:reinforced_stone", "jurassicreborn:reinforced_stone_tiles", "jurassicreborn:stripped_araucaria_log",
+    *("minecraft:" + name for name in """andesite bone_block bricks calcite chiseled_polished_blackstone
+        cobbled_deepslate dark_prismarine gold_block iron_block polished_andesite polished_blackstone
+        polished_deepslate polished_diorite prismarine purpur_block smooth_basalt smooth_quartz smooth_stone stone
+        tuff""".split()),
+}
+OPEN = {"minecraft:air", "minecraft:cave_air", "minecraft:water"}
+DEFAULTS = {
+    "computercraft:computer_normal": {"state": "off"},
+    "computercraft:monitor_normal": {"state": "none", "orientation": "north"},
+    "create:track_signal": {"powered": "false", "type": "entry_signal"},
+    "create_submarine:pump_controller": {"seized": "false"},
+    "create_submarine:submarine_propeller": {"reversed": "false"},
+    "aeronautics:andesite_propeller": {"reversed": "false"},
+    "ars_nouveau:source_jar": {"fill": "0"},
+    "ad_astra:oxygen_distributor": {"face": "floor"},
+    "farmersdelight:cooking_pot": {"support": "none"},
+    SONAR: {"face": "floor"},
+    BALLAST: {"bottom": "true", "top": "true"},
+}
+
+
+def solid(name):
+    return name in SUPPORTS or (name.startswith("minecraft:") and name.endswith(
+        ("_concrete", "_terracotta", "_bricks", "_planks", "_log", "_tiles")))
+
+
+def columns(loc):
+    for x, y, z, facing, parts in SCENES.get(loc, ()):
+        dx, dz = VEC[facing]
+        for offset, part in enumerate(parts):
+            stack = part if isinstance(part, tuple) else (part,)
+            if part in (CLEAN, PROCESS):
+                stack = (part, part)
+            yield (x + abs(dz) * offset, y, z + abs(dx) * offset), facing, stack
+
+
+def check_site(loc, pos, facing, get):
+    x, y, z = pos
+    dx, dz = VEC[facing]
+    if not all(solid(get(x - dx, y + h, z - dz)) for h in (0, 1)):
+        raise ValueError(f"{loc} {pos}: sem parede opaca de dois blocos")
+    for i in (0, 1, 2):
+        a, b = x + i * dx, z + i * dz
+        if not solid(get(a, y - 1, b)):
+            raise ValueError(f"{loc} {pos}: piso incompleto")
+        if i and any(get(a, y + h, b) not in OPEN for h in (0, 1)):
+            raise ValueError(f"{loc} {pos}: frente obstruída")
+    for a in range(x - 1, x + 2):
+        for b in range(z - 1, z + 2):
+            for h in range(y - 1, y + 2):
+                if any(t in get(a, h, b) for t in ("chest", "door", "jigsaw", "ladder", "stairs", "farmland", "_bed")):
+                    raise ValueError(f"{loc} {pos}: acesso ou plantação adjacente")
 
 
 def integrate_structure(sid: str, loc: str, canvas, states: dict | None = None) -> list[str]:
-    """Deterministically integrate real recoverable mod equipment into a built StructureCanvas.
-
-    Returns the sorted unique list of recoverable mod equipment block IDs actually present.
-    """
+    """Não procurar um substituto se a sala mudar. O autor precisa rever a bancada."""
     states = states if states is not None else block_states.load()
-    kit_names = STRUCTURE_KITS.get(sid, ["research_mixed"])
-    equipment_pool: list[str] = []
-    seen = set()
-    for kn in kit_names:
-        for bid in KITS.get(kn, []):
-            if bid not in seen and bid in states and not _is_multi_part(bid, states):
-                equipment_pool.append(bid)
-                seen.add(bid)
-
-    if not equipment_pool:
-        return []
-
-    rng = random.Random(int(hashlib.sha256(f"p16.{sid}.{loc}".encode()).hexdigest()[:8], 16))
-    # 1. Contextual upgrades (Genesis security fences, data racks)
     _upgrade_genesis_fences(canvas, sid, states)
-    _upgrade_contextual_proxies(canvas, sid, states)
 
-    # 2. Identify safe, reachable, sheltered wall-adjacent floor spots (never touching chests, doors, ladders, jigsaw)
-    protected_pos: set[tuple[int, int, int]] = set()
-    for (x, y, z), (bname, _, bnbt) in canvas.blocks.items():
-        if bname in ("minecraft:chest", "minecraft:jigsaw") or _is_door_or_ladder(bname) or (bnbt and "LootTable" in bnbt):
-            for dx in range(-1, 2):
-                for dy in range(-1, 3):
-                    for dz in range(-1, 2):
-                        protected_pos.add((x + dx, y + dy, z + dz))
+    def get(x, y, z):
+        return canvas.blocks.get((x, y, z), ("",))[0]
 
-    # Avoid putting equipment in the middle of open skies for launch pad rocket footprint!
-    is_space_pod = sid in ("orbital_derelict", "lunar_crashed_probe", "mars_colony_outpost", "lunar_mining_colony", "venus_atmospheric_lab", "mercury_solar_observatory", "glacio_cryo_outpost", "outer_planets_sanctuary", "mars_biosphere")
-    candidates: list[tuple[int, int, int, str]] = []
-    blocks = canvas.blocks
-    sx, sy, sz = canvas.sx, canvas.sy, canvas.sz
-    for y in range(1, sy - 3):
-        for x in range(2, sx - 2):
-            for z in range(2, sz - 2):
-                pos = (x, y, z)
-                if pos in protected_pos:
-                    continue
-                cur = blocks.get(pos, ("minecraft:air", (), None))[0]
-                if cur not in ("minecraft:air", "minecraft:cave_air"):
-                    continue
-                below = blocks.get((x, y - 1, z), ("minecraft:air", (), None))[0]
-                if not _is_solid_floor(below):
-                    continue
-                above = blocks.get((x, y + 1, z), ("minecraft:air", (), None))[0]
-                if above not in ("minecraft:air", "minecraft:cave_air"):
-                    continue
-                # Must have a roof overhead within 12 blocks so equipment lives inside rooms/bays/canopies
-                has_roof = any(
-                    blocks.get((x, ry, z), ("minecraft:air", (), None))[0] not in ("minecraft:air", "minecraft:cave_air", "minecraft:structure_void")
-                    for ry in range(y + 2, min(sy, y + 13))
-                )
-                if not has_roof and not is_space_pod:
-                    continue
-                # Prefer spots backed against a solid wall with an open opposite side
-                back_dirs = []
-                for d in H4:
-                    vx, vz = VEC[d]
-                    back_b = blocks.get((x + vx, y, z + vz), ("minecraft:air", (), None))[0]
-                    front_b = blocks.get((x - vx, y, z - vz), ("minecraft:air", (), None))[0]
-                    if _is_solid_floor(back_b) and front_b in ("minecraft:air", "minecraft:cave_air"):
-                        back_dirs.append(OPP[d])
-                if not back_dirs:
-                    continue
-                candidates.append((x, y, z, back_dirs[0]))
+    for pos, facing, stack in columns(loc):
+        x, y, z = pos
+        check_site(loc, pos, facing, get)
+        if any(get(x, y + h, z) not in OPEN or canvas.blocks[x, y + h, z][2] for h in (0, 1)):
+            raise ValueError(f"{loc} {pos}: bancada ocupada")
+        for h, bid in enumerate(stack):
+            known = {**states[bid], **block_states.SERVER_PROPS.get(bid, {})}
+            props = dict(DEFAULTS.get(bid, {}))
+            if "facing" in known:
+                props["facing"] = facing
+            if bid in (CLEAN, PROCESS):
+                props["half"] = ("lower", "upper")[h]
+            if bid.startswith("hybrid_aquatic:") or "waterlogged" in known:
+                props["waterlogged"] = str(get(x, y + h, z) == "minecraft:water").lower()
+            for key in ("active", "lit", "powered"):
+                if key in known:
+                    props[key] = "false"
+            errors = block_states.check(bid, props, states)
+            if errors:
+                raise ValueError(f"{loc} {pos}: {errors}")
+            canvas.set(x, y + h, z, bid, props)
 
-    # Deterministically spread equipment across distinct areas (minimum Manhattan distance >= 3)
-    rng.shuffle(candidates)
-    # Target budget scales with building size so small jigsaw lots stay uncluttered
-    area = sx * sz
-    max_items = min(len(equipment_pool), max(5, min(22, area // 90)))
-    chosen_spots: list[tuple[int, int, int, str]] = []
-    for cand in candidates:
-        cx, cy, cz, cf = cand
-        if all(abs(cx - ox) + abs(cz - oz) + abs(cy - oy) * 2 >= 3 for ox, oy, oz, _ in chosen_spots):
-            chosen_spots.append(cand)
-            if len(chosen_spots) >= max_items:
-                break
-
-    for idx, (x, y, z, facing) in enumerate(chosen_spots):
-        bid = equipment_pool[idx % len(equipment_pool)]
-        props = _safe_props(bid, facing, states)
-        if block_states.check(bid, props, states):
-            continue
-        canvas.set(x, y, z, bid, props)
-
-    # Return full sorted list of recoverable mod equipment actually present in canvas
-    present = sorted({
-        bname for (bname, _, _) in canvas.blocks.values()
-        if bname.split(":", 1)[0] in RECOVERABLE_NS
-    })
-    return present
+    return sorted({b for b, _, _ in canvas.blocks.values() if b.partition(":")[0] in RECOVERABLE_NS
+                   or b == "create:track_signal"})
