@@ -19,3 +19,7 @@ menu-pinturas --plano menu --extra pack/kubejs/client_scripts/03_ascension_pintu
 menu-pinturas --plano menu --extra pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js
 diag --nmt
 prova --plano prova --xmx 6144 --extra pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js
+diag --nmt
+final --jvm="-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30" --extra pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js
+final --jvm="-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30" --extra pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js
+prova2 --plano prova_mipmap --xmx 6144 --extra pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js

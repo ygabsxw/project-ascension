@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Memória do cliente (branch `claude/ram`)
+
+Medido com cliente e servidor local descartável (OpenGL por software, contêiner de 13,35 GiB). `MinHeapFreeRatio=10`/`MaxHeapFreeRatio=30` reduzem o processo no mundo em cerca de 2,3 GiB com limite de 9216 MB, e o script `03_ascension_pinturas.js` libera 221 MiB. Medidor em `tests/desempenho/ram/`, relatório em [docs/ram-resultado.md](../docs/ram-resultado.md). Falta testar em Windows, Mac e placa real.
+
 ## 31/12/2026 — Versão 0.9.1 e colisão da usina
 
 Na branch `integracao/atualizacao-0.9.1`, a Nexus Tower e os fósseis de planície e de penhasco passam a ceder lugar às 11 construções grandes, a usina entre elas, e o teste de geração conta os blocos do molde perdidos dentro das peças e sorteia em uma thread, conferido em ordem inversa (trazido de `01c3322`). O lock, os pacotes, as pastas `dist/` e o nome do servidor passam a `0.9.1`. Órbita e Lua receberam o espaçamento de `d212de4` sem os conjuntos do Ad Astra (travavam em "Saving worlds"); falta o Dev Mine fechar um mundo com o conjunto integrado. Falta a nuvem repetir a seed 20261230 nas usinas A em (5656, 3112) e (−1992, 4440), somar pelo menos 10 usinas nas duas seeds e compilar o `Medicao.java`. Nada testado em jogo.

@@ -15,3 +15,5 @@ menu-6144,6144,,,menu,1,166.4,,11139,6144,,,,11453,6144,12023,2934,11476,6144,0,
 menu-5120,5120,,,menu,1,153.9,,10040,5120,,,,10339,5120,10966,2925,10358,5120,0,,0,10774,5120,59,,260,8825,186,,,,,,,0
 diag,9216,,,jogo,0,,,,,,,,,,2,,,,,,,,,,0,16,57,7,,,,,,,0
 menu-base-script-falhou,9216,,pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js,menu,1,168.5,,12342,7344,,,,13574,8456,14206,2956,13627,8456,0,,246,13689,8456,59,,273,8153,121,,,,,,,0
+menu-pinturas,9216,,pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js,menu,1,163.6,,12156,7376,,,,13995,8976,14473,2958,14007,8976,0,,864,14037,8976,67,,463,8552,120,,,,,,,0
+menu-pinturas,9216,,pack/kubejs/client_scripts/03_ascension_pinturas.js=kubejs/client_scripts/03_ascension_pinturas.js,menu,1,144.8,,12061,7304,,,,13888,9136,14411,2957,13933,9136,0,,787,14401,9136,60,,303,7565,124,,,,,,,0

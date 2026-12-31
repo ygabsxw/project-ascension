@@ -1,5 +1,13 @@
 # Histórico do Project Ascension
 
+## Sem versão · 31/12/2026 · Memória do cliente
+
+Só no cliente, na branch `claude/ram`. Detalhes em [docs/ram-resultado.md](docs/ram-resultado.md). **Não testado em Windows, Mac nem com placa de vídeo real.**
+
+- **Script novo** `03_ascension_pinturas.js`: libera a cópia em RAM das pinturas (221 MiB).
+- **Ajustes por máquina:** o LEIA-ME passa a recomendar `-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30`, para o Java devolver a memória que sobra.
+- **Servidor:** nada muda.
+
 ## 0.9.1 · 31/12/2026 · Atualização integrada
 
 Junta mobília e usina no relevo, máquinas, loot e barris, desempenho e shaders, e o JourneyMap. **Sem teste em jogo.** Passos e volta atrás em [docs/atualizacao-0.9.1.md](docs/atualizacao-0.9.1.md). Os itens abaixo, de 0.9.0, descrevem cada parte.

@@ -33,6 +33,7 @@ PLANOS = {
             "marca:jogando_fim,dorme:90,proc:parado,memoria,sair",
     # Só para conferir a imagem: pinturas e blocos animados antes e depois de recarregar e trocar o mipmap.
     "prova": "conectar,mundo,dorme:30,foto,dorme:5,recarga,dorme:30,foto,dorme:5,mipmap:2,dorme:150,foto,dorme:10,sair",
+    "prova_mipmap": "conectar,mundo,dorme:30,mipmap:2,dorme:420,foto,dorme:10,sair",
     "menu": "dorme:30,proc:menu,recarga,dorme:30,proc:recarga,dorme:90,proc:parado,memoria,sair",
 }
 FASES = ("carga", "entrada", "jogando")
@@ -283,6 +284,8 @@ def principal():
     plano = PLANOS[a.plano]
     if a.lwjgl:
         plano = plano.replace("proc:menu,", "proc:menu,alocacoes,").replace("proc:mundo,", "proc:mundo,alocacoes,")
+    if a.nmt:
+        plano = plano.replace("proc:menu,", "proc:menu,dorme:10,proc:antes,fecha_pinturas,dorme:5,proc:depois,")
     jvm = [f"-Xmx{a.xmx}m", "-Xms256m", *a.jvm.split(),
            f"-Xlog:gc*,safepoint:file={saida / 'gc.log'}:uptime,tags:filecount=0",
            f"-Dsonda.plano={plano}", "-Dneoforge.readTimeout=600"]
@@ -323,7 +326,7 @@ def principal():
                 comandos = [f"gamemode spectator {NOME_JOGADOR}", f"tp {NOME_JOGADOR} 0 120 0 -90 20",
                             "gamerule doDaylightCycle false", "gamerule doWeatherCycle false",
                             "time set 6000", "weather clear"]
-                if a.plano == "prova":
+                if a.plano.startswith("prova"):
                     comandos += (AQUI / "prova.txt").read_text().splitlines()
                 for c in comandos:
                     servidor.diz(c)
@@ -391,7 +394,7 @@ def principal():
         linha.update(pausas(saida / "gc.log", janelas, (t("gc_sonda_inicio") or -9, t("gc_sonda_fim") or -9)))
     (saida / "marcas.json").write_text(json.dumps(marcas))
 
-    if a.plano == "prova":
+    if a.plano.startswith("prova"):
         shutil.copytree(pasta / "screenshots", saida / "fotos", dirs_exist_ok=True)
     elif a.aquecer:
         if linha["ok"]:

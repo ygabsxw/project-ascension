@@ -28,7 +28,9 @@ Shader (tecla K, desligado)     Reimagined   MakeUp
 
 MEMÓRIA E JAVA (no launcher, igual nos dois sistemas)
 Memória máxima    8704 MB em máquina de 16 GB; 10240 MB com 32 GB
-Argumentos        -XX:+UseStringDeduplication -XX:ReservedCodeCacheSize=400M
+Argumentos        -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30 -XX:+UseStringDeduplication -XX:ReservedCodeCacheSize=400M
+                  As duas primeiras fazem o Java devolver ao sistema a memória que sobra.
+                  Valem com memória mínima pequena (256 a 2048 MB), não igual à máxima.
 Java              21 de 64 bits. No Mac, a versão ARM64 (aarch64), nunca a Intel
 
 Travou ou esquentou? Baixe primeiro a distância de renderização, depois as partículas.

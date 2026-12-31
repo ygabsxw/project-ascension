@@ -105,6 +105,7 @@ public final class Sonda {
         else if (passo.startsWith("comando:")) comando(mc, passo.substring(8));
         else switch (passo) {
             case "memoria" -> memoria();
+            case "fecha_pinturas" -> fechaPinturas(mc);
             case "alocacoes" -> Alocacoes.grava(mc.gameDirectory.toPath().resolve("sonda-lwjgl.txt"));
             case "recarga" -> {
                 ocupado = true;
@@ -181,6 +182,20 @@ public final class Sonda {
         for (KeyMapping k : mc.options.keyMappings) {
             if (!k.isUnbound()) LOG.info("[SONDA] tecla {} {} {}", k.saveString(), k.getName(), k.getKeyModifier());
         }
+    }
+
+    /** Faz o que o script das pinturas faz, para medir o processo antes e depois na mesma rodada. */
+    private static void fechaPinturas(Minecraft mc) {
+        var atlas = (net.minecraft.client.renderer.texture.TextureAtlas) mc.getTextureManager()
+            .getTexture(net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/atlas/paintings.png"));
+        long pixels = 0;
+        for (var sprite : atlas.getTextures().values()) {
+            var conteudo = sprite.contents();
+            if (conteudo.name().getPath().equals("missingno")) continue;
+            pixels += (long) conteudo.width() * conteudo.height();
+            conteudo.close();
+        }
+        marca("pinturas_fechadas_mib", pixels * 4 / 1048576.0);
     }
 
     /** O mesmo que mudar "Níveis de mipmap" no menu de vídeo. */

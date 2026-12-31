@@ -19,9 +19,14 @@ O pacote cliente leva a pasta `ajustes/` na raiz da instância, com um `LEIA-ME.
 | Memória máxima | 8.704 MiB | 8.704 MiB (16 GB) ou 10.240 MiB (32 GB) | 8.704 MiB |
 
 - **Estimativa, não medição:** os valores de vídeo saem do tamanho das texturas e do que cada opção desenha. Ninguém mediu FPS com eles.
+- **Devolver memória:** `-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30`. Sem eles o G1 reservou os 9.216 MiB inteiros no mundo para ~4,6 GiB vivos. Com eles reservou 6.100 a 7.400 MiB, e o processo caiu cerca de 2,3 GiB (duas rodadas de cada, na máquina de teste). Custo medido: mais coletas no carregamento e 1 a 3 s a mais de pausa somada. A memória mínima precisa ficar pequena: se for igual à máxima, não há o que devolver. Números em [ram-resultado.md](../docs/ram-resultado.md).
 - **Argumentos do Java:** `-XX:+UseStringDeduplication -XX:ReservedCodeCacheSize=400M`. Com 400 MB, as coletas forçadas pelo cache de código caíram de 3 para 0 em uma rodada de cada. O tempo total não mudou de forma visível.
 - **Memória:** o mundo local usou ~5,5 GB de heap vivo. Abaixo de 7 GB, as pausas crescem. Acima do necessário, o processo cresce junto e, no Mac, disputa memória com o vídeo.
 - **Mac:** com mipmap 2, o atlas de blocos usa menos memória. Todos os ajustes cabem no OpenGL 4.1.
+
+## Cópia das pinturas na RAM
+
+`kubejs/client_scripts/03_ascension_pinturas.js` fecha, depois do envio para a placa, os pixels das 394 pinturas paradas. São 221 MiB a menos (182 MiB vistos no processo, numa medida dentro da mesma rodada). Recarga de recursos e troca de mipmap releem do disco e fecham de novo. Se falhar, o log do KubeJS mostra `Atalho ignorado (pinturas)` e o jogo segue como antes. Os atlas de blocos ficam como estão.
 
 ## Atalhos de desempenho no cliente
 
