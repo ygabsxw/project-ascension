@@ -1,6 +1,6 @@
 # Project Ascension 0.9.0 · Servidor dedicado
 
-Use o ZIP de servidor do perfil escolhido. Clientes `core` e `visual` usam os mesmos **338 mods** de servidor. Para `fallback`, todos devem trocar juntos (**337 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
+Use o ZIP de servidor do perfil escolhido. Clientes `core` e `visual` usam os mesmos **339 mods** de servidor. Para `fallback`, todos devem trocar juntos (**338 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
 
 O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor pode expulsar jogadores em naves Aeronautics em movimento, jetpacks ou armaduras de voo com a mensagem "Flying is not enabled". Isso não concede voo a ninguém; só desliga a expulsão automática. Servidores já instalados precisam mudar essa linha à mão. A whitelist continua obrigatória.
 
@@ -16,6 +16,12 @@ O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor 
 O padrão é local, com autenticação online, lista de acesso obrigatória, quatro vagas, PvP desligado, visão 8 e simulação 5. Para rede privada, com o servidor parado, troque `server-ip=127.0.0.1` pelo endereço da interface privada da máquina e limite o acesso à rede dos convidados. Mantenha autenticação e lista de acesso. Não é necessário publicar o servidor.
 
 Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no mapa de FTB Chunks. Os limites base são 150 chunks protegidos e 12 mantidos ativos. Force apenas os essenciais. Experimente controle e desmontagem de um veículo dentro e fora da área protegida com um colega antes de confiar cargas valiosas. Verifique uma recompensa de era com os dois presentes, reconecte e confira o livro. O progresso também pode ser feito solo. Para testar em duas pessoas, siga o [roteiro de 10 passos](docs/teste-duas-equipes.md).
+
+### Packet Fixer: obrigatório para todos
+
+O servidor e **todos os jogadores** precisam do `packetfixer-3.3.1-1.20.5-1.21.X-merged.jar` em `mods/` e do mesmo `config/packetfixer.properties`. Os dois arquivos fazem parte dos pacotes `core`, `visual` e `fallback` a partir de 31/12/2026. Quem instalou antes precisa acrescentá-los e reiniciar o jogo ou o servidor.
+
+O mod aumenta o limite de tamanho dos pacotes de rede. Sem ele, um jogador pode cair ao entrar, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O mod reescreve o arquivo de configuração ao abrir e acrescenta comentários; os valores não mudam. A entrada no servidor com o mod **ainda aguarda confirmação** (veja o [PROGRESS](Project_Ascension_Documentacao/PROGRESS.md)).
 
 ### Voz por proximidade e ferramentas FTB Admin (Fase 10)
 

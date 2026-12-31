@@ -1,5 +1,10 @@
 # Histórico do Project Ascension
 
+## 0.9.0 · 31/12/2026 · Hotfix de conexão
+
+- Acrescenta o Packet Fixer `3.3.1` (Modrinth, MIT) nos dois lados de `core`, `visual` e `fallback`, com `config/packetfixer.properties`. O motivo foi a queda ao entrar no servidor com `CorruptedFrameException: length wider than 21-bit`. **A entrada no servidor com o mod ainda não foi confirmada.** O servidor e todos os jogadores precisam atualizar juntos.
+- Contagens (cliente/servidor/índice): `core` `370/339/372`, `visual` `373/339/375`, `fallback` `369/338/371`; lock `374 → 375`. Nenhum outro mod mudou de versão. O laboratório `cosmonautics` continua em `21/19/21`, sem o Packet Fixer.
+
 ## 0.9.0 · 30/12/2026 · Acesso e desempenho
 
 - Corrige o registro ausente do orbe de tecnomancia do Cataclysm Spellbooks, que fazia o JEI repetir centenas de erros na aba da bigorna arcana. O registro também segue no servidor para funcionar no multiplayer.

@@ -43,8 +43,10 @@ def check_profiles():
                 assert entry["downloads"] == [mod["url"]]
                 for side in pack.SIDES:
                     assert entry["env"][side] == ("required" if side in mod["sides"] else "unsupported")
+            assert "c7m1mi73" in {m["project_id"] for m in pack.files_for(selected, "client")}, "Packet Fixer fora do cliente"
             servers[profile] = json.loads(server.read("server-lock.json"))["mods"]
             assert servers[profile] == pack.files_for(selected, "server")
+            assert "c7m1mi73" in {m["project_id"] for m in servers[profile]}, "Packet Fixer fora do servidor"
             assert not any(n.startswith(("kubejs/client_scripts/", "schematics/")) for n in server.namelist())
             for config in ("config/modernfix-mixins.properties", "config/everycomp-client.toml",
                            "config/fancymenu/options.txt", "config/jei/client/default/jei-client.ini",
@@ -70,6 +72,7 @@ def check_profiles():
             for side, bundle, prefix in (("server", server, ""), ("client", client, "overrides/")):
                 for source, rel in pack.overrides(profile, side):
                     assert bundle.read(prefix + rel.as_posix()) == source.read_bytes()
+                assert b"varInt21=4" in bundle.read(prefix + "config/packetfixer.properties").splitlines()
                 assert (prefix + "config/ssrd-common.toml" in bundle.namelist()) == (profile != "fallback")
                 cfg = tomllib.loads(bundle.read(prefix + "config/everycomp-hazardous.toml").decode())
                 assert {"another_furniture", "chipped", "handcrafted", "rechiseled"} <= set(cfg["module"]["blacklist"])

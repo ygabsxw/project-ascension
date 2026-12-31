@@ -1,5 +1,23 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Hotfix de conexão com o Packet Fixer
+
+**Estado: mod no pacote; entrada no servidor pendente de confirmação.** O Cauê caiu duas vezes ao entrar no servidor hospedado, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O Viana enviou o hotfix com o Packet Fixer `3.3.1` para o cliente.
+
+- **Dedução, não confirmada:** o servidor parece já ter o mod, porque enviou um pacote maior que o limite normal do jogo. Falta conferir na pasta `mods` do servidor.
+- **Mod:** Modrinth `c7m1mi73` / `2C41Q8WX`, MIT, sem dependências. O JAR do Viana é idêntico ao oficial (SHA-512). Entrou nos dois lados de `core`, `visual` e `fallback`. Lock: 375 mods; `core` 370/339/372, `visual` 373/339/375, `fallback` 369/338/371. O laboratório `cosmonautics` ficou como estava.
+- **Configuração:** `pack/config/packetfixer.properties`, com o conteúdo do hotfix. `varInt21=4` aumenta o prefixo de tamanho de 3 para 4 bytes; os outros limites seguem o padrão do mod. O mod reescreve o arquivo ao abrir e acrescenta comentários.
+- **Visto no Windows:** o cliente `core` com o hotfix chegou a carregar o Packet Fixer 3.3.1. Isso não prova a conexão.
+
+**Falta:** confirmar a entrada no servidor, primeiro do Cauê e depois de outro jogador; conferir o mod no servidor; gerar e entregar os ZIPs novos. Os pacotes de `1b142c3` não têm o Packet Fixer.
+
+## 31/12/2026 — Pacotes de `1b142c3` e importação no CurseForge (Windows)
+
+- O ZIP foi importado pelo aplicativo do CurseForge: 369 JARs, NeoForge 21.1.269 e arquivos do pack iguais ao commit. A conferência foi feita antes de abrir o jogo.
+- **Ad Astranautics (projeto `1837667` do lock) está na categoria Bedrock do CurseForge.** O aplicativo recusa instalar por ID (`Installation of child project is not supported`) e desfaz o perfil inteiro. No ZIP do CurseForge, esse JAR precisa ir dentro de `overrides/mods`. O autor abriu o projeto `1874246` na categoria certa; em 31/12 a lista de arquivos dele aparecia vazia.
+- O aplicativo lê `recommendedRam` do `manifest.json`: a memória já vem em 9216 MB.
+- No pacote para host, só o `server-ip` do `server.properties` muda em relação ao commit: fica vazio.
+
 ## 30/12/2026 — Core real no Mac e correção do JEI
 
 O perfil instalado com nome Core tinha os três opcionais do Visual. O teste isolado manteve os 369 JARs do Core (mais a sonda), o Java 21 ARM64, o heap de 8.704 MiB, as distâncias 6/5 e o mundo descartável do Farol e Doca. Desativou Distant Horizons, Iris e Iris Flywheel Compat, manteve as variantes do Every Compat e os itens na própria aba, sem copiá-los às abas dos mods de origem.

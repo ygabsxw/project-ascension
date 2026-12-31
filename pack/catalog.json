@@ -4642,6 +4642,18 @@
       "priority": "P2",
       "status": "resolved",
       "reason": "Fase 17: integrado apenas ao perfil visual (1.21.1+2.4.0-release, client-only) para compatibilidade Flywheel/Create com Iris Shaders."
+    },
+    {
+      "name": "Packet Fixer",
+      "slug": "packet-fixer",
+      "provider": "modrinth",
+      "project_id": "c7m1mi73",
+      "mod_id": "packetfixer",
+      "license": "MIT",
+      "priority": "P0",
+      "status": "resolved",
+      "reason": "Hotfix de conexão 31/12/2026: aumenta o limite do prefixo de tamanho dos pacotes de rede (erro 'length wider than 21-bit' na fase de configuração). Nos dois lados, em core, visual e fallback.",
+      "source": "https://modrinth.com/mod/packet-fixer"
     }
   ]
 }
