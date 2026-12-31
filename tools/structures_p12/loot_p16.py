@@ -351,6 +351,8 @@ def enhance_loot_tables(loot_tables: dict[str, dict]) -> dict[str, int]:
 
     stats = {"tables": 0, "common": 0, "tech": 0, "vault": 0}
     for key, table in loot_tables.items():
+        if key == "p12_suburb_despensa":  # Muitos lotes por bairro. Só mantimentos comuns.
+            continue
         if not isinstance(table, dict) or table.get("type") != "minecraft:chest":
             continue
         fam, tier = _classify_table(key)

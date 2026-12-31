@@ -155,6 +155,21 @@ def dimensoes(biomas):
 
 def plano(nominal, tabela):
     """Ordem de preferência, distâncias e espaçamento final. nominal: {slug: (spec, set, biomas)}."""
+    # No piloto, o novo raio afeta a exclusão de todos, mas não deve ressortear
+    # as outras estruturas. Reproduzir as grades de 6d82e8d com o bairro antigo.
+    bairro = 'residential_suburb'
+    grades = {}
+    if bairro in nominal and tabela['alcance'][bairro][0] > 27:
+        spec, conjunto, biomas = nominal[bairro]
+        antiga = dict(conjunto['placement'], spacing=66, separation=28,
+                      exclusion_zone=dict(other_set='minecraft:villages', chunk_count=5))
+        base = {**nominal, bairro: (spec, dict(conjunto, placement=antiga), biomas)}
+        grades = _plano(base, dict(tabela, alcance={**tabela['alcance'], bairro: [27, [0]]}), {})
+        grades.pop(bairro)
+    return _plano(nominal, tabela, grades)
+
+
+def _plano(nominal, tabela, grades):
     alcance, dims = tabela['alcance'], {k: dimensoes(v[2]) for k, v in nominal.items()}
     ordem = sorted(nominal, key=lambda k: (-alcance[k][0], k))
     out = {}
@@ -178,7 +193,11 @@ def plano(nominal, tabela):
         fator = math.exp(-perda / 2)
         minimo = (2 * alcance[k][0] + FOLGA) // 16 + 1
         s = max(minimo + 2, round(p['spacing'] * fator))
-        out[k] = dict(spacing=s, separation=min(s - 1, max(minimo, round(p['separation'] * fator))), cede=cede, perda=round(perda, 3))
+        separacao = min(s - 1, max(minimo, round(p['separation'] * fator)))
+        if k in grades:
+            s, separacao = grades[k]['spacing'], grades[k]['separation']
+            assert minimo <= separacao < s
+        out[k] = dict(spacing=s, separation=separacao, cede=cede, perda=round(perda, 3))
     return out
 
 

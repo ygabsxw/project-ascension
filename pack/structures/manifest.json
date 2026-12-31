@@ -1301,11 +1301,11 @@
       "title": "Bairro Residencial Abandonado",
       "phase": 12,
       "size": [
-        54,
-        28,
-        44
+        121,
+        6,
+        11
       ],
-      "blocks_non_air": 46818,
+      "blocks_non_air": 64247,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1320,52 +1320,256 @@
         "bloomingnature:cold_grassland"
       ],
       "heightmap": "WORLD_SURFACE_WG",
-      "jigsaw_depth": 1,
-      "spacing": 66,
-      "separation": 28,
+      "jigsaw_depth": 3,
+      "spacing": 62,
+      "separation": 26,
       "loot_table": "ascension:chests/p12_city_residential",
       "additional_loot_tables": [
         "ascension:chests/p12_suburb_attic",
         "ascension:chests/p12_suburb_vault",
-        "ascension:chests/p12_city_hospital"
+        "ascension:chests/p12_suburb_despensa"
       ],
-      "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_avenida_a.nbt",
       "templates": [
         {
-          "location": "ascension:residential_suburb_a",
+          "location": "ascension:residential_suburb_avenida_a",
           "pool": "ascension:residential_suburb",
           "weight": 3,
           "size": [
-            54,
-            28,
-            44
+            121,
+            6,
+            11
           ],
-          "blocks_non_air": 18812,
+          "blocks_non_air": 1304,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_avenida_a.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_avenida_b",
+          "pool": "ascension:residential_suburb",
+          "weight": 2,
+          "size": [
+            121,
+            6,
+            11
+          ],
+          "blocks_non_air": 1304,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_avenida_b.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_avenida_c",
+          "pool": "ascension:residential_suburb",
+          "weight": 2,
+          "size": [
+            121,
+            6,
+            11
+          ],
+          "blocks_non_air": 1304,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_avenida_c.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_a",
+          "pool": "ascension:residential_suburb/centro_a",
+          "weight": 1,
+          "size": [
+            54,
+            37,
+            32
+          ],
+          "blocks_non_air": 12311,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_a.nbt"
         },
         {
           "location": "ascension:residential_suburb_b",
-          "pool": "ascension:residential_suburb",
-          "weight": 2,
+          "pool": "ascension:residential_suburb/centro_b",
+          "weight": 1,
           "size": [
             36,
-            30,
-            48
+            39,
+            26
           ],
-          "blocks_non_air": 14224,
+          "blocks_non_air": 7606,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_b.nbt"
         },
         {
           "location": "ascension:residential_suburb_c",
-          "pool": "ascension:residential_suburb",
-          "weight": 2,
+          "pool": "ascension:residential_suburb/centro_c",
+          "weight": 1,
           "size": [
             44,
-            22,
+            31,
             44
           ],
-          "blocks_non_air": 13782,
+          "blocks_non_air": 10854,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_c.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_alameda",
+          "pool": "ascension:residential_suburb/alameda",
+          "weight": 1,
+          "size": [
+            9,
+            6,
+            55
+          ],
+          "blocks_non_air": 486,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_alameda.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_longa",
+          "pool": "ascension:residential_suburb/travessa",
+          "weight": 1,
+          "size": [
+            9,
+            6,
+            55
+          ],
+          "blocks_non_air": 486,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_longa.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_curta",
+          "pool": "ascension:residential_suburb/travessa",
+          "weight": 1,
+          "size": [
+            9,
+            6,
+            39
+          ],
+          "blocks_non_air": 343,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_curta.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_res_town_a",
+          "pool": "ascension:residential_suburb/sobrados",
+          "weight": 1,
+          "size": [
+            17,
+            32,
+            19
+          ],
+          "blocks_non_air": 3621,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_town_a.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_res_town_b",
+          "pool": "ascension:residential_suburb/sobrados",
+          "weight": 1,
+          "size": [
+            17,
+            34,
+            19
+          ],
+          "blocks_non_air": 3996,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_town_b.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_res_house_a",
+          "pool": "ascension:residential_suburb/casas",
+          "weight": 1,
+          "size": [
+            17,
+            30,
+            19
+          ],
+          "blocks_non_air": 3165,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_house_a.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_res_house_b",
+          "pool": "ascension:residential_suburb/casas",
+          "weight": 1,
+          "size": [
+            17,
+            30,
+            19
+          ],
+          "blocks_non_air": 2935,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_house_b.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_mercearia",
+          "pool": "ascension:residential_suburb/loja",
+          "weight": 1,
+          "size": [
+            17,
+            27,
+            19
+          ],
+          "blocks_non_air": 2301,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_mercearia.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_vagas",
+          "pool": "ascension:residential_suburb/vagas",
+          "weight": 1,
+          "size": [
+            17,
+            27,
+            19
+          ],
+          "blocks_non_air": 1722,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_vagas.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_lago",
+          "pool": "ascension:residential_suburb/lago",
+          "weight": 1,
+          "size": [
+            17,
+            27,
+            19
+          ],
+          "blocks_non_air": 1855,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_lago.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_posto",
+          "pool": "ascension:residential_suburb/posto",
+          "weight": 1,
+          "size": [
+            36,
+            39,
+            12
+          ],
+          "blocks_non_air": 2774,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_posto.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_res_playground",
+          "pool": "ascension:residential_suburb/parque",
+          "weight": 1,
+          "size": [
+            17,
+            24,
+            19
+          ],
+          "blocks_non_air": 2597,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_playground.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_lot_vacant",
+          "pool": "ascension:residential_suburb/baldio",
+          "weight": 1,
+          "size": [
+            17,
+            22,
+            9
+          ],
+          "blocks_non_air": 1333,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_lot_vacant.nbt"
+        },
+        {
+          "location": "ascension:residential_suburb_praca",
+          "pool": "ascension:residential_suburb/verde",
+          "weight": 1,
+          "size": [
+            17,
+            27,
+            19
+          ],
+          "blocks_non_air": 1950,
+          "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_praca.nbt"
         }
       ],
       "recoverable_equipment": [
@@ -1373,7 +1577,9 @@
         "farmersdelight:cutting_board",
         "farmersdelight:oak_cabinet",
         "farmersdelight:stove",
-        "immersiveengineering:clinker_brick"
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:wooden_barrel"
       ],
       "license": "CC0-1.0"
     },

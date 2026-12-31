@@ -49,7 +49,9 @@ def load_template(location: str) -> dict:
                 continue
             blocks.append((x, y, z, name, props))
         _cache[location] = dict(size=tuple(nbt["size"]), blocks=blocks, jigsaws=jigsaws, centro=centro,
-                                loot={b["nbt"]["LootTable"] for b in nbt["blocks"] if "LootTable" in b.get("nbt", {})})
+                                loot={b["nbt"]["LootTable"] for b in nbt["blocks"] if "LootTable" in b.get("nbt", {})},
+                                containers={tuple(b["pos"]) for b in nbt["blocks"] if "LootTable" in b.get("nbt", {})},
+                                tagged=sum("nbt" in b for b in nbt["blocks"]))
     return _cache[location]
 
 

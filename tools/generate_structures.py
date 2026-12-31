@@ -3338,7 +3338,8 @@ def generate_phase12(manifest):
 
         emit(sid, spec["elements"])
         write_json(DATA / "worldgen" / "template_pool" / f"{sid}.json",
-                   _pool_json(sid, "minecraft:empty", [(l, w) for l, w, _ in spec["elements"]]))
+                   _pool_json(sid, "minecraft:empty", [(l, w) for l, w, _ in spec["elements"]],
+                              spec.get("start_projection", "rigid")))
         for pool_name, pool in spec.get("extra_pools", {}).items():
             emit(pool_name, pool["elements"])
             write_json(DATA / "worldgen" / "template_pool" / f"{pool_name}.json",

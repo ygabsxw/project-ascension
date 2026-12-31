@@ -3459,8 +3459,7 @@ URBANO_SPECS: list[dict] = [
         "separation": 28,
         "salt": 120102,
         "loot_table": "ascension:chests/p12_city_residential",
-        "additional_loot_tables": ["ascension:chests/p12_suburb_attic", "ascension:chests/p12_suburb_vault",
-                                   "ascension:chests/p12_city_hospital"],
+        "additional_loot_tables": ["ascension:chests/p12_suburb_attic", "ascension:chests/p12_suburb_vault"],
         "elements": [
             ("residential_suburb_a", 3, build_residential_suburb_a),
             ("residential_suburb_b", 2, build_residential_suburb_b),
@@ -3588,3 +3587,13 @@ EXTRA_LOOT.update({
         ("minecraft:gold_ingot",5,1,3),("minecraft:detector_rail",4,1,3)]),
         _bonus([("minecraft:name_tag",3),("minecraft:diamond",1),("minecraft:compass",3)])]}
 })
+
+
+# Os três cenários continuam no centro. Só os anexos usam a despensa simples.
+from . import suburbio
+
+suburbio.configurar(next(s for s in URBANO_SPECS if s["id"] == suburbio.ID))
+EXTRA_LOOT[suburbio.FRACO] = {"type": "minecraft:chest", "pools": [_lp(1, 2, [
+    ("minecraft:apple", 8, 1, 2), ("minecraft:bread", 6, 1, 1),
+    ("minecraft:paper", 5, 1, 2), ("minecraft:stick", 4, 1, 3),
+    ("minecraft:string", 2, 1, 1)])]}

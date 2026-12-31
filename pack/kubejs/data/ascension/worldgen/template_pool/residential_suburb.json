@@ -6,8 +6,8 @@
       "weight": 3,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:residential_suburb_a",
-        "projection": "rigid",
+        "location": "ascension:residential_suburb_avenida_a",
+        "projection": "terrain_matching",
         "processors": "minecraft:empty"
       }
     },
@@ -15,8 +15,8 @@
       "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:residential_suburb_b",
-        "projection": "rigid",
+        "location": "ascension:residential_suburb_avenida_b",
+        "projection": "terrain_matching",
         "processors": "minecraft:empty"
       }
     },
@@ -24,8 +24,8 @@
       "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:residential_suburb_c",
-        "projection": "rigid",
+        "location": "ascension:residential_suburb_avenida_c",
+        "projection": "terrain_matching",
         "processors": "minecraft:empty"
       }
     }

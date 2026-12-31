@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Primeiro bairro em avaliação visual
+
+Em `dev3/cidade-suburbio`, sobre `6d82e8d`, só o subúrbio ganhou ruas e lotes. A avenida tem o pivô `ascension:centro`. As três histórias do prédio central mantêm pesos 3/2/2. Cada variante traz duas travessas, uma delas de comprimento sorteado, e 11 ou 13 lotes. As ruas seguem a altura de cada coluna. As casas entram pela cota de sua calçada, com arrimo independente e escadas laterais. O loot dos anexos é só de despensa. O restante das cidades aguarda aprovação.
+
+`python tests/geracao/teste_suburbio.py` passou em 24 montagens sintéticas, cobrindo as 20 peças disponíveis. Em cada relevo, acesso da avenida a 645 portas, 107 baús e 26 barris com tabela em oito bairros. Sem escrita fora das caixas. As auditorias de cenários e de estruturas do subúrbio e a regressão de exclusões passaram. Custos, frequência estimada, limites e próximos testes em `docs/plano-cidades.md`. Pendentes a avaliação das duas prévias e a medição em jogo. O vão da galeria do field_lab em Y=4 fica para a divisão daquele prédio.
+
 ## 31/12/2026 — Mobília do laboratório de campo
 
 No `field_lab`, 79 células de ar receberam mobília na galeria e no mezanino, no refeitório e nas câmaras de teste. Todas as bases dos móveis caem nos setores vazios da lista C1. Ficam livres dois trechos da entrada norte e a passarela. Nenhum baú novo. Porta, escadas, estufas, jigsaw, recipientes e tabelas originais preservados.
