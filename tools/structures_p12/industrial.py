@@ -1083,8 +1083,8 @@ def _fuel_building(c, x1, z1, x2, z2, g, rng, loot_table=None):
     _lights_grid(c, ix1, iz1, ix2, iz2, b.top - 1, HALL_LIGHT, 4, rng, HALL_LIGHT_OFF, 0.5)
     for z in (pz1 + 1, pz2 - 1):
         _decal(c, ix1, deck + 2, z, "east", "radioactive")
-    put(c, ix1, deck + 1, iz1, S("alexscaves:metal_barrel", facing="up", open=False))
-    put(c, ix1 + 1, deck + 1, iz1, S("alexscaves:rusty_barrel", facing="up", open=False))
+    put(c, ix1, deck + 1, iz1, S("minecraft:barrel", facing="up", open=False))
+    put(c, ix1 + 1, deck + 1, iz1, S("minecraft:barrel", facing="up", open=False))
     if loot_table:
         loot(c, ix1, deck + 1, iz2, loot_table, facing="east")
     b.flat_roof(details=True)
@@ -1539,7 +1539,7 @@ def build_nuclear_plant_a() -> StructureCanvas:
     for x in range(64, 68):
         for z in range(73, 79):
             if (x + z) % 3:
-                put(c, x, g + 1, z, S(rng.choice(["alexscaves:metal_barrel", "alexscaves:rusty_barrel"]), facing="up", open=False))
+                put(c, x, g + 1, z, S(rng.choice(["minecraft:barrel"] * 2), facing="up", open=False))
     loot(c, 64, g + 1, 72, "p12_nuclear_hazmat", barrel=True)
     for x, z in ((38, 70), (68, 70), (38, 81), (68, 81)):
         _floodmast(c, x, z, g, 6, "south" if z < 75 else "north")
@@ -1764,7 +1764,7 @@ def build_nuclear_plant_b() -> StructureCanvas:
         _decon_tent(c, tx, 49, g, rng, "x", "yellow")
     loot(c, 88, g + 1, 52, "p12_nuclear_hazmat", barrel=True)
     for z in range(48, 55, 2):
-        put(c, 89, g + 1, z, S("alexscaves:rusty_barrel", facing="up", open=False))
+        put(c, 89, g + 1, z, S("minecraft:barrel", facing="up", open=False))
     for x, z in ((72, 47), (90, 47), (72, 55), (90, 55)):
         _floodmast(c, x, z, g, 6, "east" if x < 80 else "west")
     _barricade(c, [(x, 25) for x in range(66, 92)] + [(92, z) for z in range(25, 46)], g, rng)
@@ -3266,10 +3266,10 @@ def build_deep_mining_shaft_a() -> StructureCanvas:
     _decal(c, 16, L2 + 2, 34, "south", "no_entry")
     for x in range(11, 19):
         for z in (26, 27):
-            put(c, x, L2 + 1, z, S("alexscaves:metal_barrel", facing="up", open=False) if (x + z) % 3 else
+            put(c, x, L2 + 1, z, S("minecraft:barrel", facing="up", open=False) if (x + z) % 3 else
                 "minecraft:red_concrete")
         if x % 2:
-            put(c, x, L2 + 2, 26, S("alexscaves:rusty_barrel", facing="up", open=False))
+            put(c, x, L2 + 2, 26, S("minecraft:barrel", facing="up", open=False))
     loot(c, 18, L2 + 1, 30, "p12_mine_workshop", barrel=True)
     _chamber(c, 12, 40, 26, 50, L2, 5, rng)
     fill(c, 18, L2 + 1, 37, 20, L2 + 3, 39, AIR)
@@ -3499,7 +3499,7 @@ def build_deep_mining_shaft_b() -> StructureCanvas:
     truck(c, 22, F[3], 24, "east", "yellow", rng)
     _drill_rig(c, 28, F[3] + 1, 30, rng, "x")
     for x, z in ((18, 20), (19, 20), (31, 22)):
-        put(c, x, F[3] + 1, z, S("alexscaves:rusty_barrel", facing="up", open=False))
+        put(c, x, F[3] + 1, z, S("minecraft:barrel", facing="up", open=False))
     # ---------------- nível 1 (piso 18): emboque no fundo da cava, câmara do britador, estação
     L1, L2 = F[3], F[3] - 10
     _drift(c, 35, 28, 45, 30, L1, rng, h=3, sets="steel")
@@ -3509,7 +3509,7 @@ def build_deep_mining_shaft_b() -> StructureCanvas:
     _chamber(c, 46, 24, 60, 38, L1, 8, rng, step=6)
     _jaw_crusher(c, 50, L1, 27)
     for x in range(53, 60, 2):
-        put(c, x, L1 + 1, 37, S("alexscaves:metal_barrel", facing="up", open=False))
+        put(c, x, L1 + 1, 37, S("minecraft:barrel", facing="up", open=False))
     loot(c, 59, L1 + 1, 25, "p12_mine_workshop", facing="west")
     _console(c, 46, 34, 46, 36, L1 + 1, "east", rng)
     _ore_faces(c, 45, L1, 23, 61, L1 + 9, 39, rng, ["minecraft:copper_ore", "minecraft:copper_ore", "minecraft:coal_ore",
@@ -3732,7 +3732,7 @@ def _hydro_unit(c, x, z, g, rng, opened=False):
     for dx, dz in ((4, 0), (-4, 0), (0, 4), (0, -4)):
         if rng.random() < 0.7:
             put(c, x + dx, g + 1, z + dz, S("refurbished_furniture:workbench", facing="north", powered=False)
-                if dz == 4 else S("alexscaves:metal_barrel", facing="up", open=False))
+                if dz == 4 else S("minecraft:barrel", facing="up", open=False))
 
 
 def _gantry_crane(c, x1, x2, zr1, zr2, y, bridge_x, rng, hook_to=None, cab=None):
@@ -3908,7 +3908,7 @@ def build_hydroelectric_dam_a() -> StructureCanvas:
     _ladder(c, ph.wx1 + 1, ph.wz2 - 1, g + 1, g + 11, "east")
     loot(c, 32, g + 12, ph.wz2 - 2, "p12_hydro_core", facing="west")
     for z in range(50, 64, 4):
-        put(c, ph.wx2 - 1, g + 1, z, S("alexscaves:metal_barrel", facing="up", open=False))
+        put(c, ph.wx2 - 1, g + 1, z, S("minecraft:barrel", facing="up", open=False))
     _lights_grid(c, ph.wx1 + 1, ph.wz1 + 1, ph.wx2 - 1, ph.wz2 - 3, g + 13, HALL_LIGHT, 6, rng, HALL_LIGHT_OFF, 0.6)
     _decal(c, 24, g + 3, ph.wz1 + 1, "south", "electrical")
     ph.flat_roof(details=True)
@@ -3969,7 +3969,7 @@ def build_hydroelectric_dam_a() -> StructureCanvas:
         if 38 <= x <= 53 or 24 <= x <= 33:
             continue
         hz = H[(x, 22)]
-        put(c, x, hz + 1, 22, S("alexscaves:rusty_barrel", facing="up", open=False) if x % 6 == 0 else S("minecraft:chain", axis="x"))
+        put(c, x, hz + 1, 22, S("minecraft:barrel", facing="up", open=False) if x % 6 == 0 else S("minecraft:chain", axis="x"))
     # ---------------- margem leste: terraço da subestação, estrada e estacionamento
     for x in range(54, 90):
         for z in range(50, 76):
@@ -4167,10 +4167,10 @@ def build_hydroelectric_dam_b() -> StructureCanvas:
                   cab=(25, ph.wz2 - 2))
     _hcyl(c, "x", 29, 31, g + 5, 61, 1, STEEL)
     _ladder(c, ph.wx1 + 1, ph.wz2 - 1, g + 1, g + 9, "east")
-    put(c, 26, g + 10, ph.wz2 - 2, S("alexscaves:metal_barrel", facing="up", open=False))
+    put(c, 26, g + 10, ph.wz2 - 2, S("minecraft:barrel", facing="up", open=False))
     _lights_grid(c, ph.wx1 + 1, ph.wz1 + 2, ph.wx2 - 1, ph.wz2 - 3, g + 11, HALL_LIGHT, 5, rng, HALL_LIGHT_OFF, 0.6)
     for z in range(52, 66, 3):
-        put(c, ph.wx1 + 1, g + 1, z, S("alexscaves:rusty_barrel", facing="up", open=False)) if z not in (64, 65) else None
+        put(c, ph.wx1 + 1, g + 1, z, S("minecraft:barrel", facing="up", open=False)) if z not in (64, 65) else None
     _decal(c, 33, g + 3, ph.wz1 + 1, "south", "electrical")
     ph.flat_roof(details=True)
     for zz in (55, 61):
