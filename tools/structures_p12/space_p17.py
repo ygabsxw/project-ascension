@@ -296,7 +296,7 @@ def build_orbital_relay_satellite() -> StructureCanvas:
     c.set(16, 9, 15, "computercraft:wireless_modem_advanced", {"facing": "east", "on": "false", "waterlogged": "false"})
     c.set(16, 8, 16, "computercraft:disk_drive", {"facing": "east", "state": "empty"})
     c.set(16, 9, 16, CIRC)
-    c.set(16, 8, 17, "ae2:drive", {"facing": "east", "spin": "0"})
+    c.set(16, 8, 17, MBOX)
     c.set(16, 9, 17, BCIRC)
     _chest(c, 16, 8, 19, "east", "p17_orbital_comms")  # Chest 1 — clear lid!
     # East stabilizer, spare solar panel & vault (X=22, Z=15..19)
@@ -710,11 +710,11 @@ def build_orbital_shipyard_berth() -> StructureCanvas:
     c.set(8, 14, cz + 1, AFENCE, NW)
 
     # --- Propulsion Workshop (Lower Deck, Floor Y=7, Y=8..11) ---
-    # North engineering bench (Z=12, X=9..14) — Mechanical Crafter (cited in quest!) + Metallurgic Infuser
+    # North engineering bench (Z=12, X=9..14) — Mechanical Crafter (cited in quest!) + industrial casing
     c.set(9, 8, 12, CASING)
     c.set(9, 9, 12, LPIPES)
     c.set(10, 8, 12, "create:mechanical_crafter", {"facing": "south", "pointing": "up"})
-    c.set(11, 8, 12, "mekanism:metallurgic_infuser", {"facing": "south", "active": "false", "fluid_logged": "empty"})
+    c.set(11, 8, 12, CASING)
     c.set(12, 8, 12, "minecraft:polished_andesite_stairs", {"facing": "north", "half": "top", "shape": "straight", "waterlogged": "false"})
     c.set(12, 9, 12, "create:gray_toolbox", {"facing": "south", "waterlogged": "false"})
     c.set(13, 8, 12, "refurbished_furniture:birch_storage_cabinet", {"facing": "south", "hinge": "left", "open": "false"})
@@ -749,8 +749,8 @@ def build_orbital_shipyard_berth() -> StructureCanvas:
         c.set(13, 14, z, "create:orange_seat" if z == 17 else "create:light_blue_seat", NW)
     # Central holographic spacecraft schematic table
     c.set(11, 14, cz, "rocketnautics:hologram_block")
-    # North data & crafting rack (Z=13, X=10..13)
-    c.set(10, 14, 13, "ae2:crafting_unit", {"formed": "false", "powered": "false"})
+    # North data & telemetry rack (Z=13, X=10..13)
+    c.set(10, 14, 13, CASING)
     c.set(11, 14, 13, MBOX)
     c.set(11, 15, 13, BCIRC)
     c.set(12, 14, 13, "minecraft:lectern", {"facing": "south", "has_book": "false", "powered": "false"})
@@ -1304,7 +1304,7 @@ def build_orbital_fuel_refinery() -> StructureCanvas:
     c.set(31, 9, 17, CASING)
     c.set(31, 10, 17, LPIPES)
     c.set(31, 11, 17, VENT)
-    c.set(31, 9, 18, "mekanism:electrolytic_separator", {"facing": "west", "active": "false"})
+    c.set(31, 9, 18, MBOX)
     c.set(31, 9, 19, "create:fluid_tank", {"bottom": "false", "top": "false", "shape": "plain"})
     c.set(31, 10, 19, "create:fluid_tank", {"bottom": "false", "top": "false", "shape": "plain"})
     c.set(31, 11, 19, "tfmg:steel_pipe")
@@ -1621,16 +1621,16 @@ def build_asteroid_mining_rig() -> StructureCanvas:
     _ref_strut(c, (cx, 12, 31), (cx, 12, 33), SCAF, NW, keep=True)
 
     # ------------------------------------------------------------------ 6. Interior: Ore Processing (West) & Telemetry/Vault (East)
-    # West wall (X=14, Z=25..29): Enrichment Chamber, Millstone, Ore Chest
-    c.set(14, 14, 25, "mekanism:enrichment_chamber", {"facing": "east", "active": "false"})
+    # West wall (X=14, Z=25..29): Industrial Casing, Millstone, Ore Chest
+    c.set(14, 14, 25, CASING)
     c.set(14, 14, 26, "create:millstone")
     c.set(14, 14, 27, "create:fluid_tank", {"bottom": "false", "top": "false", "shape": "plain"})
     c.set(14, 15, 27, "create:fluid_tank", {"bottom": "false", "top": "false", "shape": "plain"})
     c.set(14, 14, 28, "minecraft:barrel", {"facing": "up", "open": "false"})
     _chest(c, 14, 14, 29, "east", "p17_asteroid_common")  # Chest 1 — clear lid!
-    # East wall (X=22, Z=25..29): Oxygen Distributor, AE2 Drive, Sputnik, Vault Chest
+    # East wall (X=22, Z=25..29): Oxygen Distributor, Telemetry Rack, Sputnik, Vault Chest
     c.set(22, 14, 25, "ad_astra:oxygen_distributor", {"face": "floor", "facing": "west", "lit": "false", "powered": "false"})
-    c.set(22, 14, 26, "ae2:drive", {"facing": "west", "spin": "0"})
+    c.set(22, 14, 26, MBOX)
     c.set(22, 15, 26, CIRC)
     c.set(22, 14, 27, CASING)
     c.set(22, 15, 27, "rocketnautics:sputnik")
@@ -1918,10 +1918,10 @@ def build_deep_space_observatory() -> StructureCanvas:
     c.set(21, 14, 23, AFENCE, NW)
 
     # --- Lower Deck: Science Lab & Telemetry Archive (Floor Y=8, Y=9..12) ---
-    # West computing & AE2 storage wing (X=15, Z=17..23)
-    c.set(15, 9, 17, "ae2:drive", {"facing": "east", "spin": "0"})
+    # West computing & telemetry wing (X=15, Z=17..23)
+    c.set(15, 9, 17, MBOX)
     c.set(15, 10, 17, BCIRC)
-    c.set(15, 9, 18, "ae2:crafting_unit", {"formed": "false", "powered": "false"})
+    c.set(15, 9, 18, CASING)
     c.set(15, 9, 19, MBOX)
     c.set(15, 10, 19, CIRC)
     c.set(15, 9, 21, "refurbished_furniture:birch_storage_cabinet", {"facing": "east", "hinge": "left", "open": "false"})
