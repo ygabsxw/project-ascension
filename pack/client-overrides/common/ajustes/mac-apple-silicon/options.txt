@@ -1,0 +1,15 @@
+version:3955
+lang:pt_br
+renderDistance:6
+simulationDistance:5
+maxFps:60
+enableVsync:true
+fullscreen:false
+biomeBlendRadius:1
+graphicsMode:1
+particles:1
+mipmapLevels:2
+entityDistanceScaling:0.75
+entityShadows:false
+renderClouds:"fast"
+key_iris.keybind.reload:key.keyboard.unknown

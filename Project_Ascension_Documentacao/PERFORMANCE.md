@@ -2,17 +2,42 @@
 
 Alvos citados pelo usuário: Macs Apple Silicon M5 16 GB e Legion (i9/RTX 4070 Laptop, 16 GB; hardware real a confirmar), outros desktops possivelmente disponíveis. Não assumir GPU dedicada no Mac nem mesmo desempenho. Priorizar estabilidade e simulação; número de mods não é meta rígida.
 
+## Ajustes por máquina
+
+O pacote cliente leva a pasta `ajustes/` na raiz da instância, com um `LEIA-ME.txt` e duas opções prontas: `windows-placa-dedicada` e `mac-apple-silicon`. Nada é aplicado sozinho. Em instalação nova, copie os arquivos antes de abrir o jogo. Quem já joga muda os valores no menu, porque trocar o `options.txt` apaga teclas e volume.
+
+| Ajuste | Padrão do pack | Windows com placa dedicada | Mac Apple Silicon |
+|---|---|---|---|
+| Distância de renderização | 6 | 10 | 6 |
+| Distância de simulação | 5 | 5 | 5 |
+| FPS máximo, com VSync | 60 | 120 | 60 |
+| Partículas | padrão do jogo | todas | reduzidas |
+| Mipmap | padrão do jogo (4) | 4 | 2 |
+| Sombras de entidades | ligadas | ligadas | desligadas |
+| Distância de entidades | 100% | 100% | 75% |
+| Trabalhadores do Sodium | 2 | 4 | 2 |
+| Memória máxima | 8.704 MiB | 8.704 MiB (16 GB) ou 10.240 MiB (32 GB) | 8.704 MiB |
+
+- **Estimativa, não medição:** os valores de vídeo saem do tamanho das texturas e do que cada opção desenha. Ninguém mediu FPS com eles.
+- **Argumentos do Java:** `-XX:+UseStringDeduplication -XX:ReservedCodeCacheSize=400M`. Com 400 MB, as coletas forçadas pelo cache de código caíram de 3 para 0 em uma rodada de cada. O tempo total não mudou de forma visível.
+- **Memória:** o mundo local usou ~5,5 GB de heap vivo. Abaixo de 7 GB, as pausas crescem. Acima do necessário, o processo cresce junto e, no Mac, disputa memória com o vídeo.
+- **Mac:** com mipmap 2, o atlas de blocos usa menos memória. Todos os ajustes cabem no OpenGL 4.1.
+
+## Atalhos de desempenho no cliente
+
+`kubejs/client_scripts/02_ascension_desempenho.js` contorna três mods que refaziam contas na abertura e no JEI. Não muda item, receita, tag nem rede, e não vai para o servidor. Se um mod mudar por dentro, o script avisa no log do KubeJS e o jogo segue pelo caminho lento. Ao atualizar Lightman's Currency, Farmer's Delight ou Every Compat, procure `Atalho ignorado` em `logs/kubejs/client.log`. Números em [otimizacao-resultado.md](../docs/otimizacao-resultado.md).
+
 ## Ponto de partida no Mac de 16 GB
 
 - Use Java 21 ARM64. Comece com **8.704 MiB** de heap máximo, **2.048 MiB** de mínimo se o launcher permitir e `-XX:+UseStringDeduplication`. O limite de heap cobre objetos Java. Texturas, OpenGL, física nativa e outras alocações do processo também ocupam memória. Observe a pressão de memória no Monitor de Atividade durante o jogo. [Memória nativa da JVM](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html)
 - Os pacotes aplicam **6 chunks de renderização**, **5 de simulação**, **60 FPS com VSync** e **dois trabalhadores de construção de malha do Sodium** em instalações novas. Em um perfil existente, ajuste essas opções no jogo. Priorize uma janela de tamanho moderado em uma tela Retina.
-- **Core** inclui os mods de desempenho fixados no lock e dispensa os três JARs visuais. Use **Visual** para vista longa com Distant Horizons. Ele começa com **64 chunks de LOD**, **geração distante desativada**, **dois trabalhadores do DH** e shaders desligados. Com a geração distante desligada, o DH desenha LODs a partir dos chunks que o jogo já carregou. A simulação continua limitada aos chunks do Minecraft.
+- **Core** inclui os mods de desempenho fixados no lock e dispensa o Distant Horizons. Use **Visual** para vista longa com Distant Horizons. Ele começa com **64 chunks de LOD**, **geração distante desativada**, **dois trabalhadores do DH** e shaders desligados. Com a geração distante desligada, o DH desenha LODs a partir dos chunks que o jogo já carregou. A simulação continua limitada aos chunks do Minecraft.
 - O log do perfil instalado registrou uma exceção no renderizador de objetos genéricos do DH em OpenGL no Mac. O Visual desativa a renderização de objetos genéricos do próprio DH, que inclui efeitos distantes de nuvens e faróis. O terreno em LOD e os efeitos normais do jogo continuam disponíveis. Evite executar o Chunky, o servidor dedicado ou outra instância do Minecraft durante uma partida local.
 
 ## Distant Horizons (requisito visual)
 DH 3.5.0-1.21.1 e 3.4.1 são releases encontradas para NeoForge. DH usa LOD de terreno; distância visual não equivale a chunks ativos/simulação. Cliente-only guarda LODs de regiões exploradas; servidor+cliente pode distribuir LODs se geração distante está configurada conforme docs. Testar mapa, cidades, oceanos, avião, submarino, mudança dimensão, save/reload, cache em disco.
 SSRD (Separate Sable Render Distance) amplia renderização de sublevels Sable/veículos com DH e Sodium, dependendo de versão. Changelog DH 3.3.2 declara SSRD <=1.8.6 incompatível; SSRD 2.1.1 corrigiu DH 3.4.0 especificamente. Não assumir DH 3.5.0 compatível com qualquer SSRD mais antigo; find tuple real de versões Create/Sable/Aero/Sodium/DH/SSRD. Se necessário usar combinação anterior comprovada; se incompatível, perfil sem SSRD ou sem DH preservando veículos e mapa. Não instalar Voxy/Ecstatic junto sem necessidade.
-Iris/shaders opcionais, desligados padrão (problemas de Aeronautics, SSRD em desenvolvimento e DH exige shader específico). Não usar OptiFine. Distant Generation limitado/desligado por padrão, especialmente enquanto servidor gera chunks e entidades; quando usar Chunky, não rodar geração distante concorrente. LOD não deve ser obrigação para quests ou servidor.
+Iris e três shaders vêm em `core` e `visual`, desligados por padrão (problemas de Aeronautics, SSRD em desenvolvimento e DH exige shader específico). Níveis e limites no [guia dos shaders](../docs/shaders.md). Não usar OptiFine. Distant Generation limitado/desligado por padrão, especialmente enquanto servidor gera chunks e entidades; quando usar Chunky, não rodar geração distante concorrente. LOD não deve ser obrigação para quests ou servidor.
 
 ## Perfis iniciais (estimativa, ajustar em máquina real)
 | Perfil | RAM cliente | Distância real | Simulação | DH LOD | Notas |

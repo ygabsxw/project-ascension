@@ -1,0 +1,14 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All rights reserved"
+[[mods]]
+modId = "ascension_sonda"
+version = "1.0.0"
+displayName = "Sonda de desempenho do Project Ascension"
+displayTest = "IGNORE_ALL_VERSION"
+[[dependencies.ascension_sonda]]
+modId = "jei"
+type = "optional"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "CLIENT"
