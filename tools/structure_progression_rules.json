@@ -2405,6 +2405,819 @@
           }
         ]
       }
+    },
+    "ad_astra:oxygen_gear": {
+      "min_tier": 7.0,
+      "proposal": "TIRAR do Overworld (equipamento espacial Era VII); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "minecraft:compass",
+          "minecraft:spyglass",
+          "minecraft:leather",
+          "minecraft:glass_bottle",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "ad_astra:gas_tank": {
+      "min_tier": 7.0,
+      "proposal": "TIRAR de airport_tower (Overworld, tanque espacial Era VII); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "minecraft:bucket",
+          "minecraft:copper_ingot",
+          "minecraft:iron_ingot",
+          "minecraft:glass_bottle"
+        ]
+      }
+    },
+    "ad_astra:steel_ingot": {
+      "min_tier": 7.0,
+      "proposal": "TIRAR do Overworld (lingote espacial Ad Astra); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "minecraft:iron_ingot",
+          "create:andesite_alloy",
+          "create:zinc_ingot",
+          "minecraft:copper_ingot"
+        ]
+      }
+    },
+    "ad_astra:steel_plate": {
+      "min_tier": 7.0,
+      "proposal": "TIRAR de airport_tower (Overworld, chapa espacial Ad Astra); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "create:iron_sheet",
+          "create:copper_sheet",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "ad_astra:wrench": {
+      "min_tier": 7.0,
+      "proposal": "TIRAR de airport_tower (Overworld, ferramenta Ad Astra); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "create:wrench",
+          "minecraft:iron_ingot",
+          "create:andesite_alloy",
+          "minecraft:compass"
+        ]
+      }
+    },
+    "ad_astra_giselle_addon:oxygen_can": {
+      "min_tier": 7.0,
+      "proposal": "TIRAR de airport_tower (Overworld, lata de oxigênio espacial); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "minecraft:glass_bottle",
+          "minecraft:bucket",
+          "minecraft:copper_ingot",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "refinedstorage:cable": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR do Overworld (cabo RS Era V); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:wire_copper",
+          "minecraft:redstone",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ],
+        "era2": [
+          "minecraft:quartz",
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper"
+        ]
+      }
+    },
+    "ae2:silicon": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR do Overworld (silício AE2 Era V); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "minecraft:glass",
+          "minecraft:redstone",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ],
+        "era2": [
+          "minecraft:quartz",
+          "minecraft:glass",
+          "minecraft:redstone"
+        ]
+      }
+    },
+    "mekanism:basic_universal_cable": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR do Overworld (cabo de energia Mekanism Era IV); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "minecraft:redstone",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ],
+        "era2": [
+          "immersiveengineering:wire_copper",
+          "minecraft:redstone",
+          "minecraft:quartz"
+        ]
+      }
+    },
+    "mekanism:basic_mechanical_pipe": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR do Overworld (tubo mecânico Mekanism Era IV).",
+      "replacements": {
+        "era1": [
+          "create:fluid_pipe",
+          "minecraft:copper_ingot",
+          "create:copper_sheet",
+          "minecraft:bucket",
+          "create:andesite_alloy"
+        ],
+        "era2": [
+          "create:fluid_pipe",
+          "minecraft:copper_ingot",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "mekanism:fluorite_gem": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR do Overworld (fluorita Mekanism Era IV).",
+      "replacements": {
+        "era1": [
+          "minecraft:amethyst_shard",
+          "minecraft:lapis_lazuli",
+          "minecraft:redstone",
+          "minecraft:coal"
+        ]
+      }
+    },
+    "mekanism:dust_fluorite": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR do Overworld (pó de fluorita Mekanism Era IV).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "minecraft:lapis_lazuli",
+          "minecraft:glowstone_dust",
+          "minecraft:coal"
+        ]
+      }
+    },
+    "enderio:conduit_binder": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR do Overworld (aglutinante de conduítes Ender IO Era IV); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "minecraft:clay_ball",
+          "minecraft:brick",
+          "immersiveengineering:wire_copper",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ],
+        "era2": [
+          "minecraft:quartz",
+          "minecraft:redstone",
+          "minecraft:clay_ball"
+        ]
+      }
+    },
+    "pneumaticcraft:pressure_tube": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (tubo de pressão PneumaticCraft Era III); manter no espaço.",
+      "replacements": {
+        "era1": [
+          "create:fluid_pipe",
+          "create:copper_sheet",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ],
+        "era2": [
+          "create:fluid_pipe",
+          "minecraft:iron_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "pipez:energy_pipe": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (cabo de energia Pipez Era III).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:wire_copper",
+          "minecraft:redstone",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "pipez:fluid_pipe": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (tubo de fluido Pipez Era III).",
+      "replacements": {
+        "era1": [
+          "create:fluid_pipe",
+          "minecraft:copper_ingot",
+          "minecraft:bucket",
+          "create:copper_sheet"
+        ]
+      }
+    },
+    "pipez:universal_pipe": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (tubo universal Pipez Era III).",
+      "replacements": {
+        "era1": [
+          "create:fluid_pipe",
+          "immersiveengineering:wire_copper",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "immersiveengineering:electron_tube": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (válvula eletrônica IE Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "minecraft:glass",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "immersiveengineering:drillhead_steel": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (broca de aço IE Era III).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:drillhead_iron",
+          "minecraft:iron_pickaxe",
+          "minecraft:iron_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "immersiveengineering:wirecoil_electrum": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (bobina de electrum IE Era III).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:wirecoil_copper",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "minecraft:gold_ingot"
+        ]
+      }
+    },
+    "tfmg:capacitor": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (capacitor TFMG Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "tfmg:resistor": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (resistor TFMG Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "minecraft:copper_ingot",
+          "immersiveengineering:wire_copper",
+          "minecraft:iron_nugget"
+        ]
+      }
+    },
+    "tfmg:diesel_bucket": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (balde de diesel TFMG Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:bucket",
+          "minecraft:coal",
+          "immersiveengineering:treated_wood_horizontal",
+          "minecraft:copper_ingot"
+        ]
+      }
+    },
+    "tfmg:gasoline_bucket": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (balde de gasolina TFMG Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:bucket",
+          "minecraft:coal",
+          "minecraft:lantern",
+          "minecraft:copper_ingot"
+        ]
+      }
+    },
+    "create:sturdy_sheet": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (chapa resistente de obsidiana Era III); manter no estaleiro orbital.",
+      "replacements": {
+        "era1": [
+          "create:iron_sheet",
+          "create:copper_sheet",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "createdieselgenerators:engine_piston": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (pistão de motor diesel Era III).",
+      "replacements": {
+        "era1": [
+          "create:shaft",
+          "create:cogwheel",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot",
+          "create:iron_sheet"
+        ]
+      }
+    },
+    "createdieselgenerators:oil_scanner": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (scanner de petróleo Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:compass",
+          "minecraft:spyglass",
+          "minecraft:map",
+          "minecraft:redstone"
+        ]
+      }
+    },
+    "jurassicreborn:basic_circuit": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (circuito Genesis Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "jurassicreborn:dna/dna_stegosaurus": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (DNA pronto de espécie pula extração Genesis).",
+      "replacements": {
+        "era1": [
+          "jurassicreborn:amber",
+          "jurassicreborn:amber_mosquito",
+          "jurassicreborn:plant_fossil",
+          "jurassicreborn:empty_syringe"
+        ]
+      }
+    },
+    "jurassicreborn:dna/dna_triceratops": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (DNA pronto de espécie pula extração Genesis).",
+      "replacements": {
+        "era1": [
+          "jurassicreborn:amber_aphid",
+          "jurassicreborn:amber",
+          "jurassicreborn:plant_fossil",
+          "jurassicreborn:empty_test_tube"
+        ]
+      }
+    },
+    "jurassicreborn:dna/dna_velociraptor": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (DNA pronto de espécie pula extração Genesis).",
+      "replacements": {
+        "era1": [
+          "jurassicreborn:amber_mosquito",
+          "jurassicreborn:plant_fossil",
+          "jurassicreborn:amber",
+          "jurassicreborn:plaster_and_bandage"
+        ]
+      }
+    },
+    "createpropulsion:cable_hub": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (hub de cabos Create Propulsion Era III).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:wire_copper",
+          "create:cogwheel",
+          "create:andesite_alloy",
+          "minecraft:copper_ingot"
+        ]
+      }
+    },
+    "simulated:altitude_sensor": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR do Overworld (sensor de altitude Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:compass",
+          "minecraft:spyglass",
+          "minecraft:clock",
+          "minecraft:redstone"
+        ]
+      }
+    },
+    "cosmowarp:memory_card": {
+      "min_tier": 8.0,
+      "proposal": "TIRAR de p17_observatory_vault e p17_orbital_comms_vault (Órbita T1 — tecnologia Cosmowarp Era VIII).",
+      "replacements": {
+        "space_t1": [
+          {
+            "item": "computercraft:disk",
+            "count": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "ad_astra:desh_plate",
+            "count": [
+              2,
+              4
+            ]
+          },
+          {
+            "item": "ad_astra:ice_shard",
+            "count": [
+              3,
+              6
+            ]
+          },
+          {
+            "item": "create:electron_tube",
+            "count": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "mekanism:ingot_steel": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "immersiveengineering:ingot_steel": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "immersiveengineering:plate_steel": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "immersiveengineering:stick_steel": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "modern_industrialization:steel_plate": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "tfmg:steel_ingot": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "jurassicreborn:steel_ingot": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "modern_industrialization:bronze_plate": {
+      "min_tier": 2.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era II com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "mekanism:ingot_osmium": {
+      "min_tier": 4.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era IV com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "mekanism:ingot_lead": {
+      "min_tier": 2.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era II com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "mekanism:ingot_tin": {
+      "min_tier": 2.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era II com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "immersiveengineering:ingot_electrum": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "immersiveengineering:ingot_constantan": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "tfmg:cast_iron_ingot": {
+      "min_tier": 2.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era II com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "immersiveengineering:coal_coke": {
+      "min_tier": 2.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era II com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "tfmg:rubber_sheet": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "create:brass_sheet": {
+      "min_tier": 2.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era II com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "create_submarine:steel_cable": {
+      "min_tier": 3.0,
+      "max_count_below_tier": 2,
+      "proposal": "MANTER como sucata abaixo da Era III com teto de 2 por sorteio (sem aumentar peso)."
+    },
+    "cosmowarp:moon_crystal": {
+      "min_tier": 7.0,
+      "proposal": "Mantido temporariamente em 7.0: missões espaco_industria_espacial (59D7E6120A2BC7AD e 439AF5A022215477) mandam buscar Moon Crystal em asteroid_mining_rig; aguardando decisão."
+    },
+    "cosmowarp:raw_moon_crystal": {
+      "min_tier": 7.0,
+      "proposal": "Mantido temporariamente em 7.0: missões espaco_industria_espacial (59D7E6120A2BC7AD e 439AF5A022215477) mandam buscar Moon Crystal em asteroid_mining_rig; aguardando decisão."
+    },
+    "ascension:digital_processor": {
+      "min_tier": 4.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ascension:lunar_sample": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ascension:martian_sample": {
+      "min_tier": 7.2,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ae2:engineering_processor": {
+      "min_tier": 5.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ae2:quartz_glass": {
+      "min_tier": 5.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "oritech:fluxite": {
+      "min_tier": 4.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "computercraft:monitor_advanced": {
+      "min_tier": 3.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "computercraft:wireless_modem_advanced": {
+      "min_tier": 3.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astranautics:steel_engine": {
+      "min_tier": 6.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra_giselle_addon:fuel_loader": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "immersiveengineering:wire_steel": {
+      "min_tier": 3.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:desh_fluid_pipe": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:desh_ingot": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:desh_nugget": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:desh_plate": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:desh_tank": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:etrionic_capacitor": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:fan": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:fuel_bucket": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:ice_shard": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:iron_plate": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:launch_pad": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:mars_cobblestone": {
+      "min_tier": 7.2,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:moon_cobblestone": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:ostrum_nugget": {
+      "min_tier": 7.2,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:photovoltaic_etrium_cell": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:raw_calorite": {
+      "min_tier": 7.4,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:raw_desh": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:solar_panel": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:steel_cable": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:steel_nugget": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:steel_rod": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "ad_astra:steel_tank": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:copper_nozzle": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:crushed_raw_titanium": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:hologram_block": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:hose_anchor": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:jetpack": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:lunar_regolith": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:lunar_regolith_brick": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:magnetic_stabilizer": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:music_disc_space": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:raw_titanium": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:rcs_thruster": {
+      "min_tier": 6.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:rocket_thruster": {
+      "min_tier": 6.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:space_helmet": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:sputnik": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:titanium_alloy": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:titanium_alloy_sheet": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:titanium_casing": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:titanium_ingot": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:titanium_nozzle": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "rocketnautics:titanium_sheet": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "adastraplanets:amber_crystal_shard": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "adastraplanets:ancient_dust": {
+      "min_tier": 7.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "adastraplanets:raw_ferrolith": {
+      "min_tier": 7.2,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "adastraplanets:ember_crystal_shard": {
+      "min_tier": 8.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "adastraplanets:frost_crystal_shard": {
+      "min_tier": 8.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "adastraplanets:raw_abyssium": {
+      "min_tier": 8.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "adastraplanets:raw_igneum": {
+      "min_tier": 8.0,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
+    },
+    "adastraplanets:raw_tholinar": {
+      "min_tier": 8.5,
+      "proposal": "Cadastrado em loot_rules para cobertura do auditor (sem violação nas tabelas ativas atuais)."
     }
   },
   "loot_tier_fallbacks": {

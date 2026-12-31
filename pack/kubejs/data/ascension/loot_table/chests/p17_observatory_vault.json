@@ -9,7 +9,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "cosmowarp:memory_card",
+          "name": "computercraft:disk",
           "weight": 10,
           "functions": [
             {

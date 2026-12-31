@@ -453,14 +453,30 @@ def audit(
                 loot_quality_issues.append({"loot_table": lt_id, "issue": f"JSON inválido: {exc}"})
                 continue
             seen_items: set[str] = set()
+            item_max_counts: dict[str, int] = {}
             pools_list = data.get("pools", [])
             if not pools_list:
                 loot_quality_issues.append({"loot_table": lt_id, "issue": "Tabela sem pools"})
 
+            def _entry_max_count(e: dict) -> int:
+                mc = 1
+                for fn in e.get("functions", []):
+                    if fn.get("function") == "minecraft:set_count":
+                        c = fn.get("count")
+                        if isinstance(c, (int, float)):
+                            mc = max(mc, int(c))
+                        elif isinstance(c, dict):
+                            mc = max(mc, int(c.get("max", c.get("min", 1))))
+                return mc
+
             def walk(entries, out_set):
                 for e in entries:
                     if e.get("type") == "minecraft:item" and e.get("name"):
-                        out_set.add(e["name"])
+                        nm = e["name"]
+                        out_set.add(nm)
+                        mc = _entry_max_count(e)
+                        if mc > item_max_counts.get(nm, 0):
+                            item_max_counts[nm] = mc
                     walk(e.get("children", []), out_set)
 
             for pi, pool in enumerate(pools_list):
@@ -485,15 +501,33 @@ def audit(
                     continue
                 req = float(lrule["min_tier"])
                 if req > min_access:
-                    loot_violations.append({
-                        "loot_table": lt_id,
-                        "item": item,
-                        "min_tier": req,
-                        "min_access_tier": min_access,
-                        "dimensions": dims,
-                        "structures": sids,
-                        "proposal": lrule.get("proposal", ""),
-                    })
+                    cap = lrule.get("max_count_below_tier")
+                    if cap is not None:
+                        found_max = item_max_counts.get(item, 1)
+                        if found_max > int(cap):
+                            loot_violations.append({
+                                "kind": "TETO_SUCATA",
+                                "loot_table": lt_id,
+                                "item": item,
+                                "min_tier": req,
+                                "min_access_tier": min_access,
+                                "max_found": found_max,
+                                "max_allowed": int(cap),
+                                "dimensions": dims,
+                                "structures": sids,
+                                "proposal": lrule.get("proposal", ""),
+                            })
+                    else:
+                        loot_violations.append({
+                            "kind": "ETAPA",
+                            "loot_table": lt_id,
+                            "item": item,
+                            "min_tier": req,
+                            "min_access_tier": min_access,
+                            "dimensions": dims,
+                            "structures": sids,
+                            "proposal": lrule.get("proposal", ""),
+                        })
 
     if check_quests:
         rec_path = FTBQ_CHAPTERS_DIR / "recuperacao_tecnologica.snbt"

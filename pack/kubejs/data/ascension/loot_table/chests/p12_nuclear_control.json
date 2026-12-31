@@ -37,7 +37,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:electron_tube",
+          "name": "create:andesite_alloy",
           "weight": 14,
           "functions": [
             {
@@ -140,8 +140,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 3,
-                "max": 7
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -154,15 +154,15 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:fluorite_gem",
+          "name": "minecraft:amethyst_shard",
           "weight": 16,
           "functions": [
             {
@@ -182,8 +182,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -226,7 +226,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_mechanical_pipe",
+          "name": "create:fluid_pipe",
           "weight": 14,
           "functions": [
             {
@@ -254,7 +254,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "pneumaticcraft:pressure_tube",
+          "name": "create:copper_sheet",
           "weight": 14,
           "functions": [
             {

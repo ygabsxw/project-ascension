@@ -44,7 +44,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "ae2:silicon",
+          "name": "minecraft:glass",
           "weight": 18,
           "functions": [
             {
@@ -108,7 +108,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "refinedstorage:cable",
+          "name": "immersiveengineering:wire_copper",
           "weight": 16,
           "functions": [
             {
@@ -136,7 +136,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "enderio:conduit_binder",
+          "name": "minecraft:clay_ball",
           "weight": 14,
           "functions": [
             {
@@ -150,7 +150,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_universal_cable",
+          "name": "minecraft:copper_ingot",
           "weight": 14,
           "functions": [
             {

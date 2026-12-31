@@ -15,8 +15,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 3,
-                "max": 8
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -57,15 +57,15 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 6
+                "min": 1,
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:diesel_bucket",
+          "name": "minecraft:bucket",
           "weight": 8,
           "functions": [
             {
@@ -79,7 +79,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:gasoline_bucket",
+          "name": "minecraft:coal",
           "weight": 6,
           "functions": [
             {
@@ -149,8 +149,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -163,8 +163,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 6
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -185,7 +185,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "enderio:conduit_binder",
+          "name": "minecraft:clay_ball",
           "weight": 14,
           "functions": [
             {
@@ -235,7 +235,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_universal_cable",
+          "name": "minecraft:copper_ingot",
           "weight": 14,
           "functions": [
             {
@@ -249,7 +249,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_mechanical_pipe",
+          "name": "create:fluid_pipe",
           "weight": 14,
           "functions": [
             {
@@ -283,8 +283,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -319,7 +319,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "pneumaticcraft:pressure_tube",
+          "name": "create:copper_sheet",
           "weight": 14,
           "functions": [
             {
@@ -481,8 +481,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -573,15 +573,15 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "createdieselgenerators:engine_piston",
+          "name": "create:shaft",
           "weight": 10,
           "functions": [
             {

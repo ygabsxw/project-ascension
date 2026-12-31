@@ -240,17 +240,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:dna/dna_triceratops",
+          "name": "jurassicreborn:amber_aphid",
           "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:dna/dna_stegosaurus",
+          "name": "jurassicreborn:amber",
           "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:dna/dna_velociraptor",
+          "name": "jurassicreborn:amber_mosquito",
           "weight": 8
         },
         {

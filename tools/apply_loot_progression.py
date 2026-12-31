@@ -125,9 +125,48 @@ def _candidate_list_for(item: str, band: str, rules: dict) -> list[tuple[str, li
     return out
 
 
-def _is_item_allowed(item: str, min_access: float, loot_rules: dict) -> bool:
+def _needs_replacement(item: str, min_access: float, loot_rules: dict) -> bool:
+    lrule = loot_rules.get(item)
+    if not lrule:
+        return False
+    return float(lrule["min_tier"]) > min_access and lrule.get("max_count_below_tier") is None
+
+
+def _is_candidate_allowed(item: str, min_access: float, loot_rules: dict) -> bool:
     lrule = loot_rules.get(item)
     return not lrule or float(lrule["min_tier"]) <= min_access
+
+
+def _clamp_entry_count(entry: dict, cap: int) -> bool:
+    """Limita set_count de uma entrada ao teto `cap` sem alterar o peso (weight)."""
+    changed = False
+    for fn in entry.get("functions", []):
+        if fn.get("function") != "minecraft:set_count":
+            continue
+        cnt = fn.get("count")
+        if isinstance(cnt, (int, float)):
+            if int(cnt) > cap:
+                fn["count"] = int(cap)
+                changed = True
+        elif isinstance(cnt, dict):
+            lo = int(cnt.get("min", 1))
+            hi = int(cnt.get("max", lo))
+            if hi > cap:
+                new_hi = int(cap)
+                new_lo = min(lo, max(1, new_hi - 1))
+                if "type" in cnt:
+                    cnt["min"] = new_lo
+                    cnt["max"] = new_hi
+                elif new_lo == new_hi:
+                    fn["count"] = new_lo
+                else:
+                    cnt["min"] = new_lo
+                    cnt["max"] = new_hi
+                changed = True
+            elif lo > cap:
+                cnt["min"] = int(cap)
+                changed = True
+    return changed
 
 
 def _has_set_count(entry: dict) -> bool:
@@ -158,8 +197,11 @@ def apply_loot_progression(rules_path: Path, dry_run: bool = False) -> dict:
 
     tables_changed = 0
     entries_changed = 0
+    entries_capped = 0
     pairs_changed: set[tuple[str, str]] = set()
+    pairs_capped: set[tuple[str, str]] = set()
     unique_removed: set[str] = set()
+    unique_capped: set[str] = set()
     replacements_counter: collections.Counter[tuple[str, str]] = collections.Counter()
     table_summaries: dict[str, dict] = {}
 
@@ -176,6 +218,7 @@ def apply_loot_progression(rules_path: Path, dry_run: bool = False) -> dict:
         table_changed = False
         table_removed: list[str] = []
         table_added: list[str] = []
+        table_capped: list[str] = []
 
         for pool in new_data.get("pools", []):
             entries = pool.get("entries", [])
@@ -183,7 +226,7 @@ def apply_loot_progression(rules_path: Path, dry_run: bool = False) -> dict:
             kept_names: set[str] = set()
             for e in entries:
                 if e.get("type") == "minecraft:item" and e.get("name"):
-                    if _is_item_allowed(e["name"], min_access, loot_rules):
+                    if not _needs_replacement(e["name"], min_access, loot_rules):
                         kept_names.add(e["name"])
 
             new_entries: list[dict] = []
@@ -191,12 +234,12 @@ def apply_loot_progression(rules_path: Path, dry_run: bool = False) -> dict:
             for e in entries:
                 if e.get("type") == "minecraft:item" and e.get("name"):
                     nm = e["name"]
-                    if not _is_item_allowed(nm, min_access, loot_rules):
+                    if _needs_replacement(nm, min_access, loot_rules):
                         # Pick first allowed candidate not already in this pool
                         cands = [
                             (cn, cc)
                             for cn, cc in _candidate_list_for(nm, band, rules)
-                            if _is_item_allowed(cn, min_access, loot_rules)
+                            if _is_candidate_allowed(cn, min_access, loot_rules)
                             and (known_items is None or cn in known_items)
                         ]
                         if not cands:
@@ -236,6 +279,15 @@ def apply_loot_progression(rules_path: Path, dry_run: bool = False) -> dict:
                             replacements_counter[(nm, cn)] += 1
                             table_added.append(cn)
                         continue
+                    # Item kept: check if it has a scrap count cap below its tier
+                    lrule = loot_rules.get(nm)
+                    if lrule and lrule.get("max_count_below_tier") is not None and float(lrule["min_tier"]) > min_access:
+                        if _clamp_entry_count(e, int(lrule["max_count_below_tier"])):
+                            table_changed = True
+                            entries_capped += 1
+                            pairs_capped.add((lt_id, nm))
+                            unique_capped.add(nm)
+                            table_capped.append(nm)
                 new_entries.append(e)
                 if e.get("type") == "minecraft:item" and e.get("name") and e["name"] not in entry_by_name:
                     entry_by_name[e["name"]] = e
@@ -268,6 +320,7 @@ def apply_loot_progression(rules_path: Path, dry_run: bool = False) -> dict:
                 "structures": sids,
                 "removed": sorted(set(table_removed)),
                 "added": sorted(set(table_added)),
+                "capped": sorted(set(table_capped)),
             }
             if not dry_run:
                 lf.write_text(json.dumps(new_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -280,6 +333,9 @@ def apply_loot_progression(rules_path: Path, dry_run: bool = False) -> dict:
         "pairs_changed": len(pairs_changed),
         "entries_changed": entries_changed,
         "unique_items_removed": len(unique_removed),
+        "pairs_capped": len(pairs_capped),
+        "entries_capped": entries_capped,
+        "unique_items_capped": len(unique_capped),
         "replacements": [
             {"from": a, "to": b, "count": c}
             for (a, b), c in sorted(replacements_counter.items(), key=lambda kv: (-kv[1], kv[0]))
@@ -304,9 +360,8 @@ def main():
     print(
         f"{mode}Tabelas ativas lidas: {res['active_tables_scanned']} | "
         f"Tabelas alteradas: {res['tables_changed']} | "
-        f"Pares item-tabela: {res['pairs_changed']} | "
-        f"Entradas trocadas: {res['entries_changed']} | "
-        f"Itens únicos removidos: {res['unique_items_removed']} | "
+        f"Pares trocados: {res['pairs_changed']} ({res['entries_changed']} entradas, {res['unique_items_removed']} itens) | "
+        f"Pares limitados (teto): {res['pairs_capped']} ({res['entries_capped']} entradas, {res['unique_items_capped']} itens) | "
         f"Registro validado: {'sim' if res['registry_checked'] else 'NÃO (cache ausente)'}"
     )
 

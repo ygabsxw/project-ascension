@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "simulated:altitude_sensor",
+          "name": "minecraft:compass",
           "weight": 2
         },
         {

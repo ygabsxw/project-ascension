@@ -108,7 +108,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "createpropulsion:cable_hub",
+          "name": "immersiveengineering:wire_copper",
           "weight": 14,
           "functions": [
             {
@@ -122,7 +122,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "simulated:altitude_sensor",
+          "name": "minecraft:compass",
           "weight": 12,
           "functions": [
             {

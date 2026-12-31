@@ -36,8 +36,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -50,8 +50,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 6
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -72,7 +72,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "enderio:conduit_binder",
+          "name": "minecraft:clay_ball",
           "weight": 14,
           "functions": [
             {
