@@ -2,7 +2,7 @@
 
 ## 31/12/2026 — Memória do cliente (branch `claude/ram`)
 
-Medido com cliente e servidor local descartável (OpenGL por software, contêiner de 13,35 GiB). `MinHeapFreeRatio=10`/`MaxHeapFreeRatio=30` reduzem o processo no mundo em cerca de 2,3 GiB com limite de 9216 MB, e o script `03_ascension_pinturas.js` libera 221 MiB. Medidor em `tests/desempenho/ram/`, relatório em [docs/ram-resultado.md](../docs/ram-resultado.md). Falta testar em Windows, Mac e placa real.
+Resultado parcial com cliente e servidor local descartável (OpenGL por software, contêiner de 13,35 GiB). A 9216 MiB, `MinHeapFreeRatio=10`/`MaxHeapFreeRatio=30` reduziram a soma de RSS e swap no mundo em 2,3 GiB. Com `03_ascension_pinturas.js`, a queda total foi de 2,8 GiB, mas o RSS médio subiu 696 MiB contra a base. O script contabilizou 221 MiB de pixels liberados. Medidor em `tests/desempenho/ram/` e revisão do CSV em [docs/ram-resultado.md](../docs/ram-resultado.md). Falta validar memória residente, carregamento e pausas sem paginação em Windows, Mac e placa real.
 
 ## 31/12/2026 — Versão 0.9.1 e colisão da usina
 
