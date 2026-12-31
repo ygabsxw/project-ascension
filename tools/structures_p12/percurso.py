@@ -3,7 +3,7 @@
     python tools/structures_p12/percurso.py                 # as 13 bases _f19 e todas as p19_ naturais
     python tools/structures_p12/percurso.py lunar p19_sea   # filtro
     python tools/structures_p12/percurso.py --todas         # todas as construções do manifesto
-    python tools/structures_p12/percurso.py --delta         # biomas que põem lava e colunas dentro da base (Vênus, Mercúrio): pior caso nos andares de cima
+    python tools/structures_p12/percurso.py --delta         # biomas que põem lava e colunas dentro da base (Vênus, Mercúrio): pior caso nos andares de cima, com a lava escorrendo
 
 Mais rígido que walk_check: célula ausente abaixo do solo é terreno, o vácuo não é piso, queda de no máximo 12 blocos,
 pulo correndo sobre vão de até três blocos e o baú conta só com linha de visão livre a até 4,5 blocos dos olhos,
@@ -89,17 +89,56 @@ def sem_apoio(nome):
     return nome == COLUNA_CHEIA or curto in ("lava", "flowing_lava") or curto.startswith(("still_", "flowing_", "molten_")) or curto.endswith("_fluid_block")
 
 
+# Blocos miúdos, sem corpo que segure lava: ela os derruba e ocupa o lugar. Porta, escada de mão e placa seguram (FlowingFluid.canHoldFluid).
+MIUDO = re.compile("^(small_.*lamp|white_lamp|potted_.*|.*(torch|candle|lever|button|carpet|_jars|_cup|vial_stand|flower_pot)|book_(open|pile)|plate|hourglass|globe.*)$")
+
+
+@lru_cache(None)
+def cede(nome):
+    curto = nome.split(":")[-1]
+    return curto in ("air", "cave_air") or bool(MIUDO.match(curto)) \
+        or (passable(nome) and not re.search("door|sign|ladder|banner|water", curto))
+
+
+def escorre(cells, fontes, size, chao):
+    """Células que a lava ocupa a partir das fontes: cai enquanto houver vão ou bloco miúdo embaixo e, onde para, anda três blocos.
+    Vênus e Mercúrio não são ultrawarm: o nível cai de 2 em 2 (8, 6, 4, 2). O jogo prefere o lado do buraco mais próximo; aqui vai para todos."""
+    nivel, fila = dict.fromkeys(fontes, 8), deque(fontes)
+    aberto = lambda p: -1 <= p[0] <= size[0] and -1 <= p[2] <= size[2] and p[1] >= chao and cede(cells.get(p, (AIR,))[0])  # noqa: E731
+    while fila:
+        p = x, y, z = fila.popleft()
+        baixo = (x, y - 1, z)
+        if aberto(baixo):
+            if nivel.get(baixo, 0) < 8:
+                nivel[baixo] = 8
+                fila.append(baixo)
+            if p not in fontes:
+                continue
+        n = nivel[p] - 2
+        for dx, dz in N4 if n > 0 else ():
+            q = (x + dx, y, z + dz)
+            if aberto(q) and nivel.get(q, 0) < n:
+                nivel[q] = n
+                fila.append(q)
+    return set(nivel)
+
+
+def fontes_do_delta(cells, acima):
+    """Piso, teto ou topo de parede que o minecraft:delta pode trocar por lava: ar só em cima, blocos nos outros cinco lados."""
+    nome = lambda p: cells.get(p, (AIR,))[0]  # noqa: E731
+    return {(x, y, z) for (x, y, z), v in cells.items()
+            if y >= acima and v[0] != AIR and v[0].split(":")[1] not in FIRMES and nome((x, y + 1, z)) == AIR
+            and not any(nome((x + i, y + j, z + k)) == AIR for i, j, k in ((0, -1, 0), (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)))}
+
+
 def pior_caso(cells, size, acima, coluna):
     """O que o bioma pode fazer dentro da base, tudo de uma vez, conforme o código do jogo e do Ad Astra.
-    Delta: piso com ar só em cima vira lava, só na célula do piso. Coluna: o ar em cima de qualquer apoio enche até o teto.
+    Delta: bloco com ar só em cima vira lava, que cai e se espalha (escorre). Coluna: o ar em cima de qualquer apoio enche até o teto.
     Os FIRMES ficam de fora dos dois. Nem lava nem coluna servem de apoio: ver sem_apoio e vedado em alcance."""
     nome = lambda p: cells.get(p, (AIR,))[0]  # noqa: E731
     firme = lambda p: nome(p).split(":")[1] in FIRMES  # noqa: E731
     out = dict(cells)
-    for (x, y, z), v in cells.items():
-        if y >= acima and v[0] != AIR and not firme((x, y, z)) and nome((x, y + 1, z)) == AIR \
-                and not any(nome((x + i, y + j, z + k)) == AIR for i, j, k in ((0, -1, 0), (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))):
-            out[x, y, z] = (LAVA, {})
+    out.update((p, (LAVA, {})) for p in escorre(cells, fontes_do_delta(cells, acima), size, acima - 4))
     for x in range(size[0]) if coluna else ():
         for z in range(size[2]):
             apoio = False

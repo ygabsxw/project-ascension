@@ -293,6 +293,10 @@ def mercury_crawler():
         bunk(c, x, f, z, "south" if z < zc else "north", "orange")
     chest(c, 47, f, zc, MH, "west")
     hang(c, 21, zc - 1, 46, zc + 1, f, CEIL, 5)
+    # Estas chapas ficam em cima das luminárias: virando lava, ela derruba a luminária e desce no corredor até o baú do fundo.
+    for x in (21, 26, 31, 36, 46):
+        k.put(c, x, yc + 5, zc, "minecraft:nether_bricks")
+    k.put(c, 16, D, 28, "minecraft:nether_bricks")  # e esta, do convés, fechava o caminho do baú de peças
     # Radiator fins and power skid to the east, spares to the west, dish on the cabin.
     for z in (26, 28, 34, 36):
         k.fill(c, 51, D + 1, z, 54, D + 1, z, STEEL)

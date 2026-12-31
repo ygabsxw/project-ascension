@@ -35,6 +35,16 @@ TRILHAS = {
 # molde: degrau em tijolo do Nether no lugar de um bloco que o caminho já pisava (posição, lado alto)
 DEGRAUS = {"venus_atmospheric_lab_f19a": ((41, 2, 53), None), "venus_atmospheric_lab_f19b": ((22, 2, 38), "west")}
 
+# molde: blocos soltos em tijolo do Nether (posição, bloco de antes). Virando lava, cada um derramava no caminho de um baú: a lava cai pelo que
+# derruba (luminária, planta, frasco) e anda três blocos. É o menor conjunto que mantém todos os baús com rota em percurso.py --delta.
+CELULAS = {
+    "mercury_solar_observatory_f19a": [((39, 7, 21), "minecraft:smooth_quartz"), ((40, 7, 38), "minecraft:smooth_quartz"), ((40, 7, 40), "minecraft:smooth_quartz")],
+    "mercury_solar_observatory_f19b": [((38, 7, 18), "minecraft:smooth_quartz"), ((38, 7, 40), "minecraft:smooth_quartz"), ((52, 6, 28), "ad_astra:mercury_stone"),
+                                       *(((x, 6, z), "minecraft:polished_diorite") for x, z in ((40, 24), (40, 34), *((42, z) for z in range(24, 35, 2))))],
+    "venus_atmospheric_lab_f19a": [((23, 10, 15), "cluttered:assorted_glass_jars")],
+    "venus_atmospheric_lab_f19b": [((25, 8, 37), "ad_astra:venus_stone_bricks"), ((31, 8, 40), "ad_astra:polished_venus_stone"), ((34, 8, 40), "ad_astra:venus_stone_bricks")],
+}
+
 
 def acertar(loc, c):
     if loc in ENTRADAS:
@@ -53,6 +63,10 @@ def acertar(loc, c):
                 if c.blocks[x, de[1], z][2] or c.blocks.get((x, de[1] + 1, z), (AIR,))[0] != AIR:
                     raise ValueError(f"{loc}: {(x, de[1], z)} não é piso livre")
                 c.set(x, de[1], z, "minecraft:nether_bricks")
+    for pos, velho in CELULAS.get(loc, ()):
+        if c.blocks[pos][0] != velho:
+            raise ValueError(f"{loc}: esperava {velho} em {pos}, há {c.blocks[pos][0]}")
+        c.set(*pos, "minecraft:nether_bricks")
     if loc in DEGRAUS:
         pos, lado = DEGRAUS[loc]
         estado = dict(c.blocks[pos][1]) if not lado else {"facing": lado, "half": "bottom", "shape": "straight", "waterlogged": "false"}
