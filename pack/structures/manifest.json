@@ -4517,11 +4517,11 @@
       "title": "Satélite de Relé Orbital",
       "phase": 17,
       "size": [
-        25,
-        13,
-        19
+        39,
+        21,
+        31
       ],
-      "blocks_non_air": 323,
+      "blocks_non_air": 922,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4540,26 +4540,38 @@
           "pool": "ascension:orbital_relay_satellite",
           "weight": 1,
           "size": [
-            25,
-            13,
-            19
+            39,
+            21,
+            31
           ],
-          "blocks_non_air": 323,
+          "blocks_non_air": 922,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_relay_satellite.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
         "ad_astra:solar_panel",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_pillar",
-        "ae2:drive",
-        "ae2:quartz_glass",
         "computercraft:computer_advanced",
         "computercraft:disk_drive",
-        "simplylight:illuminant_block_on"
+        "computercraft:wireless_modem_advanced",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_aluminum",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },
@@ -4569,11 +4581,11 @@
       "title": "Estaleiro Orbital Abandonado",
       "phase": 17,
       "size": [
-        33,
-        17,
-        25
+        47,
+        23,
+        35
       ],
-      "blocks_non_air": 772,
+      "blocks_non_air": 2602,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4592,27 +4604,37 @@
           "pool": "ascension:orbital_shipyard_berth",
           "weight": 1,
           "size": [
-            33,
-            17,
-            25
+            47,
+            23,
+            35
           ],
-          "blocks_non_air": 772,
+          "blocks_non_air": 2602,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_shipyard_berth.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:iron_plating_slab",
         "ad_astra:oxygen_loader",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
-        "ad_astra:steel_plating",
-        "ae2:crafting_unit",
-        "ae2:quartz_glass",
-        "computercraft:computer_advanced",
-        "mekanism:metallurgic_infuser",
-        "simplylight:illuminant_block_on"
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },
@@ -4622,11 +4644,11 @@
       "title": "Refinaria Orbital de Propelente",
       "phase": 17,
       "size": [
-        29,
-        15,
-        21
+        49,
+        25,
+        39
       ],
-      "blocks_non_air": 922,
+      "blocks_non_air": 3246,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4645,33 +4667,42 @@
           "pool": "ascension:orbital_fuel_refinery",
           "weight": 1,
           "size": [
-            29,
-            15,
-            21
+            49,
+            25,
+            39
           ],
-          "blocks_non_air": 922,
+          "blocks_non_air": 3246,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_fuel_refinery.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:cryo_freezer",
-        "ad_astra:desh_fluid_pipe",
         "ad_astra:fuel_refinery",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
-        "ad_astra:steel_plating",
         "ad_astra_giselle_addon:fuel_loader",
-        "ae2:quartz_glass",
-        "mekanism:electrolytic_separator",
-        "rocketnautics:engine_nozzle",
-        "rocketnautics:engine_pipes",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
         "rocketnautics:hose_anchor",
-        "rocketnautics:magnetic_stabilizer",
-        "rocketnautics:titanium_block"
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },
@@ -4681,11 +4712,11 @@
       "title": "Complexo de Mineração de Asteroide",
       "phase": 17,
       "size": [
-        25,
-        19,
-        25
+        37,
+        27,
+        37
       ],
-      "blocks_non_air": 1145,
+      "blocks_non_air": 2047,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4704,11 +4735,11 @@
           "pool": "ascension:asteroid_mining_rig",
           "weight": 1,
           "size": [
-            25,
-            19,
-            25
+            37,
+            27,
+            37
           ],
-          "blocks_non_air": 1145,
+          "blocks_non_air": 2047,
           "nbt_file": "pack/kubejs/data/ascension/structure/asteroid_mining_rig.nbt"
         }
       ],
@@ -4717,12 +4748,23 @@
         "ad_astra:moon_stone",
         "ad_astra:oxygen_distributor",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
-        "ae2:drive",
-        "ae2:quartz_glass",
+        "ad_astra:steel_pillar",
         "computercraft:computer_normal",
-        "mekanism:enrichment_chamber",
-        "simplylight:illuminant_block_on"
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },
@@ -4732,11 +4774,11 @@
       "title": "Observatório do Espaço Profundo",
       "phase": 17,
       "size": [
+        41,
         27,
-        16,
-        27
+        41
       ],
-      "blocks_non_air": 1048,
+      "blocks_non_air": 2156,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4755,28 +4797,40 @@
           "pool": "ascension:deep_space_observatory",
           "weight": 1,
           "size": [
+            41,
             27,
-            16,
-            27
+            41
           ],
-          "blocks_non_air": 1048,
+          "blocks_non_air": 2156,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_space_observatory.nbt"
         }
       ],
       "recoverable_equipment": [
         "ad_astra:desh_plating",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:solar_panel",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
-        "ae2:crafting_unit",
-        "ae2:drive",
+        "ad_astra:steel_pillar",
         "ae2:quartz_glass",
         "computercraft:computer_advanced",
         "computercraft:monitor_advanced",
-        "simplylight:illuminant_block_on"
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_aluminum",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },
@@ -4786,11 +4840,11 @@
       "title": "Abrigo de Emergência Lunar",
       "phase": 17,
       "size": [
-        23,
-        12,
-        19
+        33,
+        17,
+        27
       ],
-      "blocks_non_air": 1313,
+      "blocks_non_air": 2557,
       "biomes": [
         "ad_astra:lunar_wastelands",
         "rocketnautics:lunar_highlands",
@@ -4811,26 +4865,42 @@
           "pool": "ascension:lunar_emergency_bunker",
           "weight": 1,
           "size": [
-            23,
-            12,
-            19
+            33,
+            17,
+            27
           ],
-          "blocks_non_air": 1313,
+          "blocks_non_air": 2557,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_emergency_bunker.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
+        "ad_astra:moon_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:polished_moon_stone",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
+        "ad_astra:steel_pillar",
+        "ad_astra:steel_plating_stairs",
         "ad_astra_giselle_addon:fuel_loader",
-        "ae2:quartz_glass",
         "computercraft:computer_normal",
-        "simplylight:illuminant_block_on"
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     }
