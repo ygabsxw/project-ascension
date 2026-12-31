@@ -136,7 +136,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:precision_mechanism",
+          "name": "create:cogwheel",
           "weight": 10,
           "functions": [
             {
@@ -165,12 +165,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "ad_astra_giselle_addon:rocket_sensor",
+          "name": "minecraft:compass",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:advanced_control_circuit",
+          "name": "minecraft:redstone",
           "weight": 10
         },
         {

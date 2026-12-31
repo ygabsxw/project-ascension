@@ -26,16 +26,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ae2:calculation_processor"
+          "name": "minecraft:redstone"
         },
         {
           "type": "minecraft:item",
-          "name": "ae2:logic_processor",
+          "name": "immersiveengineering:wire_copper",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_control_circuit",
+          "name": "minecraft:copper_ingot",
           "weight": 2
         }
       ]

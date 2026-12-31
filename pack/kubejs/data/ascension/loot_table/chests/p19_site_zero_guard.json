@@ -44,7 +44,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_iron",
+          "name": "create:andesite_alloy",
           "weight": 2
         }
       ]

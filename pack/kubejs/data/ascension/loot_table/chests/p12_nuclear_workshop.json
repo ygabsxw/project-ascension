@@ -37,7 +37,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_steel",
+          "name": "create:andesite_alloy",
           "weight": 12,
           "functions": [
             {
@@ -193,7 +193,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_control_circuit",
+          "name": "minecraft:redstone",
           "weight": 14,
           "functions": [
             {
@@ -207,7 +207,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:alloy_infused",
+          "name": "create:andesite_alloy",
           "weight": 16,
           "functions": [
             {
@@ -235,7 +235,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_steel",
+          "name": "create:cogwheel",
           "weight": 14,
           "functions": [
             {
@@ -263,7 +263,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "enderio:basic_capacitor",
+          "name": "immersiveengineering:wire_copper",
           "weight": 12,
           "functions": [
             {

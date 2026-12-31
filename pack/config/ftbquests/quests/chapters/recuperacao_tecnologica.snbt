@@ -10,9 +10,9 @@
 	quests: [
 		{
 			description: [
-				"As ruínas guardam máquinas de verdade, desligadas e vazias. Levar uma para casa poupa horas de fabricação."
-				"Cada mod solta a máquina com a própria chave: Wrench no Create, Configurator no Mekanism, Engineer's Hammer no Immersive Engineering, Pneumatic Wrench no PneumaticCraft e Yeta Wrench no Ender IO. Na maioria deles, clique agachado."
-				"Leve também picareta de ferro, baú portátil e comida. Peça de era futura pode ser guardada, mas só funciona quando a era abrir."
+				"As ruínas guardam peças básicas, blocos industriais e equipamentos compatíveis com cada região."
+				"Leve Wrench do Create, picareta de ferro, baú portátil e comida para desmontar e transportar achados inteiros."
+				"Máquinas de eras avançadas foram preservadas apenas em instalações espaciais, quando você já tiver tecnologia para chegar até lá."
 			]
 			icon: { id: "create:wrench" }
 			id: "25B62E2539C7E5F0"
@@ -26,11 +26,11 @@
 			]
 			shape: "gear"
 			size: 1.15d
-			subtitle: "Leve a chave certa e volte com a máquina inteira"
+			subtitle: "Leve a chave certa e volte com peças úteis"
 			tasks: [
 				{
 					id: "407A4AB902BDEEF8"
-					title: "Separei as chaves dos mods que vou desmontar."
+					title: "Separei a Wrench, a picareta e os suprimentos de expedição."
 					type: "checkmark"
 				}
 			]
@@ -41,11 +41,11 @@
 		{
 			dependencies: ["2216E9492026BEB6"]
 			description: [
-				"O bunker industrial guarda Heavy Engineering Blocks, peça cara dos multiblocos do Immersive Engineering."
-				"Procure a oficina no andar de faixa laranja e use a picareta. A fábrica automotiva tem compressor e a mina profunda tem uma dupla de britagem e enriquecimento."
-				"Os baús das oficinas têm cabos, circuitos e chapas. O saque do Lootr é individual, então cada jogador abre o seu."
+				"O bunker industrial, a fábrica automotiva e a mina profunda preservam estruturas metálicas e painéis de engenharia pesada reaproveitáveis na sua oficina."
+				"Procure a sala técnica no andar de faixa laranja e leve os blocos industriais decorativos; o maquinário pesado das eras avançadas já foi desmontado."
+				"Os baús das oficinas continuam com suprimentos individuais pelo Lootr, ajustados para a sua etapa."
 			]
-			icon: { id: "immersiveengineering:heavy_engineering" }
+			icon: { id: "factory_blocks:engineer" }
 			id: "2ADD84D511DF6802"
 			optional: true
 			rewards: [
@@ -65,7 +65,7 @@
 			tasks: [
 				{
 					id: "17D09B6C79954118"
-					item: { count: 1, id: "immersiveengineering:heavy_engineering" }
+					item: { count: 1, id: "factory_blocks:engineer" }
 					type: "item"
 				}
 			]
@@ -80,11 +80,11 @@
 			]
 			min_required_dependencies: 1
 			description: [
-				"A usina nuclear abandonada e a hidrelétrica têm carcaças de turbina do Extreme Reactors."
-				"Vá à casa de máquinas e procure o bloco Reinforced Turbine Casing junto à parede. O reator é cenográfico."
-				"Leve as duas carcaças de reserva. Você vai precisar fabricar outras para montar uma turbina."
+				"A hidrelétrica e a usina abandonada ainda exibem grandes dutos e painéis de ventilação da casa de máquinas."
+				"O maquinário nuclear útil já foi desmontado antes do abandono, mas você pode aproveitar os painéis industriais junto às paredes."
+				"Leve os painéis decorativos para a sua base e recolha os suprimentos nos baús da sala de controle."
 			]
-			icon: { id: "bigreactors:reinforced_turbinecasing" }
+			icon: { id: "factory_blocks:fan_side" }
 			id: "1C424548680C0783"
 			optional: true
 			rewards: [
@@ -104,7 +104,7 @@
 			tasks: [
 				{
 					id: "62E88830F86295EB"
-					item: { count: 1, id: "bigreactors:reinforced_turbinecasing" }
+					item: { count: 1, id: "factory_blocks:fan_side" }
 					type: "item"
 				}
 			]
@@ -121,7 +121,7 @@
 			min_required_dependencies: 1
 			description: [
 				"Procure o Fossil Cleaner no laboratório da escavação, no parque ou no núcleo de operações das ilhas Genesis."
-				"O Fossil Cleaner lava fósseis. Na escavação e no núcleo de operações, a máquina ao lado é o DNA Processor."
+				"Ele lava fósseis para iniciar sua linha genética; os demais equipamentos de DNA terão de ser fabricados na sua base conforme a progressão."
 				"Fósseis e âmbar aparecem nos baús. Guarde as amostras repetidas, porque a leitura de DNA pode falhar."
 			]
 			icon: { id: "jurassicreborn:fossil_cleaner" }
@@ -190,11 +190,11 @@
 		{
 			dependencies: ["7BA92A3FD3A14F9B"]
 			description: [
-				"O centro de dados tem gabinetes do Refined Storage, drives do AE2 e computadores do CC: Tweaked."
-				"Procure um Machine Casing na sala de servidores, junto à parede dos drives. Ele serve de base para máquinas do Refined Storage."
-				"O ME Drive vem sem discos. Procure componentes de armazenamento nos cofres do centro de dados."
+				"O centro de dados ainda mantém terminais do CC: Tweaked e racks industriais antigos."
+				"Os núcleos de rede digital não sobreviveram ao abandono, mas os computadores comuns podem ser retirados e programados na sua base."
+				"Os cofres e escritórios do prédio também guardam discos, redstone e suprimentos iniciais de exploração."
 			]
-			icon: { id: "refinedstorage:machine_casing" }
+			icon: { id: "computercraft:computer_normal" }
 			id: "698483D856C3EBA4"
 			optional: true
 			rewards: [
@@ -210,11 +210,11 @@
 				}
 			]
 			shape: "circle"
-			subtitle: "Dados perdidos, gabinetes inteiros"
+			subtitle: "Dados perdidos, terminais inteiros"
 			tasks: [
 				{
 					id: "2357DD2F3A14833C"
-					item: { count: 1, id: "refinedstorage:machine_casing" }
+					item: { count: 1, id: "computercraft:computer_normal" }
 					type: "item"
 				}
 			]
@@ -273,8 +273,8 @@
 			]
 			min_required_dependencies: 1
 			description: [
-				"Procure o par de boias no armazém do porto, nos cargueiros ou navios de pesquisa naufragados e na doca do farol. Leve a que tem sino."
-				"A base abissal guarda difusor de oxigênio, sonar e tanque de lastro. O submarino acidentado tem sonar, lastro e hélice."
+				"Procure o par de boias no armazém do porto, nos cargueiros ou navios de pesquisa naufragados e na doca do farol e leve a que tem sino."
+				"A base abissal e o submarino acidentado ainda preservam tanques de lastro e hélices básicas."
 				"Deixe uma rota de subida livre e marque a entrada antes de descer."
 			]
 			icon: { id: "hybrid_aquatic:bell_buoy" }
@@ -344,6 +344,6 @@
 			y: 1.5d
 		}
 	]
-	subtitle: ["Desmonte e reaproveite máquinas encontradas nas ruínas"]
+	subtitle: ["Reaproveite equipamentos básicos e peças industriais encontradas nas ruínas"]
 	title: "Expedições · Recuperação Tecnológica"
 }

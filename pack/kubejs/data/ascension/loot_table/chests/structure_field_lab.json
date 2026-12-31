@@ -98,7 +98,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ascension:ancient_telemetry_chip",
+          "name": "minecraft:compass",
           "weight": 25
         },
         {

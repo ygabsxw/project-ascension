@@ -21,21 +21,76 @@ import collections
 import concurrent.futures
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from nbt_lib import read_gzip_nbt
+import registry_index
 
 DATA = ROOT / "pack" / "kubejs" / "data" / "ascension"
 STRUCT_DIR = DATA / "structure"
 LOOT_DIR = DATA / "loot_table"
 F19_DIR = ROOT / "pack" / "structures" / "f19"
+FTBQ_CHAPTERS_DIR = ROOT / "pack" / "config" / "ftbquests" / "quests" / "chapters"
+BASELINE_QUESTS = ROOT / "tools" / "baseline" / "quests_p17.json"
 MANIFEST_PATH = ROOT / "pack" / "structures" / "manifest.json"
 DEFAULT_RULES = ROOT / "tools" / "structure_progression_rules.json"
 
 SAFE_BE_BLOCKS = {"minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest", "minecraft:jigsaw"}
+
+# Mapeia cada missão de item de recuperacao_tecnologica às estruturas reais onde a peça deve existir.
+SALVAGE_QUEST_SOURCES: dict[str, list[str]] = {
+    "2ADD84D511DF6802": ["industrial_bunker", "industrial_village", "automotive_factory"],
+    "1C424548680C0783": ["hydroelectric_dam", "abandoned_nuclear_plant"],
+    "7998F7AEADD58D7D": ["genesis_digsite_lab", "genesis_island_complex", "genesis_research_paddock"],
+    "698483D856C3EBA4": ["abandoned_data_center"],
+    "3293B8E6AC480C25": ["rail_depot", "metro_station_ruin", "genesis_monorail_quarantine"],
+    "1F508A2B61824C48": ["abandoned_port", "cargo_shipwreck", "research_vessel_wreck", "coastal_lighthouse_drydock"],
+}
+FORBIDDEN_SALVAGE_PHRASES = (
+    "Heavy Engineering Blocks",
+    "Reinforced Turbine Casing",
+    "DNA Processor",
+    "Machine Casing",
+    "ME Drive",
+    "difusor de oxigênio",
+    "guarda sonar",
+    "tem sonar",
+)
+
+
+def validate_snbt_syntax(text: str) -> str | None:
+    """Valida balanceamento básico de chaves, colchetes e aspas em SNBT."""
+    stack: list[str] = []
+    in_str = False
+    esc = False
+    pairs = {"}": "{", "]": "["}
+    for lineno, line in enumerate(text.splitlines(), 1):
+        for ch in line:
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch in "{[":
+                stack.append(ch)
+            elif ch in "}]":
+                if not stack or stack[-1] != pairs[ch]:
+                    return f"SNBT desbalanceado na linha {lineno}: '{ch}'"
+                stack.pop()
+        if in_str:
+            return f"String SNBT não fechada na linha {lineno}"
+    if stack:
+        return f"SNBT incompleto no fim do arquivo: {stack}"
+    return None
 
 
 def _parse_nbt_worker(args: tuple[str, list[str]]):
@@ -222,7 +277,14 @@ def is_structure_allowed(sid: str, rule: dict) -> bool:
     return False
 
 
-def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = False, include_excluded: bool = False):
+def audit(
+    rules_path: Path,
+    include_legacy: bool = False,
+    check_loot: bool = False,
+    check_quests: bool = False,
+    include_excluded: bool = False,
+    workers: int = 1,
+):
     rules = json.loads(rules_path.read_text(encoding="utf-8"))
     dim_tiers: dict[str, float] = rules["dimension_access_tier"]
     struct_overrides: dict[str, float] = rules.get("structure_access_overrides", {})
@@ -233,8 +295,13 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
     nbt_files = sorted(STRUCT_DIR.glob("*.nbt"))
 
     nbt_data = {}
-    with concurrent.futures.ProcessPoolExecutor() as ex:
-        for stem, info in ex.map(_parse_nbt_worker, [(str(p), forbidden_be_keys) for p in nbt_files]):
+    if workers > 1:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
+            for stem, info in ex.map(_parse_nbt_worker, [(str(p), forbidden_be_keys) for p in nbt_files]):
+                nbt_data[stem] = info
+    else:
+        for p in nbt_files:
+            stem, info = _parse_nbt_worker((str(p), forbidden_be_keys))
             nbt_data[stem] = info
 
     # Map each structure to its reachable NBTs
@@ -269,7 +336,13 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
     block_violations: list[dict] = []
     be_violations: list[dict] = []
     loot_violations: list[dict] = []
+    loot_quality_issues: list[dict] = []
+    quest_issues: list[dict] = []
     excluded_seen: list[dict] = []
+    struct_present_blocks: dict[str, set[str]] = {}
+
+    reg = registry_index.load()
+    known_items = (reg["items"] | reg["models"] | registry_index.pack_items()) if reg else None
 
     # Check active structures (aggregating block counts per structure across its templates)
     loot_to_structs: dict[str, set[str]] = collections.defaultdict(set)
@@ -287,6 +360,7 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
             for bname, cnt in info["counts"].items():
                 struct_counts[bname] += cnt
                 block_templates[bname].append(f"{stem}({cnt})")
+        struct_present_blocks[sid] = set(struct_counts.keys())
 
         if not include_excluded and sid in excluded_cfg:
             excluded_seen.append({
@@ -373,19 +447,39 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
                 for s in sids
             )
             dims = sorted({structures[s]["dim_key"] for s in sids})
-            data = json.loads(lf.read_text(encoding="utf-8"))
+            try:
+                data = json.loads(lf.read_text(encoding="utf-8"))
+            except Exception as exc:
+                loot_quality_issues.append({"loot_table": lt_id, "issue": f"JSON inválido: {exc}"})
+                continue
             seen_items: set[str] = set()
+            pools_list = data.get("pools", [])
+            if not pools_list:
+                loot_quality_issues.append({"loot_table": lt_id, "issue": "Tabela sem pools"})
 
-            def walk(entries):
+            def walk(entries, out_set):
                 for e in entries:
                     if e.get("type") == "minecraft:item" and e.get("name"):
-                        seen_items.add(e["name"])
-                    walk(e.get("children", []))
+                        out_set.add(e["name"])
+                    walk(e.get("children", []), out_set)
 
-            for pool in data.get("pools", []):
-                walk(pool.get("entries", []))
+            for pi, pool in enumerate(pools_list):
+                p_entries = pool.get("entries", [])
+                if not p_entries:
+                    loot_quality_issues.append({"loot_table": lt_id, "issue": f"Pool {pi} vazio"})
+                    continue
+                p_items: set[str] = set()
+                walk(p_entries, p_items)
+                if not p_items:
+                    loot_quality_issues.append({"loot_table": lt_id, "issue": f"Pool {pi} sem nenhum item real"})
+                seen_items.update(p_items)
+
+            if len(seen_items) < 2:
+                loot_quality_issues.append({"loot_table": lt_id, "issue": f"Tabela com poucos itens distintos ({len(seen_items)})"})
 
             for item in sorted(seen_items):
+                if known_items is not None and item not in known_items:
+                    loot_quality_issues.append({"loot_table": lt_id, "issue": f"Item inexistente no registro: {item}"})
                 lrule = loot_rules.get(item)
                 if not lrule:
                     continue
@@ -401,6 +495,61 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
                         "proposal": lrule.get("proposal", ""),
                     })
 
+    if check_quests:
+        rec_path = FTBQ_CHAPTERS_DIR / "recuperacao_tecnologica.snbt"
+        if not rec_path.is_file():
+            quest_issues.append({"quest": "recuperacao_tecnologica", "issue": f"Arquivo ausente: {rec_path}"})
+        else:
+            txt = rec_path.read_text(encoding="utf-8")
+            syn_err = validate_snbt_syntax(txt)
+            if syn_err:
+                quest_issues.append({"quest": "recuperacao_tecnologica", "issue": syn_err})
+            for phrase in FORBIDDEN_SALVAGE_PHRASES:
+                if phrase in txt:
+                    quest_issues.append({"quest": "recuperacao_tecnologica", "issue": f"Texto ainda cita máquina removida: '{phrase}'"})
+
+            # Check preserved IDs against quests_p17 baseline
+            if BASELINE_QUESTS.is_file():
+                base = json.loads(BASELINE_QUESTS.read_text(encoding="utf-8"))
+                found_ids = set(re.findall(r'^\t+id:\s*"([A-F0-9]{16})"$', txt, re.M))
+                for qid_expected in SALVAGE_QUEST_SOURCES:
+                    if qid_expected not in found_ids:
+                        quest_issues.append({"quest": qid_expected, "issue": "ID de missão de recuperacao_tecnologica ausente"})
+                # Also verify all IDs from baseline that belong to this chapter are present (when chapter exists)
+                expected_fixed = {
+                    "4EB6F0D7D9B701D8", "25B62E2539C7E5F0", "2ADD84D511DF6802", "1C424548680C0783",
+                    "7998F7AEADD58D7D", "32E073DAE2C9DC91", "698483D856C3EBA4", "3293B8E6AC480C25",
+                    "1F508A2B61824C48", "303066B8BE5B9DFA",
+                    "407A4AB902BDEEF8", "17D09B6C79954118", "62E88830F86295EB", "3F8F44D74A90B887",
+                    "4DD57395665A4A8D", "2357DD2F3A14833C", "5711113AC3861019", "2A04376C1FE9ED8C",
+                    "4E9C66204CD80807",
+                }
+                missing_ids = sorted(expected_fixed - found_ids)
+                if missing_ids:
+                    quest_issues.append({"quest": "recuperacao_tecnologica", "issue": f"IDs preservados ausentes: {missing_ids}"})
+
+            # Parse quests inside recuperacao_tecnologica.snbt
+            q_section = txt.split("\tquests: [\n", 1)[1] if "\tquests: [\n" in txt else ""
+            for qc in re.split(r"(?:^|\n)\t\t\{\n", q_section)[1:]:
+                m_id = re.search(r'(?:^|\n)\t\t\tid:\s*"([A-F0-9]{16})"', qc)
+                if not m_id:
+                    continue
+                qid = m_id.group(1)
+                for ref_item in re.findall(r'(?:icon|item):\s*\{[^}]*\bid:\s*"([a-z0-9_]+:[a-z0-9_/.-]+)"', qc):
+                    if known_items is not None and ref_item not in known_items:
+                        quest_issues.append({"quest": qid, "issue": f"Item inexistente no registro: {ref_item}"})
+                tasks_sec = qc.split("\t\t\ttasks: [", 1)[-1]
+                task_items = re.findall(r'item:\s*\{[^}]*\bid:\s*"([a-z0-9_]+:[a-z0-9_/.-]+)"', tasks_sec)
+                if qid in SALVAGE_QUEST_SOURCES and task_items:
+                    sources = SALVAGE_QUEST_SOURCES[qid]
+                    for ti in task_items:
+                        found_in = [s for s in sources if ti in struct_present_blocks.get(s, set())]
+                        if not found_in:
+                            quest_issues.append({
+                                "quest": qid,
+                                "issue": f"Item de tarefa '{ti}' não encontrado em nenhuma das estruturas de origem {sources}",
+                            })
+
     return {
         "summary": {
             "total_nbt_files": len(nbt_files),
@@ -414,28 +563,41 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
             "violating_structures": len({v["structure"] for v in block_violations}),
             "be_violations": len(be_violations),
             "loot_violations": len(loot_violations),
+            "loot_quality_issues": len(loot_quality_issues),
+            "quest_issues": len(quest_issues),
+            "registry_checked": known_items is not None,
         },
         "excluded_structures": excluded_seen,
         "block_violations": block_violations,
         "be_violations": be_violations,
         "loot_violations": loot_violations,
+        "loot_quality_issues": loot_quality_issues,
+        "quest_issues": quest_issues,
     }
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Verifica blocos acima da etapa permitida nas construções.")
+    ap = argparse.ArgumentParser(description="Verifica blocos, loot e missões contra as regras de progressão.")
     ap.add_argument("--rules", type=Path, default=DEFAULT_RULES, help="Caminho do arquivo JSON de regras.")
     ap.add_argument("--include-legacy", action="store_true", help="Inclui os 13 NBT legados fora de pool ativo.")
     ap.add_argument("--include-excluded", action="store_true", help="Inclui estruturas marcadas em temporary_excluded_structures.")
     ap.add_argument("--check-loot", action="store_true", help="Verifica também tabelas de loot referenciadas.")
+    ap.add_argument("--check-quests", action="store_true", help="Verifica recuperacao_tecnologica.snbt (SNBT, IDs e existência nas construções).")
+    ap.add_argument("--check-all", action="store_true", help="Ativa --check-loot e --check-quests juntos.")
+    ap.add_argument("--workers", type=int, default=1, help="Número de processos (padrão 1 para baixo uso de CPU).")
     ap.add_argument("--json", type=Path, default=None, help="Grava relatório completo em JSON.")
     args = ap.parse_args()
+
+    check_loot = args.check_loot or args.check_all
+    check_quests = args.check_quests or args.check_all
 
     report = audit(
         args.rules,
         include_legacy=args.include_legacy,
-        check_loot=args.check_loot,
+        check_loot=check_loot,
+        check_quests=check_quests,
         include_excluded=args.include_excluded,
+        workers=args.workers,
     )
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
@@ -447,11 +609,17 @@ def main():
         f"Estruturas: {s['worldgen_structures']} (exceções temporárias={s['excluded_structures']}) | "
         f"NBTs lidos: {s['total_nbt_files']} (ativos={s['active_nbts']}, legados={s['legacy_only_nbts']}, órfãos={len(s['orphan_nbts'])})"
     )
+    extra = ""
+    if check_loot:
+        extra += f" | Violações de loot: {s['loot_violations']} | Qualidade/registro loot: {s['loot_quality_issues']}"
+    if check_quests:
+        extra += f" | Problemas em missões: {s['quest_issues']}"
+    if check_loot or check_quests:
+        extra += f" | Registro validado: {'sim' if s['registry_checked'] else 'NÃO (cache ausente)'}"
     print(
         f"Violações de blocos: {s['block_violations']} ocorrências "
         f"({s['unique_violating_blocks']} blocos únicos em {s['violating_structures']} estruturas) | "
-        f"BlockEntities com carga: {s['be_violations']}"
-        + (f" | Violações de loot: {s['loot_violations']}" if args.check_loot else "")
+        f"BlockEntities com carga: {s['be_violations']}{extra}"
     )
 
     if report["excluded_structures"]:
@@ -479,7 +647,7 @@ def main():
                     f"(req Era {v['min_tier']:g}) => {v['action']}{sub}{tag}"
                 )
 
-    if args.check_loot and report["loot_violations"]:
+    if check_loot and report["loot_violations"]:
         print("\n[TABELAS DE LOOT ACIMA DA ETAPA]")
         by_item = collections.defaultdict(list)
         for v in report["loot_violations"]:
@@ -488,7 +656,22 @@ def main():
             tables = [r["loot_table"] for r in rows]
             print(f"  - {item} (req Era {req:g}): {len(tables)} tabelas ({', '.join(tables[:5])}{'...' if len(tables) > 5 else ''})")
 
-    has_fail = bool(report["block_violations"] or report["be_violations"] or (args.check_loot and report["loot_violations"]))
+    if check_loot and report["loot_quality_issues"]:
+        print("\n[PROBLEMAS DE QUALIDADE/REGISTRO EM TABELAS DE LOOT]")
+        for q in report["loot_quality_issues"]:
+            print(f"  - {q['loot_table']}: {q['issue']}")
+
+    if check_quests and report["quest_issues"]:
+        print("\n[PROBLEMAS EM MISSÕES (recuperacao_tecnologica)]")
+        for q in report["quest_issues"]:
+            print(f"  - {q['quest']}: {q['issue']}")
+
+    has_fail = bool(
+        report["block_violations"]
+        or report["be_violations"]
+        or (check_loot and (report["loot_violations"] or report["loot_quality_issues"]))
+        or (check_quests and report["quest_issues"])
+    )
     sys.exit(1 if has_fail else 0)
 
 

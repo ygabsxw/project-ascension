@@ -169,17 +169,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "create_submarine:oxygene_diffuser",
+          "name": "minecraft:copper_ingot",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "create_submarine:sonar",
+          "name": "minecraft:compass",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "create:precision_mechanism",
+          "name": "create:cogwheel",
           "weight": 12
         },
         {
@@ -326,7 +326,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:plastic_sheet",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 14,
           "functions": [
             {
@@ -392,17 +392,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "createdieselgenerators:distillation_controller",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:steel_mechanism",
+          "name": "create:andesite_alloy",
           "weight": 14
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:surface_scanner",
+          "name": "minecraft:compass",
           "weight": 6
         },
         {

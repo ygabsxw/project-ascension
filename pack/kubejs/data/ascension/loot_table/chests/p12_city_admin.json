@@ -84,7 +84,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ascension:ancient_telemetry_chip",
+          "name": "minecraft:compass",
           "weight": 28
         },
         {
@@ -254,12 +254,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ae2:logic_processor",
+          "name": "minecraft:redstone",
           "weight": 14
         },
         {
           "type": "minecraft:item",
-          "name": "refinedstorage:basic_processor",
+          "name": "immersiveengineering:wire_copper",
           "weight": 14
         },
         {
@@ -269,12 +269,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_control_circuit",
+          "name": "minecraft:copper_ingot",
           "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "enderio:basic_capacitor",
+          "name": "create:andesite_alloy",
           "weight": 14
         },
         {

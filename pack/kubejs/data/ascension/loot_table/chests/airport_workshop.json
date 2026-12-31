@@ -72,7 +72,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:brass_ingot",
+          "name": "create:zinc_ingot",
           "weight": 12,
           "functions": [
             {
@@ -136,7 +136,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:electron_tube",
+          "name": "minecraft:redstone",
           "weight": 14,
           "functions": [
             {

@@ -45,7 +45,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_steel",
+          "name": "immersiveengineering:component_iron",
           "weight": 2
         },
         {

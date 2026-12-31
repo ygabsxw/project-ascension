@@ -263,7 +263,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "industrialforegoing:plastic",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 12,
           "functions": [
             {

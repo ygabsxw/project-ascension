@@ -37,11 +37,16 @@
   "structure_access_overrides": {},
   "temporary_excluded_structures": {
     "abandoned_nuclear_plant": {
-      "templates": ["abandoned_nuclear_plant_a", "abandoned_nuclear_plant_b"],
+      "templates": [
+        "abandoned_nuclear_plant_a",
+        "abandoned_nuclear_plant_b"
+      ],
       "reason": "Exceção temporária: estrutura em reconstrução em paralelo; o passo automático será aplicado na integração."
     },
     "orbital_fuel_refinery": {
-      "templates": ["orbital_fuel_refinery"],
+      "templates": [
+        "orbital_fuel_refinery"
+      ],
       "reason": "Exceção temporária: estrutura em ajuste em outra branch; o passo automático será aplicado na integração."
     }
   },
@@ -70,31 +75,146 @@
     "charge"
   ],
   "namespace_defaults": {
-    "projecte": { "min_tier": 4.0, "action": "TIRAR", "reason": "Transmutação/EMC fora de estruturas naturais." },
-    "draconicevolution": { "min_tier": 8.0, "action": "TIRAR", "reason": "Endgame Draconic Evolution." },
-    "avaritia": { "min_tier": 9.0, "action": "TIRAR", "reason": "Endgame Re:Avaritia." },
-    "fluxnetworks": { "min_tier": 4.0, "action": "TIRAR", "reason": "Rede sem fio FE travada na Era IV." },
-    "entangled": { "min_tier": 5.0, "action": "TIRAR", "reason": "Acesso remoto travado na Era V." },
-    "tesseract": { "min_tier": 5.0, "action": "TIRAR", "reason": "Transporte interdimensional travado na Era V." },
-    "quarryplus": { "min_tier": 5.0, "action": "TIRAR", "reason": "Mineradora automática travada na Era V." },
-    "industrialforegoingsouls": { "min_tier": 6.0, "action": "TIRAR", "reason": "Aceleração de máquinas travada na Era VI." },
-    "ae2": { "min_tier": 5.0, "action": "TROCAR", "substitute": "factory_blocks:megacell", "reason": "Rede digital ME é pilar da Era V." },
-    "refinedstorage": { "min_tier": 5.0, "action": "TROCAR", "substitute": "factory_blocks:megacell", "reason": "Rede digital RS é pilar da Era V." },
-    "mekanism": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:factory", "reason": "Mekanism é Rota A da Era IV." },
-    "mekanismgenerators": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:fan_side", "reason": "Geradores Mekanism pertencem à Era IV–VI." },
-    "modern_industrialization": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:sturdy", "reason": "Modern Industrialization elétrico/aço pertence à Era IV." },
-    "extended_industrialization": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:wgpanel", "reason": "Addon de máquinas elétricas do MI (Era IV+)." },
-    "oritech": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:engineer", "reason": "Oritech é Rota C da Era IV." },
-    "enderio": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:metalbox", "reason": "Ender IO integra a Rota C da Era IV." },
-    "industrialforegoing": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:grate", "reason": "Industrial Foregoing usa plástico e pertence à Era IV." },
-    "pneumaticcraft": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:metalbox", "reason": "PneumaticCraft inicia na Era III–IV e alimenta o PCB da Era VI." },
-    "bigreactors": { "min_tier": 6.0, "action": "TROCAR", "substitute": "factory_blocks:fan_side", "reason": "Extreme Reactors é Rota B da Era VI (Nuclear)." },
-    "powah": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:wgpanel", "reason": "Powah usa Dielectric Casing (marco Era III) e gera FE." },
-    "ad_astra": { "min_tier": 7.0, "action": "TROCAR", "substitute": "ad_astra:steel_factory_block", "reason": "Máquinas espaciais Ad Astra pertencem à Era VII+." },
-    "ad_astra_giselle_addon": { "min_tier": 7.0, "action": "TROCAR", "substitute": "ad_astra:steel_factory_block", "reason": "Addon espacial Ad Astra (Era VII–VIII)." },
-    "ad_astranautics": { "min_tier": 6.0, "action": "TIRAR", "reason": "Propulsão espacial travada na Era VI." },
-    "rocketnautics": { "min_tier": 7.0, "action": "TROCAR", "substitute": "ad_astra:steel_plating", "reason": "Componentes espaciais Cosmonautics (Era VI–VII)." },
-    "cosmowarp": { "min_tier": 8.0, "action": "TIRAR", "reason": "Tecnologia de dobra espacial (Era VIII–IX)." }
+    "projecte": {
+      "min_tier": 4.0,
+      "action": "TIRAR",
+      "reason": "Transmutação/EMC fora de estruturas naturais."
+    },
+    "draconicevolution": {
+      "min_tier": 8.0,
+      "action": "TIRAR",
+      "reason": "Endgame Draconic Evolution."
+    },
+    "avaritia": {
+      "min_tier": 9.0,
+      "action": "TIRAR",
+      "reason": "Endgame Re:Avaritia."
+    },
+    "fluxnetworks": {
+      "min_tier": 4.0,
+      "action": "TIRAR",
+      "reason": "Rede sem fio FE travada na Era IV."
+    },
+    "entangled": {
+      "min_tier": 5.0,
+      "action": "TIRAR",
+      "reason": "Acesso remoto travado na Era V."
+    },
+    "tesseract": {
+      "min_tier": 5.0,
+      "action": "TIRAR",
+      "reason": "Transporte interdimensional travado na Era V."
+    },
+    "quarryplus": {
+      "min_tier": 5.0,
+      "action": "TIRAR",
+      "reason": "Mineradora automática travada na Era V."
+    },
+    "industrialforegoingsouls": {
+      "min_tier": 6.0,
+      "action": "TIRAR",
+      "reason": "Aceleração de máquinas travada na Era VI."
+    },
+    "ae2": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:megacell",
+      "reason": "Rede digital ME é pilar da Era V."
+    },
+    "refinedstorage": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:megacell",
+      "reason": "Rede digital RS é pilar da Era V."
+    },
+    "mekanism": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Mekanism é Rota A da Era IV."
+    },
+    "mekanismgenerators": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:fan_side",
+      "reason": "Geradores Mekanism pertencem à Era IV–VI."
+    },
+    "modern_industrialization": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:sturdy",
+      "reason": "Modern Industrialization elétrico/aço pertence à Era IV."
+    },
+    "extended_industrialization": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:wgpanel",
+      "reason": "Addon de máquinas elétricas do MI (Era IV+)."
+    },
+    "oritech": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:engineer",
+      "reason": "Oritech é Rota C da Era IV."
+    },
+    "enderio": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Ender IO integra a Rota C da Era IV."
+    },
+    "industrialforegoing": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:grate",
+      "reason": "Industrial Foregoing usa plástico e pertence à Era IV."
+    },
+    "pneumaticcraft": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "PneumaticCraft inicia na Era III–IV e alimenta o PCB da Era VI."
+    },
+    "bigreactors": {
+      "min_tier": 6.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:fan_side",
+      "reason": "Extreme Reactors é Rota B da Era VI (Nuclear)."
+    },
+    "powah": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:wgpanel",
+      "reason": "Powah usa Dielectric Casing (marco Era III) e gera FE."
+    },
+    "ad_astra": {
+      "min_tier": 7.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "reason": "Máquinas espaciais Ad Astra pertencem à Era VII+."
+    },
+    "ad_astra_giselle_addon": {
+      "min_tier": 7.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "reason": "Addon espacial Ad Astra (Era VII–VIII)."
+    },
+    "ad_astranautics": {
+      "min_tier": 6.0,
+      "action": "TIRAR",
+      "reason": "Propulsão espacial travada na Era VI."
+    },
+    "rocketnautics": {
+      "min_tier": 7.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_plating",
+      "reason": "Componentes espaciais Cosmonautics (Era VI–VII)."
+    },
+    "cosmowarp": {
+      "min_tier": 8.0,
+      "action": "TIRAR",
+      "reason": "Tecnologia de dobra espacial (Era VIII–IX)."
+    }
   },
   "decorative_allowlist": [
     "ad_astra:calorite_pillar",
@@ -847,16 +967,76 @@
       "substitute": "factory_blocks:cables",
       "reason": "Mantido como exceção ferroviária com limite (<=4 por construção); trocar fora das ferroviárias ou acima do limite."
     },
-    "createdeco:blue_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_blue", "reason": "Herda Item Vault do Create (contêiner funcional + peso de tick/memória em massa)." },
-    "createdeco:brown_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_brown", "reason": "Herda Item Vault do Create em grande quantidade." },
-    "createdeco:cyan_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_cyan", "reason": "Herda Item Vault do Create em grande quantidade." },
-    "createdeco:gray_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_gray", "reason": "Herda Item Vault do Create em grande quantidade." },
-    "createdeco:green_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_green", "reason": "Herda Item Vault do Create em grande quantidade." },
-    "createdeco:light_blue_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_light_blue", "reason": "Herda Item Vault do Create em grande quantidade." },
-    "createdeco:orange_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_orange", "reason": "Herda Item Vault do Create em grande quantidade." },
-    "createdeco:red_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_red", "reason": "Herda Item Vault do Create em grande quantidade." },
-    "createdeco:white_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_white", "reason": "Herda Item Vault do Create em grande quantidade." },
-    "createdeco:yellow_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_yellow", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:blue_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_blue",
+      "reason": "Herda Item Vault do Create (contêiner funcional + peso de tick/memória em massa)."
+    },
+    "createdeco:brown_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_brown",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
+    "createdeco:cyan_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_cyan",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
+    "createdeco:gray_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_gray",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
+    "createdeco:green_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_green",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
+    "createdeco:light_blue_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_light_blue",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
+    "createdeco:orange_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_orange",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
+    "createdeco:red_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_red",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
+    "createdeco:white_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_white",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
+    "createdeco:yellow_shipping_container": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_colored_yellow",
+      "reason": "Herda Item Vault do Create em grande quantidade."
+    },
     "industrialforegoing:conveyor": {
       "min_tier": 4.0,
       "action": "TROCAR",
@@ -911,14 +1091,42 @@
       "substitute": "minecraft:cartography_table",
       "reason": "Exige Brass Casing + Precision Mechanism (Era III) no Overworld."
     },
-    "simulated:brown_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
-    "simulated:green_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
-    "simulated:light_blue_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
-    "simulated:red_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
-    "simulated:yellow_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
+    "simulated:brown_portable_engine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Motor portátil de veículo (Era III) no Overworld."
+    },
+    "simulated:green_portable_engine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Motor portátil de veículo (Era III) no Overworld."
+    },
+    "simulated:light_blue_portable_engine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Motor portátil de veículo (Era III) no Overworld."
+    },
+    "simulated:red_portable_engine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Motor portátil de veículo (Era III) no Overworld."
+    },
+    "simulated:yellow_portable_engine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Motor portátil de veículo (Era III) no Overworld."
+    },
     "jurassicreborn:fossil_cleaner": {
       "min_tier": 3.0,
-      "allowed_structure_prefixes": ["genesis_", "p19_genesis_"],
+      "allowed_structure_prefixes": [
+        "genesis_",
+        "p19_genesis_"
+      ],
       "action": "TROCAR",
       "substitute": "factory_blocks:metalbox",
       "reason": "Permitido apenas nas construções Genesis; trocar nos locais fora dela (p19_sea_abyssal_lab, p19_sea_icebreaker, p19_link_science)."
@@ -1169,58 +1377,1249 @@
     }
   },
   "loot_rules": {
-    "pneumaticcraft:printed_circuit_board": { "min_tier": 6.0, "proposal": "TIRAR das 9 tabelas do Overworld (ingrediente direto do marco Era VI aerospace_controller); manter apenas em p17_observatory_vault (Órbita)." },
-    "mekanism:advanced_control_circuit": { "min_tier": 4.0, "proposal": "TIRAR das 10 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor)." },
-    "mekanism:alloy_reinforced": { "min_tier": 4.0, "proposal": "TIRAR de p12_nuclear_core (Overworld, ingrediente direto Era IV); manter em p17_refinery_vault (Órbita)." },
-    "mekanism:basic_energy_cube": { "min_tier": 4.0, "proposal": "TIRAR máquina pronta das 3 tabelas de abandoned_nuclear_plant (Overworld)." },
-    "mekanism:basic_control_circuit": { "min_tier": 4.0, "proposal": "TIRAR das 15 tabelas do Overworld (componente Era IV); manter em p17_shipyard_vault (Órbita)." },
-    "mekanism:alloy_infused": { "min_tier": 4.0, "proposal": "TIRAR das tabelas do Overworld (20 tabelas, componente Era IV); manter nas tabelas espaciais (Era VII+)." },
-    "mekanism:hdpe_sheet": { "min_tier": 4.0, "proposal": "TIRAR de p12_nuclear_core (Overworld); manter em p19_space_europa_dock (Europa)." },
-    "enderio:double_layer_capacitor": { "min_tier": 4.0, "proposal": "TIRAR das 6 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor)." },
-    "enderio:basic_capacitor": { "min_tier": 4.0, "proposal": "TIRAR das 11 tabelas do Overworld (componente Era IV)." },
-    "enderio:dark_steel_ingot": { "min_tier": 4.0, "proposal": "TIRAR das 3 tabelas de abandoned_nuclear_plant (Overworld)." },
-    "oritech:biosteel_ingot": { "min_tier": 4.0, "proposal": "TIRAR das 16 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor)." },
-    "oritech:motor": { "min_tier": 4.0, "proposal": "TIRAR das 6 tabelas do Overworld (componente chave das máquinas Oritech Era IV)." },
-    "modern_industrialization:analog_circuit": { "min_tier": 4.0, "proposal": "TIRAR das 6 tabelas do Overworld (circuito elétrico MI Era IV)." },
-    "ae2:calculation_processor": { "min_tier": 5.0, "proposal": "TIRAR de p19_nexus_data, p19_site_zero_council e p19_end_containment_log (Era V no Overworld/End)." },
-    "ae2:logic_processor": { "min_tier": 5.0, "proposal": "TIRAR das 11 tabelas do Overworld (Era V); manter em p17_observatory_tech (Órbita)." },
-    "ae2:cell_component_1k": { "min_tier": 5.0, "proposal": "TIRAR de p19_nexus_data (Overworld, célula de armazenamento ME Era V)." },
-    "ae2:fluix_crystal": { "min_tier": 5.0, "proposal": "TIRAR das 3 tabelas do Overworld (ingrediente direto do marco Era V); manter em mars_comms." },
-    "ae2:certus_quartz_crystal": { "min_tier": 5.0, "proposal": "Avaliar/TIRAR das 4 tabelas do Overworld (dispensa busca de meteorito AE2)." },
-    "ae2:printed_silicon": { "min_tier": 5.0, "proposal": "TIRAR de abandoned_nuclear_plant (Overworld)." },
-    "refinedstorage:basic_processor": { "min_tier": 5.0, "proposal": "TIRAR das 7 tabelas do Overworld (processador RS Era V)." },
-    "refinedstorage:quartz_enriched_iron": { "min_tier": 5.0, "proposal": "TIRAR das 3 tabelas do Overworld (ingrediente direto do marco Era V)." },
-    "immersiveengineering:coil_lv": { "min_tier": 3.0, "proposal": "TIRAR das 16 tabelas do Overworld (ingrediente direto do marco Era III electrical_core)." },
-    "immersiveengineering:component_electronic_adv": { "min_tier": 4.0, "proposal": "TIRAR de p12_nuclear_core e p19_helios_source (Overworld, Era IV)." },
-    "immersiveengineering:component_electronic": { "min_tier": 3.0, "proposal": "TIRAR das 9 tabelas do Overworld (Era III–IV)." },
-    "immersiveengineering:component_steel": { "min_tier": 3.0, "proposal": "TIRAR das tabelas do Overworld (Era III)." },
-    "immersiveengineering:component_iron": { "min_tier": 2.0, "proposal": "Avaliar/reduzir nas 31 tabelas do Overworld (ingrediente direto do marco Era II mechanical_assembly, Rota B)." },
-    "create:brass_ingot": { "min_tier": 2.0, "proposal": "Avaliar/TIRAR das 49 tabelas do Overworld (ingrediente direto do marco Era II, pula Blaze Burner)." },
-    "create:electron_tube": { "min_tier": 3.0, "proposal": "TIRAR das 15 tabelas do Overworld (ingrediente direto do marco Era III)." },
-    "create:precision_mechanism": { "min_tier": 3.0, "proposal": "TIRAR das 19 tabelas do Overworld (componente caro Era III)." },
-    "create:railway_casing": { "min_tier": 3.0, "proposal": "TIRAR das 2 tabelas do Overworld (exige Brass Casing + Sturdy Sheet)." },
-    "create_submarine:oxygene_diffuser": { "min_tier": 3.0, "proposal": "TIRAR das 6 tabelas do Overworld (máquina Era III e ingrediente direto de abyssal_catalyst)." },
-    "create_submarine:sonar": { "min_tier": 3.0, "proposal": "TIRAR das 6 tabelas do Overworld (máquina Era III com Precision Mechanism)." },
-    "createdieselgenerators:distillation_controller": { "min_tier": 3.0, "proposal": "TIRAR das 3 tabelas do Overworld (controlador de torre de destilação Era III)." },
-    "tfmg:surface_scanner": { "min_tier": 3.0, "proposal": "TIRAR das 3 tabelas do Overworld (máquina TFMG Era III)." },
-    "tfmg:steel_mechanism": { "min_tier": 3.0, "proposal": "TIRAR das 5 tabelas do Overworld (componente Era III)." },
-    "tfmg:circuit_board": { "min_tier": 3.0, "proposal": "TIRAR de p12_refinery_control (Overworld)." },
-    "industrialforegoing:plastic": { "min_tier": 4.0, "proposal": "TIRAR das 25 tabelas do Overworld (pula cadeia de látex/plástico Era IV)." },
-    "tfmg:plastic_sheet": { "min_tier": 3.0, "proposal": "TIRAR das 10 tabelas do Overworld (unificado com #c:plastics, pula refino Era III–IV)." },
-    "pneumaticcraft:ingot_iron_compressed": { "min_tier": 3.0, "proposal": "TIRAR das 16 tabelas do Overworld (pula entrada do PneumaticCraft)." },
-    "ad_astra_giselle_addon:rocket_sensor": { "min_tier": 6.0, "proposal": "TIRAR de airport_tower (Overworld, item espacial Era VI+)." },
-    "ad_astra:ostrum_ingot": { "min_tier": 7.2, "proposal": "TIRAR de lunar_parts (Lua) e p12_orbital (Órbita Tier 1) — Ostrum é metal exclusivo de Marte (Tier 2) e ingrediente do marco Era VII." },
-    "ad_astra:ostrum_plate": { "min_tier": 7.2, "proposal": "TIRAR de p17_observatory_vault e p17_refinery_vault (Órbita Tier 1, antes de Marte)." },
-    "ad_astra:cryo_freezer": { "min_tier": 7.2, "proposal": "TIRAR máquina pronta de p17_refinery_vault (Órbita Tier 1, receita exige Ostrum de Marte)." },
-    "ad_astra:energizer": { "min_tier": 7.2, "proposal": "TIRAR máquina pronta de p17_refinery_vault (Órbita Tier 1, receita exige Ostrum de Marte)." },
-    "adastraplanets:abyssium_nugget": { "min_tier": 8.0, "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — Abyssium é metal de Europa (Tier 5, Era VIII)." },
-    "adastraplanets:albedon_nugget": { "min_tier": 8.0, "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — metal de planeta externo (Era VIII+)." },
-    "adastraplanets:aurorium_nugget": { "min_tier": 8.0, "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — Aurorium é metal de Ganimedes (Tier 5, Era VIII)." },
-    "cosmowarp:warp_crystal": { "min_tier": 8.0, "proposal": "TIRAR de p17_asteroid_vault e p17_observatory_vault (Órbita Tier 1, Era VII — componente do Warp Drive Era VIII)." },
-    "ad_astra:calorite_ingot": { "min_tier": 7.4, "proposal": "Avaliar em p12_mercury_obs (Mercúrio é Tier 3 igual a Vênus, mas Calorite é nativo de Vênus); manter em Vênus e Glacio." },
-    "ascension:ancient_telemetry_chip": { "min_tier": 4.0, "proposal": "DÚVIDA: Phase 4 previa só em Ancient City/Stronghold/Lua, mas hoje está em 25+ tabelas de superfície do Overworld (atalho para 2x digital_processor)." },
-    "minecraft:diamond_pickaxe": { "min_tier": 2.0, "proposal": "Avaliar/TIRAR de p12_mine_core (Overworld Era I, pula a picareta de ferro da Era I)." },
-    "minecraft:totem_of_undying": { "min_tier": 3.0, "proposal": "Avaliar/TIRAR de p12_hospital_vault (Overworld Era I, item de Woodland Mansion/Raid)." },
-    "minecraft:enchanted_golden_apple": { "min_tier": 3.0, "proposal": "Avaliar/TIRAR de p12_hospital_vault (Overworld Era I)." }
+    "pneumaticcraft:printed_circuit_board": {
+      "min_tier": 6.0,
+      "proposal": "TIRAR das 9 tabelas do Overworld (ingrediente direto do marco Era VI aerospace_controller); manter apenas em p17_observatory_vault (Órbita).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ],
+        "era2": [
+          "minecraft:quartz",
+          "minecraft:redstone",
+          "immersiveengineering:component_iron"
+        ]
+      }
+    },
+    "mekanism:advanced_control_circuit": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 10 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "mekanism:alloy_reinforced": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR de p12_nuclear_core (Overworld, ingrediente direto Era IV); manter em p17_refinery_vault (Órbita).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:zinc_ingot",
+          "minecraft:iron_ingot",
+          "minecraft:copper_ingot",
+          "create:iron_sheet",
+          "create:copper_sheet",
+          "minecraft:iron_nugget"
+        ]
+      }
+    },
+    "mekanism:basic_energy_cube": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR máquina pronta das 3 tabelas de abandoned_nuclear_plant (Overworld).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:lantern",
+          "minecraft:copper_ingot"
+        ]
+      }
+    },
+    "mekanism:basic_control_circuit": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 15 tabelas do Overworld (componente Era IV); manter em p17_shipyard_vault (Órbita).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "mekanism:alloy_infused": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das tabelas do Overworld (20 tabelas, componente Era IV); manter nas tabelas espaciais (Era VII+).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:zinc_ingot",
+          "minecraft:iron_ingot",
+          "minecraft:copper_ingot",
+          "create:iron_sheet",
+          "create:copper_sheet",
+          "minecraft:iron_nugget"
+        ]
+      }
+    },
+    "mekanism:hdpe_sheet": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR de p12_nuclear_core (Overworld); manter em p19_space_europa_dock (Europa).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:treated_wood_horizontal",
+          "minecraft:coal",
+          "create:fluid_pipe",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "minecraft:bucket"
+        ]
+      }
+    },
+    "enderio:double_layer_capacitor": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 6 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "enderio:basic_capacitor": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 11 tabelas do Overworld (componente Era IV).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "enderio:dark_steel_ingot": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 3 tabelas de abandoned_nuclear_plant (Overworld).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:zinc_ingot",
+          "minecraft:iron_ingot",
+          "minecraft:copper_ingot",
+          "create:iron_sheet",
+          "create:copper_sheet",
+          "minecraft:iron_nugget"
+        ]
+      }
+    },
+    "oritech:biosteel_ingot": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 16 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:zinc_ingot",
+          "minecraft:iron_ingot",
+          "minecraft:copper_ingot",
+          "create:iron_sheet",
+          "create:copper_sheet",
+          "minecraft:iron_nugget"
+        ]
+      }
+    },
+    "oritech:motor": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 6 tabelas do Overworld (componente chave das máquinas Oritech Era IV).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:cogwheel",
+          "create:shaft",
+          "minecraft:iron_ingot",
+          "create:iron_sheet",
+          "immersiveengineering:treated_wood_horizontal"
+        ]
+      }
+    },
+    "modern_industrialization:analog_circuit": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 6 tabelas do Overworld (circuito elétrico MI Era IV).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "ae2:calculation_processor": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR de p19_nexus_data, p19_site_zero_council e p19_end_containment_log (Era V no Overworld/End).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ],
+        "era2": [
+          "minecraft:quartz",
+          "minecraft:ender_pearl",
+          "minecraft:redstone"
+        ]
+      }
+    },
+    "ae2:logic_processor": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR das 11 tabelas do Overworld (Era V); manter em p17_observatory_tech (Órbita).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "ae2:cell_component_1k": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR de p19_nexus_data (Overworld, célula de armazenamento ME Era V).",
+      "replacements": {
+        "era1": [
+          "computercraft:disk",
+          "minecraft:redstone",
+          "minecraft:glass",
+          "minecraft:copper_ingot",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "ae2:fluix_crystal": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR das 3 tabelas do Overworld (ingrediente direto do marco Era V); manter em mars_comms.",
+      "replacements": {
+        "era1": [
+          "minecraft:amethyst_shard",
+          "minecraft:lapis_lazuli",
+          "minecraft:redstone",
+          "minecraft:copper_ingot"
+        ]
+      }
+    },
+    "ae2:certus_quartz_crystal": {
+      "min_tier": 5.0,
+      "proposal": "Avaliar/TIRAR das 4 tabelas do Overworld (dispensa busca de meteorito AE2).",
+      "replacements": {
+        "era1": [
+          "minecraft:amethyst_shard",
+          "minecraft:lapis_lazuli",
+          "minecraft:iron_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "ae2:printed_silicon": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR de abandoned_nuclear_plant (Overworld).",
+      "replacements": {
+        "era1": [
+          "minecraft:glass",
+          "minecraft:redstone",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "refinedstorage:basic_processor": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR das 7 tabelas do Overworld (processador RS Era V).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "refinedstorage:quartz_enriched_iron": {
+      "min_tier": 5.0,
+      "proposal": "TIRAR das 3 tabelas do Overworld (ingrediente direto do marco Era V).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:zinc_ingot",
+          "minecraft:iron_ingot",
+          "minecraft:copper_ingot",
+          "create:iron_sheet",
+          "create:copper_sheet",
+          "minecraft:iron_nugget"
+        ]
+      }
+    },
+    "immersiveengineering:coil_lv": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 16 tabelas do Overworld (ingrediente direto do marco Era III electrical_core).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:copper_sheet",
+          "minecraft:redstone"
+        ]
+      }
+    },
+    "immersiveengineering:component_electronic_adv": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR de p12_nuclear_core e p19_helios_source (Overworld, Era IV).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "immersiveengineering:component_electronic": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 9 tabelas do Overworld (Era III–IV).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "immersiveengineering:component_steel": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das tabelas do Overworld (Era III).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:cogwheel",
+          "create:shaft",
+          "minecraft:iron_ingot",
+          "create:iron_sheet",
+          "immersiveengineering:treated_wood_horizontal"
+        ],
+        "era2": [
+          "immersiveengineering:component_iron",
+          "create:brass_ingot",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "immersiveengineering:component_iron": {
+      "min_tier": 2.0,
+      "proposal": "Avaliar/reduzir nas 31 tabelas do Overworld (ingrediente direto do marco Era II mechanical_assembly, Rota B).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:cogwheel",
+          "create:shaft",
+          "minecraft:iron_ingot",
+          "create:iron_sheet",
+          "immersiveengineering:treated_wood_horizontal"
+        ]
+      }
+    },
+    "create:brass_ingot": {
+      "min_tier": 2.0,
+      "proposal": "Avaliar/TIRAR das 49 tabelas do Overworld (ingrediente direto do marco Era II, pula Blaze Burner).",
+      "replacements": {
+        "era1": [
+          "create:zinc_ingot",
+          "create:andesite_alloy",
+          "minecraft:copper_ingot",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "create:electron_tube": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 15 tabelas do Overworld (ingrediente direto do marco Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "minecraft:glass",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "create:precision_mechanism": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 19 tabelas do Overworld (componente caro Era III).",
+      "replacements": {
+        "era1": [
+          "create:cogwheel",
+          "create:andesite_alloy",
+          "create:shaft",
+          "minecraft:iron_ingot",
+          "minecraft:redstone"
+        ]
+      }
+    },
+    "create:railway_casing": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 2 tabelas do Overworld (exige Brass Casing + Sturdy Sheet).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "immersiveengineering:treated_wood_horizontal",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "create_submarine:oxygene_diffuser": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 6 tabelas do Overworld (máquina Era III e ingrediente direto de abyssal_catalyst).",
+      "replacements": {
+        "era1": [
+          "minecraft:copper_ingot",
+          "create:fluid_pipe",
+          "minecraft:lantern",
+          "minecraft:glass",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "create_submarine:sonar": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 6 tabelas do Overworld (máquina Era III com Precision Mechanism).",
+      "replacements": {
+        "era1": [
+          "minecraft:compass",
+          "minecraft:spyglass",
+          "minecraft:redstone",
+          "minecraft:copper_ingot"
+        ]
+      }
+    },
+    "createdieselgenerators:distillation_controller": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 3 tabelas do Overworld (controlador de torre de destilação Era III).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:treated_wood_horizontal",
+          "minecraft:coal",
+          "create:fluid_pipe",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "minecraft:bucket"
+        ]
+      }
+    },
+    "tfmg:surface_scanner": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 3 tabelas do Overworld (máquina TFMG Era III).",
+      "replacements": {
+        "era1": [
+          "minecraft:compass",
+          "minecraft:spyglass",
+          "minecraft:redstone",
+          "create:andesite_alloy"
+        ]
+      }
+    },
+    "tfmg:steel_mechanism": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 5 tabelas do Overworld (componente Era III).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:cogwheel",
+          "create:shaft",
+          "minecraft:iron_ingot",
+          "create:iron_sheet",
+          "immersiveengineering:treated_wood_horizontal"
+        ]
+      }
+    },
+    "tfmg:circuit_board": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR de p12_refinery_control (Overworld).",
+      "replacements": {
+        "era1": [
+          "minecraft:redstone",
+          "immersiveengineering:wire_copper",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "computercraft:disk",
+          "minecraft:iron_ingot",
+          "create:zinc_ingot"
+        ]
+      }
+    },
+    "industrialforegoing:plastic": {
+      "min_tier": 4.0,
+      "proposal": "TIRAR das 25 tabelas do Overworld (pula cadeia de látex/plástico Era IV).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:treated_wood_horizontal",
+          "minecraft:coal",
+          "create:fluid_pipe",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "minecraft:bucket"
+        ]
+      }
+    },
+    "tfmg:plastic_sheet": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 10 tabelas do Overworld (unificado com #c:plastics, pula refino Era III–IV).",
+      "replacements": {
+        "era1": [
+          "immersiveengineering:treated_wood_horizontal",
+          "minecraft:coal",
+          "create:fluid_pipe",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "minecraft:bucket"
+        ]
+      }
+    },
+    "pneumaticcraft:ingot_iron_compressed": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 16 tabelas do Overworld (pula entrada do PneumaticCraft).",
+      "replacements": {
+        "era1": [
+          "create:andesite_alloy",
+          "create:zinc_ingot",
+          "minecraft:iron_ingot",
+          "minecraft:copper_ingot",
+          "create:iron_sheet",
+          "create:copper_sheet",
+          "minecraft:iron_nugget"
+        ]
+      }
+    },
+    "ad_astra_giselle_addon:rocket_sensor": {
+      "min_tier": 6.0,
+      "proposal": "TIRAR de airport_tower (Overworld, item espacial Era VI+).",
+      "replacements": {
+        "era1": [
+          "minecraft:compass",
+          "minecraft:spyglass",
+          "minecraft:redstone",
+          "minecraft:lantern"
+        ]
+      }
+    },
+    "ad_astra:ostrum_ingot": {
+      "min_tier": 7.2,
+      "proposal": "TIRAR de lunar_parts (Lua) e p12_orbital (Órbita Tier 1) — Ostrum é metal exclusivo de Marte (Tier 2) e ingrediente do marco Era VII.",
+      "replacements": {
+        "space_t1": [
+          "ad_astra:desh_ingot",
+          "ad_astra:steel_ingot",
+          "ad_astra:desh_plate",
+          "ad_astra:ice_shard"
+        ]
+      }
+    },
+    "ad_astra:ostrum_plate": {
+      "min_tier": 7.2,
+      "proposal": "TIRAR de p17_observatory_vault e p17_refinery_vault (Órbita Tier 1, antes de Marte).",
+      "replacements": {
+        "space_t1": [
+          "ad_astra:desh_plate",
+          "ad_astra:steel_plate",
+          "rocketnautics:titanium_sheet",
+          "ad_astra:desh_ingot"
+        ]
+      }
+    },
+    "ad_astra:cryo_freezer": {
+      "min_tier": 7.2,
+      "proposal": "TIRAR máquina pronta de p17_refinery_vault (Órbita Tier 1, receita exige Ostrum de Marte).",
+      "replacements": {
+        "space_t1": [
+          {
+            "item": "ad_astra_giselle_addon:oxygen_can",
+            "count": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "ad_astra:fuel_bucket",
+            "count": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "ad_astra:desh_tank",
+            "count": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "create:electron_tube",
+            "count": [
+              2,
+              4
+            ]
+          },
+          {
+            "item": "ad_astra:desh_plate",
+            "count": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "ad_astra:energizer": {
+      "min_tier": 7.2,
+      "proposal": "TIRAR máquina pronta de p17_refinery_vault (Órbita Tier 1, receita exige Ostrum de Marte).",
+      "replacements": {
+        "space_t1": [
+          {
+            "item": "ad_astra:fuel_bucket",
+            "count": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "create:electron_tube",
+            "count": [
+              2,
+              4
+            ]
+          },
+          {
+            "item": "ad_astra_giselle_addon:oxygen_can",
+            "count": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "ad_astra:etrionic_capacitor",
+            "count": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "adastraplanets:abyssium_nugget": {
+      "min_tier": 8.0,
+      "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — Abyssium é metal de Europa (Tier 5, Era VIII).",
+      "replacements": {
+        "space_t1": [
+          {
+            "item": "ad_astra:desh_nugget",
+            "count": [
+              2,
+              5
+            ]
+          },
+          {
+            "item": "ad_astra:ice_shard",
+            "count": [
+              2,
+              4
+            ]
+          },
+          {
+            "item": "ad_astra:steel_nugget",
+            "count": [
+              3,
+              6
+            ]
+          }
+        ]
+      }
+    },
+    "adastraplanets:albedon_nugget": {
+      "min_tier": 8.0,
+      "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — metal de planeta externo (Era VIII+).",
+      "replacements": {
+        "space_t1": [
+          {
+            "item": "ad_astra:steel_nugget",
+            "count": [
+              3,
+              6
+            ]
+          },
+          {
+            "item": "ad_astra:desh_nugget",
+            "count": [
+              2,
+              5
+            ]
+          },
+          {
+            "item": "create:electron_tube",
+            "count": [
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "adastraplanets:aurorium_nugget": {
+      "min_tier": 8.0,
+      "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — Aurorium é metal de Ganimedes (Tier 5, Era VIII).",
+      "replacements": {
+        "space_t1": [
+          {
+            "item": "ad_astra:ice_shard",
+            "count": [
+              2,
+              4
+            ]
+          },
+          {
+            "item": "create:electron_tube",
+            "count": [
+              1,
+              3
+            ]
+          },
+          {
+            "item": "ad_astra:desh_nugget",
+            "count": [
+              2,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "cosmowarp:warp_crystal": {
+      "min_tier": 8.0,
+      "proposal": "TIRAR de p17_asteroid_vault e p17_observatory_vault (Órbita Tier 1, Era VII — componente do Warp Drive Era VIII).",
+      "replacements": {
+        "space_t1": [
+          {
+            "item": "ad_astra:desh_plate",
+            "count": [
+              2,
+              4
+            ]
+          },
+          {
+            "item": "ad_astra:ice_shard",
+            "count": [
+              3,
+              6
+            ]
+          },
+          {
+            "item": "ad_astra_giselle_addon:oxygen_can",
+            "count": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "create:electron_tube",
+            "count": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "ad_astra:calorite_ingot": {
+      "min_tier": 7.4,
+      "proposal": "Avaliar em p12_mercury_obs (Mercúrio é Tier 3 igual a Vênus, mas Calorite é nativo de Vênus); manter em Vênus e Glacio.",
+      "replacements": {
+        "space_t1": [
+          "ad_astra:desh_ingot",
+          "ad_astra:desh_plate",
+          "ad_astra:steel_plate",
+          "ad_astra:ice_shard",
+          "rocketnautics:titanium_sheet",
+          "create:electron_tube"
+        ],
+        "space_t2": [
+          "ad_astra:desh_ingot",
+          "ad_astra:desh_plate",
+          "ad_astra:steel_plate",
+          "ad_astra:ice_shard",
+          "rocketnautics:titanium_sheet",
+          "create:electron_tube"
+        ]
+      }
+    },
+    "ascension:ancient_telemetry_chip": {
+      "min_tier": 4.0,
+      "proposal": "DÚVIDA: Phase 4 previa só em Ancient City/Stronghold/Lua, mas hoje está em 25+ tabelas de superfície do Overworld (atalho para 2x digital_processor).",
+      "replacements": {
+        "era1": [
+          {
+            "item": "minecraft:compass",
+            "count": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "minecraft:spyglass",
+            "count": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "minecraft:map",
+            "count": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "minecraft:lantern",
+            "count": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "minecraft:book",
+            "count": [
+              1,
+              3
+            ]
+          },
+          {
+            "item": "computercraft:disk",
+            "count": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "minecraft:diamond_pickaxe": {
+      "min_tier": 2.0,
+      "proposal": "Avaliar/TIRAR de p12_mine_core (Overworld Era I, pula a picareta de ferro da Era I).",
+      "replacements": {
+        "era1": [
+          {
+            "item": "minecraft:iron_pickaxe",
+            "count": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "minecraft:lantern",
+            "count": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "minecraft:totem_of_undying": {
+      "min_tier": 3.0,
+      "proposal": "Avaliar/TIRAR de p12_hospital_vault (Overworld Era I, item de Woodland Mansion/Raid).",
+      "replacements": {
+        "era1": [
+          {
+            "item": "minecraft:honey_bottle",
+            "count": [
+              2,
+              4
+            ]
+          },
+          {
+            "item": "minecraft:cooked_beef",
+            "count": [
+              3,
+              6
+            ]
+          },
+          {
+            "item": "minecraft:golden_apple",
+            "count": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "minecraft:enchanted_golden_apple": {
+      "min_tier": 3.0,
+      "proposal": "Avaliar/TIRAR de p12_hospital_vault (Overworld Era I).",
+      "replacements": {
+        "era1": [
+          {
+            "item": "minecraft:cooked_beef",
+            "count": [
+              4,
+              8
+            ]
+          },
+          {
+            "item": "minecraft:golden_apple",
+            "count": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "minecraft:bread",
+            "count": [
+              4,
+              8
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "loot_tier_fallbacks": {
+    "era1": [
+      {
+        "item": "create:andesite_alloy",
+        "count": [
+          2,
+          5
+        ]
+      },
+      {
+        "item": "minecraft:iron_ingot",
+        "count": [
+          2,
+          6
+        ]
+      },
+      {
+        "item": "minecraft:copper_ingot",
+        "count": [
+          3,
+          8
+        ]
+      },
+      {
+        "item": "create:zinc_ingot",
+        "count": [
+          2,
+          5
+        ]
+      },
+      {
+        "item": "minecraft:redstone",
+        "count": [
+          4,
+          10
+        ]
+      },
+      {
+        "item": "minecraft:coal",
+        "count": [
+          4,
+          10
+        ]
+      },
+      {
+        "item": "immersiveengineering:wire_copper",
+        "count": [
+          2,
+          6
+        ]
+      },
+      {
+        "item": "immersiveengineering:treated_wood_horizontal",
+        "count": [
+          4,
+          8
+        ]
+      },
+      {
+        "item": "create:cogwheel",
+        "count": [
+          2,
+          4
+        ]
+      },
+      {
+        "item": "create:shaft",
+        "count": [
+          3,
+          6
+        ]
+      },
+      {
+        "item": "minecraft:lantern",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "minecraft:iron_nugget",
+        "count": [
+          4,
+          12
+        ]
+      },
+      {
+        "item": "minecraft:book",
+        "count": [
+          1,
+          3
+        ]
+      },
+      {
+        "item": "minecraft:cooked_beef",
+        "count": [
+          2,
+          5
+        ]
+      },
+      {
+        "item": "minecraft:compass",
+        "count": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "minecraft:spyglass",
+        "count": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "minecraft:map",
+        "count": [
+          1,
+          2
+        ]
+      }
+    ],
+    "era2": [
+      {
+        "item": "minecraft:quartz",
+        "count": [
+          3,
+          8
+        ]
+      },
+      {
+        "item": "minecraft:glowstone_dust",
+        "count": [
+          3,
+          8
+        ]
+      },
+      {
+        "item": "immersiveengineering:component_iron",
+        "count": [
+          1,
+          3
+        ]
+      },
+      {
+        "item": "create:brass_ingot",
+        "count": [
+          2,
+          4
+        ]
+      },
+      {
+        "item": "create:andesite_alloy",
+        "count": [
+          3,
+          6
+        ]
+      },
+      {
+        "item": "minecraft:redstone",
+        "count": [
+          4,
+          10
+        ]
+      },
+      {
+        "item": "minecraft:iron_ingot",
+        "count": [
+          2,
+          6
+        ]
+      },
+      {
+        "item": "minecraft:gold_ingot",
+        "count": [
+          2,
+          4
+        ]
+      }
+    ],
+    "space_t1": [
+      {
+        "item": "ad_astra:desh_plate",
+        "count": [
+          2,
+          4
+        ]
+      },
+      {
+        "item": "ad_astra:desh_ingot",
+        "count": [
+          2,
+          5
+        ]
+      },
+      {
+        "item": "ad_astra:steel_plate",
+        "count": [
+          2,
+          5
+        ]
+      },
+      {
+        "item": "ad_astra:ice_shard",
+        "count": [
+          3,
+          6
+        ]
+      },
+      {
+        "item": "ad_astra_giselle_addon:oxygen_can",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ad_astra:fuel_bucket",
+        "count": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "create:electron_tube",
+        "count": [
+          2,
+          4
+        ]
+      },
+      {
+        "item": "rocketnautics:titanium_sheet",
+        "count": [
+          2,
+          4
+        ]
+      },
+      {
+        "item": "ad_astra:desh_tank",
+        "count": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "ad_astra:steel_tank",
+        "count": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "ad_astra:etrionic_capacitor",
+        "count": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "ad_astra:steel_ingot",
+        "count": [
+          2,
+          5
+        ]
+      }
+    ],
+    "space_t2": [
+      {
+        "item": "ad_astra:desh_plate",
+        "count": [
+          2,
+          4
+        ]
+      },
+      {
+        "item": "ad_astra:steel_plate",
+        "count": [
+          2,
+          5
+        ]
+      },
+      {
+        "item": "ad_astra:ice_shard",
+        "count": [
+          3,
+          6
+        ]
+      },
+      {
+        "item": "rocketnautics:titanium_sheet",
+        "count": [
+          2,
+          4
+        ]
+      }
+    ]
   }
 }

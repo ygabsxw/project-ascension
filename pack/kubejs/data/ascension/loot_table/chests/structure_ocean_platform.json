@@ -257,7 +257,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:plastic_sheet",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 14,
           "functions": [
             {

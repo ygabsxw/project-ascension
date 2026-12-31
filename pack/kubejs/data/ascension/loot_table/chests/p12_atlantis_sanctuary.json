@@ -89,7 +89,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "ascension:ancient_telemetry_chip",
+          "name": "minecraft:compass",
           "weight": 25
         },
         {
@@ -245,17 +245,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "create_submarine:oxygene_diffuser",
+          "name": "minecraft:copper_ingot",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "create_submarine:sonar",
+          "name": "minecraft:compass",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "create:precision_mechanism",
+          "name": "create:cogwheel",
           "weight": 12
         },
         {

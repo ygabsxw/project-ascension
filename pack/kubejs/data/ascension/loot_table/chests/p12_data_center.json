@@ -9,7 +9,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ae2:certus_quartz_crystal",
+          "name": "minecraft:amethyst_shard",
           "weight": 20,
           "functions": [
             {
@@ -84,7 +84,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ascension:ancient_telemetry_chip",
+          "name": "minecraft:compass",
           "weight": 35
         },
         {
@@ -101,7 +101,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ae2:certus_quartz_crystal",
+          "name": "minecraft:amethyst_shard",
           "weight": 18,
           "functions": [
             {
@@ -129,7 +129,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "refinedstorage:quartz_enriched_iron",
+          "name": "create:andesite_alloy",
           "weight": 16,
           "functions": [
             {
@@ -165,7 +165,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ae2:fluix_crystal",
+          "name": "minecraft:amethyst_shard",
           "weight": 16,
           "functions": [
             {

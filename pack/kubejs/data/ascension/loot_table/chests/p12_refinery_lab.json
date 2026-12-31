@@ -79,7 +79,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:plastic_sheet",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 10,
           "functions": [
             {
@@ -157,7 +157,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_iron",
+          "name": "create:andesite_alloy",
           "weight": 14,
           "functions": [
             {
@@ -185,7 +185,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:brass_ingot",
+          "name": "create:zinc_ingot",
           "weight": 12,
           "functions": [
             {
@@ -207,7 +207,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mekanism:alloy_infused",
+          "name": "create:andesite_alloy",
           "weight": 16,
           "functions": [
             {
@@ -277,7 +277,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:coil_lv",
+          "name": "immersiveengineering:wire_copper",
           "weight": 12,
           "functions": [
             {
@@ -291,7 +291,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "pneumaticcraft:ingot_iron_compressed",
+          "name": "create:zinc_ingot",
           "weight": 14,
           "functions": [
             {
@@ -319,7 +319,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "oritech:biosteel_ingot",
+          "name": "minecraft:iron_ingot",
           "weight": 12,
           "functions": [
             {
@@ -333,7 +333,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "industrialforegoing:plastic",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 14,
           "functions": [
             {
@@ -475,7 +475,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:plastic_sheet",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 14,
           "functions": [
             {
@@ -541,17 +541,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "createdieselgenerators:distillation_controller",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:steel_mechanism",
+          "name": "create:andesite_alloy",
           "weight": 14
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:surface_scanner",
+          "name": "minecraft:compass",
           "weight": 6
         },
         {

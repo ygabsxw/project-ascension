@@ -221,7 +221,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "industrialforegoing:plastic",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 12,
           "functions": [
             {
@@ -260,12 +260,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_control_circuit",
+          "name": "minecraft:redstone",
           "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "ae2:logic_processor",
+          "name": "immersiveengineering:wire_copper",
           "weight": 10
         },
         {

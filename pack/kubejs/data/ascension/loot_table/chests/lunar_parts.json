@@ -108,7 +108,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "ad_astra:ostrum_ingot",
+          "name": "ad_astra:steel_ingot",
           "weight": 12,
           "functions": [
             {

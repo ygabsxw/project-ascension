@@ -98,7 +98,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ascension:ancient_telemetry_chip",
+          "name": "minecraft:compass",
           "weight": 30
         },
         {
@@ -143,7 +143,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_iron",
+          "name": "create:andesite_alloy",
           "weight": 14,
           "functions": [
             {
@@ -171,7 +171,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:brass_ingot",
+          "name": "create:zinc_ingot",
           "weight": 12,
           "functions": [
             {

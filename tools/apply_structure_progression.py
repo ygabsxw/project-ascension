@@ -465,7 +465,7 @@ def _apply_nbt_worker(args: tuple[str, dict, dict, bool]):
     return stem, changed_here, dict(replaced_block), dict(replaced_pair), dict(counts_after)
 
 
-def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded: bool = False) -> dict:
+def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded: bool = False, workers: int = 1) -> dict:
     rules = json.loads(rules_path.read_text(encoding="utf-8"))
     dim_tiers: dict[str, float] = rules["dimension_access_tier"]
     struct_overrides: dict[str, float] = rules.get("structure_access_overrides", {})
@@ -475,21 +475,26 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
     structures, pools, _ = load_worldgen_index()
     nbt_files = sorted(STRUCT_DIR.glob("*.nbt"))
 
-    # Single parallel scan of all NBTs for jigsaw links + relevant block positions + fixed jigsaw final_states
+    # Single scan of all NBTs for jigsaw links + relevant block positions + fixed jigsaw final_states
     jigsaw_links: dict[str, list[str]] = {}
     stem_block_positions: dict[str, dict[str, list[tuple[int, int, int]]]] = {}
     stem_fixed_counts: dict[str, dict[str, int]] = {}
     stem_non_air: dict[str, int] = {}
     stem_recoverable: dict[str, set[str]] = {}
-    with concurrent.futures.ProcessPoolExecutor() as ex:
-        for stem, links, pos_map, f_cnts, non_air, rec_blks in ex.map(_scan_nbt_worker, [(str(p), rules) for p in nbt_files]):
-            jigsaw_links[stem] = links
-            stem_non_air[stem] = non_air
-            stem_recoverable[stem] = set(rec_blks)
-            if pos_map:
-                stem_block_positions[stem] = pos_map
-            if f_cnts:
-                stem_fixed_counts[stem] = f_cnts
+    scan_args = [(str(p), rules) for p in nbt_files]
+    if workers > 1:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
+            scan_iter = list(ex.map(_scan_nbt_worker, scan_args))
+    else:
+        scan_iter = [_scan_nbt_worker(a) for a in scan_args]
+    for stem, links, pos_map, f_cnts, non_air, rec_blks in scan_iter:
+        jigsaw_links[stem] = links
+        stem_non_air[stem] = non_air
+        stem_recoverable[stem] = set(rec_blks)
+        if pos_map:
+            stem_block_positions[stem] = pos_map
+        if f_cnts:
+            stem_fixed_counts[stem] = f_cnts
 
     struct_to_nbts: dict[str, list[str]] = {}
     for sid, sinfo in structures.items():
@@ -582,13 +587,17 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
         if pos_changes
     ]
     if work_items:
-        with concurrent.futures.ProcessPoolExecutor() as ex:
-            for stem, changed_here, r_blk, r_pair, cnts in ex.map(_apply_nbt_worker, work_items):
-                if changed_here > 0:
-                    modified_nbts[stem] = changed_here
-                    replaced_by_block.update(r_blk)
-                    replaced_by_pair.update(r_pair)
-                    new_nbt_counts[stem] = collections.Counter(cnts)
+        if workers > 1:
+            with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
+                apply_iter = list(ex.map(_apply_nbt_worker, work_items))
+        else:
+            apply_iter = [_apply_nbt_worker(w) for w in work_items]
+        for stem, changed_here, r_blk, r_pair, cnts in apply_iter:
+            if changed_here > 0:
+                modified_nbts[stem] = changed_here
+                replaced_by_block.update(r_blk)
+                replaced_by_pair.update(r_pair)
+                new_nbt_counts[stem] = collections.Counter(cnts)
 
     # Third pass: synchronize pack/structures/manifest.json and pack/structures/f19/*.json
     manifest_updated = False
@@ -678,10 +687,11 @@ def main():
     ap.add_argument("--rules", type=Path, default=DEFAULT_RULES, help="Caminho do arquivo JSON de regras.")
     ap.add_argument("--dry-run", action="store_true", help="Apenas simula e imprime o plano sem alterar arquivos.")
     ap.add_argument("--include-excluded", action="store_true", help="Inclui estruturas marcadas em temporary_excluded_structures.")
+    ap.add_argument("--workers", type=int, default=1, help="Número de processos (padrão 1 para baixo uso de CPU).")
     ap.add_argument("--json", type=Path, default=None, help="Salva o resumo da execução em JSON.")
     args = ap.parse_args()
 
-    res = apply_progression(args.rules, dry_run=args.dry_run, include_excluded=args.include_excluded)
+    res = apply_progression(args.rules, dry_run=args.dry_run, include_excluded=args.include_excluded, workers=args.workers)
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

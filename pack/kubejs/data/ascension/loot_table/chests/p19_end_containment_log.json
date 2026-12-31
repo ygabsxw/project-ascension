@@ -31,7 +31,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "ae2:calculation_processor"
+          "name": "minecraft:quartz"
         },
         {
           "type": "minecraft:item",
