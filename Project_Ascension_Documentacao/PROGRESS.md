@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — dar patamares próprios à quadra, piscina e arquibancada
+
+A praça ganhou bilheteria, vestiário de apoio, sucos, pódio e área de exercício. Seis montagens sintéticas com seis portas, dois baús e dois barris com tabela acessíveis, sem escrita fora. As peças passaram pela inspeção do catálogo da fase 19. Falta teste em mundo novo.
+
 ## 31/12/2026 — dividir o quartel, a torre e o heliponto
 
 A garagem e o comando conservam a porta na mesma cota. Torre, heliponto, pátio de treino, socorro e viaturas se ligam pelas ruas. Catálogo F19 confere projeção por ficha. Nos seis casos sintéticos, todas as 11 portas, dois baús e um barril com tabela acessíveis, sem escrita fora. A substituição dos painéis segue fe2f80d. Pendente validação em jogo.

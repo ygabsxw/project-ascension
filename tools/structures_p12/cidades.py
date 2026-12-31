@@ -8,12 +8,15 @@ from .bairro import FRACO, PASSEIO, VAZIO, entrada, patamar, saida
 from .kit import AIR, car, bench, door, fill, finish, loot, put, ring, street_lamp, tree
 from .terreno import _encaixe
 
+ESPORTE = "p19_city_sports_ground"
 RESGATE = "p19_city_rescue_hq"
 METRO = "metro_station_ruin"
 SHOP = "shopping_arcade"
 HOSP = "abandoned_hospital"
 # Norte, sul, travessa. A ordem dos lotes segue o sentido oeste-leste.
 BAIRROS = {
+    ESPORTE: (("bilheteria", "vestiario"), ("suco", "quadra", "piscina", "medalhas"),
+              ("exercicio", "piquenique")),
     RESGATE: (("torre", "hangar"), ("heliporto", "socorro", "treino", "viaturas"),
               ("abrigo", "bosque_fechado")),
     METRO: (("banca", "bilheteria"), ("taxi", "espera", "cafe", "bicicletas"),
@@ -29,6 +32,7 @@ CORES = {"farmacia": "green", "clinica": "red", "apoio": "blue", "capela": "purp
 def via(sid, variante, transversal=False):
     prefixo = f"ascension:{sid}/"
     norte, sul, fundos = BAIRROS[sid]
+    eixo = 56 if sid == ESPORTE else 50
     n, largura = (41, 7) if transversal else (101, 9)
     meio = largura // 2
     c = StructureCanvas(largura, 6, n) if transversal else StructureCanvas(n, 6, largura)
@@ -41,14 +45,19 @@ def via(sid, variante, transversal=False):
             b = PASSEIO if calcada else "minecraft:gray_concrete"
             if j == meio and i % 6 < 3:
                 b = "minecraft:yellow_terracotta"
-            if not transversal and abs(i-50) <= 2 and j > meio:
+            if not transversal and abs(i-eixo) <= 2 and j > meio:
                 b = "minecraft:gray_concrete"
-            if not calcada and j % 2 and i in ((1, 2) if transversal else (44, 45, 55, 56)):
+            if not calcada and j % 2 and i in ((1, 2) if transversal else (eixo-6, eixo-5, eixo+5, eixo+6)):
                 b = "minecraft:white_concrete"
             if fim < 7 and rng.randrange(8) > fim:
                 if rng.random() < .45:
                     continue
                 b = rng.choice(("minecraft:gravel", "minecraft:grass_block", "minecraft:coarse_dirt"))
+            if sid == ESPORTE:
+                if calcada:
+                    b = "minecraft:orange_terracotta" if j in (0, largura-1) else "minecraft:white_terracotta"
+                elif b == "minecraft:yellow_terracotta":
+                    b = "minecraft:cyan_concrete"
             if sid == RESGATE:
                 if calcada:
                     b = "minecraft:gravel" if rng.random() < .6 else "minecraft:coarse_dirt"
@@ -63,14 +72,15 @@ def via(sid, variante, transversal=False):
     if transversal:
         entrada(c, meio, 1, 0, "north", prefixo)
         for x, lado, lote in zip((0, largura-1), ("west", "east"), fundos):
-            saida(c, x, 28, lado, lote, prefixo)
+            saida(c, x, 31 if sid == ESPORTE else 28, lado, lote, prefixo)
         street_lamp(c, 1, 0, 10, False)
     else:
         _encaixe(c, (50, 0, meio), "up", "ascension:centro", VAZIO, VAZIO)
         c.set(50, 0, meio, "minecraft:jigsaw", {"orientation": "up_north"}, c.blocks[50, 0, meio][2])
         for x, lote in zip((10, 50, 90), (norte[0], "centro_" + variante, norte[1])):
             saida(c, x, 0, "north", lote, prefixo)
-        for x, lote in zip((12, 32, 50, 68, 88), (*sul[:2], "travessa", *sul[2:])):
+        sul_x = (8, 33, eixo, 71, 91) if sid == ESPORTE else (12, 32, eixo, 68, 88)
+        for x, lote in zip(sul_x, (*sul[:2], "travessa", *sul[2:])):
             saida(c, x, 8, "south", lote, prefixo)
         for x in (18, 38, 62, 82):
             street_lamp(c, x, 0, 1 if x in (18, 62) else 7, False)

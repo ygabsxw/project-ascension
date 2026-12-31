@@ -717,3 +717,7 @@ def archive_library():
             k.put(c, x, y, z, "minecraft:mossy_stone_bricks" if n > .6 else "minecraft:cracked_stone_bricks")
     wash(c, rng, .14, (0, g, 0, 52, 24, 54), .3), tidy(c)
     return c
+
+from .vilas import registrar
+
+registrar("p19_city_sports_ground", sports_ground)

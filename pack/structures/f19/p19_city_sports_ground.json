@@ -14,25 +14,11 @@
     "minecraft:old_growth_birch_forest",
     "regions_unexplored:deciduous_forest"
   ],
-  "equipment": [
-    "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "create:mechanical_pump",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
-  ],
+  "equipment": [],
   "decoration": [
-    "immersiveengineering:sheetmetal_steel",
-    "simplylight:illuminant_panel",
-    "create:fluid_tank"
+    "mcwlights:classic_street_lamp"
   ],
-  "recoverable": [
-    "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "create:mechanical_pump",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
-  ],
+  "recoverable": [],
   "recovery": "Computadores, capacitores e painéis solares saem com picareta.",
   "manual": [
     "Os vestiários ficam sob a arquibancada; o túnel central leva à quadra.",
@@ -40,32 +26,13 @@
     "O placar é um painel sem texto. Os refletores estão apagados."
   ],
   "compatibility": "Core · sem alimentação",
-  "validation": "visual",
-  "floors": [
-    [
-      "Quadra, piscina e vestiários",
-      1,
-      9,
-      8
-    ],
-    [
-      "Degraus e cabine",
-      10,
-      14,
-      13
-    ],
-    [
-      "Cobertura dobrada",
-      15,
-      23,
-      18
-    ]
-  ],
+  "validation": "pendente",
   "placement": {
     "mode": "land",
-    "ground": 5,
+    "ground": 0,
     "spacing": 96,
-    "depth": 1,
-    "radius": 56
-  }
+    "depth": 3,
+    "radius": 50
+  },
+  "projection": "terrain_matching"
 }

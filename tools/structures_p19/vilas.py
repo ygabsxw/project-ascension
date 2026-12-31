@@ -51,6 +51,49 @@ def resgate(original, nome):
     return c, 0, 7
 
 
+def esportes(original, nome):
+    # A arquibancada é contínua. Quadra com placar e piscina têm recintos separados.
+    if nome == "a":
+        c = cidade.recorte(original, 3, 2, 55, 22)
+        fill(c, 23, 5, 19, 27, 5, 20, PASSEIO)
+        return c, 5, 25
+    if nome == "quadra":
+        c = cidade.recorte(original, 5, 23, 37, 44, 24)
+        fill(c, 22, 5, 17, 26, 5, 21, PASSEIO)
+        return c, 5, 16
+    if nome == "piscina":
+        return cidade.recorte(original, 38, 23, 54, 43, 14), 5, 8
+    if nome == "vestiario":
+        return cidade.anexo("apoio"), 0, 7
+    if nome in ("bilheteria", "bosque"):
+        return cidade.anexo(nome), 0, 7
+    c = base.canvas(15, 12, 15)
+    fill(c, 0, 0, 0, 14, 0, 14, "minecraft:grass_block")
+    if nome == "piquenique":
+        for x in (3, 10):
+            tree(c, x, 1, 3, "birch", Random(x), 6)
+            fill(c, x-1, 1, 8, x+2, 1, 8, "minecraft:spruce_planks")
+            for z in (6, 10):
+                bench(c, x-1, 1, z, "south" if z == 6 else "north", 3)
+    elif nome == "exercicio":
+        fill(c, 2, 0, 2, 12, 0, 12, "minecraft:orange_terracotta")
+        for x in (3, 7, 11):
+            h = 2 + x//4
+            for z in (4, 9):
+                fill(c, x, 1, z, x, h, z, "minecraft:cyan_concrete")
+            fill(c, x, h, 5, x, h, 8, "minecraft:iron_bars")
+    elif nome == "medalhas":
+        for x, h in ((3, 2), (6, 3), (9, 1)):
+            fill(c, x, 1, 6, x+2, h, 8, "minecraft:smooth_quartz")
+            fill(c, x+1, 1, 4, x+1, 7, 4, "minecraft:iron_bars")
+            fill(c, x+2, 6, 4, x+3, 7, 4, "minecraft:orange_wool" if h == 3 else "minecraft:cyan_wool")
+    elif nome == "suco":
+        cidade.mercado(c, "feira", Random(712))
+    else:
+        raise ValueError(nome)
+    return c, 0, 7
+
+
 def modelo(sid, original, nome):
     prefixo = "ascension:" + sid + "/"
     if nome in ("avenida", "travessa"):
@@ -59,12 +102,19 @@ def modelo(sid, original, nome):
             if tag and "pool" in tag and tag["pool"].value.startswith(prefixo):
                 tag["pool"] = nbt_string(tag["pool"].value.replace(prefixo, "ascension:" + sid + "_grupo_"))
     else:
-        local, g, x = resgate(original(), nome)
+        construir = {cidade.RESGATE: resgate, cidade.ESPORTE: esportes}[sid]
+        local, g, x = construir(original(), nome)
+        if sid == cidade.ESPORTE:
+            fill(local, x-2, g, local.sz-1, x+2, g, local.sz-1, PASSEIO)
         fill(local, x, g+1, local.sz-1, x, g+2, local.sz-1, AIR)
         c = patamar(local, g, "south", x, nome != "a", prefixo, 10 if g else 9)
         c.equipment = set(original().equipment) if nome == "a" else set()
         for pos, (b, props, tag) in c.blocks.items():
-            if b == "powah:solar_panel_basic":
+            if b == "computercraft:wireless_modem_advanced":
+                c.set(*pos, "factory_blocks:cables")
+            if b == "immersiveengineering:capacitor_lv":
+                c.set(*pos, "factory_blocks:metalbox")
+            if b in ("powah:solar_panel_basic", "extended_industrialization:lv_solar_panel"):
                 c.set(*pos, "immersiveengineering:slab_sheetmetal_colored_blue", {"type": "bottom"})
             if b.startswith("mcwdoors:metal_") and b.endswith("_door"):
                 c.blocks[pos] = "minecraft:dark_oak_door", props, tag

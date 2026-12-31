@@ -1,0 +1,27 @@
+{
+  "id": "p19_city_sports_ground_bosque",
+  "title": "Praça de Esportes do Vale · bosque",
+  "kind": "piece",
+  "category": "lazer",
+  "function": "Jogos de quadra, natação e vestiários",
+  "organization": "Independente",
+  "era": 5,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:meadow",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "regions_unexplored:deciduous_forest"
+  ],
+  "equipment": [],
+  "decoration": [
+    "mcwpaths:andesite_running_bond"
+  ],
+  "recoverable": [],
+  "recovery": "Conferir a ferramenta no Jade, retirar vazio e testar a reinstalação.",
+  "manual": [],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "projection": "rigid"
+}
