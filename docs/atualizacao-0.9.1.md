@@ -26,7 +26,7 @@ Ordem: **servidor primeiro, com backup; jogadores depois.**
 
 **Construções e loot**
 
-- A usina nuclear passa a acompanhar o relevo, e a Nexus Tower e os fósseis de planície e de penhasco deixam de nascer em cima dela.
+- A usina nuclear passa a acompanhar o relevo, e a Nexus Tower e os fósseis de planície e de penhasco deixam de nascer em cima dela e das outras construções grandes.
 - O bunker industrial e o laboratório de campo ganham mobília.
 - Seis construções do espaço foram redesenhadas.
 - Máquinas acima da era de cada lugar viraram blocos decorativos.
@@ -103,8 +103,8 @@ Fora desse comando, falta conferir:
 
 Na terceira rodada do teste de geração (`docs/teste-geracao-resultado-3.md`, branch `claude/teste-geracao-3`), 2 de 10 usinas tiveram construção de outro mod por cima. A correção está nesta branch e **ainda não foi testada em jogo**.
 
-- `ars_additions:nexus_tower`, `unusual_prehistory:plains_fossil` e `unusual_prehistory:cliff_fossil` passam a ceder lugar **só à usina**. A usina não muda. A Nexus Tower não nasce a até 6 chunks do ponto sorteado para uma usina; os fósseis, a até 5.
-- Estimativa pela grade de sorteio, sem considerar biomas: a torre fica com pelo menos 97% da frequência e o fóssil com 98%. O de planície é alvo de missão.
+- `ars_additions:nexus_tower`, `unusual_prehistory:plains_fossil` e `unusual_prehistory:cliff_fossil` passam a ceder lugar às **11 construções com alcance de 64 blocos ou mais**, a usina entre elas. As nossas não mudam. Junto da usina, a torre não nasce a até 6 chunks do ponto sorteado; os fósseis, a até 5.
+- Estimativa pela grade de sorteio, sem considerar biomas: a torre fica com pelo menos 63% da frequência e o fóssil com 67%. O de planície é alvo de missão.
 - O teste de geração passa a contar os blocos do molde perdidos dentro das peças. Acima de 50 numa usina, reprova. O limite ainda não foi calibrado com uma rodada limpa, e o `Medicao.java` alterado não foi compilado.
 
 Casos a repetir, todos com o comando acima: seed `20261230`, usina A em (5656, 3112) e em (−1992, 4440); e a soma de pelo menos 10 usinas nas seeds `19001918` e `20261230`.
