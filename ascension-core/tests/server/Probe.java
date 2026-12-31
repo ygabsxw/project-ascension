@@ -5,6 +5,10 @@ import com.gabinx.chapters.api.ChaptersAPI;
 import com.mojang.authlib.GameProfile;
 import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import io.netty.channel.embedded.EmbeddedChannel;
+import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
+import dev.ftb.mods.ftbquests.quest.task.ItemTask;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import java.nio.file.*;
 import java.util.*;
 import moze_intel.projecte.api.proxy.IEMCProxy;
@@ -22,18 +26,26 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.*;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.entity.*;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
+import net.minecraft.network.protocol.common.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.common.ServerboundKeepAlivePacket;
 
 /** Local disposable worlds only. Exercise real recipes, inventory and team integrations. */
 @Mod("ascensioncoretest")
 public class Probe {
     public Probe() {
         if (!Files.isRegularFile(Path.of("F20_DISPOSABLE"))) return;
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> tick());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
             event.getDispatcher().register(Commands.literal("f20test").requires(s -> s.hasPermission(4))
                 .executes(c -> verify(c.getSource().getServer()))
@@ -79,6 +91,16 @@ public class Probe {
                 check(json.result().map(j -> j.toString().contains("ascensioncore:")).orElse(false),"recipe inputs "+recipe);
             });
         }
+        int tasks=0;
+        for (var chapter : ServerQuestFile.INSTANCE.getAllChapters()) {
+            if (!chapter.getPath().map(p -> p.getFileName().toString().startsWith("ascensioncore_")).orElse(false)) continue;
+            for (var quest: chapter.getQuests()) for (var task:quest.getTasks()) {
+                check(task instanceof ItemTask item && !item.getItemStack().isEmpty() &&
+                    item.test(item.getItemStack()) && !item.test(new ItemStack(Items.DIRT)), "FTB "+task);
+                tasks++;
+            }
+        }
+        check(tasks==66,"FTB loaded "+tasks);
         for (Batch batch : Batch.ALL) testBatch(level,batch);
         System.out.println("F20 batches "+Batch.ALL.size()+" total errors "+failures);
         return failures==0 ? 1:0;
@@ -132,6 +154,18 @@ public class Probe {
         void cmd(String text) {
             player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(),text);
         }
+        void drain() {
+            for (Object msg; (msg=channel.readOutbound())!=null;) {
+                if (msg instanceof ClientboundKeepAlivePacket k)
+                    player.connection.handleKeepAlive(new ServerboundKeepAlivePacket(k.getId()));
+                if (msg instanceof ClientboundSystemChatPacket chat) {
+                    String text=chat.content().getString();
+                    if (text.contains("mostra") || text.contains("ertifica") || text.contains("metista")
+                        || text.contains("exception") || text.contains("error"))
+                        System.out.println("F20 feedback "+text);
+                }
+            }
+        }
         void close() {
             player.connection.onDisconnect(new net.minecraft.network.DisconnectionDetails(Component.literal("End QA")));
             channel.close();
@@ -151,43 +185,142 @@ public class Probe {
         return new Sim(player,channel);
     }
 
+    final Queue<Runnable> steps=new ArrayDeque<>();
+    final List<Sim> connected=new ArrayList<>();
+    int wait;
+
+    void tick() {
+        if (steps.isEmpty()) return;
+        for (Sim sim:connected) sim.drain();
+        if (--wait>0) return;
+        try {
+            steps.remove().run();
+        } catch (Throwable ex) {
+            failures++;
+            ex.printStackTrace();
+        }
+        wait=10;
+        if (steps.isEmpty()) {
+            for (Sim sim:connected) sim.close();
+            connected.clear();
+        }
+    }
+
+    void drill(ServerPlayer player, BlockPos target, boolean permitted) {
+        var level=player.serverLevel();
+        var hand=InteractionHand.MAIN_HAND;
+        var stack=new ItemStack(Core.item("interplanetary_drill"));
+        player.setItemInHand(hand,stack);
+        var cell=stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        cell.receiveEnergy(8000,false);
+        player.setShiftKeyDown(true);
+        stack.getItem().use(level,player,hand);
+        player.setShiftKeyDown(false);
+        var hit=new BlockHitResult(Vec3.atCenterOf(target).add(0,.5,0),Direction.UP,target,false);
+        player.gameMode.useItemOn(player,level,stack,hand,hit);
+        int broken=0;
+        for (BlockPos p:BlockPos.betweenClosed(target.offset(-1,0,-1),target.offset(1,0,1)))
+            if (level.isEmptyBlock(p)) broken++;
+        check(broken==(permitted?9:0) && 8000-cell.getEnergyStored()==320*broken,
+            "drill allowed="+permitted+" broken="+broken+" FE="+cell.getEnergyStored());
+    }
+
+    void bossLoot(ServerPlayer p, String entity, int expected) {
+        var level=p.serverLevel();
+        var type=BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(entity)).orElseThrow();
+        // Create only the loot context. Do not spawn or kill anything in the test world.
+        var boss=(LivingEntity)type.create(level);
+        var table=p.server.reloadableRegistries().getLootTable(boss.getLootTable());
+        for (boolean credited:List.of(false,true)) {
+            var params=new LootParams.Builder(level)
+                .withParameter(LootContextParams.THIS_ENTITY,boss)
+                .withParameter(LootContextParams.ORIGIN,p.position())
+                .withParameter(LootContextParams.DAMAGE_SOURCE,credited
+                    ? level.damageSources().playerAttack(p) : level.damageSources().generic());
+            if (credited) params.withParameter(LootContextParams.LAST_DAMAGE_PLAYER,p)
+                .withParameter(LootContextParams.ATTACKING_ENTITY,p)
+                .withParameter(LootContextParams.DIRECT_ATTACKING_ENTITY,p);
+            int count=table.getRandomItems(params.create(LootContextParamSets.ENTITY)).stream()
+                .filter(i -> i.is(Core.item("ancestral_shard"))).mapToInt(ItemStack::getCount).sum();
+            check(count==(credited?expected:0),"loot "+entity+" credited="+credited+" shards="+count);
+        }
+    }
+
     int teams(MinecraftServer server,boolean reopen) {
+        if (!steps.isEmpty()) return 0;
         failures=0;
-        var a=login(server,"F20-Alfa");
-        var b=login(server,"F20-Beta");
-        var c=login(server,"F20-Solo");
+        var a=login(server,"F20-Lead");
+        var b=login(server,"F20-Member");
+        var c=login(server,"F20-Other");
+        connected.addAll(List.of(a,b,c));
         String command="ascension_amostra ascendium";
         var sample=Core.item("ascendium_sample");
         var raw=Core.item("raw_ascendium");
         var era=ResourceLocation.parse("ascension:era_5");
-        try {
-            if (!reopen) {
-                a.cmd("ftbteams party create Oficina20");
-                a.cmd("ftbteams party invite F20-Beta");
-                var team=FTBTeamsAPI.api().getManager().getTeamForPlayer(a.player).orElseThrow();
-                b.cmd("ftbteams party join "+team.getShortName());
-                check(team.isPartyTeam() && team.getId().equals(FTBTeamsAPI.api().getManager()
-                    .getTeamForPlayer(b.player).orElseThrow().getId()),"shared team");
+        wait=40;
+        // The FTB commands enqueue work for the next tick, including party migration.
+        if (!reopen) {
+            steps.add(() -> a.cmd("ftbteams party create OficinaF20"));
+            steps.add(() -> a.cmd("ftbteams party invite F20-Member"));
+            steps.add(() -> b.cmd("ftbteams party join "+team(a).getShortName()));
+            steps.add(() -> {
+                check(team(a).isPartyTeam() && team(a).getId().equals(team(b).getId()),"shared team");
                 a.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(raw));
                 a.cmd(command);
+            });
+            steps.add(() -> {
                 check(a.player.getInventory().countItem(sample)==0,"era gate");
                 ChaptersAPI.addStage(a.player,era);
                 a.player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            });
+            steps.add(() -> {
+                check(ChaptersAPI.hasStage(a.player,era),"Chapters stage");
                 a.cmd(command);
+            });
+            steps.add(() -> {
                 check(a.player.getInventory().countItem(sample)==0,"proof gate");
                 a.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(raw));
                 a.cmd(command);
-                check(a.player.getInventory().countItem(raw)==1 && a.player.getInventory().countItem(sample)==1 &&
-                    a.player.getInventory().countItem(Items.AMETHYST_SHARD)==4,"first survey");
-            }
+            });
+            steps.add(() -> check(a.player.getInventory().countItem(raw)==1 &&
+                a.player.getInventory().countItem(sample)==1 &&
+                a.player.getInventory().countItem(Items.AMETHYST_SHARD)==4,"first survey"));
+        }
+        steps.add(() -> {
             ChaptersAPI.addStage(b.player,era);
             ChaptersAPI.addStage(c.player,era);
+        });
+        steps.add(() -> {
+            check(team(a).getId().equals(team(b).getId()) && !team(b).getId().equals(team(c).getId()),"team boundary");
             b.cmd(command);
             c.cmd(command);
+        });
+        steps.add(() -> {
             check(b.player.getInventory().countItem(sample)==1,"teammate");
             check(c.player.getInventory().countItem(sample)==0,"unrelated team");
-        } finally { c.close(); b.close(); a.close(); }
-        System.out.println("F20 teams reopen="+reopen+" errors "+failures);
-        return failures==0 ? 1:0;
+        });
+        if (!reopen) {
+            var target=new BlockPos(8,208,8);
+            ServerLevel level=server.overworld();
+            steps.add(() -> {
+                for (BlockPos pos:BlockPos.betweenClosed(target.offset(-2,-1,-2),target.offset(2,0,2)))
+                    level.setBlockAndUpdate(pos,Blocks.STONE.defaultBlockState());
+                for (Sim sim:connected) sim.player.teleportTo(level,8.5,209,8.5,0,90);
+                a.cmd("ftbchunks claim");
+            });
+            steps.add(() -> drill(c.player,target,false));
+            steps.add(() -> drill(b.player,target,true));
+            steps.add(() -> a.cmd("ftbchunks unclaim"));
+            steps.add(() -> bossLoot(a.player,"minecraft:wither",1));
+            steps.add(() -> bossLoot(a.player,"cataclysm:ignis",3));
+        }
+        steps.add(() -> {
+            System.out.println("F20 teams reopen="+reopen+" errors "+failures);
+        });
+        return 1;
+    }
+
+    static dev.ftb.mods.ftbteams.api.Team team(Sim s) {
+        return FTBTeamsAPI.api().getManager().getTeamForPlayer(s.player).orElseThrow();
     }
 }
