@@ -40,7 +40,7 @@
       }
     },
     "abandoned_nuclear_plant": {
-      "start_y": -3,
+      "start_y": -10,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 82,

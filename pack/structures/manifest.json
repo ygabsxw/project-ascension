@@ -1748,11 +1748,11 @@
       "title": "Usina Nuclear Cenográfica Abandonada",
       "phase": 12,
       "size": [
-        124,
-        60,
-        108
+        31,
+        59,
+        37
       ],
-      "blocks_non_air": 155174,
+      "blocks_non_air": 351744,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -1765,7 +1765,7 @@
         "regions_unexplored:joshua_desert"
       ],
       "heightmap": "WORLD_SURFACE_WG",
-      "jigsaw_depth": 1,
+      "jigsaw_depth": 8,
       "spacing": 82,
       "separation": 36,
       "loot_table": "ascension:chests/p12_nuclear_scenic",
@@ -1783,11 +1783,11 @@
           "pool": "ascension:abandoned_nuclear_plant",
           "weight": 3,
           "size": [
-            124,
-            60,
-            108
+            31,
+            59,
+            37
           ],
-          "blocks_non_air": 76648,
+          "blocks_non_air": 20330,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a.nbt"
         },
         {
@@ -1796,11 +1796,263 @@
           "weight": 2,
           "size": [
             128,
-            62,
-            104
+            63,
+            120
           ],
-          "blocks_non_air": 78526,
+          "blocks_non_air": 186983,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_b.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_combustivel",
+          "pool": "ascension:abandoned_nuclear_plant/combustivel",
+          "weight": 1,
+          "size": [
+            16,
+            59,
+            33
+          ],
+          "blocks_non_air": 8386,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_combustivel.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_faixa_vapor",
+          "pool": "ascension:abandoned_nuclear_plant/faixa_vapor",
+          "weight": 1,
+          "size": [
+            2,
+            2,
+            33
+          ],
+          "blocks_non_air": 35,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_faixa_vapor.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_turbina",
+          "pool": "ascension:abandoned_nuclear_plant/turbina",
+          "weight": 1,
+          "size": [
+            53,
+            59,
+            35
+          ],
+          "blocks_non_air": 27936,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_turbina.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_subestacao",
+          "pool": "ascension:abandoned_nuclear_plant/subestacao",
+          "weight": 1,
+          "size": [
+            52,
+            59,
+            40
+          ],
+          "blocks_non_air": 19587,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_subestacao.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_trilha_torres",
+          "pool": "ascension:abandoned_nuclear_plant/trilha_torres",
+          "weight": 1,
+          "size": [
+            65,
+            2,
+            2
+          ],
+          "blocks_non_air": 92,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_trilha_torres.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_torre_oeste",
+          "pool": "ascension:abandoned_nuclear_plant/torre_oeste",
+          "weight": 1,
+          "size": [
+            35,
+            59,
+            40
+          ],
+          "blocks_non_air": 16882,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_torre_oeste.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_torre_leste",
+          "pool": "ascension:abandoned_nuclear_plant/torre_leste",
+          "weight": 1,
+          "size": [
+            31,
+            59,
+            40
+          ],
+          "blocks_non_air": 14679,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_torre_leste.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_captacao",
+          "pool": "ascension:abandoned_nuclear_plant/captacao",
+          "weight": 1,
+          "size": [
+            27,
+            59,
+            33
+          ],
+          "blocks_non_air": 10323,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_captacao.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_rua_bombas",
+          "pool": "ascension:abandoned_nuclear_plant/rua_bombas",
+          "weight": 1,
+          "size": [
+            27,
+            6,
+            17
+          ],
+          "blocks_non_air": 102,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_rua_bombas.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_rua_portaria",
+          "pool": "ascension:abandoned_nuclear_plant/rua_portaria",
+          "weight": 1,
+          "size": [
+            27,
+            6,
+            6
+          ],
+          "blocks_non_air": 88,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_rua_portaria.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_rua_centro",
+          "pool": "ascension:abandoned_nuclear_plant/rua_centro",
+          "weight": 1,
+          "size": [
+            48,
+            6,
+            6
+          ],
+          "blocks_non_air": 275,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_rua_centro.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_rua_leste",
+          "pool": "ascension:abandoned_nuclear_plant/rua_leste",
+          "weight": 1,
+          "size": [
+            54,
+            6,
+            6
+          ],
+          "blocks_non_air": 267,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_rua_leste.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_rua_controle",
+          "pool": "ascension:abandoned_nuclear_plant/rua_controle",
+          "weight": 1,
+          "size": [
+            5,
+            2,
+            17
+          ],
+          "blocks_non_air": 84,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_rua_controle.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_entrada",
+          "pool": "ascension:abandoned_nuclear_plant/entrada",
+          "weight": 1,
+          "size": [
+            20,
+            4,
+            26
+          ],
+          "blocks_non_air": 68,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_entrada.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_guarita",
+          "pool": "ascension:abandoned_nuclear_plant/guarita",
+          "weight": 1,
+          "size": [
+            10,
+            59,
+            26
+          ],
+          "blocks_non_air": 2591,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_guarita.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_administracao",
+          "pool": "ascension:abandoned_nuclear_plant/administracao",
+          "weight": 1,
+          "size": [
+            25,
+            59,
+            26
+          ],
+          "blocks_non_air": 7164,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_administracao.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_estacionamento",
+          "pool": "ascension:abandoned_nuclear_plant/estacionamento",
+          "weight": 1,
+          "size": [
+            43,
+            59,
+            26
+          ],
+          "blocks_non_air": 10211,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_estacionamento.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_tanques",
+          "pool": "ascension:abandoned_nuclear_plant/tanques",
+          "weight": 1,
+          "size": [
+            29,
+            59,
+            26
+          ],
+          "blocks_non_air": 6768,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_tanques.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_descontaminacao",
+          "pool": "ascension:abandoned_nuclear_plant/descontaminacao",
+          "weight": 1,
+          "size": [
+            47,
+            59,
+            13
+          ],
+          "blocks_non_air": 6847,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_descontaminacao.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_controle",
+          "pool": "ascension:abandoned_nuclear_plant/controle",
+          "weight": 1,
+          "size": [
+            21,
+            59,
+            17
+          ],
+          "blocks_non_air": 5726,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_controle.nbt"
+        },
+        {
+          "location": "ascension:abandoned_nuclear_plant_a_diesel",
+          "pool": "ascension:abandoned_nuclear_plant/diesel",
+          "weight": 1,
+          "size": [
+            29,
+            59,
+            17
+          ],
+          "blocks_non_air": 6320,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a_diesel.nbt"
         }
       ],
       "recoverable_equipment": [

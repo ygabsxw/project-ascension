@@ -109,6 +109,29 @@ def inspect(sid, path, authored):
     return present, count
 
 
+def certas(path):
+    """Peças que nascem junto com esta: ligadas por pools de um único elemento, em cadeia."""
+    data = ROOT / "pack/kubejs/data/ascension"
+    fila, vistas = [path], set()
+    while fila:
+        nbt = read_gzip_nbt(fila.pop())
+        for b in nbt["blocks"]:
+            pool = b.get("nbt", {}).get("pool", "minecraft:empty")
+            if pool == "minecraft:empty":
+                continue
+            elementos = json.loads((data / f"worldgen/template_pool/{pool.split(':')[1]}.json").read_text(encoding="utf-8"))["elements"]
+            local = elementos[0]["element"]["location"].split(":")[1]
+            if len(elementos) == 1 and local not in vistas:
+                vistas.add(local)
+                fila.append(data / f"structure/{local}.nbt")
+    return [data / f"structure/{v}.nbt" for v in vistas]
+
+
+def nomes(path):
+    nbt = read_gzip_nbt(path)
+    return {nbt["palette"][b["state"]]["Name"] for b in nbt["blocks"]}
+
+
 def main():
     manifest = json.loads((ROOT / "pack/structures/manifest.json").read_text(encoding="utf-8"))
     rows = {w["id"].split(":")[1]: w for w in manifest["worldgen_structures"] if w.get("phase") != 17}
@@ -128,6 +151,8 @@ def main():
             total += count
             if part.get("pool", row["id"]) == row["id"]:
                 missing = REQUIRED.get(sid, set()) - present
+                if missing and not row.get("legacy_templates"):
+                    missing -= set().union(*map(nomes, certas(path)), set())
                 if missing:
                     raise ValueError(f"{path.stem}: faltam itens do livro {missing}")
             recovered.update(b for b in present if b.partition(":")[0] in RECOVERABLE_NS or b == "create:track_signal")

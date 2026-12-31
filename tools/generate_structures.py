@@ -3321,9 +3321,11 @@ def generate_phase12(manifest):
                 else:
                     eq = integrate_structure(sid, loc, canvas, states)
                 struct_recoverable.update(eq)
-                apply_identity(sid, loc, canvas)
+                if not getattr(canvas, "identidade_pronta", False):
+                    apply_identity(sid, loc, canvas)
                 acertar(loc, canvas)
                 path = DATA / "structure" / f"{loc}.nbt"
+                path.parent.mkdir(parents=True, exist_ok=True)
                 write_gzip_nbt(path, canvas.to_nbt())
                 templates.append({
                     "location": f"ascension:{loc}",
@@ -3340,7 +3342,8 @@ def generate_phase12(manifest):
         for pool_name, pool in spec.get("extra_pools", {}).items():
             emit(pool_name, pool["elements"])
             write_json(DATA / "worldgen" / "template_pool" / f"{pool_name}.json",
-                       _pool_json(pool_name, pool["fallback"], [(l, w) for l, w, _ in pool["elements"]]))
+                       _pool_json(pool_name, pool["fallback"], [(l, w) for l, w, _ in pool["elements"]],
+                                  pool.get("projection", "rigid")))
 
         write_json(DATA / "tags" / "worldgen" / "biome" / "has_structure" / f"{sid}.json",
                    {"replace": False, "values": biome_values(spec["biomes"])})
@@ -3368,7 +3371,7 @@ def generate_phase12(manifest):
                 # Keep settlement lots out of vanilla village grid cells, without
                 # applying exclusions to ocean floors or extraterrestrial biomes.
                 **({"exclusion_zone": {"other_set": "minecraft:villages",
-                                        "chunk_count": 8 if spec.get("extra_pools") else 5}}
+                                        "chunk_count": spec.get("village_exclusion", 8 if spec.get("extra_pools") else 5)}}
                    if spec["category"] in ("urbano", "industrial", "genesis")
                    or sid == "terrestrial_launch_center" else {}),
             },

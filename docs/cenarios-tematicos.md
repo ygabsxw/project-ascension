@@ -53,6 +53,8 @@ A comparação decodifica as paletas antes de comparar coordenadas, estados e da
 
 Sem teste no jogo, em servidor, de rotação em mundo, de comportamento após atualizações de bloco ou de desmontagem. As imagens são cortes dos NBT. Nenhum acesso ao servidor pago, perfil ou mundo do jogador.
 
+A comparação com `c135a3a` vale até `6d9d8e9`. Depois disso a usina nuclear mudou de forma no [ajuste de terreno](terreno-usina.md) e o script acusa a diferença.
+
 ## Instalação em servidor
 
 1. Com o servidor parado, faça backup do mundo, de `kubejs/data/ascension/structure/` e de `config/ftbquests/quests/chapters/`.
