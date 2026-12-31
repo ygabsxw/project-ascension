@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.*;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -38,7 +39,7 @@ final class Controller extends Block implements EntityBlock {
 
     final String machine;
     private Controller(String machine) {
-        super(Properties.of().strength(5, 12).sound(SoundType.METAL).requiresCorrectToolForDrops());
+        super(Properties.of().pushReaction(PushReaction.BLOCK).strength(5, 12).sound(SoundType.METAL).requiresCorrectToolForDrops());
         this.machine = machine;
     }
 

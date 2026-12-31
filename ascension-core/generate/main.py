@@ -4,6 +4,7 @@ import json
 import shutil
 import sys
 
+import gear
 import survey_lang
 from pixels import sprite, png
 from processes import ALLOYS, NATURAL, DOMAINS, MACHINES, PARTS, key, metal, processes
@@ -117,6 +118,9 @@ craft('ascension_fabricator','resonant_casing','precision_rotor','thermal_cell',
 for tag, blocks in [('mineable/pickaxe',catalog['blocks']+list(MACHINES)),
                     ('needs_diamond_tool',[m+'_ore' for m in NATURAL])]:
     write(out/'data/minecraft','tags/block/'+tag,{'replace':False,'values':list(map(key,blocks))})
+# Relocation captures block NBT before onRemove would return the inventory.
+for path in ('c/tags/block/relocation_not_supported','create/tags/block/non_movable'):
+    write(out/'data',path,{'replace':False,'values':list(map(key,MACHINES))})
 write(out,'ascensioncore/catalog',catalog)
 write(out,'ascensioncore/processes',processes())
 text('machine.ascensioncore.cross','Base incompleta. Use quatro carcaças em cruz.', 'Place four casings in a cross below.')
@@ -125,6 +129,7 @@ text('machine.ascensioncore.waiting','Confira as entradas e a amostra no JEI.', 
 text('machine.ascensioncore.full','Retire a saída.', 'Clear output.')
 text('machine.ascensioncore.paused','Pausa por redstone.', 'Paused by redstone.')
 survey_lang.add(lang)
+gallery.extend(gear.generate(out, lang))
 for code, words in lang.items():
     write(assets,'lang/'+code,words)
 # Render a larger contact sheet outside of the JAR.

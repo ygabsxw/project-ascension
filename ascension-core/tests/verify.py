@@ -66,3 +66,33 @@ produce(key('ascension_star'))
 assert samples=={key(m+'_sample') for m in [*NATURAL,'ascension']}
 assert all(cost[key('raw_'+m)] for m in NATURAL)
 print(len(ids),'core entries,',len(jobs),'batches. First Star excluding infrastructure:',dict(cost))
+# Validate gear, crafting recipes, generated item models, armour and cross-mod assets.
+models = {p.stem for p in (assets/'models/item').glob('*.json')}
+all_items = {key(name) for name in models}
+assert set(ids) < models
+for code in ('pt_br', 'en_us'):
+    translations=read(assets/f'lang/{code}.json')
+    for n in models:
+        assert any(f'{prefix}.ascensioncore.{n}' in translations for prefix in ('item','block')),n
+for model in (assets/'models').rglob('*.json'):
+    obj=read(model)
+    for texture in obj.get('textures',{}).values():
+        if texture.startswith('ascensioncore:'):
+            assert (assets/('textures/'+texture.split(':')[1]+'.png')).is_file(),texture
+    if obj.get('parent','').startswith('ascensioncore:'):
+        assert (assets/('models/'+obj['parent'].split(':')[1]+'.json')).is_file(),model
+for r in (root/'data/ascensioncore/recipe').rglob('*.json'):
+    obj=read(r)
+    if 'pattern' in obj:
+        assert set(''.join(obj['pattern']))-{' '}==set(obj['key']),r
+    for part in [*obj.get('ingredients',[]),*obj.get('key',{}).values(),obj.get('result',{})]:
+        item=part.get('item',part.get('id',''))
+        if item.startswith('ascensioncore:'):
+            assert item in all_items,(r,item)
+for name in models-set(ids):
+    assert (root/f'data/ascensioncore/recipe/{name}.json').exists(),name
+for name in ['ascension_sword','ascension_multitool','ascension_helmet','ascension_chestplate','ascension_leggings','ascension_boots']:
+    r=read(root/f'data/ascensioncore/recipe/{name}.json')
+    assert r['key']['I']['item']==key('ascension_insignia') and ''.join(r['pattern']).count('I')==1,name
+assert len(list((assets/'textures/models/armor').glob('*.png')))==12
+print(len(models),'unique item models and both locales, 12 worn textures, six post-Star gates')

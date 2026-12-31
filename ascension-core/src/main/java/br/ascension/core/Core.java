@@ -64,6 +64,7 @@ public final class Core {
             .build());
         ITEMS.register("prospector", br.ascension.core.survey.Prospector::new);
         br.ascension.core.survey.MineralPlacement.register(bus);
+        br.ascension.core.gear.Gear.register(bus);
         Controller.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
