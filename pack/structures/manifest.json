@@ -142,7 +142,7 @@
         18,
         43
       ],
-      "blocks_non_air": 10110,
+      "blocks_non_air": 10112,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -429,7 +429,7 @@
         27,
         75
       ],
-      "blocks_non_air": 15658,
+      "blocks_non_air": 15659,
       "biomes": [
         "ad_astra:martian_wastelands",
         "ad_astra:martian_canyon_creek",
@@ -2428,7 +2428,7 @@
         38,
         86
       ],
-      "blocks_non_air": 53540,
+      "blocks_non_air": 53898,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -2462,7 +2462,7 @@
             38,
             86
           ],
-          "blocks_non_air": 24482,
+          "blocks_non_air": 24609,
           "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_a.nbt"
         },
         {
@@ -2474,7 +2474,7 @@
             34,
             92
           ],
-          "blocks_non_air": 29058,
+          "blocks_non_air": 29289,
           "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_b.nbt"
         }
       ],
@@ -4692,7 +4692,7 @@
         28,
         59
       ],
-      "blocks_non_air": 33494,
+      "blocks_non_air": 33499,
       "biomes": [
         "ad_astra:martian_wastelands"
       ],
@@ -4728,7 +4728,7 @@
             28,
             59
           ],
-          "blocks_non_air": 20840,
+          "blocks_non_air": 20845,
           "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19b.nbt"
         }
       ],
