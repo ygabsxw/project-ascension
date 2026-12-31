@@ -15,6 +15,20 @@ dest = phase/'overlay'/folder
 dest.mkdir(parents=True, exist_ok=True)
 lang = json.loads((core/'build/generated/assets/ascensioncore/lang/pt_br.json').read_text())
 names = {k.split('.')[-1]:v for k,v in lang.items() if k.startswith(('item.', 'block.'))}
+names.update({
+    'minecraft:deepslate':'ardósia','minecraft:prismarine':'prismarinho',
+    'minecraft:packed_ice':'gelo compactado','minecraft:chorus_fruit':'fruta do coro',
+    'minecraft:netherite_scrap':'fragmento de netherita','minecraft:copper_ingot':'lingote de cobre',
+    'minecraft:nether_star':'estrela do Nether','minecraft:piston':'pistão','minecraft:spyglass':'luneta',
+    'minecraft:echo_shard':'fragmento de eco','minecraft:end_crystal':'cristal do End',
+    'minecraft:glowstone':'pedra luminosa','minecraft:redstone_block':'bloco de redstone',
+    'minecraft:honey_block':'bloco de mel','minecraft:moss_block':'bloco de musgo',
+    'minecraft:brewing_stand':'suporte de poções','minecraft:enchanted_book':'livro encantado',
+    'minecraft:ender_eye':'olho do End','ae2:engineering_processor':'processador de engenharia do AE2',
+    'refinedstorage:advanced_processor':'processador avançado do RS',
+    'ad_astra:calorite_ingot':'lingote de Calorite','ad_astra:desh_ingot':'lingote de Desh',
+    'ad_astra:ostrum_ingot':'lingote de Ostrum','rocketnautics:titanium_alloy':'liga de titânio',
+})
 campaign=(base/'era_progression_mvp.snbt').read_text()
 reserved=set(re.findall(r'\b[0-9A-F]{16}\b',''.join(p.read_text() for p in base.parent.rglob('*.snbt'))))
 eras={}
@@ -97,12 +111,12 @@ for i,(m,(pt,_,_,era,feed)) in enumerate(NATURAL.items()):
     b=next(b for b in jobs if b['id']==metal(m))
     quest(metal(m),4,y,'Refinar '+pt,[
           f'Na refinaria, combine o bruto com a amostra. A {b["power"]} FE/t por {b["ticks"]//20} s você obtém duas unidades para {use}. A amostra fica na máquina.',
-          f'Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e {feed}. Rende uma unidade por ciclo.'],m+'_sample','exotic_refinery')
+          f'Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e {names[feed]}. Rende uma unidade por ciclo.'],m+'_sample','exotic_refinery')
 chapter('industria','Metalurgia e produção','exotic_refinery')
 quest('create:sturdy_sheet',0,0,'Chapa reforçada',[
     'Processe obsidiana com Create ou misture pó de obsidiana e placa de aço com aquecimento. Essa chapa entra nas carcaças de precisão. A rota alternativa usa placa de aço e obsidiana diretamente.'],3)
 quest('rocketnautics:titanium_alloy',2,0,'Liga aeroespacial',[
-    'Misture três lingotes de titânio e um fragmento de netherita com superaquecimento para obter quatro unidades. Reserve uma para produzir Aço Lunar ao voltar da Lua.'],4)
+    'Misture três lingotes de titânio e um fragmento de netherita com superaquecimento para obter quatro unidades. Outra rota usa quatro placas de aço do Ad Astra, quatro titânios de MI e uma liga reforçada do Mekanism. Reserve uma unidade para o Aço Lunar.'],4)
 uses=['ferramentas e rotor','salvamento e domínio industrial','traje e sensor lunar','células e cristais Nitro','refrigeração e computação','broca e MekaSuit','ressonador e alquimia','multiferramenta e Meka-Tool','computação e armazenamento','síntese da Estrela']
 for i,(a,(pt,_,era,*sources)) in enumerate(ALLOYS.items()):
     b=next(b for b in jobs if b['id']==a)
@@ -149,7 +163,7 @@ for i,(item,dep,title,hint) in enumerate([
  ('lunar_chestplate','lunasteel','Uma segunda viagem','Prepare o conjunto lunar após o retorno. Confira o oxigênio do tanque antes de sair e guarde o traje original até testar em segurança.'),
  ('orbital_amulet','lunasteel','Mobilidade orbital','Equipe o amuleto para as expedições. Mantenha a reserva de oxigênio e os equipamentos contra o ambiente.'),
  ('thermal_stabilizer','cryogenic_alloy','Frio e calor','Use após obter as duas ligas térmicas. O acessório auxilia contra o frio, mas não garante sobrevivência planetária.'),
- ('energy_ring','thermal_cell','Energia de reserva','Carregue o anel em uma fonte de FE. Equipe e segure uma ferramenta compatível para transferir a carga.'),
+ ('energy_ring','precision_rotor','Energia de reserva','Carregue o anel em uma fonte de FE. Equipe e segure uma ferramenta compatível para transferir a carga.'),
  ('interplanetary_drill','interplanetary_alloy','Plano de corte','Carregue com FE. Agache e use no ar para alternar o modo. Use no bloco para cortar até 3×3. Cada bloco custa 320 FE. Verifique claims e dureza se a área parar.'),
  ('astral_multitool','astral_alloy','Um kit em uma peça','O modo de área custa 240 FE por bloco. Mire a face que define o plano. Para cortes precisos, volte ao modo simples.'),
  ('astral_sword','astral_alloy','Ressonância no End','A lâmina possui bônus seletivo contra criaturas do vazio. Confira os encantamentos antes de entrar em combate.'),

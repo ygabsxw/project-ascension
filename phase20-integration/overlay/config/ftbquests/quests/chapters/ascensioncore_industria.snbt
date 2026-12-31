@@ -33,7 +33,7 @@
 		{
 			dependencies: ["6BB38D085014FFE7"]
 			description: [
-				"Misture três lingotes de titânio e um fragmento de netherita com superaquecimento para obter quatro unidades. Reserve uma para produzir Aço Lunar ao voltar da Lua."
+				"Misture três lingotes de titânio e um fragmento de netherita com superaquecimento para obter quatro unidades. Outra rota usa quatro placas de aço do Ad Astra, quatro titânios de MI e uma liga reforçada do Mekanism. Reserve uma unidade para o Aço Lunar."
 			]
 			icon: { id: "rocketnautics:titanium_alloy" }
 			id: "641B5C242D0E07E8"
@@ -55,7 +55,7 @@
 		{
 			dependencies: ["6A2A16BC00C024AE"]
 			description: [
-				"Refinaria de materiais exóticos • Lingote de Ascêndio + minecraft:netherite_scrap. Forneça 128 FE/t por 5 s para obter 2 unidades."
+				"Refinaria de materiais exóticos • Lingote de Ascêndio + fragmento de netherita. Forneça 128 FE/t por 5 s para obter 2 unidades."
 				"A mesma mistura no Mechanical Mixer rende o mesmo lote com aquecimento. Use o lote em ferramentas e rotor."
 			]
 			icon: { id: "ascensioncore:ascendium_alloy" }
@@ -101,7 +101,7 @@
 		{
 			dependencies: ["60943BE4AF0A17E7"]
 			description: [
-				"Refinaria de materiais exóticos • Lingote de Lunário + rocketnautics:titanium_alloy. Forneça 256 FE/t por 7 s para obter 2 unidades."
+				"Refinaria de materiais exóticos • Lingote de Lunário + liga de titânio. Forneça 256 FE/t por 7 s para obter 2 unidades."
 				"A mesma mistura no Mechanical Mixer rende o mesmo lote com aquecimento. Use o lote em traje e sensor lunar."
 			]
 			icon: { id: "ascensioncore:lunasteel" }
@@ -147,7 +147,7 @@
 		{
 			dependencies: ["6C6C6552C4C5B62E"]
 			description: [
-				"Refinaria de materiais exóticos • Cristal de Crionita + minecraft:copper_ingot. Forneça 320 FE/t por 8 s para obter 2 unidades."
+				"Refinaria de materiais exóticos • Cristal de Crionita + lingote de cobre. Forneça 320 FE/t por 8 s para obter 2 unidades."
 				"A mesma mistura no Mechanical Mixer rende o mesmo lote com superaquecimento. Use o lote em refrigeração e computação."
 			]
 			icon: { id: "ascensioncore:cryogenic_alloy" }
@@ -285,7 +285,7 @@
 		{
 			dependencies: ["6C8B13CFE8F86DB3"]
 			description: [
-				"Na refinaria, combine Liga de Ascêndio e minecraft:piston."
+				"Na refinaria, combine Liga de Ascêndio e pistão."
 				"Faça uma unidade para o Fabricador e guarde o padrão de produção para os domínios."
 			]
 			icon: { id: "ascensioncore:precision_rotor" }
@@ -331,7 +331,7 @@
 		{
 			dependencies: ["625D81DBFCE658B6"]
 			description: [
-				"Na refinaria, combine Aço Lunar e minecraft:spyglass."
+				"Na refinaria, combine Aço Lunar e luneta."
 				"Faça uma unidade para o Fabricador e guarde o padrão de produção para os domínios."
 			]
 			icon: { id: "ascensioncore:orbital_sensor" }
@@ -354,7 +354,7 @@
 		{
 			dependencies: ["6DC2359468EC4967"]
 			description: [
-				"Na refinaria, combine Liga do Vazio e Liga Astral e minecraft:nether_star."
+				"Na refinaria, combine Liga do Vazio e Liga Astral e estrela do Nether."
 				"Pode trocar a estrela do Nether por um Controlador Industrial com mais energia. Guarde o ressonador para a liga final."
 			]
 			icon: { id: "ascensioncore:resonator" }

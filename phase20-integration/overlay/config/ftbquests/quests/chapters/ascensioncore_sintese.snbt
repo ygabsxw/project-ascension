@@ -59,8 +59,8 @@
 			dependencies: ["6D58CE2154060833"]
 			description: [
 				"No Fabricador, use uma destas combinações. Cada lote leva dez segundos a 512 FE/t."
-				"Célula térmica + minecraft:redstone_block"
-				"Célula térmica + minecraft:glowstone"
+				"Célula térmica + bloco de redstone"
+				"Célula térmica + pedra luminosa"
 				"Envie o domínio para um estoque separado. A receita da Estrela usa uma unidade de cada tipo."
 			]
 			icon: { id: "ascensioncore:energy_domain" }
@@ -108,8 +108,8 @@
 			dependencies: ["6D58CE2154060833"]
 			description: [
 				"No Fabricador, use uma destas combinações. Cada lote leva dez segundos a 512 FE/t."
-				"Liga Quântica + minecraft:echo_shard"
-				"Liga Quântica + minecraft:end_crystal"
+				"Liga Quântica + fragmento de eco"
+				"Liga Quântica + cristal do End"
 				"Envie o domínio para um estoque separado. A receita da Estrela usa uma unidade de cada tipo."
 			]
 			icon: { id: "ascensioncore:quantum_domain" }
@@ -133,9 +133,9 @@
 			dependencies: ["6D58CE2154060833"]
 			description: [
 				"No Fabricador, use uma destas combinações. Cada lote leva dez segundos a 512 FE/t."
-				"Liga do Vazio + minecraft:enchanted_book"
+				"Liga do Vazio + livro encantado"
 				"Liga do Vazio + Fragmento ancestral"
-				"Liga do Vazio + minecraft:brewing_stand"
+				"Liga do Vazio + suporte de poções"
 				"Envie o domínio para um estoque separado. A receita da Estrela usa uma unidade de cada tipo."
 			]
 			icon: { id: "ascensioncore:arcane_domain" }
@@ -159,7 +159,7 @@
 			dependencies: ["6D58CE2154060833"]
 			description: [
 				"No Fabricador, use uma destas combinações. Cada lote leva dez segundos a 512 FE/t."
-				"Liga Criogênica + minecraft:honey_block + minecraft:moss_block"
+				"Liga Criogênica + bloco de mel + bloco de musgo"
 				"Envie o domínio para um estoque separado. A receita da Estrela usa uma unidade de cada tipo."
 			]
 			icon: { id: "ascensioncore:biotic_domain" }
@@ -183,7 +183,7 @@
 			dependencies: ["6D58CE2154060833"]
 			description: [
 				"No Fabricador, use uma destas combinações. Cada lote leva dez segundos a 512 FE/t."
-				"Liga do Vazio + minecraft:ender_eye"
+				"Liga do Vazio + olho do End"
 				"Envie o domínio para um estoque separado. A receita da Estrela usa uma unidade de cada tipo."
 			]
 			icon: { id: "ascensioncore:dimensional_domain" }
@@ -207,8 +207,8 @@
 			dependencies: ["6D58CE2154060833"]
 			description: [
 				"No Fabricador, use uma destas combinações. Cada lote leva dez segundos a 512 FE/t."
-				"Liga Quântica + ae2:engineering_processor"
-				"Liga Quântica + refinedstorage:advanced_processor"
+				"Liga Quântica + processador de engenharia do AE2"
+				"Liga Quântica + processador avançado do RS"
 				"Envie o domínio para um estoque separado. A receita da Estrela usa uma unidade de cada tipo."
 			]
 			icon: { id: "ascensioncore:computing_domain" }

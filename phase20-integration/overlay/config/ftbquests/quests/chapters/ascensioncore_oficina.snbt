@@ -163,7 +163,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["6838AB790C05AD9F"]
+			dependencies: ["65C4C405AA259958"]
 			description: [
 				"Carregue o anel em uma fonte de FE. Equipe e segure uma ferramenta compatível para transferir a carga."
 			]

@@ -105,7 +105,7 @@
 			dependencies: ["62CD3A041C02F786", "6B6375D66EB86080"]
 			description: [
 				"Na refinaria, combine o bruto com a amostra. A 64 FE/t por 5 s você obtém duas unidades para a primeira liga de ferramentas. A amostra fica na máquina."
-				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e minecraft:deepslate. Rende uma unidade por ciclo."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e ardósia. Rende uma unidade por ciclo."
 			]
 			icon: { id: "ascensioncore:ascendium_ingot" }
 			id: "6A2A16BC00C024AE"
@@ -174,7 +174,7 @@
 			dependencies: ["6D817F6D0ED4E5FB", "6B6375D66EB86080"]
 			description: [
 				"Na refinaria, combine o bruto com a amostra. A 96 FE/t por 6 s você obtém duas unidades para a picareta de salvamento. A amostra fica na máquina."
-				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e minecraft:prismarine. Rende uma unidade por ciclo."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e prismarinho. Rende uma unidade por ciclo."
 			]
 			icon: { id: "ascensioncore:abyssium_ingot" }
 			id: "619A7677E4D532E6"
@@ -243,7 +243,7 @@
 			dependencies: ["650468FEA507C9E8", "6B6375D66EB86080"]
 			description: [
 				"Na refinaria, combine o bruto com a amostra. A 128 FE/t por 7 s você obtém duas unidades para o sensor orbital. A amostra fica na máquina."
-				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e ad_astra:desh_ingot. Rende uma unidade por ciclo."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e lingote de Desh. Rende uma unidade por ciclo."
 			]
 			icon: { id: "ascensioncore:lunarium_ingot" }
 			id: "60943BE4AF0A17E7"
@@ -312,7 +312,7 @@
 			dependencies: ["6545681DE6218038", "6B6375D66EB86080"]
 			description: [
 				"Na refinaria, combine o bruto com a amostra. A 160 FE/t por 8 s você obtém duas unidades para a célula térmica. A amostra fica na máquina."
-				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e ad_astra:calorite_ingot. Rende uma unidade por ciclo."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e lingote de Calorite. Rende uma unidade por ciclo."
 			]
 			icon: { id: "ascensioncore:solarite_ingot" }
 			id: "661AC3E6B5F4606C"
@@ -381,7 +381,7 @@
 			dependencies: ["6E19F6F990C5CBF3", "6B6375D66EB86080"]
 			description: [
 				"Na refinaria, combine o bruto com a amostra. A 160 FE/t por 8 s você obtém duas unidades para a refrigeração do domínio biológico. A amostra fica na máquina."
-				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e minecraft:packed_ice. Rende uma unidade por ciclo."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e gelo compactado. Rende uma unidade por ciclo."
 			]
 			icon: { id: "ascensioncore:cryonite_crystal" }
 			id: "6C6C6552C4C5B62E"
@@ -450,7 +450,7 @@
 			dependencies: ["66535D894007D07D", "6B6375D66EB86080"]
 			description: [
 				"Na refinaria, combine o bruto com a amostra. A 192 FE/t por 9 s você obtém duas unidades para o ressonador. A amostra fica na máquina."
-				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e minecraft:chorus_fruit. Rende uma unidade por ciclo."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e fruta do coro. Rende uma unidade por ciclo."
 			]
 			icon: { id: "ascensioncore:voidium_ingot" }
 			id: "6B53FBC18D382061"
@@ -519,7 +519,7 @@
 			dependencies: ["61CD4869DDFE6E14", "6B6375D66EB86080"]
 			description: [
 				"Na refinaria, combine o bruto com a amostra. A 192 FE/t por 9 s você obtém duas unidades para a liga astral e a quântica. A amostra fica na máquina."
-				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e ad_astra:ostrum_ingot. Rende uma unidade por ciclo."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e lingote de Ostrum. Rende uma unidade por ciclo."
 			]
 			icon: { id: "ascensioncore:astralium_ingot" }
 			id: "6EA5E4D6005A5F73"
