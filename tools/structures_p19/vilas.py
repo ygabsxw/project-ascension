@@ -94,6 +94,100 @@ def esportes(original, nome):
     return c, 0, 7
 
 
+def palafita(original, nome, prefixo):
+    # A passarela baixa segue a superfície. As casas têm piso quatro blocos acima.
+    if nome == "a":
+        c = cidade.recorte(original, 0, 0, 49, 47)
+        for pos in list(c.blocks):
+            x, y, z = pos
+            if x >= 28 and z >= 25 or x >= 24 and z >= 30:
+                del c.blocks[pos]
+        # O gradil junto à caixa d'água fechava a ligação com a escola.
+        for xa, za, xb, zb in ((15, 29, 27, 30), (26, 14, 27, 30), (26, 14, 30, 15)):
+            fill(c, xa, 14, za, xb, 14, zb, "minecraft:spruce_planks")
+            fill(c, xa, 15, za, xb, 16, zb, AIR)
+        for z in (15, 20, 25, 30):
+            fill(c, 27, 0, z, 27, 13, z, "minecraft:mangrove_log")
+        x0 = 18
+        fill(c, 14, 10, 46, 19, 10, 47, "minecraft:spruce_planks")
+        fill(c, 14, 11, 46, 19, 13, 47, AIR)
+        c.equipment = set(original.equipment)
+    elif nome == "alojamento":
+        c = base.canvas(21, 31, 22)
+        c.blocks = {(x-28, y, z-26): val for (x, y, z), val in original.blocks.items()
+                    if 28 <= x <= 48 and 26 <= z <= 42 and y < c.sy}
+        x0 = 10
+        fill(c, 1, 14, 9, 2, 14, 16, "minecraft:spruce_planks")
+        fill(c, 1, 14, 15, 11, 14, 16, "minecraft:spruce_planks")
+        fill(c, 1, 15, 15, 11, 16, 16, AIR)
+        fill(c, 1, 15, 9, 2, 16, 16, AIR)
+        for i in range(4):
+            for x in (9, 10, 11):
+                c.set(x, 14-i, 17+i, "minecraft:spruce_stairs", {"facing": "north"})
+        fill(c, 9, 10, 21, 11, 10, 21, "minecraft:spruce_planks")
+    else:
+        c = base.canvas(13, 24, 15)
+        x0 = 6
+        for x in range(1, 12):
+            for z in range(1, 12):
+                if x in (1, 11) and z in (1, 11):
+                    continue
+                put(c, x, 12, z, "minecraft:spruce_planks")
+        for x in (2, 10):
+            for z in (2, 10):
+                fill(c, x, 0, z, x, 13, z, "minecraft:mangrove_log")
+        for x in (5, 6, 7):
+            for i in range(2):
+                c.set(x, 12-i, 12+i, "minecraft:spruce_stairs", {"facing": "north"})
+            put(c, x, 10, 14, "minecraft:spruce_planks")
+        if nome in ("pesca", "feira_peixe", "lavanderia", "redes"):
+            cor = {"pesca": "blue", "feira_peixe": "cyan", "lavanderia": "white", "redes": "orange"}[nome]
+            for x in (2, 10):
+                for z in (3, 8):
+                    fill(c, x, 13, z, x, 16, z, "minecraft:mangrove_fence")
+            for x in range(1, 12):
+                fill(c, x, 17+min(x-1, 11-x)//2, 2, x, 17+min(x-1, 11-x)//2, 9,
+                     "minecraft:" + cor + "_wool" if x%2 else "minecraft:birch_planks")
+            if nome == "lavanderia":
+                for x in (3, 5, 7):
+                    put(c, x, 13, 4, "minecraft:cauldron")
+                    put(c, x, 15, 7, "minecraft:white_wool")
+            elif nome == "redes":
+                for z in (4, 7):
+                    fill(c, 3, 14, z, 9, 14, z, "minecraft:orange_wool")
+                    fill(c, 5, 14, z, 7, 14, z, "minecraft:yellow_wool")
+            else:
+                fill(c, 3, 13, 6, 7, 13, 6, "minecraft:mangrove_planks")
+                cidade.loot(c, 4, 13, 4, "p19_city_despensa", barrel=True)
+                if nome == "pesca":
+                    fill(c, 9, 13, 5, 9, 15, 5, "minecraft:barrel")
+        elif nome == "ancoradouro":
+            cidade.urban._rowboat(c, 6, 13, 6, "x")
+        elif nome == "mirante":
+            for x in (3, 9):
+                fill(c, x, 13, 4, x, 19, 4, "minecraft:mangrove_log")
+            fill(c, 3, 19, 4, 9, 19, 8, "minecraft:mangrove_planks")
+            fill(c, 9, 13, 8, 9, 18, 8, "minecraft:mangrove_log")
+            for y in range(13, 20):
+                c.set(3, y, 5, "minecraft:ladder", {"facing": "south"})
+            fill(c, 3, 13, 4, 3, 19, 4, "minecraft:mangrove_log")
+        else:
+            for x in (3, 8):
+                fill(c, x, 13, 3, x+1, 13, 8, "minecraft:moss_block")
+                for z in (4, 6, 8):
+                    put(c, x, 14, z, "minecraft:fern" if nome == "viveiro" else "minecraft:azalea")
+    # Não aterrar a água nem apagar o entorno de cada estaca.
+    for (x, y, z), (b, _, _) in list(c.blocks.items()):
+        if 10 <= y <= 14 and b.endswith(("_planks", "_stairs")):
+            for h in (y+1, y+2):
+                if (x, h, z) not in c.blocks:
+                    put(c, x, h, z, AIR)
+    put(c, x0, 10, c.sz-1, PASSEIO)
+    put(c, x0, 11, c.sz-1, AIR)
+    cidade.entrada(c, x0, 11, c.sz-1, "south", prefixo)
+    return c
+
+
 def modelo(sid, original, nome):
     prefixo = "ascension:" + sid + "/"
     if nome in ("avenida", "travessa"):
@@ -102,6 +196,8 @@ def modelo(sid, original, nome):
             if tag and "pool" in tag and tag["pool"].value.startswith(prefixo):
                 tag["pool"] = nbt_string(tag["pool"].value.replace(prefixo, "ascension:" + sid + "_grupo_"))
     else:
+        if sid == cidade.MANGUE:
+            return palafita(original(), nome, prefixo)
         construir = {cidade.RESGATE: resgate, cidade.ESPORTE: esportes}[sid]
         local, g, x = construir(original(), nome)
         if sid == cidade.ESPORTE:

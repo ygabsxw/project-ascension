@@ -1,0 +1,15 @@
+{
+  "name": "ascension:p19_city_mangrove_clinic_grupo_travessa",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:p19_city_mangrove_clinic_travessa",
+        "projection": "terrain_matching",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

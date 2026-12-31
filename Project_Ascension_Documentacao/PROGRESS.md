@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — ligar as palafitas do mangue por passarelas
+
+Posto e escola conservam os baús no núcleo. Alojamento em patamar independente e passarelas baixas levam a pesca, lavanderia, viveiro, feira, ancoradouro e mirante. Seis casos sintéticos, com e sem terreno nas células não escritas, nove portas, dois baús e dois barris com tabela acessíveis em cada caso, zero escrita fora. Água nas imagens é ilustrativa. Falta confirmar fluidos e vegetação na nuvem.
+
 ## 31/12/2026 — dar patamares próprios à quadra, piscina e arquibancada
 
 A praça ganhou bilheteria, vestiário de apoio, sucos, pódio e área de exercício. Seis montagens sintéticas com seis portas, dois baús e dois barris com tabela acessíveis, sem escrita fora. As peças passaram pela inspeção do catálogo da fase 19. Falta teste em mundo novo.

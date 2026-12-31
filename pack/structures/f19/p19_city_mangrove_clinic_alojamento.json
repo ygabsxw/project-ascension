@@ -1,0 +1,53 @@
+{
+  "id": "p19_city_mangrove_clinic_alojamento",
+  "title": "Posto do Mangue · alojamento",
+  "kind": "piece",
+  "category": "serviços",
+  "function": "Saúde, escola e apoio a comunidades ribeirinhas",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp",
+    "biomesoplenty:bog",
+    "bloomingnature:marshland",
+    "regions_unexplored:fen",
+    "regions_unexplored:old_growth_bayou"
+  ],
+  "equipment": [
+    "refurbished_furniture:birch_kitchen_sink",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove"
+  ],
+  "decoration": [
+    "create:weathered_copper_shingle_stairs",
+    "mcwdoors:mangrove_glass_door",
+    "another_furniture:white_lamp",
+    "handcrafted:birch_nightstand",
+    "mcwfurnitures:birch_wardrobe",
+    "refurbished_furniture:birch_chair",
+    "refurbished_furniture:birch_kitchen_drawer",
+    "beautify:birch_picture_frame",
+    "mcwfurnitures:birch_drawer",
+    "mcwpaths:andesite_running_bond",
+    "refurbished_furniture:birch_kitchen_cabinetry",
+    "refurbished_furniture:birch_table",
+    "refurbished_furniture:dark_range_hood",
+    "refurbished_furniture:plate"
+  ],
+  "recoverable": [
+    "refurbished_furniture:birch_kitchen_sink",
+    "refurbished_furniture:dark_freezer",
+    "refurbished_furniture:dark_fridge",
+    "refurbished_furniture:dark_microwave",
+    "refurbished_furniture:dark_stove"
+  ],
+  "recovery": "Conferir a ferramenta no Jade, retirar vazio e testar a reinstalação.",
+  "manual": [],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "projection": "rigid"
+}

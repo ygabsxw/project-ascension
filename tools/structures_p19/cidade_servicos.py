@@ -389,3 +389,4 @@ def rescue_hq():
 from .vilas import registrar
 
 registrar("p19_city_rescue_hq", rescue_hq)
+registrar("p19_city_mangrove_clinic", mangrove_clinic)

@@ -1,0 +1,28 @@
+{
+  "id": "p19_city_mangrove_clinic_travessa",
+  "title": "Posto do Mangue · travessa",
+  "kind": "piece",
+  "category": "serviços",
+  "function": "Saúde, escola e apoio a comunidades ribeirinhas",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp",
+    "biomesoplenty:bog",
+    "bloomingnature:marshland",
+    "regions_unexplored:fen",
+    "regions_unexplored:old_growth_bayou"
+  ],
+  "equipment": [],
+  "decoration": [
+    "mcwpaths:andesite_running_bond"
+  ],
+  "recoverable": [],
+  "recovery": "Conferir a ferramenta no Jade, retirar vazio e testar a reinstalação.",
+  "manual": [],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "projection": "terrain_matching"
+}

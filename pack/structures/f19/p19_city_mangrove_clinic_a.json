@@ -1,0 +1,45 @@
+{
+  "id": "p19_city_mangrove_clinic_a",
+  "title": "Posto do Mangue · centro",
+  "kind": "piece",
+  "category": "serviços",
+  "function": "Saúde, escola e apoio a comunidades ribeirinhas",
+  "organization": "",
+  "era": 3,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp",
+    "biomesoplenty:bog",
+    "bloomingnature:marshland",
+    "regions_unexplored:fen",
+    "regions_unexplored:old_growth_bayou"
+  ],
+  "equipment": [
+    "refurbished_furniture:computer"
+  ],
+  "decoration": [
+    "create:weathered_copper_shingle_stairs",
+    "create:weathered_copper_shingle_slab",
+    "create:weathered_copper_shingles",
+    "refurbished_furniture:birch_storage_cabinet",
+    "cluttered:assorted_glass_jars",
+    "refurbished_furniture:dark_ceiling_light",
+    "mcwdoors:mangrove_glass_door",
+    "refurbished_furniture:birch_chair",
+    "refurbished_furniture:birch_desk",
+    "mcwfurnitures:birch_counter",
+    "handcrafted:birch_nightstand",
+    "supplementaries:blackboard",
+    "another_furniture:white_lamp",
+    "refurbished_furniture:white_basin"
+  ],
+  "recoverable": [
+    "refurbished_furniture:computer"
+  ],
+  "recovery": "Conferir a ferramenta no Jade, retirar vazio e testar a reinstalação.",
+  "manual": [],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "projection": "rigid"
+}

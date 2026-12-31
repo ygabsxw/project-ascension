@@ -9,12 +9,15 @@ from .kit import AIR, car, bench, door, fill, finish, loot, put, ring, street_la
 from .terreno import _encaixe
 
 ESPORTE = "p19_city_sports_ground"
+MANGUE = "p19_city_mangrove_clinic"
 RESGATE = "p19_city_rescue_hq"
 METRO = "metro_station_ruin"
 SHOP = "shopping_arcade"
 HOSP = "abandoned_hospital"
 # Norte, sul, travessa. A ordem dos lotes segue o sentido oeste-leste.
 BAIRROS = {
+    MANGUE: (("pesca", "lavanderia"), ("alojamento", "viveiro", "feira_peixe", "ancoradouro"),
+             ("mirante", "redes")),
     ESPORTE: (("bilheteria", "vestiario"), ("suco", "quadra", "piscina", "medalhas"),
               ("exercicio", "piquenique")),
     RESGATE: (("torre", "hangar"), ("heliporto", "socorro", "treino", "viaturas"),
@@ -34,6 +37,8 @@ def via(sid, variante, transversal=False):
     norte, sul, fundos = BAIRROS[sid]
     eixo = 56 if sid == ESPORTE else 50
     n, largura = (41, 7) if transversal else (101, 9)
+    if sid == MANGUE:
+        largura = 5
     meio = largura // 2
     c = StructureCanvas(largura, 6, n) if transversal else StructureCanvas(n, 6, largura)
     rng = Random(1912 + len(sid) + n)
@@ -49,7 +54,17 @@ def via(sid, variante, transversal=False):
                 b = "minecraft:gray_concrete"
             if not calcada and j % 2 and i in ((1, 2) if transversal else (eixo-6, eixo-5, eixo+5, eixo+6)):
                 b = "minecraft:white_concrete"
-            if fim < 7 and rng.randrange(8) > fim:
+            if sid == MANGUE:
+                b = "minecraft:stripped_mangrove_wood" if i%5 == 0 else "minecraft:spruce_planks"
+                if i in (2, n-3):
+                    b = PASSEIO
+                if j in (0, largura-1) and i % 5 == 0 and i not in (10, 50, 90):
+                    put(c, x, 1, z, "minecraft:mangrove_log")
+                    if i % 15 == 0:
+                        put(c, x, 2, z, "minecraft:lantern")
+                    put(c, x, 0, z, b)
+                    continue
+            elif fim < 7 and rng.randrange(8) > fim:
                 if rng.random() < .45:
                     continue
                 b = rng.choice(("minecraft:gravel", "minecraft:grass_block", "minecraft:coarse_dirt"))
@@ -73,7 +88,8 @@ def via(sid, variante, transversal=False):
         entrada(c, meio, 1, 0, "north", prefixo)
         for x, lado, lote in zip((0, largura-1), ("west", "east"), fundos):
             saida(c, x, 31 if sid == ESPORTE else 28, lado, lote, prefixo)
-        street_lamp(c, 1, 0, 10, False)
+        if sid != MANGUE:
+            street_lamp(c, 1, 0, 10, False)
     else:
         _encaixe(c, (50, 0, meio), "up", "ascension:centro", VAZIO, VAZIO)
         c.set(50, 0, meio, "minecraft:jigsaw", {"orientation": "up_north"}, c.blocks[50, 0, meio][2])
@@ -81,8 +97,8 @@ def via(sid, variante, transversal=False):
             saida(c, x, 0, "north", lote, prefixo)
         sul_x = (8, 33, eixo, 71, 91) if sid == ESPORTE else (12, 32, eixo, 68, 88)
         for x, lote in zip(sul_x, (*sul[:2], "travessa", *sul[2:])):
-            saida(c, x, 8, "south", lote, prefixo)
-        for x in (18, 38, 62, 82):
+            saida(c, x, largura-1, "south", lote, prefixo)
+        for x in (() if sid == MANGUE else (18, 38, 62, 82)):
             street_lamp(c, x, 0, 1 if x in (18, 62) else 7, False)
     c.identidade_pronta = True
     return c

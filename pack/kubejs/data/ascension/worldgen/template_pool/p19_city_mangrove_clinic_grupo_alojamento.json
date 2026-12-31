@@ -1,0 +1,15 @@
+{
+  "name": "ascension:p19_city_mangrove_clinic_grupo_alojamento",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:p19_city_mangrove_clinic_alojamento",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

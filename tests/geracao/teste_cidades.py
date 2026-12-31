@@ -21,6 +21,8 @@ def imagens(slug, v, caso, seed):
             base = min(h-4, cortes.get((x+1, z), h), cortes.get((x, z+1), h))
             for y in range(58 if x == 59 or z == 59 else base, h):
                 terra[x, y, z] = "minecraft:grass_block" if y == h-1 else "minecraft:dirt"
+            if slug == "p19_city_mangrove_clinic" and caso == "plano":
+                terra[x, h-1, z] = "minecraft:water"
     for p, b in v.items():
         if b == "minecraft:air":
             terra.pop(p, None)
@@ -34,7 +36,7 @@ def imagens(slug, v, caso, seed):
     im.save(destino / f"{slug}-{nome}.png")
 
 
-TITULOS = {"p19_city_sports_ground": "Praça de Esportes do Vale", "p19_city_rescue_hq": "Quartel Alvorada", "metro_station_ruin": "Largo da estação", "shopping_arcade": "Galeria comercial", "abandoned_hospital": "Hospital Regional"}
+TITULOS = {"p19_city_mangrove_clinic": "Passarelas do mangue", "p19_city_sports_ground": "Praça de Esportes do Vale", "p19_city_rescue_hq": "Quartel Alvorada", "metro_station_ruin": "Largo da estação", "shopping_arcade": "Galeria comercial", "abandoned_hospital": "Hospital Regional"}
 
 
 def testar(slug):
@@ -62,7 +64,18 @@ def testar(slug):
             dentro = {(x, z) for a, b, c, d in caixas for x in range(a, c+1) for z in range(b, d+1)}
             fora = {(x, z) for x, y, z in v} - dentro
             assert not fora, fora
-            passos = percurso(v, (0, relevo(0, 0), 0))
+            inicio = (0, relevo(0, 0), 0)
+            livres = percurso(v, inicio)
+            assert not list(falhas(v, livres, alvos)) and set(ruas) <= livres, (seed, caso, "sem chão externo")
+            if "--previas" in sys.argv and len(conjuntos) == 1 and caso != "acidentado":
+                imagens(slug, v, caso, seed)
+            # Colunas esparsas (palafitas, túneis) deixam o terreno fora das
+            # células escritas. Não contar como ar uma encosta que permaneceu.
+            for x, z in dentro:
+                h = relevo(x, z)
+                for y in range(67, h):
+                    v.setdefault((x, y, z), "minecraft:stone")
+            passos = percurso(v, inicio)
             erros = list(falhas(v, passos, alvos))
             if erros:
                 for (loc, r, nivel), box in zip(m["pieces"], m["boxes"]):
@@ -76,8 +89,6 @@ def testar(slug):
             portas = sum(b.endswith("_door") for b in alvos.values())
             baus = sum(b == "minecraft:chest" for b in alvos.values())
             print(slug, seed, caso, portas, baus, len(alvos)-portas-baus, custo, "fora", len(fora))
-            if "--previas" in sys.argv and len(conjuntos) == 1 and caso != "acidentado":
-                imagens(slug, v, caso, seed)
         if len(conjuntos) == 2*len(pools[0]["elements"]):
             break
     assert vistos == set(modelos) and len(conjuntos) == 2*len(pools[0]["elements"]), set(modelos)-vistos
