@@ -6,3 +6,4 @@ maxFps:60
 enableVsync:true
 fullscreen:false
 biomeBlendRadius:2
+key_iris.keybind.reload:key.keyboard.unknown
