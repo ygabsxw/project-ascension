@@ -153,23 +153,39 @@ def dimensoes(biomas):
     return out
 
 
+# Alcance, espaçamento nominal, separação e zona de vilas antes dos bairros.
+ANTES = {
+    'residential_suburb': (27, 66, 28, 5),
+    'abandoned_hospital': (30, 74, 32, 5),
+    'shopping_arcade': (31, 72, 32, 5),
+    'metro_station_ruin': (32, 70, 30, 5),
+    'p19_city_rescue_hq': (34, 64, 32, 8),
+    'p19_city_sports_ground': (29, 96, 48, 8),
+    'p19_city_mangrove_clinic': (27, 48, 24, 8),
+}
+
+
 def plano(nominal, tabela):
-    """Ordem de preferência, distâncias e espaçamento final. nominal: {slug: (spec, set, biomas)}."""
-    # No piloto, o novo raio afeta a exclusão de todos, mas não deve ressortear
-    # as outras estruturas. Reproduzir as grades de 6d82e8d com o bairro antigo.
-    bairro = 'residential_suburb'
-    grades = {}
-    if bairro in nominal and tabela['alcance'][bairro][0] > 27:
-        spec, conjunto, biomas = nominal[bairro]
-        antiga = dict(conjunto['placement'], spacing=66, separation=28,
-                      exclusion_zone=dict(other_set='minecraft:villages', chunk_count=5))
-        base = {**nominal, bairro: (spec, dict(conjunto, placement=antiga), biomas)}
-        grades = _plano(base, dict(tabela, alcance={**tabela['alcance'], bairro: [27, [0]]}), {})
-        grades.pop(bairro)
-    return _plano(nominal, tabela, grades)
+    """Compare cada vizinha com a configuração anterior ao primeiro bairro.
+    Mantenha o sorteio quando a perda acumulada prevista não passar de 5%.
+    A ordem por alcance garante que cada compensação já vale para as menores.
+    """
+    base, raios = dict(nominal), dict(tabela['alcance'])
+    mudou = set()
+    for k, (r, s, sep, zona) in ANTES.items():
+        if k not in base or raios[k][0] <= r:
+            continue
+        spec, conjunto, biomas = base[k]
+        antiga = dict(conjunto['placement'], spacing=s, separation=sep,
+                      exclusion_zone=dict(other_set='minecraft:villages', chunk_count=zona))
+        base[k] = spec, dict(conjunto, placement=antiga), biomas
+        raios[k] = [r, [0]]
+        mudou.add(k)
+    grades = _plano(base, dict(tabela, alcance=raios), {})
+    return _plano(nominal, tabela, grades, mudou)
 
 
-def _plano(nominal, tabela, grades):
+def _plano(nominal, tabela, grades, mudou=()):
     alcance, dims = tabela['alcance'], {k: dimensoes(v[2]) for k, v in nominal.items()}
     ordem = sorted(nominal, key=lambda k: (-alcance[k][0], k))
     out = {}
@@ -195,7 +211,18 @@ def _plano(nominal, tabela, grades):
         s = max(minimo + 2, round(p['spacing'] * fator))
         separacao = min(s - 1, max(minimo, round(p['separation'] * fator)))
         if k in grades:
-            s, separacao = grades[k]['spacing'], grades[k]['separation']
+            original = grades[k]
+            razao = math.exp(original['perda'] - perda)
+            if k in mudou:
+                antes = ANTES[k][3]
+                depois = p['exclusion_zone']['chunk_count']
+                razao *= (VILAS['spacing']**2 - math.pi * depois**2) / (VILAS['spacing']**2 - math.pi * antes**2)
+            if k not in mudou and .951 <= razao <= 1.049:
+                s, separacao = original['spacing'], original['separation']
+            else:
+                alvo = original['spacing'] * math.sqrt(razao)
+                s = max(minimo + 2, round(alvo))
+                separacao = min(s-1, max(minimo, round(original['separation'] * s / original['spacing'])))
             assert minimo <= separacao < s
         out[k] = dict(spacing=s, separation=separacao, cede=cede, perda=round(perda, 3))
     return out
@@ -495,7 +522,16 @@ def registrar_antigas():
     save(TABELA, velha)
 
 
-def tudo(write=False):
+def tamanho(path):
+    # Os NBT do gerador começam por DataVersion e size. Outros formatos usam o leitor geral.
+    with gzip.open(path, 'rb') as f:
+        cab = f.read(45)
+    if cab[21:33] == b'\x09\x00\x04size\x03\x00\x00\x00\x03':
+        return list(struct.unpack('>iii', cab[33:45]))
+    return N.read_gzip_nbt(path)['size']
+
+
+def tudo(write=False, somente=None):
     """Registros finais das construções naturais. Com write, recentra as peças e mede os alcances antes."""
     from f19 import catalog
     nominal, mods = {}, {}
@@ -503,7 +539,7 @@ def tudo(write=False):
         m = catalog.read(f)
         if m['kind'] != 'natural':
             continue
-        m['size'] = N.read_gzip_nbt(DATA / f'structure/{f.stem}.nbt')['size']
+        m['size'] = tamanho(DATA / f'structure/{f.stem}.nbt')
         arq = catalog.registration(m)
         g = lambda pasta: arq[DATA / f'{pasta}/{f.stem}.json']
         nominal[f.stem] = (g('worldgen/structure'), g('worldgen/structure_set'), set(m['biomes']))
@@ -516,11 +552,16 @@ def tudo(write=False):
     tabela = read(TABELA)
     if write:
         from structures_p12 import jigsaw_preview
-        pecas = sorted({DATA / f"structure/{loc.split(':')[1]}.nbt" for k, v in nominal.items() for loc in iniciais(k, v[0])})
-        with ProcessPoolExecutor(6) as ex:
-            n = sum(ex.map(centralizar, pecas))
-            ks = sorted(nominal)
-            tabela['alcance'] = dict(zip(ks, map(list, ex.map(medir, ks, [nominal[k][0] for k in ks]))))
+        pecas = sorted({DATA / f"structure/{loc.split(':')[1]}.nbt" for k, v in nominal.items() if somente is None or k in somente for loc in iniciais(k, v[0])})
+        if somente is not None:
+            n = sum(map(centralizar, pecas))
+            for k in sorted(somente & nominal.keys()):
+                tabela['alcance'][k] = list(medir(k, nominal[k][0]))
+        else:
+            with ProcessPoolExecutor(6) as ex:
+                n = sum(ex.map(centralizar, pecas))
+                ks = sorted(nominal)
+                tabela['alcance'] = dict(zip(ks, map(list, ex.map(medir, ks, [nominal[k][0] for k in ks]))))
         jigsaw_preview._cache.clear()
         print(n, 'peças centralizadas')
     files, p = saidas(nominal, tabela, mods)
@@ -532,8 +573,8 @@ def tudo(write=False):
     return files
 
 
-def aplicar(write=False):
-    files = tudo(write)
+def aplicar(write=False, somente=None):
+    files = tudo(write, somente)
     for path, obj in files.items():
         if write:
             save(path, obj)

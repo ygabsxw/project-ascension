@@ -1589,11 +1589,11 @@
       "title": "Hospital Regional Abandonado",
       "phase": 12,
       "size": [
-        60,
-        27,
-        54
+        101,
+        6,
+        9
       ],
-      "blocks_non_air": 47054,
+      "blocks_non_air": 35889,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1604,39 +1604,184 @@
         "regions_unexplored:barley_fields"
       ],
       "heightmap": "WORLD_SURFACE_WG",
-      "jigsaw_depth": 1,
+      "jigsaw_depth": 3,
       "spacing": 74,
       "separation": 32,
       "loot_table": "ascension:chests/p12_city_hospital",
       "additional_loot_tables": [
         "ascension:chests/p12_hospital_pharmacy",
         "ascension:chests/p12_hospital_vault",
-        "ascension:chests/p12_quarantine_checkpoint"
+        "ascension:chests/p12_quarantine_checkpoint",
+        "ascension:chests/p12_suburb_despensa"
       ],
-      "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_avenida_a.nbt",
       "templates": [
         {
-          "location": "ascension:abandoned_hospital_a",
+          "location": "ascension:abandoned_hospital_avenida_a",
           "pool": "ascension:abandoned_hospital",
           "weight": 3,
           "size": [
-            60,
-            27,
-            54
+            101,
+            6,
+            9
           ],
-          "blocks_non_air": 26767,
+          "blocks_non_air": 901,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_avenida_a.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_avenida_b",
+          "pool": "ascension:abandoned_hospital",
+          "weight": 2,
+          "size": [
+            101,
+            6,
+            9
+          ],
+          "blocks_non_air": 901,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_avenida_b.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_farmacia",
+          "pool": "ascension:abandoned_hospital/farmacia",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1258,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_farmacia.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_clinica",
+          "pool": "ascension:abandoned_hospital/clinica",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1253,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_clinica.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_ambulancias",
+          "pool": "ascension:abandoned_hospital/ambulancias",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1045,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_ambulancias.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_jardim",
+          "pool": "ascension:abandoned_hospital/jardim",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 853,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_jardim.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_campanha",
+          "pool": "ascension:abandoned_hospital/campanha",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 849,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_campanha.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_apoio",
+          "pool": "ascension:abandoned_hospital/apoio",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1263,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_apoio.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_capela",
+          "pool": "ascension:abandoned_hospital/capela",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1323,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_capela.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_visitas",
+          "pool": "ascension:abandoned_hospital/visitas",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1004,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_visitas.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_bosque",
+          "pool": "ascension:abandoned_hospital/visitas",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 927,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_bosque.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_travessa",
+          "pool": "ascension:abandoned_hospital/travessa",
+          "weight": 1,
+          "size": [
+            7,
+            6,
+            41
+          ],
+          "blocks_non_air": 281,
+          "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_travessa.nbt"
+        },
+        {
+          "location": "ascension:abandoned_hospital_a",
+          "pool": "ascension:abandoned_hospital/centro_a",
+          "weight": 1,
+          "size": [
+            50,
+            36,
+            43
+          ],
+          "blocks_non_air": 14032,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_a.nbt"
         },
         {
           "location": "ascension:abandoned_hospital_b",
-          "pool": "ascension:abandoned_hospital",
-          "weight": 2,
+          "pool": "ascension:abandoned_hospital/centro_b",
+          "weight": 1,
           "size": [
-            48,
-            36,
-            48
+            27,
+            45,
+            31
           ],
-          "blocks_non_air": 20287,
+          "blocks_non_air": 9999,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_b.nbt"
         }
       ],

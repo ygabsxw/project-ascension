@@ -3791,7 +3791,7 @@ def generate_phase17_space(manifest):
 
     # Os espaçamentos acima são os nominais; o final sai junto com o das construções da Fase 19.
     from f19 import spacing
-    spacing.aplicar(write=True)
+    spacing.aplicar(write=True, somente=ONLY)
 
 
 if __name__ == "__main__":

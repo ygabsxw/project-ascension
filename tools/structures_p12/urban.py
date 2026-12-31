@@ -3597,3 +3597,10 @@ EXTRA_LOOT[suburbio.FRACO] = {"type": "minecraft:chest", "pools": [_lp(1, 2, [
     ("minecraft:apple", 8, 1, 2), ("minecraft:bread", 6, 1, 1),
     ("minecraft:paper", 5, 1, 2), ("minecraft:stick", 4, 1, 3),
     ("minecraft:string", 2, 1, 1)])]}
+
+
+from . import cidades
+
+for _spec in URBANO_SPECS:
+    if _spec["id"] in cidades.BAIRROS:
+        cidades.configurar(_spec)

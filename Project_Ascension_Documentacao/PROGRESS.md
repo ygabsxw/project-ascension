@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — assentar o bairro do hospital em patamares
+
+Base comum em bairro.py e cidades.py. Hospital com torre ou ala de triagem, estacionamento de ambulâncias, farmácia, clínica, tenda, jardim, apoio, capela e visitas ou bosque. O teste sintético de 12 montagens passou nos três relevos com 33 ou 43 portas e nove baús por ocorrência, sem escrita fora das caixas. A simulação de espaçamento compensa perdas acumuladas acima de 5%. As prévias estão fora do Git. Falta validar a geração e o percurso em mundo novo.
+
 ## 31/12/2026 — Primeiro bairro em avaliação visual
 
 Em `dev3/cidade-suburbio`, sobre `6d82e8d`, só o subúrbio ganhou ruas e lotes. A avenida tem o pivô `ascension:centro`. As três histórias do prédio central mantêm pesos 3/2/2. Cada variante traz duas travessas, uma delas de comprimento sorteado, e 11 ou 13 lotes. As ruas seguem a altura de cada coluna. As casas entram pela cota de sua calçada, com arrimo independente e escadas laterais. O loot dos anexos é só de despensa. O restante das cidades aguarda aprovação.

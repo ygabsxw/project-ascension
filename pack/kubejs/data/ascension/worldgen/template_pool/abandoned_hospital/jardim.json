@@ -1,0 +1,15 @@
+{
+  "name": "ascension:abandoned_hospital/jardim",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:abandoned_hospital_jardim",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

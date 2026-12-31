@@ -6,8 +6,8 @@
       "weight": 3,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:abandoned_hospital_a",
-        "projection": "rigid",
+        "location": "ascension:abandoned_hospital_avenida_a",
+        "projection": "terrain_matching",
         "processors": "minecraft:empty"
       }
     },
@@ -15,8 +15,8 @@
       "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:abandoned_hospital_b",
-        "projection": "rigid",
+        "location": "ascension:abandoned_hospital_avenida_b",
+        "projection": "terrain_matching",
         "processors": "minecraft:empty"
       }
     }

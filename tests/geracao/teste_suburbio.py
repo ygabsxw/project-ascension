@@ -65,12 +65,12 @@ def falhas(v, vistos, alvos):
 
 
 
-def montar(seed, relevo):
+def montar(seed, relevo, sid=SID, vias=None, quantidade=(15, 17), raio=60):
     """Usa pools e rotações do montador do pack. Recalcula o Y pelo encaixe do pai."""
-    m = j.assemble(SID, seed, blocks_too=False)
+    m = j.assemble(sid, seed, blocks_too=False)
     assert not m["dangling"], m["dangling"]
     cx, cz = m["centro"]
-    assert len(m["pieces"]) in (15, 17), m["pieces"]
+    assert len(m["pieces"]) in quantidade, m["pieces"]
     v, alvos, ruas, caixas = {}, {}, [], []
     custos = [0, 0, 0, 0]  # entradas, jigsaws, sólidos finais e NBT explícito após os encaixes
     casas = []
@@ -78,7 +78,7 @@ def montar(seed, relevo):
         t = j.load_template(loc)
         p = j.Piece(loc, r, (caixa[0] - cx, 0, caixa[2] - cz), nivel)
         x1, _, z1, x2, _, z2 = p.box
-        assert max(map(abs, (x1, x2, z1, z2))) <= 60
+        assert max(map(abs, (x1, x2, z1, z2))) <= raio
         assert all(x2 < a or x1 > c or z2 < b or z1 > d for a, b, c, d in caixas)
         caixas.append((x1, z1, x2, z2))
         if "_res_house_" in loc or "_res_town_" in loc:
@@ -88,18 +88,18 @@ def montar(seed, relevo):
             casas.append((loc, x1, z1, x2, z2))
         encaixes = list(p.jigsaws())
         if nivel:
-            ent, = [e for e in encaixes if e["name"] == SID + "/entrada"]
+            ent, = [e for e in encaixes if e["name"] == sid + "/entrada"]
             x, y, z = ent["wpos"]
             dx, _, dz = j.VEC[ent["wfront"]]
             base = relevo(x + dx, z + dz) - y
             ruas.append((x + dx, base + y, z + dz))
         else:
-            assert t["centro"] and loc.startswith(SID + "_avenida_")
+            assert t["centro"] and loc.startswith(sid + "_avenida_")
             base = 0
-        via = loc in VIAS
+        via = loc in (VIAS if vias is None else vias)
         if loc in {SID + "_" + a for a in "abc"}:
             assert t["loot"] & {"ascension:chests/p12_suburb_attic", "ascension:chests/p12_suburb_vault"}
-        elif not via:
+        elif not via and loc not in {sid + "_a", sid + "_b"}:
             assert t["loot"] <= {"ascension:chests/p12_suburb_despensa"}
         custos[0] += len(t["blocks"]) + len(encaixes)
         nj = len(encaixes) + int(bool(t["centro"]))
@@ -143,19 +143,19 @@ def conferir(seed, caso):
     return pecas
 
 
+def unitario(nome, sid=SID):
+    t = j.load_template(sid + "_" + nome)
+    n = len(t["jigsaws"]) + int(bool(t["centro"]))
+    blocos = [b[3] for b in t["blocks"]] + [e["final"].split("[")[0] for e in t["jigsaws"]]
+    return (len(blocos), sum(b not in (AIR, "minecraft:structure_void") for b in blocos),
+            t["tagged"] - n, sum(b.startswith("minecraft:") and b.endswith(
+                (":chest", ":barrel", "_bed", "_banner", "_sign", ":decorated_pot", ":furnace", ":campfire",
+                 ":lectern", ":smoker", ":blast_furnace", ":jukebox", ":bell", ":hopper", ":brewing_stand",
+                 ":beehive", ":soul_campfire", ":chiseled_bookshelf", ":dropper", ":dispenser",
+                 ":suspicious_gravel", ":suspicious_sand")) for b in blocos))
+
 def custo(modelos):
     """Soma as combinações possíveis sem montar 384 mundos. Encaixes viram ar ou piso."""
-    def unitario(nome):
-        t = j.load_template(SID + "_" + nome)
-        n = len(t["jigsaws"]) + int(bool(t["centro"]))
-        blocos = [b[3] for b in t["blocks"]] + [e["final"].split("[")[0] for e in t["jigsaws"]]
-        return (len(blocos), sum(b not in (AIR, "minecraft:structure_void") for b in blocos),
-                t["tagged"] - n, sum(b.startswith("minecraft:") and b.endswith(
-                    (":chest", ":barrel", "_bed", "_banner", "_sign", ":decorated_pot", ":furnace", ":campfire",
-                     ":lectern", ":smoker", ":blast_furnace", ":jukebox", ":bell", ":hopper", ":brewing_stand",
-                     ":beehive", ":soul_campfire", ":chiseled_bookshelf", ":dropper", ":dispenser",
-                     ":suspicious_gravel", ":suspicious_sand")) for b in blocos))
-
     tabela = {k.removeprefix(SID + "_"): unitario(k.removeprefix(SID + "_"))
               for k in modelos}
     amostras = []
