@@ -410,7 +410,8 @@ def lote(sid, nome):
         c, x = {HOSP: hospital, SHOP: shopping}[sid](nome)
         return patamar(c, 5, "south", x, False, prefixo)
     c = anexo(nome)
-    return patamar(c, 0, "south", c.sx//2, True, prefixo, 9)
+    return patamar(c, 0, "south", c.sx//2, True, prefixo, 9,
+                   patio=nome in ("ambulancias", "estacionamento", "taxi"))
 
 
 def configurar(spec):

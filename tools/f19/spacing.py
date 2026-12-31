@@ -253,6 +253,39 @@ def terreno_usina(spec, alturas):
         for x, z in ((24, 0), (-24, 0), (0, 24), (0, -24))]
 
 
+def terreno_bairro(slug, spec, alturas):
+    """Sonda a soleira lateral nas quatro rotações possíveis da avenida.
+
+    A posição do stub é a superfície no pivô. O jigsaw da rua também usa
+    WORLD_SURFACE_WG, inclusive sobre a água. Não comparar com o leito.
+    """
+    if (spec.get('project_start_to_heightmap') != 'WORLD_SURFACE_WG'
+            or spec['start_height'] != {'absolute': 0} or alturas != [0]):
+        raise ValueError(f'{slug}: revisar a origem das sondas de encosta')
+    # Coordenadas das duas saídas da ponta oeste, relativas à âncora.
+    norte, sul, meia = {
+        'residential_suburb': (42, 48, 5),
+        'p19_city_mangrove_clinic': (40, 36, 2),
+        'p19_city_sports_ground': (40, 42, 4),
+    }.get(slug, (40, 38, 4))
+
+    def sonda(x, z, limite):
+        altura = dict(type=CHAO + 'height_filter', range_type='heightmap_relative',
+                      heightmap='WORLD_SURFACE_WG',
+                      permitted_range=dict(min_inclusive=-limite, max_inclusive=limite))
+        return dict(type=CHAO + 'offset', offset=[x, 0, z], condition=altura)
+
+    # any_of para na primeira aprovação. Só consultar a outra calçada
+    # quando o desnível atingir um bloco por metro. Um pico isolado passa.
+    a, b, c, d = -norte, -meia, -sul, meia
+    regras = []
+    for _ in range(4):
+        regras.append(dict(type=CHAO + 'any_of', conditions=[
+            sonda(a, b, norte - 1), sonda(c, d, 35)]))
+        a, b, c, d = -b, a, -d, c
+    return regras
+
+
 def sem(vizinhas, zona):
     """Condição: nenhuma das vizinhas [(slug, raio em chunks, regra)] nasce dentro do raio.
 
@@ -315,6 +348,11 @@ def saidas(nominal, tabela, modificadores):
                 raise ValueError(f'{k}: variantes com encaixe em alturas diferentes {ys}')
             spec['start_height'] = {'absolute': spec['start_height']['absolute'] + ys[0]}
         spec['start_jigsaw_name'] = CENTRO
+        if k in ANTES:
+            # Colocar os moldes depois da vegetação do chunk: o ar explícito
+            # limpa as copas. A gravidade da rua usa o mapa WORLD_SURFACE_WG
+            # da geração, que não é atualizado durante a decoração.
+            spec['step'] = 'top_layer_modification'
         files[DATA / f'worldgen/structure/{k}.json'] = spec
         pl = conj['placement']
         pl.update(spacing=p[k]['spacing'], separation=p[k]['separation'])
@@ -323,6 +361,8 @@ def saidas(nominal, tabela, modificadores):
         regras = modificadores.get(k, []) + ([dict(type=CHAO + 'offset', offset=[8, 0, 8], condition=sem(p[k]['cede'], zonas(nominal)))] if p[k]['cede'] else [])
         if k == USINA:
             regras.extend(terreno_usina(spec, alcance[k][1]))
+        elif k in ANTES:
+            regras.extend(terreno_bairro(k, spec, alcance[k][1]))
         if regras:
             files[DATA / f'lithostitched/worldgen_modifier/{k}.json'] = dict(
                 type=CHAO + 'set_structure_spawn_condition', structures='ascension:' + k, append=True,

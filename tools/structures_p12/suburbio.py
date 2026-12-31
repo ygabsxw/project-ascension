@@ -146,6 +146,11 @@ def anexo(nome):
             fill(c, 5, 1, 14, 5, 2, 16, AIR)
             fill(c, 5, 0, 14, 5, 0, 16, PASSEIO)
         if nome == "res_town_b":
+            # Segunda subida interna na ala da garagem. As sete portas altas
+            # e o baú antes dependiam da mesma escada em z=2..3.
+            for y in range(1, 11):
+                assert c.blocks[16, y, 4][0] in ("minecraft:light_blue_terracotta", "minecraft:white_terracotta")
+                c.set(15, y, 4, "minecraft:ladder", {"facing": "west", "waterlogged": "false"})
             put(c, 14, 9, 11, AIR)
             fill(c, 13, 8, 13, 15, 8, 14, "minecraft:smooth_quartz")
             fill(c, 13, 9, 14, 15, 9, 14, "minecraft:iron_bars")
@@ -185,7 +190,7 @@ def lote(nome):
         return patamar(local, G, "north" if nome in ("c", "posto") else "south",
                        dict(a=26, b=18, c=18, posto=18)[nome], nome == "posto")
     c = anexo(nome)
-    return patamar(c, 0, "south", c.sx // 2, True)
+    return patamar(c, 0, "south", c.sx // 2, True, patio=nome == "vagas")
 
 
 def configurar(spec):

@@ -1305,7 +1305,7 @@
         6,
         11
       ],
-      "blocks_non_air": 64247,
+      "blocks_non_air": 64255,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1460,7 +1460,7 @@
             34,
             19
           ],
-          "blocks_non_air": 3996,
+          "blocks_non_air": 4004,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_town_b.nbt"
         },
         {
@@ -1505,7 +1505,7 @@
           "weight": 1,
           "size": [
             17,
-            27,
+            31,
             19
           ],
           "blocks_non_air": 1722,
@@ -1670,7 +1670,7 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            26,
             15
           ],
           "blocks_non_air": 1045,
@@ -1882,7 +1882,7 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            26,
             15
           ],
           "blocks_non_air": 1008,
@@ -2091,7 +2091,7 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            26,
             15
           ],
           "blocks_non_air": 1006,

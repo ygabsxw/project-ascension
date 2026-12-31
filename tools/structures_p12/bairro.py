@@ -20,13 +20,16 @@ def entrada(c, x, y, z, lado, prefixo=PREFIXO):
     _encaixe(c, (x, y, z), lado, prefixo + "entrada", VAZIO, VAZIO)
 
 
-def patamar(c, g, lado, x0, fraco, prefixo=PREFIXO, fundo=14):
+def patamar(c, g, lado, x0, fraco, prefixo=PREFIXO, fundo=14, patio=False):
     """Recorta a borda livre. A cortina de pedra desce até 14 blocos nas faces
     expostas. O miolo usa laje e pilares, preservando o porão da casa C."""
     assert fundo >= g
     dz = 1 if lado == "south" else -1
     z0 = c.sz - 1 if dz == 1 else 0
-    novo = StructureCanvas(c.sx, c.sy + fundo - g, c.sz)
+    # No estacionamento a encosta chegou a 15 acima da cota, além da
+    # caixa baixa dos carros. Limpar até 16 só nas colunas do próprio pátio.
+    altura = max(c.sy - g, 17) if patio else c.sy - g
+    novo = StructureCanvas(c.sx, altura + fundo, c.sz)
     ativos = {(x, z) for (x, y, z), (b, _, _) in c.blocks.items()
               if y > g and b not in (AIR, "minecraft:jigsaw") and not vegetacao(b)}
     rng = Random(120102 + c.sx + c.sz)
@@ -44,7 +47,7 @@ def patamar(c, g, lado, x0, fraco, prefixo=PREFIXO, fundo=14):
         inicio = 0 if borda or x % 5 == z % 5 == 0 else fundo - 2
         for y in range(inicio, fundo):
             novo.set(x, y, z, "minecraft:cobblestone" if rng.random() < .35 else "minecraft:stone")
-        for y in range(-g, c.sy - g):
+        for y in range(-g, altura):
             v = c.blocks.get((x, y + g, z), (AIR, (), None))
             if y < 0 and (v[0] in NATURAL or prefixo.startswith("ascension:p19_") and (x, y + g, z) not in c.blocks):
                 continue

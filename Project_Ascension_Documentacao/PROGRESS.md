@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — proteger o acesso do sobrado e recusar paredões nas sete cidades
+
+Relatório final do piloto em `claude/teste-suburbio` (`01c3322`). Em `dev3/cidades`, geração após vegetação do chunk, segunda subida do sobrado, folga vertical em seis pátios e sondas nas duas calçadas para confirmar encosta extrema. Dez folhas simuladas na escada reproduziram sete portas e um baú inacessíveis, depois zero. A única folha com coordenada publicada fica na varanda e sozinha não explica o bloqueio. Passaram 24 montagens do subúrbio, 54 das outras cidades, 654 registros e as exclusões. Ver `docs/cidades-validacao.md`. Falta repetir na nuvem, inclusive verificar os 15 pivôs restantes. O piloto gerou 16 contra 30 antigos. Grades e proteções preservadas para comparação, frequência ainda reprovada. Nenhum ajuste no medidor.
+
 ## 31/12/2026 — conferir o efeito das sete grades e o acesso pelo terreno
 
 Em dev3/cidades, 54 montagens sintéticas das seis cidades passaram com e sem terreno residual. A estação B ganhou passagem seca na galeria. Reduzi o raio do mangue e ajustei as grades após calcular o efeito nos outros mods. Frequência projetada das sete em 99,34%, menor razão entre as 116 vizinhas em 95,98% e cenário de terceiros em 95,17%. Ver docs/cidades-validacao.md para custos, método, limites e teste na nuvem. Geração real, acesso em jogo, missões e desempenho pendentes.

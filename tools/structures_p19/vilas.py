@@ -218,7 +218,8 @@ def modelo(sid, original, nome):
                 fill(local, 22, g+1, 17, 26, g+1, 21, AIR)
                 put(local, 14, g+1, 20, AIR)
         fill(local, x, g+1, local.sz-1, x, g+2, local.sz-1, AIR)
-        c = patamar(local, g, "south", x, nome != "a", prefixo, 10 if g else 9)
+        c = patamar(local, g, "south", x, nome != "a", prefixo, 10 if g else 9,
+                    patio=nome in ("viaturas", "heliporto"))
         c.equipment = set(original().equipment) if nome == "a" else set()
         for pos, (b, props, tag) in c.blocks.items():
             if b == "computercraft:wireless_modem_advanced":

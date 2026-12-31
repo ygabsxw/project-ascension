@@ -19,22 +19,46 @@ Cada cidade nova monta 11 peças. Uma avenida escolhe a variante do centro e ser
 
 Para reproduzir as 12 imagens, use o mesmo comando com `--previas` e Pillow, com saída em `project-ascension-temporario/imagens` no PC de trabalho. Para o piloto use `python tests/geracao/teste_suburbio.py`.
 
+## Retorno da nuvem sobre o piloto
+
+O relatório final de `claude/teste-suburbio` em `01c3322`, seções 1 a 5, substitui o parcial. **O piloto reprovou** nas seeds 19001918 e 20261230. Foram 16 bairros contra 30 antigos. Dois perderam acesso e dois ultrapassaram 20 colunas soterradas. A simulação local de frequência abaixo não previu essa queda. A correção mantém as grades e exclusões de `3eb1f10` para retestar os mesmos pivôs. Não resolve a diferença de frequência.
+
+### Vegetação e acesso
+
+No sobrado de (2240, 3888), a rotação de 180° leva (x, y, z) do molde a (2214 − x, 60 + y, 3941 − z). A porta (10, 19, 5) e o baú (15, 23, 7) coincidem com os dois exemplos bloqueados. A folha em (2201, 79, 3928) caiu na varanda, em (13, 19, 13), onde o molde grava ar. Essa folha isolada não bloqueou o percurso local. O relatório registra 28 intrusões, mas só dá a posição de uma. Não há prova de que as folhas causaram todas as falhas.
+
+Para reproduzir a vulnerabilidade, a partir da entrada (8, 15, 18), substituí por folhas de abeto o ar de x=10…13, y=15…19 e z=2 na primeira escada. Essas dez folhas simuladas bloquearam as mesmas sete portas superiores e um baú, incluindo os dois exemplos. Com a escada vertical em (15, 4), o mesmo ensaio deixou as 16 portas e os dois baús acessíveis. Ela substitui oito células de ar e duas tábuas, sem mover recipientes.
+
+As sete cidades passam para `top_layer_modification`, depois de `vegetal_decoration` no mesmo chunk. A colocação tardia escreve o ar do molde sobre a vegetação. Verificados no bytecode local de 1.21.1 os métodos `ChunkGenerator.applyBiomeDecoration`, `GravityProcessor.processBlock`, `ProtoChunk.setBlockState` e a ordem de `GenerationStep.Decoration`. Em WorldGenRegion, as ruas leem WORLD_SURFACE_WG. A partir de CARVERS, as atualizações do chunk usam os mapas finais. Ainda é preciso testar árvores de chunks adjacentes, blocos alterados por outros mods e o relevo real.
+
+### Paredão e estacionamento
+
+O filtro consulta a altura da rua na saída para o lote, como `JigsawPlacement$Placer.tryPlacingChildren`. O Lithostitched 1.8.1 lê a posição de `GenerationStub` e compara o Y com `getFirstFreeHeight`. São quatro rotações. Só quando a primeira saída diverge pelo menos 42 blocos no subúrbio ou 40 nas demais cidades, o filtro consulta a calçada oposta. Rejeita se ela também diferir em mais de 35. São quatro consultas no caso normal e até oito no pior. Não há teste de planicidade.
+
+Em (3776, 1088), as saídas da rua em (3734, 1083) e (3728, 1093) ficam 44 e 39 acima do pivô segundo as cotas informadas. O par reprova no cálculo. Conferi as posições dos encaixes nos NBT das sete cidades e as quatro rotações com os desníveis (44, 39), (−44, −39), (44, 2) e (36, 36). Só os dois primeiros pares reprovam. O desnível do relatório é P95 − P5 do fundo a cada oito blocos, não um limite para todas as alturas da rua. A permanência dos outros 15 bairros precisa de confirmação.
+
+Em (3792, 5584), 38 colunas de `vagas` tinham terreno até 15 acima do piso. O novo molde grava até 16 nas 262 colunas que têm piso, com mais 1.048 células de ar. A mesma folga vale para ambulâncias, táxi, estacionamento, heliponto e viaturas. Os seis pátios mudaram só em ar. As ruas, seus degraus, as colunas na água e o medidor ficaram intactos.
+
+Na nuvem, repetir os comandos da seção “Como rodar” do relatório final, com o medidor de `01c3322` e mundos novos. Conferir o pivô da árvore, a recusa do paredão, as 39 colunas do bairro com estacionamento e a lista completa de pivôs. Comparar também os lotes alcançáveis só pela rua, a missão e os tempos de locate. O resultado automático da usina não avalia esses critérios do bairro.
+
 ## Custo por ocorrência
 
 Comparação dos NBT publicados com os originais de `c7868e3`, uma peça antes e 11 depois. Entradas incluem ar. Blocos excluem ar e vazios e consideram os estados finais dos encaixes. NBT conta entidades com dados explícitos, exceto jigsaws. A última coluna conta posições de blocos vanilla identificados como entidades, inclusive barris e metades das camas. As duas contagens se sobrepõem.
 
 | Bairro | Entradas antes → depois | Blocos antes → depois | NBT antes → depois | Entidades vanilla antes → depois |
 |---|---:|---:|---:|---:|
-| Hospital | 82.944–87.480 → 50.284–64.134 | 20.287–26.767 → 19.932–24.042 | 10–11 → 13–14 | 115–152 → 117–149 |
-| Shopping | 67.200–83.824 → 56.336–79.718 | 25.094–26.692 → 21.667–26.390 | 8–10 → 11–13 | 20–66 → 15–67 |
-| Estação | 79.360–90.272 → 64.036–71.529 | 49.802–60.876 → 33.247–35.360 | 7–8 → 9–10 | 29–76 → 31–78 |
-| Quartel | 88.730 → 77.843–77.983 | 17.710 → 19.335–19.351 | 2 → 3 | 21 → 22 |
+| Hospital | 82.944–87.480 → 51.194–65.044 | 20.287–26.767 → 19.932–24.042 | 10–11 → 13–14 | 115–152 → 117–149 |
+| Shopping | 67.200–83.824 → 57.246–80.628 | 25.094–26.692 → 21.667–26.390 | 8–10 → 11–13 | 20–66 → 15–67 |
+| Estação | 79.360–90.272 → 64.946–72.439 | 49.802–60.876 → 33.247–35.360 | 7–8 → 9–10 | 29–76 → 31–78 |
+| Quartel | 88.730 → 80.903–81.043 | 17.710 → 19.335–19.351 | 2 → 3 | 21 → 22 |
 | Esportes | 54.408 → 63.685 | 16.733 → 19.597–19.673 | 2 → 4 | 35 → 37 |
 | Mangue | 8.819 → 15.079–15.175 | 7.173 → 9.078–9.166 | 2 → 4 | 22 → 27 |
 
-O subúrbio tem 39.460–49.129 blocos em 15–17 peças. A estação continua a mais cara por peça das seis, até 3.215 blocos em média incluindo os túneis. O hospital concentra camas e barris. O total efetivamente carregado com entidades de mods depende do servidor.
+O subúrbio tem 39.460–49.153 blocos em 15–17 peças. A estação continua a mais cara por peça das seis, até 3.215 blocos em média incluindo os túneis. O hospital concentra camas e barris. O total efetivamente carregado com entidades de mods depende do servidor.
 
-## Frequência e vizinhas
+## Frequência e vizinhas — projeção anterior ao filtro
+
+O cálculo abaixo não considera o filtro de encosta e superestimou a geração real do piloto. Não usar como aprovação. Só voltar à grade de 48/20 também não restaura todos os 30 casos antigos. Ao repetir o sorteio de vilas vanilla 34/8 com salt 10387312, sete desses pivôs ficam a seis ou oito chunks de uma vila sorteada, dentro da atual exclusão de oito. As proteções foram mantidas.
 
 `python tests/geracao/frequencia_cidades.py` compara com `6d82e8d`, antes do subúrbio. Usa a fração livre de vilas, os espaçamentos ao quadrado e a perda estimada pelo gerador. O comprimento das ruas das três vilas é fixo e o pivô é central. O limite do jigsaw inclui todos os lotes, inclusive os sorteados. As passarelas do mangue foram encurtadas para caber em 46 blocos de raio. Um chunk adicional na grade das três cidades da fase 12 reduz a disputa nos prados.
 

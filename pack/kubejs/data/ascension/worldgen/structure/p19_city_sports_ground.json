@@ -1,7 +1,7 @@
 {
   "type": "minecraft:jigsaw",
   "biomes": "#ascension:has_structure/p19_city_sports_ground",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "spawn_overrides": {},
   "start_pool": "ascension:p19_city_sports_ground",
   "size": 3,
