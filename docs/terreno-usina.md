@@ -15,7 +15,9 @@ Em `663e67d` o filtro de 81 pontos exigia amplitude de até 12 blocos em 128 × 
 
 ### Acesso e soterramento
 
-O 46/47 da prévia contava até decoração. Era o barril sem loot em (48, +5, 101), bloqueado por caixas na administração A. O baú de loot que a simulação perde ao tratar a passarela fina como ar é o da ponte polar em (49, +18, 44) na A e (30, +16, 32) na B. As coordenadas usam o desenho original e Y relativo ao piso. É uma reprodução da contagem, ainda sem prova de posição nos logs antigos da nuvem.
+O 46/47 da prévia contava até decoração. Era o barril sem loot em (48, +5, 101), bloqueado por caixas na administração A. O baú de loot que a simulação perde ao tratar a passarela fina como ar é o da ponte polar em (49, +18, 44) na A e (30, +16, 32) na B. As coordenadas usam o desenho original e Y relativo ao piso. O diagnóstico final da primeira rodada (`aabec42:docs/teste-geracao-resultado.md`, linhas 29–46) confirmou o baú da A em (9, 28, 10) no NBT antigo da contenção. A passarela explicava cinco dos nove casos. Nos dois inclinados com bloqueio real, a descontaminação estava quatro blocos acima ou cinco abaixo da porta sul. Em (−15768, −1000), dez dos vinte alvos eram fósseis. As 242, 249 e 94 colunas brutas dos três casos incluíam apenas 0, 7 e 5 de terreno sobre piso próprio, respectivamente.
+
+Na revisão `f7ec616`, a ligação da descontaminação com a rua usa x=54, alinhada à porta. As escadas ocupam as duas faces da junta em z=70 e 71. Simulei também, nos NBT publicados da A, um degrau a partir de z=71 com as diferenças +4, −5, −14 e +6 observadas na nuvem. Todos os quatro casos alcançaram 10/10 recipientes e 28/28 portas. É uma reprodução da diferença de altura, sem recriar o terreno ou a decoração das seeds.
 
 O Create Deco 2.2.0 define o topo do `CatwalkBlock` de 14/16 a 16/16. A forma tem altura 2/16 e tamanho médio 0,708, abaixo de 0,729 de `BlockStateBase.calculateSolid`. O medidor antigo dependia de `blocksMotion()`. Agora confere a colisão no topo e aceita escadas de mão. A B também tinha a casa diesel fechada em (15, +1, 59) e a tenda bloqueava a porta (78, +1, 50). Os dois vãos foram liberados.
 
