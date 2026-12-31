@@ -3,6 +3,7 @@ import json
 import sys
 from teste_suburbio import ROOT, RELEVOS, j, percurso, falhas, montar, unitario
 from structures_p12.cidades import BAIRROS
+from cortes_suburbio import cortes
 
 
 def imagens(slug, v, caso, seed):
@@ -93,6 +94,9 @@ def testar(slug):
             break
     assert vistos == set(modelos) and len(conjuntos) == 2*len(pools[0]["elements"]), set(modelos)-vistos
     print("custo", [(min(c), max(c)) for c in zip(*custos)])
+    # As escadas das ruas, pelo script real, em degraus nas divisas de chunk.
+    cortes(lambda seed, relevo: montar(seed, relevo, sid, vias, (11,), spec["max_distance_from_center"]),
+           vias, percurso, falhas, "minecraft:air", slug)
 
 
 if __name__ == "__main__":

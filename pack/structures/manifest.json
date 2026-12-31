@@ -1590,7 +1590,7 @@
       "phase": 12,
       "size": [
         101,
-        6,
+        24,
         9
       ],
       "blocks_non_air": 35889,
@@ -1622,7 +1622,7 @@
           "weight": 3,
           "size": [
             101,
-            6,
+            24,
             9
           ],
           "blocks_non_air": 901,
@@ -1634,7 +1634,7 @@
           "weight": 2,
           "size": [
             101,
-            6,
+            24,
             9
           ],
           "blocks_non_air": 901,
@@ -1754,7 +1754,7 @@
           "weight": 1,
           "size": [
             7,
-            6,
+            24,
             41
           ],
           "blocks_non_air": 281,
@@ -1803,7 +1803,7 @@
       "phase": 12,
       "size": [
         101,
-        6,
+        24,
         9
       ],
       "blocks_non_air": 39909,
@@ -1834,7 +1834,7 @@
           "weight": 3,
           "size": [
             101,
-            6,
+            24,
             9
           ],
           "blocks_non_air": 911,
@@ -1846,7 +1846,7 @@
           "weight": 2,
           "size": [
             101,
-            6,
+            24,
             9
           ],
           "blocks_non_air": 911,
@@ -1966,7 +1966,7 @@
           "weight": 1,
           "size": [
             7,
-            6,
+            24,
             41
           ],
           "blocks_non_air": 290,
@@ -2011,7 +2011,7 @@
       "phase": 12,
       "size": [
         101,
-        6,
+        24,
         9
       ],
       "blocks_non_air": 60995,
@@ -2043,7 +2043,7 @@
           "weight": 3,
           "size": [
             101,
-            6,
+            24,
             9
           ],
           "blocks_non_air": 901,
@@ -2055,7 +2055,7 @@
           "weight": 2,
           "size": [
             101,
-            6,
+            24,
             9
           ],
           "blocks_non_air": 901,
@@ -2175,7 +2175,7 @@
           "weight": 1,
           "size": [
             7,
-            6,
+            24,
             41
           ],
           "blocks_non_air": 281,

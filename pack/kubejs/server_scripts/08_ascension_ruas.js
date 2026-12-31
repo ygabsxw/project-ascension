@@ -6,17 +6,27 @@ const ruaInicio = Java.loadClass('net.minecraft.world.level.chunk.status.ChunkSt
 const ruaAltura = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES
 const ruaBlocos = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').BLOCK
 const ruaRegistro = Java.loadClass('net.minecraft.core.registries.Registries').STRUCTURE
-const ruaId = Java.loadClass('net.minecraft.resources.ResourceLocation').parse('ascension:residential_suburb')
+const ruaId = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const ruaDir = Java.loadClass('net.minecraft.core.Direction')
 const ruaFace = Java.loadClass('net.minecraft.world.level.block.state.properties.BlockStateProperties').HORIZONTAL_FACING
 const ruaEscada = Java.loadClass('net.minecraft.world.level.block.Blocks').LADDER.defaultBlockState()
 const ruaLados = [[1, 0, ruaDir.WEST], [-1, 0, ruaDir.EAST], [0, 1, ruaDir.NORTH], [0, -1, ruaDir.SOUTH]]
 const ruaEvento = Java.loadClass('net.neoforged.neoforge.event.level.ChunkEvent$Load')
 let ruaFalhou = false
-const ruaPisos = ['minecraft:gray_concrete', 'minecraft:white_concrete', 'minecraft:yellow_terracotta',
-  'minecraft:gray_terracotta', 'minecraft:andesite', 'mcwpaths:andesite_running_bond']
+const ruaAsfalto = ['minecraft:gray_concrete', 'minecraft:white_concrete', 'minecraft:yellow_terracotta',
+  'mcwpaths:andesite_running_bond']
+// Só o piso de cada cidade: cascalho e pedra soltos no subúrbio são terreno.
+const ruaCidades = {
+  residential_suburb: ['minecraft:gray_terracotta', 'minecraft:andesite'],
+  abandoned_hospital: [],
+  shopping_arcade: ['minecraft:bricks', 'minecraft:polished_granite'],
+  metro_station_ruin: ['minecraft:polished_andesite', 'minecraft:cobblestone'],
+  p19_city_rescue_hq: ['minecraft:gravel', 'minecraft:coarse_dirt', 'minecraft:red_terracotta'],
+  p19_city_sports_ground: ['minecraft:orange_terracotta', 'minecraft:white_terracotta', 'minecraft:cyan_concrete'],
+  p19_city_mangrove_clinic: ['minecraft:stripped_mangrove_wood', 'minecraft:spruce_planks']
+}
 
-function ruaLigar(chunk, fonte, caixas) {
+function ruaLigar(chunk, fonte, caixas, pisos) {
   const x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ()
   const colunas = {}
   // Ler as quatro bordas, sem pedir carga nem escrever no vizinho.
@@ -31,7 +41,7 @@ function ruaLigar(chunk, fonte, caixas) {
         if (!parte) continue
         const y = parte.getHeight(ruaAltura, x, z)
         const piso = parte.getBlockState(new ruaPos(x, y, z))
-        if (ruaPisos.indexOf(String(ruaBlocos.getKey(piso.getBlock()))) < 0) continue
+        if (pisos.indexOf(String(ruaBlocos.getKey(piso.getBlock()))) < 0) continue
         colunas[(x-x0+1)*18 + (z-z0+1)] = {x:x, y:y, z:z, parte:parte, local:local}
       }
     }
@@ -65,8 +75,14 @@ function ruaCarregar(event) {
   if (!event.isNewChunk() || event.getLevel().isClientSide()) return
   const chunk = event.getChunk(), nivel = event.getLevel()
   if (chunk.getAllReferences().isEmpty()) return
-  const bairro = nivel.registryAccess().registryOrThrow(ruaRegistro).get(ruaId)
-  if (!bairro) return
+  const estruturas = nivel.registryAccess().registryOrThrow(ruaRegistro)
+  for (let nome in ruaCidades) {
+    let bairro = estruturas.get(ruaId.parse('ascension:' + nome))
+    if (bairro) ruaEstrutura(chunk, nivel, bairro, ruaAsfalto.concat(ruaCidades[nome]))
+  }
+}
+
+function ruaEstrutura(chunk, nivel, bairro, pisos) {
   const refs = chunk.getReferencesForStructure(bairro).iterator()
   while (refs.hasNext()) {
     // A referência já existe. Consultar só os metadados de início, nunca FULL.
@@ -80,7 +96,7 @@ function ruaCarregar(event) {
       const p = pecas.get(i)
       if (String(p.getElement().getProjection().getName()) === 'terrain_matching') caixas.push(p.getBoundingBox())
     }
-    ruaLigar(chunk, fonte, caixas)
+    ruaLigar(chunk, fonte, caixas, pisos)
   }
 }
 

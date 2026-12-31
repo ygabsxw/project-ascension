@@ -56,7 +56,7 @@ const fonte = {
   }
 }
 const nivel = {isClientSide:()=>false,getChunkSource:()=>fonte,
-  registryAccess:()=>({registryOrThrow:()=>({get:id=>id})})}
+  registryAccess:()=>({registryOrThrow:()=>({get:id=>id === 'ascension:' + input.cidade ? id : null})})}
 onLoad({isNewChunk:()=>false}) // reabertura de mundo não pode editar nada
 for (const chave of new Set(input.pisos.map(([x,y,z])=>[x>>4,z>>4].join()))) {
   const c=chunk(...chave.split(',').map(Number))

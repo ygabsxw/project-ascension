@@ -40,7 +40,8 @@ def via(sid, variante, transversal=False):
     if sid == MANGUE:
         largura = 5
     meio = largura // 2
-    c = StructureCanvas(largura, 6, n) if transversal else StructureCanvas(n, 6, largura)
+    # Caixa alta só para a missão na subida; o molde não ganha blocos.
+    c = StructureCanvas(largura, 24, n) if transversal else StructureCanvas(n, 24, largura)
     rng = Random(1912 + len(sid) + n)
     for i in range(n):
         fim = n-i-1 if transversal else min(i, n-i-1)

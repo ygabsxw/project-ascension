@@ -51,6 +51,12 @@ python3 tests/geracao/resumo_suburbio.py "$base-19001918" "$base-20261230"
 python3 tests/geracao/validar_suburbio.py "$base-19001918" "$base-20261230"
 ```
 
+## Ruas das outras seis cidades
+
+O script de escadas passou a atender as sete cidades, cada uma com o próprio piso de rua. As 15 peças de rua das seis subiram a caixa de 6 para 24; em cada NBT descompactado só esse byte mudou. `python tests/geracao/teste_cidades.py` roda o script real com degraus de −3, +2, +5 e +17 nas divisas: onde uma rua cruza o degrau, nenhuma conexão, porta ou baú fica perdido. Nas três vilas o corte em x=16 não atravessa rua nesse sorteio. O `make.py` das vilas grava as peças e depois para na conferência, que pede `dist/p19/evidence.json` (índice dos JARs, ausente nesta cópia); essa conferência não rodou.
+
+**Frequência das seis não medida.** As projeções da tabela abaixo usam o mesmo modelo de área que errou no subúrbio (previu 100,5%, saíram 53%). Tratar como sem prova até medir no servidor.
+
 ## Retorno da nuvem sobre o piloto (histórico de d65ebae)
 
 O relatório final de `claude/teste-suburbio` em `01c3322`, seções 1 a 5, substitui o parcial. **O piloto reprovou** nas seeds 19001918 e 20261230. Foram 16 bairros contra 30 antigos. Dois perderam acesso e dois ultrapassaram 20 colunas soterradas. A simulação local de frequência abaixo não previu essa queda. A correção mantém as grades e exclusões de `3eb1f10` para retestar os mesmos pivôs. Não resolve a diferença de frequência.

@@ -64,7 +64,7 @@ def encosta(j, sid, ar):
     print("Sondas: 20 casos. Vagas com terra até +15: 38 → 0 colunas.")
 
 
-def cortes(montar, vias, percurso, falhas, ar):
+def cortes(montar, vias, percurso, falhas, ar, cidade="residential_suburb"):
     for eixo, salto in ((0, 2), (1, -3), (0, 5), (1, 17), (0, 0)):
         def relevo(x, z):
             return 94 + (salto if (x, z)[eixo] >= 16 else 0)
@@ -80,15 +80,18 @@ def cortes(montar, vias, percurso, falhas, ar):
                     obstaculos.extend([x, h, z] for h in range(y+1, y+5) if v.get((x, h, z), ar) != ar)
         inicio = (0, 94, 0)
         antes = set(ruas) - percurso(v, inicio)
-        assert bool(antes) == bool(salto), (eixo, salto, antes)
+        # Só no subúrbio o corte isola sempre; nas outras há volta pelos lotes.
+        assert cidade != "residential_suburb" or bool(antes) == bool(salto), (eixo, salto, antes)
         mock = Path(__file__).with_name("ruas_mock.js")
-        dados = json.dumps(dict(caixas=pistas, pisos=pisos, obstaculos=obstaculos))
+        dados = json.dumps(dict(caixas=pistas, pisos=pisos, obstaculos=obstaculos, cidade=cidade))
         escadas = json.loads(subprocess.check_output(["node", str(mock)], input=dados, text=True))
-        assert bool(escadas) == bool(salto)
+        cruza = any((c, d)[eixo] < 16 <= (c, d, e, f)[eixo+2] for c, d, e, f in pistas)
+        assert cidade != "residential_suburb" or cruza
+        assert bool(escadas) == bool(salto and cruza), (cidade, eixo, salto, len(escadas))
         for x, y, z, face in escadas:
             assert v.get((x, y, z), ar) == ar
             assert face == ("west" if eixo == 0 else "south" if salto < 0 else "north")
             v[x, y, z] = "minecraft:ladder"
         depois = percurso(v, inicio)
         assert not set(ruas) - depois and not list(falhas(v, depois, alvos)), (salto, set(ruas) - depois)
-        print(f"Corte {salto:+} na divisa: {len(antes)} conexões perdidas → 0, {len(escadas)} blocos de escada.")
+        print(f"{cidade}: corte {salto:+} na divisa: {len(antes)} conexões perdidas → 0, {len(escadas)} blocos de escada.")
