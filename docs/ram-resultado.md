@@ -2,7 +2,9 @@
 
 31/12/2026, branch `claude/ram`. Início do trabalho com o Opus 5.6 (esforço médio); medidor, rodadas e este relatório com o Sonnet 5.6 (esforço alto). Do Opus é só o reconhecimento: leitura da branch e dos documentos, e o começo do `pack.py prepare`.
 
-**Resumo.** Duas opções do Java fazem o cliente devolver memória: no mundo, o processo caiu de 13,6 para 11,2 GiB (médias de duas rodadas), sem tirar nada do jogo. Um script libera a cópia das pinturas na RAM (221 MiB). Nada muda no servidor, e **nada foi testado em Windows, Mac ou placa de vídeo real**.
+**Resumo.** No mundo, o processo do cliente caiu de **13,6 para 10,8 GiB** (médias de duas rodadas, limite de 9216 MB), sem tirar nada do jogo.
+Quase tudo vem de dois argumentos do Java que fazem o cliente devolver memória; um script ainda libera a cópia das pinturas na RAM (221 MiB).
+Nada muda no servidor, e **nada foi testado em Windows, Mac ou placa de vídeo real**.
 
 ## Como foi medido
 
@@ -16,13 +18,23 @@
 
 Limite de 9216 MB. As duas rodadas aparecem como `1ª / 2ª`, em MiB.
 
-| Mundo | Base | Razões 10/30 | Razões + coleta a cada 60 s |
-|---|---:|---:|---:|
-| Processo | 14.091 / 13.664 | 10.885 / 12.142 | 12.105 / 11.384 |
-| Heap reservado | 9.216 / 9.184 | 6.112 / 7.408 | 7.408 / 6.568 |
-| Heap vivo | 4.666 / 4.664 | 4.666 / 4.663 | 4.675 / 4.662 |
-| Pico do processo | 14.293 / 14.203 | 12.168 / 12.395 | 12.340 / 11.712 |
-| Pausa máxima jogando, ms (com swap) | 576 / 636 | 218 / 328 | 464 / 199 |
+"Final" é o que ficou recomendado: razões 10/30 mais o script das pinturas.
+
+| Mundo | Base | Razões 10/30 | Razões + coleta a cada 60 s | **Final** |
+|---|---:|---:|---:|---:|
+| Processo | 14.091 / 13.664 | 10.885 / 12.142 | 12.105 / 11.384 | **11.242 / 10.787** |
+| Heap reservado | 9.216 / 9.184 | 6.112 / 7.408 | 7.408 / 6.568 | **6.680 / 6.136** |
+| Heap vivo | 4.666 / 4.664 | 4.666 / 4.663 | 4.675 / 4.662 | **4.668 / 4.660** |
+| Pico do processo | 14.293 / 14.203 | 12.168 / 12.395 | 12.340 / 11.712 | **11.506 / 10.913** |
+| Pausa máxima no carregamento, ms (com swap) | 1.364 / 708 | 656 / 227 | 838 / 261 | 701 / 946 |
+| Pausa máxima na entrada, ms (com swap) | 3.680 / 1.639 | 199 / 855 | 1.086 / 460 | 584 / 882 |
+| Pausa máxima jogando, ms (com swap) | 576 / 636 | 218 / 328 | 464 / 199 | 319 / 285 |
+| Até o menu, s (com swap) | 241 / 259 | 277 / 206 | 235 / 229 | 194 / 216 |
+| Da conexão ao mundo pronto, s (com swap) | 256 / 265 | 154 / 176 | 214 / 175 | 137 / 145 |
+
+A base paginou mais (5 a 6 GiB, contra 2 a 3), e isso explica as pausas e a entrada piores nela. **Não conte como ganho de velocidade.**
+
+No menu, só a base e as razões foram medidas:
 
 | Menu | Base | Razões 10/30 |
 |---|---:|---:|
@@ -34,9 +46,9 @@ Limite de 9216 MB. As duas rodadas aparecem como `1ª / 2ª`, em MiB.
 | Pausa somada no carregamento, s | 7,3 / 8,5 | 10,3 / 9,8 |
 | Até o menu, s | 148 / 197 | 204 / 186 |
 
-**O que ficou pior:** com as razões, o Java coleta mais no carregamento (261 e 178 coletas, contra 125 e 128) e soma 1 a 3 s a mais de pausa. O tempo até o menu variou demais entre rodadas iguais para dizer se mudou.
+**O que ficou pior:** com as razões, o Java coleta mais no carregamento (no menu, 261 e 178 coletas, contra 125 e 128) e soma 1 a 3 s a mais de pausa. O tempo até o menu variou demais entre rodadas iguais para dizer se mudou.
 
-**Variação.** Rodadas iguais diferiram em até 1,2 GiB no mundo e 1,4 GiB no menu. O ganho no mundo (2,3 GiB) passa disso. No menu depois do F3+T, o ganho é menor e não se repete bem.
+**Variação.** Rodadas iguais diferiram em até 1,2 GiB no mundo e 1,4 GiB no menu. O ganho no mundo (2,8 GiB no Final, 2,3 só com as razões) passa disso. A diferença entre os dois não dá para atribuir: as pinturas são só 0,2 GiB. No menu depois do F3+T, o ganho é menor e não se repete bem.
 
 **Coleta periódica:** não mostrou ganho além das razões. Ficou de fora.
 
@@ -59,7 +71,7 @@ O script fecha os pixels das 394 pinturas paradas depois do envio para a placa.
 
 - Medido dentro de uma rodada: o processo foi de 10.852 para 10.670 MiB (−182) em 7 s, com o heap ainda crescendo. O script conta 221 MiB.
 - Comparando rodadas inteiras (duas com o script), o ganho **some na variação**.
-- Capturas normais de pinturas, água, fogo, portal e fogueiras com o script ligado, antes e depois do F3+T. Os pixels das pinturas não são lidos por Supplementaries, Hybrid Aquatic, Twilight Forest nem SuperMartijn642 Core, os mods que citam o atlas.
+- Capturas normais de pinturas, água, fogo, portal e fogueiras com o script ligado: na entrada, depois do F3+T e depois de trocar o mipmap. O log mostra o script rodando de novo a cada recarga, sem erro. Os pixels das pinturas não são lidos por Supplementaries, Hybrid Aquatic, Twilight Forest nem SuperMartijn642 Core, os mods que citam o atlas.
 - Os atlas de blocos ficaram de fora: não auditei quem lê pixel depois.
 
 ## Do que é feito o que está fora do heap
@@ -128,6 +140,8 @@ Não encontrei incompatibilidade declarada com Sable, Sodium, Iris, Veil, Modern
 
 ## Não testado
 
-Windows, Mac, placa de vídeo real, FPS, travadinhas sem swap no mundo, sessão longa, servidor da equipe, limite menor no mundo, ZGC, `UseStringDeduplication`, `ReservedCodeCacheSize` e a cópia dos sprites de blocos.
+Windows, Mac, placa de vídeo real, FPS, travadinhas no mundo sem swap, sessão longa, servidor da equipe, limite menor no mundo, ZGC, `UseStringDeduplication`, `ReservedCodeCacheSize` e a cópia dos sprites de blocos. ZGC e as duas opções ficaram por último na ordem do dono, e não coube.
 
-STATUS: EM ANDAMENTO
+O teste usou um servidor local montado do código desta branch, cujos arquivos de servidor são os de `4d5080f`. Foram cerca de 6 horas de máquina, uma a mais que o alvo.
+
+STATUS: PARCIAL, porque as razões e o script estão medidos e no lugar, mas as pausas de mundo foram medidas com swap (não dá para afirmar que as travadinhas não pioram), o limite menor só foi testado no menu, ZGC ficou de fora e nada foi testado em Windows, Mac ou placa real.
