@@ -11,7 +11,7 @@ import teste_geracao as teste
 
 
 class Criterios(unittest.TestCase):
-    def rodada(self, total=10, segundos=4.99, destino=True, externa=False, **mudancas):
+    def rodada(self, total=10, segundos=4.99, destino=True, externa=False, diferencas=(), **mudancas):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
             dirs = []
             for i, seed in enumerate(teste.SEEDS):
@@ -23,6 +23,8 @@ class Criterios(unittest.TestCase):
                 catalogo = dict(seed=seed, chunks=640000, grupos=grupos, casos=1, erros=[], semSorteio=[],
                                 verificarUsina=True, locate=buscas,
                                 referenciasUsina={"2840, -9528": "sem início na sondagem"} if not i else {})
+                if diferencas is not None:
+                    catalogo["sorteio_diferencas"] = list(diferencas)
                 if externa and not i:
                     catalogo["referenciasUsina"]["4, 8"] = "usina A"
                 (pasta / "catalogo.json").write_text(json.dumps(catalogo), encoding="utf-8")
@@ -64,6 +66,10 @@ class Criterios(unittest.TestCase):
                                      blocos_perdidos_tipos={"minecraft:iron_block -> minecraft:air": 51}), 1)
         self.assertIn("51 blocos do molde perdidos", self.relatorio)
         self.assertIn("minecraft:iron_block -> minecraft:air: 51", self.relatorio)
+
+    def test_sorteio_em_serie_e_repetivel(self):
+        self.assertEqual(self.rodada(diferencas=None), 2)
+        self.assertEqual(self.rodada(diferencas=["ascension:abandoned_nuclear_plant [1, 2]"]), 1)
 
     def test_frequencia_conjunta(self):
         self.assertEqual(self.rodada(total=9), 1)

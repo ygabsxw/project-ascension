@@ -2,7 +2,7 @@
 
 ## 31/12/2026 — Versão 0.9.1 e colisão da usina
 
-Na branch `integracao/atualizacao-0.9.1`, a Nexus Tower e os fósseis de planície e de penhasco passam a ceder lugar só à usina (`effcaa9`), e o teste de geração conta os blocos do molde perdidos dentro das peças. O lock, os pacotes, as pastas `dist/` e o nome do servidor passam a `0.9.1`. Falta a nuvem repetir a seed 20261230 nas usinas A em (5656, 3112) e (−1992, 4440), somar pelo menos 10 usinas nas duas seeds e compilar o `Medicao.java`. Nada testado em jogo.
+Na branch `integracao/atualizacao-0.9.1`, a Nexus Tower e os fósseis de planície e de penhasco passam a ceder lugar às 11 construções grandes, a usina entre elas, e o teste de geração conta os blocos do molde perdidos dentro das peças e sorteia em uma thread, conferido em ordem inversa (trazido de `01c3322`). O lock, os pacotes, as pastas `dist/` e o nome do servidor passam a `0.9.1`. Falta a nuvem repetir a seed 20261230 nas usinas A em (5656, 3112) e (−1992, 4440), somar pelo menos 10 usinas nas duas seeds e compilar o `Medicao.java`. Nada testado em jogo.
 ## 31/12/2026 — Mobília do laboratório de campo
 
 No `field_lab`, 79 células de ar receberam mobília na galeria e no mezanino, no refeitório e nas câmaras de teste. Todas as bases dos móveis caem nos setores vazios da lista C1. Ficam livres dois trechos da entrada norte e a passarela. Nenhum baú novo. Porta, escadas, estufas, jigsaw, recipientes e tabelas originais preservados.

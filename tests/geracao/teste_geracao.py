@@ -350,9 +350,14 @@ def avaliar(saida, interrompido=False, frequencia=None):
                 if retangulo > LIMITE_RETANGULO:
                     falhas.append(f"{rotulo}: degrau em {retangulo:.1%} do contorno da caixa")
     falhas += [f"execução: sorteio: {e}" for e in catalogo["erros"]]
+    diferencas = catalogo.get("sorteio_diferencas")
+    if diferencas:
+        falhas.append(f"execução: sorteio não se repete em ordem inversa: {len(diferencas)} diferenças, ex.: {diferencas[0]}")
 
     if falhas:
         veredito, codigo = "REPROVADO", 1
+    elif catalogo.get("verificarUsina") and diferencas is None:
+        veredito, codigo = "INCONCLUSIVO (sorteio em paralelo não vale como contagem: use --usinas ou --so)", 2
     elif interrompido or len(casos) != catalogo["casos"]:
         veredito, codigo = "INCONCLUSIVO (a rodada foi interrompida)", 2
     elif catalogo.get("verificarAviario") and not any(len(c.get("aviario", {})) == 7 for c in casos):
@@ -368,8 +373,11 @@ def avaliar(saida, interrompido=False, frequencia=None):
 
     md = ["# Teste de geração", "", f"**{veredito}**", "",
           f"Seed {catalogo['seed']}, {catalogo['chunks']} chunks sorteados, {len(casos)} de {catalogo['casos']} casos medidos.",
+          "Sorteio repetido em ordem inversa: " + ("não feito (paralelo)." if diferencas is None
+                                                    else f"{len(diferencas)} diferenças."),
           "", "## Critério", "",
           "- Execução: todo caso escolhido nasce e é medido sem erro.",
+          "- Sorteio da usina em uma thread e igual nas duas ordens.",
           "- Integridade (todas as construções): nenhum baú com loot nem porta a menos que nos NBT das peças.",
           f"- Usina A/B em plano, inclinado e acidentado: até {LIMITE_FORA:.0%} fora (descontado o controle), "
           f"até {LIMITE_RETANGULO:.0%} de degraus no contorno, todos os baús e portas próprios acessíveis.",

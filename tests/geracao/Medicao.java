@@ -117,9 +117,16 @@ public final class Medicao {
         var gerador = nivel.getChunkSource().getGenerator();
         var normal = nivel.getChunkSource().getGeneratorState();
         normal.ensureStructuresGenerated();
+        // Com --so (inclusive --usinas), sortear só esses conjuntos, em uma thread: várias ao mesmo tempo
+        // davam listas diferentes para a mesma seed. Sem --so o sorteio é paralelo e não vale como contagem.
+        List<String> alvos = textos(cfg, "so");
+        boolean emSerie = !alvos.isEmpty();
         var estado = ChunkGeneratorStructureState.createForFlat(normal.randomState(), normal.getLevelSeed(), gerador.getBiomeSource(),
                 acesso.registryOrThrow(Registries.STRUCTURE_SET).holders()
-                        .filter(h -> h.key().location().getNamespace().equals("ascension")).map(h -> h));
+                        .filter(h -> h.key().location().getNamespace().equals("ascension"))
+                        .filter(h -> !emSerie || h.value().structures().stream()
+                                .anyMatch(e -> e.structure().unwrapKey().map(k -> alvos.contains(k.location().toString())).orElse(false)))
+                        .map(h -> h));
         var biomas = acesso.registryOrThrow(Registries.BIOME);
         var estruturas = acesso.registryOrThrow(Registries.STRUCTURE);
 
@@ -144,7 +151,7 @@ public final class Medicao {
         for (int x = -q; x < q; x++) for (int z = -q; z < q; z++) chunks.add(new ChunkPos(x, z));
         Queue<Sorteio> achados = new ConcurrentLinkedQueue<>();
         Queue<String> erros = new ConcurrentLinkedQueue<>();
-        ExecutorService pool = Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors() - 1), r -> {
+        ExecutorService pool = Executors.newFixedThreadPool(emSerie ? 1 : Math.max(2, Runtime.getRuntime().availableProcessors() - 1), r -> {
             Thread th = new Thread(r, "medicao");
             th.setContextClassLoader(Medicao.class.getClassLoader());
             return th;
@@ -166,6 +173,26 @@ public final class Medicao {
         while (!pool.awaitTermination(30, TimeUnit.SECONDS))
             LOG.info("MEDICAO sorteando, {} estruturas até agora", achados.size());
 
+        // Prova de repetição: segunda passada na ordem inversa.
+        List<String> repeticao = null;
+        if (emSerie) {
+            Set<String> primeira = new TreeSet<>(), segunda = new TreeSet<>();
+            achados.forEach(x -> primeira.add(x.id + " " + x.chunk + " " + x.modelo + " " + x.pecas));
+            for (int k = chunks.size() - 1; k >= 0; k--) {
+                ProtoChunk chunk = new ProtoChunk(chunks.get(k), UpgradeData.EMPTY, nivel, biomas, null);
+                gerador.createStructures(acesso, estado, nivel.structureManager(), chunk, nivel.getStructureManager());
+                chunk.getAllStarts().forEach((key, v) -> {
+                    if (v.isValid()) segunda.add(estruturas.getKey(key) + " " + chunk.getPos() + " " + modelo(v) + " " + v.getPieces().size());
+                });
+                if (k % 100000 == 0) LOG.info("MEDICAO repetindo o sorteio, faltam {} chunks", k);
+            }
+            Set<String> diferenca = new TreeSet<>(primeira);
+            diferenca.addAll(segunda);
+            diferenca.removeIf(x -> primeira.contains(x) && segunda.contains(x));
+            repeticao = List.copyOf(diferenca);
+            LOG.info("MEDICAO sorteio repetido: {} e {}, {} diferenças", primeira.size(), segunda.size(), repeticao.size());
+        }
+
         // Uma chave por estrutura e peça inicial (cobre as variantes A e B).
         Map<String, List<Sorteio>> grupos = new TreeMap<>();
         for (Sorteio s : achados) grupos.computeIfAbsent(s.id + "|" + s.modelo, k -> new ArrayList<>()).add(s);
@@ -174,7 +201,7 @@ public final class Medicao {
         estruturas.holders().filter(h -> h.key().location().getNamespace().equals("ascension"))
                 .filter(h -> h.value().biomes().stream().anyMatch(fonte::contains))
                 .map(h -> h.key().location().toString())
-                .filter(id -> achados.stream().noneMatch(s -> s.id.equals(id)))
+                .filter(id -> (!emSerie || alvos.contains(id)) && achados.stream().noneMatch(s -> s.id.equals(id)))
                 .forEach(semSorteio::add);
 
         int porRelevo = cfg.get("porRelevo").getAsInt(), porRelevoPrioridade = cfg.get("porRelevoPrioridade").getAsInt();
@@ -252,6 +279,11 @@ public final class Medicao {
         out.add("grupos", catalogo);
         out.add("referenciasUsina", referencias);
         out.add("locate", buscas);
+        if (repeticao != null) {
+            JsonArray d = new JsonArray();
+            repeticao.forEach(d::add);
+            out.add("sorteio_diferencas", d);
+        }
         out.addProperty("verificarUsina", !buscas.isEmpty());
         out.add("semSorteio", semSorteio);
         JsonArray e = new JsonArray();
@@ -339,6 +371,7 @@ public final class Medicao {
         StructureStart inicio = nivel.structureManager().getStartForStructure(SectionPos.bottomOf(origem), s.estrutura, origem);
         if (inicio == null || !inicio.isValid()) {
             linha.addProperty("erro", "o sorteio não nasceu na geração real");
+            linha.add("sonda", sonda(nivel, s));
             return;
         }
         // A variante medida é a do mundo, mesmo quando o catálogo diverge.
@@ -355,6 +388,7 @@ public final class Medicao {
             for (int cz = c[1] >> 4; cz <= (c[3] >> 4); cz++)
                 vizinhas.addAll(nivel.structureManager().startsForStructure(new ChunkPos(cx, cz), outra -> true));
         Set<String> cruzamentos = new TreeSet<>();
+        Set<String> detalheCruzamentos = new TreeSet<>();
         for (var outra : vizinhas) {
             if (!outra.isValid() || outra.getStructure() == inicio.getStructure() && outra.getChunkPos().equals(inicio.getChunkPos()))
                 continue;
@@ -362,6 +396,18 @@ public final class Medicao {
                     .anyMatch(b -> a.getBoundingBox().intersects(b.getBoundingBox()))))
                 cruzamentos.add(registro.getKey(outra.getStructure()) + "@" + outra.getChunkPos().x + "," + outra.getChunkPos().z);
         }
+        for (var outra : vizinhas) {
+            if (!outra.isValid() || outra.getStructure() == inicio.getStructure() && outra.getChunkPos().equals(inicio.getChunkPos()))
+                continue;
+            for (var a : outra.getPieces())
+                for (var b : inicio.getPieces())
+                    if (a.getBoundingBox().intersects(b.getBoundingBox()))
+                        detalheCruzamentos.add(registro.getKey(outra.getStructure()) + " " + nomeDaPeca(a) + " " + a.getBoundingBox()
+                                + " X " + nomeDaPeca(b) + " " + b.getBoundingBox());
+        }
+        JsonArray detalhe = new JsonArray();
+        detalheCruzamentos.forEach(detalhe::add);
+        linha.add("cruzamentos_detalhe", detalhe);
         JsonArray conflitos = new JsonArray();
         cruzamentos.forEach(conflitos::add);
         linha.add("cruzamentos", conflitos);
@@ -491,6 +537,39 @@ public final class Medicao {
         linha.add("pecas", nomes);
         linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
                 .unwrapKey().map(k -> k.location().toString()).orElse("?"));
+    }
+
+    /** Por que um sorteio do catálogo não está no mundo: chunk, estado real, estado filtrado e locate. */
+    private JsonObject sonda(ServerLevel nivel, Sorteio s) {
+        var acesso = nivel.getServer().registryAccess();
+        var registro = acesso.registryOrThrow(Registries.STRUCTURE);
+        var normal = nivel.getChunkSource().getGeneratorState();
+        var gerador = nivel.getChunkSource().getGenerator();
+        var filtrado = ChunkGeneratorStructureState.createForFlat(normal.randomState(), normal.getLevelSeed(), gerador.getBiomeSource(),
+                acesso.registryOrThrow(Registries.STRUCTURE_SET).holders()
+                        .filter(h -> h.value().structures().stream().anyMatch(e -> e.structure().value() == s.estrutura)).map(h -> h));
+        JsonObject o = new JsonObject();
+        JsonArray noChunk = new JsonArray();
+        nivel.getChunk(s.chunk.x, s.chunk.z).getAllStarts().forEach((k, v) -> {
+            if (v.isValid()) noChunk.add(registro.getKey(k).toString());
+        });
+        o.add("inicios_no_chunk", noChunk);
+        for (var caso : List.of(Map.entry("estado_real", normal), Map.entry("estado_filtrado", filtrado))) {
+            ProtoChunk chunk = new ProtoChunk(s.chunk, UpgradeData.EMPTY, nivel, acesso.registryOrThrow(Registries.BIOME), null);
+            gerador.createStructures(acesso, caso.getValue(), nivel.structureManager(), chunk, nivel.getStructureManager());
+            JsonArray a = new JsonArray();
+            chunk.getAllStarts().forEach((k, v) -> {
+                if (v.isValid()) a.add(registro.getKey(k).toString());
+            });
+            o.add(caso.getKey(), a);
+        }
+        var alvo = HolderSet.<Structure>direct(registro.getHolder(ResourceLocation.parse(s.id)).orElseThrow());
+        var achado = gerador.findNearestMapStructure(nivel, alvo,
+                new BlockPos(s.chunk.getMinBlockX(), 0, s.chunk.getMinBlockZ()), 1, false);
+        o.addProperty("locate_perto", achado == null ? "nada" : achado.getFirst().toShortString());
+        o.addProperty("bioma_no_pivo", nivel.getBiome(new BlockPos(s.chunk.getMinBlockX(), 80, s.chunk.getMinBlockZ()))
+                .unwrapKey().map(k -> k.location().toString()).orElse("?"));
+        return o;
     }
 
     // aabec42 só avaliava a A. Repetir a heurística com a altura atual

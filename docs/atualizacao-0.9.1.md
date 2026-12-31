@@ -109,4 +109,6 @@ Na terceira rodada do teste de geração (`docs/teste-geracao-resultado-3.md`, b
 
 Casos a repetir, todos com o comando acima: seed `20261230`, usina A em (5656, 3112) e em (−1992, 4440); e a soma de pelo menos 10 usinas nas seeds `19001918` e `20261230`.
 
+As contagens de usina das rodadas anteriores, inclusive as 10 do mínimo, saíram de um sorteio em várias threads, que não se repete (a mesma seed chegou a dar 8, 10 e 11 bairros no teste do subúrbio). O teste agora sorteia a usina em uma thread e repete em ordem inversa: falta a nuvem contar de novo.
+
 Construções já geradas continuam como estão.
