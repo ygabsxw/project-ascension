@@ -675,6 +675,37 @@ def mine_silo():
     return c
 
 
+def acessos_lavra(c):
+    """Quatro prumadas de pedreira. O terreno encosta na escada na altura local.
+
+    As variantes dividem a altura inicial. Abaixo do piso só gravamos apoios e
+    degraus, sem preencher o vale nem limpar a rocha entre os pilares.
+    """
+    h = 42
+    c.sy += h
+    c.blocks = {(x, y + h, z): v for (x, y, z), v in c.blocks.items()}
+    # Escolher os vãos entre equipamento, tenda e pilhas de pedra.
+    norte, sul, oeste, leste = {(19, 19): (2, 7, 14, 13),
+                                (21, 15): (9, 15, 5, 7),
+                                (21, 19): (8, 6, 5, 15)}[c.sx, c.sz]
+    for x, z, dx, dz, face in ((norte, 0, 0, 1, "north"), (sul, c.sz - 1, 0, -1, "south"),
+                                (0, oeste, 1, 0, "west"), (c.sx - 1, leste, -1, 0, "east")):
+        for y in range(h + 1):
+            c.set(x + dx, y, z + dz, "minecraft:cobblestone")
+            c.set(x, y, z, "minecraft:ladder", {"facing": face, "waterlogged": "false"})
+        for i in range(4):
+            px, pz = x + i * dx, z + i * dz
+            if i > 0:
+                c.set(px, h, pz, "minecraft:spruce_planks")
+            for y in range(h + 1, h + 4):
+                pos = px, y, pz
+                old = c.blocks.get(pos)
+                if old and old[0] not in ("minecraft:air", "minecraft:short_grass"):
+                    raise ValueError(f"desembarque ocupado: {pos} {old[0]}")
+                c.set(*pos, "minecraft:air")
+    return h
+
+
 def mine_drillcamp():
     c, rng, g = rock_lot(21, 17, 19, 733, 3)
     LOG, CLOTH = S("minecraft:stripped_spruce_log", axis="y"), "minecraft:green_wool"

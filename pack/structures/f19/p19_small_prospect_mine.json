@@ -35,14 +35,14 @@
   "floors": [
     [
       "Galeria e frente de lavra",
-      0,
-      4,
-      2
+      42,
+      46,
+      44
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 0,
+    "ground": 42,
     "spacing": 40,
     "depth": 1,
     "radius": 32,

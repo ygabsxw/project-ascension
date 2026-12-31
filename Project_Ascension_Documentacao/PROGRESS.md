@@ -1,10 +1,15 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Lavra em pico
+
+Após o teste real de d86262d (c0c4fc6, parte A), integradas as mudanças de 7b7886a e reaplicado o ar interno nos 34 conflitos. As três lavras têm escadas de mão por quatro lados, 42 blocos abaixo do piso, sem nivelar a montanha. Em spacing.json mudou apenas a cota do encaixe. Na simulação com queda de 16 e 40 no limite da peça, a variante C foi de 0/5 a 5/5. As três passam nos nove relevos usuais. O conferidor de geração avisa sobre área coberta na B. Rodar antes de distribuir loot aos barris, pois depois ele os trata como baús. Pendente repetir a seed 19001918 na nuvem, inclusive o trecho entre a montanha e o início da escada.
+
 ## 31/12/2026 — Construções sem chegada a pé (branch `terreno/acesso`)
 
 O `beard_thin` nivela o terreno pela base do molde, não pelo piso, e abria um fosso. `tools/assentar.py` corta o aterro sob o piso em 42 construções, que passam a nascer com `start_height` 0; o poço de carga da siderúrgica ficou com um bloco. Frequência, loot e espaçamento iguais. Na simulação (`tools/previa_acesso.py`, numpy) todas as portas das 42 são alcançadas nos três relevos; sobram barris altos em algumas. Passam `audit_structures`, `audit_structure_progression --check-all` e `audit_scenarios`. Nada testado em servidor ou jogo.
 
 [Tabela, prévias, peças que ficaram de fora e comando da nuvem](../docs/construcoes-acesso.md). `field_lab` (Dev Minecraft 2) e as cidades (Dev Minecraft 3) não foram tocados.
+
 ## Para a 0.9.2
 
 - `irons_spellbooks:pyromancer_tower` cede lugar ao `industrial_bunker` (regra própria; até uns 10% menos torres, custo aceito).

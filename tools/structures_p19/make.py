@@ -95,6 +95,9 @@ def export(spec):
         k.finish(c)
     clean(c, spec.slug)
     k_corte = assentar(spec.slug, c)
+    if spec.slug in ("p19_small_prospect_mine", "p19_small_prospect_mine_b", "p19_small_prospect_mine_c"):
+        from structures_p19.terra_pequenas import acessos_lavra
+        k_corte -= acessos_lavra(c)
     path = ROOT / f"pack/schematics/ascension_{spec.slug}.nbt" if plan else DATA / f"structure/{spec.slug}.nbt"
     write_gzip_nbt(path, c.to_nbt())
     if spec.kind == "natural" or spec.pool:
