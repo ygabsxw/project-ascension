@@ -9,7 +9,6 @@
   "dimension": "minecraft:overworld",
   "biomes": [],
   "equipment": [
-    "advancedperipherals:geo_scanner",
     "computercraft:computer_normal",
     "create:fluid_tank",
     "create:mechanical_drill",
@@ -20,7 +19,6 @@
     "create:fluid_pipe"
   ],
   "recoverable": [
-    "advancedperipherals:geo_scanner",
     "computercraft:computer_normal",
     "create:fluid_tank",
     "create:mechanical_drill",

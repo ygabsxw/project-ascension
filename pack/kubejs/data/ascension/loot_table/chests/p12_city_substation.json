@@ -79,7 +79,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "pipez:energy_pipe",
+          "name": "immersiveengineering:wire_copper",
           "weight": 12,
           "functions": [
             {
@@ -207,7 +207,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:brass_ingot",
+          "name": "create:zinc_ingot",
           "weight": 14,
           "functions": [
             {

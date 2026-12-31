@@ -16,10 +16,7 @@
   ],
   "equipment": [
     "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "create:mechanical_pump",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "create:mechanical_pump"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -28,10 +25,7 @@
   ],
   "recoverable": [
     "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "create:mechanical_pump",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "create:mechanical_pump"
   ],
   "recovery": "Computadores, capacitores e painéis solares saem com picareta.",
   "manual": [

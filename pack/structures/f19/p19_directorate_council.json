@@ -9,10 +9,6 @@
   "dimension": "minecraft:overworld",
   "biomes": [],
   "equipment": [
-    "ae2:drive",
-    "computercraft:computer_advanced",
-    "computercraft:monitor_advanced",
-    "computercraft:wireless_modem_advanced",
     "refurbished_furniture:light_freezer",
     "refurbished_furniture:light_fridge",
     "refurbished_furniture:light_stove"
@@ -34,10 +30,6 @@
     "factory_blocks:wireframe"
   ],
   "recoverable": [
-    "ae2:drive",
-    "computercraft:computer_advanced",
-    "computercraft:monitor_advanced",
-    "computercraft:wireless_modem_advanced",
     "refurbished_furniture:light_freezer",
     "refurbished_furniture:light_fridge",
     "refurbished_furniture:light_stove"

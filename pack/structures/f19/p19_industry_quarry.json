@@ -17,7 +17,6 @@
     "regions_unexplored:rocky_meadow"
   ],
   "equipment": [
-    "create:crushing_wheel",
     "create:encased_fan",
     "create:gearbox",
     "create:hand_crank",
@@ -35,15 +34,15 @@
     "immersiveengineering:sheetmetal_colored_yellow",
     "immersiveengineering:concrete_brick_cracked",
     "immersiveengineering:slab_sheetmetal_steel",
-    "industrialforegoing:conveyor",
     "factory_blocks:rust_plates",
     "create:andesite_casing",
     "factory_blocks:rust",
     "mcwfurnitures:spruce_wardrobe",
-    "createdeco:yellow_industrial_iron_lamp"
+    "createdeco:yellow_industrial_iron_lamp",
+    "factory_blocks:grate",
+    "factory_blocks:grinder"
   ],
   "recoverable": [
-    "create:crushing_wheel",
     "create:encased_fan",
     "create:gearbox",
     "create:hand_crank",

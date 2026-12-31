@@ -16,7 +16,6 @@
   "equipment": [
     "create:rope_pulley",
     "create_submarine:barometer",
-    "create_submarine:sonar",
     "refurbished_furniture:blue_cooler",
     "refurbished_furniture:computer"
   ],
@@ -30,7 +29,6 @@
   "recoverable": [
     "create:rope_pulley",
     "create_submarine:barometer",
-    "create_submarine:sonar",
     "refurbished_furniture:blue_cooler",
     "refurbished_furniture:computer"
   ],

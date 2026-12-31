@@ -89,8 +89,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "cosmowarp:memory_card",
-          "weight": 4
+          "name": "computercraft:disk",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",

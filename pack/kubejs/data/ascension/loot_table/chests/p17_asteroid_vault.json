@@ -70,13 +70,31 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "cosmowarp:warp_crystal",
-          "weight": 3
+          "name": "ad_astra:desh_plate",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
-          "name": "cosmowarp:crystal_driver",
-          "weight": 3
+          "name": "rocketnautics:titanium_sheet",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:empty",

@@ -16,9 +16,6 @@
     "minecraft:snowy_beach"
   ],
   "equipment": [
-    "create_submarine:sonar",
-    "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump",
     "minecraft:cartography_table",
     "minecraft:lectern",
     "minecraft:smithing_table",
@@ -44,9 +41,6 @@
     "mcwdoors:metal_reinforced_door"
   ],
   "recoverable": [
-    "create_submarine:sonar",
-    "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump",
     "minecraft:cartography_table",
     "minecraft:lectern",
     "minecraft:smithing_table",

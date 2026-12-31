@@ -51,7 +51,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:electron_tube"
+          "name": "minecraft:redstone"
         },
         {
           "type": "minecraft:item",

@@ -19,9 +19,7 @@
   ],
   "equipment": [
     "simulated:altitude_sensor",
-    "simulated:steering_wheel",
-    "simulated:throttle_lever",
-    "simulated:yellow_portable_engine"
+    "simulated:steering_wheel"
   ],
   "decoration": [
     "regions_unexplored:yellow_painted_planks",
@@ -40,9 +38,7 @@
   ],
   "recoverable": [
     "simulated:altitude_sensor",
-    "simulated:steering_wheel",
-    "simulated:throttle_lever",
-    "simulated:yellow_portable_engine"
+    "simulated:steering_wheel"
   ],
   "recovery": "Motor e instrumentos saem com picareta ou Wrench, vazios. O resto é madeira, vela e lona comum.",
   "manual": [

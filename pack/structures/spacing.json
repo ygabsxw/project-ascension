@@ -566,9 +566,9 @@
       ]
     ],
     "asteroid_mining_rig": [
-      12,
+      18,
       [
-        5
+        7
       ]
     ],
     "automotive_factory": [
@@ -605,9 +605,9 @@
       ]
     ],
     "deep_space_observatory": [
-      13,
+      20,
       [
-        4
+        13
       ]
     ],
     "field_lab": [
@@ -697,9 +697,9 @@
       ]
     ],
     "lunar_emergency_bunker": [
-      11,
+      16,
       [
-        0
+        2
       ]
     ],
     "lunar_mining_colony": [
@@ -757,21 +757,21 @@
       ]
     ],
     "orbital_fuel_refinery": [
-      14,
+      24,
       [
-        4
+        14
       ]
     ],
     "orbital_relay_satellite": [
-      12,
+      19,
       [
-        10
+        7
       ]
     ],
     "orbital_shipyard_berth": [
-      16,
+      23,
       [
-        3
+        11
       ]
     ],
     "outer_planets_sanctuary": [
@@ -1328,10 +1328,10 @@
     },
     "asteroid_mining_rig": {
       "nominal": 28,
-      "spacing": 27,
+      "spacing": 25,
       "separation": 11,
-      "perda": 0.102,
-      "cede": 7
+      "perda": 0.21,
+      "cede": 8
     },
     "automotive_factory": {
       "nominal": 76,
@@ -1370,9 +1370,9 @@
     },
     "deep_space_observatory": {
       "nominal": 34,
-      "spacing": 33,
+      "spacing": 32,
       "separation": 13,
-      "perda": 0.079,
+      "perda": 0.145,
       "cede": 6
     },
     "field_lab": {
@@ -1547,22 +1547,22 @@
       "nominal": 30,
       "spacing": 29,
       "separation": 12,
-      "perda": 0.049,
-      "cede": 5
+      "perda": 0.04,
+      "cede": 4
     },
     "orbital_relay_satellite": {
       "nominal": 24,
       "spacing": 22,
       "separation": 9,
-      "perda": 0.136,
-      "cede": 8
+      "perda": 0.169,
+      "cede": 7
     },
     "orbital_shipyard_berth": {
       "nominal": 32,
-      "spacing": 32,
-      "separation": 14,
-      "perda": 0.024,
-      "cede": 4
+      "spacing": 31,
+      "separation": 13,
+      "perda": 0.095,
+      "cede": 5
     },
     "outer_planets_sanctuary": {
       "nominal": 36,

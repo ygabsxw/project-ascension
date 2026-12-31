@@ -156,8 +156,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 4
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -186,7 +186,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:steel_pipe",
+          "name": "create:fluid_pipe",
           "weight": 14,
           "functions": [
             {
@@ -220,8 +220,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -278,7 +278,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:steel_mechanical_pump",
+          "name": "create:mechanical_pump",
           "weight": 10,
           "functions": [
             {
@@ -292,7 +292,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:plastic_sheet",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 14,
           "functions": [
             {
@@ -312,15 +312,15 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "createdieselgenerators:engine_piston",
+          "name": "create:shaft",
           "weight": 10,
           "functions": [
             {

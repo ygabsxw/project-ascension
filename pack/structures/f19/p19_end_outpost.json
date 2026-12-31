@@ -13,9 +13,7 @@
     "minecraft:end_barrens"
   ],
   "equipment": [
-    "computercraft:computer_normal",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "computercraft:computer_normal"
   ],
   "decoration": [
     "another_furniture:magenta_sofa",
@@ -27,9 +25,7 @@
     "supplementaries:globe"
   ],
   "recoverable": [
-    "computercraft:computer_normal",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "computercraft:computer_normal"
   ],
   "recovery": "Computadores, painéis solares e capacitor saem com picareta.",
   "manual": [

@@ -18,7 +18,6 @@
   ],
   "equipment": [
     "immersiveengineering:siren",
-    "powah:solar_panel_basic",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_freezer",
     "refurbished_furniture:light_fridge",
@@ -44,7 +43,6 @@
   ],
   "recoverable": [
     "immersiveengineering:siren",
-    "powah:solar_panel_basic",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_freezer",
     "refurbished_furniture:light_fridge",

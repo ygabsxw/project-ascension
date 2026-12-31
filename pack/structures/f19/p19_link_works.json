@@ -10,16 +10,14 @@
   "era": 4,
   "equipment": [
     "create:depot",
-    "create:shaft",
-    "mekanism:crusher"
+    "create:shaft"
   ],
   "decoration": [
     "create:industrial_iron_block"
   ],
   "recoverable": [
     "create:depot",
-    "create:shaft",
-    "mekanism:crusher"
+    "create:shaft"
   ],
   "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
   "manual": [

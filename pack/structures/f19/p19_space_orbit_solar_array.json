@@ -11,7 +11,6 @@
     "ad_astra:orbit"
   ],
   "equipment": [
-    "ad_astra:energizer",
     "ad_astra:oxygen_distributor",
     "ad_astra:oxygen_loader",
     "ad_astra:solar_panel",
@@ -21,7 +20,6 @@
     "refurbished_furniture:light_stove"
   ],
   "decoration": [
-    "immersiveengineering:storage_aluminum",
     "immersiveengineering:steel_scaffolding_standard",
     "immersiveengineering:sheetmetal_aluminum",
     "immersiveengineering:concrete_leaded",
@@ -34,10 +32,10 @@
     "ad_astra:small_white_industrial_lamp",
     "immersiveengineering:sheetmetal_steel",
     "tfmg:industrial_pipe",
-    "ad_astra:iron_panel"
+    "ad_astra:iron_panel",
+    "ad_astra:steel_factory_block"
   ],
   "recoverable": [
-    "ad_astra:energizer",
     "ad_astra:oxygen_distributor",
     "ad_astra:oxygen_loader",
     "ad_astra:solar_panel",

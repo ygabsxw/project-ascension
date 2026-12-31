@@ -16,14 +16,6 @@
     "minecraft:deep_lukewarm_ocean"
   ],
   "equipment": [
-    "ae2:drive",
-    "computercraft:computer_advanced",
-    "create_submarine:oxygene_diffuser",
-    "create_submarine:sonar",
-    "jurassicreborn:fossil_cleaner",
-    "mekanism:chemical_crystallizer",
-    "mekanism:chemical_dissolution_chamber",
-    "mekanism:chemical_infuser",
     "refurbished_furniture:computer"
   ],
   "decoration": [
@@ -42,14 +34,6 @@
     "hybrid_aquatic:tube_sponge"
   ],
   "recoverable": [
-    "ae2:drive",
-    "computercraft:computer_advanced",
-    "create_submarine:oxygene_diffuser",
-    "create_submarine:sonar",
-    "jurassicreborn:fossil_cleaner",
-    "mekanism:chemical_crystallizer",
-    "mekanism:chemical_dissolution_chamber",
-    "mekanism:chemical_infuser",
     "refurbished_furniture:computer"
   ],
   "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",

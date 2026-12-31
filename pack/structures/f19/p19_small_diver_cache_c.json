@@ -18,7 +18,6 @@
   ],
   "equipment": [
     "create_submarine:barometer",
-    "create_submarine:sonar",
     "create_submarine:submarine_propeller",
     "create_submarine:water_thruster"
   ],
@@ -36,7 +35,6 @@
   ],
   "recoverable": [
     "create_submarine:barometer",
-    "create_submarine:sonar",
     "create_submarine:submarine_propeller",
     "create_submarine:water_thruster"
   ],

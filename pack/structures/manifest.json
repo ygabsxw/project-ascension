@@ -41,7 +41,9 @@
         "ascension:chests/field_food",
         "ascension:chests/field_tanks",
         "ascension:chests/field_pressure",
-        "ascension:chests/field_service"
+        "ascension:chests/field_service",
+        "ascension:barrels/laboratory",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/field_lab.nbt",
       "recoverable_equipment": [
@@ -86,7 +88,9 @@
         "ascension:chests/bunker_turbines",
         "ascension:chests/bunker_power",
         "ascension:chests/bunker_pumps",
-        "ascension:chests/bunker_cooling"
+        "ascension:chests/bunker_cooling",
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/industrial_bunker.nbt",
       "recoverable_equipment": [],
@@ -120,12 +124,12 @@
         "ascension:chests/airport_workshop",
         "ascension:chests/airport_luggage",
         "ascension:chests/airport_tower",
-        "ascension:chests/airport_cargo"
+        "ascension:chests/airport_cargo",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/aeronautics_hangar.nbt",
       "recoverable_equipment": [
-        "aeronautics:andesite_propeller",
-        "aeronautics:gyroscopic_propeller_bearing"
+        "aeronautics:andesite_propeller"
       ],
       "license": "CC0-1.0"
     },
@@ -160,7 +164,9 @@
         "ascension:chests/rail_dining",
         "ascension:chests/rail_tools",
         "ascension:chests/rail_freight",
-        "ascension:chests/rail_driver"
+        "ascension:chests/rail_driver",
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/rail_depot.nbt",
       "recoverable_equipment": [
@@ -195,13 +201,13 @@
         "ascension:chests/abyss_food",
         "ascension:chests/abyss_engineering",
         "ascension:chests/abyss_diving",
-        "ascension:chests/abyss_salvage"
+        "ascension:chests/abyss_salvage",
+        "ascension:barrels/maritime",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abyssal_research_station.nbt",
       "recoverable_equipment": [
-        "create_submarine:ballast_tank",
-        "create_submarine:oxygene_diffuser",
-        "create_submarine:sonar"
+        "create_submarine:ballast_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -234,7 +240,9 @@
         "ascension:chests/port_catch",
         "ascension:chests/port_captain",
         "ascension:chests/port_fisher",
-        "ascension:chests/port_operator"
+        "ascension:chests/port_operator",
+        "ascension:barrels/maritime",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_port.nbt",
       "recoverable_equipment": [
@@ -272,13 +280,12 @@
         "ascension:chests/rig_drill",
         "ascension:chests/rig_service",
         "ascension:chests/rig_pumps",
-        "ascension:chests/rig_tools"
+        "ascension:chests/rig_tools",
+        "ascension:barrels/maritime",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/ocean_platform.nbt",
-      "recoverable_equipment": [
-        "createdieselgenerators:pumpjack_bearing",
-        "tfmg:pumpjack_base"
-      ],
+      "recoverable_equipment": [],
       "license": "CC0-1.0"
     },
     {
@@ -309,12 +316,13 @@
         "ascension:chests/dig_medic",
         "ascension:chests/dig_driver",
         "ascension:chests/dig_hoist",
-        "ascension:chests/dig_packing"
+        "ascension:chests/dig_packing",
+        "ascension:barrels/laboratory",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_digsite_lab.nbt",
       "recoverable_equipment": [
         "jurassicreborn:amber_ore",
-        "jurassicreborn:dna_processor",
         "jurassicreborn:fossil_cleaner"
       ],
       "license": "CC0-1.0"
@@ -353,7 +361,8 @@
         "ascension:chests/park_radio",
         "ascension:chests/park_east",
         "ascension:chests/park_guard",
-        "ascension:chests/park_entry"
+        "ascension:chests/park_entry",
+        "ascension:barrels/maritime"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_research_paddock.nbt",
       "recoverable_equipment": [
@@ -392,7 +401,9 @@
         "ascension:chests/lunar_geology",
         "ascension:chests/lunar_cryo",
         "ascension:chests/lunar_command",
-        "ascension:chests/lunar_recorder"
+        "ascension:chests/lunar_recorder",
+        "ascension:barrels/space_scraps",
+        "ascension:barrels/space_t1"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/lunar_crashed_probe.nbt",
       "recoverable_equipment": [
@@ -435,7 +446,9 @@
         "ascension:chests/mars_freight",
         "ascension:chests/mars_launch",
         "ascension:chests/mars_fuel",
-        "ascension:chests/mars_power"
+        "ascension:chests/mars_power",
+        "ascension:barrels/space_deep",
+        "ascension:barrels/space_scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/mars_colony_outpost.nbt",
       "recoverable_equipment": [
@@ -446,7 +459,8 @@
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
         "ad_astra:polished_mars_stone",
-        "ad_astra:steel_block"
+        "ad_astra:steel_block",
+        "ad_astra:steel_plating"
       ],
       "license": "CC0-1.0"
     },
@@ -485,7 +499,10 @@
         "ascension:chests/p12_city_evac",
         "ascension:chests/p12_city_vault",
         "ascension:chests/p12_city_rooftop",
-        "ascension:chests/p12_city_armory"
+        "ascension:chests/p12_city_armory",
+        "ascension:barrels/hospital",
+        "ascension:barrels/scraps",
+        "ascension:barrels/urban"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/city_plaza.nbt",
       "templates": [
@@ -1278,6 +1295,8 @@
         "farmersdelight:oak_cabinet",
         "farmersdelight:stove",
         "immersiveengineering:clinker_brick",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_red",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:warning_sign_attention",
         "immersiveengineering:warning_sign_electric",
@@ -1327,7 +1346,9 @@
       "additional_loot_tables": [
         "ascension:chests/p12_suburb_attic",
         "ascension:chests/p12_suburb_vault",
-        "ascension:chests/p12_city_hospital"
+        "ascension:chests/p12_city_hospital",
+        "ascension:barrels/scraps",
+        "ascension:barrels/urban"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_a.nbt",
       "templates": [
@@ -1373,7 +1394,9 @@
         "farmersdelight:cutting_board",
         "farmersdelight:oak_cabinet",
         "farmersdelight:stove",
-        "immersiveengineering:clinker_brick"
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:sheetmetal_colored_green",
+        "immersiveengineering:sheetmetal_colored_red"
       ],
       "license": "CC0-1.0"
     },
@@ -1405,7 +1428,9 @@
       "additional_loot_tables": [
         "ascension:chests/p12_hospital_pharmacy",
         "ascension:chests/p12_hospital_vault",
-        "ascension:chests/p12_quarantine_checkpoint"
+        "ascension:chests/p12_quarantine_checkpoint",
+        "ascension:barrels/hospital",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_a.nbt",
       "templates": [
@@ -1437,6 +1462,9 @@
       "recoverable_equipment": [
         "computercraft:computer_normal",
         "computercraft:monitor_normal",
+        "immersiveengineering:sheetmetal_colored_green",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:strip_curtain",
         "immersiveengineering:warning_sign_attention",
@@ -1472,7 +1500,9 @@
       "loot_table": "ascension:chests/p12_city_commercial",
       "additional_loot_tables": [
         "ascension:chests/p12_mall_food",
-        "ascension:chests/p12_mall_cache"
+        "ascension:chests/p12_mall_cache",
+        "ascension:barrels/scraps",
+        "ascension:barrels/urban"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_a.nbt",
       "templates": [
@@ -1502,6 +1532,8 @@
         }
       ],
       "recoverable_equipment": [
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_iron",
         "lightmanscurrency:cash_register",
         "lightmanscurrency:display_case"
@@ -1536,7 +1568,9 @@
       "additional_loot_tables": [
         "ascension:chests/p12_metro_staff",
         "ascension:chests/p12_metro_cache",
-        "ascension:chests/p12_city_hospital"
+        "ascension:chests/p12_city_hospital",
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_a.nbt",
       "templates": [
@@ -1604,7 +1638,10 @@
       "spacing": 62,
       "separation": 26,
       "loot_table": "ascension:chests/p12_medieval_hamlet",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/scraps",
+        "ascension:barrels/urban"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_a.nbt",
       "templates": [
         {
@@ -1682,7 +1719,10 @@
       "spacing": 68,
       "separation": 28,
       "loot_table": "ascension:chests/p12_industrial_village",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_a.nbt",
       "templates": [
         {
@@ -1726,8 +1766,7 @@
         "immersiveengineering:clinker_brick",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
-        "immersiveengineering:heavy_engineering",
-        "immersiveengineering:light_engineering",
+        "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_colored_yellow",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
@@ -2307,7 +2346,9 @@
       "additional_loot_tables": [
         "ascension:chests/p12_refinery_core",
         "ascension:chests/p12_refinery_lab",
-        "ascension:chests/p12_refinery_control"
+        "ascension:chests/p12_refinery_control",
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_a.nbt",
       "templates": [
@@ -2349,7 +2390,6 @@
         }
       ],
       "recoverable_equipment": [
-        "createdieselgenerators:diesel_engine",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
         "immersiveengineering:concrete_pillar",
@@ -2357,6 +2397,7 @@
         "immersiveengineering:concrete_tile",
         "immersiveengineering:sheetmetal_colored_gray",
         "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_red",
         "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_colored_yellow",
         "immersiveengineering:sheetmetal_iron",
@@ -2368,13 +2409,9 @@
         "immersiveengineering:steel_fence",
         "immersiveengineering:steel_scaffolding_standard",
         "immersiveengineering:wooden_barrel",
-        "pneumaticcraft:refinery",
-        "pneumaticcraft:small_tank",
         "tfmg:asphalt",
         "tfmg:concrete_smokestack",
-        "tfmg:metal_smokestack",
-        "tfmg:steel_distillation_controller",
-        "tfmg:surface_scanner"
+        "tfmg:metal_smokestack"
       ],
       "license": "CC0-1.0"
     },
@@ -2407,7 +2444,9 @@
       "loot_table": "ascension:chests/p12_auto_factory",
       "additional_loot_tables": [
         "ascension:chests/p12_auto_core",
-        "ascension:chests/p12_auto_office"
+        "ascension:chests/p12_auto_office",
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_a.nbt",
       "templates": [
@@ -2442,11 +2481,13 @@
         "immersiveengineering:concrete_brick_cracked",
         "immersiveengineering:concrete_pillar",
         "immersiveengineering:concrete_reinforced",
-        "immersiveengineering:heavy_engineering",
         "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_colored_gray",
+        "immersiveengineering:sheetmetal_colored_green",
         "immersiveengineering:sheetmetal_colored_light_gray",
         "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
         "immersiveengineering:slab_concrete",
@@ -2455,9 +2496,7 @@
         "immersiveengineering:steel_fence",
         "immersiveengineering:steel_fence_gate",
         "immersiveengineering:steel_scaffolding_standard",
-        "modern_industrialization:steel_compressor",
-        "tfmg:asphalt",
-        "tfmg:heavy_machinery_casing"
+        "tfmg:asphalt"
       ],
       "license": "CC0-1.0"
     },
@@ -2495,7 +2534,9 @@
       "additional_loot_tables": [
         "ascension:chests/p12_mine_core",
         "ascension:chests/p12_mine_workshop",
-        "ascension:chests/p12_mine_office"
+        "ascension:chests/p12_mine_office",
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/deep_mining_shaft_a.nbt",
       "templates": [
@@ -2547,8 +2588,6 @@
         "immersiveengineering:steel_fence",
         "immersiveengineering:steel_fence_gate",
         "immersiveengineering:wooden_barrel",
-        "mekanism:crusher",
-        "mekanism:enrichment_chamber",
         "tfmg:asphalt"
       ],
       "license": "CC0-1.0"
@@ -2611,7 +2650,6 @@
         }
       ],
       "recoverable_equipment": [
-        "bigreactors:reinforced_turbinecasing",
         "immersiveengineering:clinker_brick",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
@@ -2665,7 +2703,8 @@
       "separation": 30,
       "loot_table": "ascension:chests/p12_data_center",
       "additional_loot_tables": [
-        "ascension:chests/p12_auto_factory"
+        "ascension:chests/p12_auto_factory",
+        "ascension:barrels/laboratory"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_a.nbt",
       "templates": [
@@ -2707,17 +2746,16 @@
         }
       ],
       "recoverable_equipment": [
-        "ae2:drive",
         "computercraft:computer_normal",
         "computercraft:monitor_normal",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_colored_yellow",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
         "immersiveengineering:slab_concrete",
-        "immersiveengineering:steel_scaffolding_standard",
-        "refinedstorage:machine_casing"
+        "immersiveengineering:steel_scaffolding_standard"
       ],
       "license": "CC0-1.0"
     },
@@ -2747,7 +2785,8 @@
         "ascension:chests/p12_atlantis_garden",
         "ascension:chests/p12_atlantis_dwelling",
         "ascension:chests/p12_atlantis_berth",
-        "ascension:chests/p12_atlantis_temple"
+        "ascension:chests/p12_atlantis_temple",
+        "ascension:barrels/maritime"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/atlantis_sanctuary_hub.nbt",
       "templates": [
@@ -2952,7 +2991,9 @@
       "spacing": 58,
       "separation": 24,
       "loot_table": "ascension:chests/p12_cargo_shipwreck",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/maritime"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/cargo_shipwreck_a.nbt",
       "templates": [
         {
@@ -2995,6 +3036,15 @@
         "hybrid_aquatic:oak_crate",
         "hybrid_aquatic:spruce_crate",
         "immersiveengineering:metal_barrel",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_brown",
+        "immersiveengineering:sheetmetal_colored_cyan",
+        "immersiveengineering:sheetmetal_colored_gray",
+        "immersiveengineering:sheetmetal_colored_green",
+        "immersiveengineering:sheetmetal_colored_light_blue",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_colored_yellow",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel"
@@ -3023,7 +3073,8 @@
       "separation": 28,
       "loot_table": "ascension:chests/p12_research_vessel",
       "additional_loot_tables": [
-        "ascension:chests/p12_atlantis_archive"
+        "ascension:chests/p12_atlantis_archive",
+        "ascension:barrels/urban"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/research_vessel_wreck_a.nbt",
       "templates": [
@@ -3065,6 +3116,7 @@
         "hybrid_aquatic:dead_thorn_coral_wall_fan",
         "hybrid_aquatic:oak_crate",
         "immersiveengineering:metal_barrel",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
         "immersiveengineering:steel_scaffolding_standard"
@@ -3093,7 +3145,8 @@
       "separation": 26,
       "loot_table": "ascension:chests/p12_crashed_submarine",
       "additional_loot_tables": [
-        "ascension:chests/p12_atlantis_archive"
+        "ascension:chests/p12_atlantis_archive",
+        "ascension:barrels/maritime"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/crashed_submarine_a.nbt",
       "templates": [
@@ -3124,7 +3177,6 @@
       ],
       "recoverable_equipment": [
         "create_submarine:ballast_tank",
-        "create_submarine:sonar",
         "create_submarine:submarine_propeller",
         "hybrid_aquatic:dead_lophelia_coral",
         "hybrid_aquatic:dead_lophelia_coral_fan",
@@ -3163,7 +3215,9 @@
       "spacing": 64,
       "separation": 28,
       "loot_table": "ascension:chests/p12_lighthouse_drydock",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/maritime"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/coastal_lighthouse_drydock_a.nbt",
       "templates": [
         {
@@ -3245,7 +3299,11 @@
         "ascension:chests/p12_genesis_canteen",
         "ascension:chests/p12_genesis_workshop",
         "ascension:chests/p12_genesis_vet",
-        "ascension:chests/p12_genesis_fossil"
+        "ascension:chests/p12_genesis_fossil",
+        "ascension:barrels/hospital",
+        "ascension:barrels/laboratory",
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_ops_hub.nbt",
       "templates": [
@@ -3421,6 +3479,7 @@
       "recoverable_equipment": [
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_green",
         "immersiveengineering:sheetmetal_colored_orange",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
@@ -3443,7 +3502,6 @@
         "jurassicreborn:dicksonia",
         "jurassicreborn:dicroidium_zuberi",
         "jurassicreborn:dictyophyllum",
-        "jurassicreborn:dna_processor",
         "jurassicreborn:encephalartos",
         "jurassicreborn:food_crate_herbivore",
         "jurassicreborn:fossil_cleaner",
@@ -3473,7 +3531,6 @@
         "jurassicreborn:small_cycad",
         "jurassicreborn:small_royal_fern",
         "jurassicreborn:steel_bars",
-        "jurassicreborn:steel_block",
         "jurassicreborn:stripped_araucaria_log",
         "jurassicreborn:tempskya",
         "jurassicreborn:trash_can",
@@ -3516,7 +3573,8 @@
         "ascension:chests/p12_genesis_canteen",
         "ascension:chests/p12_genesis_fossil",
         "ascension:chests/p12_genesis_genetics",
-        "ascension:chests/p12_genesis_armory"
+        "ascension:chests/p12_genesis_armory",
+        "ascension:barrels/urban"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_a.nbt",
       "templates": [
@@ -3546,6 +3604,7 @@
         }
       ],
       "recoverable_equipment": [
+        "immersiveengineering:sheetmetal_colored_orange",
         "jurassicreborn:araucaria_leaves",
         "jurassicreborn:araucaria_log",
         "jurassicreborn:araucaria_planks",
@@ -3563,7 +3622,6 @@
         "jurassicreborn:dicksonia",
         "jurassicreborn:dicroidium_zuberi",
         "jurassicreborn:dictyophyllum",
-        "jurassicreborn:dna_processor",
         "jurassicreborn:encephalartos",
         "jurassicreborn:fossil_cleaner",
         "jurassicreborn:ginkgo_leaves",
@@ -3622,7 +3680,9 @@
       "loot_table": "ascension:chests/p12_genesis_aviary",
       "additional_loot_tables": [
         "ascension:chests/p12_genesis_armory",
-        "ascension:chests/p12_genesis_vet"
+        "ascension:chests/p12_genesis_vet",
+        "ascension:barrels/laboratory",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aviary_dome_a.nbt",
       "templates": [
@@ -3696,7 +3756,6 @@
         "jurassicreborn:small_cycad",
         "jurassicreborn:small_royal_fern",
         "jurassicreborn:steel_bars",
-        "jurassicreborn:steel_block",
         "jurassicreborn:stripped_araucaria_log",
         "jurassicreborn:tempskya",
         "jurassicreborn:umaltolepis",
@@ -3730,7 +3789,9 @@
       "separation": 30,
       "loot_table": "ascension:chests/p12_genesis_lagoon",
       "additional_loot_tables": [
-        "ascension:chests/p12_genesis_visitor"
+        "ascension:chests/p12_genesis_visitor",
+        "ascension:barrels/laboratory",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_aquatic_lagoon_a.nbt",
       "templates": [
@@ -3761,7 +3822,6 @@
       ],
       "recoverable_equipment": [
         "create_submarine:ballast_tank",
-        "create_submarine:pump_controller",
         "immersiveengineering:sheetmetal_iron",
         "jurassicreborn:araucaria_leaves",
         "jurassicreborn:araucaria_log",
@@ -3813,7 +3873,9 @@
       "separation": 32,
       "loot_table": "ascension:chests/p12_genesis_quarantine",
       "additional_loot_tables": [
-        "ascension:chests/p12_genesis_workshop"
+        "ascension:chests/p12_genesis_workshop",
+        "ascension:barrels/hospital",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_a.nbt",
       "templates": [
@@ -3865,7 +3927,6 @@
         "jurassicreborn:reinforced_stone_slab",
         "jurassicreborn:reinforced_stone_tiles",
         "jurassicreborn:steel_bars",
-        "jurassicreborn:steel_block",
         "jurassicreborn:stripped_araucaria_log",
         "railways:semaphore"
       ],
@@ -3894,7 +3955,8 @@
       "additional_loot_tables": [
         "ascension:chests/p12_genesis_genetics",
         "ascension:chests/p12_genesis_ops",
-        "ascension:chests/p12_genesis_armory"
+        "ascension:chests/p12_genesis_armory",
+        "ascension:barrels/laboratory"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_predator_rock.nbt",
       "templates": [
@@ -3931,6 +3993,7 @@
         "jurassicreborn:araucaria_planks",
         "jurassicreborn:araucaria_stairs",
         "jurassicreborn:clear_glass_pane",
+        "jurassicreborn:corrugated_steel",
         "jurassicreborn:corrugated_steel_slab",
         "jurassicreborn:gypsum_pathway",
         "jurassicreborn:gypsum_tiles",
@@ -3941,7 +4004,6 @@
         "jurassicreborn:reinforced_stone_slab",
         "jurassicreborn:reinforced_stone_tiles",
         "jurassicreborn:steel_bars",
-        "jurassicreborn:steel_block",
         "jurassicreborn:stripped_araucaria_log"
       ],
       "license": "CC0-1.0"
@@ -4003,6 +4065,7 @@
         "computercraft:monitor_normal",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel"
       ],
@@ -4027,7 +4090,9 @@
       "spacing": 38,
       "separation": 16,
       "loot_table": "ascension:chests/p12_lunar_colony",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/space_t1"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19a.nbt",
       "templates": [
         {
@@ -4073,7 +4138,6 @@
         "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
       ],
       "recoverable_equipment": [
-        "ad_astra:energizer",
         "ad_astra:etrionic_blast_furnace",
         "ad_astra:iron_plating",
         "ad_astra:moon_cobblestone",
@@ -4087,6 +4151,7 @@
         "ad_astra:oxygen_loader",
         "ad_astra:polished_moon_stone",
         "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_factory_block",
         "ad_astra:steel_plating_slab",
         "ad_astra:steel_plating_stairs",
         "advancedperipherals:environment_detector",
@@ -4220,11 +4285,8 @@
         "mekanism:basic_chemical_tank",
         "mekanism:basic_energy_cube",
         "mekanism:basic_fluid_tank",
-        "mekanism:chemical_crystallizer",
-        "mekanism:chemical_dissolution_chamber",
         "mekanism:chemical_infuser",
         "mekanism:chemical_oxidizer",
-        "mekanism:chemical_washer",
         "mekanism:electric_pump",
         "mekanism:electrolytic_separator",
         "mekanism:rotary_condensentrator",
@@ -4262,7 +4324,9 @@
       "spacing": 36,
       "separation": 16,
       "loot_table": "ascension:chests/p12_mercury_obs",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/space_deep"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19a.nbt",
       "templates": [
         {
@@ -4410,10 +4474,8 @@
         "immersiveengineering:steel_scaffolding_standard",
         "mekanism:basic_energy_cube",
         "mekanism:basic_fluid_tank",
-        "mekanism:chemical_crystallizer",
         "mekanism:chemical_infuser",
         "mekanism:electric_pump",
-        "mekanism:isotopic_centrifuge",
         "mekanism:resistive_heater",
         "pneumaticcraft:thermopneumatic_processing_plant",
         "simplylight:illuminant_light_blue_block_on"
@@ -4447,7 +4509,9 @@
       "spacing": 36,
       "separation": 16,
       "loot_table": "ascension:chests/p12_outer_sanctuary",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/space_deep"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_a.nbt",
       "templates": [
         {
@@ -4516,7 +4580,10 @@
       "spacing": 72,
       "separation": 36,
       "loot_table": "ascension:chests/p12_orbital",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/space_scraps",
+        "ascension:barrels/space_t1"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station_f19.nbt",
       "templates": [
         {
@@ -4550,16 +4617,13 @@
       ],
       "recoverable_equipment": [
         "ad_astra:compressor",
-        "ad_astra:cryo_freezer",
-        "ad_astra:energizer",
-        "ad_astra:gravity_normalizer",
         "ad_astra:iron_panel",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:oxygen_sensor",
         "ad_astra:radio",
         "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
         "ad_astra:steel_plating",
         "ad_astra:water_pump",
@@ -4633,7 +4697,10 @@
       "spacing": 76,
       "separation": 34,
       "loot_table": "ascension:chests/p12_martian_garden",
-      "additional_loot_tables": [],
+      "additional_loot_tables": [
+        "ascension:barrels/space_deep",
+        "ascension:barrels/space_scraps"
+      ],
       "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19a.nbt",
       "templates": [
         {
@@ -4717,11 +4784,11 @@
       "title": "Satélite de Relé Orbital",
       "phase": 17,
       "size": [
-        25,
-        13,
-        19
+        39,
+        21,
+        31
       ],
-      "blocks_non_air": 323,
+      "blocks_non_air": 922,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4731,7 +4798,8 @@
       "separation": 10,
       "loot_table": "ascension:chests/p17_orbital_comms",
       "additional_loot_tables": [
-        "ascension:chests/p17_orbital_comms_vault"
+        "ascension:chests/p17_orbital_comms_vault",
+        "ascension:barrels/space_t1"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/orbital_relay_satellite.nbt",
       "templates": [
@@ -4740,29 +4808,38 @@
           "pool": "ascension:orbital_relay_satellite",
           "weight": 1,
           "size": [
-            25,
-            13,
-            19
+            39,
+            21,
+            31
           ],
-          "blocks_non_air": 323,
+          "blocks_non_air": 922,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_relay_satellite.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
         "ad_astra:solar_panel",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_pillar",
-        "ae2:drive",
-        "ae2:quartz_glass",
         "computercraft:computer_advanced",
         "computercraft:disk_drive",
-        "rocketnautics:magnetic_stabilizer",
-        "rocketnautics:rcs_thruster",
-        "rocketnautics:sputnik",
-        "rocketnautics:titanium_casing"
+        "computercraft:wireless_modem_advanced",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_aluminum",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },
@@ -4772,11 +4849,11 @@
       "title": "Estaleiro Orbital Abandonado",
       "phase": 17,
       "size": [
-        33,
-        17,
-        25
+        47,
+        23,
+        35
       ],
-      "blocks_non_air": 772,
+      "blocks_non_air": 2602,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4786,7 +4863,8 @@
       "separation": 14,
       "loot_table": "ascension:chests/p17_shipyard_tech",
       "additional_loot_tables": [
-        "ascension:chests/p17_shipyard_vault"
+        "ascension:chests/p17_shipyard_vault",
+        "ascension:barrels/space_t1"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/orbital_shipyard_berth.nbt",
       "templates": [
@@ -4795,32 +4873,37 @@
           "pool": "ascension:orbital_shipyard_berth",
           "weight": 1,
           "size": [
-            33,
-            17,
-            25
+            47,
+            23,
+            35
           ],
-          "blocks_non_air": 772,
+          "blocks_non_air": 2602,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_shipyard_berth.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:energizer",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:iron_plating_slab",
         "ad_astra:oxygen_loader",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
-        "ad_astra:steel_plating",
-        "ad_astranautics:steel_engine",
-        "ae2:crafting_unit",
-        "ae2:quartz_glass",
-        "computercraft:computer_advanced",
-        "mekanism:metallurgic_infuser",
-        "rocketnautics:hologram_block",
-        "rocketnautics:rcs_thruster",
-        "rocketnautics:rocket_thruster",
-        "rocketnautics:thruster_mount"
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },
@@ -4830,11 +4913,11 @@
       "title": "Refinaria Orbital de Propelente",
       "phase": 17,
       "size": [
-        29,
-        15,
-        21
+        49,
+        25,
+        39
       ],
-      "blocks_non_air": 922,
+      "blocks_non_air": 3246,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4844,7 +4927,8 @@
       "separation": 12,
       "loot_table": "ascension:chests/p17_refinery_tech",
       "additional_loot_tables": [
-        "ascension:chests/p17_refinery_vault"
+        "ascension:chests/p17_refinery_vault",
+        "ascension:barrels/space_t1"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/orbital_fuel_refinery.nbt",
       "templates": [
@@ -4853,33 +4937,42 @@
           "pool": "ascension:orbital_fuel_refinery",
           "weight": 1,
           "size": [
-            29,
-            15,
-            21
+            49,
+            25,
+            39
           ],
-          "blocks_non_air": 922,
+          "blocks_non_air": 3246,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_fuel_refinery.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:cryo_freezer",
-        "ad_astra:desh_fluid_pipe",
         "ad_astra:fuel_refinery",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
-        "ad_astra:steel_plating",
         "ad_astra_giselle_addon:fuel_loader",
-        "ae2:quartz_glass",
-        "mekanism:electrolytic_separator",
-        "rocketnautics:engine_nozzle",
-        "rocketnautics:engine_pipes",
-        "rocketnautics:hose_anchor",
-        "rocketnautics:magnetic_stabilizer",
-        "rocketnautics:titanium_block"
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },
@@ -4889,11 +4982,11 @@
       "title": "Complexo de Mineração de Asteroide",
       "phase": 17,
       "size": [
-        25,
-        19,
-        25
+        37,
+        27,
+        37
       ],
-      "blocks_non_air": 1145,
+      "blocks_non_air": 2047,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4903,7 +4996,8 @@
       "separation": 12,
       "loot_table": "ascension:chests/p17_asteroid_common",
       "additional_loot_tables": [
-        "ascension:chests/p17_asteroid_vault"
+        "ascension:chests/p17_asteroid_vault",
+        "ascension:barrels/space_t1"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/asteroid_mining_rig.nbt",
       "templates": [
@@ -4912,30 +5006,36 @@
           "pool": "ascension:asteroid_mining_rig",
           "weight": 1,
           "size": [
-            25,
-            19,
-            25
+            37,
+            27,
+            37
           ],
-          "blocks_non_air": 1145,
+          "blocks_non_air": 2047,
           "nbt_file": "pack/kubejs/data/ascension/structure/asteroid_mining_rig.nbt"
         }
       ],
       "recoverable_equipment": [
         "ad_astra:moon_desh_ore",
+        "ad_astra:moon_stone",
         "ad_astra:oxygen_distributor",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
-        "ae2:drive",
-        "ae2:quartz_glass",
+        "ad_astra:steel_pillar",
         "computercraft:computer_normal",
-        "cosmowarp:moon_crystal_ore",
-        "mekanism:enrichment_chamber",
-        "rocketnautics:lunar_aged_basalt",
-        "rocketnautics:lunar_regolith",
-        "rocketnautics:rcs_thruster",
-        "rocketnautics:sputnik",
-        "rocketnautics:titanium_casing",
-        "rocketnautics:titanium_ore"
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },
@@ -4945,11 +5045,11 @@
       "title": "Observatório do Espaço Profundo",
       "phase": 17,
       "size": [
+        41,
         27,
-        16,
-        27
+        41
       ],
-      "blocks_non_air": 1048,
+      "blocks_non_air": 2156,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4959,7 +5059,8 @@
       "separation": 14,
       "loot_table": "ascension:chests/p17_observatory_tech",
       "additional_loot_tables": [
-        "ascension:chests/p17_observatory_vault"
+        "ascension:chests/p17_observatory_vault",
+        "ascension:barrels/space_t1"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/deep_space_observatory.nbt",
       "templates": [
@@ -4968,31 +5069,40 @@
           "pool": "ascension:deep_space_observatory",
           "weight": 1,
           "size": [
+            41,
             27,
-            16,
-            27
+            41
           ],
-          "blocks_non_air": 1048,
+          "blocks_non_air": 2156,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_space_observatory.nbt"
         }
       ],
       "recoverable_equipment": [
         "ad_astra:desh_plating",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:solar_panel",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
-        "ae2:crafting_unit",
-        "ae2:drive",
+        "ad_astra:steel_pillar",
         "ae2:quartz_glass",
         "computercraft:computer_advanced",
         "computercraft:monitor_advanced",
-        "cosmowarp:crystal_driver",
-        "rocketnautics:hologram_block",
-        "rocketnautics:magnetic_stabilizer",
-        "rocketnautics:sputnik"
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_aluminum",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },
@@ -5002,11 +5112,11 @@
       "title": "Abrigo de Emergência Lunar",
       "phase": 17,
       "size": [
-        23,
-        12,
-        19
+        33,
+        17,
+        27
       ],
-      "blocks_non_air": 1313,
+      "blocks_non_air": 2557,
       "biomes": [
         "ad_astra:lunar_wastelands",
         "rocketnautics:lunar_highlands",
@@ -5018,7 +5128,8 @@
       "separation": 11,
       "loot_table": "ascension:chests/p17_lunar_bunker_common",
       "additional_loot_tables": [
-        "ascension:chests/p17_lunar_bunker_vault"
+        "ascension:chests/p17_lunar_bunker_vault",
+        "ascension:barrels/space_t1"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/lunar_emergency_bunker.nbt",
       "templates": [
@@ -5027,31 +5138,42 @@
           "pool": "ascension:lunar_emergency_bunker",
           "weight": 1,
           "size": [
-            23,
-            12,
-            19
+            33,
+            17,
+            27
           ],
-          "blocks_non_air": 1313,
+          "blocks_non_air": 2557,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_emergency_bunker.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:energizer",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
+        "ad_astra:moon_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:polished_moon_stone",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
+        "ad_astra:steel_pillar",
+        "ad_astra:steel_plating_stairs",
         "ad_astra_giselle_addon:fuel_loader",
-        "ad_astranautics:steel_engine",
-        "ae2:quartz_glass",
         "computercraft:computer_normal",
-        "rocketnautics:booster_thruster",
-        "rocketnautics:lunar_regolith_brick",
-        "rocketnautics:sputnik",
-        "rocketnautics:titanium_casing"
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     }

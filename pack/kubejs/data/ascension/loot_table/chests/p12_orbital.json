@@ -117,7 +117,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "ad_astra:ostrum_ingot",
+          "name": "ad_astra:steel_ingot",
           "weight": 12,
           "functions": [
             {
@@ -188,18 +188,45 @@
         },
         {
           "type": "minecraft:item",
-          "name": "adastraplanets:aurorium_nugget",
-          "weight": 12
+          "name": "ad_astra:ice_shard",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
-          "name": "adastraplanets:albedon_nugget",
-          "weight": 12
+          "name": "ad_astra:steel_nugget",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 3,
+                "max": 6
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
-          "name": "adastraplanets:abyssium_nugget",
-          "weight": 12
+          "name": "ad_astra:desh_nugget",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",

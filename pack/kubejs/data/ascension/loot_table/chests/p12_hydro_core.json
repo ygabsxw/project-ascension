@@ -23,7 +23,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:wirecoil_electrum",
+          "name": "immersiveengineering:wire_copper",
           "weight": 8,
           "functions": [
             {
@@ -43,8 +43,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -57,15 +57,15 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_steel",
+          "name": "create:andesite_alloy",
           "weight": 12,
           "functions": [
             {
@@ -93,7 +93,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:precision_mechanism",
+          "name": "create:cogwheel",
           "weight": 6,
           "functions": [
             {
@@ -140,7 +140,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ascension:ancient_telemetry_chip",
+          "name": "minecraft:compass",
           "weight": 30
         },
         {
@@ -168,8 +168,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -182,15 +182,15 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 6
+                "min": 1,
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_iron",
+          "name": "create:andesite_alloy",
           "weight": 14,
           "functions": [
             {
@@ -204,7 +204,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "enderio:conduit_binder",
+          "name": "minecraft:clay_ball",
           "weight": 14,
           "functions": [
             {
@@ -218,7 +218,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:brass_ingot",
+          "name": "create:zinc_ingot",
           "weight": 12,
           "functions": [
             {
@@ -240,7 +240,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mekanism:alloy_infused",
+          "name": "create:andesite_alloy",
           "weight": 16,
           "functions": [
             {
@@ -254,7 +254,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_universal_cable",
+          "name": "minecraft:copper_ingot",
           "weight": 14,
           "functions": [
             {
@@ -268,7 +268,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_mechanical_pipe",
+          "name": "create:fluid_pipe",
           "weight": 14,
           "functions": [
             {
@@ -302,15 +302,15 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:coil_lv",
+          "name": "immersiveengineering:wire_copper",
           "weight": 12,
           "functions": [
             {
@@ -324,7 +324,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "pneumaticcraft:ingot_iron_compressed",
+          "name": "create:zinc_ingot",
           "weight": 14,
           "functions": [
             {
@@ -338,7 +338,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "pneumaticcraft:pressure_tube",
+          "name": "create:copper_sheet",
           "weight": 14,
           "functions": [
             {
@@ -352,7 +352,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "oritech:biosteel_ingot",
+          "name": "minecraft:iron_ingot",
           "weight": 12,
           "functions": [
             {
@@ -366,7 +366,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "industrialforegoing:plastic",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 14,
           "functions": [
             {
@@ -415,27 +415,27 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:advanced_control_circuit",
+          "name": "minecraft:redstone",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "pneumaticcraft:printed_circuit_board",
+          "name": "immersiveengineering:wire_copper",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "enderio:double_layer_capacitor",
+          "name": "minecraft:copper_ingot",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "modern_industrialization:analog_circuit",
+          "name": "create:andesite_alloy",
           "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "oritech:motor",
+          "name": "create:cogwheel",
           "weight": 12
         },
         {

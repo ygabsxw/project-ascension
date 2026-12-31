@@ -18,12 +18,7 @@
     "regions_unexplored:rocky_meadow"
   ],
   "equipment": [
-    "computercraft:computer_normal",
-    "createaddition:alternator",
-    "immersiveengineering:capacitor_lv",
-    "immersiveengineering:capacitor_mv",
-    "immersiveengineering:coil_hv",
-    "powah:solar_panel_starter"
+    "computercraft:computer_normal"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -39,15 +34,13 @@
     "mcwdoors:metal_windowed_door",
     "regions_unexplored:hyssop",
     "regions_unexplored:clover",
-    "immersiveengineering:connector_hv_relay"
+    "factory_blocks:cables",
+    "factory_blocks:gears",
+    "factory_blocks:metalbox",
+    "immersiveengineering:slab_sheetmetal_colored_blue"
   ],
   "recoverable": [
-    "computercraft:computer_normal",
-    "createaddition:alternator",
-    "immersiveengineering:capacitor_lv",
-    "immersiveengineering:capacitor_mv",
-    "immersiveengineering:coil_hv",
-    "powah:solar_panel_starter"
+    "computercraft:computer_normal"
   ],
   "recovery": "Painéis, alternadores, transformador e capacitores saem com picareta ou martelo. Torres e pás são de concreto.",
   "manual": [

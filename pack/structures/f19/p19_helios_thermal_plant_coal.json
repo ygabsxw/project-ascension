@@ -25,7 +25,6 @@
     "create:metal_girder",
     "regions_unexplored:gray_painted_slab",
     "create:track",
-    "create:railway_casing",
     "regions_unexplored:brown_painted_slab",
     "create:andesite_ladder"
   ],

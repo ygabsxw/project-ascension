@@ -19,8 +19,7 @@
   ],
   "equipment": [
     "create:cuckoo_clock",
-    "create:hand_crank",
-    "create:track_station"
+    "create:hand_crank"
   ],
   "decoration": [
     "create:track",
@@ -30,8 +29,7 @@
   ],
   "recoverable": [
     "create:cuckoo_clock",
-    "create:hand_crank",
-    "create:track_station"
+    "create:hand_crank"
   ],
   "recovery": "Trilhos e equipamentos saem com picareta ou Wrench. O resto é madeira e brita comuns.",
   "manual": [

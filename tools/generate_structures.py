@@ -3707,6 +3707,8 @@ def generate_phase17_space(manifest):
             acertar(loc, canvas)
             path = DATA / "structure" / f"{loc}.nbt"
             write_gzip_nbt(path, canvas.to_nbt())
+            from f19 import spacing as _spacing
+            _spacing.centralizar(path)
             templates.append({
                 "location": f"ascension:{loc}",
                 "pool": f"ascension:{sid}",

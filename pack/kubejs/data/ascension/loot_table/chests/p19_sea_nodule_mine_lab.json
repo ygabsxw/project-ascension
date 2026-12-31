@@ -31,12 +31,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "create:electron_tube",
+          "name": "minecraft:redstone",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "create:precision_mechanism"
+          "name": "create:cogwheel"
         },
         {
           "type": "minecraft:item",

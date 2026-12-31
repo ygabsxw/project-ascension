@@ -46,7 +46,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_iron",
+          "name": "create:cogwheel",
           "weight": 2
         },
         {

@@ -11,7 +11,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:railway_casing",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 2
         },
         {

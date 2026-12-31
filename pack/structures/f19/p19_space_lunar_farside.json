@@ -11,7 +11,6 @@
     "ad_astra:lunar_wastelands"
   ],
   "equipment": [
-    "ad_astra:energizer",
     "ad_astra:oxygen_distributor",
     "ad_astra:oxygen_loader",
     "computercraft:monitor_advanced",
@@ -37,7 +36,6 @@
     "rocketnautics:lunar_fragmented_rock"
   ],
   "recoverable": [
-    "ad_astra:energizer",
     "ad_astra:oxygen_distributor",
     "ad_astra:oxygen_loader",
     "computercraft:monitor_advanced",

@@ -18,9 +18,7 @@
   ],
   "equipment": [
     "create_submarine:barometer",
-    "create_submarine:iron_pressurizer",
-    "mekanism:basic_fluid_tank",
-    "pneumaticcraft:air_compressor"
+    "create_submarine:iron_pressurizer"
   ],
   "decoration": [
     "factory_blocks:grate",
@@ -33,9 +31,7 @@
   ],
   "recoverable": [
     "create_submarine:barometer",
-    "create_submarine:iron_pressurizer",
-    "mekanism:basic_fluid_tank",
-    "pneumaticcraft:air_compressor"
+    "create_submarine:iron_pressurizer"
   ],
   "recovery": "Leve compressor, pressurizador e tanques.",
   "manual": [

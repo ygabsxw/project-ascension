@@ -18,16 +18,12 @@
     "regions_unexplored:mountains"
   ],
   "equipment": [
-    "ae2:drive",
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "immersiveengineering:capacitor_lv",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_freezer",
     "refurbished_furniture:light_fridge",
-    "refurbished_furniture:light_stove",
-    "tfmg:generator",
-    "tfmg:regular_engine"
+    "refurbished_furniture:light_stove"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -38,24 +34,22 @@
     "create:industrial_iron_block",
     "factory_blocks:cables",
     "factory_blocks:megacell",
-    "tfmg:steel_fluid_tank",
     "mcwdoors:metal_windowed_door",
     "mcwfurnitures:birch_modern_desk",
     "factory_blocks:bcircuit",
-    "tfmg:steel_pipe",
-    "factory_blocks:circuit"
+    "factory_blocks:circuit",
+    "factory_blocks:exhaust",
+    "factory_blocks:gears",
+    "factory_blocks:metalbox",
+    "tfmg:industrial_pipe"
   ],
   "recoverable": [
-    "ae2:drive",
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "immersiveengineering:capacitor_lv",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_freezer",
     "refurbished_furniture:light_fridge",
-    "refurbished_furniture:light_stove",
-    "tfmg:generator",
-    "tfmg:regular_engine"
+    "refurbished_furniture:light_stove"
   ],
   "recovery": "Computadores, monitores, modem e gerador saem com picareta. O refletor devolve chapa metálica comum.",
   "manual": [

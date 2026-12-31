@@ -15,9 +15,6 @@
   ],
   "equipment": [
     "create_submarine:iron_pressurizer",
-    "create_submarine:sonar",
-    "mekanism:basic_fluid_tank",
-    "pneumaticcraft:air_compressor",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_fridge",
     "refurbished_furniture:light_stove"
@@ -39,9 +36,6 @@
   ],
   "recoverable": [
     "create_submarine:iron_pressurizer",
-    "create_submarine:sonar",
-    "mekanism:basic_fluid_tank",
-    "pneumaticcraft:air_compressor",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_fridge",
     "refurbished_furniture:light_stove"
