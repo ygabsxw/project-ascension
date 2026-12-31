@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Fases 0–13 · base 0.8.0, expansão 0.9.0 e integração de veículos.",
+  "scope": "Fases 0–13 · base 0.8.0, expansão 0.9.0, atualização 0.9.1 e integração de veículos.",
   "mods": [
     {
       "name": "FerriteCore",

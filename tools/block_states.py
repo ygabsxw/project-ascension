@@ -25,7 +25,7 @@ ITEM_CACHE = ROOT / "dist/p16/item_registry.json"
 VANILLA_CANDIDATES = (ROOT / "dist/vanilla/1.21.1.jar",
                       Path.home() / "Documents/curseforge/minecraft/Install/versions/1.21.1/1.21.1.jar")
 VANILLA = next((p for p in VANILLA_CANDIDATES if p.is_file()), VANILLA_CANDIDATES[0])
-MOD_DIR_CANDIDATES = (ROOT / "dist/p17/final/client/mods", ROOT / "dist/0.9.0-core/client/mods", ROOT / "dist/p15/client/mods")
+MOD_DIR_CANDIDATES = (ROOT / "dist/p17/final/client/mods", ROOT / "dist/0.9.1-core/client/mods", ROOT / "dist/p15/client/mods")
 EXTRA_MOD_DIRS = (ROOT / "dist/p17/space-test/mods-cache",)
 NAME = re.compile(r"^assets/([a-z0-9_.-]+)/blockstates/([a-z0-9_./-]+)\.json$")
 ITEM_NAME = re.compile(r"^assets/([a-z0-9_.-]+)/models/item/([a-z0-9_./-]+)\.json$")

@@ -145,6 +145,7 @@ def check_profiles():
             props = dict(line.split("=", 1) for line in server.read("server.properties").decode().splitlines())
             assert props["online-mode"] == props["white-list"] == props["enforce-whitelist"] == "true"
             assert props["server-ip"] == "127.0.0.1" and props["pvp"] == "false"
+            assert props["motd"].endswith(lock["version"].removesuffix("-core")), "Versão antiga no nome do servidor"
     assert servers["core"] == servers["visual"]
     for profile, expected in SERVER_MODS.items():
         rows = "".join(f"{m['filename']} {m['hashes']['sha512']}\n" for m in servers[profile])

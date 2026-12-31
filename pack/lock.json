@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Project Ascension",
-  "version": "0.9.0-core",
-  "summary": "Project Ascension 0.9.0 — estruturas, exploração e oficina de veículos.",
+  "version": "0.9.1-core",
+  "summary": "Project Ascension 0.9.1 — estruturas, exploração e oficina de veículos.",
   "platform": {
     "minecraft": "1.21.1",
     "loader": "neoforge",

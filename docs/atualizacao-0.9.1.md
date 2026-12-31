@@ -1,6 +1,6 @@
 # Atualização 0.9.1
 
-Branch `integracao/atualizacao-0.9.1`, a partir da versão que o servidor usa hoje (`c135a3a`). **Nada desta atualização foi testado em jogo.** Os pacotes gerados ainda saem com `0.9.0` no nome.
+Branch `integracao/atualizacao-0.9.1`, a partir da versão que o servidor usa hoje (`c135a3a`). **Nada desta atualização foi testado em jogo.** Os pacotes gerados saem com `0.9.1` no nome: não misture com os de `0.9.0`.
 
 Ordem: **servidor primeiro, com backup; jogadores depois.**
 
@@ -54,12 +54,12 @@ Arquivos que saem:
 
 ## 1. Servidor
 
-Precisa de Java 21 e Python 3.11 ou mais novo, como antes. Gere o pacote no repositório com `python3 tools/pack.py --profile core build`; sai `dist/project-ascension-0.9.0-core-server.zip`, com o SHA-256 em `dist/SHA256-core.txt`.
+Precisa de Java 21 e Python 3.11 ou mais novo, como antes. Gere o pacote no repositório com `python3 tools/pack.py --profile core build`; sai `dist/project-ascension-0.9.1-core-server.zip`, com o SHA-256 em `dist/SHA256-core.txt`.
 
 1. Pare o servidor com `stop` e espere o processo terminar.
 2. Faça o backup: `python3 tools/backup.py save . ../antes-0.9.1.zip`. Ele não inclui os mods: **copie também a pasta `mods/`**. Em painel de hospedagem, baixe mundo, `mods/`, `config/` e `kubejs/`.
 3. Apague de `mods/` os três arquivos listados acima. Apague `config/ssrd-common.toml`.
-4. Copie do ZIP novo, por cima: `config/`, `kubejs/`, `tools/` e `server-lock.json`. **Não troque** `server.properties`, `eula.txt` nem os argumentos de Java.
+4. Copie do ZIP novo, por cima: `config/`, `kubejs/`, `tools/` e `server-lock.json`. **Não troque** `server.properties`, `eula.txt` nem os argumentos de Java. Se quiser que a lista de servidores mostre a versão nova, mude só a linha `motd` para `Project Ascension 0.9.1`.
 5. Confira com `python3 tools/install_server.py --verify`. Ele recusa JAR sobrando e arquivo diferente do lock.
 6. Ligue o servidor e procure erros em `logs/latest.log` antes de liberar os jogadores.
 

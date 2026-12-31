@@ -1,4 +1,4 @@
-# Lista completa de mods — Project Ascension 0.9.0 (Fase 17)
+# Lista completa de mods — Project Ascension 0.9.1
 
 - **Plataforma:** Minecraft `1.21.1` · NeoForge `21.1.269` · Java `21`
 - **Total de JARs externos no lock:** **373**

@@ -4,6 +4,7 @@
 
 Junta mobília e usina no relevo, máquinas, loot e barris, desempenho e shaders, e o JourneyMap. **Sem teste em jogo.** Passos e volta atrás em [docs/atualizacao-0.9.1.md](docs/atualizacao-0.9.1.md). Os itens abaixo, de 0.9.0, descrevem cada parte.
 
+- **Versão `0.9.1`:** lock, pacotes (`project-ascension-0.9.1-*`), pastas `dist/0.9.1-*` e nome do servidor. Quem preparou a instância pelo código precisa preparar de novo.
 - **Servidor:** saem SSRD, Xaero's Minimap e Xaero's World Map (`339 → 336` mods). Atualize o servidor antes dos jogadores.
 - **SSRD removido** de todos os perfis: fazia a água piscar.
 - **Shader inicial:** Complementary Reimagined `r5.10.1`, desligado. A pasta de ajustes do Mac fica no MakeUp.

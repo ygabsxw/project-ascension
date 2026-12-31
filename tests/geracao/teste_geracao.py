@@ -116,7 +116,7 @@ def checar_rede():
     falhas = []
     for host, url in alvos.items():
         try:
-            pedido = Request(url, headers={"User-Agent": "Project-Ascension/0.9.0 (local pack)", "Range": "bytes=0-0"})
+            pedido = Request(url, headers={"User-Agent": "Project-Ascension/0.9.1 (local pack)", "Range": "bytes=0-0"})
             with urlopen(pedido, timeout=30) as resposta:
                 resposta.read(1)
             print("  ok   ", host)

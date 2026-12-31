@@ -3299,7 +3299,7 @@ def generate_phase12(manifest):
     import block_states
 
     states = block_states.load()
-    manifest["version"] = "0.9.0"
+    manifest["version"] = "0.9.1"
     p12_loot_copy = {k: v for k, v in P12_LOOT_TABLES.items()}
     p12_loot_stats = enhance_loot_tables(p12_loot_copy)
     print(f"Phase 16 loot enriched (p12): {p12_loot_stats}")
