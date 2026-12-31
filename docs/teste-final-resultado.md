@@ -38,15 +38,13 @@ Nos 3 chunks diferentes, um `minecraft:chest` em cada virou `lootr:lootr_chest` 
 
 ## 3. Parada após 512 chunks novos: fechou nas 3
 
-Só os 336 mods. `forceload` de 2 × 256 chunks no Overworld, em área nunca gerada, `forceload remove all` e `stop` em seguida.
+Só os 336 mods. `forceload` de 2 × 256 chunks no Overworld, em área nunca gerada, `forceload remove all` e `stop` em seguida. Nenhuma precisou ser morta nem de `jstack`.
 
 | Rodada | x = z (blocos) | Geração | `stop` até o processo sair | `Saving worlds` até salvo |
 |---|---|---|---|---|
 | 1 | 16000 | 120,1 s | **10,0 s** | 7,8 s |
 | 2 | 32000 | 107,9 s | **7,0 s** | 6,0 s |
 | 3 | 48000 | 95,1 s | **7,6 s** | 5,7 s |
-
-Nenhuma precisou ser morta nem de `jstack`.
 
 ## 4. `tests/geracao/Medicao.java`: compila
 
@@ -57,6 +55,5 @@ Nenhuma precisou ser morta nem de `jstack`.
 - Cliente, entrada de jogador, abrir baús como jogador, inventário, pontos de mapa e máquinas em funcionamento.
 - Parada depois de gerar ou carregar Lua e órbita nesta revisão: o problema conhecido de salvamento após a Lua **não foi retestado**. Também não com jogadores conectados.
 - Teste de geração (usina, aviário, subúrbio), construções novas, acesso, loot de barris e as construções do espaço.
-- Memória, TPS e outras seeds.
+- Memória, TPS, outras seeds e voltar para a versão anterior.
 - Mundo antigo grande: só 269 chunks em 6 regiões (Overworld e Lua).
-- Voltar para a versão anterior.
