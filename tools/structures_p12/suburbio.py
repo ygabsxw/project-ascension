@@ -22,7 +22,9 @@ def rua(tipo):
     n = 121 if avenida else 55 if tipo in ("longa", "alameda") else 39
     largura = 11 if avenida else 9
     m = largura // 2
-    c = StructureCanvas(n, 6, largura) if avenida else StructureCanvas(largura, 6, n)
+    # Ampliar só a caixa vertical da missão. Sem preencher com ar: o molde
+    # conserva exatamente o mesmo piso, luminárias e encaixes da rua.
+    c = StructureCanvas(n, 24, largura) if avenida else StructureCanvas(largura, 24, n)
     rng = Random(120102 + n)
     for i in range(n):
         ponta = min(i, n - i - 1) if avenida else n - i - 1
@@ -200,8 +202,8 @@ def configurar(spec):
               "vagas": ["vagas"], "lago": ["lago"], "posto": ["posto"], "parque": ["res_playground"],
               "baldio": ["lot_vacant"], "verde": ["praca"]}
     spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=60,
-                # Compensa também a ampliação da zona de vilas (5 → 8 chunks).
-                spacing=62, separation=26, village_exclusion=8, start_projection="terrain_matching", ignore_waterlogging=True,
+                # Grade efetiva 48/20 em spacing.py. Fora do quadrado, exigir ainda raio > 8.
+                spacing=62, separation=26, village_exclusion=7, start_projection="terrain_matching", ignore_waterlogging=True,
                 elements=[(ID + "_avenida_" + v, w, partial(rua, v)) for v, w in zip("abc", (3, 2, 2))])
     spec["additional_loot_tables"].append("ascension:chests/" + FRACO)
     spec["extra_pools"] = {}

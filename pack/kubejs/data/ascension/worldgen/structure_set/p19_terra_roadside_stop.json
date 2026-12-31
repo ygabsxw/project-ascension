@@ -7,7 +7,7 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 30,
+    "spacing": 29,
     "separation": 15,
     "salt": 1799129924,
     "exclusion_zone": {

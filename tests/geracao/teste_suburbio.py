@@ -1,4 +1,4 @@
-"""Simulação das peças publicadas. Não simula biomas, fluidos ou árvores de outros mods."""
+"""Simulação dos NBT, com cortes e vegetação sintética. Requer Node para executar o JS real."""
 import itertools
 import json
 import math
@@ -179,3 +179,7 @@ if __name__ == "__main__":
     assert {SID + "_avenida_" + v for v in "abc"} <= modelos
     assert len(modelos) == 20, modelos
     custo(modelos)
+    from cortes_suburbio import arvore, encosta, cortes
+    arvore(j, SID, percurso, falhas, AIR)
+    encosta(j, SID, AIR)
+    cortes(montar, VIAS, percurso, falhas, AIR)

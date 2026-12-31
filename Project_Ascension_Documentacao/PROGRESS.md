@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — reteste do bairro residencial
+
+A grade 48/20 recupera 27 dos 30 pivôs após a exclusão de vilas no cálculo. Meta de 24 no servidor. Escadas de serviço no primeiro carregamento de trechos de rua, caixas mais altas para a missão e medidor de `01c3322` com veredito separado. Passaram 24 montagens, cortes em divisas, obstrução por folhas, encosta, 654 registros e exclusões. O cenário de terceiros em prado homogêneo ficou em 91,37%, abaixo de 95%. Falta testar o evento KubeJS, as duas seeds e a vizinhança real. Comandos e evidências em `docs/cidades-validacao.md`, seção Reteste do subúrbio.
+
 ## 31/12/2026 — proteger o acesso do sobrado e recusar paredões nas sete cidades
 
 Relatório final do piloto em `claude/teste-suburbio` (`01c3322`). Em `dev3/cidades`, geração após vegetação do chunk, segunda subida do sobrado, folga vertical em seis pátios e sondas nas duas calçadas para confirmar encosta extrema. Dez folhas simuladas na escada reproduziram sete portas e um baú inacessíveis, depois zero. A única folha com coordenada publicada fica na varanda e sozinha não explica o bloqueio. Passaram 24 montagens do subúrbio, 54 das outras cidades, 654 registros e as exclusões. Ver `docs/cidades-validacao.md`. Falta repetir na nuvem, inclusive verificar os 15 pivôs restantes. O piloto gerou 16 contra 30 antigos. Grades e proteções preservadas para comparação, frequência ainda reprovada. Nenhum ajuste no medidor.

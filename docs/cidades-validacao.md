@@ -19,7 +19,39 @@ Cada cidade nova monta 11 peças. Uma avenida escolhe a variante do centro e ser
 
 Para reproduzir as 12 imagens, use o mesmo comando com `--previas` e Pillow, com saída em `project-ascension-temporario/imagens` no PC de trabalho. Para o piloto use `python tests/geracao/teste_suburbio.py`.
 
-## Retorno da nuvem sobre o piloto
+## Reteste do subúrbio
+
+**Para reteste, sem aprovação em jogo.** A base de comparação é `6d82e8d`. O relatório final `01c3322` reprovou o piloto `c7868e3`. Foram importados do relatório os três arquivos alterados de `tests/geracao`, sem alterar os limites da usina. O veredito específico do bairro é separado porque a saída automática de `--par` aprovou até o piloto com falhas.
+
+### Frequência e vizinhança
+
+`python tests/geracao/sorteio_bairro.py` reproduz os 30 pivôs antigos e os 16 do piloto com o sorteio linear e o quadrado de exclusão do Minecraft. A compensação pelo ganho de prioridade na estimativa anterior não se confirmou. Voltamos ao mesmo salt 120102 e à grade efetiva 48/20. Sobre os 30 pivôs, a exclusão quadrada de oito deixa apenas 15 + 8. Com sete e uma segunda verificação de distância radial maior que oito, ficam 17 + 10. Os quatro recuperados têm deslocamentos absolutos em chunks (6,8), (2,8), (5,8) e (8,1). A margem até a meta de 24 é de três bairros. Se a recusa de paredões custar um em 16, a expectativa cai de 27 para 25,31. A hipótese vem de um caso conhecido, sem amostra independente.
+
+O cálculo não refaz o bioma, as cessões ou as alturas dos novos locais. O filtro anterior recusaria pelo menos o par de cotas publicado em (3776, 1088). Como os pivôs mudaram, não se pode usar a ausência desse bairro na próxima rodada para provar o filtro. O teste sintético lê os filtros publicados e cobre os dois sentidos, as quatro rotações e picos isolados.
+
+`python tests/geracao/frequencia_cidades.py` usa os 27/30 do subúrbio e mantém a estimativa geométrica para as outras estruturas. A recomposição automática de espaçamentos altera dez grades vizinhas, inclusive três cidades, sem editar seus prédios. Estimativa conjunta de 97,57% e mínimo de 95,31% entre as outras 116, em `medieval_hamlet`. **O teste de estresse de terceiros falha** com 91,37% em `ae2:meteorite` em prado homogêneo. O cenário supõe todas as cidades compatíveis no mesmo bioma e não mede o mundo. Mantido o limite de 95%, com os raios de covis, cemitério e demais estruturas. O teste com `--so` não basta para aprovar a vizinhança. Comparar também o catálogo completo nas duas revisões antes de integrar as sete.
+
+### Ruas e missão
+
+`pack/kubejs/server_scripts/08_ascension_ruas.js` usa o evento de primeira carga de chunk do NeoForge. Só considera ruas projetadas do subúrbio, nas caixas do jigsaw. Consulta inícios com STRUCTURE_STARTS sem criar chunks e lê a borda pelas partes disponíveis para iluminação. Em desníveis de 2 a 18, instala escadas verticais em ar com apoio contínuo, no lado baixo, sem escrever no vizinho. Não há varredura por tick. Uma face sem apoio, obstruída ou sem o vizinho disponível pode continuar sem escada. Conferir a ativação do evento e o custo no jogo. Um erro dentro do evento é capturado e vai ao log uma vez, sem derrubar o chunk: no reteste, procurar `ascension_ruas` no log e tratar qualquer ocorrência como reprovação das escadas. As seis caixas de rua aumentaram de 6 para 24 em altura. Em cada NBT descompactado só o byte da altura mudou. Isso amplia a margem da missão em subida, sem novas células no molde. A missão na entrada de todos os lotes continua obrigatória.
+
+`python tests/geracao/teste_suburbio.py` precisa de Node para executar o script real com chunks simulados. Passaram 24 montagens, o bloqueio com dez folhas (8 falhas sem subida auxiliar, zero com ela), 20 combinações das sondas e a encosta no estacionamento (38 colunas até +15 passaram a zero). Nas divisas simuladas de +2, −3, +5 e +17 blocos, respectivamente 5, 6, 5 e 6 conexões antes isoladas ficaram acessíveis em cada percurso. Em plano nenhuma escada foi adicionada. Os cortes simulam paredes sólidas e não replicam os mapas de altura da nuvem.
+
+### Comando da nuvem
+
+Com a EULA já aceita pelo responsável, rodar em mundos novos, uma seed por vez, a partir da raiz do commit de reteste. O último comando exige o conjunto completo dos pivôs medidos e sorteio estável, além dos critérios do bairro.
+
+```bash
+base="$HOME/suburbio-$(git rev-parse --short HEAD)"
+for seed in 19001918 20261230; do
+  python3 tests/geracao/teste_geracao.py --eula --seed "$seed" --quadrado 400 --so ascension:residential_suburb --por-relevo-prioridade 32 --minutos 90 --dir "$base-$seed" || exit 1
+done
+python3 tests/geracao/teste_geracao.py --par "$base-19001918" "$base-20261230"
+python3 tests/geracao/resumo_suburbio.py "$base-19001918" "$base-20261230"
+python3 tests/geracao/validar_suburbio.py "$base-19001918" "$base-20261230"
+```
+
+## Retorno da nuvem sobre o piloto (histórico de d65ebae)
 
 O relatório final de `claude/teste-suburbio` em `01c3322`, seções 1 a 5, substitui o parcial. **O piloto reprovou** nas seeds 19001918 e 20261230. Foram 16 bairros contra 30 antigos. Dois perderam acesso e dois ultrapassaram 20 colunas soterradas. A simulação local de frequência abaixo não previu essa queda. A correção mantém as grades e exclusões de `3eb1f10` para retestar os mesmos pivôs. Não resolve a diferença de frequência.
 
@@ -72,7 +104,7 @@ O cálculo abaixo não considera o filtro de encosta e superestimou a geração 
 | Esportes | 91 → 89 | 100,95% |
 | Mangue | 47 → 47 | 101,71% |
 
-As sete somam 99,34% da taxa original no modelo. As outras 116 ficaram entre 95,98% e 102,90%. A maior perda foi em `p19_genesis_safari_lodge`. A simulação separada de terceiros estima o efeito direto das sete por bioma homogêneo usando os raios de proteção conhecidos, sem as galerias de minas com alturas especiais. A menor razão foi 95,17%. Ela inclui combinações teóricas de bioma e mod, sem a distribuição real, e não garante o limite em qualquer seed. O gerador ajustou a grade de 17 vizinhas para evitar perdas acumuladas. Não houve alteração no prédio do laboratório nem na cidade moderna.
+Antes do retorno à grade 48/20, as sete somavam 99,34% da taxa original no modelo. As outras 116 ficaram entre 95,98% e 102,90%. A maior perda foi em `p19_genesis_safari_lodge`. A simulação separada de terceiros estima o efeito direto das sete por bioma homogêneo usando os raios de proteção conhecidos, sem as galerias de minas com alturas especiais. A menor razão foi 95,17%. Ela inclui combinações teóricas de bioma e mod, sem a distribuição real, e não garante o limite em qualquer seed. O gerador ajustou a grade de 17 vizinhas para evitar perdas acumuladas. Não houve alteração no prédio do laboratório nem na cidade moderna.
 
 ## Validação em mundo novo
 

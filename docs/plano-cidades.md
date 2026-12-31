@@ -2,6 +2,10 @@
 
 Só o subúrbio entrou no piloto, descrito no fim deste documento. A tabela original projeta as sete cidades juntas. Prévia do traçado original em `project-ascension-temporario/imagens/cidade_hospital_prototipo.png` (`python tools/previa_cidade.py`, peças reais montadas à mão em chão plano).
 
+## Correção do piloto em 31/12/2026
+
+A previsão original de 100,5% foi refutada pelo servidor em `01c3322`. A grade 58/24 entregou 16 dos 30 bairros de referência. O reteste volta a 48/20, com zona quadrada de sete chunks e distância radial acima de oito. No cálculo sobre as duas seeds, 27 dos 30 pivôs antigos passam pela proteção das vilas. A meta é pelo menos 24 no servidor. Os valores a seguir descrevem o plano e o piloto anteriores. Resultados, riscos e comandos atuais em [cidades-validacao.md](cidades-validacao.md#reteste-do-subúrbio).
+
 ## Ideia
 
 Cada construção urbana continua sendo a mesma construção, com o mesmo ID, e vira o **centro de uma cidade menor**: ruas e lotes da Cidade Moderna crescem em volta dela. A metrópole fica como está.
