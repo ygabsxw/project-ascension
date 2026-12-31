@@ -438,7 +438,7 @@
 		{
 			dependencies: ["1835ADA23F78E90B"]
 			description: [
-				"Ao morrer, seus itens ficam em um corpo no local. O histórico de mortes do Corpse guarda a posição, e o mapa do Xaero marca o ponto."
+				"Ao morrer, seus itens ficam em um corpo no local. O histórico de mortes do Corpse guarda a posição, e o JourneyMap marca o ponto no mapa."
 				"Antes de correr de volta, pegue comida, armadura simples e um bloco de fuga. Descubra o que causou a morte: o perigo continua lá."
 				"Deixe um conjunto reserva perto da cama. Para lava, vazio e espaço, a melhor recuperação é não levar o que você não pode perder."
 			]
@@ -457,7 +457,7 @@
 			tasks: [
 				{
 					id: "1989CF327793E427"
-					title: "Localizei o menu de teclas do Xaero e do Corpse."
+					title: "Localizei o menu de teclas do JourneyMap e do Corpse."
 					type: "checkmark"
 				}
 			]

@@ -151,15 +151,15 @@ def build_group_01_intro() -> list[dict]:
             ),
             quest(
                 "intro_corpse_security", 6, -1.5,
-                "Corpse, Mapa Xaero & Segurança de Base",
+                "Corpse, JourneyMap & Segurança de Base",
                 "Recupere seu inventário com segurança e proteja cofres",
                 [
                     "Conhecer a recuperação de itens após morte e opções de segurança.",
-                    "Corpse: ao morrer, seus itens ficam seguros no seu corpo sem desaparecer rapidamente. O mod também registra o histórico de mortes no menu do Corpse e marca o ponto no Xaero's Minimap/World Map (tecla 'M').",
+                    "Corpse: ao morrer, seus itens ficam seguros no seu corpo sem desaparecer rapidamente. O mod também registra o histórico de mortes no menu do Corpse e o JourneyMap marca o local da morte no mapa. Veja ou troque a tecla do mapa em Opções > Controles > JourneyMap.",
                     "SecurityCraft: caso queira portas com senha, câmeras ou blocos reforçados na sua base ou parque, pesquise '@securitycraft' no JEI. O mod é liberado para construção sem travar eras.",
                     "Próximo passo: abra o capítulo 'Glossário Técnico & Performance' ou siga direto para 'Mapa Geral das Dez Eras'!"
                 ],
-                [make_checkmark_task("intro_corpse_security", "Entendi o Corpse, Xaero's Map e SecurityCraft")],
+                [make_checkmark_task("intro_corpse_security", "Entendi o Corpse, o JourneyMap e o SecurityCraft")],
                 deps=["intro_ftb_chunks"],
                 rewards=[make_xp_reward("intro_corpse_security", 50)],
                 icon="securitycraft:keypad_chest", shape="rsquare",
