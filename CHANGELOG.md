@@ -2,7 +2,7 @@
 
 ## 0.9.0 · 31/12/2026 · Hotfix de conexão
 
-- Acrescenta o Packet Fixer `3.3.1` (Modrinth, MIT) nos dois lados de `core`, `visual` e `fallback`, com `config/packetfixer.properties`. O motivo foi a queda ao entrar no servidor com `CorruptedFrameException: length wider than 21-bit`. **Com o mod, o Cauê entrou no servidor hospedado em 31/12, às 01:18**; sem ele, tinha caído nas duas tentativas. Sessão longa, voz entre jogadores e a entrada dos outros amigos ainda não foram testadas. O servidor e todos os jogadores precisam atualizar juntos.
+- Acrescenta o Packet Fixer `3.3.1` (Modrinth, MIT) nos dois lados de `core`, `visual` e `fallback`, com `config/packetfixer.properties`. O motivo foi a queda ao entrar no servidor com `CorruptedFrameException: length wider than 21-bit`. **O erro de 21 bits não voltou, mas a entrada ainda não foi confirmada:** em 31/12 o jogador apareceu online e caiu em "carregando terreno" nas duas tentativas. O ajuste é no servidor e está em [SERVIDOR.md](SERVIDOR.md#queda-em-carregando-terreno). O servidor e todos os jogadores precisam atualizar juntos.
 - Contagens (cliente/servidor/índice): `core` `370/339/372`, `visual` `373/339/375`, `fallback` `369/338/371`; lock `374 → 375`. Nenhum outro mod mudou de versão. O laboratório `cosmonautics` continua em `21/19/21`, sem o Packet Fixer.
 
 ## 0.9.0 · 30/12/2026 · Acesso e desempenho

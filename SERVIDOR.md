@@ -8,7 +8,7 @@ O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor 
 
 1. Confira o SHA-256 do ZIP pelo arquivo SHA256 do perfil. Extraia em uma pasta nova e curta, como `C:\Ascension`. Abra um terminal nela. Confira `java -version` e `python3 --version`. No Windows, substitua `python3` por `py -3`.
 2. Execute `python3 tools/install_server.py` com internet. O instalador baixa e confere os mods, depois instala o NeoForge. Em caso de falha, repita. Se a origem negar um arquivo, procure o projeto e o ID exatos em `server-lock.json`, obtenha o arquivo pelo canal oficial e coloque-o em `mods/` com o nome indicado. O instalador NeoForge fica em `downloads/`. Confira com `python3 tools/install_server.py --verify`. Essa verificação offline cobre os mods e o instalador. Um arquivo divergente deve ser separado e investigado antes de tentar novamente.
-3. Em `user_jvm_args.txt`, comece com `-Xms2G` e `-Xmx7G`, uma opção por linha. Em máquina com 16 GB, use solo ou hospede em outro computador se também for jogar. Execute `sh run.sh nogui` no macOS/Linux ou `.\run.bat nogui` no Windows. Leia a [EULA](https://aka.ms/MinecraftEULA). Apenas se aceitar, ajuste o arquivo gerado `eula.txt` para `eula=true` e repita o comando.
+3. Em `user_jvm_args.txt`, comece com `-Xms2G` e `-Xmx7G`, uma opção por linha. Acrescente também a linha `-Dneoforge.readTimeout=180` (veja [Queda em "carregando terreno"](#queda-em-carregando-terreno)). Em máquina com 16 GB, use solo ou hospede em outro computador se também for jogar. Execute `sh run.sh nogui` no macOS/Linux ou `.\run.bat nogui` no Windows. Leia a [EULA](https://aka.ms/MinecraftEULA). Apenas se aceitar, ajuste o arquivo gerado `eula.txt` para `eula=true` e repita o comando.
 4. Aguarde `Done`. No console, use `whitelist add NomeDoJogador` para cada participante. Conecte em Multijogador com `127.0.0.1:25565` na mesma máquina. Use `list` para conferir a sessão e `stop` para salvar e encerrar.
 
 ## Cooperativo
@@ -21,7 +21,20 @@ Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no
 
 O servidor e **todos os jogadores** precisam do `packetfixer-3.3.1-1.20.5-1.21.X-merged.jar` em `mods/` e do mesmo `config/packetfixer.properties`. Os dois arquivos fazem parte dos pacotes `core`, `visual` e `fallback` a partir de 31/12/2026. Quem instalou antes precisa acrescentá-los e reiniciar o jogo ou o servidor.
 
-O mod aumenta o limite de tamanho dos pacotes de rede. Sem ele, um jogador pode cair ao entrar, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O mod reescreve o arquivo de configuração ao abrir e acrescenta comentários; os valores não mudam. Com o mod, a entrada no servidor hospedado **funcionou em 31/12/2026**; sem ele, o mesmo jogador tinha caído nas duas tentativas. Sessão longa, voz entre jogadores e a entrada dos outros amigos ainda não foram testadas (veja o [PROGRESS](Project_Ascension_Documentacao/PROGRESS.md)).
+O mod aumenta o limite de tamanho dos pacotes de rede. Sem ele, um jogador pode cair ao entrar, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O mod reescreve o arquivo de configuração ao abrir e acrescenta comentários; os valores não mudam. Com o mod, esse erro não voltou em 31/12/2026, mas o jogador caiu logo depois, ao carregar o terreno. A entrada completa **ainda não foi confirmada** (veja o [PROGRESS](Project_Ascension_Documentacao/PROGRESS.md)).
+
+### Queda em "carregando terreno"
+
+Sinal: o jogador aparece online, fica em "carregando terreno" e recebe "Desconectado" cerca de 30 segundos depois.
+
+Causa provável: ao entrar, o JEI prende o jogo por quase um minuto. O NeoForge derruba quem passa 30 segundos sem mandar nada. No jogo normal, o servidor pergunta a cada 15 segundos se o jogador continua ali, e a resposta sai mesmo com a tela presa. Com `timeout=120`, o Packet Fixer 3.3.1 passa essa pergunta para cada 120 segundos e não muda o limite de 30.
+
+Faça **uma** das opções, só no servidor, e reinicie:
+
+1. **Recomendada:** acrescente `-Dneoforge.readTimeout=180` aos argumentos do Java, em `user_jvm_args.txt` ou no campo de argumentos da JVM do painel. O valor precisa ser maior que o `timeout` do Packet Fixer. Mantenha `timeout=120`.
+2. **Se o painel não aceitar argumentos:** em `config/packetfixer.properties` do servidor, troque `timeout=120` por `timeout=20`. O valor precisa ficar abaixo de 30. Ele também reduz o prazo do login para 20 segundos.
+
+Não aumente o `timeout` sozinho: a pergunta demora mais e a queda continua. Os jogadores não precisam mudar nada. O ajuste ainda não foi testado no servidor.
 
 ### Voz por proximidade e ferramentas FTB Admin (Fase 10)
 
