@@ -40,6 +40,9 @@ MANIFEST_PATH = ROOT / "pack" / "structures" / "manifest.json"
 DEFAULT_RULES = ROOT / "tools" / "structure_progression_rules.json"
 
 SAFE_BE_BLOCKS = {"minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest", "minecraft:jigsaw"}
+# "Barris" que são tanques de fluido, sem inventário. Todo outro bloco terminado em barrel precisa nascer com loot:
+# os de outros mods (Alex's Caves) não recebem tabela e abriam vazios.
+FLUID_BARRELS = {"immersiveengineering:wooden_barrel", "immersiveengineering:metal_barrel", "createdieselgenerators:oil_barrel"}
 
 # Mapeia cada missão de item de recuperacao_tecnologica às estruturas reais onde a peça deve existir.
 SALVAGE_QUEST_SOURCES: dict[str, list[str]] = {
@@ -130,7 +133,7 @@ def _parse_nbt_worker(args: tuple[str, list[str]]):
         if bname in ("minecraft:air", "minecraft:structure_void", "minecraft:cave_air"):
             continue
         counts[bname] += 1
-        if bname == "minecraft:barrel":
+        if bname.endswith("barrel") and bname not in FLUID_BARRELS:
             barrel_total += 1
             has_lt = bool(bnbt and bnbt.get("LootTable"))
             has_items = bool(bnbt and bnbt.get("Items"))

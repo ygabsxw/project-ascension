@@ -1,5 +1,19 @@
 # Estado do desenvolvimento
 
+## Para a 0.9.2
+
+- `irons_spellbooks:pyromancer_tower` cede lugar ao `industrial_bunker` (regra própria; até uns 10% menos torres, custo aceito).
+
+## 31/12/2026 — Trava em "Saving worlds" e medidor da usina
+
+Os 8 `placed_feature` do Regions Unexplored 0.6.3 sem o filtro `lithostitched:in_structure` entraram em `pack/kubejs/data/regions_unexplored/` (arquivos do Dev Mine; conferidos contra o JAR, só esse passo saiu). Tirar quando o mod corrigir (Lithostitched, issue 115). O medidor da usina passa a reprovar pelo dano visível (`blocos_visiveis_perdidos`, limite 100). `Medicao.java` não foi compilado aqui (sem JDK).
+
+## 31/12/2026 — Barris do Alex's Caves com loot
+
+`alexscaves:metal_barrel` e `rusty_barrel` têm inventário e não recebem tabela pelo nosso passo de loot: 60 abriam vazios (usina 22, `deep_mining_shaft` 22, `hydroelectric_dam` 16). O gerador usa `minecraft:barrel`, e o `apply_structure_progression.py` preenche (12 cheios por peça, o resto sucata). `audit_structure_progression.py` conta todo bloco terminado em `barrel`, menos os três tanques de fluido (`FLUID_BARRELS`). Não testado em jogo.
+
+A `irons_spellbooks:pyromancer_tower` sobre o bunker em (-2536, -840) não mudou: a missão "Torres habitadas" pede para achar a torre, e o bunker (alcance 39) fica fora de `CEDEM_AS_GRANDES` (alcance 64 ou mais). O Líder aceitou a regra para a 0.9.2.
+
 ## 31/12/2026 — Cômodos sem broto e cubo da bilheteria
 
 No Overworld o broto vem de `patch_sprouts_*` (9 biomas do BOP, na altura da superfície original), e não de `sprouts_undergrowth`, que só existe no bioma `undergrowth` do Nether. O filtro é o mesmo, então `cave_air` vale para os dois. `tools/apply_interior_air.py` grava como `cave_air` o ar com teto e paredes nas construções desses biomas (127 peças de 172); cômodo com piso de terra, pátio e área aberta ficam. O `apply_structure_progression.py` chama o passo no final. Corredor que continua na peça vizinha pode ficar de fora. Não testado em jogo.

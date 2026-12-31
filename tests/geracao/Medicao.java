@@ -533,7 +533,7 @@ public final class Medicao {
         }
         linha.addProperty("baus", baus);
         linha.addProperty("portas", portas);
-        conferirBlocos(nivel, inicio, linha);
+        conferirBlocos(nivel, inicio, linha, s.id.equals(USINA));
         linha.add("pecas", nomes);
         linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
                 .unwrapKey().map(k -> k.location().toString()).orElse("?"));
@@ -673,9 +673,12 @@ public final class Medicao {
 
     // Outra estrutura por cima pode apagar blocos sem tocar em baú nem porta
     // (nexus_tower na turbina: 2.040 blocos). Conta o que o molde escreveu e o mundo não tem.
-    private void conferirBlocos(ServerLevel nivel, StructureStart inicio, JsonObject linha) {
+    // O total inclui minério e terra que entram depois; quem reprova a usina é o dano visível.
+    private void conferirBlocos(ServerLevel nivel, StructureStart inicio, JsonObject linha, boolean usina) {
         // Peças vizinhas dividem posições; vale o bloco de qualquer uma delas.
         Map<BlockPos, Set<String>> esperados = new HashMap<>();
+        Set<BlockPos> acimaDoPiso = new HashSet<>(); // só de peças rígidas: ruas e trilhas ficam fora
+        int chao = usina ? JsonParser.parseString(config).getAsJsonObject().get("chaoPiloto").getAsInt() : 0;
         for (var p : inicio.getPieces()) {
             if (!(p instanceof PoolElementStructurePiece peca)) continue;
             var id = java.util.regex.Pattern.compile("ascension:[a-z0-9_./-]+").matcher(nomeDaPeca(p));
@@ -685,6 +688,8 @@ public final class Medicao {
             CompoundTag nbt = molde.get().save(new CompoundTag());
             var paleta = nbt.getList("palette", Tag.TAG_COMPOUND);
             var blocos = nbt.getList("blocks", Tag.TAG_COMPOUND);
+            boolean rigida = usina && peca.getElement().getProjection()
+                    == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID;
             for (int i = 0; i < blocos.size(); i++) {
                 var b = blocos.getCompound(i);
                 String nome = paleta.getCompound(b.getInt("state")).getString("Name");
@@ -694,22 +699,38 @@ public final class Medicao {
                 BlockPos pos = peca.getPosition().offset(
                         new BlockPos(xyz.getInt(0), xyz.getInt(1), xyz.getInt(2)).rotate(peca.getRotation()));
                 esperados.computeIfAbsent(pos, k -> new HashSet<>()).add(nome);
+                if (rigida && xyz.getInt(1) > chao) acimaDoPiso.add(pos);
             }
         }
-        int perdidos = 0;
+        int perdidos = 0, visiveis = 0;
         Map<String, Integer> tipos = new TreeMap<>();
         for (var e : esperados.entrySet()) {
             String achado = BuiltInRegistries.BLOCK.getKey(nivel.getBlockState(e.getKey()).getBlock()).toString();
             if (e.getValue().contains(achado) || conversaoDoJogo(e.getValue(), achado)) continue;
             perdidos++;
+            if (acimaDoPiso.contains(e.getKey()) && danoVisivel(nivel, e.getKey())) visiveis++;
             tipos.merge(String.join("|", new TreeSet<>(e.getValue())) + " -> " + achado, 1, Integer::sum);
         }
         linha.addProperty("blocos_molde", esperados.size());
         linha.addProperty("blocos_perdidos", perdidos);
+        if (usina) linha.addProperty("blocos_visiveis_perdidos", visiveis);
         JsonObject maiores = new JsonObject();
         tipos.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(8)
                 .forEach(t -> maiores.addProperty(t.getKey(), t.getValue()));
         linha.add("blocos_perdidos_tipos", maiores);
+    }
+
+    // Exposto ao ar e que não é água nem terreno (veios, terra e pedras de mods entram depois das estruturas).
+    private static boolean danoVisivel(ServerLevel nivel, BlockPos p) {
+        BlockState b = nivel.getBlockState(p);
+        if (b.is(Blocks.WATER) || natural(b) || b.is(BlockTags.BASE_STONE_OVERWORLD) || b.is(Blocks.CLAY)
+                || b.is(net.neoforged.neoforge.common.Tags.Blocks.STONES)
+                || b.is(net.neoforged.neoforge.common.Tags.Blocks.ORES)
+                || b.is(net.neoforged.neoforge.common.Tags.Blocks.GRAVELS)) return false;
+        if (b.isAir()) return true;
+        for (Direction d : Direction.values())
+            if (nivel.getBlockState(p.relative(d)).isAir()) return true;
+        return false;
     }
 
     private static boolean conversaoDoJogo(Set<String> molde, String achado) {

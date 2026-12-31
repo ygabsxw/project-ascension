@@ -1921,6 +1921,7 @@
         "ascension:chests/p12_nuclear_hazmat",
         "ascension:chests/p12_nuclear_workshop",
         "ascension:chests/p12_nuclear_admin",
+        "ascension:barrels/scraps",
         "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a.nbt",
@@ -2732,7 +2733,8 @@
       "loot_table": "ascension:chests/p12_hydro_dam",
       "additional_loot_tables": [
         "ascension:chests/p12_hydro_core",
-        "ascension:chests/p12_hydro_control"
+        "ascension:chests/p12_hydro_control",
+        "ascension:barrels/urban"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/hydroelectric_dam_a.nbt",
       "templates": [

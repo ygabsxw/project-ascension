@@ -53,6 +53,10 @@ Arquivos que saem:
 - `xaerominimap-neoforge-1.21.1-26.6.0.jar`
 - `xaeroworldmap-neoforge-1.21.1-1.47.0.jar`
 
+## Antes de parar ou reiniciar
+
+**Antes de parar ou reiniciar o servidor:** todos saem, espere 2 minutos, rode `save-all flush` no console e só então `stop`. Jogando sozinho no PC, saia da Lua e espere 2 minutos no mundo normal antes de fechar. É uma limitação conhecida: depois de passar pela Lua, o salvamento ainda pode travar, e a causa está aberta. O servidor dedicado sem jogadores fechou 5 de 5 vezes, em até 5,2 s.
+
 ## 1. Servidor
 
 Precisa de Java 21 e Python 3.11 ou mais novo, como antes. Gere o pacote no repositório com `python3 tools/pack.py --profile core build`; sai `dist/project-ascension-0.9.1-core-server.zip`, com o SHA-256 em `dist/SHA256-core.txt`.
@@ -117,7 +121,7 @@ Na terceira rodada do teste de geração (`docs/teste-geracao-resultado-3.md`, b
 
 - `ars_additions:nexus_tower`, `unusual_prehistory:plains_fossil` e `unusual_prehistory:cliff_fossil` passam a ceder lugar às **11 construções com alcance de 64 blocos ou mais**, a usina entre elas. As nossas não mudam. Junto da usina, a torre não nasce a até 6 chunks do ponto sorteado; os fósseis, a até 5.
 - Estimativa pela grade de sorteio, sem considerar biomas: a torre fica com pelo menos 63% da frequência e o fóssil com 67%. O de planície é alvo de missão.
-- O teste de geração passa a contar os blocos do molde perdidos dentro das peças. Acima de 50 numa usina, reprova. O limite ainda não foi calibrado com uma rodada limpa, e o `Medicao.java` alterado não foi compilado.
+- O teste de geração reprova a usina acima de 100 blocos visíveis perdidos (peças rígidas, acima do piso, expostos ao ar, sem terreno natural nem água). O total perdido fica só como referência, porque minério e terra passam de 7 mil em toda usina (rodada 4). O `Medicao.java` alterado não foi compilado.
 
 Casos a repetir, todos com o comando acima: seed `20261230`, usina A em (5656, 3112) e em (−1992, 4440); e a soma de pelo menos 10 usinas nas seeds `19001918` e `20261230`.
 
