@@ -29,6 +29,7 @@ Ordem: **servidor primeiro, com backup; jogadores depois.**
 - A usina nuclear passa a acompanhar o relevo, e a Nexus Tower e os fósseis de planície e de penhasco deixam de nascer em cima dela e das outras construções grandes.
 - O bunker industrial e o laboratório de campo ganham mobília.
 - Seis construções do espaço foram redesenhadas.
+- Em órbita e na Lua, as nossas construções ficam mais raras e afastadas entre si: ao menos 18,5 chunks (296 blocos) de um ponto sorteado ao outro. Esse afastamento não vale para as do Ad Astra ([detalhes](#órbita-e-lua)).
 - Máquinas acima da era de cada lugar viraram blocos decorativos.
 - Os barris das construções passam a ter loot, e o loot dos baús segue a era do lugar.
 - Missões de atlas, exploração e recuperação tecnológica foram ajustadas.
@@ -98,6 +99,17 @@ Fora desse comando, falta conferir:
 - barris e baús abrindo em área nova;
 - as seis construções do espaço: `/locate`, nascimento e acesso aos baús (o comando acima mede só o Overworld);
 - as missões ajustadas.
+
+## Órbita e Lua
+
+Vem de `d212de4`, sem a parte que mexia nos conjuntos do Ad Astra: com ela, o jogo travava em "Saving worlds" (testes K2 a K4 do Dev Mine). Sem ela, o mundo fechou em 8,18 s, numa rodada só (K4, R2). Os dados desta parte são iguais aos daquela rodada, mas o conjunto integrado **não foi testado em jogo**: repetir o fechamento do mundo com a Lua carregada.
+
+Fica sem garantia a distância de 296 blocos entre as nossas construções da Lua e as do Ad Astra, e entre as três do Ad Astra:
+
+- `ad_astra:moon_dungeon` continua cedendo às nossas cinco da Lua, como antes: não nasce a até 6 a 8 chunks (96 a 128 blocos) do ponto sorteado de uma delas.
+- `ad_astra:lunarian_village` e `ad_astra:lunar_tower` não têm regra nenhuma: podem nascer em cima das nossas.
+
+Não recolocar essa parte sem repetir os testes K2 a K4.
 
 ## Colisão da usina com outros mods
 

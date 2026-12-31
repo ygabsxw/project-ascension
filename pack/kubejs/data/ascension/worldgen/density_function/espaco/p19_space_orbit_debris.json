@@ -3,9 +3,9 @@
   "input": {
     "type": "lithostitched:cellular",
     "grid_dimensions": {
-      "horizontal": 83
+      "horizontal": 144
     },
-    "jitter": 0.487952,
+    "jitter": 0.496528,
     "return_type": "distance_1",
     "salt": 1357508405
   },

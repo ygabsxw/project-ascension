@@ -3517,7 +3517,7 @@ def main():
         ("ocean_platform", "mar", "Plataforma de Petróleo Abandonada", build_oil_rig, OCEAN_DEEP_BIOMES, "WORLD_SURFACE_WG", -5, "none", 44, 18, 160202, "structure_ocean_platform"),
         ("genesis_digsite_lab", "genesis", "Complexo Paleontológico Abandonado", build_paleo_complex, ["minecraft:desert", "minecraft:savanna", "minecraft:plains", "regions_unexplored:prairie"], "WORLD_SURFACE_WG", -7, "beard_thin", 38, 16, 160301, "structure_genesis_lab"),
         ("genesis_research_paddock", "genesis", "Parque de Dinossauros Abandonado", build_genesis_park, OPEN_LAND_BIOMES, "WORLD_SURFACE_WG", -4, "beard_thin", 46, 20, 160302, "structure_genesis_paddock"),
-        ("lunar_crashed_probe", "espaco", "Nave Lunar Acidentada", build_lunar_wreck, ["ad_astra:lunar_wastelands"], "WORLD_SURFACE_WG", -8, "beard_thin", 26, 10, 160401, "structure_lunar_probe"),
+        ("lunar_crashed_probe", "espaco", "Nave Lunar Acidentada", build_lunar_wreck, ["ad_astra:lunar_wastelands"], "WORLD_SURFACE_WG", -8, "beard_thin", 96, 46, 160401, "structure_lunar_probe"),
         ("mars_colony_outpost", "espaco", "Base Marciana Abandonada", build_mars_base, ["ad_astra:martian_wastelands", "ad_astra:martian_canyon_creek", "ad_astra:martian_polar_caps"], "WORLD_SURFACE_WG", -4, "beard_thin", 30, 12, 160402, "structure_mars_outpost"),
     ]
 
