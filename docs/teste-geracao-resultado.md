@@ -2,9 +2,9 @@ Reprovado
 
 # Resultado do teste de geração (parcial)
 
-**Parcial: a rodada complementar, para medir a usina A em terreno plano e inclinado, ainda está rodando.**
+**Parcial: a rodada complementar ainda está rodando.**
 
-A reprovação vem de uma falha de integridade em `genesis_aviary_dome`. A usina A não teve nenhum caso em terreno plano ou inclinado na rodada principal, então sobre o piloto o resultado é inconclusivo.
+Há duas reprovações: a integridade de uma `genesis_aviary_dome` e a usina A em terreno inclinado (baú sem acesso nos 3 casos, colunas soterradas nos 3, degrau no contorno em 1). A análise de onde está cada defeito da usina vem quando a rodada terminar.
 
 ## Como rodou
 
@@ -14,7 +14,15 @@ A reprovação vem de uma falha de integridade em `genesis_aviary_dome`. A usina
 
 ## Usina A em plano e inclinado (julgada)
 
-Nenhum caso medido.
+Rodada complementar (`--quadrado 1600 --minutos 90 --limite-servidor 180 --so <usina e as 50 não medidas>`). Nenhum caso em plano entre os sorteios classificados.
+
+| x, z | Desnível | Baús a pé | Soterradas (limite 20) | Fora alterado (limite 5%) | Contorno >2 (limite 5%) |
+|---|---|---|---|---|---|
+| 2840, -9528 | 9 | 9/10 | 242 | 0,0% | 2,6% |
+| -8664, -11096 | 10 | 9/10 | 249 | 0,0% | 3,8% |
+| -15768, -1000 | 8 | 9/20 | 94 | 0,1% | 8,9% |
+
+Atenção ao ler "soterradas": as peças publicadas já têm blocos que a métrica conta, sem terreno nenhum.
 
 ## Usina A em acidentado e água (referência, só a integridade vale)
 
@@ -83,7 +91,7 @@ Nenhum erro veio da medição e nenhum caso terminou com erro.
 
 ## O que não rodou
 
-- Usina A em plano e inclinado (os 3 sorteios dela no quadrado caíram em acidentado e água).
+- Usina A em plano (nenhum caso nas duas rodadas).
 - 186 casos, incluindo 50 construções sorteadas e nunca medidas (lista no relatório local).
 - Sem nenhum sorteio no quadrado: p19_desert_oasis, p19_directorate_site_zero, p19_helios_collider, p19_industry_oil_rail_terminal, p19_industry_recycling_yard, p19_link_genesis, p19_link_science, p19_small_radio_hut, p19_small_trail_shelter, p19_terra_deep_dish.
 - Nether e outras dimensões, cliente, aparência.
