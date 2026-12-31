@@ -1,0 +1,402 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ascensioncore_industria"
+	group: "113CF6BCDD285672"
+	icon: { id: "ascensioncore:exotic_refinery" }
+	id: "632FC11861EF9AE4"
+	order_index: 201
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["4390E860B37CD493"]
+			description: [
+				"Processe obsidiana com Create ou misture pó de obsidiana e placa de aço com aquecimento. Essa chapa entra nas carcaças de precisão. A rota alternativa usa placa de aço e obsidiana diretamente."
+			]
+			icon: { id: "create:sturdy_sheet" }
+			id: "69CC71BCFD12F02E"
+			optional: true
+			rewards: [{
+				id: "66979F86015711C5"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "62EBFC5674651CF5"
+				item: { count: 1, id: "create:sturdy_sheet" }
+				type: "item"
+			}]
+			title: "Chapa reforçada"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6BB38D085014FFE7"]
+			description: [
+				"Misture três lingotes de titânio e um fragmento de netherita com superaquecimento para obter quatro unidades. Reserve uma para produzir Aço Lunar ao voltar da Lua."
+			]
+			icon: { id: "rocketnautics:titanium_alloy" }
+			id: "641B5C242D0E07E8"
+			optional: true
+			rewards: [{
+				id: "6EDF74AC2BD1C1BD"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6F64F8BBD8364B12"
+				item: { count: 1, id: "rocketnautics:titanium_alloy" }
+				type: "item"
+			}]
+			title: "Liga aeroespacial"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A2A16BC00C024AE"]
+			description: [
+				"Refinaria de materiais exóticos • Lingote de Ascêndio + minecraft:netherite_scrap. Forneça 128 FE/t por 5 s para obter 2 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com aquecimento. Use o lote em ferramentas e rotor."
+			]
+			icon: { id: "ascensioncore:ascendium_alloy" }
+			id: "6C8B13CFE8F86DB3"
+			optional: true
+			rewards: [{
+				id: "63B2EFF83B03FAC5"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6855FF6E6EFC4F8F"
+				item: { count: 1, id: "ascensioncore:ascendium_alloy" }
+				type: "item"
+			}]
+			title: "Liga de Ascêndio"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["619A7677E4D532E6", "6C8B13CFE8F86DB3"]
+			description: [
+				"Refinaria de materiais exóticos • Lingote de Abíssio + Liga de Ascêndio. Forneça 192 FE/t por 6 s para obter 2 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com aquecimento. Use o lote em salvamento e domínio industrial."
+			]
+			icon: { id: "ascensioncore:abyssal_alloy" }
+			id: "63878E41C8685632"
+			optional: true
+			rewards: [{
+				id: "6A03760189A73F1C"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6AA97F7718BAB13C"
+				item: { count: 1, id: "ascensioncore:abyssal_alloy" }
+				type: "item"
+			}]
+			title: "Liga Abissal"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["60943BE4AF0A17E7"]
+			description: [
+				"Refinaria de materiais exóticos • Lingote de Lunário + rocketnautics:titanium_alloy. Forneça 256 FE/t por 7 s para obter 2 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com aquecimento. Use o lote em traje e sensor lunar."
+			]
+			icon: { id: "ascensioncore:lunasteel" }
+			id: "625D81DBFCE658B6"
+			optional: true
+			rewards: [{
+				id: "67A9F7BBEC184227"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6EAF0265CFAAD756"
+				item: { count: 1, id: "ascensioncore:lunasteel" }
+				type: "item"
+			}]
+			title: "Aço Lunar"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["661AC3E6B5F4606C", "625D81DBFCE658B6"]
+			description: [
+				"Refinaria de materiais exóticos • Lingote de Solarita + Aço Lunar. Forneça 320 FE/t por 8 s para obter 2 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com superaquecimento. Use o lote em células e cristais Nitro."
+			]
+			icon: { id: "ascensioncore:solar_alloy" }
+			id: "6E432AEC527CF163"
+			optional: true
+			rewards: [{
+				id: "6487B23B7DCA5299"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "61BD8B1F0A1F8508"
+				item: { count: 1, id: "ascensioncore:solar_alloy" }
+				type: "item"
+			}]
+			title: "Liga Solar"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6C6C6552C4C5B62E"]
+			description: [
+				"Refinaria de materiais exóticos • Cristal de Crionita + minecraft:copper_ingot. Forneça 320 FE/t por 8 s para obter 2 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com superaquecimento. Use o lote em refrigeração e computação."
+			]
+			icon: { id: "ascensioncore:cryogenic_alloy" }
+			id: "6AD6B760D05F72B5"
+			optional: true
+			rewards: [{
+				id: "6B1BFC1BC1B741ED"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6890D416940F0D35"
+				item: { count: 1, id: "ascensioncore:cryogenic_alloy" }
+				type: "item"
+			}]
+			title: "Liga Criogênica"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6E432AEC527CF163", "6AD6B760D05F72B5", "625D81DBFCE658B6"]
+			description: [
+				"Refinaria de materiais exóticos • Liga Solar + Liga Criogênica + Aço Lunar. Forneça 320 FE/t por 8 s para obter 3 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com superaquecimento. Use o lote em broca e MekaSuit."
+			]
+			icon: { id: "ascensioncore:interplanetary_alloy" }
+			id: "6342DF0019FCA887"
+			optional: true
+			rewards: [{
+				id: "667EB03568622670"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6FBF2216300EBFC4"
+				item: { count: 1, id: "ascensioncore:interplanetary_alloy" }
+				type: "item"
+			}]
+			title: "Liga Interplanetária"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6B53FBC18D382061", "6C8B13CFE8F86DB3"]
+			description: [
+				"Refinaria de materiais exóticos • Lingote de Vóidio + Liga de Ascêndio. Forneça 384 FE/t por 9 s para obter 2 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com superaquecimento. Use o lote em ressonador e alquimia."
+			]
+			icon: { id: "ascensioncore:void_alloy" }
+			id: "6DC2359468EC4967"
+			optional: true
+			rewards: [{
+				id: "6B06ACC7D0C7849E"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "69A9E63BBB785F4B"
+				item: { count: 1, id: "ascensioncore:void_alloy" }
+				type: "item"
+			}]
+			title: "Liga do Vazio"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6EA5E4D6005A5F73", "6342DF0019FCA887"]
+			description: [
+				"Refinaria de materiais exóticos • Lingote de Astrálio + Liga Interplanetária. Forneça 384 FE/t por 9 s para obter 2 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com superaquecimento. Use o lote em multiferramenta e Meka-Tool."
+			]
+			icon: { id: "ascensioncore:astral_alloy" }
+			id: "679AD9862434F9D6"
+			optional: true
+			rewards: [{
+				id: "67030EB3406EBF7D"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "65D117F23C45341C"
+				item: { count: 1, id: "ascensioncore:astral_alloy" }
+				type: "item"
+			}]
+			title: "Liga Astral"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6B53FBC18D382061", "6EA5E4D6005A5F73", "6AD6B760D05F72B5"]
+			description: [
+				"Refinaria de materiais exóticos • Lingote de Vóidio + Lingote de Astrálio + Liga Criogênica. Forneça 384 FE/t por 9 s para obter 3 unidades."
+				"A mesma mistura no Mechanical Mixer rende o mesmo lote com superaquecimento. Use o lote em computação e armazenamento."
+			]
+			icon: { id: "ascensioncore:quantum_alloy" }
+			id: "64B3A3EBA21394C0"
+			optional: true
+			rewards: [{
+				id: "65780C54DCF8E2FA"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "64C1066B8E5B1464"
+				item: { count: 1, id: "ascensioncore:quantum_alloy" }
+				type: "item"
+			}]
+			title: "Liga Quântica"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["63878E41C8685632", "679AD9862434F9D6", "64B3A3EBA21394C0", "600DCBF50AEDFDA8", "64D12149E0A9DF7B"]
+			description: [
+				"Fabricador da Ascensão • Liga Abissal + Liga Astral + Liga Quântica + Ressonador. Forneça 448 FE/t por 10 s para obter 4 unidades."
+				"Use também a amostra da Ascensão. Ela permanece no Fabricador. Use o lote em síntese da Estrela."
+			]
+			icon: { id: "ascensioncore:ascension_alloy" }
+			id: "61925DB4E6A890E2"
+			optional: true
+			rewards: [{
+				id: "6EFB43BA62A28B32"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6DE63C74E2F1ECEF"
+				item: { count: 1, id: "ascensioncore:ascension_alloy" }
+				type: "item"
+			}]
+			title: "Liga da Ascensão"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6C8B13CFE8F86DB3"]
+			description: [
+				"Na refinaria, combine Liga de Ascêndio e minecraft:piston."
+				"Faça uma unidade para o Fabricador e guarde o padrão de produção para os domínios."
+			]
+			icon: { id: "ascensioncore:precision_rotor" }
+			id: "65C4C405AA259958"
+			optional: true
+			rewards: [{
+				id: "65BDA077D6DF344B"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6B5C05E322C4FF3E"
+				item: { count: 1, id: "ascensioncore:precision_rotor" }
+				type: "item"
+			}]
+			title: "Rotor de precisão"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6E432AEC527CF163"]
+			description: [
+				"Na refinaria, combine Liga Solar e Liga Criogênica."
+				"Faça uma unidade para o Fabricador e guarde o padrão de produção para os domínios."
+			]
+			icon: { id: "ascensioncore:thermal_cell" }
+			id: "6838AB790C05AD9F"
+			optional: true
+			rewards: [{
+				id: "6B94315AEE87B65F"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6B64AB1BDD7253A9"
+				item: { count: 1, id: "ascensioncore:thermal_cell" }
+				type: "item"
+			}]
+			title: "Célula térmica"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["625D81DBFCE658B6"]
+			description: [
+				"Na refinaria, combine Aço Lunar e minecraft:spyglass."
+				"Faça uma unidade para o Fabricador e guarde o padrão de produção para os domínios."
+			]
+			icon: { id: "ascensioncore:orbital_sensor" }
+			id: "648321AF51650425"
+			optional: true
+			rewards: [{
+				id: "66BF49F2A1F3EEDD"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "654AF095C40E211D"
+				item: { count: 1, id: "ascensioncore:orbital_sensor" }
+				type: "item"
+			}]
+			title: "Sensor orbital"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6DC2359468EC4967"]
+			description: [
+				"Na refinaria, combine Liga do Vazio e Liga Astral e minecraft:nether_star."
+				"Pode trocar a estrela do Nether por um Controlador Industrial com mais energia. Guarde o ressonador para a liga final."
+			]
+			icon: { id: "ascensioncore:resonator" }
+			id: "64D12149E0A9DF7B"
+			optional: true
+			rewards: [{
+				id: "636D1CF3BAFF0192"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6246BE1DFA361741"
+				item: { count: 1, id: "ascensioncore:resonator" }
+				type: "item"
+			}]
+			title: "Ressonador"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["65C4C405AA259958", "6838AB790C05AD9F", "648321AF51650425", "364FDEF075F1EFAD"]
+			description: [
+				"Disponha oito carcaças ressonantes em um quadrado 3×3 com o centro vazio. Coloque o Fabricador um bloco acima do centro. Use as mesmas faces e comandos da refinaria."
+				"Entregue FE por cabo e deixe a saída livre. Prepare uma linha por amostra para o cultivo. O último ciclo pede 2.048 FE/t."
+			]
+			icon: { id: "ascensioncore:ascension_fabricator" }
+			id: "6D58CE2154060833"
+			optional: true
+			rewards: [{
+				id: "6DD0722B7A3FF15B"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "62EF517994ACBAD5"
+				item: { count: 1, id: "ascensioncore:ascension_fabricator" }
+				type: "item"
+			}]
+			title: "O anel de síntese"
+			x: 6.0d
+			y: 10.0d
+		}
+	]
+	title: "Metalurgia e produção"
+}

@@ -1,0 +1,343 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ascensioncore_oficina"
+	group: "113CF6BCDD285672"
+	icon: { id: "ascensioncore:astral_sword" }
+	id: "6C8FA11279DC352C"
+	order_index: 203
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["6C8B13CFE8F86DB3"]
+			description: [
+				"Repare na bigorna com a liga de origem. A família também inclui espada, pá, machado, enxada e armadura."
+			]
+			icon: { id: "ascensioncore:ascendium_pickaxe" }
+			id: "6C88B6B475BA6041"
+			optional: true
+			rewards: [{
+				id: "62B0B7AF684DBF55"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "62019ED9FEA6C20D"
+				item: { count: 1, id: "ascensioncore:ascendium_pickaxe" }
+				type: "item"
+			}]
+			title: "A primeira ferramenta"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C8B13CFE8F86DB3"]
+			description: [
+				"Alterne com agachar e usar. Verifique a permissão de coleta na área e se o acessório está equipado."
+			]
+			icon: { id: "ascensioncore:magnetizer" }
+			id: "6400067A2EA776B5"
+			optional: true
+			rewards: [{
+				id: "63B1858A7F583C48"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "61828D078A95E2C2"
+				item: { count: 1, id: "ascensioncore:magnetizer" }
+				type: "item"
+			}]
+			title: "Coleta de proximidade"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63878E41C8685632"]
+			description: [
+				"A picareta acelera a extração submersa. Combine com o conjunto abissal e planeje o retorno à superfície."
+			]
+			icon: { id: "ascensioncore:abyssal_salvage_pick" }
+			id: "60AFC2E92A872862"
+			optional: true
+			rewards: [{
+				id: "605F0F061A2DC6FB"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6F55F7007E86BAE7"
+				item: { count: 1, id: "ascensioncore:abyssal_salvage_pick" }
+				type: "item"
+			}]
+			title: "Trabalho de mergulho"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63878E41C8685632"]
+			description: [
+				"Equipe pelo Curios. A saúde extra tem limite e núcleos repetidos não multiplicam o efeito."
+			]
+			icon: { id: "ascensioncore:vital_core" }
+			id: "6BD86218D717E70A"
+			optional: true
+			rewards: [{
+				id: "6BB001C694297C05"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6D55F4676B425757"
+				item: { count: 1, id: "ascensioncore:vital_core" }
+				type: "item"
+			}]
+			title: "Reserva de saúde"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["625D81DBFCE658B6"]
+			description: [
+				"Prepare o conjunto lunar após o retorno. Confira o oxigênio do tanque antes de sair e guarde o traje original até testar em segurança."
+			]
+			icon: { id: "ascensioncore:lunar_chestplate" }
+			id: "63890CF0090B1D7E"
+			optional: true
+			rewards: [{
+				id: "63FC4DC80EA4446F"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "65A94A58335B3661"
+				item: { count: 1, id: "ascensioncore:lunar_chestplate" }
+				type: "item"
+			}]
+			title: "Uma segunda viagem"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["625D81DBFCE658B6"]
+			description: [
+				"Equipe o amuleto para as expedições. Mantenha a reserva de oxigênio e os equipamentos contra o ambiente."
+			]
+			icon: { id: "ascensioncore:orbital_amulet" }
+			id: "600113D8DF4328B2"
+			optional: true
+			rewards: [{
+				id: "60808B07ED3A770B"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6105B8CA67859854"
+				item: { count: 1, id: "ascensioncore:orbital_amulet" }
+				type: "item"
+			}]
+			title: "Mobilidade orbital"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6AD6B760D05F72B5"]
+			description: [
+				"Use após obter as duas ligas térmicas. O acessório auxilia contra o frio, mas não garante sobrevivência planetária."
+			]
+			icon: { id: "ascensioncore:thermal_stabilizer" }
+			id: "6EF0704A4DCA1719"
+			optional: true
+			rewards: [{
+				id: "60FCD23C51C2D545"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "631CBA75F579664F"
+				item: { count: 1, id: "ascensioncore:thermal_stabilizer" }
+				type: "item"
+			}]
+			title: "Frio e calor"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6838AB790C05AD9F"]
+			description: [
+				"Carregue o anel em uma fonte de FE. Equipe e segure uma ferramenta compatível para transferir a carga."
+			]
+			icon: { id: "ascensioncore:energy_ring" }
+			id: "6ED085B0D65F9F81"
+			optional: true
+			rewards: [{
+				id: "68CF5FFAAA76545B"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6C38DF6AB30EC80C"
+				item: { count: 1, id: "ascensioncore:energy_ring" }
+				type: "item"
+			}]
+			title: "Energia de reserva"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6342DF0019FCA887"]
+			description: [
+				"Carregue com FE. Agache e use no ar para alternar o modo. Use no bloco para cortar até 3×3. Cada bloco custa 320 FE. Verifique claims e dureza se a área parar."
+			]
+			icon: { id: "ascensioncore:interplanetary_drill" }
+			id: "6C16B2CD3226248D"
+			optional: true
+			rewards: [{
+				id: "672E45585BFE0D0D"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6A6BF575B205B45C"
+				item: { count: 1, id: "ascensioncore:interplanetary_drill" }
+				type: "item"
+			}]
+			title: "Plano de corte"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["679AD9862434F9D6"]
+			description: [
+				"O modo de área custa 240 FE por bloco. Mire a face que define o plano. Para cortes precisos, volte ao modo simples."
+			]
+			icon: { id: "ascensioncore:astral_multitool" }
+			id: "66680119D2264FCD"
+			optional: true
+			rewards: [{
+				id: "618346CB8BDA8860"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "64486DC3FF6151B9"
+				item: { count: 1, id: "ascensioncore:astral_multitool" }
+				type: "item"
+			}]
+			title: "Um kit em uma peça"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["679AD9862434F9D6"]
+			description: [
+				"A lâmina possui bônus seletivo contra criaturas do vazio. Confira os encantamentos antes de entrar em combate."
+			]
+			icon: { id: "ascensioncore:astral_sword" }
+			id: "6CD5A5C76A54706C"
+			optional: true
+			rewards: [{
+				id: "634DC1F7014B1A4D"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "664307BE3A044494"
+				item: { count: 1, id: "ascensioncore:astral_sword" }
+				type: "item"
+			}]
+			title: "Ressonância no End"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["64B3A3EBA21394C0"]
+			description: [
+				"Carregue com FE e use agachado. Reserve 8.000 FE por impulso. O deslocamento é local e tem intervalo entre usos."
+			]
+			icon: { id: "ascensioncore:dimensional_ring" }
+			id: "6CC8D4A22B0B7156"
+			optional: true
+			rewards: [{
+				id: "65D92BAF1507EFBE"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "609FF0D6F599083E"
+				item: { count: 1, id: "ascensioncore:dimensional_ring" }
+				type: "item"
+			}]
+			title: "Impulso dimensional"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["629FC2A1E7CA8AC5"]
+			description: [
+				"Divida a primeira estrela em oito insígnias para o conjunto final. Consulte os usos com U antes de gastar a reserva."
+			]
+			icon: { id: "ascensioncore:ascension_insignia" }
+			id: "6A913FD78518BD15"
+			optional: true
+			rewards: [{
+				id: "66E630CBADBA4408"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "63E7414E70927631"
+				item: { count: 1, id: "ascensioncore:ascension_insignia" }
+				type: "item"
+			}]
+			title: "Forja suprema"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6A913FD78518BD15"]
+			description: [
+				"Conecte ao carregador de FE. Em modo de área o custo cai para 192 FE por bloco. A proteção de terreno continua valendo."
+			]
+			icon: { id: "ascensioncore:ascension_multitool" }
+			id: "670AE7E9878F39AA"
+			optional: true
+			rewards: [{
+				id: "6F362C9E5E9405BE"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "617E3FA2C7C480FC"
+				item: { count: 1, id: "ascensioncore:ascension_multitool" }
+				type: "item"
+			}]
+			title: "Corte de precisão"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6A913FD78518BD15"]
+			description: [
+				"Guarde liga para reparar a espada na bigorna e combine a peça com encantamentos e armadura de sua escolha."
+			]
+			icon: { id: "ascensioncore:ascension_sword" }
+			id: "603FE69DE73E5101"
+			optional: true
+			rewards: [{
+				id: "64A6158E74A5E6E4"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6CBF5361AA69DD78"
+				item: { count: 1, id: "ascensioncore:ascension_sword" }
+				type: "item"
+			}]
+			title: "A última lâmina"
+			x: 4.0d
+			y: 8.0d
+		}
+	]
+	title: "Oficina de expedição"
+}
