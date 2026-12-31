@@ -1,5 +1,39 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Entradas das orbitais e proteção contra lava na `main`
+
+**Estado:** na `main` por pedido do Cauê (30/12, 22:47), antes do fim da validação. Os moldes são os do commit `286f921`, testado no servidor. **O cliente não foi aberto com esta versão.** O conferidor de caminhos (`percurso.py`) entrou com uma regra nova que ainda não rodou por inteiro.
+
+**O que entrou:** porta e plataforma em quatro orbitais (`asteroid_mining_rig`, `deep_space_observatory`, `orbital_relay_satellite`, `orbital_shipyard_berth`), caminho até um baú no farol (`coastal_lighthouse_drydock_b`) e outro na galeria (`city_dt_gallery`), e tijolo do Nether no caminho dos baús em Vênus (`venus_atmospheric_lab_f19a/b`) e Mercúrio (`p19_space_mercury_crawler`, `mercury_solar_observatory_f19a/b`), porque a lava do bioma não o substitui. Construções já geradas não mudam.
+
+### Passou no servidor
+
+- **Orbitais:** a porta abre no clique, as luminárias acendem e o jogador simulado, sem gravidade, abriu os dois baús de cada uma.
+- **Mundo da versão `a914611` (rodada em `c49a99d`):** abre sem peça ausente, e as construções pela metade terminaram de gerar. Os cinco moldes de Vênus e Mercúrio mudaram depois dessa rodada.
+- **Vênus e Mercúrio, três lugares por modelo (`286f921`):** 29 de 30 baús com caminho, sem subir em cerca. Conta provisória sobre o mundo salvo, feita com uma regra de cerca diferente da que está no `percurso.py`.
+- **Receitas (rodada em `c49a99d`):** as mesmas 30 falhas já conhecidas, nenhum erro citando o pack.
+- **Atraso de tick ao gerar terreno, medido sozinho:** pior aviso 28,9 s. O limite que derruba o servidor é 60 s.
+
+A última rodada (`286f921`) deu 148 checagens certas e 3 falhas: duas de baú do relay lido antes de o Lootr converter e uma do piloto no farol.
+
+### Falta
+
+1. **`percurso.py`:** rodar `tests/phase19/percurso_delta.py` inteiro, `--delta` e `--todas` com a regra de altura (cerca, sebe e muro 1,5; pulo medido por planeta) e listar os baús que passarem a reprovar, inclusive na Terra.
+2. **Flor como piso:** o `percurso.py` trata `azure_bluet` como chão. Por isso o baú (7,12,19) do farol não foi aberto com física; o caminho passo a passo foi aceito pelo servidor.
+3. **Servidor:** confirmar os caminhos de Vênus e da usina de Mercúrio que passavam por cima de cerca.
+4. **Cliente:** aparência das bases e das entradas, animação das portas, FPS ao lado do cargueiro e na Lua.
+5. ZIP importado pelo CurseForge, dois jogadores de verdade, outra semente e o perfil visual.
+6. `tests/release.py` não foi repetido depois deste merge.
+
+### Problemas conhecidos
+
+- **Vênus b em (-448,176):** colunas do bioma fecham o corredor até o baú (38,9,18). Dá para quebrá-las.
+- **Lava em outros cômodos:** a proteção cobre o caminho dos baús, não a base toda.
+- **`p19_helios_collider` e `p19_sea_abyssal_ruins`:** pedra natural pode cobrir a passagem até um baú.
+- **`deep_space_observatory`:** o ponto mais escuro do caminho tem luz 3.
+
+**Pacote:** o ZIP entregue em 30/12 é do commit `a914611` e **não tem** estas mudanças. Falta gerar um novo.
+
 ## 30/12/2026 — Seis bases espaciais novas e portas na `main`: o que passou e o que falta
 
 **Estado:** aprovado no servidor. **O cliente não foi aberto com esta versão.** Cauê decidiu fechar assim em 30/12, com as pendências registradas aqui.
@@ -24,15 +58,11 @@
 ### Problemas conhecidos
 
 - **Vênus:** as colunas (`ad_astra:infernal_spire_block`) e a lava do bioma nascem dentro da base e podem fechar o caminho até um baú. Dá para quebrar as colunas. Varia de um mundo para outro.
-- **`percurso.py`:** supõe chão nivelado com o piso e pulo de 1 bloco, e trata `infernal_spire_block` como passagem porque o nome contém "fern". Não serve para aprovar entrada de base em mundo gerado até ser corrigido.
+- **`percurso.py`:** os defeitos desta versão (chão nivelado, pulo de 1 bloco, "fern" no nome) foram tratados depois; ver a seção acima.
 - **Decoração do bioma dentro das bases:** lava em Vênus e Mercúrio, neve e gelo em Glacio. Já acontecia nas bases antigas.
 - **Picos de atraso:** até 20,5 s quando o teste gerava terreno e movia jogadores simulados. O limite que derruba o servidor é 60 s.
 
-### Próxima atualização, na branch `entradas-antigas`
-
-Porta e plataforma nas quatro construções da órbita que não tinham entrada, caminho livre até um baú no farol e outro na galeria da cidade, proteção do caminho em Vênus e correção do `percurso.py`. Nada disso está na `main` nem foi testado no jogo.
-
-**Pacote:** o ZIP foi gerado do commit `a914611`. O commit que traz este texto só muda documentação, então o conteúdo do jogo é o mesmo.
+**Pacote:** o ZIP foi gerado do commit `a914611`. As mudanças da seção acima vieram depois e não estão nele.
 
 ## 30/12/2026 — Portas metálicas que abrem na mão (`portas-abrem`)
 

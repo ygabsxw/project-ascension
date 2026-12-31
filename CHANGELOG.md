@@ -40,6 +40,8 @@
   - Desenho novo das bases da Lua, Vênus, Mercúrio, Glacio, Marte e órbita. Em mundos existentes, elas aparecem só em áreas ainda não visitadas.
   - As portas de metal das construções abrem com um clique, também em mundos já criados. A proteção do FTB Chunks continua valendo.
   - A escada do Sítio Zero e a porta do vestiário da siderúrgica foram desobstruídas.
+  - Quatro construções da órbita ganharam porta e plataforma, e um baú do farol e outro da galeria ficaram acessíveis.
+  - Em Vênus e Mercúrio, o caminho até os baús usa tijolo do Nether, que a lava do planeta não substitui. Vale para construções ainda não geradas.
   - Testado no servidor; falta abrir esta versão no cliente. Pendências e problemas conhecidos: `Project_Ascension_Documentacao/PROGRESS.md`.
 - **Construções afastadas umas das outras:**
   - A construção menor cede lugar à maior. Os 12 pares que se cruzavam no mundo de teste sumiram, e a quantidade das nossas por área ficou igual. Ainda há cruzamentos com estruturas de outros mods, menos que antes, e raramente entre as nossas.
