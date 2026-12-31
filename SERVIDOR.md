@@ -11,6 +11,10 @@ O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor 
 3. Em `user_jvm_args.txt`, comece com `-Xms2G` e `-Xmx7G`, uma opção por linha. Acrescente também a linha `-Dneoforge.readTimeout=180` (veja [Queda em "carregando terreno"](#queda-em-carregando-terreno)). Em máquina com 16 GB, use solo ou hospede em outro computador se também for jogar. Execute `sh run.sh nogui` no macOS/Linux ou `.\run.bat nogui` no Windows. Leia a [EULA](https://aka.ms/MinecraftEULA). Apenas se aceitar, ajuste o arquivo gerado `eula.txt` para `eula=true` e repita o comando.
 4. Aguarde `Done`. No console, use `whitelist add NomeDoJogador` para cada participante. Conecte em Multijogador com `127.0.0.1:25565` na mesma máquina. Use `list` para conferir a sessão e `stop` para salvar e encerrar.
 
+## Antes de parar ou reiniciar
+
+**Antes de parar ou reiniciar o servidor:** todos saem, espere 2 minutos, rode `save-all flush` no console e só então `stop`. Jogando sozinho no PC, saia da Lua e espere 2 minutos no mundo normal antes de fechar. É uma limitação conhecida: depois de passar pela Lua, o salvamento ainda pode travar, e a causa está aberta. O servidor dedicado sem jogadores fechou 5 de 5 vezes, em até 5,2 s.
+
 ## Cooperativo
 
 O padrão é local, com autenticação online, lista de acesso obrigatória, quatro vagas, PvP desligado, visão 8 e simulação 5. Para rede privada, com o servidor parado, troque `server-ip=127.0.0.1` pelo endereço da interface privada da máquina e limite o acesso à rede dos convidados. Mantenha autenticação e lista de acesso. Não é necessário publicar o servidor.

@@ -53,6 +53,10 @@ Arquivos que saem:
 - `xaerominimap-neoforge-1.21.1-26.6.0.jar`
 - `xaeroworldmap-neoforge-1.21.1-1.47.0.jar`
 
+## Antes de parar ou reiniciar
+
+**Antes de parar ou reiniciar o servidor:** todos saem, espere 2 minutos, rode `save-all flush` no console e só então `stop`. Jogando sozinho no PC, saia da Lua e espere 2 minutos no mundo normal antes de fechar. É uma limitação conhecida: depois de passar pela Lua, o salvamento ainda pode travar, e a causa está aberta. O servidor dedicado sem jogadores fechou 5 de 5 vezes, em até 5,2 s.
+
 ## 1. Servidor
 
 Precisa de Java 21 e Python 3.11 ou mais novo, como antes. Gere o pacote no repositório com `python3 tools/pack.py --profile core build`; sai `dist/project-ascension-0.9.1-core-server.zip`, com o SHA-256 em `dist/SHA256-core.txt`.
