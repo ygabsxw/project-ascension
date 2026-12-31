@@ -25,7 +25,6 @@
     "tfmg:flarestack"
   ],
   "decoration": [
-    "adastraplanets:hazed_rock",
     "adastraplanets:tholin_sand",
     "immersiveengineering:concrete",
     "immersiveengineering:sheetmetal_iron",
@@ -35,6 +34,7 @@
     "immersiveengineering:steel_fence",
     "tfmg:industrial_pipe",
     "create:industrial_iron_block",
+    "adastraplanets:hazed_rock",
     "immersiveengineering:steel_scaffolding_standard",
     "immersiveengineering:slab_sheetmetal_iron",
     "adastraplanets:hazed_cobblestone",
@@ -64,22 +64,23 @@
   "floors": [
     [
       "Pátio e habitação",
-      5,
-      9,
-      7
+      0,
+      4,
+      2
     ],
     [
       "Ponte de tubos",
-      10,
-      14,
-      11
+      5,
+      9,
+      6
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 5,
+    "ground": 0,
     "spacing": 88,
     "depth": 1,
-    "radius": 48
+    "radius": 48,
+    "assentado": true
   }
 }

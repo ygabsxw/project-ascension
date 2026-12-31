@@ -38,22 +38,23 @@
   "floors": [
     [
       "Casa de válvulas",
-      2,
-      6,
-      4
+      1,
+      5,
+      3
     ],
     [
       "Passarela do tanque",
-      10,
-      18,
-      12
+      9,
+      17,
+      11
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 2,
+    "ground": 1,
     "spacing": 40,
     "depth": 1,
-    "radius": 32
+    "radius": 32,
+    "assentado": true
   }
 }

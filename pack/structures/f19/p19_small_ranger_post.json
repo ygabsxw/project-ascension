@@ -31,16 +31,17 @@
   "floors": [
     [
       "Sala e varanda",
-      3,
-      7,
-      5
+      1,
+      5,
+      3
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 3,
+    "ground": 1,
     "spacing": 40,
     "depth": 1,
-    "radius": 32
+    "radius": 32,
+    "assentado": true
   }
 }

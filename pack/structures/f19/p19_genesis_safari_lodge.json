@@ -65,28 +65,29 @@
   "floors": [
     [
       "Térreo",
-      4,
-      9,
-      7
+      2,
+      7,
+      5
     ],
     [
       "Galeria e quartos",
-      9,
-      14,
-      12
+      7,
+      12,
+      10
     ],
     [
       "Mirante da torre",
-      18,
-      24,
-      21
+      16,
+      22,
+      19
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 3,
+    "ground": 1,
     "spacing": 56,
     "depth": 1,
-    "radius": 46
+    "radius": 46,
+    "assentado": true
   }
 }

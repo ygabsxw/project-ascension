@@ -30,8 +30,8 @@
     "refurbished_furniture:light_stove"
   ],
   "decoration": [
-    "immersiveengineering:concrete",
     "immersiveengineering:sheetmetal_iron",
+    "immersiveengineering:concrete",
     "immersiveengineering:sheetmetal_steel",
     "immersiveengineering:slab_sheetmetal_iron",
     "immersiveengineering:concrete_brick_cracked",
@@ -68,28 +68,29 @@
   "floors": [
     [
       "Pista, hangar e sede",
-      4,
-      9,
-      6
+      0,
+      5,
+      2
     ],
     [
       "Meia altura da torre",
-      10,
-      19,
-      13
+      6,
+      15,
+      9
     ],
     [
       "Cabine de controle",
-      20,
-      27,
-      21
+      16,
+      23,
+      17
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 4,
+    "ground": 0,
     "spacing": 64,
     "depth": 1,
-    "radius": 64
+    "radius": 64,
+    "assentado": true
   }
 }

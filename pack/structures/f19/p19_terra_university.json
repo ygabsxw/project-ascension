@@ -42,34 +42,35 @@
   "floors": [
     [
       "Salão de leitura e praça",
-      4,
-      9,
-      6
+      0,
+      5,
+      2
     ],
     [
       "Primeira galeria",
-      10,
-      15,
-      11
+      6,
+      11,
+      7
     ],
     [
       "Segunda galeria",
-      16,
-      21,
-      17
+      12,
+      17,
+      13
     ],
     [
       "Cúpula e campanário",
-      22,
-      40,
-      28
+      18,
+      36,
+      24
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 4,
+    "ground": 0,
     "spacing": 80,
     "depth": 3,
-    "radius": 112
+    "radius": 112,
+    "assentado": true
   }
 }

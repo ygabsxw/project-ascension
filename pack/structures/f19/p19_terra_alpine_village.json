@@ -64,34 +64,35 @@
   "floors": [
     [
       "Praça, salão e resgate",
-      6,
-      10,
-      7
+      0,
+      4,
+      1
     ],
     [
       "Patamar alto e primeiro andar",
-      11,
-      15,
-      12
+      5,
+      9,
+      6
     ],
     [
       "Quartos e roda motriz",
-      16,
-      20,
-      17
+      10,
+      14,
+      11
     ],
     [
       "Sótão",
-      21,
-      28,
-      22
+      15,
+      22,
+      16
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 6,
+    "ground": 0,
     "spacing": 64,
     "depth": 1,
-    "radius": 64
+    "radius": 64,
+    "assentado": true
   }
 }

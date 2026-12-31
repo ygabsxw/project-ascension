@@ -40,7 +40,8 @@
     "handcrafted:kitchen_hood",
     "factory_blocks:exhaust",
     "mcwfurnitures:birch_bookshelf",
-    "refurbished_furniture:white_kitchen_drawer"
+    "refurbished_furniture:white_kitchen_drawer",
+    "beautify:botanist_workbench"
   ],
   "recoverable": [
     "computercraft:computer_normal",
@@ -62,28 +63,29 @@
   "floors": [
     [
       "Neve e abrigos",
-      4,
-      7,
-      5
+      0,
+      3,
+      1
     ],
     [
       "Módulos sobre pernas",
-      8,
-      14,
-      9
+      4,
+      10,
+      5
     ],
     [
       "Domo do radar",
-      17,
-      23,
-      18
+      13,
+      19,
+      14
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 4,
+    "ground": 0,
     "spacing": 44,
     "depth": 1,
-    "radius": 48
+    "radius": 48,
+    "assentado": true
   }
 }

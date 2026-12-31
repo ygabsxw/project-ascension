@@ -63,34 +63,35 @@
   "floors": [
     [
       "Linhas de montagem e recepção",
-      4,
-      11,
-      8
+      0,
+      7,
+      4
     ],
     [
       "Almoxarifado digital",
-      12,
-      19,
-      16
+      8,
+      15,
+      12
     ],
     [
       "Controle de voo",
-      20,
-      27,
-      24
+      16,
+      23,
+      20
     ],
     [
       "Pouso da cobertura",
-      28,
-      33,
-      30
+      24,
+      29,
+      26
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 4,
+    "ground": 0,
     "spacing": 60,
     "depth": 1,
-    "radius": 60
+    "radius": 60,
+    "assentado": true
   }
 }

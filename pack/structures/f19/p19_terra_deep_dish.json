@@ -61,28 +61,29 @@
   "floors": [
     [
       "Controle e alojamento",
+      0,
+      5,
+      3
+    ],
+    [
+      "Mirante de operação",
       6,
       11,
       9
     ],
     [
-      "Mirante de operação",
-      12,
-      17,
-      15
-    ],
-    [
       "Trilho de azimute",
-      6,
-      20,
-      13
+      0,
+      14,
+      7
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 6,
+    "ground": 0,
     "spacing": 60,
     "depth": 1,
-    "radius": 52
+    "radius": 52,
+    "assentado": true
   }
 }

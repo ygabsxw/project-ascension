@@ -298,17 +298,17 @@ def cast_house(c, land, x, z, rng):
 
 def skip_hoist(c, x, z):
     """Poço de carga e ponte inclinada até a goela."""
-    k.fill(c, 2, 1, z - 4, 11, G, z + 4, CONC)
-    k.fill(c, 3, 2, z - 3, 10, G + 6, z + 3, AIR)
+    # Um bloco de fundura: poço mais fundo obrigava a base do molde a descer e abria um fosso no terreno.
+    k.fill(c, 2, G - 1, z - 4, 11, G, z + 4, CONC)
+    k.fill(c, 3, G, z - 3, 10, G + 6, z + 3, AIR)
     for a in range(3, 11, 3):
-        k.fill(c, a, 2, z - 3, a + 1, 4, z - 3, HULL)
-    k.fill(c, 3, 2, z + 3, 3, 3, z + 3, "minecraft:coal_block")
-    ladder(c, 10, 2, G, z + 3, "north")
+        k.fill(c, a, G, z - 3, a + 1, G, z - 3, HULL)
+    k.fill(c, 3, G, z + 3, 3, G, z + 3, "minecraft:coal_block")
     for a in (2, 11):
         for b in (z - 4, z + 4):
             k.fill(c, a, G + 1, b, a, G + 7, b, STEELSCAF)
     low_roof(c, 2, z - 4, 11, z + 4, G + 7, "south", SLABS, None, 1, True)
-    p, q = (4, 3, 0), (x - 3, G + 33, 0)
+    p, q = (4, G, 0), (x - 3, G + 33, 0)
     for w in (-2, 2):
         for dy in (0, 3):
             strut(c, (p[0], p[1] + dy, z + w), (q[0], q[1] + dy, z + w), STEELSCAF)

@@ -35,16 +35,17 @@
   "floors": [
     [
       "Sala redonda e antecâmara",
-      2,
-      7,
-      4
+      0,
+      5,
+      2
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 2,
+    "ground": 0,
     "spacing": 40,
     "depth": 1,
-    "radius": 32
+    "radius": 32,
+    "assentado": true
   }
 }

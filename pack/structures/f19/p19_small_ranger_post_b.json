@@ -27,15 +27,15 @@
   "floors": [
     [
       "Depósito entre os pés",
-      3,
-      6,
-      5
+      1,
+      4,
+      3
     ],
     [
       "Cabine de vigia",
-      12,
-      16,
-      14
+      10,
+      14,
+      12
     ]
   ]
 }

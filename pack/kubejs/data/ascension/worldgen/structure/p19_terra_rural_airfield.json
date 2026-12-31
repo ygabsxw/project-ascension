@@ -6,7 +6,7 @@
   "start_pool": "ascension:p19_terra_rural_airfield",
   "size": 1,
   "start_height": {
-    "absolute": -5
+    "absolute": 0
   },
   "terrain_adaptation": "beard_thin",
   "max_distance_from_center": 64,

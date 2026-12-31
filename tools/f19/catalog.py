@@ -70,7 +70,8 @@ def registration(m):
         require(not any(b.startswith(('ad_astra:','adastraplanets:')) for b in m['biomes']),slug,'bioma espacial')
     spec = dict(type='minecraft:jigsaw',biomes='#ascension:has_structure/'+slug,
                 step='underground_decoration' if fixed else 'surface_structures',spawn_overrides={},start_pool=name,size=d,
-                start_height={'absolute':g if orbit or fixed else -g-1},
+                # Assentado (tools/assentar.py): o molde começa no piso, que nasce no nível do terreno.
+                start_height={'absolute':g if orbit or fixed else 0 if p.get('assentado') else -g-1},
                 # Com subsolo ou palafita, o aterro partiria da base da caixa e abriria um fosso em volta.
                 terrain_adaptation='none' if orbit or fixed or g>=10 else 'beard_thin',
                 max_distance_from_center=r,use_expansion_hack=False)

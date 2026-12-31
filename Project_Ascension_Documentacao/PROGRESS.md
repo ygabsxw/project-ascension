@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Construções sem chegada a pé (branch `terreno/acesso`)
+
+O `beard_thin` nivela o terreno pela base do molde, não pelo piso, e abria um fosso. `tools/assentar.py` corta o aterro sob o piso em 42 construções, que passam a nascer com `start_height` 0; o poço de carga da siderúrgica ficou com um bloco. Frequência, loot e espaçamento iguais. Na simulação (`tools/previa_acesso.py`, numpy) todas as portas das 42 são alcançadas nos três relevos; sobram barris altos em algumas. Passam `audit_structures`, `audit_structure_progression --check-all` e `audit_scenarios`. Nada testado em servidor ou jogo.
+
+[Tabela, prévias, peças que ficaram de fora e comando da nuvem](../docs/construcoes-acesso.md). `field_lab` (Dev Minecraft 2) e as cidades (Dev Minecraft 3) não foram tocados.
+
 ## 31/12/2026 — Bunker sem cubo solto e sem broto
 
 Os 21 cubos de cor sobre estantes, tábuas e toras saíram (`BUNKER_TOPOS`). O broto visto pelo Dev Mine é `biomesoplenty:sprout`: a feature `sprouts_undergrowth` sorteia em toda a altura do mundo, depois da estrutura, em qualquer `minecraft:air`. `sem_vegetacao` grava o interior como `cave_air`, que o filtro dela não aceita. Outras construções com interior em biomas com essa feature têm a mesma exposição. Falta confirmar em jogo.

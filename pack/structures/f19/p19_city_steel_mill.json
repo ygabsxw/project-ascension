@@ -48,22 +48,23 @@
   "floors": [
     [
       "Pátio e galpões",
+      1,
       6,
-      11,
-      9
+      4
     ],
     [
       "Escritório e púlpito",
+      5,
       10,
-      15,
-      13
+      8
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 6,
+    "ground": 1,
     "spacing": 72,
     "depth": 1,
-    "radius": 60
+    "radius": 60,
+    "assentado": true
   }
 }

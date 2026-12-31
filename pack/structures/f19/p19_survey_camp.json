@@ -39,16 +39,17 @@
   "floors": [
     [
       "Acampamento",
-      3,
-      6,
-      4
+      1,
+      4,
+      2
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 3,
+    "ground": 1,
     "spacing": 34,
     "depth": 1,
-    "radius": 24
+    "radius": 24,
+    "assentado": true
   }
 }
