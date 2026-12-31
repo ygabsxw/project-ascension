@@ -40,6 +40,7 @@ public final class Sonda {
     private int noMundo = -1;
     private boolean ocupado;
     private long abertura;
+    private long dormeAte;
 
     public Sonda() {
         plano.remove("");
@@ -89,14 +90,18 @@ public final class Sonda {
             espera = 40;
         }
         if (noMundo >= 0 && mc.player != null && ++noMundo == 1) marca("primeiro_tick_no_mundo", 0);
-        if (!menu || ocupado || espera-- > 0) return;
+        if (!menu || ocupado || espera-- > 0 || System.currentTimeMillis() < dormeAte) return;
         String passo = plano.peek();
         if (passo == null) return;
         espera = 20;
         if (passo.startsWith("shader:")) shader(passo.substring(7));
+        else if (passo.startsWith("dorme:")) dormeAte = System.currentTimeMillis() + 1000L * Long.parseLong(passo.substring(6));
+        else if (passo.startsWith("marca:")) marca(passo.substring(6), 0);
+        else if (passo.startsWith("proc:")) processo(passo.substring(5));
         else if (passo.startsWith("comando:")) comando(mc, passo.substring(8));
         else switch (passo) {
             case "memoria" -> memoria();
+            case "alocacoes" -> Alocacoes.grava(mc.gameDirectory.toPath().resolve("sonda-lwjgl.txt"));
             case "recarga" -> {
                 ocupado = true;
                 long t = System.nanoTime();
@@ -174,15 +179,30 @@ public final class Sonda {
         }
     }
 
+    /** Lê o processo sem forçar coleta: a coleta mudaria o tamanho do heap. */
+    private static void processo(String fase) {
+        var heap = ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
+        marca(fase + "_heap_reservado_mib", heap.getCommitted() / 1048576.0);
+        marca(fase + "_heap_usado_mib", heap.getUsed() / 1048576.0);
+        status(fase + "_");
+    }
+
     private static void memoria() {
+        marca("gc_sonda_inicio", 0);
         for (int i = 0; i < 3; i++) System.gc();
+        marca("gc_sonda_fim", 0);
         var m = ManagementFactory.getMemoryMXBean();
         marca("heap_vivo_mib", m.getHeapMemoryUsage().getUsed() / 1048576.0);
+        marca("heap_reservado_pos_gc_mib", m.getHeapMemoryUsage().getCommitted() / 1048576.0);
         marca("fora_do_heap_jvm_mib", m.getNonHeapMemoryUsage().getUsed() / 1048576.0);
+        status("pos_gc_");
+    }
+
+    private static void status(String prefixo) {
         try {
             for (String l : Files.readAllLines(Path.of("/proc/self/status"))) {
-                if (l.startsWith("VmRSS") || l.startsWith("VmHWM")) {
-                    marca(l.substring(0, 5) + "_mib", Long.parseLong(l.replaceAll("\\D", "")) / 1024.0);
+                if (l.startsWith("VmRSS") || l.startsWith("VmHWM") || l.startsWith("VmSwap")) {
+                    marca(prefixo + l.substring(0, l.indexOf(':')) + "_mib", Long.parseLong(l.replaceAll("\\D", "")) / 1024.0);
                 }
             }
         } catch (java.io.IOException semProc) {
