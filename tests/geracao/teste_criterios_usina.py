@@ -37,7 +37,8 @@ class Criterios(unittest.TestCase):
                              portas_alcancaveis=28, colunas_soterradas=20, colunas_base=92, colunas_brutas=112,
                              perto=dict(alteradas=5, colunas=100), longe=dict(alteradas=0, colunas=100),
                              borda_retangulo=dict(acima_de_2=5, colunas=100, max=6), borda_pecas=dict(max=10),
-                             blocos_removidos=500, blocos_molde=30000, blocos_perdidos=50, segundos=1)
+                             blocos_removidos=500, blocos_molde=30000, blocos_perdidos=22000,
+                             blocos_visiveis_perdidos=100, segundos=1)
                 if i:
                     linha.update(mudancas)
                 (pasta / "resultados.jsonl").write_text(json.dumps(linha), encoding="utf-8")
@@ -62,10 +63,10 @@ class Criterios(unittest.TestCase):
         self.assertEqual(self.rodada(externa=True), 2)
 
     def test_blocos_do_molde(self):
-        self.assertEqual(self.rodada(blocos_perdidos=51,
-                                     blocos_perdidos_tipos={"minecraft:iron_block -> minecraft:air": 51}), 1)
-        self.assertIn("51 blocos do molde perdidos", self.relatorio)
-        self.assertIn("minecraft:iron_block -> minecraft:air: 51", self.relatorio)
+        self.assertEqual(self.rodada(blocos_visiveis_perdidos=101,
+                                     blocos_perdidos_tipos={"minecraft:iron_block -> minecraft:air": 101}), 1)
+        self.assertIn("101 blocos visíveis do molde perdidos", self.relatorio)
+        self.assertIn("minecraft:iron_block -> minecraft:air: 101", self.relatorio)
 
     def test_sorteio_em_serie_e_repetivel(self):
         self.assertEqual(self.rodada(diferencas=None), 2)
