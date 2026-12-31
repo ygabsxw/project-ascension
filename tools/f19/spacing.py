@@ -32,6 +32,8 @@ TABELA = ROOT / 'pack/structures/spacing.json'
 CENTRO = 'ascension:centro'
 FOLGA = 8  # blocos livres entre duas construções, além das caixas
 CHAO = 'lithostitched:'
+USINA = 'abandoned_nuclear_plant'
+MONTAGEM_FIXA = {USINA}  # um elemento por pool de ligação: o alcance medido é o real
 NETHER = {'nether_wastes', 'soul_sand_valley', 'crimson_forest', 'warped_forest', 'basalt_deltas'}
 END = {'the_end', 'end_highlands', 'end_midlands', 'end_barrens', 'small_end_islands'}
 
@@ -131,7 +133,7 @@ def medir(slug, spec):
         alcance = max(alcance, *(max(ax - b[0], b[3] - ax, az - b[2], b[5] - az) for b in m['boxes']))
         if len(m['boxes']) == 1 and seed > 7:  # peça única: as rotações não mudam o alcance
             break
-    if pecas > 5:  # montagem variada: vale o limite do próprio jogo
+    if pecas > 5 and slug not in MONTAGEM_FIXA:  # montagem variada: vale o limite do próprio jogo
         alcance = spec['max_distance_from_center'] + 4
     return alcance, sorted(altura)
 
@@ -178,6 +180,24 @@ def plano(nominal, tabela):
         s = max(minimo + 2, round(p['spacing'] * fator))
         out[k] = dict(spacing=s, separation=min(s - 1, max(minimo, round(p['separation'] * fator))), cede=cede, perda=round(perda, 3))
     return out
+
+
+def terreno_usina(spec, alturas):
+    """O Y do GenerationStub é a superfície + start_height + Y do encaixe."""
+    if spec.get('project_start_to_heightmap') != 'WORLD_SURFACE_WG' or len(alturas) != 1:
+        raise ValueError('Usina: revisar a referência vertical do filtro')
+    base = spec['start_height']['absolute'] + alturas[0]
+    def altura(tipo, minimo, maximo):
+        return dict(type=CHAO + 'height_filter', range_type=tipo, heightmap='OCEAN_FLOOR_WG',
+                    permitted_range=dict(min_inclusive=minimo, max_inclusive=maximo))
+
+    # Profundidade no centro (superfície menos fundo), inclusive lagos acima do mar.
+    # Só o núcleo precisa de um patamar. As alas têm suas próprias cotas.
+    # Quatro sondas curtas evitam uma quebra abrupta através do prédio central.
+    penhasco = altura('heightmap_relative', base - 32, base + 32)
+    return [altura('heightmap_relative', base, base + 2)] + [
+        dict(type=CHAO + 'offset', offset=[x, 0, z], condition=penhasco)
+        for x, z in ((24, 0), (-24, 0), (0, 24), (0, -24))]
 
 
 def sem(vizinhas, zona):
@@ -248,6 +268,8 @@ def saidas(nominal, tabela, modificadores):
         files[DATA / f'worldgen/structure_set/{k}.json'] = conj
         files[df / f'{k}.json'] = sorteio_de(pl)
         regras = modificadores.get(k, []) + ([dict(type=CHAO + 'offset', offset=[8, 0, 8], condition=sem(p[k]['cede'], zonas(nominal)))] if p[k]['cede'] else [])
+        if k == USINA:
+            regras.extend(terreno_usina(spec, alcance[k][1]))
         if regras:
             files[DATA / f'lithostitched/worldgen_modifier/{k}.json'] = dict(
                 type=CHAO + 'set_structure_spawn_condition', structures='ascension:' + k, append=True,
@@ -258,7 +280,7 @@ def saidas(nominal, tabela, modificadores):
 # ---------------------------------------------------------------- outros mods
 NIVEIS = (-999, 0, 15, 30, 45, 57)  # alturas em que se mede o alcance: só conta o que chega à base das nossas
 # O Lithostitched embrulha a construção que cede. Estes mods testam o tipo dela e perderiam o acabamento do terreno (YUNG),
-# a progressão (Twilight Forest) ou a restrição de dimensão (Ice and Fire), então ficam como estão.
+# a progressão (Twilight Forest) ou a restrição de dimensão (Ice and Fire). Só o covil de gelo tem guarda equivalente abaixo.
 INTOCADOS = ('betterfortresses:', 'betterstrongholds:', 'twilightforest:', 'iceandfire:ice_dragon_')
 # Estas têm preferência sobre as nossas: a fortaleza do Nether e as cavernas que formam os biomas do Alex's Caves.
 CAVERNAS = {'dino_bowl': 'primordial_caves', 'ferrocave': 'magnetic_caves', 'acid_pit': 'toxic_caves', 'cake_cave': 'candy_cavity',
@@ -338,6 +360,55 @@ def aprender(pasta):
     print(len(tabela['altura']), 'nossas,', len(outros), 'de outros mods que cedem; acima:', {k: v['perda'] for k, v in tabela['acima'].items()})
 
 
+# Grupos de superfície que escapam à amostra de aprender(). Raio em blocos a partir
+# da origem do chunk (inclui o deslocamento interno). Limites de projeto, não o tamanho do único bloco que
+# DragonRoostPiece anuncia antes de postProcess. Incluir todas as variantes do set.
+PROTECAO = {
+    16: ('apotheosis:tower_leaf', 'apotheosis:tower_main', 'apotheosis:tower_sand', 'apotheosis:tower_spruce'),
+    24: ('iceandfire:cyclops_cave', 'iceandfire:hydra_cave', 'iceandfire:graveyard'),
+    40: ('iceandfire:fire_dragon_roost', 'iceandfire:lightning_dragon_roost', 'iceandfire:ice_dragon_roost',
+         'iceandfire:pixie_village'),
+    48: ('iceandfire:gorgon_temple', 'iceandfire:mausoleum', 'unusual_prehistory:abandoned_lab',
+         'minecolonies:ship', 'cataclysm:desert_temple', 'cataclysm:desert_site', 'cataclysm:desert_occupied_village'),
+    64: ('alexscaves:volcano', 'jurassicreborn:visitor_centre', 'jurassicreborn:desert_digsite'),
+    86: tuple('repurposed_structures:mineshaft_' + t for t in
+              ('birch', 'dark_forest', 'desert', 'icy', 'jungle', 'savanna', 'stone', 'swamp', 'taiga')),
+    104: ('cataclysm:cursed_pyramid', 'ars_additions:arcane_library'),
+    128: ('cataclysm:sunken_city',
+          'dungeons_arise_seven_seas:unicorn_galleon', 'dungeons_arise_seven_seas:pirate_junk',
+          'dungeons_arise_seven_seas:small_yacht', 'dungeons_arise_seven_seas:victory_frigate',
+          'dungeons_arise_seven_seas:corsair_corvette'),
+}
+GELO = 'iceandfire:ice_dragon_roost'
+
+# (altura máxima da peça, alcance horizontal máximo) não dominados dos
+# 35 inícios arquivados em espaco-depois, lista do Overworld. O ponto mais
+# alto de uma mina raramente está na sua extremidade. Savana sem amostra.
+GALERIAS = {
+    'birch': [(46, 26), (43, 35), (42, 68), (38, 79), (32, 80), (27, 84)],
+    'dark_forest': [(32, 55), (25, 57), (20, 64), (19, 75), (16, 81)],
+    'desert': [(54, 36), (51, 39), (50, 52), (48, 71), (42, 74), (41, 79), (33, 85)],
+    'icy': [(58, 20), (54, 40), (51, 44), (50, 63), (49, 74), (42, 80), (30, 82)],
+    'jungle': [(54, 37), (52, 52), (49, 57), (48, 63), (47, 67), (46, 72), (37, 74), (35, 83), (26, 85)],
+    'stone': [(105, 33), (101, 62), (96, 72), (92, 77), (85, 82), (51, 85)],
+    'swamp': [(42, 20), (38, 34), (37, 38), (33, 60), (27, 71), (21, 83), (15, 84)],
+    'taiga': [(60, 45), (55, 46), (52, 71), (47, 79), (43, 84)],
+}
+MINA = 'repurposed_structures:mineshaft_'
+
+
+def protegidos(tabela):
+    """Complementa a amostra sem perder alcance ou dimensões já medidos."""
+    outros = dict(tabela.get('terceiros', {}))
+    for raio, nomes in PROTECAO.items():
+        for t in nomes:
+            anterior = outros.get(t, {})
+            alcance = anterior.get('alcance', [0] * len(NIVEIS))
+            outros[t] = dict(alcance=[max(raio, a) for a in alcance],
+                             dims=sorted(set(anterior.get('dims', ())) | {'minecraft:overworld'}))
+    return outros
+
+
 def terceiros(tabela, nominal):
     """Arquivos que fazem os outros mods ceder lugar, com uma tag opcional por grupo (o mod pode faltar num perfil)."""
     grupos, files, zona = {}, {}, zonas(nominal)
@@ -346,20 +417,34 @@ def terceiros(tabela, nominal):
         if v['slug'] in CAVERNAS:
             files[DATA / f"tags/worldgen/biome/cavernas/{v['slug']}.json"] = dict(
                 replace=False, values=[dict(id='alexscaves:' + CAVERNAS[v['slug']], required=False)])
-    for t, v in tabela.get('terceiros', {}).items():
+    for t, v in protegidos(tabela).items():
         perto = []
         for j in sorted(nominal):
             alc = v['alcance'][nivel(tabela, j)]
+            if t.startswith(MINA) and (pontos := GALERIAS.get(t.removeprefix(MINA))):
+                base = tabela['altura'].get(j, [40])[0]
+                medido = tabela.get('terceiros', {}).get(t, {}).get('alcance', [0] * len(NIVEIS))
+                alc = max((a for y, a in pontos if y >= base), default=0)
+                alc = max(alc, medido[nivel(tabela, j)])
             r = (alc + tabela['alcance'][j][0] + 1) // 16
             # Das vilas, a exclusion_zone das nossas já cuida; se a vila também cedesse, sumiriam as duas.
             if alc and set(tabela['altura'].get(j, (0, v['dims']))[1]) & set(v['dims']) and not (v.get('vilas') and zona.get(j, 0) >= r):
                 perto.append((j, r))
         if perto:
-            grupos.setdefault(tuple(perto), []).append(t)
-    for perto, nomes in sorted(grupos.items()):
-        nome = f'outros_{zlib.crc32(repr((False, perto)).encode()):08x}'
+            grupos.setdefault((t == GELO, tuple(perto)), []).append(t)
+    for (gelo, perto), nomes in sorted(grupos.items()):
+        nome = f'outros_{zlib.crc32(repr((gelo, perto)).encode()):08x}'
         # O ponto delas pode estar no fundo: lê o bioma bem acima, onde vale o da superfície.
         regra = sem([(j, r, OUTRO) for j, r in perto], zona)
+        if gelo:
+            # O wrapper esconde o tipo de StructureManagerMixin do Ice and Fire.
+            # Repor a proibição no End (inclusive os biomas frios dos outros mods).
+            fim = ['#minecraft:is_end', 'nullscape:crystal_peaks', 'nullscape:shadowlands', 'nullscape:void_barrens',
+                   'biomesoplenty:end_corruption', 'biomesoplenty:end_reef', 'biomesoplenty:end_wilds']
+            files[DATA / 'tags/worldgen/biome/espaco/fim.json'] = dict(
+                replace=False, values=[fim[0]] + [dict(id=b, required=False) for b in fim[1:]])
+            no_fim = dict(type=CHAO + 'in_biome', biomes='#ascension:espaco/fim')
+            regra = dict(type=CHAO + 'all_of', conditions=[dict(type=CHAO + 'not', condition=no_fim), regra])
         files[DATA / f'tags/worldgen/structure/cede_lugar/{nome}.json'] = dict(replace=False, values=[dict(id=t, required=False) for t in sorted(nomes)])
         files[DATA / f'lithostitched/worldgen_modifier/{nome}.json'] = dict(
             type=CHAO + 'set_structure_spawn_condition', structures='#ascension:cede_lugar/' + nome, append=True, spawn_condition=regra)
@@ -435,7 +520,7 @@ def aplicar(write=False):
             save(path, obj)
         elif not path.exists() or read(path) != obj:
             raise SystemExit(f'registro divergente: {path.relative_to(ROOT)}')
-    pastas = ('worldgen/density_function/espaco', 'lithostitched/worldgen_modifier', 'tags/worldgen/structure/cede_lugar', 'tags/worldgen/biome/cavernas')
+    pastas = ('tags/worldgen/biome/espaco', 'worldgen/density_function/espaco', 'lithostitched/worldgen_modifier', 'tags/worldgen/structure/cede_lugar', 'tags/worldgen/biome/cavernas')
     if write:  # os grupos dos outros mods mudam de nome com a medição
         for d in pastas:
             for f in (DATA / d).glob('outros_*.json'):

@@ -1,5 +1,37 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Mobília do laboratório de campo
+
+No `field_lab`, 79 células de ar receberam mobília na galeria e no mezanino, no refeitório e nas câmaras de teste. Todas as bases dos móveis caem nos setores vazios da lista C1. Ficam livres dois trechos da entrada norte e a passarela. Nenhum baú novo. Porta, escadas, estufas, jigsaw, recipientes e tabelas originais preservados.
+
+`python tests/geracao/teste_mobilia.py` projeta 3/116 setores ainda vazios (2,6%) no laboratório. O cálculo alcança 14 baús, 17 barris e a porta. Os dois percursos dispensam subir nos móveis. `python tools/audit_scenarios.py industrial_bunker field_lab` verifica os dois NBT e o manifesto. Falta conferir no cliente após a integração do loot de barris. As quatro prévias são cortes dos NBT em cores aproximadas, fora do repositório.
+
+## 31/12/2026 — Mobília do bunker industrial
+
+O bunker recebeu 351 blocos em células de ar, com rádio, dormitório, copa, banho, enfermaria, oficina, estoque e estufa de emergência. As quatro máquinas da bancada viraram as carcaças de `dev5/maquinas-progressao` (`fe2f80d`). Nenhum baú novo. Os 14 baús originais, a porta de ferro com dois botões, o jigsaw e as entidades de bloco foram preservados. Na integração, regenerar a peça e reaplicar o passo de progressão e loot do Dev 5 para incluir os barris.
+
+`python tests/geracao/teste_mobilia.py industrial_bunker` projeta 11/181 setores sem mobília (6,1%) e alcança a porta, 14 baús e 48 barris a partir da entrada. A lista bruta de `devmine-c1-cenarios.json` tem 126 vazios, não os 111 do resumo. Os 11 restantes ficam na faixa do piso externo em Y=24–27. A conta usa o setor original de 6 × 4 × 6, sem recalcular a amostragem do jogo. `python tools/audit_scenarios.py industrial_bunker` confere o manifesto e as bancadas. Falta repetir no cliente.
+
+## 31/12/2026 — Usina em patamares, aguardando a terceira rodada
+
+Na branch `construcoes-tematicas`, a grade de 81 pontos de `663e67d` foi substituída por cinco sondas locais e o espaçamento retornou a 79/35. A usina A tem 23 peças e B tem 16. A simulação local de sete relevos por variante alcançou 21/21 recipientes com loot e 59/59 portas em cada par. A medição por posição separa a linha de base de 92 e 112 colunas do terreno novo. O teto segue em 20.
+
+[Procedimento e limites](../docs/terreno-usina.md). Ainda falta compilar e executar o medidor na nuvem, confirmar pelo menos 10 inícios em duas seeds, seis buscas abaixo de cinco segundos e a regressão do aviário. Nenhum jogo, servidor, build ou CI nesta revisão local. Cauê aprovou o visual da A em 31/12 às 07h33. O relatório agora compara as duas métricas no mesmo mundo e sonda três casos da A e o maior corte da B fora da área de frequência. O sorteio do marcador marítimo confere, mas a razão da ausência do início não consta no log.
+
+## 31/12/2026 — Filtro da usina e interseções com outros mods
+
+**Branch `construcoes-tematicas`, validação offline.** Merge de `24fbbac` com o ajuste do medidor e o [relatório parcial](../docs/teste-geracao-resultado.md). A usina A/B agora verifica o fundo em 81 pontos. O espaçamento provisório de 46 chunks supõe retenção de um terço. A regra de distância ganhou 38 IDs de terceiros, inclusive os três covis e o cemitério do Ice and Fire. Nenhum NBT, missão ou mod alterado nesta revisão.
+
+- [Método, estimativas e comando da nuvem](../docs/terreno-usina.md). Nas posições antigas de duas sementes, 15 → 0 pares com os grupos adicionados e 3.864 → 3.815 inícios de terceiros projetados. Ainda falta medir a frequência real, o custo e o aviário em (3224, 8).
+- Passaram os três audits, 654 registros de espaçamento e o catálogo da fase 19 (218 fichas, 728 registros). O teste da nuvem passou a registrar cruzamentos de peças. A alteração Java aguarda compilação na nuvem. Estilo das demais construções e cidades aguardam aprovação.
+
+## 31/12/2026 — Equipamento por sala nas ruínas
+
+**Validado offline em `construcoes-tematicas` sobre `c135a3a`.** A estufa sul do campo de pesquisa tinha seis equipamentos soltos. O gerador passou a usar bancadas com coordenadas e orientação por peça. Das 43 famílias originais, 37 usavam a distribuição automática e seis já tinham autoria manual. Mudaram 136 NBT, o inventário e os textos de quatro capítulos. As 1.336 missões continuam no livro.
+
+- [Tabela, seis cortes e instalação](../docs/cenarios-tematicos.md). `audit_scenarios.py` conferiu 164 arquivos ativos distintos. `compare_scenarios.py c135a3a` isolou as 1.969 posições alteradas e confirmou que casca, contêineres, portas, placas, jigsaws e distribuição ficaram intactos.
+- `audit_structures.py` e `audit_progression.py` passaram com os índices locais. Sem cliente, servidor ou CI. Ainda falta validar a rotação, a desmontagem e a sincronização das pistas em multiplayer. Aplicação só para geração nova, sem migração de chunks.
+
 ## 31/12/2026 — Hotfix de conexão com o Packet Fixer
 
 **Estado: mod no pacote; o erro de 21 bits não voltou, mas a entrada no servidor ainda não foi confirmada.** O jogador cai em "carregando terreno". Um registro anterior desta página dava a entrada como confirmada; estava errado. Antes, sem o mod, o Cauê caiu duas vezes em duas tentativas ao entrar no servidor hospedado, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O Viana enviou o hotfix com o Packet Fixer `3.3.1` para o cliente.

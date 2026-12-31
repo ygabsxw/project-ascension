@@ -110,7 +110,7 @@
 			description: [
 				"Bilheteria, passarela e uma composição que nunca saiu. A sala de despacho guarda os melhores baús."
 				"Observe como as plataformas foram desenhadas. As medidas servem para a sua estação de Create."
-				"O trem é cenário e não anda. Os trilhos e semáforos podem ser recolhidos."
+				"O trem é cenário e não anda. Procure um semáforo e um Train Signal junto à parede na estação."
 			]
 			icon: { id: "create:track" }
 			id: "17B25637CC0D1071"
@@ -357,7 +357,7 @@
 			dependencies: ["4B75C5048B644CC2"]
 			description: [
 				"Dois laboratórios, estufas, veículos parados e uma torre de lançamento, tudo em Marte."
-				"A torre tem uma Launch Pad no topo. Se você esqueceu a sua, ela serve para voltar."
+				"O baú no topo da torre traz uma Launch Pad. Coloque a plataforma em uma área livre antes de voltar."
 				"Procure a Amostra Marciana nos laboratórios antes de subir."
 			]
 			icon: { id: "ascension:martian_sample" }

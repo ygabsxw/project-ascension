@@ -1,0 +1,15 @@
+{
+  "name": "ascension:abandoned_nuclear_plant/b_admin",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:abandoned_nuclear_plant_b_admin",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

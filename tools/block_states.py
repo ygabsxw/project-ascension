@@ -61,7 +61,12 @@ BUILTIN = {
 
 # Properties the server registry has but the blockstate files omit (values copied from tests/phase19/registry.js,
 # exported by a real server on 2026-12-30). Exact blocks only: any other unknown property is still an error.
-SERVER_PROPS = {}
+SERVER_PROPS = {
+    # Core 1.21.1, dist/p19/states.json. Os modelos de entidade não expõem essas propriedades.
+    "jurassicreborn:fossil_cleaner": {"facing": H4, "half": ["upper", "lower"], "active": ["true", "false"]},
+    "jurassicreborn:dna_processor": {"facing": H4, "half": ["upper", "lower"]},
+    **{f"hybrid_aquatic:{name}": {"facing": H4} for name in ("bell_buoy", "buoy")},
+}
 _CHAPA = " ".join(f"dndecor:{c}_sheet_metal" for c in ("blue", "cyan", "gray", "green", "orange", "red", "yellow"))
 for _prop, _values, _blocks in (
     ("multiblockslave", ["true", "false"],

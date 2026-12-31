@@ -1,5 +1,7 @@
 # Fase 16 · Integração de estruturas, loot temático e recuperação tecnológica (`0.9.0`)
 
+> **31/12/2026 — Revisóo das ruínas.** O levantamento abaixo registra a Fase 16 original. Para as peças e missões em uso, consulte [equipamentos por cenário](cenarios-tematicos.md) e o [inventário por variante](cenarios/inventario.md). As seis bases substituídas na Fase 19 mantêm a montagem manual.
+
 A Fase 16 transforma as **43 estruturas naturais** (`168` templates, preservando os `36` schematics do Create) em instalações autênticas dos mods instalados, substituindo o banimento genérico de máquinas por uma **política seletiva de recuperação tecnológica**, enriquecendo **188 tabelas de loot** (`common`, `tech` e `vault`, compatíveis com Lootr) e expandindo o livro de quests para **71 capítulos / 610 missões**.
 
 **Escopo preservado:** `pack/lock.json` permanece intacto com **`361` mods** (nenhum mod adicionado ou removido), `10` eras, `14` itens `ascension:*`, `46` receitas base + `8` Fase 14 + `3` datapack, `42` valores positivos de EMC / `97` exclusões, `601` quests anteriores (preservação validada contra `dist/p16/baseline_quest_ids.json`), `43` tipos de estrutura, `168` templates e `36` schematics.

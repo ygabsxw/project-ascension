@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexscaves:volcano",
+      "required": false
+    },
+    {
+      "id": "jurassicreborn:desert_digsite",
+      "required": false
+    },
+    {
+      "id": "jurassicreborn:visitor_centre",
+      "required": false
+    }
+  ]
+}

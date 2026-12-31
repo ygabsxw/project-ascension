@@ -42,7 +42,7 @@
 			dependencies: ["2216E9492026BEB6"]
 			description: [
 				"O bunker industrial guarda Heavy Engineering Blocks, peça cara dos multiblocos do Immersive Engineering."
-				"Quebre com picareta. Depois procure máquinas de processamento nas outras salas, na fábrica automotiva e na mina profunda."
+				"Procure a oficina no andar de faixa laranja e use a picareta. A fábrica automotiva tem compressor e a mina profunda tem uma dupla de britagem e enriquecimento."
 				"Os baús das oficinas têm cabos, circuitos e chapas. O saque do Lootr é individual, então cada jogador abre o seu."
 			]
 			icon: { id: "immersiveengineering:heavy_engineering" }
@@ -81,8 +81,8 @@
 			min_required_dependencies: 1
 			description: [
 				"A usina nuclear abandonada e a hidrelétrica têm carcaças de turbina do Extreme Reactors."
-				"Os reatores nasceram incompletos e sem combustível. Pode desmontar à vontade: nada ali explode ou solta radiação."
-				"Leve tudo que for vidro e carcaça. A sua primeira turbina gasta dezenas desses blocos."
+				"Vá à casa de máquinas e procure o bloco Reinforced Turbine Casing junto à parede. O reator é cenográfico."
+				"Leve as duas carcaças de reserva. Você vai precisar fabricar outras para montar uma turbina."
 			]
 			icon: { id: "bigreactors:reinforced_turbinecasing" }
 			id: "1C424548680C0783"
@@ -120,8 +120,8 @@
 			]
 			min_required_dependencies: 1
 			description: [
-				"As ilhas e postos da Genesis ainda têm um Fossil Cleaner e outras máquinas do Jurassic Reborn."
-				"Recupere primeiro o Fossil Cleaner: ele é o início da cadeia. O DNA Extractor e a Cleaning Station são modelos antigos: servem de decoração, e o DNA Processor faz o trabalho hoje."
+				"Procure o Fossil Cleaner no laboratório da escavação, no parque ou no núcleo de operações das ilhas Genesis."
+				"O Fossil Cleaner lava fósseis. Na escavação e no núcleo de operações, a máquina ao lado é o DNA Processor."
 				"Fósseis e âmbar aparecem nos baús. Guarde as amostras repetidas, porque a leitura de DNA pode falhar."
 			]
 			icon: { id: "jurassicreborn:fossil_cleaner" }
@@ -191,8 +191,8 @@
 			dependencies: ["7BA92A3FD3A14F9B"]
 			description: [
 				"O centro de dados tem gabinetes do Refined Storage, drives do AE2 e computadores do CC: Tweaked."
-				"Machine Casing é a base de quase toda máquina do Refined Storage. Tire uma pilha antes de carregar o resto."
-				"Os discos vêm vazios. Os cofres de servidor podem trazer processadores e componentes de armazenamento."
+				"Procure um Machine Casing na sala de servidores, junto à parede dos drives. Ele serve de base para máquinas do Refined Storage."
+				"O ME Drive vem sem discos. Procure componentes de armazenamento nos cofres do centro de dados."
 			]
 			icon: { id: "refinedstorage:machine_casing" }
 			id: "698483D856C3EBA4"
@@ -273,8 +273,8 @@
 			]
 			min_required_dependencies: 1
 			description: [
-				"Porto, naufrágios e farol têm boias com sino. Elas marcam entrada de porto e ponto de mergulho."
-				"No mesmo passeio, procure difusores de oxigênio, sonar e tanques de lastro do Create Deep Seas para o seu submarino."
+				"Procure o par de boias no armazém do porto, nos cargueiros ou navios de pesquisa naufragados e na doca do farol. Leve a que tem sino."
+				"A base abissal guarda difusor de oxigênio, sonar e tanque de lastro. O submarino acidentado tem sonar, lastro e hélice."
 				"Deixe uma rota de subida livre e marque a entrada antes de descer."
 			]
 			icon: { id: "hybrid_aquatic:bell_buoy" }
