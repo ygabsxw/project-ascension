@@ -15,12 +15,12 @@ ID = "ascension:residential_suburb"
 RELEVOS = ("plano", "inclinado", "acidentado", "agua")
 
 
-def ler(pasta):
+def ler(pasta, alvo=ID):
     pasta = Path(pasta)
     catalogo = json.loads((pasta / "catalogo.json").read_text(encoding="utf-8"))
     arquivo = pasta / "resultados.jsonl"
     casos = [json.loads(x) for x in arquivo.read_text(encoding="utf-8").splitlines()] if arquivo.exists() else []
-    return catalogo, [c for c in casos if c["estrutura"] == ID]
+    return catalogo, [c for c in casos if c["estrutura"] == alvo]
 
 
 def curto(modelo):

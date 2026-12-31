@@ -169,6 +169,12 @@ ANTES = {
 }
 
 
+# 01c3322 mediu 16/30 no subúrbio: a vantagem prevista por subir na ordem de
+# preferência não se confirmou. Estas cidades conservam o sorteio da base,
+# com o quadrado de 7 das vilas mais a distância radial de 8.
+GRADE_DA_BASE = ('residential_suburb', 'abandoned_hospital')
+
+
 def plano(nominal, tabela):
     """Compare cada vizinha com a configuração anterior ao primeiro bairro.
     Mantenha o sorteio quando a perda acumulada prevista não passar de 5%.
@@ -221,9 +227,7 @@ def _plano(nominal, tabela, grades, mudou=()):
                 antes = ANTES[k][3]
                 depois = p['exclusion_zone']['chunk_count']
                 razao *= (VILAS['spacing']**2 - math.pi * depois**2) / (VILAS['spacing']**2 - math.pi * antes**2)
-            # 01c3322 mediu 16/30. A vantagem prevista por subir na ordem
-            # de preferência não se confirmou. Conservar os 30 sorteios da base.
-            if k == 'residential_suburb' or k not in mudou and .951 <= razao <= 1.049:
+            if k in GRADE_DA_BASE or k not in mudou and .951 <= razao <= 1.049:
                 s, separacao = original['spacing'], original['separation']
             else:
                 alvo = original['spacing'] * math.sqrt(razao)
@@ -330,9 +334,9 @@ VILAS = dict(spacing=34, separation=8, salt=10387312)  # minecraft:villages, com
 
 
 def zonas(nominal):
-    # O subúrbio usa o quadrado de 7 mais a distância radial de 8.
+    # GRADE_DA_BASE usa o quadrado de 7 mais a distância radial de 8.
     # Vizinhas consultam a mesma distância radial na função de densidade.
-    return {k: (8 if k == 'residential_suburb' else v[1]['placement']['exclusion_zone']['chunk_count']) + .01
+    return {k: (8 if k in GRADE_DA_BASE else v[1]['placement']['exclusion_zone']['chunk_count']) + .01
             for k, v in nominal.items() if 'exclusion_zone' in v[1]['placement']}
 
 
@@ -367,7 +371,7 @@ def saidas(nominal, tabela, modificadores):
         if k == USINA:
             regras.extend(terreno_usina(spec, alcance[k][1]))
         elif k in ANTES:
-            if k == 'residential_suburb':
+            if k in GRADE_DA_BASE:
                 regras.append(dict(type=CHAO + 'sample_density', density_function='ascension:espaco/vilas',
                                    min_inclusive=zonas(nominal)[k]))
             regras.extend(terreno_bairro(k, spec, alcance[k][1]))

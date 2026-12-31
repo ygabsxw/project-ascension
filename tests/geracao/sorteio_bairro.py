@@ -99,6 +99,19 @@ def projecao(zona, raio=0):
     return vivos
 
 
+def sobra_das_vilas(spacing, separation, salt):
+    """Sem pivôs medidos: fração dos candidatos que passa da zona 5 para o quadrado 7 com raio > 8."""
+    antes = depois = 0
+    for seed in ANTIGA:
+        for i in range(-40, 40):
+            for j in range(-40, 40):
+                c = candidato(seed, i * spacing, j * spacing, spacing, separation, salt)
+                if not vila_perto(seed, *c, 5):
+                    antes += 1
+                    depois += not vila_perto(seed, *c, 7, 8.01)
+    return depois / antes
+
+
 def publicados():
     data = Path(__file__).resolve().parents[2] / "pack/kubejs/data/ascension"
     nome = "residential_suburb.json"

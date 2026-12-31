@@ -1,16 +1,23 @@
-"""Veredito do bairro para dois diretórios de teste_geracao.py --so ascension:residential_suburb."""
+"""Veredito de um bairro para dois diretórios de teste_geracao.py.
+
+    python validar_suburbio.py PASTA1 PASTA2
+    python validar_suburbio.py --id ascension:abandoned_hospital PASTA1 PASTA2
+
+Só o subúrbio tem meta fixa de frequência (24). Nos outros, comparar o total
+impresso com o da mesma rodada em 6d82e8d.
+"""
 import sys
 from resumo_suburbio import ID, ler
 
 
-def validar(rodadas):
+def validar(rodadas, alvo=ID):
     erros, total, seeds = [], 0, set()
     for catalogo, casos in rodadas:
         seed = int(catalogo["seed"])
         seeds.add(seed)
         if catalogo["chunks"] != 640000 or catalogo.get("sorteio_diferencas") != []:
             erros.append(f"{seed}: área ou repetição do sorteio inválida")
-        sorteios = catalogo["sorteios_alvos"][ID]
+        sorteios = catalogo["sorteios_alvos"][alvo]
         previstos = {(p["x"], p["z"]) for p in sorteios}
         total += len(previstos)
         medidos = set()
@@ -46,12 +53,16 @@ def validar(rodadas):
             erros.append(f"{seed}: pivôs ausentes, extras ou repetidos {medidos ^ previstos}")
     if seeds != {19001918, 20261230} or len(rodadas) != 2:
         erros.append("exigir as duas seeds de referência, uma vez cada")
-    if total < 24:
+    print(f"{alvo}: {total} sorteios nas duas seeds")
+    if alvo == ID and total < 24:
         erros.append(f"frequência {total} < 24")
     return erros
 
 
 if __name__ == "__main__":
-    falhas = validar([ler(p) for p in sys.argv[1:]])
+    args, alvo = sys.argv[1:], ID
+    if args[:1] == ["--id"]:
+        alvo, args = args[1], args[2:]
+    falhas = validar([ler(p, alvo) for p in args], alvo)
     print("REPROVADO OU INCOMPLETO" if falhas else "APROVADO", *falhas, sep="\n")
     sys.exit(bool(falhas))

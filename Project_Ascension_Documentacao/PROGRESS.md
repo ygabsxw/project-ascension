@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — hospital com a regra de sorteio do subúrbio
+
+Hospital de volta à grade 53/23, com quadrado 7 e raio > 8 das vilas. Perda calculada para vilas: 89,6% da base, sem medição. Comando de nuvem para subúrbio e hospital juntos em `docs/cidades-validacao.md`. Shopping e estação ainda com a grade ampliada.
+
 ## 31/12/2026 — escadas de rua nas sete cidades
 
 O script `08_ascension_ruas.js` atende as sete, e as 15 peças de rua das outras seis têm caixa de 24 (só o byte da altura mudou). Simulação com o script real passou. Sem validação em jogo. A frequência das seis continua sem medição e a projeção por área já errou no subúrbio. A conferência do `make.py` das vilas não rodou por falta de `dist/p19/evidence.json`.

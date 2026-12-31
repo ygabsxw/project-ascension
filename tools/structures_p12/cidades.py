@@ -425,7 +425,8 @@ def configurar(spec):
     for v, _ in variantes:
         grupos["centro_" + v] = [v]
     spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=54 if sid == SHOP else 52 if sid == METRO else 50,
-                village_exclusion=8, start_projection="terrain_matching", ignore_waterlogging=True,
+                # Fora do quadrado, spacing.py ainda exige raio > 8 (GRADE_DA_BASE).
+                village_exclusion=7 if sid == "abandoned_hospital" else 8, start_projection="terrain_matching", ignore_waterlogging=True,
                 elements=[(sid + "_avenida_" + v, w, partial(via, sid, v)) for v, w in variantes])
     spec["additional_loot_tables"].append("ascension:chests/" + FRACO)
     spec["extra_pools"] = {}

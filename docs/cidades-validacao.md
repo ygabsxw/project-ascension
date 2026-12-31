@@ -51,6 +51,32 @@ python3 tests/geracao/resumo_suburbio.py "$base-19001918" "$base-20261230"
 python3 tests/geracao/validar_suburbio.py "$base-19001918" "$base-20261230"
 ```
 
+## Hospital no mesmo reteste
+
+O hospital recebeu a mesma regra de sorteio do subúrbio: grade 53/23 da base (estava 60/26), quadrado 7 e raio > 8 das vilas. O cálculo da perda para as vilas dá 89,6% da base, sem bioma, cessão ou encosta; não há pivôs medidos do hospital. Com os dois assim, as outras 116 ficam em 95,1% ou mais, e o cenário teórico de terceiros cai para 88,8% (`dungeons_arise:ceryneian_hind` em prado). Shopping e estação ainda usam a grade ampliada.
+
+Comando dos dois juntos, da raiz do commit, com a base `6d82e8d` para a frequência do hospital:
+
+```bash
+novo="$HOME/bairros-$(git rev-parse --short HEAD)"
+ids=ascension:residential_suburb,ascension:abandoned_hospital
+for seed in 19001918 20261230; do
+  python3 tests/geracao/teste_geracao.py --eula --seed "$seed" --quadrado 400 --so "$ids" --por-relevo-prioridade 32 --minutos 150 --limite-servidor 240 --dir "$novo-$seed" || exit 1
+done
+python3 tests/geracao/teste_geracao.py --par "$novo-19001918" "$novo-20261230"
+python3 tests/geracao/validar_suburbio.py "$novo-19001918" "$novo-20261230"
+python3 tests/geracao/validar_suburbio.py --id ascension:abandoned_hospital "$novo-19001918" "$novo-20261230"
+
+git worktree add ../base-bairros 6d82e8d
+cp tests/geracao/*.py tests/geracao/Medicao.java ../base-bairros/tests/geracao/
+for seed in 19001918 20261230; do
+  (cd ../base-bairros && python3 tests/geracao/teste_geracao.py --eula --seed "$seed" --quadrado 400 --so ascension:abandoned_hospital --por-relevo-prioridade 1 --minutos 10 --dir "$HOME/base-hospital-$seed") || exit 1
+done
+python3 -c 'import json,sys; print(sum(len(json.load(open(p+"/catalogo.json"))["sorteios_alvos"]["ascension:abandoned_hospital"]) for p in sys.argv[1:]))' "$HOME/base-hospital-19001918" "$HOME/base-hospital-20261230"
+```
+
+A última linha é o total do hospital na base; o segundo `validar` imprime o total novo.
+
 ## Ruas das outras seis cidades
 
 O script de escadas passou a atender as sete cidades, cada uma com o próprio piso de rua. As 15 peças de rua das seis subiram a caixa de 6 para 24; em cada NBT descompactado só esse byte mudou. `python tests/geracao/teste_cidades.py` roda o script real com degraus de −3, +2, +5 e +17 nas divisas: onde uma rua cruza o degrau, nenhuma conexão, porta ou baú fica perdido. Nas três vilas o corte em x=16 não atravessa rua nesse sorteio. O `make.py` das vilas grava as peças e depois para na conferência, que pede `dist/p19/evidence.json` (índice dos JARs, ausente nesta cópia); essa conferência não rodou.

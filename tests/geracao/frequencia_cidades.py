@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from f19 import spacing as s
-from sorteio_bairro import ANTIGA, publicados
+from sorteio_bairro import ANTIGA, publicados, sobra_das_vilas
 
 
 def zona(t, k):
@@ -51,13 +51,16 @@ def comparar(ref="6d82e8d"):
     if ref == "6d82e8d":
         print("Subúrbio, modelo de área invalidado pelo piloto:", f"{razoes[bairro]:.2%}")
         razoes[bairro] = sum(map(len, publicados().values())) / sum(map(len, ANTIGA.values()))
+        # Hospital sem pivôs medidos: só a perda para as vilas, na mesma grade.
+        razoes["abandoned_hospital"] = sobra_das_vilas(53, 23, 120103)
     for k in s.ANTES:
         print(k, antes["final"][k]["spacing"], depois["final"][k]["spacing"], f"{razoes[k]:.2%}")
     total = sum(taxa(antes, k)*razoes[k] for k in s.ANTES) / sum(taxa(antes, k) for k in s.ANTES)
     demais = sorted((v, k) for k, v in razoes.items() if k not in s.ANTES)
     print("sete", f"{total:.2%}", "demais", len(demais), demais[0], demais[-1])
-    assert min(v for k, v in razoes.items() if k != bairro) >= .95
-    assert max(razoes[k] for k in s.ANTES if k != bairro) <= 1.05
+    fora = s.GRADE_DA_BASE
+    assert min(v for k, v in razoes.items() if k not in fora) >= .95
+    assert max(razoes[k] for k in s.ANTES if k not in fora) <= 1.05
     if ref == "6d82e8d":
         assert razoes[bairro] * 30 >= 24
     # Diagnóstico pessimista por bioma homogêneo. Não há distribuição de biomas
