@@ -1,5 +1,12 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Teste de geração em servidor descartável
+
+**Reprovado, em `claude/teste-geracao`.** Usina A: em 2 de 3 casos inclinados a porta sul da contenção fica tapada ou suspensa e um baú fica sem acesso; no 3º, degrau em 8,9% do contorno. Uma `genesis_aviary_dome` perdeu 6 blocos de porta e 1 baú sob um covil do Ice and Fire. O mod de medição tem três erros de leitura ainda não corrigidos (passarela, fósseis, soterradas). Nada em pack, tools ou construções mudou.
+
+- [Números, coordenadas e o que não rodou](../docs/teste-geracao-resultado.md).
+- **Próxima ação:** decidir a correção da usina (altura da descontaminação em relação à contenção) e das três medições, e rodar de novo.
+
 ## 31/12/2026 — Equipamento por sala nas ruínas
 
 **Validado offline em `construcoes-tematicas` sobre `c135a3a`.** A estufa sul do campo de pesquisa tinha seis equipamentos soltos. O gerador passou a usar bancadas com coordenadas e orientação por peça. Das 43 famílias originais, 37 usavam a distribuição automática e seis já tinham autoria manual. Mudaram 136 NBT, o inventário e os textos de quatro capítulos. As 1.336 missões continuam no livro.
