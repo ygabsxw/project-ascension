@@ -1,5 +1,16 @@
 # Histórico do Project Ascension
 
+## 0.9.0 · 31/12/2026 · Desempenho do cliente e shaders
+
+- **Abertura e JEI mais rápidos.** Um script de cliente evita contas repetidas de três mods: Lightman's Currency (modelos), Farmer's Delight (receitas da tábua) e Every Compat (abas do criativo). Nenhum item, receita ou tag muda. Medições em `docs/otimizacao-resultado.md`.
+- **Shaders em `core` e `visual`, desligados por padrão.** MakeUp Ultra Fast `9.6c` (leve), Complementary Reimagined `r5.10.1` (equilibrado) e Complementary Unbound `r5.10.1` (bonito), do Modrinth, só no cliente. A tecla **K** liga e desliga. Guia em `docs/shaders.md`.
+- Iris `1.8.14-beta.1` e Iris Flywheel Compat `2.4.0` passam a entrar também no `core`, nas versões já travadas. O `fallback` segue sem os dois e sem shaders.
+- Instalação nova vem sem a tecla **R** do Iris, que recarregava os shaders e batia com a roda de magias e o JEI. Quem já joga precisa apagar essa tecla em Controles.
+- Pasta `ajustes/` no cliente, com opções prontas para Windows com placa dedicada e Mac Apple Silicon. Nada é aplicado sozinho.
+- `tools/pack.py` aceita pacotes de shader (`shaderpacks/`, só `.zip`, só Modrinth, só cliente).
+- **O servidor não muda.** A lista de mods, as configurações e os scripts do servidor são os mesmos do commit `c135a3a`; não é preciso reinstalar.
+- Contagens de JARs (cliente/servidor/índice): `core` `372/339/374`, `visual` `373/339/375`, `fallback` `369/338/371`. `core` e `visual` levam mais 3 pacotes de shader. O lock segue com 375 mods, e nenhum mudou de versão.
+
 ## 0.9.0 · 31/12/2026 · Hotfix de conexão
 
 - Acrescenta o Packet Fixer `3.3.1` (Modrinth, MIT) nos dois lados de `core`, `visual` e `fallback`, com `config/packetfixer.properties`. O motivo foi a queda ao entrar no servidor com `CorruptedFrameException: length wider than 21-bit`. **O erro de 21 bits não voltou, mas a entrada ainda não foi confirmada:** em 31/12 o jogador apareceu online e caiu em "carregando terreno" nas duas tentativas. O ajuste é no servidor e está em [SERVIDOR.md](SERVIDOR.md#queda-em-carregando-terreno). O servidor e todos os jogadores precisam atualizar juntos.

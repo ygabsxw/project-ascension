@@ -40,7 +40,9 @@ NativeEvents.onEvent("highest", "net.neoforged.neoforge.client.event.RecipesUpda
 
 // Lightman's Currency 2.3.0.6: itens e blocos sem variante ficam em um ArrayList, percorrido a cada
 // consulta. Com mais de cem mil entradas, montar os modelos levava dezenas de segundos.
-// Trocamos a lista por outra de mesmo conteúdo, com busca por hash.
+// Entregamos a lista já completa e com busca por hash.
+// Blocos e itens não passam pelo JavaScript: o Rhino guardaria a ficha de cada classe deles para sempre,
+// centenas de MB. O Java percorre os registros, e o script só vê as listas e as peças com variante.
 const variantes = { prontas: false };
 const indexaVariantes = () => {
   if (variantes.prontas) return;
@@ -50,26 +52,30 @@ const indexaVariantes = () => {
   const Registros = Java.loadClass("net.minecraft.core.registries.BuiltInRegistries");
   const Lista = Java.loadClass("java.util.ArrayList");
   const Conjunto = Java.loadClass("com.google.common.collect.ImmutableSet");
+  const Predicados = Java.loadClass("com.google.common.base.Predicates");
 
-  const indexa = (campo, registro, consulta) => {
+  const indexa = (campo, registro) => {
     const provedor = Campos.readStaticField(Variantes, campo, true);
-    const nulos = new Lista();
-    const lote = new Lista();
-    Campos.writeField(provedor, "nullValues", lote, true);
-    registro.forEach((entrada) => {
-      consulta(entrada);
-      if (lote.size() >= 256) {
-        nulos.addAll(lote);
-        lote.clear();
-      }
+    const pecas = registro.stream().toList();
+    const nomes = pecas.stream().map(Campos.readField(provedor, "keyGetter", true)).toList();
+    const comVariante = new Lista();
+    Campos.readField(provedor, "providers", true).forEach((regra) => {
+      const respostas = pecas.stream().map(regra).toList();
+      const inicio = { em: 0 };
+      respostas.stream().filter(Predicados.notNull()).toList().forEach((variante) => {
+        const salto = respostas.subList(inicio.em, respostas.size()).indexOf(variante);
+        comVariante.add(nomes.get(inicio.em + salto));
+        inicio.em += salto + 1;
+      });
     });
-    nulos.addAll(lote);
-    Campos.writeField(provedor, "nullValues", Conjunto["copyOf(java.util.Collection)"](nulos).asList(), true);
-    return nulos.size();
+    const semVariante = new Lista(nomes);
+    semVariante.removeIf(Predicados["in"](comVariante));
+    Campos.writeField(provedor, "nullValues", Conjunto["copyOf(java.util.Collection)"](semVariante).asList(), true);
+    return semVariante.size();
   };
-  // Blocos primeiro: a consulta de um item também consulta o bloco dele.
-  const blocos = indexa("BLOCK_PROVIDER", Registros.BLOCK, (b) => Variantes["getVariantBlock(net.minecraft.world.level.block.Block)"](b));
-  const itens = indexa("ITEM_PROVIDER", Registros.ITEM, (i) => Variantes["getVariantItem(net.minecraft.world.item.Item)"](i));
+  // Blocos primeiro: a regra de um item também consulta o bloco dele.
+  const blocos = indexa("BLOCK_PROVIDER", Registros.BLOCK);
+  const itens = indexa("ITEM_PROVIDER", Registros.ITEM);
   console.info(`[Project Ascension] Lightman's Currency: ${blocos} blocos e ${itens} itens sem variante indexados.`);
 };
 NativeEvents.onEvent("highest", "net.neoforged.neoforge.client.event.ModelEvent$ModifyBakingResult", comReserva("Lightman's Currency", indexaVariantes));
@@ -93,7 +99,9 @@ const abaDoEveryCompat = (event) => {
   const opcao = opcaoDaAba();
   if (aba.original === null) aba.original = opcao.get();
   const Registro = Java.loadClass("net.mehvahdjukaar.every_compat.ECRegistry");
-  opcao.setValue(aba.original && event.getTabKey().equals(Registro.MOD_TAB.getKey()));
+  const daVez = event.getTabKey().location().toString();
+  const propria = Registro.MOD_TAB.getKey().location().toString();
+  opcao.setValue(aba.original && daVez === propria);
 };
 NativeEvents.onEvent("highest", "net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent", comReserva("Every Compat", abaDoEveryCompat));
 NativeEvents.onEvent("highest", "net.neoforged.neoforge.client.event.ScreenEvent$Opening", comReserva("Every Compat, volta", devolveAba));

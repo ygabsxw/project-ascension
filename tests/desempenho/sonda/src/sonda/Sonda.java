@@ -6,7 +6,9 @@ import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -88,7 +90,8 @@ public final class Sonda {
         String passo = plano.peek();
         if (passo == null) return;
         espera = 20;
-        switch (passo) {
+        if (passo.startsWith("shader:")) shader(passo.substring(7));
+        else switch (passo) {
             case "memoria" -> memoria();
             case "recarga" -> {
                 ocupado = true;
@@ -122,6 +125,8 @@ public final class Sonda {
             }
             case "fechar" -> mc.setScreen(null);
             case "receitas" -> Receitas.grava(mc.gameDirectory.toPath().resolve("sonda-receitas.txt"));
+            case "teclas" -> teclas(mc);
+            case "foto" -> Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), t -> LOG.info("[SONDA] foto {}", t.getString()));
             case "pausa" -> espera = 200;
             case "sair" -> {
                 marca("saindo", 0);
@@ -130,6 +135,31 @@ public final class Sonda {
             default -> LOG.error("[SONDA] passo desconhecido {}", passo);
         }
         plano.poll();
+    }
+
+    /** Liga o pacote de shader pelo próprio Iris, ou desliga com "shader:nenhum". */
+    private static void shader(String nome) {
+        try {
+            Class<?> iris = Class.forName("net.irisshaders.iris.Iris");
+            Object config = iris.getMethod("getIrisConfig").invoke(null);
+            boolean liga = !nome.equals("nenhum");
+            if (liga) config.getClass().getMethod("setShaderPackName", String.class).invoke(config, nome);
+            config.getClass().getMethod("setShadersEnabled", boolean.class).invoke(config, liga);
+            config.getClass().getMethod("save").invoke(config);
+            long t = System.nanoTime();
+            iris.getMethod("reload").invoke(null);
+            marca("shader_carregado_s", (System.nanoTime() - t) / 1e9);
+            LOG.info("[SONDA] shader pedido={} ativo={} reserva={}", nome,
+                iris.getMethod("getCurrentPackName").invoke(null), iris.getMethod("isFallback").invoke(null));
+        } catch (ReflectiveOperationException x) {
+            LOG.error("[SONDA] shader falhou: {}", nome, x);
+        }
+    }
+
+    private static void teclas(Minecraft mc) {
+        for (KeyMapping k : mc.options.keyMappings) {
+            if (!k.isUnbound()) LOG.info("[SONDA] tecla {} {} {}", k.saveString(), k.getName(), k.getKeyModifier());
+        }
     }
 
     private static void memoria() {

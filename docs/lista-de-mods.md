@@ -2,9 +2,20 @@
 
 - **Plataforma:** Minecraft `1.21.1` · NeoForge `21.1.269` · Java `21`
 - **Total de JARs externos no lock:** **375**
-- **Perfis (cliente / servidor / índice `.mrpack`):** `core` (370/339/372) · `visual` (373/339/375) · `fallback` (369/338/371) · `cosmonautics` lab (21/19/21)
+- **Pacotes de shader no lock:** **3**, contados à parte dos JARs
+- **Perfis (JARs de cliente / servidor / índice `.mrpack`):** `core` (372/339/374) · `visual` (373/339/375) · `fallback` (369/338/371) · `cosmonautics` lab (21/19/21)
 - **Hotfix preservado:** `Productive Bees` `1.21.1-13.14.0` (CurseForge `377897` / `8987967`, compatibilidade com `Botania Revived 3.0.10`).
 - **Fonte:** [pack/lock.json](../pack/lock.json) e [pack/catalog.json](../pack/catalog.json)
+
+## Shaders de 31/12/2026
+
+Só no cliente de `core` e `visual`, desligados por padrão. Iris e Iris Flywheel Compat já estavam no `visual` e passaram a entrar também no `core`. [Guia](shaders.md)
+
+| Pacote de shader | Versão | Nível | Fonte | Licença |
+|---|---|---|---|---|
+| [MakeUp - Ultra Fast](https://modrinth.com/shader/izsIPI7a) | `9.6c` | Leve | modrinth | LGPL-3.0-or-later |
+| [Complementary Shaders - Reimagined](https://modrinth.com/shader/HVnmMxH1) | `r5.10.1` | Equilibrado | modrinth | LicenseRef-Complementary-1.8 |
+| [Complementary Shaders - Unbound](https://modrinth.com/shader/R6NEzAwj) | `r5.10.1` | Bonito | modrinth | LicenseRef-Complementary-1.8 |
 
 ## Hotfix de conexão de 31/12/2026 (+1 JAR)
 
@@ -23,8 +34,8 @@
 | [Cosmonautics: Warp Drive](https://modrinth.com/mod/hS575ieU) | `1.2.1-beta.1` | Espacial (L1–2) | Ambos | todos | modrinth | MIT |
 | [Create Cosmonautics](https://modrinth.com/mod/micg1iTH) | `26.12.310` | Espacial (L1–2) | Ambos | todos | modrinth | GPL-3.0-or-later |
 | [ImmediatelyFast](https://modrinth.com/mod/5ZwdcRci) | `1.6.16+1.21.1-neoforge` | Expansão/Perf (L3) | Cliente | todos | modrinth | LGPL-3.0-or-later |
-| [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/ndHYMY2K) | `1.21.1+2.4.0-release` | Expansão/Perf (L3) | Cliente | `visual` | modrinth | CC0-1.0 |
-| [Iris Shaders](https://modrinth.com/mod/YL57xq9U) | `1.8.14-beta.1+1.21.1-neoforge` | Expansão/Perf (L3) | Cliente | `visual` | modrinth | LGPL-3.0-only |
+| [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/ndHYMY2K) | `1.21.1+2.4.0-release` | Expansão/Perf (L3) | Cliente | `core` e `visual` | modrinth | CC0-1.0 |
+| [Iris Shaders](https://modrinth.com/mod/YL57xq9U) | `1.8.14-beta.1+1.21.1-neoforge` | Expansão/Perf (L3) | Cliente | `core` e `visual` | modrinth | LGPL-3.0-only |
 | [Lithium](https://modrinth.com/mod/gvQqBUqZ) | `mc1.21.1-0.15.4-neoforge` | Expansão/Perf (L3) | Ambos | todos | modrinth | LGPL-3.0-only |
 | [ServerCore](https://modrinth.com/mod/4WWQxlQP) | `1.5.19+1.21.1` | Expansão/Perf (L3) | Servidor | todos | modrinth | MIT |
 | [Sinew](https://modrinth.com/mod/iBgzSrdT) | `1.5.0` | Expansão/Perf (L3) | Ambos | todos | modrinth | MIT |
@@ -225,8 +236,8 @@ O perfil experimental `cosmonautics` (21 mods) permanece preservado para diagnó
 | 187 | [Integrated Terminals](https://modrinth.com/mod/HmLJoQ1K) | `1.21.1-1.11.5` | Ambos | todos | modrinth | MIT |
 | 188 | [Integrated Tunnels](https://modrinth.com/mod/Etqy1Omb) | `1.21.1-1.13.4-951` | Ambos | todos | modrinth | MIT |
 | 189 | [Inventory Profiles Next](https://modrinth.com/mod/O7RBXm3n) | `neoforge-1.21.1-2.2.5` | Cliente | todos | modrinth | AGPL-3.0-or-later |
-| 190 | [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/ndHYMY2K) | `1.21.1+2.4.0-release` | Cliente | `visual` | modrinth | CC0-1.0 |
-| 191 | [Iris Shaders](https://modrinth.com/mod/YL57xq9U) | `1.8.14-beta.1+1.21.1-neoforge` | Cliente | `visual` | modrinth | LGPL-3.0-only |
+| 190 | [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/ndHYMY2K) | `1.21.1+2.4.0-release` | Cliente | `core` e `visual` | modrinth | CC0-1.0 |
+| 191 | [Iris Shaders](https://modrinth.com/mod/YL57xq9U) | `1.8.14-beta.1+1.21.1-neoforge` | Cliente | `core` e `visual` | modrinth | LGPL-3.0-only |
 | 192 | [Iron's Lib](https://modrinth.com/mod/9nfaJPtX) | `1.21.1-2.5.0` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
 | 193 | [Iron's Spells 'n Spellbooks](https://modrinth.com/mod/s4OWxYQQ) | `1.21.1-3.16.5` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
 | 194 | [Jade Addons (Neo/Forge)](https://modrinth.com/mod/xuDOzCLy) | `6.1.2+neoforge` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |

@@ -10841,6 +10841,96 @@
       },
       "dependencies": [],
       "channel": "release"
+    },
+    {
+      "project_id": "izsIPI7a",
+      "version_id": "ymrhTBZ7",
+      "version": "9.6c",
+      "channel": "release",
+      "file_id": "WvMaHAvU",
+      "filename": "MakeUp-UltraFast-9.6c.zip",
+      "url": "https://cdn.modrinth.com/data/izsIPI7a/versions/ymrhTBZ7/MakeUp-UltraFast-9.6c.zip",
+      "size": 407003,
+      "hashes": {
+        "sha1": "57b04255bfc188959785c4404c95491aebb6d28d",
+        "sha512": "a494d1c205aea1408fec0f9e0d29af36074bc675e12d7410f8063d1e711de0dc6e23bd2239fc488ad9d5ce42fc9b60bf2edde81a4c0ddcb078df6768339a51ba"
+      },
+      "folder": "shaderpacks",
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "YL57xq9U",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "HVnmMxH1",
+      "version_id": "fokAwHpM",
+      "version": "r5.10.1",
+      "channel": "release",
+      "file_id": "oejeqDvb",
+      "filename": "ComplementaryReimagined_r5.10.1.zip",
+      "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+      "size": 567666,
+      "hashes": {
+        "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807",
+        "sha512": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e"
+      },
+      "folder": "shaderpacks",
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "YL57xq9U",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "project_id": "R6NEzAwj",
+      "version_id": "6R8q1g3h",
+      "version": "r5.10.1",
+      "channel": "release",
+      "file_id": "VKo7l9SY",
+      "filename": "ComplementaryUnbound_r5.10.1.zip",
+      "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
+      "size": 567670,
+      "hashes": {
+        "sha1": "25b3b06a6101c1e401e1d4074beaa9b23fe77cc5",
+        "sha512": "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02"
+      },
+      "folder": "shaderpacks",
+      "sides": [
+        "client"
+      ],
+      "upstream_environment": {
+        "client": "required",
+        "server": "unsupported"
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "YL57xq9U",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
     }
   ]
 }

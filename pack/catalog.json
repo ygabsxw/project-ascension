@@ -4630,7 +4630,7 @@
       "license": "LGPL-3.0-only",
       "priority": "P2",
       "status": "resolved",
-      "reason": "Fase 17: integrado apenas ao perfil visual (1.8.14-beta.1+1.21.1-neoforge, client-only) para shaders opcionais com Sodium 0.8.15; excluído de core/fallback para estabilidade com Metal/Sable."
+      "reason": "Cliente de core e visual (1.8.14-beta.1+1.21.1-neoforge), com os shaders desligados por padrão. Fora do fallback, que fica sem nenhum shader."
     },
     {
       "name": "Iris & Oculus Flywheel Compat",
@@ -4641,7 +4641,7 @@
       "license": "CC0-1.0",
       "priority": "P2",
       "status": "resolved",
-      "reason": "Fase 17: integrado apenas ao perfil visual (1.21.1+2.4.0-release, client-only) para compatibilidade Flywheel/Create com Iris Shaders."
+      "reason": "Cliente de core e visual (1.21.1+2.4.0-release): mantém o instanciamento do Flywheel/Create quando um shader está ligado."
     },
     {
       "name": "Packet Fixer",
@@ -4654,6 +4654,39 @@
       "status": "resolved",
       "reason": "Hotfix de conexão 31/12/2026: aumenta o limite do prefixo de tamanho dos pacotes de rede (erro 'length wider than 21-bit' na fase de configuração). Nos dois lados, em core, visual e fallback.",
       "source": "https://modrinth.com/mod/packet-fixer"
+    },
+    {
+      "name": "MakeUp - Ultra Fast",
+      "slug": "makeup-ultra-fast-shaders",
+      "provider": "modrinth",
+      "project_id": "izsIPI7a",
+      "mod_id": null,
+      "license": "LGPL-3.0-or-later",
+      "priority": "P2",
+      "status": "resolved",
+      "reason": "Shader leve. LGPL permite redistribuir. Tem programas para Distant Horizons e GLSL 1.20; o autor testou em Windows e Linux, não em Mac."
+    },
+    {
+      "name": "Complementary Shaders - Reimagined",
+      "slug": "complementary-reimagined",
+      "provider": "modrinth",
+      "project_id": "HVnmMxH1",
+      "mod_id": null,
+      "license": "LicenseRef-Complementary-1.8",
+      "priority": "P2",
+      "status": "resolved",
+      "reason": "Shader equilibrado. A licença 1.8 (item 1.2) permite em modpack pelo sistema do Modrinth ou CurseForge, sem alterar o arquivo. Tem programas para Distant Horizons e desliga a luz colorida no Mac."
+    },
+    {
+      "name": "Complementary Shaders - Unbound",
+      "slug": "complementary-unbound",
+      "provider": "modrinth",
+      "project_id": "R6NEzAwj",
+      "mod_id": null,
+      "license": "LicenseRef-Complementary-1.8",
+      "priority": "P2",
+      "status": "resolved",
+      "reason": "Shader bonito. Mesma licença e mesma base do Reimagined, com céu, água e luz mais carregados."
     }
   ]
 }
