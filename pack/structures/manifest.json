@@ -4333,11 +4333,11 @@
       "title": "Estaleiro Orbital Abandonado",
       "phase": 17,
       "size": [
-        33,
-        17,
-        25
+        47,
+        23,
+        35
       ],
-      "blocks_non_air": 772,
+      "blocks_non_air": 2602,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4356,32 +4356,39 @@
           "pool": "ascension:orbital_shipyard_berth",
           "weight": 1,
           "size": [
-            33,
-            17,
-            25
+            47,
+            23,
+            35
           ],
-          "blocks_non_air": 772,
+          "blocks_non_air": 2602,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_shipyard_berth.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:energizer",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:iron_plating_slab",
         "ad_astra:oxygen_loader",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
-        "ad_astra:steel_plating",
-        "ad_astranautics:steel_engine",
         "ae2:crafting_unit",
-        "ae2:quartz_glass",
-        "computercraft:computer_advanced",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
         "mekanism:metallurgic_infuser",
-        "rocketnautics:hologram_block",
-        "rocketnautics:rcs_thruster",
-        "rocketnautics:rocket_thruster",
-        "rocketnautics:thruster_mount"
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },

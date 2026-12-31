@@ -769,9 +769,9 @@
       ]
     ],
     "orbital_shipyard_berth": [
-      16,
+      23,
       [
-        3
+        11
       ]
     ],
     "outer_planets_sanctuary": [
@@ -1561,7 +1561,7 @@
       "nominal": 32,
       "spacing": 31,
       "separation": 13,
-      "perda": 0.083,
+      "perda": 0.095,
       "cede": 5
     },
     "outer_planets_sanctuary": {

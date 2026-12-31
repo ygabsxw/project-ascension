@@ -111,41 +111,450 @@ def build_orbital_relay_satellite() -> StructureCanvas:
 
 
 def build_orbital_shipyard_berth() -> StructureCanvas:
-    """Open truss drydock frame for assembling spacecraft with docking collar and control room."""
-    c = StructureCanvas(33, 17, 25)
-    # Control cabin at west end
-    _hollow(c, 1, 5, 8, 9, 11, 16, STEEL, floor=FLOOR, roof=HULL)
-    _box(c, 9, 7, 10, 9, 9, 14, GLASS)
-    c.set(4, 10, 12, LIGHT)
-    c.set(7, 10, 12, LIGHT)
-    # Gantry truss framing drydock bay
-    for z in (4, 20):
-        _box(c, 10, 3, z, 30, 3, z, S_RIB)
-        _box(c, 10, 13, z, 30, 13, z, S_RIB)
-        for x in (10, 16, 22, 28):
-            _box(c, x, 3, z, x, 13, z, RIB)
-    for x in (10, 16, 22, 28):
-        _box(c, x, 3, 4, x, 3, 20, STRIPE if x in (10, 28) else DARK)
-        _box(c, x, 13, 4, x, 13, 20, RIB)
-    # Docked walkway & ring
-    _box(c, 10, 5, 11, 29, 5, 13, "ad_astra:iron_plating_slab", {"type": "top"})
-    _dock_ring(c, 30, 8, 12, axis="x")
-    # Control cabin & engineering gear
-    c.set(3, 6, 10, "rocketnautics:hologram_block")
-    c.set(3, 6, 14, "computercraft:computer_advanced", {"facing": "east"})
-    c.set(4, 6, 14, "ae2:crafting_unit", {"formed": "false"})
-    c.set(5, 6, 14, "mekanism:metallurgic_infuser", {"facing": "north"})
-    c.set(6, 6, 14, "ad_astra:oxygen_loader", {"facing": "north"})
-    c.set(2, 6, 12, "ad_astra:energizer", {"facing": "east"})
-    c.set(12, 6, 12, "rocketnautics:thruster_mount", {"facing": "east"})
-    c.set(14, 6, 12, "ad_astranautics:steel_engine", {"facing": "west"})
-    c.set(18, 6, 10, "rocketnautics:rocket_thruster", {"facing": "west"})
-    c.set(18, 6, 14, "rocketnautics:rcs_thruster", {"facing": "north"})
-    c.set(5, 6, 9, "create:mechanical_crafter", {"facing": "south"})
-    _chest(c, 7, 6, 9, "south", "p17_shipyard_tech")
-    _chest(c, 7, 6, 15, "north", "p17_shipyard_vault")
-    _solar_wing(c, 2, 12, 1, 8, 6)
-    _solar_wing(c, 2, 12, 18, 8, 23)
+    """Derelict orbital shipyard drydock: 2-deck control tower & workshop, C-frame gantry arches, suspended crane, partially assembled spacecraft stage, dual walkways, solar masts, and docking collar."""
+    c = StructureCanvas(47, 23, 35)
+    cz = 17
+
+    WHITE = "immersiveengineering:sheetmetal_colored_white"
+    LGRAY = "immersiveengineering:sheetmetal_colored_light_gray"
+    ALU = "immersiveengineering:sheetmetal_aluminum"
+    IRON_SM = "immersiveengineering:sheetmetal_iron"
+    STEEL_SM = "immersiveengineering:sheetmetal_steel"
+    COPPER_SM = "immersiveengineering:sheetmetal_copper"
+    ORANGE_SM = "immersiveengineering:sheetmetal_colored_orange"
+    CASING = "tfmg:heavy_machinery_casing"
+    PLATES = "factory_blocks:large_plating"
+    LPIPES = "factory_blocks:large_pipes"
+    HAZARD = "factory_blocks:hazard"
+    RUST = "factory_blocks:rust"
+    VENT = "factory_blocks:vent"
+    MBOX = "factory_blocks:metalbox"
+    CIRC = "factory_blocks:circuit"
+    GCIRC = "factory_blocks:gcircuit"
+    BCIRC = "factory_blocks:bcircuit"
+    SCAF = "immersiveengineering:steel_scaffolding_standard"
+    ASCAF = "immersiveengineering:alu_scaffolding_standard"
+    GRATE = "immersiveengineering:steel_scaffolding_grate_top"
+    SFENCE = "immersiveengineering:steel_fence"
+    AFENCE = "immersiveengineering:alu_fence"
+    CELL_B = "immersiveengineering:slab_sheetmetal_colored_blue"
+    CELL_K = "immersiveengineering:slab_sheetmetal_colored_black"
+    CELL_STEEL = "immersiveengineering:slab_sheetmetal_steel"
+    WIN = "minecraft:light_blue_stained_glass"
+    TINT = "minecraft:tinted_glass"
+    QUARTZ = "minecraft:smooth_quartz"
+    DOOR = "mcwdoors:metal_windowed_door"
+    LAMP = "ad_astra:small_white_industrial_lamp"
+    BLIGHT = "simplylight:illuminant_light_blue_block_on"
+    NW = {"waterlogged": "false"}
+    SLAB_B = {"type": "bottom", "waterlogged": "false"}
+
+    # ------------------------------------------------------------------ 1. Main Spine Keel & Ventral Radiators (X=7..43, Y=4..6)
+    for x in range(7, 44):
+        ring = (x - 7) % 6 == 0 or x in (7, 43)
+        for z in (15, 19):
+            c.set(x, 5, z, SCAF, NW)
+            c.set(x, 6, z, STEEL_SM if ring else SCAF, None if ring else NW)
+        c.set(x, 5, cz, SCAF, NW)
+        if ring:
+            for z in range(15, 20):
+                c.set(x, 5, z, STEEL_SM)
+                c.set(x, 6, z, STEEL_SM)
+    # Central solid anchor block near (23, 6, 17) for spacing.centralizar()
+    for x in range(21, 26):
+        for z in range(16, 19):
+            c.set(x, 6, z, FLOOR)
+
+    # Ventral thermal radiators under keel (X=15 and X=33, Y=1..4)
+    for rx in (15, 33):
+        for y in range(1, 6):
+            c.set(rx, y, cz, SCAF, NW)
+            if y < 5:
+                for dz in (-3, -2, -1, 1, 2, 3):
+                    edge = y in (1, 4) or abs(dz) == 3
+                    c.set(rx, y, cz + dz, IRON_SM if edge else QUARTZ if y % 2 == 0 else LGRAY)
+        c.set(rx, 4, cz, STEEL_SM)
+
+    # ------------------------------------------------------------------ 2. Control Tower & Propulsion Workshop (West: X=5..17, Y=6..18, Z=10..24)
+    # Lower deck (Workshop): X=5..17, Y=6..12, Z=10..24 (chamfered octagonal corners)
+    lower_cells = set()
+    for x in range(5, 18):
+        for z in range(10, 25):
+            dx, dz = abs(x - 11), abs(z - cz)
+            if dx + dz > 11:
+                continue
+            for y in range(6, 13):
+                if y == 6 and (dx > 5 or dz > 6):
+                    continue
+                lower_cells.add((x, y, z))
+
+    # Upper deck (Shipyard Command Bridge): X=6..17, Y=12..18, Z=12..22 (overlooking drydock!)
+    upper_cells = set()
+    for x in range(6, 18):
+        for z in range(12, 23):
+            dx, dz = abs(x - 11.5), abs(z - cz)
+            if dx + dz > 8.5:
+                continue
+            for y in range(12, 19):
+                if y == 18 and (dx > 4.5 or dz > 3.5):
+                    continue
+                upper_cells.add((x, y, z))
+
+    tower_cells = lower_cells | upper_cells
+    n18 = [(a, b, d) for a in (-1, 0, 1) for b in (-1, 0, 1) for d in (-1, 0, 1) if 1 <= abs(a) + abs(b) + abs(d) <= 2]
+    for x, y, z in tower_cells:
+        on_skin = any((x + a, y + b, z + d) not in tower_cells for a, b, d in n18)
+        if not on_skin:
+            c.set(x, y, z, AIR)
+            continue
+        if y >= 13:
+            if y == 18:
+                blk = STEEL_SM if x in (7, 11, 16) else LGRAY
+            elif x == 17 and y in (14, 15, 16) and 14 <= z <= 20:
+                blk = WIN  # Panoramic drydock observation window
+            elif z in (12, 22) and y in (14, 15) and x in (9, 10, 13, 14):
+                blk = TINT
+            elif y == 17:
+                blk = ORANGE_SM if x == 17 or z in (12, 22) else STEEL_SM
+            elif x in (6, 11, 17) and z in (12, 17, 22):
+                blk = STEEL_SM
+            else:
+                blk = WHITE if y in (14, 15) else LGRAY
+        else:
+            if y == 6:
+                blk = STEEL_SM if (x + z) % 2 == 0 else PLATES
+            elif y == 12:
+                blk = STEEL_SM if z in (11, 14, 17, 20, 23) else LGRAY
+            elif y == 11:
+                blk = ORANGE_SM if x in (5, 17) or z in (10, 24) else STEEL_SM
+            elif x == 5 and y in (9, 10) and z in (14, 15, 19, 20):
+                blk = WIN
+            elif z in (10, 24) and y in (9, 10) and x in (8, 9, 13, 14):
+                blk = WIN
+            elif x == 17 and y in (9, 10) and z in (13, 14, 20, 21):
+                blk = WIN
+            elif (x * 7 + y * 11 + z * 5) % 61 == 0 and y in (8, 9):
+                blk = RUST
+            else:
+                blk = WHITE if y in (8, 9, 10) else LGRAY
+        c.set(x, y, z, blk)
+
+    # Interior floor decks (Workshop Y=7, Control Bridge Y=13)
+    for x, y, z in tower_cells:
+        if y == 7 and (x, 8, z) in tower_cells and c.blocks[(x, 8, z)][0] == AIR:
+            if z in (16, 17, 18) or x in (11, 12):
+                c.set(x, 7, z, "minecraft:light_gray_concrete")
+            elif x == 15 and 13 <= z <= 21:
+                c.set(x, 7, z, HAZARD)
+            else:
+                c.set(x, 7, z, HULL)
+        if y == 13 and (x, 14, z) in upper_cells and c.blocks[(x, 14, z)][0] == AIR:
+            c.set(x, 13, z, "minecraft:polished_andesite" if x >= 11 else FLOOR)
+
+    # Roof vents, telemetry mast & comms dish (Y=18..22)
+    for z in (15, 19):
+        c.set(9, 19, z, VENT)
+        c.set(14, 19, z, VENT)
+    # Comms antenna mast at (10, 19..22, 17)
+    c.set(10, 19, cz, CASING)
+    c.set(10, 20, cz, AFENCE, NW)
+    c.set(10, 21, cz, AFENCE, NW)
+    c.set(10, 22, cz, "minecraft:red_stained_glass")
+    c.set(9, 21, cz, "minecraft:lightning_rod", {"facing": "west", "powered": "false", "waterlogged": "false"})
+    c.set(11, 21, cz, "minecraft:lightning_rod", {"facing": "east", "powered": "false", "waterlogged": "false"})
+
+    # ------------------------------------------------------------------ 3. Mast-Mounted Solar Wings on West Side of Tower (X=1..6, Z=2..32)
+    # Vertical truss boom on west wall of tower (X=4, Y=11..15, Z=15..19)
+    for z in range(15, 20):
+        c.set(4, 12, z, SCAF, NW)
+        c.set(4, 14, z, ASCAF, NW)
+    c.set(5, 13, cz, CASING)
+    c.set(4, 13, cz, CASING)
+    c.set(3, 13, cz, CASING)
+    # Continuous solar wing spar extending North (Z=2..14) and South (Z=20..32) at X=3, Y=13
+    for sgn in (-1, 1):
+        for step_i in range(1, 16):
+            z = cz + sgn * step_i
+            c.set(3, 13, z, ASCAF, NW)
+            if step_i <= 2 or step_i % 6 == 0:
+                continue
+            for dx in (-2, -1, 1, 2):
+                x = 3 + dx
+                # Subtle micrometeorite damage on far north tip (zero loose blocks)
+                if sgn == -1 and step_i >= 13 and dx == -2:
+                    continue
+                edge = abs(dx) == 2 or step_i in (3, 15)
+                blk = CELL_STEEL if edge else CELL_K if step_i % 6 == 3 else CELL_B
+                c.set(x, 13, z, blk, SLAB_B)
+        c.set(3, 13, cz + sgn * 15, STEEL_SM)
+    _ref_strut(c, (3, 13, 11), (6, 12, 13), SCAF, NW, keep=True)
+    _ref_strut(c, (3, 13, 23), (6, 12, 21), SCAF, NW, keep=True)
+
+    # ------------------------------------------------------------------ 4. Drydock Gantry Arches & Overhead Crane (X=18..41, Y=5..19, Z=8..26)
+    arch_xs = (20, 26, 32, 38)
+    # Longitudinal side beams at Z=8 and Z=26 (bottom Y=6 and top Y=18)
+    for z in (8, 26):
+        for x in range(18, 42):
+            c.set(x, 6, z, STEEL_SM if x in arch_xs else SCAF, None if x in arch_xs else NW)
+            c.set(x, 18, z, STEEL_SM if x in arch_xs else SCAF, None if x in arch_xs else NW)
+            if x in (18, 41):
+                c.set(x, 7, z, CASING)
+                c.set(x, 17, z, CASING)
+        # Tie west end of gantry beams cleanly into tower hull
+        _ref_strut(c, (18, 6, z), (15, 7, 11 if z < cz else 23), SCAF, NW, keep=True)
+        _ref_strut(c, (18, 18, z), (16, 16, 13 if z < cz else 21), SCAF, NW, keep=True)
+
+    # 4 heavy gantry portal arches wrapping around the drydock bay
+    for ax in arch_xs:
+        is_end = ax in (20, 38)
+        for z in range(8, 27):
+            c.set(ax, 6, z, ORANGE_SM if (is_end and z in (12, 22)) else STEEL_SM if z in (8, 12, 17, 22, 26) else SCAF,
+                  None if (is_end and z in (12, 22)) or z in (8, 12, 17, 22, 26) else NW)
+            c.set(ax, 18, z, STEEL_SM if z in (8, 14, 17, 20, 26) else ASCAF,
+                  None if z in (8, 14, 17, 20, 26) else NW)
+        # Side vertical columns (Z=8 and Z=26) with beveled haunches
+        for z in (8, 26):
+            for y in range(6, 19):
+                blk = ORANGE_SM if (is_end and y in (11, 12)) else CASING if y in (6, 12, 18) else SCAF
+                c.set(ax, y, z, blk, None if blk != SCAF else NW)
+            inner_z = 9 if z == 8 else 25
+            c.set(ax, 7, inner_z, SCAF, NW)
+            c.set(ax, 17, inner_z, SCAF, NW)
+            c.set(ax, 16, inner_z, BLIGHT if is_end else SCAF, None if is_end else NW)
+
+    # Overhead traveling gantry crane trolley at X=29..31, Y=16..19
+    for x in (29, 30, 31):
+        for z in range(8, 27):
+            c.set(x, 19, z, ORANGE_SM if (x == 30 and 14 <= z <= 20) else STEEL_SM if z in (8, 26) else SCAF,
+                  None if (x == 30 and 14 <= z <= 20) or z in (8, 26) else NW)
+    # Crane hoist arm reaching down onto spacecraft fuselage at X=30, Z=17, Y=14..18
+    for y in range(14, 19):
+        c.set(30, y, cz, CASING if y in (18, 15) else SCAF, None if y in (18, 15) else NW)
+    c.set(30, 14, cz - 1, SCAF, NW)
+    c.set(30, 14, cz + 1, SCAF, NW)
+
+    # ------------------------------------------------------------------ 5. Dual Service Walkways & East Docking Collar (X=18..45)
+    # Distribution deck right outside Tower East door (X=18..20, Y=7, Z=11..23)
+    for x in range(18, 21):
+        for z in range(11, 24):
+            rim = z in (11, 23) or (x == 20 and 13 <= z <= 21)
+            c.set(x, 7, z, STEEL_SM if rim else GRATE, None if rim else NW)
+            if x == 20 and 14 <= z <= 20:
+                c.set(x, 8, z, AFENCE, NW)
+        c.set(x, 8, 11, AFENCE, NW)
+        c.set(x, 8, 23, AFENCE, NW)
+    # Connect deck to keel below
+    for z in (12, 17, 22):
+        c.set(19, 6, z, SCAF, NW)
+
+    # North & South catwalks running along drydock bay (X=21..41, Z=11..12 and Z=22..23, Y=7)
+    for x in range(21, 42):
+        for z in (11, 12, 22, 23):
+            c.set(x, 7, z, GRATE if z in (12, 22) else STEEL_SM, NW if z in (12, 22) else None)
+        # Outer handrails (continuous except at gantry columns)
+        if x not in arch_xs:
+            c.set(x, 8, 11, AFENCE, NW)
+            c.set(x, 8, 23, AFENCE, NW)
+        # Struts down to arch bottom beams
+        if x in arch_xs:
+            c.set(x, 7, 10, SCAF, NW)
+            c.set(x, 7, 9, SCAF, NW)
+            c.set(x, 7, 24, SCAF, NW)
+            c.set(x, 7, 25, SCAF, NW)
+
+    # East transverse bridge & octagonal docking collar (X=41..45, Z=11..23)
+    for x in range(41, 45):
+        for z in range(11, 24):
+            if x >= 43 and (z < 14 or z > 20):
+                continue
+            rim = z in (11, 23) or x == 44
+            c.set(x, 7, z, ORANGE_SM if (x == 44 and 15 <= z <= 19) else STEEL_SM if rim else GRATE,
+                  None if rim else NW)
+    # East docking collar ring at X=44, Z=13..21, Y=8..13
+    collar_yz = [
+        (8, 13), (9, 13), (10, 13), (11, 13), (11, 14), (12, 14), (12, 15), (12, 16), (12, 17),
+        (12, 18), (12, 19), (12, 20), (11, 20), (11, 21), (10, 21), (9, 21), (8, 21),
+        (8, 14), (8, 20),
+    ]
+    for y, z in collar_yz:
+        is_light = (y, z) in ((10, 13), (10, 21), (12, 17))
+        c.set(44, y, z, BLIGHT if is_light else ORANGE_SM if (y + z) % 2 == 0 else STEEL_SM)
+    c.set(43, 9, 13, "rocketnautics:hose_anchor", {"facing": "north"})
+    c.set(43, 9, 21, "rocketnautics:hose_anchor", {"facing": "south"})
+
+    # ------------------------------------------------------------------ 6. Partially Assembled Spacecraft Stage in Drydock Cradle (X=22..38, Y=8..13, Z=15..19)
+    # Cradle stanchions linking spacecraft hull cleanly down to keel (X=26 and X=32)
+    for cx_cr in (26, 32):
+        for dz in (-2, 0, 2):
+            c.set(cx_cr, 7, cz + dz, CASING if dz == 0 else SCAF, None if dz == 0 else NW)
+            c.set(cx_cr, 8, cz + dz, STEEL_SM if dz == 0 else SCAF, None if dz == 0 else NW)
+        # Side access catwalk bridges so player can walk right up to inspect the spacecraft engines!
+        for z in (13, 14, 20, 21):
+            c.set(cx_cr, 7, z, GRATE, NW)
+
+    # Spacecraft fuselage core (octagonal cross-section, X=23..36, Y=9..13, Z=15..19)
+    for x in range(23, 37):
+        for y in range(9, 14):
+            for z in range(15, 20):
+                dy, dz = abs(y - 11), abs(z - cz)
+                if dy == 2 and dz == 2:
+                    continue
+                on_shell = dy == 2 or dz == 2 or x in (23, 36)
+                if not on_shell:
+                    # Open internal frame visible at X=29..31 (mid-assembly!)
+                    if 29 <= x <= 31:
+                        c.set(x, y, z, "create:fluid_tank", {"bottom": "false", "top": "false", "shape": "plain"})
+                    else:
+                        c.set(x, y, z, STEEL_SM)
+                    continue
+                if 29 <= x <= 31 and dz == 2 and y == 11:
+                    c.set(x, y, z, "tfmg:steel_pipe")
+                elif x in (24, 28, 32, 36):
+                    c.set(x, y, z, STEEL_SM)
+                elif x in (25, 34):
+                    c.set(x, y, z, ORANGE_SM)
+                elif x == 23 and dy <= 1 and dz <= 1:
+                    c.set(x, y, z, TINT if (y == 11 and dz == 0) else WHITE)
+                else:
+                    c.set(x, y, z, WHITE if y >= 11 else LGRAY)
+    # Nose cone (West end X=22)
+    for y in (10, 11, 12):
+        for z in (16, 17, 18):
+            if abs(y - 11) + abs(z - cz) <= 1:
+                c.set(22, y, z, LGRAY if (y == 11 and z == cz) else WHITE)
+    c.set(21, 11, cz, CASING)
+    # Propulsion cluster (East end X=37..38) — recoverable Era VI-VII space engines!
+    c.set(37, 11, cz, "rocketnautics:thruster_mount", {"facing": "east"})
+    c.set(38, 11, cz, "rocketnautics:engine_nozzle", {"facing": "east", "nozzle_type": "2"})
+    c.set(37, 11, cz - 1, "ad_astranautics:steel_engine", {"facing": "east", "lit": "false", "power": "0"})
+    c.set(37, 11, cz + 1, "rocketnautics:rocket_thruster", {"facing": "east"})
+    c.set(37, 12, cz, "rocketnautics:engine_pipes", {"facing": "east", "pipe_type": "1"})
+    c.set(37, 10, cz, "rocketnautics:engine_pipes", {"facing": "east", "pipe_type": "1"})
+    # RCS attitude thrusters on fuselage flanks
+    c.set(25, 11, 14, "rocketnautics:rcs_thruster", {"facing": "north"})
+    c.set(25, 11, 20, "rocketnautics:rcs_thruster", {"facing": "south"})
+
+    # ------------------------------------------------------------------ 7. South Airlock & EVA Entry Deck (X=9..13, Y=7..12, Z=24..31)
+    for z in range(24, 30):
+        for x in range(9, 14):
+            for y in range(7, 13):
+                wx, wy, wz = x in (9, 13), y in (7, 12), z in (24, 29)
+                if wx and wy:
+                    continue
+                if wx or wy or wz:
+                    if y == 7:
+                        blk = "minecraft:light_gray_concrete" if x == 11 else HULL
+                    elif y == 12:
+                        blk = BLIGHT if (x == 11 and z == 27) else STEEL_SM if z in (24, 27, 29) else LGRAY
+                    elif z == 29:
+                        blk = ORANGE_SM if y == 11 else STEEL_SM
+                    elif z == 27 and wx and y in (9, 10):
+                        blk = WIN
+                    else:
+                        blk = WHITE if y in (8, 9) else LGRAY
+                    c.set(x, y, z, blk)
+                else:
+                    c.set(x, y, z, AIR)
+    # Hand-openable doors on South Airlock (Z=24, Z=29) & East Drydock Exit (X=17, Z=17)
+    for dz_door in (24, 29):
+        c.place_door(11, 8, dz_door, DOOR, facing="south")
+        c.set(11, 10, dz_door, WIN)
+        c.set(11, 11, dz_door, BLIGHT)
+    c.place_door(17, 8, cz, DOOR, facing="east")
+    c.set(17, 10, cz, WIN)
+    c.set(17, 11, cz, BLIGHT)
+    # Clear air right inside/outside doors
+    for y in (8, 9, 10):
+        c.set(11, y, 23, AIR)
+        c.set(11, y, 25, AIR)
+        c.set(11, y, 28, AIR)
+        c.set(16, y, cz, AIR)
+        c.set(18, y, cz, AIR)
+
+    # South external EVA landing platform (Z=30..32)
+    for z in range(30, 33):
+        for x in range(9, 14):
+            rim = x in (9, 13) or z == 32
+            c.set(x, 7, z, ORANGE_SM if (z == 32 and 10 <= x <= 12) else STEEL_SM if z == 32 else SCAF if rim else GRATE,
+                  None if z == 32 else NW)
+            if x in (9, 13) and z < 32:
+                c.set(x, 8, z, AFENCE, NW)
+        c.set(11, 6, z, SCAF, NW)
+    _ref_strut(c, (11, 6, 24), (11, 6, 30), SCAF, NW, keep=True)
+
+    # ------------------------------------------------------------------ 8. Interiors: Airlock, Propulsion Workshop & Command Bridge
+    # --- South Airlock (Z=25..28, Y=8) ---
+    c.set(10, 8, 27, "ad_astra:oxygen_loader", {"facing": "east", "lit": "false", "powered": "false"})
+    c.set(10, 8, 26, MBOX)
+    c.set(12, 8, 27, "minecraft:barrel", {"facing": "up", "open": "false"})
+    c.set(12, 9, 27, "create:gray_toolbox", {"facing": "west", "waterlogged": "false"})
+
+    # --- Internal Ladder Shaft (Workshop Y=8 -> Command Bridge Y=14) ---
+    for y in range(8, 15):
+        c.set(7, y, cz, "ad_astra:steel_pillar", {"axis": "y"})
+        c.set(8, y, cz, "minecraft:ladder", {"facing": "east", "waterlogged": "false"})
+    c.set(8, 15, cz, AIR)
+    c.set(8, 16, cz, AIR)
+    c.set(9, 14, cz, AIR)
+    c.set(9, 15, cz, AIR)
+    c.set(8, 14, cz - 1, AFENCE, NW)
+    c.set(8, 14, cz + 1, AFENCE, NW)
+
+    # --- Propulsion Workshop (Lower Deck, Floor Y=7, Y=8..11) ---
+    # North engineering bench (Z=12, X=9..14) — Mechanical Crafter (cited in quest!) + Metallurgic Infuser
+    c.set(9, 8, 12, CASING)
+    c.set(9, 9, 12, LPIPES)
+    c.set(10, 8, 12, "create:mechanical_crafter", {"facing": "south", "pointing": "up"})
+    c.set(11, 8, 12, "mekanism:metallurgic_infuser", {"facing": "south", "active": "false", "fluid_logged": "empty"})
+    c.set(12, 8, 12, "minecraft:polished_andesite_stairs", {"facing": "north", "half": "top", "shape": "straight", "waterlogged": "false"})
+    c.set(12, 9, 12, "create:gray_toolbox", {"facing": "south", "waterlogged": "false"})
+    c.set(13, 8, 12, "refurbished_furniture:birch_storage_cabinet", {"facing": "south", "hinge": "left", "open": "false"})
+    _chest(c, 14, 8, 12, "south", "p17_shipyard_tech")  # Chest 1 — clear lid!
+    # West tool & spare-parts wall (X=7, Z=13..15 and Z=19..21)
+    c.set(7, 8, 14, MBOX)
+    c.set(7, 9, 14, CIRC)
+    c.set(7, 8, 20, "minecraft:barrel", {"facing": "up", "open": "false"})
+    c.set(7, 8, 21, "refurbished_furniture:birch_crate", {"open": "false"})
+    # South-East diagnostic racks (Z=22, X=13..15)
+    c.set(13, 8, 22, MBOX)
+    c.set(13, 9, 22, GCIRC)
+    c.set(14, 8, 22, MBOX)
+    c.set(14, 9, 22, VENT)
+    c.set(15, 8, 22, CASING)
+    c.set(15, 9, 22, LPIPES)
+    # Workshop ceiling lights
+    for lx, lz in ((10, 15), (14, 15), (10, 19), (14, 19)):
+        if c.blocks.get((lx, 12, lz), (AIR,))[0] != AIR:
+            c.set(lx, 11, lz, LAMP, {"face": "ceiling", "facing": "north"})
+
+    # --- Shipyard Command Bridge (Upper Deck, Floor Y=13, Y=14..17) ---
+    # Panoramic east console desk overlooking the drydock bay (X=15, Z=14..20)
+    for z in range(14, 21):
+        c.set(15, 14, z, "minecraft:polished_andesite_stairs", {"facing": "east", "half": "top", "shape": "straight", "waterlogged": "false"})
+    c.set(15, 15, 15, "computercraft:monitor_normal", {"facing": "west"})
+    c.set(15, 15, 17, "computercraft:computer_normal", {"facing": "west", "state": "off"})
+    c.set(15, 15, 19, "computercraft:monitor_normal", {"facing": "west"})
+    c.set(15, 15, 14, "minecraft:lever", {"face": "floor", "facing": "west", "powered": "false"})
+    c.set(15, 15, 20, "minecraft:lever", {"face": "floor", "facing": "west", "powered": "false"})
+    for z in (15, 17, 19):
+        c.set(13, 14, z, "create:orange_seat" if z == 17 else "create:light_blue_seat", NW)
+    # Central holographic spacecraft schematic table
+    c.set(11, 14, cz, "rocketnautics:hologram_block")
+    # North data & crafting rack (Z=13, X=10..13)
+    c.set(10, 14, 13, "ae2:crafting_unit", {"formed": "false", "powered": "false"})
+    c.set(11, 14, 13, MBOX)
+    c.set(11, 15, 13, BCIRC)
+    c.set(12, 14, 13, "minecraft:lectern", {"facing": "south", "has_book": "false", "powered": "false"})
+    # South vault alcove (Z=21, X=10..13) — Chest 2 (p17_shipyard_vault) with clear lid!
+    c.set(10, 14, 21, "refurbished_furniture:birch_storage_cabinet", {"facing": "north", "hinge": "left", "open": "false"})
+    _chest(c, 11, 14, 21, "north", "p17_shipyard_vault")
+    c.set(12, 14, 21, "minecraft:barrel", {"facing": "up", "open": "false"})
+    # Bridge ceiling lights
+    for lx, lz in ((11, 15), (11, 19), (14, 17)):
+        if c.blocks.get((lx, 18, lz), (AIR,))[0] != AIR:
+            c.set(lx, 17, lz, LAMP, {"face": "ceiling", "facing": "north"})
+
+    _ref_connect_steel_pipes(c)
     return c
 
 
