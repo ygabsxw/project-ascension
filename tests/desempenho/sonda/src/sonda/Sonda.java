@@ -65,7 +65,10 @@ public final class Sonda {
         Screen s = e.getNewScreen();
         if (s != null) LOG.info("[SONDA] tela {}", s.getClass().getName());
         if (s instanceof TitleScreen) tituloVisto = true;
-        if (s instanceof DisconnectedScreen) marca("desconectado", 0);
+        if (s instanceof DisconnectedScreen) {
+            LOG.info("[SONDA] motivo {}", s.getNarrationMessage().getString());
+            marca("desconectado", 0);
+        }
     }
 
     private void desenhada(ScreenEvent.Render.Post e) {
@@ -91,6 +94,7 @@ public final class Sonda {
         if (passo == null) return;
         espera = 20;
         if (passo.startsWith("shader:")) shader(passo.substring(7));
+        else if (passo.startsWith("comando:")) comando(mc, passo.substring(8));
         else switch (passo) {
             case "memoria" -> memoria();
             case "recarga" -> {
@@ -113,7 +117,7 @@ public final class Sonda {
             }
             // Espera o mundo, o fim do JEI e mais dez segundos de jogo parado.
             case "mundo" -> {
-                if (noMundo < 200 || !jeiPronto) return;
+                if (noMundo < 200 || (net.neoforged.fml.ModList.get().isLoaded("jei") && !jeiPronto)) return;
                 if (mc.screen != null) LOG.info("[SONDA] fecha {}", mc.screen.getClass().getName());
                 mc.setScreen(null);
                 marca("mundo_estavel", 0);
@@ -154,6 +158,14 @@ public final class Sonda {
         } catch (ReflectiveOperationException x) {
             LOG.error("[SONDA] shader falhou: {}", nome, x);
         }
+    }
+
+    /** Só em mundo local. Vírgula separa passos, então o comando usa ponto e vírgula no lugar dela. */
+    private static void comando(Minecraft mc, String texto) {
+        var servidor = mc.getSingleplayerServer();
+        servidor.execute(() -> servidor.getCommands().performPrefixedCommand(
+            servidor.createCommandSourceStack().withEntity(servidor.getPlayerList().getPlayers().get(0))
+                .withPosition(servidor.getPlayerList().getPlayers().get(0).position()), texto.replace(';', ',')));
     }
 
     private static void teclas(Minecraft mc) {

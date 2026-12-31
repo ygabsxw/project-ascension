@@ -8,7 +8,7 @@ displayName = "Sonda de desempenho do Project Ascension"
 displayTest = "IGNORE_ALL_VERSION"
 [[dependencies.ascension_sonda]]
 modId = "jei"
-type = "required"
+type = "optional"
 versionRange = "[1,)"
 ordering = "AFTER"
 side = "CLIENT"

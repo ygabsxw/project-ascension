@@ -1,5 +1,19 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Desempenho do cliente e shaders (branch `claude/otimizacao`)
+
+**Estado: pronto para teste em Windows e Mac reais. Nada disso está na `main`.** Tudo foi medido em uma máquina de nuvem sem placa de vídeo; FPS não foi medido.
+
+- **Diagnóstico:** três mods faziam contas repetidas na abertura e no JEI (Lightman's Currency, Farmer's Delight e Every Compat). Medições em [otimizacao-diagnostico.md](../docs/otimizacao-diagnostico.md).
+- **Correção:** `kubejs/client_scripts/02_ascension_desempenho.js`, só no cliente. JEI de 80–91 s para 50–54 s; menu de 179–203 s para 160–174 s. Itens e receitas do JEI conferidos.
+- **Ajustes por máquina:** pasta `ajustes/` no cliente, aplicada à mão.
+- **Shaders:** MakeUp, Complementary Reimagined e Complementary Unbound em `core` e `visual`, desligados. Iris e Iris Flywheel Compat passaram a entrar no `core`. Os três compilaram no `visual` com OpenGL 4.1 simulado.
+- **Contagens de JARs (cliente/servidor/índice):** `core` 372/339/374, `visual` 373/339/375, `fallback` 369/338/371, mais 3 pacotes de shader em `core` e `visual`. As contagens antigas nos registros abaixo ficam como história.
+- **Servidor:** mesma lista de mods, configurações e scripts de `c135a3a`. O cliente novo entrou em um servidor montado daquele commit, sem mudança.
+- **Não testado:** Windows, Mac, placa de vídeo, FPS, o servidor da equipe e a queda em "carregando terreno".
+
+**Falta:** seguir o roteiro de [otimizacao-resultado.md](../docs/otimizacao-resultado.md) nas máquinas reais e decidir sobre as propostas.
+
 ## 31/12/2026 — Hotfix de conexão com o Packet Fixer
 
 **Estado: mod no pacote; o erro de 21 bits não voltou, mas a entrada no servidor ainda não foi confirmada.** O jogador cai em "carregando terreno". Um registro anterior desta página dava a entrada como confirmada; estava errado. Antes, sem o mod, o Cauê caiu duas vezes em duas tentativas ao entrar no servidor hospedado, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O Viana enviou o hotfix com o Packet Fixer `3.3.1` para o cliente.

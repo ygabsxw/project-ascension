@@ -20,7 +20,7 @@ A primeira vez de cada shader demora, e a tela pode parar por alguns segundos.
 | Equilibrado | Complementary Reimagined r5.10.1 | Sim, em placa de 6 GB ou mais | Teste com o perfil **Low** do shader |
 | Bonito | Complementary Unbound r5.10.1 | Só com folga de FPS | Não recomendado em 16 GB |
 
-A coluna de máquinas é uma **estimativa**. Ninguém mediu FPS com shader neste pack.
+A coluna de máquinas é uma **estimativa**. Ninguém mediu FPS com shader neste pack. Os três abriram no `visual` com OpenGL 4.1 simulado em Linux; no Mac real, ainda não foram testados.
 
 Para aliviar: no menu do shader, abra as configurações e escolha um perfil menor. Depois baixe a distância de renderização.
 
