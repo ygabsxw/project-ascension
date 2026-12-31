@@ -1653,33 +1653,314 @@ def build_asteroid_mining_rig() -> StructureCanvas:
 
 
 def build_deep_space_observatory() -> StructureCanvas:
-    """Deep-space science station with hologram command dome, research lab, and observation deck."""
-    c = StructureCanvas(27, 16, 27)
-    # Octagonal/box core
-    _hollow(c, 7, 4, 7, 19, 10, 19, DESH, floor=FLOOR, roof=HULL)
-    _box(c, 9, 11, 9, 17, 14, 17, GLASS)
-    _box(c, 9, 14, 9, 17, 14, 17, STEEL)
-    _box(c, 11, 14, 11, 15, 14, 15, GLASS)
-    c.set(13, 9, 13, LIGHT)
-    # Four symmetric solar wings
-    _solar_wing(c, 1, 7, 11, 6, 15)
-    _solar_wing(c, 20, 7, 11, 25, 15)
-    _solar_wing(c, 11, 7, 1, 15, 6)
-    _solar_wing(c, 11, 7, 20, 15, 25)
-    # Interior labs & command deck
-    c.set(13, 5, 13, "rocketnautics:hologram_block")
-    c.set(9, 5, 9, "rocketnautics:sputnik")
-    c.set(10, 5, 9, "computercraft:computer_advanced", {"facing": "south"})
-    c.set(11, 5, 9, "computercraft:monitor_advanced", {"facing": "south"})
-    c.set(16, 5, 9, "ae2:drive", {"facing": "south"})
-    c.set(17, 5, 9, "ae2:crafting_unit", {"formed": "false"})
-    c.set(9, 5, 17, "ad_astra:oxygen_distributor", {"facing": "north"})
-    c.set(11, 5, 17, "ad_astra:solar_panel")
-    c.set(15, 5, 17, "cosmowarp:crystal_driver", {"facing": "north"})
-    c.set(17, 5, 17, "rocketnautics:magnetic_stabilizer", {"powered": "false"})
-    c.set(13, 5, 17, "refurbished_furniture:oak_chair", {"facing": "north"})
-    _chest(c, 8, 5, 13, "east", "p17_observatory_tech")
-    _chest(c, 18, 5, 13, "west", "p17_observatory_vault")
+    """Derelict deep-space orbital observatory: multi-layer thermal sunshield, 2-deck octagonal science bus & quartz-glass geodesic dome, angled stepped optical telescope tube aimed into deep space, dual mast-mounted solar wings, aft EVA docking airlock, and progression-safe interior (zero crystal_driver)."""
+    import math
+
+    c = StructureCanvas(41, 27, 41)
+    cx, cz = 20, 20
+
+    WHITE = "immersiveengineering:sheetmetal_colored_white"
+    LGRAY = "immersiveengineering:sheetmetal_colored_light_gray"
+    ALU = "immersiveengineering:sheetmetal_aluminum"
+    IRON_SM = "immersiveengineering:sheetmetal_iron"
+    STEEL_SM = "immersiveengineering:sheetmetal_steel"
+    COPPER_SM = "immersiveengineering:sheetmetal_copper"
+    ORANGE_SM = "immersiveengineering:sheetmetal_colored_orange"
+    CASING = "tfmg:heavy_machinery_casing"
+    PLATES = "factory_blocks:large_plating"
+    HAZARD = "factory_blocks:hazard"
+    VENT = "factory_blocks:vent"
+    MBOX = "factory_blocks:metalbox"
+    CIRC = "factory_blocks:circuit"
+    GCIRC = "factory_blocks:gcircuit"
+    BCIRC = "factory_blocks:bcircuit"
+    SCAF = "immersiveengineering:steel_scaffolding_standard"
+    ASCAF = "immersiveengineering:alu_scaffolding_standard"
+    GRATE = "immersiveengineering:steel_scaffolding_grate_top"
+    AFENCE = "immersiveengineering:alu_fence"
+    CELL_B = "immersiveengineering:slab_sheetmetal_colored_blue"
+    CELL_K = "immersiveengineering:slab_sheetmetal_colored_black"
+    CELL_STEEL = "immersiveengineering:slab_sheetmetal_steel"
+    WIN = "minecraft:light_blue_stained_glass"
+    CYAN_G = "minecraft:cyan_stained_glass"
+    TINT = "minecraft:tinted_glass"
+    QUARTZ = "minecraft:smooth_quartz"
+    DOOR = "mcwdoors:metal_windowed_door"
+    LAMP = "ad_astra:small_white_industrial_lamp"
+    BLIGHT = "simplylight:illuminant_light_blue_block_on"
+    NW = {"waterlogged": "false"}
+    SLAB_B = {"type": "bottom", "waterlogged": "false"}
+
+    # ------------------------------------------------------------------ 1. Ventral Multi-Layer Thermal Sunshield (JWST-inspired, Y=4..6)
+    for x in range(11, 30):
+        for z in range(11, 30):
+            dx, dz = abs(x - cx), abs(z - cz)
+            if dx + dz > 13:
+                continue
+            rim = dx + dz == 13 or dx == 9 or dz == 9
+            # Lower golden/desh reflective foil layer (Y=4)
+            c.set(x, 4, z, STEEL_SM if rim else DESH if (x + z) % 2 == 0 else COPPER_SM)
+            # Upper aluminum thermal layer (Y=6, slightly smaller diamond)
+            if dx + dz <= 11:
+                rim2 = dx + dz == 11 or dx == 8 or dz == 8
+                c.set(x, 6, z, STEEL_SM if rim2 else ALU if (dx + dz) % 2 == 0 else WHITE)
+    # Truss struts linking sunshield layers cleanly into observatory keel (Y=5..7)
+    for sx, sz in ((0, 0), (-5, 0), (5, 0), (0, -5), (0, 5), (-4, -4), (4, -4), (-4, 4), (4, 4)):
+        c.set(cx + sx, 5, cz + sz, CASING if (sx == 0 and sz == 0) else SCAF, None if (sx == 0 and sz == 0) else NW)
+        c.set(cx + sx, 7, cz + sz, SCAF, NW)
+
+    # ------------------------------------------------------------------ 2. Main Octagonal 2-Deck Science Core & Geodesic Dome (X=13..27, Y=7..19, Z=13..27)
+    # Lower deck (Lab & Data Archive): X=13..27, Y=7..13, Z=13..27
+    lab_cells = set()
+    for x in range(13, 28):
+        for z in range(13, 28):
+            dx, dz = abs(x - cx), abs(z - cz)
+            if dx + dz > 10:
+                continue
+            for y in range(7, 14):
+                if y == 7 and dx + dz > 9:
+                    continue
+                lab_cells.add((x, y, z))
+
+    # Upper deck (Geodesic Observation Dome): X=15..25, Y=13..19, Z=15..25 (stepped hemisphere)
+    dome_cells = set()
+    for x in range(15, 26):
+        for z in range(15, 26):
+            dx, dz = abs(x - cx), abs(z - cz)
+            if dx + dz > 7:
+                continue
+            for y in range(13, 20):
+                if y == 19 and dx + dz > 3:
+                    continue
+                if y == 18 and dx + dz > 5:
+                    continue
+                if y == 17 and dx + dz > 6:
+                    continue
+                dome_cells.add((x, y, z))
+
+    core_cells = lab_cells | dome_cells
+    n18 = [(a, b, d) for a in (-1, 0, 1) for b in (-1, 0, 1) for d in (-1, 0, 1) if 1 <= abs(a) + abs(b) + abs(d) <= 2]
+    for x, y, z in core_cells:
+        on_skin = any((x + a, y + b, z + d) not in core_cells for a, b, d in n18)
+        if not on_skin:
+            c.set(x, y, z, AIR)
+            continue
+        dx, dz = abs(x - cx), abs(z - cz)
+        if y >= 14:
+            # Geodesic glass dome with steel & orange meridian ribs
+            is_rib = (x == cx) or (z == cz) or (dx == dz and y in (14, 17, 18))
+            if y == 19:
+                blk = STEEL_SM if (dx == 0 or dz == 0) else GLASS
+            elif y == 14:
+                blk = ORANGE_SM if (dx == 5 or dz == 5) else STEEL_SM
+            elif is_rib:
+                blk = STEEL_SM
+            else:
+                blk = GLASS
+        else:
+            if y == 7:
+                blk = PLATES if (x + z) % 2 == 0 else STEEL_SM
+            elif y == 13:
+                blk = STEEL_SM if (dx == 0 or dz == 0 or dx + dz == 10) else LGRAY
+            elif y == 12:
+                blk = ORANGE_SM if (dx == 7 or dz == 7) else STEEL_SM
+            elif (dx == 7 or dz == 7) and y in (10, 11) and (dx <= 2 or dz <= 2) and not (z == 27 and dx <= 1):
+                blk = WIN
+            elif dx + dz == 10:
+                blk = STEEL_SM if y in (8, 12) else LGRAY
+            else:
+                blk = WHITE if y in (9, 10, 11) else LGRAY
+        c.set(x, y, z, blk)
+
+    # Interior floor decks (Lab Floor Y=8, Dome Observation Floor Y=13)
+    for x, y, z in core_cells:
+        if y == 8 and (x, 9, z) in lab_cells and c.blocks[(x, 9, z)][0] == AIR:
+            if abs(x - cx) <= 1 or abs(z - cz) <= 1:
+                c.set(x, 8, z, "minecraft:light_gray_concrete")
+            else:
+                c.set(x, 8, z, HULL)
+        if y == 13 and (x, 14, z) in dome_cells and c.blocks[(x, 14, z)][0] == AIR:
+            c.set(x, 13, z, "minecraft:polished_andesite" if abs(x - cx) <= 2 and abs(z - cz) <= 2 else FLOOR)
+    # Central solid anchor block for spacing.centralizar()
+    c.set(cx, 8, cz, FLOOR)
+
+    # ------------------------------------------------------------------ 3. Monumental Angled Deep-Space Optical Telescope Tube (North-Ascending, Z=3..14, Y=14..24)
+    # Stepped cylindrical barrel climbing upward as it extends North from the observatory hull!
+    tube_cells: set[tuple[int, int, int]] = set()
+    for step_k in range(11):
+        z = 14 - step_k  # Z=14 down to Z=4
+        cy_t = 15 + (step_k * 5) // 10  # climbs smoothly from Y=15 to Y=20
+        rad = 3.15
+        for dx in range(-4, 5):
+            for dy in range(-4, 5):
+                if math.hypot(dx, dy) <= rad:
+                    tube_cells.add((cx + dx, cy_t + dy, z))
+
+    for x, y, z in tube_cells:
+        on_skin = any((x + a, y + b, z + d) not in tube_cells for a, b, d in n18)
+        if not on_skin:
+            if z == 13:
+                # Primary segmented optical mirror inside tube!
+                c.set(x, y, z, CYAN_G if (x + y) % 2 == 0 else GLASS)
+            else:
+                c.set(x, y, z, AIR)
+            continue
+        # Leave front aperture open at Z=4 (keep 6-connected outer rim!)
+        if z == 4 and math.hypot(x - cx, y - 20) < 2.1:
+            c.set(x, y, z, AIR)
+            continue
+        if z in (4, 8, 12):
+            blk = ORANGE_SM if (z == 4 and y >= 20) else STEEL_SM
+        elif z in (5, 9):
+            blk = COPPER_SM if y <= 17 else ALU
+        else:
+            blk = WHITE if y >= 18 else LGRAY
+        c.set(x, y, z, blk)
+
+    # Secondary mirror spider & focal tip at telescope mouth (Z=2..4, Y=20)
+    c.set(cx, 20, 3, CASING)
+    c.set(cx, 20, 2, "minecraft:end_rod", {"facing": "north"})
+    for sdx, sdy in ((3, 0), (-3, 0), (0, 3), (0, -3)):
+        _ref_strut(c, (cx + sdx, 20 + sdy, 4), (cx, 20, 3), AFENCE, NW, keep=True)
+    # Heavy support cradle tying telescope barrel cleanly down to north hull & sunshield
+    _ref_strut(c, (cx - 3, 15, 11), (cx - 4, 11, 13), SCAF, NW, keep=True)
+    _ref_strut(c, (cx + 3, 15, 11), (cx + 4, 11, 13), SCAF, NW, keep=True)
+    _ref_strut(c, (cx, 13, 12), (cx, 7, 13), SCAF, NW, keep=True)
+
+    # Top dome telemetry beacon (Y=20..23)
+    c.set(cx, 20, cz, CASING)
+    c.set(cx, 21, cz, AFENCE, NW)
+    c.set(cx, 22, cz, AFENCE, NW)
+    c.set(cx, 23, cz, "minecraft:red_stained_glass")
+
+    # ------------------------------------------------------------------ 4. Dual Mast-Mounted Solar Wings (West X=2..12, East X=28..38, Y=10)
+    for sgn in (-1, 1):
+        root_x = cx + sgn * 8
+        for dy in (-1, 0, 1):
+            c.set(root_x, 10 + dy, cz, CASING if dy == 0 else STEEL_SM)
+        for i in range(1, 11):
+            x = root_x + sgn * i
+            c.set(x, 10, cz, ASCAF, NW)
+            if i in (1, 6):
+                continue
+            for dz in (-3, -2, -1, 1, 2, 3):
+                if sgn == -1 and i >= 9 and dz <= -2:
+                    continue  # subtle derelict panel loss
+                edge = abs(dz) == 3 or i in (2, 7, 10)
+                c.set(x, 10, cz + dz, CELL_STEEL if edge else CELL_K if i in (4, 8) else CELL_B, SLAB_B)
+        c.set(root_x + sgn * 10, 10, cz, STEEL_SM)
+        _ref_strut(c, (root_x + sgn * 2, 10, cz), (cx + sgn * 7, 12, cz), SCAF, NW, keep=True)
+        _ref_strut(c, (root_x + sgn * 2, 10, cz), (cx + sgn * 7, 8, cz), SCAF, NW, keep=True)
+
+    # ------------------------------------------------------------------ 5. Aft Docking Airlock & EVA Approach Collar (South: Z=27..38)
+    for z in range(27, 34):
+        for x in range(18, 23):
+            for y in range(8, 14):
+                wx, wy, wz = x in (18, 22), y in (8, 13), z in (27, 33)
+                if wx and wy:
+                    continue
+                if wx or wy or wz:
+                    if y == 8:
+                        blk = "minecraft:light_gray_concrete" if x == cx else HULL
+                    elif y == 13:
+                        blk = BLIGHT if (x == cx and z == 30) else STEEL_SM if z in (27, 30, 33) else LGRAY
+                    elif z == 33:
+                        blk = ORANGE_SM if y == 12 else STEEL_SM
+                    elif z == 30 and wx and y in (10, 11):
+                        blk = WIN
+                    else:
+                        blk = WHITE if y in (9, 10) else LGRAY
+                    c.set(x, y, z, blk)
+                else:
+                    c.set(x, y, z, AIR)
+    for dz_door in (27, 33):
+        c.place_door(cx, 9, dz_door, DOOR, facing="south")
+        c.set(cx, 11, dz_door, WIN)
+        c.set(cx, 12, dz_door, BLIGHT)
+    for y in (9, 10, 11):
+        c.set(cx, y, 26, AIR)
+        c.set(cx, y, 28, AIR)
+        c.set(cx, y, 32, AIR)
+
+    # External EVA walkway & octagonal docking ring (Z=34..38)
+    for z in range(34, 39):
+        for x in range(18, 23):
+            rim = x in (18, 22) or z == 38
+            c.set(x, 8, z, ORANGE_SM if (z == 38 and 19 <= x <= 21) else STEEL_SM if z == 38 else SCAF if rim else GRATE,
+                  None if z == 38 else NW)
+            if x in (18, 22) and z < 37:
+                c.set(x, 9, z, AFENCE, NW)
+        c.set(cx, 7, z, SCAF, NW)
+    collar = [
+        (17, 9), (17, 10), (17, 11), (17, 12), (18, 12), (18, 13), (19, 13), (20, 13),
+        (21, 13), (22, 13), (22, 12), (23, 12), (23, 11), (23, 10), (23, 9), (18, 9), (22, 9),
+    ]
+    for x, y in collar:
+        is_light = (x, y) in ((17, 11), (23, 11), (20, 13))
+        c.set(x, y, 37, BLIGHT if is_light else ORANGE_SM if (x + y) % 2 == 0 else STEEL_SM)
+    _ref_strut(c, (cx, 7, 27), (cx, 7, 34), SCAF, NW, keep=True)
+
+    # ------------------------------------------------------------------ 6. Interiors: Airlock, Science Lab (Lower) & Geodesic Dome (Upper)
+    # --- Airlock (Z=28..32, Y=9) ---
+    c.set(19, 9, 30, "ad_astra:oxygen_distributor", {"face": "floor", "facing": "east", "lit": "false", "powered": "false"})
+    c.set(21, 9, 30, "minecraft:barrel", {"facing": "up", "open": "false"})
+    c.set(21, 10, 30, "create:gray_toolbox", {"facing": "west", "waterlogged": "false"})
+
+    # --- Internal Ladder Shaft (Lower Lab Y=9 -> Upper Geodesic Dome Y=14) ---
+    for y in range(9, 15):
+        c.set(cx, y, 24, "ad_astra:steel_pillar", {"axis": "y"})
+        c.set(cx, y, 23, "minecraft:ladder", {"facing": "north", "waterlogged": "false"})
+    c.set(cx, 15, 23, AIR)
+    c.set(cx, 16, 23, AIR)
+    c.set(cx, 14, 22, AIR)
+    c.set(cx, 15, 22, AIR)
+    c.set(19, 14, 23, AFENCE, NW)
+    c.set(21, 14, 23, AFENCE, NW)
+
+    # --- Lower Deck: Science Lab & Telemetry Archive (Floor Y=8, Y=9..12) ---
+    # West computing & AE2 storage wing (X=15, Z=17..23)
+    c.set(15, 9, 17, "ae2:drive", {"facing": "east", "spin": "0"})
+    c.set(15, 10, 17, BCIRC)
+    c.set(15, 9, 18, "ae2:crafting_unit", {"formed": "false", "powered": "false"})
+    c.set(15, 9, 19, MBOX)
+    c.set(15, 10, 19, CIRC)
+    c.set(15, 9, 21, "refurbished_furniture:birch_storage_cabinet", {"facing": "east", "hinge": "left", "open": "false"})
+    _chest(c, 15, 9, 22, "east", "p17_observatory_tech")  # Chest 1 — clear lid!
+    # East stabilizer, Sputnik & solar reserve wing (X=25, Z=17..23)
+    c.set(25, 9, 17, "rocketnautics:magnetic_stabilizer", {"powered": "false"})
+    c.set(25, 10, 17, VENT)
+    c.set(25, 9, 18, "ad_astra:solar_panel", {"facing": "west", "lit": "false", "powered": "false"})
+    c.set(25, 9, 19, CASING)
+    c.set(25, 10, 19, "rocketnautics:sputnik")
+    c.set(25, 9, 21, MBOX)
+    c.set(25, 10, 21, GCIRC)
+    c.set(25, 9, 22, "minecraft:barrel", {"facing": "up", "open": "false"})
+    # North optical calibration bench (Z=15, X=18..22) — NO cosmowarp:crystal_driver (Era VIII)!
+    for x in range(18, 23):
+        c.set(x, 9, 15, "minecraft:polished_andesite_stairs", {"facing": "north", "half": "top", "shape": "straight", "waterlogged": "false"})
+    c.set(19, 10, 15, BCIRC)
+    c.set(20, 10, 15, CASING)
+    c.set(21, 10, 15, GCIRC)
+    # Lab ceiling lights
+    for lx, lz in ((17, 18), (23, 18), (17, 22), (23, 22)):
+        if c.blocks.get((lx, 13, lz), (AIR,))[0] != AIR:
+            c.set(lx, 12, lz, LAMP, {"face": "ceiling", "facing": "north"})
+
+    # --- Upper Deck: Geodesic Observation Dome (Floor Y=13, Y=14..18) ---
+    # Central holographic star-chart table
+    c.set(cx, 14, cz, "rocketnautics:hologram_block")
+    # North astronomical console (Z=17, X=18..22)
+    for x in range(18, 23):
+        c.set(x, 14, 17, "minecraft:polished_andesite_stairs", {"facing": "north", "half": "top", "shape": "straight", "waterlogged": "false"})
+    c.set(19, 15, 17, "computercraft:monitor_advanced", {"facing": "south", "orientation": "north", "state": "none"})
+    c.set(20, 15, 17, "computercraft:computer_advanced", {"facing": "south", "state": "off"})
+    c.set(21, 15, 17, "computercraft:monitor_advanced", {"facing": "south", "orientation": "north", "state": "none"})
+    c.set(20, 14, 18, "refurbished_furniture:oak_chair", {"facing": "north", "tucked": "false"})
+    c.set(17, 14, 20, "minecraft:lectern", {"facing": "east", "has_book": "false", "powered": "false"})
+    # East dome vault chest (Chest 2 — p17_observatory_vault, clear lid!)
+    _chest(c, 23, 14, 20, "west", "p17_observatory_vault")
+    c.set(23, 14, 21, "minecraft:barrel", {"facing": "up", "open": "false"})
+
     return c
 
 

@@ -4541,11 +4541,11 @@
       "title": "Observatório do Espaço Profundo",
       "phase": 17,
       "size": [
+        41,
         27,
-        16,
-        27
+        41
       ],
-      "blocks_non_air": 1048,
+      "blocks_non_air": 2156,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4564,31 +4564,42 @@
           "pool": "ascension:deep_space_observatory",
           "weight": 1,
           "size": [
+            41,
             27,
-            16,
-            27
+            41
           ],
-          "blocks_non_air": 1048,
+          "blocks_non_air": 2156,
           "nbt_file": "pack/kubejs/data/ascension/structure/deep_space_observatory.nbt"
         }
       ],
       "recoverable_equipment": [
         "ad_astra:desh_plating",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:solar_panel",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
+        "ad_astra:steel_pillar",
         "ae2:crafting_unit",
         "ae2:drive",
         "ae2:quartz_glass",
         "computercraft:computer_advanced",
         "computercraft:monitor_advanced",
-        "cosmowarp:crystal_driver",
-        "rocketnautics:hologram_block",
-        "rocketnautics:magnetic_stabilizer",
-        "rocketnautics:sputnik"
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_aluminum",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },
