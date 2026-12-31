@@ -42,12 +42,6 @@
         "abandoned_nuclear_plant_b"
       ],
       "reason": "Exceção temporária: estrutura em reconstrução em paralelo; o passo automático será aplicado na integração."
-    },
-    "orbital_fuel_refinery": {
-      "templates": [
-        "orbital_fuel_refinery"
-      ],
-      "reason": "Exceção temporária: estrutura em ajuste em outra branch; o passo automático será aplicado na integração."
     }
   },
   "forbidden_block_entity_keys": [
