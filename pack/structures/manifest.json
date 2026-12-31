@@ -1802,11 +1802,11 @@
       "title": "Shopping e Centro Comercial Abandonado",
       "phase": 12,
       "size": [
-        62,
-        26,
-        52
+        101,
+        6,
+        9
       ],
-      "blocks_non_air": 51786,
+      "blocks_non_air": 39909,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1817,38 +1817,183 @@
         "regions_unexplored:barley_fields"
       ],
       "heightmap": "WORLD_SURFACE_WG",
-      "jigsaw_depth": 1,
+      "jigsaw_depth": 3,
       "spacing": 72,
       "separation": 32,
       "loot_table": "ascension:chests/p12_city_commercial",
       "additional_loot_tables": [
         "ascension:chests/p12_mall_food",
-        "ascension:chests/p12_mall_cache"
+        "ascension:chests/p12_mall_cache",
+        "ascension:chests/p12_suburb_despensa"
       ],
-      "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_avenida_a.nbt",
       "templates": [
         {
-          "location": "ascension:shopping_arcade_a",
+          "location": "ascension:shopping_arcade_avenida_a",
           "pool": "ascension:shopping_arcade",
           "weight": 3,
           "size": [
-            62,
-            26,
-            52
+            101,
+            6,
+            9
           ],
-          "blocks_non_air": 26692,
+          "blocks_non_air": 911,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_avenida_a.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_avenida_b",
+          "pool": "ascension:shopping_arcade",
+          "weight": 2,
+          "size": [
+            101,
+            6,
+            9
+          ],
+          "blocks_non_air": 911,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_avenida_b.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_livraria",
+          "pool": "ascension:shopping_arcade/livraria",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1426,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_livraria.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_padaria",
+          "pool": "ascension:shopping_arcade/padaria",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1432,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_padaria.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_estacionamento",
+          "pool": "ascension:shopping_arcade/estacionamento",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1008,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_estacionamento.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_feira",
+          "pool": "ascension:shopping_arcade/feira",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 991,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_feira.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_comida",
+          "pool": "ascension:shopping_arcade/comida",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 991,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_comida.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_doca",
+          "pool": "ascension:shopping_arcade/doca",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1046,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_doca.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_floricultura",
+          "pool": "ascension:shopping_arcade/floricultura",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1003,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_floricultura.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_quiosque",
+          "pool": "ascension:shopping_arcade/quiosque",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 948,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_quiosque.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_bosque",
+          "pool": "ascension:shopping_arcade/quiosque",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 927,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_bosque.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_travessa",
+          "pool": "ascension:shopping_arcade/travessa",
+          "weight": 1,
+          "size": [
+            7,
+            6,
+            41
+          ],
+          "blocks_non_air": 290,
+          "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_travessa.nbt"
+        },
+        {
+          "location": "ascension:shopping_arcade_a",
+          "pool": "ascension:shopping_arcade/centro_a",
+          "weight": 1,
+          "size": [
+            52,
+            35,
+            42
+          ],
+          "blocks_non_air": 16363,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_a.nbt"
         },
         {
           "location": "ascension:shopping_arcade_b",
-          "pool": "ascension:shopping_arcade",
-          "weight": 2,
+          "pool": "ascension:shopping_arcade/centro_b",
+          "weight": 1,
           "size": [
-            56,
-            20,
-            60
+            32,
+            29,
+            49
           ],
-          "blocks_non_air": 25094,
+          "blocks_non_air": 11662,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_b.nbt"
         }
       ],

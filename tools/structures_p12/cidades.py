@@ -5,12 +5,15 @@ from random import Random
 from nbt_lib import StructureCanvas
 from . import urban
 from .bairro import FRACO, PASSEIO, VAZIO, entrada, patamar, saida
-from .kit import AIR, bench, door, fill, finish, loot, put, ring, street_lamp, tree
+from .kit import AIR, car, bench, door, fill, finish, loot, put, ring, street_lamp, tree
 from .terreno import _encaixe
 
+SHOP = "shopping_arcade"
 HOSP = "abandoned_hospital"
 # Norte, sul, travessa. A ordem dos lotes segue o sentido oeste-leste.
 BAIRROS = {
+    SHOP: (("livraria", "padaria"), ("estacionamento", "feira", "comida", "doca"),
+           ("floricultura", "quiosque")),
     HOSP: (("farmacia", "clinica"), ("ambulancias", "jardim", "campanha", "apoio"),
            ("capela", "visitas")),
 }
@@ -40,6 +43,8 @@ def via(sid, variante, transversal=False):
                 if rng.random() < .45:
                     continue
                 b = rng.choice(("minecraft:gravel", "minecraft:grass_block", "minecraft:coarse_dirt"))
+            if sid == SHOP and b == PASSEIO:
+                b = "minecraft:bricks" if (i+j) % 5 else "minecraft:polished_granite"
             put(c, x, 0, z, b)
             fill(c, x, 1, z, x, 3, z, AIR)
     if transversal:
@@ -141,11 +146,84 @@ def pavilhao(c, nome):
             bench(c, 4, 1, 9, "north", 3)
 
 
+def shopping(v):
+    if v == "a":
+        return recorte(urban.build_shopping_arcade_a(), 0, 0, 51, 41), 25
+    c = urban.build_shopping_arcade_b()
+    # A cozinha muda para a praça em frente. Os suprimentos ficam dentro da galeria.
+    transferir(c, (32, 6, 58), (23, 6, 46))
+    transferir(c, (13, 6, 57), (28, 6, 46))
+    # Corredor de serviço atrás do balcão e passagem diante da tela.
+    put(c, 14, 6, 26, AIR)
+    fill(c, 33, 2, 4, 34, 2, 4, AIR)
+    return recorte(c, 10, 0, 41, 48), 15
+
+
+def mercado(c, nome, rng):
+    if nome == "estacionamento":
+        fill(c, 1, 0, 1, 13, 0, 14, "minecraft:gray_concrete")
+        for x in (1, 5, 9, 13):
+            fill(c, x, 0, 2, x, 0, 9, "minecraft:white_concrete")
+        car(c, 3, 0, 6, "south", "red", rng)
+        car(c, 11, 0, 6, "north", "black", rng)
+        street_lamp(c, 1, 0, 12, False)
+    elif nome == "doca":
+        fill(c, 0, 0, 2, 14, 0, 13, "minecraft:polished_andesite")
+        urban.truck(c, 5, 0, 7, "south", "blue", rng)
+        for x in (10, 12):
+            fill(c, x, 1, 4, x+1, 2 if x == 10 else 3, 6, "minecraft:spruce_planks")
+        loot(c, 11, 1, 8, FRACO, barrel=True)
+    elif nome in ("livraria", "padaria"):
+        cor = "orange" if nome == "padaria" else "cyan"
+        for y in range(1, 6):
+            ring(c, 1, y, 2, 13, 10, "minecraft:bricks")
+        fill(c, 1, 0, 2, 13, 0, 10, "minecraft:birch_planks")
+        fill(c, 0, 6, 1, 14, 6, 11, "minecraft:dark_oak_planks")
+        ring(c, 1, 7, 2, 13, 10, "minecraft:bricks")
+        for x in (2, 9):
+            fill(c, x, 1, 10, x+3, 4, 10, "minecraft:glass")
+            fill(c, x, 1, 3, x+3, 3, 3, "minecraft:bookshelf" if cor == "cyan" else "minecraft:bricks")
+        door(c, 7, 1, 10, "minecraft:oak_door", "north")
+        for x in range(1, 14):
+            fill(c, x, 4, 11, x, 4, 12, "minecraft:white_wool" if x%2 else f"minecraft:{cor}_wool")
+        fill(c, 3, 1, 7, 6, 1, 7, "minecraft:spruce_planks")
+        loot(c, 4, 1, 6, FRACO, barrel=True)
+        if cor == "orange":
+            fill(c, 10, 7, 3, 11, 9, 4, "minecraft:bricks")
+            for x in (3, 5):
+                put(c, x, 2, 7, "minecraft:cake")
+        else:
+            fill(c, 10, 1, 5, 10, 2, 8, "minecraft:bookshelf")
+        fill(c, 6, 0, 11, 8, 0, 14, PASSEIO)
+    else:
+        fill(c, 1, 0, 1, 13, 0, 13, "minecraft:polished_granite")
+        cor, item = {"feira": ("yellow", "melon"), "floricultura": ("pink", "flower_pot"),
+                     "comida": ("red", "cake"), "quiosque": ("lime", "bookshelf")}[nome]
+        for x in ((2, 9) if nome != "quiosque" else (5,)):
+            for a in (x, x+4):
+                fill(c, a, 1, 4, a, 3, 4, "minecraft:spruce_fence")
+            for a in range(x, x+5):
+                fill(c, a, 4, 3, a, 4, 8, "minecraft:white_wool" if a%2 else f"minecraft:{cor}_wool")
+            fill(c, x, 1, 7, x+4, 1, 7, "minecraft:spruce_planks")
+            for a in (x+1, x+3):
+                put(c, a, 2, 7, "minecraft:"+item)
+        if nome == "floricultura":
+            for x in (3, 10):
+                fill(c, x, 1, 10, x+2, 1, 11, "minecraft:moss_block")
+                for a in range(x, x+3):
+                    put(c, a, 2, 10, "minecraft:poppy")
+        else:
+            bench(c, 3, 1, 11, "north", 3)
+            bench(c, 9, 1, 11, "north", 3)
+
+
 def anexo(nome):
     c = StructureCanvas(15, 12, 15)
     rng = Random(712 + len(nome))
     fill(c, 0, 0, 0, 14, 0, 14, "minecraft:grass_block")
-    if nome in CORES:
+    if any(nome in grupo for grupo in BAIRROS[SHOP]):
+        mercado(c, nome, rng)
+    elif nome in CORES:
         pavilhao(c, nome)
     elif nome == "ambulancias":
         fill(c, 1, 0, 1, 13, 0, 14, "minecraft:gray_concrete")
@@ -179,7 +257,7 @@ def anexo(nome):
 def lote(sid, nome):
     prefixo = f"ascension:{sid}/"
     if nome in ("a", "b"):
-        c, x = hospital(nome)
+        c, x = {HOSP: hospital, SHOP: shopping}[sid](nome)
         return patamar(c, 5, "south", x, False, prefixo)
     c = anexo(nome)
     return patamar(c, 0, "south", c.sx//2, True, prefixo, 9)
@@ -194,7 +272,7 @@ def configurar(spec):
     variantes = [(loc[-1], w) for loc, w, _ in spec["elements"]]
     for v, _ in variantes:
         grupos["centro_" + v] = [v]
-    spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=50,
+    spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=54 if sid == SHOP else 50,
                 village_exclusion=8, start_projection="terrain_matching", ignore_waterlogging=True,
                 elements=[(sid + "_avenida_" + v, w, partial(via, sid, v)) for v, w in variantes])
     spec["additional_loot_tables"].append("ascension:chests/" + FRACO)

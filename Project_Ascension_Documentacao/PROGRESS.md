@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — separar a galeria comercial da feira e da doca
+
+Shopping A ou cinegaleria B com livraria, padaria, feira, comida, entrega e floricultura. Abertos o acesso ao balcão e o corredor da tela. Em 12 montagens sintéticas, todas as 9–10 portas, 5–7 baús e seis barris com tabela por caso foram alcançados. Zero escrita fora. Pendentes os efeitos de geração real.
+
 ## 31/12/2026 — assentar o bairro do hospital em patamares
 
 Base comum em bairro.py e cidades.py. Hospital com torre ou ala de triagem, estacionamento de ambulâncias, farmácia, clínica, tenda, jardim, apoio, capela e visitas ou bosque. O teste sintético de 12 montagens passou nos três relevos com 33 ou 43 portas e nove baús por ocorrência, sem escrita fora das caixas. A simulação de espaçamento compensa perdas acumuladas acima de 5%. As prévias estão fora do Git. Falta validar a geração e o percurso em mundo novo.

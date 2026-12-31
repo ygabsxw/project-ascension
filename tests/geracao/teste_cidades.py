@@ -34,7 +34,7 @@ def imagens(slug, v, caso, seed):
     im.save(destino / f"{slug}-{nome}.png")
 
 
-TITULOS = {"abandoned_hospital": "Hospital Regional"}
+TITULOS = {"shopping_arcade": "Galeria comercial", "abandoned_hospital": "Hospital Regional"}
 
 
 def testar(slug):
