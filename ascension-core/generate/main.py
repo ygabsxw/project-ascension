@@ -4,6 +4,7 @@ import json
 import shutil
 import sys
 
+import survey_lang
 from pixels import sprite, png
 from processes import ALLOYS, NATURAL, DOMAINS, MACHINES, PARTS, key, metal, processes
 
@@ -123,6 +124,7 @@ text('machine.ascensioncore.ring','Base incompleta. Use oito carcaças em anel.'
 text('machine.ascensioncore.waiting','Confira as entradas e a amostra no JEI.', 'Check inputs and sample in JEI.')
 text('machine.ascensioncore.full','Retire a saída.', 'Clear output.')
 text('machine.ascensioncore.paused','Pausa por redstone.', 'Paused by redstone.')
+survey_lang.add(lang)
 for code, words in lang.items():
     write(assets,'lang/'+code,words)
 # Render a larger contact sheet outside of the JAR.
