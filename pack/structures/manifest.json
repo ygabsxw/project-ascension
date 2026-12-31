@@ -4278,11 +4278,11 @@
       "title": "Satélite de Relé Orbital",
       "phase": 17,
       "size": [
-        25,
-        13,
-        19
+        39,
+        21,
+        31
       ],
-      "blocks_non_air": 323,
+      "blocks_non_air": 922,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4301,29 +4301,39 @@
           "pool": "ascension:orbital_relay_satellite",
           "weight": 1,
           "size": [
-            25,
-            13,
-            19
+            39,
+            21,
+            31
           ],
-          "blocks_non_air": 323,
+          "blocks_non_air": 922,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_relay_satellite.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
         "ad_astra:solar_panel",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_pillar",
         "ae2:drive",
-        "ae2:quartz_glass",
         "computercraft:computer_advanced",
         "computercraft:disk_drive",
-        "rocketnautics:magnetic_stabilizer",
-        "rocketnautics:rcs_thruster",
-        "rocketnautics:sputnik",
-        "rocketnautics:titanium_casing"
+        "computercraft:wireless_modem_advanced",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_aluminum",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing"
       ],
       "license": "CC0-1.0"
     },

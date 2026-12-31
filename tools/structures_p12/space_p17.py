@@ -80,33 +80,242 @@ def _dock_ring(c: StructureCanvas, cx: int, cy: int, cz: int, axis: str = "x"):
 
 
 def build_orbital_relay_satellite() -> StructureCanvas:
-    """Compact derelict communications satellite with Sputnik core, solar wings, and telemetry vault."""
-    c = StructureCanvas(25, 13, 19)
-    # Central pressurized bus
-    _hollow(c, 9, 3, 6, 15, 9, 12, TI_CASE, floor=FLOOR, roof=HULL)
-    _box(c, 10, 6, 6, 14, 6, 6, GLASS)
-    _box(c, 10, 6, 12, 14, 6, 12, GLASS)
-    c.set(12, 8, 9, LIGHT)
-    # Solar wings
-    _solar_wing(c, 1, 6, 7, 8, 11)
-    _solar_wing(c, 16, 6, 7, 23, 11)
-    _box(c, 8, 6, 9, 9, 6, 9, S_RIB)
-    _box(c, 15, 6, 9, 16, 6, 9, S_RIB)
-    # Dorsal & ventral comms masts
-    _antenna(c, 12, 10, 9, 2)
-    c.set(12, 2, 9, "rocketnautics:rcs_thruster", {"facing": "down"})
-    c.set(9, 6, 9, "rocketnautics:rcs_thruster", {"facing": "west"})
-    c.set(15, 6, 9, "rocketnautics:rcs_thruster", {"facing": "east"})
-    # Interior equipment (de-energized, recoverable)
-    c.set(12, 4, 9, "rocketnautics:sputnik")
-    c.set(10, 4, 10, "computercraft:computer_advanced", {"facing": "north"})
-    c.set(11, 4, 10, "computercraft:disk_drive", {"facing": "north"})
-    c.set(13, 4, 10, "ae2:drive", {"facing": "north"})
-    c.set(14, 4, 10, "ad_astra:solar_panel")
-    c.set(10, 4, 7, "ad_astra:oxygen_distributor", {"facing": "south"})
-    c.set(14, 4, 7, "rocketnautics:magnetic_stabilizer", {"powered": "false"})
-    _chest(c, 12, 4, 7, "south", "p17_orbital_comms")
-    _chest(c, 12, 4, 11, "north", "p17_orbital_comms_vault")
+    """Derelict long-range orbital relay satellite: 11-block forward parabolic dish with tripod feed horn, cylindrical pressurized telemetry bus, dual mast-mounted solar wings, RCS attitude pods, and walkable aft EVA airlock."""
+    import math
+
+    c = StructureCanvas(39, 21, 31)
+    cx, cy = 19, 10
+
+    WHITE = "immersiveengineering:sheetmetal_colored_white"
+    LGRAY = "immersiveengineering:sheetmetal_colored_light_gray"
+    ALU = "immersiveengineering:sheetmetal_aluminum"
+    IRON_SM = "immersiveengineering:sheetmetal_iron"
+    STEEL_SM = "immersiveengineering:sheetmetal_steel"
+    COPPER_SM = "immersiveengineering:sheetmetal_copper"
+    ORANGE_SM = "immersiveengineering:sheetmetal_colored_orange"
+    CASING = "tfmg:heavy_machinery_casing"
+    PLATES = "factory_blocks:large_plating"
+    VENT = "factory_blocks:vent"
+    MBOX = "factory_blocks:metalbox"
+    CIRC = "factory_blocks:circuit"
+    GCIRC = "factory_blocks:gcircuit"
+    BCIRC = "factory_blocks:bcircuit"
+    SCAF = "immersiveengineering:steel_scaffolding_standard"
+    ASCAF = "immersiveengineering:alu_scaffolding_standard"
+    GRATE = "immersiveengineering:steel_scaffolding_grate_top"
+    AFENCE = "immersiveengineering:alu_fence"
+    CELL_B = "immersiveengineering:slab_sheetmetal_colored_blue"
+    CELL_K = "immersiveengineering:slab_sheetmetal_colored_black"
+    CELL_STEEL = "immersiveengineering:slab_sheetmetal_steel"
+    WIN = "minecraft:light_blue_stained_glass"
+    TINT = "minecraft:tinted_glass"
+    QUARTZ = "minecraft:smooth_quartz"
+    DOOR = "mcwdoors:metal_windowed_door"
+    LAMP = "ad_astra:small_white_industrial_lamp"
+    BLIGHT = "simplylight:illuminant_light_blue_block_on"
+    NW = {"waterlogged": "false"}
+    SLAB_B = {"type": "bottom", "waterlogged": "false"}
+
+    # ------------------------------------------------------------------ 1. Central Cylindrical/Octagonal Bus (X=15..23, Y=6..14, Z=12..21)
+    bus_cells = set()
+    for z in range(12, 22):
+        for x in range(15, 24):
+            for y in range(6, 15):
+                dx, dy = abs(x - cx), abs(y - cy)
+                if dx + dy > 6:
+                    continue  # octagonal cylindrical cross-section
+                if z in (12, 21) and dx + dy > 5:
+                    continue
+                bus_cells.add((x, y, z))
+
+    n18 = [(a, b, d) for a in (-1, 0, 1) for b in (-1, 0, 1) for d in (-1, 0, 1) if 1 <= abs(a) + abs(b) + abs(d) <= 2]
+    for x, y, z in bus_cells:
+        on_skin = any((x + a, y + b, z + d) not in bus_cells for a, b, d in n18)
+        if not on_skin:
+            c.set(x, y, z, AIR)
+            continue
+        if z in (13, 17, 20) and (abs(x - cx) == 4 or abs(y - cy) == 4):
+            blk = STEEL_SM if z == 17 else ORANGE_SM if (z == 13 and y >= cy) else COPPER_SM
+        elif abs(x - cx) == 4 and y in (9, 10, 11) and z in (15, 16, 18, 19):
+            blk = WIN if y == 10 else STEEL_SM
+        elif y == 14 and x == cx and z in (15, 16, 18):
+            blk = TINT
+        elif y == 6:
+            blk = PLATES if (x + z) % 2 == 0 else STEEL_SM
+        elif z == 12:
+            blk = COPPER_SM if (abs(x - cx) + abs(y - cy) <= 2) else STEEL_SM
+        elif z == 21:
+            blk = STEEL_SM if abs(x - cx) >= 3 or abs(y - cy) >= 3 else LGRAY
+        else:
+            blk = WHITE if y >= 10 else LGRAY
+        c.set(x, y, z, blk)
+
+    # Interior floor deck at Y=7 (leaving clear headroom Y=8..12)
+    for x in range(16, 23):
+        for z in range(13, 21):
+            if (x, 8, z) in bus_cells and c.blocks[(x, 8, z)][0] == AIR:
+                c.set(x, 7, z, "minecraft:light_gray_concrete" if x == cx else FLOOR)
+    # Central solid anchor block for spacing.centralizar()
+    c.set(cx, 7, 16, FLOOR)
+
+    # ------------------------------------------------------------------ 2. Forward Parabolic High-Gain Dish (North: Z=3..11, 11-block diameter!)
+    # Gimbal collar connecting bus (Z=12) to dish spine (Z=9..11)
+    for z in (10, 11):
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if abs(dx) + abs(dy) <= 1:
+                    c.set(cx + dx, cy + dy, z, CASING if (dx == 0 and dy == 0) else SCAF,
+                          None if (dx == 0 and dy == 0) else NW)
+    # Concave parabolic dish centered at (cx, cy, Z=9..6), radius 5.3
+    for dx in range(-5, 6):
+        for dy in range(-5, 6):
+            r = math.hypot(dx, dy)
+            if r > 5.35:
+                continue
+            # Paraboloid depth: center at Z=9, mid ring Z=8, outer rim Z=7
+            z_dish = 9 if r < 2.2 else (8 if r < 4.0 else 7)
+            blk = COPPER_SM if r < 1.3 else QUARTZ if r < 3.4 else ALU if r < 4.6 else STEEL_SM
+            if r >= 4.6 and (abs(dx) <= 1 or abs(dy) <= 1):
+                blk = ORANGE_SM
+            c.set(cx + dx, cy + dy, z_dish, blk)
+            # Ensure 6-connectivity between stepped rings
+            if 2.0 <= r < 4.2:
+                c.set(cx + dx, cy + dy, z_dish + 1, IRON_SM if r >= 3.4 else QUARTZ)
+            elif r >= 4.2:
+                c.set(cx + dx, cy + dy, 8, STEEL_SM)
+
+    # Feed horn & 4-leg tripod converging at (cx, cy, Z=3)
+    for z in range(4, 10):
+        c.set(cx, cy, z, SCAF if z >= 7 else AFENCE, NW)
+    c.set(cx, cy, 4, CASING)
+    c.set(cx, cy, 3, COPPER_SM)
+    c.set(cx, cy, 2, "minecraft:end_rod", {"facing": "north"})
+    for sdx, sdy in ((0, 4), (0, -4), (4, 0), (-4, 0)):
+        _ref_strut(c, (cx + sdx, cy + sdy, 7), (cx, cy, 4), AFENCE, NW, keep=True)
+
+    # ------------------------------------------------------------------ 3. Dual Mast-Mounted Solar Wings (West X=1..14, East X=24..37)
+    for sgn in (-1, 1):
+        # Rotary drive pod attached to bus side (X=14 / X=24)
+        pod_x = cx + sgn * 5
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                if abs(dy) + abs(dz) <= 1:
+                    c.set(pod_x, cy + dy, 16 + dz, CASING if (dy == 0 and dz == 0) else STEEL_SM)
+        # Continuous aluminum spar from X=13..2 / X=25..36 at Y=10, Z=16
+        for i in range(1, 14):
+            x = pod_x + sgn * i
+            c.set(x, cy, 16, ASCAF, NW)
+            if i in (1, 7):
+                continue  # inter-panel structural gap bridged by spar
+            for dz in (-3, -2, -1, 1, 2, 3):
+                # Subtle derelict micrometeorite tear on far East outer corner
+                if sgn == 1 and i >= 11 and dz >= 2:
+                    continue
+                edge = abs(dz) == 3 or i in (2, 8, 13)
+                blk = CELL_STEEL if edge else CELL_K if i in (4, 10) else CELL_B
+                c.set(x, cy, 16 + dz, blk, SLAB_B)
+        c.set(pod_x + sgn * 13, cy, 16, STEEL_SM)
+        # Struts bracing wing root to bus hull
+        _ref_strut(c, (pod_x + sgn * 2, cy, 16), (cx + sgn * 4, cy + 2, 16), SCAF, NW, keep=True)
+        _ref_strut(c, (pod_x + sgn * 2, cy, 16), (cx + sgn * 4, cy - 2, 16), SCAF, NW, keep=True)
+
+    # ------------------------------------------------------------------ 4. Dorsal Telemetry Mast, Ventral Sensor & RCS Attitude Pods
+    # Dorsal mast (Y=15..19, Z=17)
+    c.set(cx, 15, 17, CASING)
+    c.set(cx, 16, 17, SCAF, NW)
+    c.set(cx, 17, 17, AFENCE, NW)
+    c.set(cx, 18, 17, AFENCE, NW)
+    c.set(cx, 19, 17, "minecraft:red_stained_glass")
+    c.set(cx - 1, 17, 17, "minecraft:lightning_rod", {"facing": "west", "powered": "false", "waterlogged": "false"})
+    c.set(cx + 1, 17, 17, "minecraft:lightning_rod", {"facing": "east", "powered": "false", "waterlogged": "false"})
+    # Ventral radiator & downward RCS pod (Y=2..5, Z=16)
+    for y in range(3, 6):
+        c.set(cx, y, 16, SCAF, NW)
+        for dx in (-2, -1, 1, 2):
+            c.set(cx + dx, y, 16, IRON_SM if (abs(dx) == 2 or y == 3) else QUARTZ)
+    c.set(cx, 2, 16, "rocketnautics:rcs_thruster", {"facing": "down"})
+    # Side aft RCS thrusters on short mounted booms (Z=20)
+    c.set(14, cy, 20, "rocketnautics:rcs_thruster", {"facing": "west"})
+    c.set(24, cy, 20, "rocketnautics:rcs_thruster", {"facing": "east"})
+    c.set(15, cy, 20, CASING)
+    c.set(23, cy, 20, CASING)
+
+    # ------------------------------------------------------------------ 5. Aft Walkable Airlock & EVA Approach Platform (South: Z=21..29)
+    for z in range(21, 27):
+        for x in range(17, 22):
+            for y in range(7, 13):
+                wx, wy, wz = x in (17, 21), y in (7, 12), z in (21, 26)
+                if wx and wy:
+                    continue
+                if wx or wy or wz:
+                    if y == 7:
+                        blk = "minecraft:light_gray_concrete" if x == cx else HULL
+                    elif y == 12:
+                        blk = BLIGHT if (x == cx and z == 24) else STEEL_SM if z in (21, 24, 26) else LGRAY
+                    elif z == 26:
+                        blk = ORANGE_SM if y == 11 else STEEL_SM
+                    elif z == 24 and wx and y in (9, 10):
+                        blk = WIN
+                    else:
+                        blk = WHITE if y in (8, 9) else LGRAY
+                    c.set(x, y, z, blk)
+                else:
+                    c.set(x, y, z, AIR)
+    # Hand-openable inner & outer doors
+    for dz_door in (21, 26):
+        c.place_door(cx, 8, dz_door, DOOR, facing="south")
+        c.set(cx, 10, dz_door, WIN)
+        c.set(cx, 11, dz_door, BLIGHT)
+    for y in (8, 9, 10):
+        c.set(cx, y, 20, AIR)
+        c.set(cx, y, 22, AIR)
+        c.set(cx, y, 25, AIR)
+
+    # External EVA docking platform (Z=27..29)
+    for z in range(27, 30):
+        for x in range(17, 22):
+            rim = x in (17, 21) or z == 29
+            c.set(x, 7, z, ORANGE_SM if (z == 29 and 18 <= x <= 20) else STEEL_SM if z == 29 else SCAF if rim else GRATE,
+                  None if z == 29 else NW)
+            if x in (17, 21) and z < 29:
+                c.set(x, 8, z, AFENCE, NW)
+        c.set(cx, 6, z, SCAF, NW)
+    _ref_strut(c, (cx, 6, 21), (cx, 6, 27), SCAF, NW, keep=True)
+
+    # ------------------------------------------------------------------ 6. Interior: Telemetry Core, Sputnik & Comms Vault
+    # Airlock equipment
+    c.set(18, 8, 24, "ad_astra:oxygen_distributor", {"face": "floor", "facing": "east", "lit": "false", "powered": "false"})
+    c.set(20, 8, 24, "minecraft:barrel", {"facing": "up", "open": "false"})
+    c.set(20, 9, 24, "create:gray_toolbox", {"facing": "west", "waterlogged": "false"})
+
+    # Central Sputnik telemetry core on north pedestal (Z=14)
+    c.set(cx, 8, 14, CASING)
+    c.set(cx, 9, 14, "rocketnautics:sputnik")
+    # West telemetry & storage rack (X=16, Z=15..19)
+    c.set(16, 8, 15, "computercraft:computer_advanced", {"facing": "east", "state": "off"})
+    c.set(16, 9, 15, "computercraft:wireless_modem_advanced", {"facing": "east", "on": "false", "waterlogged": "false"})
+    c.set(16, 8, 16, "computercraft:disk_drive", {"facing": "east", "state": "empty"})
+    c.set(16, 9, 16, CIRC)
+    c.set(16, 8, 17, "ae2:drive", {"facing": "east", "spin": "0"})
+    c.set(16, 9, 17, BCIRC)
+    _chest(c, 16, 8, 19, "east", "p17_orbital_comms")  # Chest 1 — clear lid!
+    # East stabilizer, spare solar panel & vault (X=22, Z=15..19)
+    c.set(22, 8, 15, "rocketnautics:magnetic_stabilizer", {"powered": "false"})
+    c.set(22, 9, 15, VENT)
+    c.set(22, 8, 16, "ad_astra:solar_panel", {"facing": "west", "lit": "false", "powered": "false"})
+    c.set(22, 8, 17, MBOX)
+    c.set(22, 9, 17, GCIRC)
+    _chest(c, 22, 8, 19, "west", "p17_orbital_comms_vault")  # Chest 2 — clear lid!
+    # North instrument console flanking Sputnik
+    c.set(17, 8, 13, MBOX)
+    c.set(17, 9, 13, VENT)
+    c.set(21, 8, 13, MBOX)
+    c.set(21, 9, 13, VENT)
+    # Ceiling lamps
+    for lx, lz in ((18, 16), (20, 16), (19, 19)):
+        if c.blocks.get((lx, 13, lz), (AIR,))[0] != AIR:
+            c.set(lx, 12, lz, LAMP, {"face": "ceiling", "facing": "north"})
+
     return c
 
 

@@ -763,9 +763,9 @@
       ]
     ],
     "orbital_relay_satellite": [
-      12,
+      19,
       [
-        10
+        7
       ]
     ],
     "orbital_shipyard_berth": [
@@ -1328,10 +1328,10 @@
     },
     "asteroid_mining_rig": {
       "nominal": 28,
-      "spacing": 27,
+      "spacing": 26,
       "separation": 11,
-      "perda": 0.103,
-      "cede": 7
+      "perda": 0.156,
+      "cede": 8
     },
     "automotive_factory": {
       "nominal": 76,
@@ -1370,10 +1370,10 @@
     },
     "deep_space_observatory": {
       "nominal": 34,
-      "spacing": 33,
+      "spacing": 32,
       "separation": 13,
-      "perda": 0.08,
-      "cede": 6
+      "perda": 0.132,
+      "cede": 7
     },
     "field_lab": {
       "nominal": 34,
@@ -1554,8 +1554,8 @@
       "nominal": 24,
       "spacing": 22,
       "separation": 9,
-      "perda": 0.137,
-      "cede": 8
+      "perda": 0.145,
+      "cede": 6
     },
     "orbital_shipyard_berth": {
       "nominal": 32,
