@@ -268,8 +268,10 @@ def validar_buscas(catalogo):
 def avaliar_par(pastas):
     dados = [json.loads((p / "catalogo.json").read_text(encoding="utf-8")) for p in pastas]
     if sorted(c["seed"] for c in dados) != sorted(SEEDS) or any(
-            c["chunks"] != 800**2 or not c.get("verificarUsina") for c in dados):
-        raise Parada("a frequência exige as duas seeds de referência, com --quadrado 400 e usina")
+            c["chunks"] != 800**2 for c in dados) or len({bool(c.get("verificarUsina")) for c in dados}) != 1:
+        raise Parada("o par exige as duas seeds de referência, com --quadrado 400 e a mesma seleção")
+    if not any(c.get("verificarUsina") for c in dados):
+        return par_sem_usina(pastas, dados)
     total = sum(map(total_usinas, dados))
     codigos = [avaliar(p, frequencia=total) for p in pastas]
     codigo = 1 if total < 10 or 1 in codigos else max(codigos)
@@ -278,6 +280,26 @@ def avaliar_par(pastas):
     print(texto)
     for p in pastas:
         (p / "FREQUENCIA.md").write_text(texto + "\n", encoding="utf-8")
+    return codigo
+
+
+def par_sem_usina(pastas, dados):
+    """Junta rodadas com --so sem a usina: sem critério de frequência; os demais valem por seed."""
+    codigos = [avaliar(p) for p in pastas]
+    codigo = 1 if 1 in codigos else max(codigos)
+    por_seed, total = [], {}
+    for c in dados:
+        contagem = {}
+        for g in c["grupos"]:
+            nome = g["chave"].split("|")[0]
+            contagem[nome] = contagem.get(nome, 0) + g["sorteios"]
+            total[nome] = total.get(nome, 0) + g["sorteios"]
+        por_seed.append(f"{c['seed']}: {contagem}")
+    texto = (f"{['APROVADO', 'REPROVADO', 'INCONCLUSIVO'][codigo]} (critérios automáticos, sem usina) — "
+             f"sorteios somados {total}; " + "; ".join(por_seed))
+    print(texto)
+    for p in pastas:
+        (p / "PAR.md").write_text(texto + "\n", encoding="utf-8")
     return codigo
 
 

@@ -12,6 +12,8 @@ import java.util.function.IntConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.HolderSet;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -139,6 +141,25 @@ public final class Medicao {
             }
         }
 
+        JsonObject outrasBuscas = new JsonObject();
+        for (String id : textos(cfg, "so")) {
+            if (id.equals(USINA)) continue;
+            var alvo = HolderSet.<Structure>direct(estruturas.getHolder(ResourceLocation.parse(id)).orElseThrow());
+            JsonArray lista = new JsonArray();
+            for (var pos : List.of(BlockPos.ZERO, new BlockPos(4000, 0, 4000), new BlockPos(-4000, 0, 4000))) {
+                long inicio = System.nanoTime();
+                var achado = gerador.findNearestMapStructure(nivel, alvo, pos, 100, false);
+                long nanos = System.nanoTime() - inicio;
+                JsonObject item = new JsonObject();
+                item.addProperty("origem", pos.getX() + "," + pos.getZ());
+                item.addProperty("segundos", nanos / 1e9);
+                if (achado != null) item.addProperty("destino", achado.getFirst().toShortString());
+                lista.add(item);
+                LOG.info("MEDICAO locate {} de {},{} em {} s", id, pos.getX(), pos.getZ(), nanos / 1e9);
+            }
+            outrasBuscas.add(id, lista);
+        }
+
         int q = cfg.get("quadrado").getAsInt();
         List<ChunkPos> chunks = new ArrayList<>();
         for (int x = -q; x < q; x++) for (int z = -q; z < q; z++) chunks.add(new ChunkPos(x, z));
@@ -176,6 +197,33 @@ public final class Medicao {
                 .map(h -> h.key().location().toString())
                 .filter(id -> achados.stream().noneMatch(s -> s.id.equals(id)))
                 .forEach(semSorteio::add);
+
+        JsonObject todos = new JsonObject();
+        for (String id : textos(cfg, "so")) {
+            if (id.equals(USINA)) continue;
+            JsonArray lista = new JsonArray();
+            var ordem = achados.stream().filter(x -> x.id.equals(id))
+                    .sorted(Comparator.comparingInt((Sorteio x) -> x.chunk.x).thenComparingInt(x -> x.chunk.z)).toList();
+            for (Sorteio x : ordem) {
+                Caso pelaCaixa = classificar(nivel, x);
+                // Janela fixa em volta do pivô do jigsaw: comparável entre revisões com caixas diferentes.
+                int px = x.chunk.getMinBlockX(), pz = x.chunk.getMinBlockZ();
+                Caso janela = classificar(nivel, new Sorteio(x.id, x.estrutura, x.chunk,
+                        new int[] {px - 60, pz - 60, px + 60, pz + 60}, x.modelo, x.pecas));
+                JsonObject item = new JsonObject();
+                item.addProperty("x", px);
+                item.addProperty("z", pz);
+                item.addProperty("modelo", x.modelo);
+                item.addProperty("pecas", x.pecas);
+                item.addProperty("relevo", pelaCaixa.relevo);
+                item.addProperty("desnivel", pelaCaixa.desnivel);
+                item.addProperty("relevo_janela", janela.relevo);
+                item.addProperty("desnivel_janela", janela.desnivel);
+                lista.add(item);
+                if (lista.size() % 25 == 0) LOG.info("MEDICAO classificando {}/{}", lista.size(), ordem.size());
+            }
+            todos.add(id, lista);
+        }
 
         int porRelevo = cfg.get("porRelevo").getAsInt(), porRelevoPrioridade = cfg.get("porRelevoPrioridade").getAsInt();
         List<String> prioridade = textos(cfg, "prioridade"), so = textos(cfg, "so");
@@ -252,6 +300,8 @@ public final class Medicao {
         out.add("grupos", catalogo);
         out.add("referenciasUsina", referencias);
         out.add("locate", buscas);
+        out.add("locate_alvos", outrasBuscas);
+        out.add("sorteios_alvos", todos);
         out.addProperty("verificarUsina", !buscas.isEmpty());
         out.add("semSorteio", semSorteio);
         JsonArray e = new JsonArray();
@@ -332,9 +382,17 @@ public final class Medicao {
 
     private void medir(ServerLevel nivel, Caso caso, JsonObject linha) {
         Sorteio s = caso.sorteio;
+        boolean alvo = textos(JsonParser.parseString(config).getAsJsonObject(), "so").contains(s.id) && !s.id.equals(USINA);
+        if (alvo) linha.addProperty("ms_montagem", montagem(nivel, s));
+        long antes = System.nanoTime();
+        int pedidos = 0;
         for (int cx = (s.caixa[0] - MARGEM) >> 4; cx <= (s.caixa[2] + MARGEM) >> 4; cx++)
-            for (int cz = (s.caixa[1] - MARGEM) >> 4; cz <= (s.caixa[3] + MARGEM) >> 4; cz++)
+            for (int cz = (s.caixa[1] - MARGEM) >> 4; cz <= (s.caixa[3] + MARGEM) >> 4; cz++) {
                 nivel.getChunk(cx, cz);
+                pedidos++;
+            }
+        linha.addProperty("ms_geracao", (System.nanoTime() - antes) / 1e6);
+        linha.addProperty("chunks_gerados", pedidos);
         ChunkAccess origem = nivel.getChunk(s.chunk.x, s.chunk.z);
         StructureStart inicio = nivel.structureManager().getStartForStructure(SectionPos.bottomOf(origem), s.estrutura, origem);
         if (inicio == null || !inicio.isValid()) {
@@ -453,7 +511,7 @@ public final class Medicao {
         linha.add("borda_retangulo", resumo(retangulo));
 
         // Conteúdo: baús com tabela de loot e portas dentro das peças.
-        int baus = 0, portas = 0;
+        int baus = 0, portas = 0, entidades = 0;
         for (var p : inicio.getPieces()) {
             var b = p.getBoundingBox();
             for (int x = b.minX(); x <= b.maxX(); x++) {
@@ -464,6 +522,7 @@ public final class Medicao {
                         if (BuiltInRegistries.BLOCK.getKey(bloco.getBlock()).getPath().endsWith("_door")) portas++;
                         if (bloco.hasBlockEntity()) {
                             var be = nivel.getBlockEntity(pos);
+                            if (be != null) entidades++;
                             if (be != null && be.saveWithoutMetadata(nivel.registryAccess()).contains("LootTable")) baus++;
                         }
                     }
@@ -485,11 +544,336 @@ public final class Medicao {
         } else {
             linha.addProperty("colunas_soterradas", 0);
         }
+        linha.addProperty("entidades_caixas", entidades);
         linha.addProperty("baus", baus);
         linha.addProperty("portas", portas);
         linha.add("pecas", nomes);
         linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
                 .unwrapKey().map(k -> k.location().toString()).orElse("?"));
+        if (alvo) {
+            bairro(nivel, inicio, dona, natural, x0, z0, linha);
+            // Por último: repõe os blocos para cronometrar só a escrita das peças (aproximação: mundo vivo).
+            try {
+                var sorte = RandomSource.create(1);
+                long t = System.nanoTime();
+                for (int cx = c[0] >> 4; cx <= (c[2] >> 4); cx++)
+                    for (int cz = c[1] >> 4; cz <= (c[3] >> 4); cz++) {
+                        var ch = new ChunkPos(cx, cz);
+                        inicio.placeInChunk(nivel, nivel.structureManager(), nivel.getChunkSource().getGenerator(), sorte,
+                                new BoundingBox(ch.getMinBlockX(), nivel.getMinBuildHeight(), ch.getMinBlockZ(),
+                                        ch.getMaxBlockX(), nivel.getMaxBuildHeight() - 1, ch.getMaxBlockZ()), ch);
+                    }
+                linha.addProperty("ms_colocacao", (System.nanoTime() - t) / 1e6);
+            } catch (Throwable x) {
+                LOG.warn("MEDICAO colocacao falhou", x);
+                linha.addProperty("erro_colocacao", String.valueOf(x));
+            }
+        }
+    }
+
+    /** Sorteio e montagem do jigsaw no chunk, sem escrever blocos. Mediana de três. */
+    private double montagem(ServerLevel nivel, Sorteio s) {
+        var acesso = nivel.getServer().registryAccess();
+        var normal = nivel.getChunkSource().getGeneratorState();
+        var gerador = nivel.getChunkSource().getGenerator();
+        var estado = ChunkGeneratorStructureState.createForFlat(normal.randomState(), normal.getLevelSeed(), gerador.getBiomeSource(),
+                acesso.registryOrThrow(Registries.STRUCTURE_SET).holders()
+                        .filter(h -> h.value().structures().stream().anyMatch(e -> e.structure().value() == s.estrutura)).map(h -> h));
+        double[] ms = new double[3];
+        for (int k = 0; k < 3; k++) {
+            ProtoChunk chunk = new ProtoChunk(s.chunk, UpgradeData.EMPTY, nivel, acesso.registryOrThrow(Registries.BIOME), null);
+            long t = System.nanoTime();
+            gerador.createStructures(acesso, estado, nivel.structureManager(), chunk, nivel.getStructureManager());
+            ms[k] = (System.nanoTime() - t) / 1e6;
+        }
+        Arrays.sort(ms);
+        return ms[1];
+    }
+
+    // ------------------------------------------------------------ bairro (lotes ligados a ruas por encaixe)
+
+    record Bloco(BlockPos pos, int y, BlockState estado, CompoundTag nbt, String orientacao) {}
+
+    record Parte(PoolElementStructurePiece peca, String nome, boolean rua, List<Bloco> blocos) {}
+
+    private Parte parte(ServerLevel nivel, StructurePiece p) {
+        var peca = (PoolElementStructurePiece) p;
+        var id = java.util.regex.Pattern.compile("ascension:[a-z0-9_./-]+").matcher(nomeDaPeca(p));
+        if (!id.find()) throw new IllegalStateException(nomeDaPeca(p));
+        CompoundTag nbt = nivel.getStructureManager().get(ResourceLocation.parse(id.group())).orElseThrow().save(new CompoundTag());
+        var paleta = nbt.getList("palette", Tag.TAG_COMPOUND);
+        var lista = nbt.getList("blocks", Tag.TAG_COMPOUND);
+        List<Bloco> blocos = new ArrayList<>(lista.size());
+        for (int i = 0; i < lista.size(); i++) {
+            var b = lista.getCompound(i);
+            var entrada = paleta.getCompound(b.getInt("state"));
+            var xyz = b.getList("pos", Tag.TAG_INT);
+            BlockState estado = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(entrada.getString("Name"))).defaultBlockState();
+            var props = entrada.getCompound("Properties");
+            BlockPos pos = peca.getPosition().offset(new BlockPos(xyz.getInt(0), xyz.getInt(1), xyz.getInt(2)).rotate(peca.getRotation()));
+            blocos.add(new Bloco(pos, xyz.getInt(1), estado, b.getCompound("nbt"),
+                    estado.is(Blocks.JIGSAW) ? props.getString("orientation") : props.getString("half")));
+        }
+        String nome = id.group().replaceFirst("^ascension:(residential_suburb_)?", "");
+        return new Parte(peca, nome, peca.getElement().getProjection() == StructureTemplatePool.Projection.TERRAIN_MATCHING, blocos);
+    }
+
+    private static Direction frente(Parte parte, Bloco b) {
+        return parte.peca.getRotation().rotate(Direction.byName(b.orientacao.split("_")[0]));
+    }
+
+    /** Posição de pé na coluna, a mais próxima da altura natural (ignora copa e telhado acima). */
+    private static BlockPos chaoDaColuna(ServerLevel nivel, int x, int z, int natural) {
+        for (int d = 0; d <= 24; d++)
+            for (int y : new int[] {natural + d, natural - d}) {
+                var p = new BlockPos(x, y, z);
+                if (fica(nivel, p, true) && !nivel.getBlockState(p.below()).is(BlockTags.LEAVES)) return p;
+            }
+        return null;
+    }
+
+    /** Percurso de um jogador: passo de 1 para cima, "queda" para baixo, escadas. */
+    private static Set<BlockPos> andar(ServerLevel nivel, List<BlockPos> inicios, int x0, int z0, int[][] natural,
+                                       int[][] dona, int queda, int yMin, int yMax) {
+        int largura = natural.length, fundo = natural[0].length;
+        Set<BlockPos> vistos = new HashSet<>(inicios);
+        Deque<BlockPos> fila = new ArrayDeque<>(inicios);
+        int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!fila.isEmpty()) {
+            BlockPos p = fila.poll();
+            List<BlockPos> passos = new ArrayList<>();
+            for (int[] d : lados)
+                for (int dy = 1; dy >= -queda; dy--) {
+                    if (dy == 1 && !passa(nivel, p.above(2), true)) continue;
+                    if (dy < 0 && !passa(nivel, p.offset(d[0], 1, d[1]), true)) continue;
+                    passos.add(p.offset(d[0], dy, d[1]));
+                }
+            if (nivel.getBlockState(p).is(BlockTags.CLIMBABLE) || nivel.getBlockState(p.below()).is(BlockTags.CLIMBABLE)) {
+                passos.add(p.above());
+                passos.add(p.below());
+            }
+            for (BlockPos q : passos) {
+                int i = q.getX() - x0, j = q.getZ() - z0;
+                if (i < 0 || j < 0 || i >= largura || j >= fundo || dona != null && dona[i][j] == 0
+                        || q.getY() < yMin || q.getY() > yMax || vistos.contains(q) || !fica(nivel, q, true)) continue;
+                vistos.add(q);
+                fila.add(q);
+            }
+        }
+        return vistos;
+    }
+
+    private static JsonArray xyz(BlockPos p) {
+        JsonArray a = new JsonArray();
+        a.add(p.getX());
+        a.add(p.getY());
+        a.add(p.getZ());
+        return a;
+    }
+
+    private static void soma(JsonObject o, String chave, int n) {
+        o.addProperty(chave, (o.has(chave) ? o.get(chave).getAsInt() : 0) + n);
+    }
+
+    private void bairro(ServerLevel nivel, StructureStart inicio, int[][] dona, int[][] natural, int x0, int z0, JsonObject linha) {
+        List<Parte> partes = inicio.getPieces().stream().map(p -> parte(nivel, p)).toList();
+        JsonObject out = new JsonObject();
+        linha.add("bairro", out);
+
+        // Entidades de bloco só nas posições que os moldes escrevem (não conta o subsolo da caixa).
+        int entidades = 0;
+        for (var parte : partes)
+            for (var b : parte.blocos) {
+                if (parte.rua || b.estado.is(Blocks.STRUCTURE_VOID)) continue;
+                if (nivel.getBlockState(b.pos).hasBlockEntity()) entidades++;
+            }
+        out.addProperty("entidades_molde", entidades);
+
+        List<Bloco> saidas = new ArrayList<>();
+        List<Parte> donasDasSaidas = new ArrayList<>();
+        Map<Parte, Bloco> entradas = new LinkedHashMap<>();
+        BlockPos pivo = null;
+        for (var parte : partes)
+            for (var b : parte.blocos) {
+                if (!b.estado.is(Blocks.JIGSAW)) continue;
+                if (b.nbt.getString("name").endsWith("/entrada")) entradas.put(parte, b);
+                if (b.nbt.getString("target").endsWith("/entrada")) {
+                    saidas.add(b);
+                    donasDasSaidas.add(parte);
+                }
+                if (b.nbt.getString("name").equals("ascension:centro")) pivo = b.pos;
+            }
+        if (saidas.isEmpty() || pivo == null) return; // construção antiga, de uma peça
+
+        // Encaixes de saída sem peça filha.
+        JsonArray faltam = new JsonArray();
+        for (int k = 0; k < saidas.size(); k++) {
+            var b = saidas.get(k);
+            BlockPos alvo = b.pos.relative(frente(donasDasSaidas.get(k), b));
+            boolean achou = entradas.values().stream()
+                    .anyMatch(e -> e.pos.getX() == alvo.getX() && e.pos.getZ() == alvo.getZ());
+            if (!achou) {
+                JsonObject f = new JsonObject();
+                f.addProperty("pool", b.nbt.getString("pool").replaceFirst("^.*/", ""));
+                f.addProperty("x", alvo.getX());
+                f.addProperty("z", alvo.getZ());
+                faltam.add(f);
+            }
+        }
+        out.add("lotes_ausentes", faltam);
+
+        int yMin = inicio.getBoundingBox().minY() - 40, yMax = inicio.getBoundingBox().maxY() + 40;
+        List<BlockPos> partida = new ArrayList<>();
+        for (int dx = -2; dx <= 2; dx++)
+            for (int dz = -2; dz <= 2; dz++) {
+                var p = chaoDaColuna(nivel, pivo.getX() + dx, pivo.getZ() + dz,
+                        natural[pivo.getX() + dx - x0][pivo.getZ() + dz - z0]);
+                if (p != null) partida.add(p);
+            }
+        out.add("pivo", xyz(partida.isEmpty() ? pivo : partida.get(partida.size() / 2)));
+        // "ruas": sem sair das peças. "pe": qualquer chão, ida e volta. "queda": desce até 3, pode não voltar.
+        var ruas = andar(nivel, partida, x0, z0, natural, dona, 1, yMin, yMax);
+        var pe = andar(nivel, partida, x0, z0, natural, null, 1, yMin, yMax);
+        var queda = andar(nivel, partida, x0, z0, natural, null, 3, yMin, yMax);
+        var percursos = List.of(Map.entry("ruas", ruas), Map.entry("pe", pe), Map.entry("queda", queda));
+
+        var estrutura = inicio.getStructure();
+        java.util.function.Predicate<BlockPos> missao =
+                p -> nivel.structureManager().getStructureWithPieceAt(p, estrutura).isValid();
+
+        JsonArray lotes = new JsonArray(), semAcesso = new JsonArray(), trocados = new JsonArray();
+        JsonObject totais = new JsonObject();
+        out.add("lotes", lotes);
+        out.add("sem_acesso", semAcesso);
+        out.add("substituidos", trocados);
+        out.add("totais", totais);
+        int soterradasTotal = 0;
+        for (var parte : partes) {
+            if (parte.rua) continue;
+            var e = entradas.get(parte);
+            JsonObject lote = new JsonObject();
+            lotes.add(lote);
+            lote.addProperty("peca", parte.nome);
+            if (e == null) continue;
+            var f = parte.peca.getRotation().rotate(Direction.byName(e.orientacao.split("_")[0]));
+            BlockPos rua = e.pos.relative(f);
+            var chaoRua = chaoDaColuna(nivel, rua.getX(), rua.getZ(), natural[rua.getX() - x0][rua.getZ() - z0]);
+            lote.add("entrada", xyz(e.pos));
+            if (chaoRua != null) {
+                lote.addProperty("y_rua", chaoRua.getY());
+                lote.addProperty("degrau", e.pos.getY() - chaoRua.getY());
+            }
+            for (var per : percursos) lote.addProperty("ligado_" + per.getKey(), per.getValue().contains(e.pos));
+            lote.addProperty("missao_na_entrada", missao.test(e.pos));
+
+            int chao = e.y - 1;
+            Set<BlockPos> piso = new LinkedHashSet<>();
+            Map<BlockPos, BlockState> naturais = new HashMap<>();
+            Map<Long, Integer> teto = new HashMap<>();
+            Map<BlockPos, BlockState> escrito = new HashMap<>();
+            for (var b : parte.blocos) {
+                if (b.estado.is(Blocks.STRUCTURE_VOID) || b.estado.is(Blocks.JIGSAW)) continue;
+                escrito.put(b.pos, b.estado);
+                if (b.estado.isAir()) continue;
+                if (b.y == chao && !natural(b.estado)) piso.add(b.pos);
+                if (b.y >= chao + 2 && natural(b.estado)) naturais.put(b.pos, b.estado);
+                if (b.y > chao + 1 && !b.estado.is(BlockTags.LEAVES)) teto.merge(BlockPos.asLong(b.pos.getX(), 0, b.pos.getZ()), b.pos.getY(), Math::max);
+
+                boolean bau = b.nbt.contains("LootTable");
+                boolean porta = BuiltInRegistries.BLOCK.getKey(b.estado.getBlock()).getPath().endsWith("_door")
+                        && !b.orientacao.equals("upper");
+                if (!bau && !porta) continue;
+                BlockState real = nivel.getBlockState(b.pos);
+                String nome = BuiltInRegistries.BLOCK.getKey(real.getBlock()).toString();
+                String tipo = porta ? "portas" : "baus";
+                soma(totais, tipo, 1);
+                soma(lote, tipo, 1);
+                boolean lootr = bau && nome.startsWith("lootr:lootr_");
+                if (!lootr && !real.is(b.estado.getBlock())) {
+                    trocados.add(parte.nome + " " + b.pos.toShortString() + " virou " + nome);
+                    continue;
+                }
+                if (bau && nome.endsWith("chest") && nivel.getBlockState(b.pos.above()).isRedstoneConductor(nivel, b.pos.above())) {
+                    soma(totais, "baus_tampados", 1);
+                    trocados.add(parte.nome + " baú tampado em " + b.pos.toShortString());
+                }
+                for (var per : percursos)
+                    if (chega(per.getValue(), b.pos)) soma(totais, tipo + "_" + per.getKey(), 1);
+                if (chega(pe, b.pos)) soma(lote, tipo + "_pe", 1);
+                else semAcesso.add(parte.nome + " " + tipo + " " + b.pos.toShortString());
+            }
+
+            int enterradas = 0;
+            BlockPos exemplo = null;
+            for (var p : piso)
+                for (int y = p.getY() + 2; y <= parte.peca.getBoundingBox().maxY() + 16; y++) {
+                    var q = new BlockPos(p.getX(), y, p.getZ());
+                    var real = nivel.getBlockState(q);
+                    var antigo = naturais.get(q);
+                    if (natural(real) && (antigo == null || !real.is(antigo.getBlock()))) {
+                        enterradas++;
+                        if (exemplo == null) exemplo = q;
+                        break;
+                    }
+                }
+            lote.addProperty("colunas_piso", piso.size());
+            lote.addProperty("soterradas", enterradas);
+            if (exemplo != null) lote.add("soterrada_em", xyz(exemplo));
+            soterradasTotal += enterradas;
+
+            // Dentro de casa = abaixo de um bloco do molde, onde o molde deixou ar ou nada.
+            int agua = 0, arvore = 0, terra = 0;
+            BlockPos onde = null;
+            for (var t : teto.entrySet()) {
+                int x = BlockPos.getX(t.getKey()), z = BlockPos.getZ(t.getKey());
+                for (int y = e.pos.getY(); y < t.getValue(); y++) {
+                    var q = new BlockPos(x, y, z);
+                    var previsto = escrito.get(q);
+                    if (previsto != null && !previsto.isAir()) continue;
+                    var real = nivel.getBlockState(q);
+                    boolean a = !real.getFluidState().isEmpty(), v = real.is(BlockTags.LOGS) || real.is(BlockTags.LEAVES),
+                            n = natural(real);
+                    if (a) agua++;
+                    if (v) arvore++;
+                    if (n) terra++;
+                    if ((a || v || n) && onde == null) onde = q;
+                }
+            }
+            lote.addProperty("agua_sob_teto", agua);
+            lote.addProperty("arvore_sob_teto", arvore);
+            lote.addProperty("terra_sob_teto", terra);
+            if (onde != null) lote.add("invasao_em", xyz(onde));
+        }
+        linha.addProperty("colunas_soterradas", soterradasTotal);
+
+        // Ruas: onde há chão, se a missão completa ali e se dá para chegar andando desde o pivô.
+        int colunas = 0, comChao = 0, alcancaveis = 0, completam = 0, molhadas = 0;
+        JsonArray fora = new JsonArray();
+        for (var parte : partes) {
+            if (!parte.rua) continue;
+            var caixa = parte.peca.getBoundingBox();
+            for (int x = caixa.minX(); x <= caixa.maxX(); x++)
+                for (int z = caixa.minZ(); z <= caixa.maxZ(); z++) {
+                    colunas++;
+                    var p = chaoDaColuna(nivel, x, z, natural[x - x0][z - z0]);
+                    if (p == null) continue;
+                    comChao++;
+                    if (pe.contains(p)) alcancaveis++;
+                    if (!nivel.getBlockState(p).getFluidState().isEmpty()) molhadas++;
+                    if (missao.test(p)) completam++;
+                    else if (fora.size() < 400) fora.add(xyz(p));
+                }
+        }
+        JsonObject r = new JsonObject();
+        r.addProperty("colunas", colunas);
+        r.addProperty("com_chao", comChao);
+        r.addProperty("alcancaveis_pe", alcancaveis);
+        r.addProperty("missao_completa", completam);
+        r.addProperty("na_agua", molhadas);
+        JsonArray exemplos = new JsonArray();
+        for (int k = 0; k < fora.size(); k += Math.max(1, fora.size() / 4)) exemplos.add(fora.get(k));
+        r.add("sem_missao_exemplos", exemplos);
+        out.add("ruas", r);
     }
 
     // aabec42 só avaliava a A. Repetir a heurística com a altura atual
