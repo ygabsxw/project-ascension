@@ -411,11 +411,6 @@ GRANDE = 64
 CEDEM_AS_GRANDES = {'ars_additions:nexus_tower': 32,
             'unusual_prehistory:plains_fossil': 24, 'unusual_prehistory:cliff_fossil': 24}
 
-# As colônias do MineColonies (aldeias com beard_box, até max_distance_from_center 80 + 4) atravessaram o campus do
-# field_lab (docs/teste-acesso-resultado.md): cedem às grandes e a ele. Vai o conjunto inteiro, porque o jogo sorteia outra.
-COLONIAS = tuple(f'minecolonies:{c}_colony' for c in (
-    'asian', 'caledonia', 'colonial', 'desertoasis', 'incan', 'lostmesacity', 'medieval_birch', 'medieval_dark_oak',
-    'medieval_oak', 'medieval_spruce', 'shire', 'warpednetherlands'))
 # A torre de piromante caía sobre o bunker e cede só a ele: raio de 5 chunks, até uns 10% menos torres. Achar a torre é missão.
 TORRE = 'irons_spellbooks:pyromancer_tower'
 
@@ -458,7 +453,7 @@ def terceiros(tabela, nominal):
     grandes = [k for k in sorted(nominal) if tabela['alcance'][k][0] >= GRANDE]
     # Cedem só a parte das nossas: tipo: (alcance, a quais).
     so_a = {t: (raio, grandes) for t, raio in CEDEM_AS_GRANDES.items()} \
-        | {t: (84, sorted(grandes + ['field_lab'])) for t in COLONIAS} | {TORRE: (48, ['industrial_bunker'])}
+        | {TORRE: (48, ['industrial_bunker'])}
     pontuais = {t: dict(alcance=[raio] * len(NIVEIS), dims=['minecraft:overworld']) for t, (raio, _) in so_a.items()}
     for t, v in (protegidos(tabela) | pontuais).items():
         perto = []
