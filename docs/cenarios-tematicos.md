@@ -64,14 +64,4 @@ Sem teste no jogo, em servidor, de rotação em mundo, de comportamento após at
 
 As imagens usam os modelos de `tools/visualizador/build.py` e a projeção de `tools/visualizador/template.html`, sem texturas externas. Cada par mantém o mesmo recorte e a mesma câmera. Os destaques indicam equipamentos, inclusive os que a perspectiva esconde parcialmente.
 
-![Estufa sul](cenarios/field_lab.png)
-
-![Hospital](cenarios/abandoned_hospital_a.png)
-
-![Bunker](cenarios/industrial_bunker.png)
-
-![Navio](cenarios/research_vessel_wreck_a.png)
-
-![Estação abissal](cenarios/abyssal_research_station.png)
-
-![Glacio, controle inalterado](cenarios/glacio_cryo_outpost_f19a.png)
+Os PNG não são versionados. Ficam fora do repositório, em `project-ascension-temporario/imagens`, ao lado das cópias de trabalho: `field_lab`, `abandoned_hospital_a`, `industrial_bunker`, `research_vessel_wreck_a`, `abyssal_research_station` e `glacio_cryo_outpost_f19a` (controle sem alteração).
