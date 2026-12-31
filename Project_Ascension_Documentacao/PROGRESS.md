@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Usina Terminador em Mercúrio
+
+A chegada sul desce até a base do molde. O acesso de serviço a oeste sobe ao convés por duas escadas de mão. Cada rota isolada alcançou 11/11 no plano, com a outra bloqueada. Antes, bloquear o sul dava 0/11. Os seis recipientes têm rota também em percurso.uma com delta=True. O delta de Mercúrio pode trocar superfície fechada por lava e magma após a estrutura (ver tools/structures_p12/percurso.py, fontes_do_delta). Usei tijolo do Nether nas chegadas. O dano ao barril do observatório e o ponto exato do degrau no mundo real seguem sem confirmação. Repetir em (440, 104).
+
 ## 31/12/2026 — Lavra em pico
 
 Após o teste real de d86262d (c0c4fc6, parte A), integradas as mudanças de 7b7886a e reaplicado o ar interno nos 34 conflitos. As três lavras têm escadas de mão por quatro lados, 42 blocos abaixo do piso, sem nivelar a montanha. Em spacing.json mudou apenas a cota do encaixe. Na simulação com queda de 16 e 40 no limite da peça, a variante C foi de 0/5 a 5/5. As três passam nos nove relevos usuais. O conferidor de geração avisa sobre área coberta na B. Rodar antes de distribuir loot aos barris, pois depois ele os trata como baús. Pendente repetir a seed 19001918 na nuvem, inclusive o trecho entre a montanha e o início da escada.
