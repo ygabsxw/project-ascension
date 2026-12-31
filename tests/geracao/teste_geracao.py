@@ -224,6 +224,8 @@ def servir(servidor, saida, java, env, a):
                         return
     finally:
         matar(p)  # o mundo é descartável: não espera salvar
+        if (servidor / "medicao/despejos").is_dir():
+            shutil.copytree(servidor / "medicao/despejos", saida / "despejos", dirs_exist_ok=True)
         for nome_arquivo in ("catalogo.json", "resultados.jsonl"):
             origem = servidor / "medicao" / nome_arquivo
             if origem.exists():

@@ -43,6 +43,9 @@ def resumir(catalogo, casos):
     seed = catalogo["seed"]
     sorteios = catalogo["sorteios_alvos"][ID]
     print(f"### Seed {seed}: {len(sorteios)} bairros em {catalogo['chunks']} chunks, {len(casos)} medidos\n")
+    if "sorteio_diferencas" in catalogo:
+        d = catalogo["sorteio_diferencas"]
+        print(f"Sorteio repetido em ordem inversa: {len(d)} diferenças" + (f": {d}" if d else ""))
     for campo, titulo in (("relevo", "caixa da própria construção"), ("relevo_janela", "janela de 121 × 121 no pivô")):
         conta = collections.Counter(s[campo] for s in sorteios)
         print(f"Relevo ({titulo}): " + ", ".join(f"{r} {conta[r]}" for r in RELEVOS))
@@ -55,7 +58,7 @@ def resumir(catalogo, casos):
 
     erros = [c for c in casos if "erro" in c]
     for c in erros:
-        print(f"ERRO no caso ({c['x']}, {c['z']}): {c['erro']}")
+        print(f"ERRO no caso ({c['x']}, {c['z']}): {c['erro']}" + (f"; sonda: {c['sonda']}" if "sonda" in c else ""))
     casos = [c for c in casos if "erro" not in c]
     novos = [c for c in casos if "totais" in c.get("bairro", {})]
 
@@ -131,9 +134,12 @@ def resumir(catalogo, casos):
                                 f"a pé {l.get('ligado_pe')}, só peças {l.get('ligado_ruas')}, com queda {l.get('ligado_queda')}")
             if l.get("soterradas"):
                 detalhes.append(f"{onde}: `{l['peca']}` {l['soterradas']} de {l['colunas_piso']} colunas soterradas, ex. {tuple(l['soterrada_em'])}")
+            if l.get("degrau") is not None and abs(l["degrau"]) > 1:
+                detalhes.append(f"{onde}: `{l['peca']}` degrau {l['degrau']} entre a rua (y={l['y_rua']}) e a entrada "
+                                f"{tuple(l['entrada'])}; ligado a pé {l.get('ligado_pe')}")
             if "invasao_em" in l:
                 detalhes.append(f"{onde}: `{l['peca']}` sob teto: árvore {l['arvore_sob_teto']}, água {l['agua_sob_teto']}, "
-                                f"terra {l['terra_sob_teto']}, ex. {tuple(l['invasao_em'])}")
+                                f"terra {l['terra_sob_teto']} (árvore em ar do molde {l.get('arvore_no_ar_do_molde', '?')}), ex. {tuple(l['invasao_em'])}")
         por_peca = collections.defaultdict(list)
         for item in b["sem_acesso"]:
             peca, tipo, xyz = item.split(" ", 2)
@@ -141,9 +147,16 @@ def resumir(catalogo, casos):
         for (peca, tipo), lista in por_peca.items():
             detalhes.append(f"{onde}: `{peca}` {len(lista)} {tipo} sem acesso a pé, ex. ({lista[0]})")
         detalhes += [f"{onde}: {t}" for t in b["substituidos"]]
+        quebras = b.get("quebras_na_rua", [])
+        # Só quando algum lote não se liga pelas ruas: senão os pares são postes, não interrupção.
+        if quebras and not all(l.get("ligado_ruas") for l in b["lotes"]):
+            passo = max(1, len(quebras) // 6)
+            detalhes.append(f"{onde}: rua interrompida em {len(quebras)} pares de colunas, ex. " + "; ".join(
+                f"{tuple(a)} → {tuple(z)}" for a, z in quebras[::passo][:6]))
     for c in casos:
         if c["cruzamentos"]:
             detalhes.append(f"({c['x'] - 8}, {c['z'] - 8}) cruza com: " + ", ".join(c["cruzamentos"]))
+            detalhes += [f"  {d}" for d in c.get("cruzamentos_detalhe", [])[:6]]
     print("Ocorrências\n")
     print("\n".join(f"- {d}" for d in detalhes) if detalhes else "- nenhuma")
     print()
