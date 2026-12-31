@@ -8,7 +8,8 @@
 Mais rígido que walk_check: célula ausente abaixo do solo é terreno, o vácuo não é piso, queda de no máximo 12 blocos,
 pulo correndo sobre vão de até três blocos e o baú conta só com linha de visão livre a até 4,5 blocos dos olhos,
 contra a forma real de lajes, escadas, cercas e grades; bloco de forma desconhecida (móvel, por exemplo) conta como cheio. Ainda é um modelo: não prova o jogo.
-O pulo sobe o que a gravidade do planeta permite (1 bloco na Terra e em Vênus, 2 em Marte, Mercúrio e Glacio, 4 na Lua).
+O pulo sobe o medido no servidor em 30/12/2026 (1,25 na Terra, 1,41 em Vênus, 3,37 em Marte e Glacio, 3,39 em Mercúrio, 6,83 na Lua), a partir
+da altura real do chão: laje de baixo conta 0,5; cerca, sebe e muro, 1,5. Portão de cerca abre na mão. Escada se sobe pelo lado baixo ou de lado.
 Partida em terra: beirada com céu aberto. Nos planetas, com beard_thin, só o chão de fora, dois blocos abaixo do piso e nunca abaixo da sola,
 como medido nas bases geradas. Na Terra a vala também existe, mas nos mundos salvos o jogador a atravessa pulando do chão natural.
 Qualquer pouso externo em órbita; água livre em volta no fundo do mar.
@@ -61,7 +62,9 @@ COLUNA = "ad_astra:infernal_venus_barrens"  # além do delta, ergue ad_astra:inf
 DELTA = {COLUNA, "ad_astra:mercury_deltas"}  # têm minecraft:delta, que troca piso fechado por lava
 LAVA, COLUNA_CHEIA = "minecraft:lava", "minecraft:barrier"
 FIRMES = ("bedrock", "nether_bricks", "nether_brick_fence", "nether_brick_stairs", "nether_wart", "chest", "spawner")
+CERCA = re.compile("(?<!pressure_chamber)_(fence|wall|hedge|fence_gate)$")  # colisão de 1,5; a parede da câmara de pressão é cubo
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+SUBIDA = dict(north=(0, -1), south=(0, 1), west=(-1, 0), east=(1, 0))
 
 
 @lru_cache(None)
@@ -74,13 +77,28 @@ def biomas(ref):
     return frozenset().union(*(biomas(v) for v in itens))
 
 
+PULOS = {9.807: 1.25, 8.87: 1.41, 3.721: 3.37, 3.7: 3.39, 1.622: 6.83}  # gravidade: blocos que o jogador subiu no servidor de teste
+PASSO = .6  # sobe andando, sem pular
+
+
 def pulo(lugares):
-    """Blocos inteiros que um pulo comum (0,42) sobe no lugar de maior gravidade, no máximo 5."""
+    """Blocos que um pulo comum (0,42) sobe no lugar de maior gravidade: o medido ou, sem medida, o calculado, no máximo 5."""
     g = max(max((v for k, v in GRAVIDADE.items() if b.startswith(k)), default=9.807) for b in lugares)
+    if g in PULOS:
+        return PULOS[g]
     v, h = .42, 0.
     while v > 0:
         h, v = h + v, (v - .08 * g / 9.807) * .98
-    return min(5, int(h))
+    return min(5, h)
+
+
+@lru_cache(None)
+def topo(nome, props):
+    """Altura da colisão do bloco em que se pisa, a partir da base dele. Só o que foge de 1; forma desconhecida conta 1."""
+    curto, p = nome.split(":")[-1], dict(props)
+    if CERCA.search(curto) and p.get("open") != "true":
+        return 1.5
+    return .5 if "slab" in curto and p.get("type") == "bottom" else 1
 
 
 def sem_apoio(nome):
@@ -179,7 +197,7 @@ def montar(sid, seed):
         solo = max(r_base(r, base) + 1, solo - 2)
     if "--delta" in sys.argv:
         r["blocks"] = pior_caso(r["blocks"], r["size"], solo + 4, COLUNA in lugares)
-    return r["blocks"], r["size"], baus, dict(mar=mar, flutua=flutua, solo=solo, barba=barba, pulo=1 if flutua or mar else pulo(lugares))
+    return r["blocks"], r["size"], baus, dict(mar=mar, flutua=flutua, solo=solo, barba=barba, pulo=PULOS[9.807] if flutua or mar else pulo(lugares))
 
 
 def r_base(r, base):
@@ -207,8 +225,32 @@ def alcance(cells, size, modo, livres):
     livre = lambda p: p not in vedado and (p in grades or passable(nome(p)))  # noqa: E731
     fechadas = portas.fechadas(cells, livres)
 
+    alto = modo.get("pulo", 1)
+
+    @lru_cache(None)
+    def altura(p):
+        """Altura dos pés de quem está em p: o topo do chão, que pode ficar abaixo ou acima de y."""
+        q = (p[0], p[1] - 1, p[2])
+        if climbable(nome(p)) or passable(nome(q)):
+            return p[1]
+        v = cells.get(q)
+        return q[1] + (topo(v[0], tuple(sorted(dict(v[1] or {}).items()))) if v else 1)
+
+    def sobe(de, para):
+        """O degrau de `de` até `para` cabe no pulo? Escada se pisa primeiro na metade baixa, menos por quem vem do lado alto."""
+        v = cells.get((para[0], para[1] - 1, para[2]))
+        h = altura(para)
+        if v and "stairs" in v[0]:
+            p = dict(v[1] or {})
+            if p.get("half") != "top" and SUBIDA.get(p.get("facing")) != (de[0] - para[0], de[2] - para[2]):
+                h -= .5
+        # Em escada de mão ou água, sobe-se até o alto da célula e dali se dá um passo.
+        return h - altura(de) <= alto or climbable(nome(de)) and h <= de[1] + 1 + PASSO
+
     def pode(x, y, z):
         if not (livre((x, y, z)) and livre((x, y + 1, z))):
+            return False
+        if altura((x, y, z)) > y and not livre((x, y + 2, z)):  # em cima da cerca o corpo passa meio bloco da terceira célula
             return False
         aqui, chao = nome((x, y, z)), nome((x, y - 1, z))
         return not (passable(chao) or sem_apoio(chao)) or climbable(aqui) or climbable(chao)
@@ -259,14 +301,14 @@ def alcance(cells, size, modo, livres):
             a, b = x + dx, z + dz
             if a not in fora[0] or b not in fora[2]:
                 continue
-            for q in [(a, y + i, b) for i in range(modo.get("pulo", 1) + 1)]:
-                if q in spots and all(livre((x, v + 1, z)) for v in range(y + 1, q[1] + 1)) and not barra(p, q):
+            for q in [(a, y + i, b) for i in range(int(alto) + 2)]:
+                if q in spots and sobe(p, q) and all(livre((x, v + 1, z)) for v in range(y + 1, q[1] + (2 if altura(q) > q[1] else 1))) and not barra(p, q):
                     prox.append(q)
             if livre((a, y, b)) and livre((a, y + 1, b)) and not barra(p, (a, y, b)):
                 v = y
                 while y - v < QUEDA and v > 0 and (a, v, b) not in spots and livre((a, v, b)):
                     v -= 1
-                if (a, v, b) in spots:
+                if (a, v, b) in spots and sobe(p, (a, v, b)):
                     prox.append((a, v, b))
             # Pulo correndo, em linha reta, sobre vão de até três blocos, no mesmo nível ou descendo até três.
             for n in (2, 3, 4):
@@ -277,7 +319,7 @@ def alcance(cells, size, modo, livres):
                 v = y
                 while y - v < 3 and (c, v, e) not in spots and livre((c, v - 1, e)):
                     v -= 1
-                if (c, v, e) in spots:
+                if (c, v, e) in spots and sobe(p, (c, v, e)):
                     prox.append((c, v, e))
         for v in (y + 1, y - 1):
             if (x, v, z) in spots and (climbable(nome(p)) or climbable(nome((x, v, z)))):

@@ -7,6 +7,8 @@ Antes a barreira que marcava a lava contava como chão, e a rota passava por cim
 
 A lava também escorre: a chapa do teto em cima de uma luminária vira lava, derruba a luminária e enche a sala. Foi assim na Usina Terminador do
 servidor (30/12), e o molde de verdade entra aqui inteiro como era em c49a99d (lido do git), só com o telhado antigo e como está hoje.
+
+No fim, a altura do que se pisa: cerca tem colisão de 1,5, e em Vênus (pulo de 1,41) e na Terra (1,25) ninguém sobe nela a partir do chão.
 """
 from pathlib import Path
 import subprocess
@@ -98,6 +100,41 @@ def usina(telhado):
     return P.baus_sem_rota(P.pior_caso(cells, size, modo["solo"] + 4, False), size, sorted(baus), modo, None)
 
 
+CERCA = ("createdeco:brass_mesh_fence", dict(north="true", south="true", east="false", west="false"))
+MURO = ("minecraft:cobblestone_wall", dict(north="low", south="low", east="none", west="none", up="true"))
+LAJE = ("minecraft:stone_slab", dict(type="bottom"))
+PEDRA = ("minecraft:stone", {})
+ESCADA = lambda lado: ("minecraft:stone_stairs", dict(facing=lado, half="bottom", shape="straight"))  # noqa: E731
+
+
+def passa(lugar, *pecas):
+    """O corredor com as peças (x, y, bloco) no meio, para o pulo medido em `lugar`."""
+    c = corredor()
+    for x, y, bloco in pecas:
+        c[x, y, 1] = bloco
+    c[20, 6, 1] = ("minecraft:stone", {})  # degrau até o baú, para sobrar só o obstáculo
+    return not P.baus_sem_rota(c, SIZE, [BAU], dict(MODO, pulo=P.pulo([lugar])), None)
+
+
+def alturas():
+    terra, venus, mercurio = "minecraft:plains", "ad_astra:venus_wastelands", "ad_astra:mercury_deltas"
+    portao = ("immersiveengineering:steel_fence_gate", dict(facing="east", in_wall="false", open="false"))
+    return [
+        ("cerca no chão fecha o corredor na Terra", passa(terra, (10, 6, CERCA)), False),
+        ("cerca no chão fecha o corredor em Vênus", passa(venus, (10, 6, CERCA)), False),
+        ("cerca no chão se pula em Mercúrio", passa(mercurio, (10, 6, CERCA)), True),
+        ("muro fecha o corredor em Vênus", passa(venus, (10, 6, MURO)), False),
+        ("portão de cerca fechado abre na mão e deixa passar em Vênus", passa(venus, (10, 6, portao)), True),
+        ("cerca em cima do portão fecha o corredor em Vênus", passa(venus, (10, 6, portao), (10, 7, CERCA)), False),
+        ("bloco inteiro no lugar da cerca se sobe na Terra", passa(terra, (10, 6, PEDRA)), True),
+        ("de cima de uma laje se sobe na cerca na Terra", passa(terra, (9, 6, LAJE), (10, 6, CERCA)), True),
+        ("de cima de um bloco vizinho se passa pela cerca na Terra", passa(terra, (9, 6, PEDRA), (10, 6, CERCA)), True),
+        ("cerca com teto a dois blocos não deixa passar", passa(terra, (9, 6, PEDRA), (10, 6, CERCA), (10, 9, PEDRA)), False),
+        ("de laje para bloco um andar acima são 1,5: não sobe em Vênus", passa(venus, (9, 6, LAJE), (10, 6, PEDRA), (10, 7, PEDRA)), False),
+        ("escada pelo lado baixo sobe dois andares na Terra", passa(terra, (9, 6, ESCADA("east")), (10, 6, PEDRA), (10, 7, ESCADA("east"))), True),
+    ]
+
+
 def main():
     lava = P.pior_caso(corredor(), SIZE, 5, False)
     novas = {p for p, v in lava.items() if v != corredor().get(p)}
@@ -134,6 +171,7 @@ def main():
         ("Usina Terminador com o telhado antigo reprova no baú do fundo, como no servidor", usina("antigo"), [(47, 18, 31)]),
         ("Usina Terminador com o telhado atual mantém os dois baús", usina("atual"), []),
     ]
+    casos += alturas()
     ruins = [n for n, obtido, certo in casos if obtido != certo]
     for n, obtido, certo in casos:
         print("OK   " if obtido == certo else "FALHA", n)

@@ -244,6 +244,14 @@ No mundo do servidor de teste com c49a99d, a Usina Terminador nasceu em x 352 z 
 
 A garantia é só da rota até os baús. Outros cômodos ainda podem ter lava. Mundos já gerados não mudam.
 
+### Altura de cerca e muro no percurso (30/12, 22:25, **parcial, varredura não rodada**)
+
+- **Defeito confirmado:** `percurso.py` contava cerca e muro como 1 bloco e media o pulo em blocos inteiros. A colisão deles é de 1,5. No servidor, o jogador simulado parou 6 vezes por isso em Vênus e na usina.
+- **Regra nova:** degrau medido da altura real do chão (laje de baixo 0,5; cerca, sebe e muro 1,5) contra o pulo medido no servidor: Terra 1,25, Vênus 1,41, Marte e Glacio 3,37, Mercúrio 3,39, Lua 6,83. Vale para todo degrau: de laje para um bloco um andar acima são 1,5.
+- **Feito:** código e 12 casos em `alturas()` de `tests/phase19/percurso_delta.py`.
+- **Parado aqui**, a pedido do Cauê, para liberar o PC. Falta, nesta ordem: `python tests/phase19/percurso_delta.py` inteiro; `percurso.py --delta`; `percurso.py --todas`; lista de baús que passam a reprovar; corrigir Vênus em commit separado, se reprovar. As contagens de baús com rota das seções acima são da regra antiga.
+- `vistoria.walk_check` tem a mesma conta de 1 bloco e não foi mudado.
+
 ### Cano trocado em Vênus b
 
 Em `venus_atmospheric_lab_f19b`, o `tfmg:brass_pipe` de (22, 2, 38) virou degrau de tijolo do Nether. É um corte decorativo no cano, mantido de propósito.
