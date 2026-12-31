@@ -83,8 +83,8 @@
       "start_y": 125,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 28,
-        "separation": 12,
+        "spacing": 136,
+        "separation": 66,
         "salt": 170104
       }
     },
@@ -145,8 +145,8 @@
       "start_y": 160,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 34,
-        "separation": 14,
+        "spacing": 144,
+        "separation": 70,
         "salt": 170105
       }
     },
@@ -303,8 +303,8 @@
       "start_y": -8,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 26,
-        "separation": 10,
+        "spacing": 96,
+        "separation": 46,
         "salt": 160401
       }
     },
@@ -312,8 +312,8 @@
       "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 26,
-        "separation": 11,
+        "spacing": 100,
+        "separation": 48,
         "salt": 170106
       }
     },
@@ -321,8 +321,8 @@
       "start_y": -3,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 38,
-        "separation": 16,
+        "spacing": 104,
+        "separation": 50,
         "salt": 120502
       }
     },
@@ -405,8 +405,8 @@
       "start_y": 144,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 72,
-        "separation": 36,
+        "spacing": 140,
+        "separation": 68,
         "salt": 120507
       }
     },
@@ -414,8 +414,8 @@
       "start_y": 135,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 30,
-        "separation": 12,
+        "spacing": 136,
+        "separation": 66,
         "salt": 170103
       }
     },
@@ -423,8 +423,8 @@
       "start_y": 140,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 24,
-        "separation": 10,
+        "spacing": 132,
+        "separation": 64,
         "salt": 170101
       }
     },
@@ -432,8 +432,8 @@
       "start_y": 150,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 32,
-        "separation": 14,
+        "spacing": 140,
+        "separation": 68,
         "salt": 170102
       }
     },
@@ -1327,10 +1327,10 @@
       "cede": 44
     },
     "asteroid_mining_rig": {
-      "nominal": 28,
-      "spacing": 25,
-      "separation": 11,
-      "perda": 0.21,
+      "nominal": 136,
+      "spacing": 105,
+      "separation": 51,
+      "perda": 0.518,
       "cede": 8
     },
     "automotive_factory": {
@@ -1369,10 +1369,10 @@
       "cede": 36
     },
     "deep_space_observatory": {
-      "nominal": 34,
-      "spacing": 32,
-      "separation": 13,
-      "perda": 0.145,
+      "nominal": 144,
+      "spacing": 121,
+      "separation": 59,
+      "perda": 0.351,
       "cede": 6
     },
     "field_lab": {
@@ -1467,24 +1467,24 @@
       "cede": 71
     },
     "lunar_crashed_probe": {
-      "nominal": 26,
-      "spacing": 26,
-      "separation": 10,
+      "nominal": 96,
+      "spacing": 96,
+      "separation": 46,
       "perda": 0.0,
       "cede": 0
     },
     "lunar_emergency_bunker": {
-      "nominal": 26,
-      "spacing": 24,
-      "separation": 10,
-      "perda": 0.165,
+      "nominal": 100,
+      "spacing": 80,
+      "separation": 38,
+      "perda": 0.457,
       "cede": 4
     },
     "lunar_mining_colony": {
-      "nominal": 38,
-      "spacing": 35,
-      "separation": 15,
-      "perda": 0.188,
+      "nominal": 104,
+      "spacing": 89,
+      "separation": 43,
+      "perda": 0.321,
       "cede": 3
     },
     "mars_biosphere": {
@@ -1537,31 +1537,31 @@
       "cede": 17
     },
     "orbital_derelict": {
-      "nominal": 72,
-      "spacing": 72,
-      "separation": 36,
+      "nominal": 140,
+      "spacing": 140,
+      "separation": 68,
       "perda": 0.0,
       "cede": 0
     },
     "orbital_fuel_refinery": {
-      "nominal": 30,
-      "spacing": 29,
-      "separation": 12,
-      "perda": 0.04,
+      "nominal": 136,
+      "spacing": 123,
+      "separation": 60,
+      "perda": 0.207,
       "cede": 4
     },
     "orbital_relay_satellite": {
-      "nominal": 24,
-      "spacing": 22,
-      "separation": 9,
-      "perda": 0.169,
+      "nominal": 132,
+      "spacing": 107,
+      "separation": 52,
+      "perda": 0.424,
       "cede": 7
     },
     "orbital_shipyard_berth": {
-      "nominal": 32,
-      "spacing": 31,
-      "separation": 13,
-      "perda": 0.095,
+      "nominal": 140,
+      "spacing": 122,
+      "separation": 59,
+      "perda": 0.278,
       "cede": 5
     },
     "outer_planets_sanctuary": {
@@ -1964,17 +1964,17 @@
       "cede": 1
     },
     "p19_space_lunar_farside": {
-      "nominal": 96,
-      "spacing": 88,
-      "separation": 44,
-      "perda": 0.179,
+      "nominal": 116,
+      "spacing": 109,
+      "separation": 55,
+      "perda": 0.117,
       "cede": 1
     },
     "p19_space_lunar_heritage": {
-      "nominal": 80,
-      "spacing": 73,
-      "separation": 36,
-      "perda": 0.189,
+      "nominal": 108,
+      "spacing": 97,
+      "separation": 49,
+      "perda": 0.207,
       "cede": 2
     },
     "p19_space_mars_ice_mine": {
@@ -1999,24 +1999,24 @@
       "cede": 0
     },
     "p19_space_orbit_debris": {
-      "nominal": 84,
-      "spacing": 83,
-      "separation": 42,
-      "perda": 0.023,
+      "nominal": 148,
+      "spacing": 144,
+      "separation": 72,
+      "perda": 0.055,
       "cede": 1
     },
     "p19_space_orbit_ring": {
       "nominal": 160,
-      "spacing": 158,
-      "separation": 79,
-      "perda": 0.027,
+      "spacing": 152,
+      "separation": 76,
+      "perda": 0.107,
       "cede": 2
     },
     "p19_space_orbit_solar_array": {
-      "nominal": 92,
-      "spacing": 91,
-      "separation": 45,
-      "perda": 0.031,
+      "nominal": 152,
+      "spacing": 141,
+      "separation": 70,
+      "perda": 0.153,
       "cede": 3
     },
     "p19_space_phobos_outpost": {
@@ -4780,6 +4780,29 @@
         "separation": 1,
         "salt": 2
       }
+    }
+  },
+  "final_terceiros": {
+    "ad_astra:moon_dungeon": {
+      "nominal": 100,
+      "spacing": 73,
+      "separation": 35,
+      "perda": 0.625,
+      "cede": 5
+    },
+    "ad_astra:lunarian_village": {
+      "nominal": 112,
+      "spacing": 74,
+      "separation": 36,
+      "perda": 0.827,
+      "cede": 6
+    },
+    "ad_astra:lunar_tower": {
+      "nominal": 116,
+      "spacing": 70,
+      "separation": 34,
+      "perda": 1.023,
+      "cede": 7
     }
   }
 }

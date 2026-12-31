@@ -28,9 +28,18 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import nbt_lib as N
 
 DATA = ROOT / 'pack/kubejs/data/ascension'
+DATA_ROOT = ROOT / 'pack/kubejs/data'
 TABELA = ROOT / 'pack/structures/spacing.json'
 CENTRO = 'ascension:centro'
 FOLGA = 8  # blocos livres entre duas construções, além das caixas
+# Em órbita e na Lua o bioma é fixo (ad_astra:orbit e ad_astra:lunar_wastelands):
+# um raio Euclidiano em chunks (18.5 ch = 296 blocos) evita aglomeração com custo mínimo no /locate.
+AF_ESPACO = {'orbita': 18.5, 'lua': 18.5}
+ESPACO_TERCEIROS = {
+    'ad_astra:moon_dungeon': dict(dim='lua', spacing=100, separation=48, salt=1361819893),
+    'ad_astra:lunarian_village': dict(dim='lua', spacing=112, separation=54, salt=2118452159),
+    'ad_astra:lunar_tower': dict(dim='lua', spacing=116, separation=56, salt=1460175004),
+}
 CHAO = 'lithostitched:'
 MONTAGEM_FIXA = {'abandoned_nuclear_plant'}  # um elemento por pool de ligação: o alcance medido é o real
 NETHER = {'nether_wastes', 'soul_sand_valley', 'crimson_forest', 'warped_forest', 'basalt_deltas'}
@@ -159,6 +168,19 @@ def plano(nominal, tabela):
     out = {}
     for i, k in enumerate(ordem):
         p, cede, perda = nominal[k][1]['placement'], [], 0.0
+        espaco_dim = next((d for d in ('orbita', 'lua') if d in dims[k]), None)
+        if espaco_dim:
+            r_espaco = AF_ESPACO[espaco_dim]
+            for j in ordem[:i]:
+                if espaco_dim not in dims[j]:
+                    continue
+                cede.append((j, r_espaco, 'euclid'))
+                perda += math.pi * r_espaco ** 2 / out[j]['spacing'] ** 2
+            fator = math.exp(-perda / 2)
+            minimo = max(math.ceil(r_espaco) + 1, (2 * alcance[k][0] + FOLGA) // 16 + 1)
+            s = max(minimo + 4, round(p['spacing'] * fator))
+            out[k] = dict(spacing=s, separation=min(s - 2, max(minimo, round(p['separation'] * fator))), cede=cede, perda=round(perda, 3))
+            continue
         for j in ordem[:i]:
             if not dims[k] & dims[j]:
                 continue
@@ -189,6 +211,9 @@ def sem(vizinhas, zona):
     perto = []
     for j, r, leitura in vizinhas:
         sorteio = lambda ate: dict(type=CHAO + 'sample_density', density_function='ascension:espaco/' + j, max_inclusive=ate)
+        if leitura == 'euclid':
+            perto.append(sorteio(r))
+            continue
         aqui = [sorteio(.01)]
         if leitura:  # o sorteio diz o chunk; o bioma da vizinha diz se ela nasce mesmo ali
             lado, y, malha, passo = leitura
@@ -348,6 +373,8 @@ def terceiros(tabela, nominal):
             files[DATA / f"tags/worldgen/biome/cavernas/{v['slug']}.json"] = dict(
                 replace=False, values=[dict(id='alexscaves:' + CAVERNAS[v['slug']], required=False)])
     for t, v in tabela.get('terceiros', {}).items():
+        if t in ESPACO_TERCEIROS:
+            continue
         perto = []
         for j in sorted(nominal):
             alc = v['alcance'][nivel(tabela, j)]
@@ -365,6 +392,37 @@ def terceiros(tabela, nominal):
         files[DATA / f'lithostitched/worldgen_modifier/{nome}.json'] = dict(
             type=CHAO + 'set_structure_spawn_condition', structures='#ascension:cede_lugar/' + nome, append=True, spawn_condition=regra)
     return files
+
+
+def espaco_terceiros(p, nominal):
+    """Sobrescreve structure_set e aplica exclusão mútua às estruturas de terceiros na Lua."""
+    dims_nom = {k: dimensoes(v[2]) for k, v in nominal.items()}
+    files, final_t, prev = {}, {}, {}
+    for t, cfg in ESPACO_TERCEIROS.items():
+        ns, nome = t.split(':', 1)
+        df_slug = f'{ns}_{nome}'
+        dim = cfg['dim']
+        r_espaco = AF_ESPACO[dim]
+        viz = [(j, r_espaco, 'euclid') for j in p if dim in dims_nom[j]]
+        perda = sum(math.pi * r_espaco ** 2 / p[j]['spacing'] ** 2 for j, _, _ in viz)
+        for prev_slug, prev_s in prev.get(dim, []):
+            viz.append((prev_slug, r_espaco, 'euclid'))
+            perda += math.pi * r_espaco ** 2 / prev_s ** 2
+        fator = math.exp(-perda / 2)
+        minimo = math.ceil(r_espaco) + 1
+        s = max(minimo + 4, round(cfg['spacing'] * fator))
+        sep = min(s - 2, max(minimo, round(cfg['separation'] * fator)))
+        pl = dict(type='minecraft:random_spread', spacing=s, separation=sep, salt=cfg['salt'])
+        files[DATA_ROOT / f'{ns}/worldgen/structure_set/{nome}.json'] = dict(
+            structures=[dict(structure=t, weight=1)], placement=pl)
+        files[DATA / f'worldgen/density_function/espaco/{df_slug}.json'] = sorteio_de(pl)
+        files[DATA / f'lithostitched/worldgen_modifier/{df_slug}.json'] = dict(
+            type=CHAO + 'set_structure_spawn_condition', structures=t, append=True,
+            spawn_condition=dict(type=CHAO + 'all_of', conditions=[
+                dict(type=CHAO + 'offset', offset=[8, 0, 8], condition=sem(viz, {}))]))
+        prev.setdefault(dim, []).append((df_slug, s))
+        final_t[t] = dict(nominal=cfg['spacing'], spacing=s, separation=sep, perda=round(perda, 3), cede=len(viz))
+    return files, final_t
 
 
 # ---------------------------------------------------------------- fontes
@@ -392,7 +450,7 @@ def registrar_antigas():
     save(TABELA, velha)
 
 
-def tudo(write=False):
+def tudo(write=False, medir_nbts=True):
     """Registros finais das construções naturais. Com write, recentra as peças e mede os alcances antes."""
     from f19 import catalog
     nominal, mods = {}, {}
@@ -411,7 +469,7 @@ def tudo(write=False):
         registrar_antigas()
     nominal.update(antigas())
     tabela = read(TABELA)
-    if write:
+    if write and medir_nbts:
         from structures_p12 import jigsaw_preview
         pecas = sorted({DATA / f"structure/{loc.split(':')[1]}.nbt" for k, v in nominal.items() for loc in iniciais(k, v[0])})
         with ProcessPoolExecutor(6) as ex:
@@ -422,15 +480,18 @@ def tudo(write=False):
         print(n, 'peças centralizadas')
     files, p = saidas(nominal, tabela, mods)
     files |= terceiros(tabela, nominal)
+    et_files, et_final = espaco_terceiros(p, nominal)
+    files |= et_files
     if write:
         tabela['final'] = {k: dict(nominal=nominal[k][1]['placement']['spacing'], **{c: v[c] for c in ('spacing', 'separation', 'perda')},
                                    cede=len(v['cede'])) for k, v in sorted(p.items())}
+        tabela['final_terceiros'] = et_final
         save(TABELA, tabela)
     return files
 
 
-def aplicar(write=False):
-    files = tudo(write)
+def aplicar(write=False, medir_nbts=True):
+    files = tudo(write, medir_nbts=medir_nbts)
     for path, obj in files.items():
         if write:
             save(path, obj)
@@ -453,4 +514,4 @@ if __name__ == '__main__':
     if '--aprender' in sys.argv:
         aprender(Path(sys.argv[sys.argv.index('--aprender') + 1]))
         raise SystemExit
-    aplicar('--write' in sys.argv)
+    aplicar('--write' in sys.argv, medir_nbts='--sem-medir' not in sys.argv)

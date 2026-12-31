@@ -55,7 +55,7 @@
   "placement": {
     "mode": "orbit",
     "ground": 104,
-    "spacing": 84,
+    "spacing": 148,
     "depth": 1,
     "radius": 40
   }

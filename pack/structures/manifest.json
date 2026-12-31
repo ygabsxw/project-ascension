@@ -398,7 +398,9 @@
         "ad_astra:steel_block",
         "ad_astra:steel_panel"
       ],
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "spacing": 96,
+      "separation": 46
     },
     {
       "id": "ascension:mars_colony_outpost",
@@ -3832,8 +3834,8 @@
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
-      "spacing": 38,
-      "separation": 16,
+      "spacing": 104,
+      "separation": 50,
       "loot_table": "ascension:chests/p12_lunar_colony",
       "additional_loot_tables": [],
       "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19a.nbt",
@@ -4316,8 +4318,8 @@
       ],
       "heightmap": null,
       "jigsaw_depth": 1,
-      "spacing": 72,
-      "separation": 36,
+      "spacing": 140,
+      "separation": 68,
       "loot_table": "ascension:chests/p12_orbital",
       "additional_loot_tables": [],
       "nbt_file": "pack/kubejs/data/ascension/structure/orbital_derelict_station_f19.nbt",
@@ -4527,8 +4529,8 @@
       ],
       "heightmap": null,
       "jigsaw_depth": 1,
-      "spacing": 24,
-      "separation": 10,
+      "spacing": 132,
+      "separation": 64,
       "loot_table": "ascension:chests/p17_orbital_comms",
       "additional_loot_tables": [
         "ascension:chests/p17_orbital_comms_vault"
@@ -4591,8 +4593,8 @@
       ],
       "heightmap": null,
       "jigsaw_depth": 1,
-      "spacing": 32,
-      "separation": 14,
+      "spacing": 140,
+      "separation": 68,
       "loot_table": "ascension:chests/p17_shipyard_tech",
       "additional_loot_tables": [
         "ascension:chests/p17_shipyard_vault"
@@ -4654,8 +4656,8 @@
       ],
       "heightmap": null,
       "jigsaw_depth": 1,
-      "spacing": 30,
-      "separation": 12,
+      "spacing": 136,
+      "separation": 66,
       "loot_table": "ascension:chests/p17_refinery_tech",
       "additional_loot_tables": [
         "ascension:chests/p17_refinery_vault"
@@ -4722,8 +4724,8 @@
       ],
       "heightmap": null,
       "jigsaw_depth": 1,
-      "spacing": 28,
-      "separation": 12,
+      "spacing": 136,
+      "separation": 66,
       "loot_table": "ascension:chests/p17_asteroid_common",
       "additional_loot_tables": [
         "ascension:chests/p17_asteroid_vault"
@@ -4784,8 +4786,8 @@
       ],
       "heightmap": null,
       "jigsaw_depth": 1,
-      "spacing": 34,
-      "separation": 14,
+      "spacing": 144,
+      "separation": 70,
       "loot_table": "ascension:chests/p17_observatory_tech",
       "additional_loot_tables": [
         "ascension:chests/p17_observatory_vault"
@@ -4852,8 +4854,8 @@
       ],
       "heightmap": "WORLD_SURFACE_WG",
       "jigsaw_depth": 1,
-      "spacing": 26,
-      "separation": 11,
+      "spacing": 100,
+      "separation": 48,
       "loot_table": "ascension:chests/p17_lunar_bunker_common",
       "additional_loot_tables": [
         "ascension:chests/p17_lunar_bunker_vault"

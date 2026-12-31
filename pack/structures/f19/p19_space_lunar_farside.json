@@ -69,7 +69,7 @@
   "placement": {
     "mode": "land",
     "ground": 12,
-    "spacing": 96,
+    "spacing": 116,
     "depth": 1,
     "radius": 50
   }
