@@ -1891,6 +1891,45 @@
         ]
       }
     },
+    "tfmg:steel_pipe": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 14 tabelas do Overworld (tubulação funcional de aço TFMG, Era III).",
+      "replacements": {
+        "era1": [
+          "create:fluid_pipe",
+          "create:copper_sheet",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ],
+        "era2": [
+          "create:fluid_pipe",
+          "create:brass_ingot",
+          "create:andesite_alloy",
+          "minecraft:iron_ingot"
+        ]
+      }
+    },
+    "tfmg:steel_mechanical_pump": {
+      "min_tier": 3.0,
+      "proposal": "TIRAR das 10 tabelas do Overworld (bomba mecânica de aço TFMG, Era III).",
+      "replacements": {
+        "era1": [
+          "create:mechanical_pump",
+          "create:fluid_pipe",
+          "create:cogwheel",
+          "create:copper_sheet",
+          "minecraft:copper_ingot",
+          "create:andesite_alloy"
+        ],
+        "era2": [
+          "create:mechanical_pump",
+          "create:fluid_pipe",
+          "create:brass_ingot",
+          "create:andesite_alloy"
+        ]
+      }
+    },
     "industrialforegoing:plastic": {
       "min_tier": 4.0,
       "proposal": "TIRAR das 25 tabelas do Overworld (pula cadeia de látex/plástico Era IV).",
@@ -2160,6 +2199,49 @@
             "count": [
               1,
               2
+            ]
+          },
+          {
+            "item": "create:electron_tube",
+            "count": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "cosmowarp:crystal_driver": {
+      "min_tier": 8.0,
+      "proposal": "TIRAR de p17_asteroid_vault (Órbita Tier 1, Era VII — componente de dobra espacial Era VIII).",
+      "replacements": {
+        "space_t1": [
+          {
+            "item": "rocketnautics:titanium_sheet",
+            "count": [
+              2,
+              4
+            ]
+          },
+          {
+            "item": "ad_astra_giselle_addon:oxygen_can",
+            "count": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "ad_astra:steel_plate",
+            "count": [
+              2,
+              5
+            ]
+          },
+          {
+            "item": "ad_astra:ice_shard",
+            "count": [
+              3,
+              6
             ]
           },
           {

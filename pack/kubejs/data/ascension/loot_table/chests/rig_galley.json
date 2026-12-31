@@ -108,7 +108,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "tfmg:steel_pipe",
+          "name": "create:fluid_pipe",
           "weight": 14,
           "functions": [
             {
