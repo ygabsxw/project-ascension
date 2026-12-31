@@ -42,3 +42,22 @@ tasks.register('jar', Jar) {
     preserveFileTimestamps = false
 }
 assemble.dependsOn 'jar'
+
+// A separate, opt-in test mod. Never package it in the player JAR.
+tasks.register('compileProbe', Exec) {
+    dependsOn 'compileJava'
+    def extra = fileTree(new File(server,'mods')) { include 'chapters-*.jar','ProjectE-*.jar' }
+    commandLine 'javac','--release','21','-proc:none','-classpath',files(cp,classes,extra).asPath,
+                '-d',layout.buildDirectory.dir('probe').get().asFile,'tests/server/Probe.java'
+}
+tasks.register('probe', Jar) {
+    dependsOn 'compileProbe'
+    archiveBaseName = 'local-test-only'
+    from layout.buildDirectory.dir('probe')
+    from('tests/server') { include 'META-INF/**' }
+}
+tasks.register('catalogTest', Exec) {
+    dependsOn 'generate'
+    commandLine 'python3','tests/verify.py'
+}
+check.dependsOn 'catalogTest'
