@@ -1,5 +1,16 @@
 # Prompt: reduzir a memória do cliente sem tirar mods
 
+## Ajuste do dono (vale sobre o resto deste documento)
+Por causa da cota, o trabalho começou no Opus 5.6 (esforço médio) e segue no Sonnet 5.6 (esforço alto). Uma sessão só, mesmo alvo de medição. Ordem de prioridade:
+1. G1 devolvendo memória com o limite atual (9216m): `MinHeapFreeRatio`/`MaxHeapFreeRatio` e coleta periódica.
+2. Limite de heap menor.
+3. O que ocupa os ~4 GB fora do heap.
+4. Cópia das pinturas na RAM.
+5. `UseStringDeduplication` e `ReservedCodeCacheSize`, só se sobrar cota.
+6. ZGC por último, só se sobrar cota.
+
+**Não ligar** `mixin.perf.clear_mixin_classinfo`, `useSmallThreadingDetector` nem `compactFastMap`: entram só como nota no relatório. O `docs/ram-resultado.md` diz qual modelo fez cada parte.
+
 Você trabalha sozinho na nuvem, em português, só na branch `claude/ram`. Pedido do dono: "veja como melhorar o consumo de RAM sem tirar mods". Leia antes `docs/otimizacao-diagnostico.md`, `docs/otimizacao-resultado.md` e `Project_Ascension_Documentacao/PERFORMANCE.md`. Não refaça o que já está lá.
 
 ## Objetivo
