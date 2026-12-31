@@ -141,27 +141,16 @@ test("certificação da Ascensão preserva o núcleo e comporta inventário chei
 });
 
 test("todos os IDs do núcleo recebem as três restrições do Replication", () => {
-  const output = new Map();
-  const ids = ["ascensioncore:astralium_sample", "ascensioncore:ascension_star", "minecraft:stick", "mekanism:meka_tool"];
-  loadScript("21_ascensioncore_replication.js", {
-    Platform: { isLoaded: (mod) => mod === "replication" },
-    ServerEvents: { tags: (type, listener) => {
-      assert.equal(type, "item");
-      listener({
-        getElementIds: () => ids.map((id) => ({
-          getNamespace: () => id.split(":")[0],
-          toString: () => id,
-        })),
-        add: (tag, id) => {
-          if (!output.has(tag)) output.set(tag, []);
-          output.get(tag).push(id);
-        },
-      });
-    } },
-  });
-  assert.equal(output.size, 3);
-  for (const taggedItems of output.values()) {
-    assert.deepEqual(taggedItems, ids.filter((id) => id !== "minecraft:stick"));
+  const tags = join(scripts, "../data");
+  const readTag = (name) => JSON.parse(readFileSync(join(tags, name + ".json"), "utf8"));
+  const blocked = readTag("ascensioncore/tags/item/protected");
+  assert.equal(blocked.replace, false);
+  assert.ok(blocked.values.includes("ascensioncore:ascension_star"));
+  assert.ok(blocked.values.includes("mekanism:meka_tool"));
+  assert.ok(!blocked.values.includes("minecraft:stick"));
+  for (const rule of ["skip_calculation", "cant_be_scanned", "cant_be_disintegrated"]) {
+    assert.deepEqual(readTag("replication/tags/item/" + rule),
+      { replace: false, values: ["#ascensioncore:protected"] });
   }
 });
 
