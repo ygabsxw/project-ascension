@@ -32,6 +32,7 @@ from urllib.request import Request, urlopen
 AQUI = Path(__file__).resolve().parent
 ROOT = AQUI.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from f19.spacing import PROTECAO  # noqa: E402
 from nbt_lib import _Reader  # noqa: E402
 from structures_p12.usina_terreno import CHAO_PECA  # noqa: E402
 
@@ -255,11 +256,27 @@ def avaliar(saida, interrompido=False):
     arquivo = saida / "resultados.jsonl"
     casos = [json.loads(x) for x in arquivo.read_text(encoding="utf-8").splitlines()] if arquivo.exists() else []
     cache, falhas, tabela, piloto = {}, [], [], []
+    protegidas = {n for nomes in PROTECAO.values() for n in nomes}
+    cruzamentos = []
     for c in casos:
         rotulo = f"{c['estrutura'].split(':')[1]} ({c['relevo']}, x={c['x']} z={c['z']})"
         if "erro" in c:
             falhas.append(f"execução: {rotulo}: {c['erro']}")
             continue
+        if "aviario" in c:
+            for posicao, bloco in c["aviario"].items():
+                if posicao == "3206,120,36":
+                    ok = bloco in ("minecraft:chest", "lootr:lootr_chest")
+                else:
+                    ok = bloco == ("jurassicreborn:security_door" if posicao.startswith("3215,") else "mcwdoors:jungle_tropical_door")
+                if not ok:
+                    falhas.append(f"aviário: {posicao} ocupado por {bloco}")
+        for outra in c.get("cruzamentos", []):
+            cruzamentos.append(f"{rotulo} × {outra}")
+            if outra.partition("@")[0] in protegidas:
+                falhas.append("exclusão: " + cruzamentos[-1])
+        if c["estrutura"] == "ascension:abandoned_nuclear_plant" and c["relevo"] not in ("plano", "inclinado"):
+            falhas.append(f"terreno: {rotulo}: desnível {c['desnivel']}")
         itens = [cache.setdefault(p, esperado(p)) for p in c["pecas"]]
         sem_nbt = [p for p, i in zip(c["pecas"], itens) if i is None]
         baus = sum(i[0] for i in itens if i)
@@ -291,6 +308,8 @@ def avaliar(saida, interrompido=False):
         veredito, codigo = "REPROVADO", 1
     elif interrompido:
         veredito, codigo = "INCONCLUSIVO (a rodada foi interrompida)", 2
+    elif catalogo.get("verificarAviario") and not any(len(c.get("aviario", {})) == 7 for c in casos):
+        veredito, codigo = "INCONCLUSIVO (faltou o aviário da regressão em 3224, 8)", 2
     elif not julgados:
         veredito, codigo = "INCONCLUSIVO (nenhuma usina A medida em terreno plano ou inclinado)", 2
     else:
@@ -305,6 +324,13 @@ def avaliar(saida, interrompido=False):
           f"alterado em mais de 2 blocos (descontado o controle) e degrau criado em no máximo {LIMITE_RETANGULO:.0%} do contorno.",
           f"- Piloto, em plano e inclinado: todos os baús alcançáveis a pé e no máximo {LIMITE_SOTERRADAS} colunas de pátio soterradas. Portas alcançáveis aparecem na tabela.",
           "- As outras construções ainda não mudaram: borda e corte delas são referência, não reprovam.", ""]
+    md += ["## Exclusão e frequência", "",
+           "Casos com cruzamento de peças em 3D / casos com leitura de vizinhos: "
+           + f"{sum(bool(c.get('cruzamentos')) for c in casos)}/{sum('cruzamentos' in c for c in casos)}.",
+           "Reprova se uma das 38 estruturas com nova proteção cruzar uma peça ou se a usina A/B cair em água ou relevo acidentado.",
+           "Usinas sorteadas antes de limitar os casos por relevo: "
+           + str(sum(g["sorteios"] for g in catalogo["grupos"] if g["chave"].startswith("ascension:abandoned_nuclear_plant|"))),
+           ""] + [f"- {x}" for x in cruzamentos] + [""]
     if falhas:
         md += ["## Falhas", ""] + [f"- {f}" for f in falhas] + [""]
     md += ["## Casos", "",

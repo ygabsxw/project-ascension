@@ -28,14 +28,17 @@ A saída é 0 para aprovado, 1 para reprovado e 2 quando não deu para concluir.
 |---|---|---|
 | Execução | todo caso escolhido nasce e é medido sem erro | todas |
 | Integridade | nenhum recipiente com loot nem porta a menos que nos NBT das peças | todas |
+| Exclusão | nenhuma interseção de peças com os 38 IDs de proteção adicional | todas |
+| Relevo | plano ou inclinado | usinas A e B |
 | Montagem | 22 peças | usina A |
+| Acesso | todos os baús a pé e até 20 colunas de pátio soterradas | usina A, plano e inclinado |
 | Terreno fora das peças | até 5% das colunas mudam mais de 2 blocos, já descontado o ruído do gerador | usina A, plano e inclinado |
 | Contorno da caixa | degrau criado acima de 2 blocos em até 5% do contorno | usina A, plano e inclinado |
 
 As outras construções ainda não foram adaptadas. Os números delas servem de referência e de fila de trabalho.
 
-Os limites de 5% são propostos: na simulação, a usina nova marcou 0% nos dois e o modelo anterior alterou 72% do terreno em volta no inclinado. Nenhum número veio do jogo. O degrau entre peças aparece na tabela, mas não reprova, porque inclui paredes encostadas na divisa. Só o Overworld é medido. A aparência continua sendo aprovada pelo Cauê.
+Os limites de 5% são propostos: na simulação, a usina nova marcou 0% nos dois e o modelo anterior alterou 72% do terreno em volta no inclinado. Esses limites são da simulação. A primeira medição real está no [relatório parcial](teste-geracao-resultado.md). O degrau entre peças aparece na tabela, mas não reprova, porque inclui paredes encostadas na divisa. Só o Overworld é medido. A aparência continua sendo aprovada pelo Cauê.
 
 ## O que já foi conferido
 
-O mod compila contra um servidor NeoForge 21.1.269 com os JARs do pack. A avaliação, a montagem do pacote, a configuração e o acesso às origens foram testados no PC. **A rodada completa nunca foi executada**: espere ajustes na primeira.
+A [primeira rodada](teste-geracao-resultado.md) usou NeoForge 21.1.269 na nuvem. A revisão seguinte acrescentou o registro de cruzamentos em 3D, o filtro da usina e a prioridade ao aviário em (3224, 8). A compilação e a execução dessa revisão ficam para a [próxima rodada na nuvem](terreno-usina.md). Os cruzamentos usam as caixas das peças e não detectam todo dano causado por decoração externa.

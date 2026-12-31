@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:desert_occupied_village",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_site",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_temple",
+      "required": false
+    },
+    {
+      "id": "iceandfire:gorgon_temple",
+      "required": false
+    },
+    {
+      "id": "iceandfire:mausoleum",
+      "required": false
+    },
+    {
+      "id": "minecolonies:ship",
+      "required": false
+    },
+    {
+      "id": "unusual_prehistory:abandoned_lab",
+      "required": false
+    }
+  ]
+}

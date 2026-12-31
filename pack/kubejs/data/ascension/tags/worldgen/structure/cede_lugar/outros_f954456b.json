@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "repurposed_structures:mineshaft_stone",
+      "required": false
+    }
+  ]
+}

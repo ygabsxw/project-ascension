@@ -1,5 +1,12 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Filtro da usina e interseções com outros mods
+
+**Branch `construcoes-tematicas`, validação offline.** Merge de `24fbbac` com o ajuste do medidor e o [relatório parcial](../docs/teste-geracao-resultado.md). A usina A/B agora verifica o fundo em 81 pontos. O espaçamento provisório de 46 chunks supõe retenção de um terço. A regra de distância ganhou 38 IDs de terceiros, inclusive os três covis e o cemitério do Ice and Fire. Nenhum NBT, missão ou mod alterado nesta revisão.
+
+- [Método, estimativas e comando da nuvem](../docs/terreno-usina.md). Nas posições antigas de duas sementes, 15 → 0 pares com os grupos adicionados e 3.864 → 3.815 inícios de terceiros projetados. Ainda falta medir a frequência real, o custo e o aviário em (3224, 8).
+- Passaram os três audits, 654 registros de espaçamento e o catálogo da fase 19 (218 fichas, 728 registros). O teste da nuvem passou a registrar cruzamentos de peças. A alteração Java aguarda compilação na nuvem. Estilo das demais construções e cidades aguardam aprovação.
+
 ## 31/12/2026 — Equipamento por sala nas ruínas
 
 **Validado offline em `construcoes-tematicas` sobre `c135a3a`.** A estufa sul do campo de pesquisa tinha seis equipamentos soltos. O gerador passou a usar bancadas com coordenadas e orientação por peça. Das 43 famílias originais, 37 usavam a distribuição automática e seis já tinham autoria manual. Mudaram 136 NBT, o inventário e os textos de quatro capítulos. As 1.336 missões continuam no livro.

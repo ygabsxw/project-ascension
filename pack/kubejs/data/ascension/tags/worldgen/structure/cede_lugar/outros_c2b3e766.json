@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "apotheosis:tower_leaf",
+      "required": false
+    },
+    {
+      "id": "apotheosis:tower_main",
+      "required": false
+    },
+    {
+      "id": "apotheosis:tower_sand",
+      "required": false
+    },
+    {
+      "id": "apotheosis:tower_spruce",
+      "required": false
+    }
+  ]
+}

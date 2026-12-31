@@ -2,6 +2,18 @@
   "replace": false,
   "values": [
     {
+      "id": "iceandfire:cyclops_cave",
+      "required": false
+    },
+    {
+      "id": "iceandfire:graveyard",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hydra_cave",
+      "required": false
+    },
+    {
       "id": "repurposed_structures:outpost_badlands",
       "required": false
     },

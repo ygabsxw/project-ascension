@@ -1,0 +1,190 @@
+"""Regressão sem servidor. Opcional: --amostra PASTA de tests/phase19/spacing.py."""
+import argparse
+import json
+import math
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from f19 import spacing as S
+
+
+def ler(pasta, nome):
+    return S.read(S.DATA / pasta / (nome + ".json"))
+
+
+def regra(nome):
+    return ler("lithostitched/worldgen_modifier", nome)["spawn_condition"]
+
+
+def dentro(n, intervalo):
+    return intervalo["min_inclusive"] <= n <= intervalo["max_inclusive"]
+
+
+def aceita(cond, x, z, y, piso):
+    tipo = cond["type"].split(":")[1]
+    if tipo == "height_filter":
+        assert cond["heightmap"] == "OCEAN_FLOOR_WG"
+        h = piso(x, z)
+        return dentro(h if cond["range_type"] == "absolute" else y - h, cond["permitted_range"])
+    if tipo == "all_of":
+        return all(aceita(c, x, z, y, piso) for c in cond["conditions"])
+    if tipo == "not":
+        return not aceita(cond["condition"], x, z, y, piso)
+    assert tipo == "grid"
+    r = cond["radius"]
+    pontos = range(-r, r + 1, cond["distance_between_points"])
+    return dentro(sum(aceita(cond["condition"], x + i, z + j, y, piso)
+                      for i in pontos for j in pontos), cond["allowed_count"])
+
+
+def candidato(pl, x, z, seed=19001918):
+    """Primeiros dois nextInt do random_spread linear/LegacyRandomSource."""
+    passo = pl["spacing"]
+    a, b = x // passo, z // passo
+    seed += a * 341873128712 + b * 132897987541 + pl["salt"]
+    mask = (1 << 48) - 1
+    estado = (seed ^ 0x5deece66d) & mask
+    limite = passo - pl["separation"]
+
+    def inteiro():
+        nonlocal estado
+        while True:
+            estado = (estado * 0x5deece66d + 11) & mask
+            bits = estado >> 17
+            if limite & (limite - 1) == 0:
+                return (limite * bits) >> 31
+            if bits - bits % limite + limite - 1 < 1 << 31:
+                return bits % limite
+
+    return a * passo + inteiro(), b * passo + inteiro()
+
+
+def frequencia():
+    pl = ler("worldgen/structure_set", S.USINA)["placement"]
+    for seed in (19001918, 20261230):
+        def grade(p):
+            s = p["spacing"]
+            return {candidato(p, i * s, j * s, seed)
+                    for i in range(-405 // s, 405 // s + 1) for j in range(-405 // s, 405 // s + 1)}
+
+        vilas = grade(S.VILAS)
+        for p in (dict(pl, spacing=79, separation=35), pl):
+            pontos = [(x, z) for x, z in grade(p) if -400 <= x < 400 and -400 <= z < 400]
+            livres = sum(all(max(abs(x - u), abs(z - v)) > 5 for u, v in vilas) for x, z in pontos)
+            print(seed, p["spacing"], len(pontos), "candidatos,", livres, "fora das zonas de vila.")
+
+
+def usina():
+    spec = ler("worldgen/structure", S.USINA)
+    pl = ler("worldgen/structure_set", S.USINA)["placement"]
+    assert pl["salt"] == 120201 and pl["exclusion_zone"] == {"other_set": "minecraft:villages", "chunk_count": 5}
+    assert ler("worldgen/density_function/espaco", S.USINA) == S.sorteio_de(pl)
+    assert S.read(S.TABELA)["alcance"][S.USINA][1] == [0]
+    filtros = regra(S.USINA)["conditions"]
+    assert filtros[0]["type"] == "lithostitched:offset"
+    y = 70 + spec["start_height"]["absolute"]
+
+    def ok(piso, stub=y):
+        return all(aceita(c, 0, 0, stub, piso) for c in filtros[1:])
+
+    assert ok(lambda x, z: 70) and ok(lambda x, z: 70 + round(6 * x / 64))
+    assert not ok(lambda x, z: 70 + round(7 * z / 64))
+    assert not ok(lambda x, z: 62 if x == 64 and z == -64 else 65, y - 5)
+    assert not ok(lambda x, z: 69)  # água no centro mesmo acima do nível do mar
+    assert not ok(lambda x, z: 70 if (x, z) != (-32, 48) else 92)
+    print("Usina: seis relevos sintéticos, referência vertical e sorteio conferidos.")
+
+
+def raios():
+    # Lê a malha realmente publicada. O filtro rápido usa diagonal, a busca final é quadrada.
+    membros = {t for grupo in S.PROTECAO.values() for t in grupo}
+    matriz = {}
+    for path in (S.DATA / "tags/worldgen/structure/cede_lugar").glob("*.json"):
+        ids = {e["id"] for e in S.read(path)["values"]} & membros
+        if not ids:
+            continue
+        cond = regra(path.stem)
+        if S.GELO in ids:
+            assert ids == {S.GELO}
+            guarda, cond = cond["conditions"]
+            assert guarda["type"] == "lithostitched:not"
+            assert guarda["condition"]["biomes"] == "#ascension:espaco/fim"
+            assert "#minecraft:is_end" in ler("tags/worldgen/biome/espaco", "fim")["values"]
+        assert cond["type"] == "lithostitched:not"
+        vizinhas = {}
+        for ramo in cond["condition"]["conditions"]:
+            limite, grade = ramo["conditions"]
+            nome = limite["density_function"].split("/")[-1]
+            r = grade["radius"] // 16 + int(grade["distance_between_points"] == 32)
+            assert limite["max_inclusive"] >= math.sqrt(2) * r
+            vizinhas[nome] = r
+        for t in ids:
+            assert t not in matriz
+            matriz[t] = vizinhas
+    assert set(matriz) == membros
+    # Seed 19001918: coluna inicial do aviário (chunk 201,0), covil e cemitério adjacentes.
+    aviario = ler("worldgen/structure_set", "genesis_aviary_dome")["placement"]
+    assert candidato(aviario, 201, 0) == (201, 0)
+    for pl in (dict(spacing=15, separation=6, salt=3747893), dict(spacing=28, separation=14, salt=44712661)):
+        assert candidato(pl, 201, 0) == (200, 1)
+    for n in ("lightning_dragon_roost", "fire_dragon_roost", "ice_dragon_roost", "graveyard"):
+        r = matriz["iceandfire:" + n]["genesis_aviary_dome"]
+        assert r >= (5 if n.endswith("roost") else 4)
+    print(f"Exclusões: {len(matriz)} IDs adicionais, variantes do covil, cemitério e guarda do End conferidos.")
+    return matriz
+
+
+def amostra(pasta, matriz):
+    """Projeção geométrica. Mantém os inícios antigos, sem simular biomas ou ressorteio."""
+    conjuntos = S.read(pasta / "conjuntos.json")
+    assert not matriz.keys() - conjuntos["estruturas"].keys()
+    for grupo in conjuntos["conjuntos"].values():
+        ids = {i["structure"] for i in grupo["structures"]}
+        if ids & matriz.keys():
+            assert ids <= matriz.keys(), ids
+    total, bloqueados = Counter(), Counter()
+    pares = excluidos = 0
+    for arq in sorted(pasta.glob("[0-9]*.json")):
+        d = S.read(arq)
+        area = d["lista minecraft:overworld"]["starts"]
+        nossas = {(n[10:], x, z) for n, x, z, _ in area + d["quadrado minecraft:overworld"]["starts"]
+                  if n.startswith("ascension:")}
+        for n, x, z, pecas in area:
+            if n.startswith("ascension:"):
+                continue
+            grupos = ["terceiros"]
+            if n in matriz:
+                grupos.append("adicionais")
+            if n.startswith("iceandfire:"):
+                grupos.append("iceandfire")
+            if n.endswith("_dragon_roost"):
+                grupos.append("covis")
+            if n == "iceandfire:graveyard" or n.startswith("repurposed_structures:mineshaft_") and n in matriz:
+                grupos.append("cemitérios" if n.endswith("graveyard") else "minas")
+            total.update(grupos)
+            veto = n in matriz and any(max(abs(x - u), abs(z - v)) <= matriz[n].get(k, -1) for k, u, v in nossas)
+            if veto:
+                bloqueados.update(grupos)
+            if n in matriz:
+                for id_, u, v, caixas in area:
+                    if not id_.startswith("ascension:") or max(abs(x - u), abs(z - v)) > 32:
+                        continue
+                    if any(all(a[i] <= b[i+3] and a[i+3] >= b[i] for i in range(3)) for a in pecas for b in caixas):
+                        pares += 1
+                        excluidos += int(veto)
+    print("Pares 3D entre as peças da lista e os IDs adicionais:", pares, "->", pares - excluidos)
+    for g, n in total.items():
+        print(f"{g}: {n} -> {n - bloqueados[g]} ({-bloqueados[g] / n:.1%})")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--amostra", type=Path)
+    args = ap.parse_args()
+    usina()
+    frequencia()
+    m = raios()
+    if args.amostra:
+        amostra(args.amostra, m)

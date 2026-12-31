@@ -1300,8 +1300,8 @@
     },
     "abandoned_nuclear_plant": {
       "nominal": 82,
-      "spacing": 79,
-      "separation": 35,
+      "spacing": 46,
+      "separation": 20,
       "perda": 0.077,
       "cede": 13
     },

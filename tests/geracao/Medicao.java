@@ -169,6 +169,9 @@ public final class Medicao {
             List<Sorteio> lista = grupos.get(chave);
             lista.sort(Comparator.comparingLong((Sorteio s) -> (long) s.chunk.x * s.chunk.x + (long) s.chunk.z * s.chunk.z)
                     .thenComparingInt(s -> s.chunk.x));
+            // Regressão da seed 19001918: testar primeiro o aviário que perdeu seis blocos de porta e um baú.
+            if (normal.getLevelSeed() == 19001918L && chave.startsWith("ascension:genesis_aviary_dome|"))
+                lista.sort(Comparator.comparingInt(s -> s.chunk.x == 201 && s.chunk.z == 0 ? 0 : 1));
             Map<String, List<Caso>> porTipo = new HashMap<>();
             int cota = prioridade.contains(chave.substring(0, chave.indexOf('|'))) ? porRelevoPrioridade : porRelevo;
             int olhados = 0;
@@ -200,6 +203,8 @@ public final class Medicao {
         JsonObject out = new JsonObject();
         out.addProperty("seed", normal.getLevelSeed());
         out.addProperty("chunks", chunks.size());
+        out.addProperty("verificarAviario", normal.getLevelSeed() == 19001918L && q > 201
+                && (so.isEmpty() || so.contains("ascension:genesis_aviary_dome")));
         out.addProperty("casos", total);
         out.add("grupos", catalogo);
         out.add("semSorteio", semSorteio);
@@ -291,6 +296,36 @@ public final class Medicao {
             return;
         }
         int[] c = caixa(inicio);
+        // As referências de cada chunk incluem estruturas que começaram fora do prédio.
+        // Comparar as peças nos três eixos, sem contar a mesma estrutura em vários chunks.
+        var registro = nivel.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        Set<StructureStart> vizinhas = new HashSet<>();
+        for (int cx = c[0] >> 4; cx <= (c[2] >> 4); cx++)
+            for (int cz = c[1] >> 4; cz <= (c[3] >> 4); cz++)
+                vizinhas.addAll(nivel.structureManager().startsForStructure(new ChunkPos(cx, cz), outra -> true));
+        Set<String> cruzamentos = new TreeSet<>();
+        for (var outra : vizinhas) {
+            if (!outra.isValid() || outra.getStructure() == inicio.getStructure() && outra.getChunkPos().equals(inicio.getChunkPos()))
+                continue;
+            if (outra.getPieces().stream().anyMatch(a -> inicio.getPieces().stream()
+                    .anyMatch(b -> a.getBoundingBox().intersects(b.getBoundingBox()))))
+                cruzamentos.add(registro.getKey(outra.getStructure()) + "@" + outra.getChunkPos().x + "," + outra.getChunkPos().z);
+        }
+        JsonArray conflitos = new JsonArray();
+        cruzamentos.forEach(conflitos::add);
+        linha.add("cruzamentos", conflitos);
+        // Não deixar baús do cemitério mascararem um baú perdido no aviário.
+        if (nivel.getSeed() == 19001918L && s.id.equals("ascension:genesis_aviary_dome")
+                && s.chunk.x == 201 && s.chunk.z == 0) {
+            JsonObject prova = new JsonObject();
+            for (int[] xyz : new int[][] {{3215,116,20}, {3215,116,23}, {3214,115,26}, {3214,116,26},
+                                         {3205,116,29}, {3205,116,30}, {3206,120,36}}) {
+                var posicao = new BlockPos(xyz[0], xyz[1], xyz[2]);
+                var bloco = nivel.getBlockState(posicao).getBlock();
+                prova.addProperty(xyz[0] + "," + xyz[1] + "," + xyz[2], BuiltInRegistries.BLOCK.getKey(bloco).toString());
+            }
+            linha.add("aviario", prova);
+        }
         int x0 = c[0] - MARGEM, z0 = c[1] - MARGEM, largura = c[2] - c[0] + 1 + 2 * MARGEM, fundo = c[3] - c[1] + 1 + 2 * MARGEM;
         int[][] dona = new int[largura][fundo]; // 0 fora das peças
         JsonArray nomes = new JsonArray();
