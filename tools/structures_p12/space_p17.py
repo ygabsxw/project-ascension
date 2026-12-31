@@ -2510,3 +2510,49 @@ P17_SPACE_SPECS = [
         "elements": [("lunar_emergency_bunker", 1, build_lunar_emergency_bunker)],
     },
 ]
+
+
+def export_space_structures(names: list[str] | None = None) -> list[Path]:
+    """Gera e grava os NBTs da Fase 17 garantindo a ancora jigsaw ascension:centro."""
+    import sys
+    from pathlib import Path as _Path
+
+    root = _Path(__file__).resolve().parents[2]
+    tools_dir = str(root / "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+
+    from f19 import spacing
+    from nbt_lib import read_gzip_nbt, write_gzip_nbt
+
+    out_dir = root / "pack" / "kubejs" / "data" / "ascension" / "structure"
+    wanted = set(names) if names else None
+    written: list[Path] = []
+    for spec in P17_SPACE_SPECS:
+        sid = spec["id"]
+        if wanted is not None and sid not in wanted:
+            continue
+        for loc, _weight, builder in spec["elements"]:
+            canvas = builder()
+            nbt_path = out_dir / f"{loc}.nbt"
+            write_gzip_nbt(nbt_path, canvas.to_nbt())
+            spacing.centralizar(nbt_path)
+            # Valida imediatamente que a ancora central foi gravada no NBT.
+            data = read_gzip_nbt(nbt_path)
+            has_centro = any(
+                b.get("nbt", {}).get("name") == spacing.CENTRO
+                for b in data.get("blocks", [])
+            )
+            if not has_centro:
+                raise RuntimeError(f"{nbt_path.name}: falha ao gravar ancora {spacing.CENTRO}")
+            written.append(nbt_path)
+    return written
+
+
+if __name__ == "__main__":
+    import sys
+
+    targets = sys.argv[1:] or None
+    paths = export_space_structures(targets)
+    for p in paths:
+        print(f"OK {p.name} (com ancora ascension:centro)")
