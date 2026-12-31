@@ -2,7 +2,7 @@
 
 ## Para a 0.9.2
 
-- `irons_spellbooks:pyromancer_tower` cede lugar ao `industrial_bunker` (regra própria; até uns 10% menos torres, custo aceito).
+- Feito (só auditores, sem jogo): `irons_spellbooks:pyromancer_tower` cede ao `industrial_bunker` (raio 5 chunks, até uns 10% menos torres) e as 12 colônias do MineColonies cedem às grandes e ao `field_lab` (alcance 84; no pior caso sobram 28% delas). Em `tools/f19/spacing.py` (`COLONIAS`, `TORRE`). O tipo `minecolonies:empty_colony` passa a ser embrulhado pelo Lithostitched; só a própria classe usa esse tipo no JAR.
 
 ## 31/12/2026 — Trava em "Saving worlds" e medidor da usina
 

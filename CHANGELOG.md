@@ -1,5 +1,10 @@
 # Histórico do Project Ascension
 
+## 0.9.2 · em preparo
+
+- **Colônias do MineColonies:** as 12 colônias abandonadas cedem lugar às construções grandes (alcance 64 ou mais) e ao laboratório de campo; uma delas cruzou o campus em teste. Há menos colônias: por sorteio, cerca de 40% a menos em planície e savana, 10% a 25% na floresta, taiga, selva e deserto, e no máximo 72%. As nossas não mudam. Vale em área nova. Não testado em jogo.
+- **Torre de piromante:** cede lugar ao bunker industrial (até uns 10% menos torres). Vale em área nova. Não testado em jogo.
+
 ## 0.9.1 · 31/12/2026 · Atualização integrada
 
 Junta mobília e usina no relevo, máquinas, loot e barris, desempenho e shaders, e o JourneyMap. **Sem teste em jogo.** Passos e volta atrás em [docs/atualizacao-0.9.1.md](docs/atualizacao-0.9.1.md). Os itens abaixo, de 0.9.0, descrevem cada parte.

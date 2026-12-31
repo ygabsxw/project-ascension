@@ -105,7 +105,7 @@ def usina():
 
 def raios():
     # Lê a malha realmente publicada. O filtro rápido usa diagonal, a busca final é quadrada.
-    membros = {t for grupo in S.PROTECAO.values() for t in grupo} | set(S.CEDEM_AS_GRANDES)
+    membros = {t for grupo in S.PROTECAO.values() for t in grupo} | set(S.CEDEM_AS_GRANDES) | set(S.COLONIAS) | {S.TORRE}
     matriz = {}
     for path in (S.DATA / "tags/worldgen/structure/cede_lugar").glob("*.json"):
         ids = {e["id"] for e in S.read(path)["values"]} & membros
@@ -135,6 +135,11 @@ def raios():
     for vizinhas in as_grandes.values():
         assert S.USINA in vizinhas and all(alcance[k][0] >= S.GRANDE for k in vizinhas)
     rodada3(as_grandes)
+    grandes = {k for k, v in alcance.items() if v[0] >= S.GRANDE}
+    colonias = {t: matriz.pop(t) for t in S.COLONIAS}
+    for vizinhas in colonias.values():
+        assert set(vizinhas) == grandes | {"field_lab"} and vizinhas["field_lab"] >= (84 + alcance["field_lab"][0]) // 16
+    assert matriz.pop(S.TORRE) == {"industrial_bunker": 5}
     # Seed 19001918: coluna inicial do aviário (chunk 201,0), covil e cemitério adjacentes.
     aviario = ler("worldgen/structure_set", "genesis_aviary_dome")["placement"]
     assert candidato(aviario, 201, 0) == (201, 0)
