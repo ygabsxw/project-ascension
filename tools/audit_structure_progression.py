@@ -103,6 +103,7 @@ def _parse_nbt_worker(args: tuple[str, list[str]]):
     names = [p.get("Name", "") for p in palette]
     counts: collections.Counter[str] = collections.Counter()
     jigsaw_pools: set[str] = set()
+    jigsaw_names: set[str] = set()
     loot_tables: set[str] = set()
     bad_bes: list[dict] = []
     forbidden_set = set(forbidden_be_keys)
@@ -111,6 +112,9 @@ def _parse_nbt_worker(args: tuple[str, list[str]]):
         bname = names[b["state"]]
         bnbt = b.get("nbt")
         if bname == "minecraft:jigsaw" and bnbt:
+            jname = bnbt.get("name")
+            if jname:
+                jigsaw_names.add(jname)
             pool = bnbt.get("pool")
             if pool and pool != "minecraft:empty":
                 jigsaw_pools.add(pool)
@@ -133,6 +137,7 @@ def _parse_nbt_worker(args: tuple[str, list[str]]):
     return stem, {
         "counts": dict(counts),
         "jigsaw_pools": sorted(jigsaw_pools),
+        "jigsaw_names": sorted(jigsaw_names),
         "loot_tables": sorted(loot_tables),
         "bad_bes": bad_bes,
     }
@@ -226,6 +231,7 @@ def load_worldgen_index():
         dim_key = classify_dimension(biomes, f19_meta.get(sid, {}).get("dimension"))
         structures[sid] = {
             "start_pool": sdata.get("start_pool", ""),
+            "start_jigsaw_name": sdata.get("start_jigsaw_name"),
             "biomes": sorted(set(biomes)),
             "dim_key": dim_key,
         }
@@ -335,11 +341,35 @@ def audit(
 
     block_violations: list[dict] = []
     be_violations: list[dict] = []
+    jigsaw_anchor_issues: list[dict] = []
     loot_violations: list[dict] = []
     loot_quality_issues: list[dict] = []
     quest_issues: list[dict] = []
     excluded_seen: list[dict] = []
     struct_present_blocks: dict[str, set[str]] = {}
+
+    # Verifica para TODAS as construções ativas se start_jigsaw_name existe em >=1 peça do start_pool
+    for sid, sinfo in sorted(structures.items()):
+        req_jigsaw = sinfo.get("start_jigsaw_name")
+        if not req_jigsaw:
+            continue
+        spool = sinfo.get("start_pool", "")
+        pinfo = pools.get(spool)
+        start_stems = [
+            (loc.split(":", 1)[1] if ":" in loc else loc)
+            for loc in (pinfo["locations"] if pinfo else [])
+        ]
+        has_anchor = any(
+            req_jigsaw in nbt_data.get(st, {}).get("jigsaw_names", [])
+            for st in start_stems
+        )
+        if not has_anchor:
+            jigsaw_anchor_issues.append({
+                "structure": sid,
+                "start_pool": spool,
+                "start_jigsaw_name": req_jigsaw,
+                "start_templates": start_stems,
+            })
 
     reg = registry_index.load()
     known_items = (reg["items"] | reg["models"] | registry_index.pack_items()) if reg else None
@@ -596,6 +626,7 @@ def audit(
             "unique_violating_blocks": len({v["block"] for v in block_violations}),
             "violating_structures": len({v["structure"] for v in block_violations}),
             "be_violations": len(be_violations),
+            "jigsaw_anchor_issues": len(jigsaw_anchor_issues),
             "loot_violations": len(loot_violations),
             "loot_quality_issues": len(loot_quality_issues),
             "quest_issues": len(quest_issues),
@@ -604,6 +635,7 @@ def audit(
         "excluded_structures": excluded_seen,
         "block_violations": block_violations,
         "be_violations": be_violations,
+        "jigsaw_anchor_issues": jigsaw_anchor_issues,
         "loot_violations": loot_violations,
         "loot_quality_issues": loot_quality_issues,
         "quest_issues": quest_issues,
@@ -653,13 +685,22 @@ def main():
     print(
         f"Violações de blocos: {s['block_violations']} ocorrências "
         f"({s['unique_violating_blocks']} blocos únicos em {s['violating_structures']} estruturas) | "
-        f"BlockEntities com carga: {s['be_violations']}{extra}"
+        f"BlockEntities com carga: {s['be_violations']} | "
+        f"Âncoras jigsaw ausentes: {s['jigsaw_anchor_issues']}{extra}"
     )
 
     if report["excluded_structures"]:
         print("\n[EXCEÇÕES TEMPORÁRIAS — IGNORADAS ATÉ INTEGRAÇÃO]")
         for ex in report["excluded_structures"]:
             print(f"  - {ex['structure']} ({', '.join(ex['templates'])}): {ex['reason']}")
+
+    if report["jigsaw_anchor_issues"]:
+        print("\n[ÂNCORAS START_JIGSAW_NAME AUSENTES NO START_POOL]")
+        for j in report["jigsaw_anchor_issues"]:
+            print(
+                f"  - {j['structure']}: pede start_jigsaw_name='{j['start_jigsaw_name']}' "
+                f"em start_pool='{j['start_pool']}', mas nenhuma peça ({j['start_templates']}) tem esse jigsaw"
+            )
 
     if report["be_violations"]:
         print("\n[BLOCK ENTITIES COM DADOS PROIBIDOS]")
@@ -703,6 +744,7 @@ def main():
     has_fail = bool(
         report["block_violations"]
         or report["be_violations"]
+        or report["jigsaw_anchor_issues"]
         or (check_loot and (report["loot_violations"] or report["loot_quality_issues"]))
         or (check_quests and report["quest_issues"])
     )
