@@ -24,6 +24,7 @@ Níveis de mipmap                4            2
 Sombras de entidades            ligadas      desligadas
 Distância de entidades          100%         75%
 Mistura de biomas               5x5          3x3
+Shader (tecla K, desligado)     Reimagined   MakeUp
 
 MEMÓRIA E JAVA (no launcher, igual nos dois sistemas)
 Memória máxima    8704 MB em máquina de 16 GB; 10240 MB com 32 GB

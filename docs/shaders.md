@@ -4,7 +4,7 @@ Os shaders vêm nos perfis `core` e `visual`, só no cliente e **desligados**. O
 
 ## Ligar
 
-1. Aperte **K**. O pack começa pelo MakeUp, o mais leve.
+1. Aperte **K**. O pack começa pelo Complementary Reimagined (equilibrado). No Mac, troque antes para o MakeUp no passo 2; a pasta `ajustes/mac-apple-silicon` já vem com ele.
 2. Para trocar, abra **Opções → Vídeo → Pacotes de sombreadores** e escolha outro. A tecla **O** abre o mesmo menu, mas também abre a tela do Avaritia.
 3. Para desligar, aperte **K** de novo.
 
@@ -16,8 +16,8 @@ A primeira vez de cada shader demora, e a tela pode parar por alguns segundos.
 
 | Nível | Shader | PC com placa dedicada | Mac M1 ou mais novo |
 |---|---|---|---|
-| Leve | MakeUp Ultra Fast 9.6c | Sim. É por onde começar | Comece por este |
-| Equilibrado | Complementary Reimagined r5.10.1 | Sim, em placa de 6 GB ou mais | Teste com o perfil **Low** do shader |
+| Leve | MakeUp Ultra Fast 9.6c | Sim, se o FPS cair no Reimagined | Comece por este |
+| Equilibrado | Complementary Reimagined r5.10.1 | É o inicial. Em placa de 6 GB ou mais | Teste com o perfil **Low** do shader |
 | Bonito | Complementary Unbound r5.10.1 | Só com folga de FPS | Não recomendado em 16 GB |
 
 A coluna de máquinas é uma **estimativa**. Ninguém mediu FPS com shader neste pack. Os três abriram no `visual` com OpenGL 4.1 simulado em Linux; no Mac real, ainda não foram testados.
