@@ -81,20 +81,23 @@ def usina():
     pl = ler("worldgen/structure_set", S.USINA)["placement"]
     assert pl["salt"] == 120201 and pl["exclusion_zone"] == {"other_set": "minecraft:villages", "chunk_count": 5}
     assert ler("worldgen/density_function/espaco", S.USINA) == S.sorteio_de(pl)
-    assert S.read(S.TABELA)["alcance"][S.USINA][1] == [0]
+    assert (pl["spacing"], pl["separation"]) == (79, 35)
     filtros = regra(S.USINA)["conditions"]
     assert filtros[0]["type"] == "lithostitched:offset"
-    y = 70 + spec["start_height"]["absolute"]
+    alturas = S.read(S.TABELA)["alcance"][S.USINA][1]
+    y = 90 + spec["start_height"]["absolute"] + alturas[0]
 
     def ok(piso, stub=y):
         return all(aceita(c, 0, 0, stub, piso) for c in filtros[1:])
 
-    assert ok(lambda x, z: 70) and ok(lambda x, z: 70 + round(6 * x / 64))
-    assert not ok(lambda x, z: 70 + round(7 * z / 64))
-    assert not ok(lambda x, z: 62 if x == 64 and z == -64 else 65, y - 5)
-    assert not ok(lambda x, z: 69)  # água no centro mesmo acima do nível do mar
-    assert not ok(lambda x, z: 70 if (x, z) != (-32, 48) else 92)
-    print("Usina: seis relevos sintéticos, referência vertical e sorteio conferidos.")
+    assert ok(lambda x, z: 90)
+    assert ok(lambda x, z: 90 + round(25 * x / 64))  # 50 blocos de ponta a ponta
+    assert ok(lambda x, z: 90 + round(25 * z / 64))
+    assert ok(lambda x, z: 88)  # lâmina rasa
+    assert not ok(lambda x, z: 85)
+    assert not ok(lambda x, z: 90 if x == z == 0 else 136)
+    assert not ok(lambda x, z: 90 if x == z == 0 else 47)
+    print("Usina: sete relevos sintéticos, referência vertical e sorteio conferidos.")
 
 
 def raios():
