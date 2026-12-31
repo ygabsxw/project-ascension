@@ -1808,7 +1808,8 @@
         "ascension:chests/p12_nuclear_control",
         "ascension:chests/p12_nuclear_hazmat",
         "ascension:chests/p12_nuclear_workshop",
-        "ascension:chests/p12_nuclear_admin"
+        "ascension:chests/p12_nuclear_admin",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_nuclear_plant_a.nbt",
       "templates": [
@@ -2282,7 +2283,6 @@
         }
       ],
       "recoverable_equipment": [
-        "bigreactors:reinforced_turbinecasing",
         "immersiveengineering:clinker_brick",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",

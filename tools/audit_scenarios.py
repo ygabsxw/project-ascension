@@ -69,7 +69,7 @@ ALLOWED = {
 
 # Contrato independente da lista de coordenadas. Cada variante inicial deve cumprir o
 # estado esperado após a aplicação das regras de progressão (substitutos decorativos no
-# lugar de máquinas acima da etapa; abandoned_nuclear_plant mantida em exceção temporária).
+# lugar de máquinas acima da etapa).
 REQUIRED = {
     "industrial_bunker": {"factory_blocks:metalbox", "factory_blocks:engineer",
                           "factory_blocks:grinder", "factory_blocks:factory"},
@@ -87,7 +87,7 @@ REQUIRED = {
     "abyssal_research_station": {"factory_blocks:gcircuit", "create_submarine:ballast_tank", "factory_blocks:vent"},
     "outer_planets_sanctuary": {"ars_nouveau:arcane_pedestal", "ars_nouveau:source_jar"},
     **{s: {"jurassicreborn:fossil_cleaner"} for s in ("genesis_digsite_lab", "genesis_island_complex", "genesis_research_paddock")},
-    "abandoned_nuclear_plant": {"bigreactors:reinforced_turbinecasing"},
+    "abandoned_nuclear_plant": {"factory_blocks:fan_side"},
     "hydroelectric_dam": {"factory_blocks:fan_side"},
     **{s: {"railways:semaphore", "create:track_signal"} for s in ("rail_depot", "metro_station_ruin", "genesis_monorail_quarantine")},
     **{s: {"hybrid_aquatic:bell_buoy"} for s in ("abandoned_port", "cargo_shipwreck", "research_vessel_wreck", "coastal_lighthouse_drydock")},

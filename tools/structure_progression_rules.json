@@ -35,15 +35,7 @@
     "outer_planets": 8.0
   },
   "structure_access_overrides": {},
-  "temporary_excluded_structures": {
-    "abandoned_nuclear_plant": {
-      "templates": [
-        "abandoned_nuclear_plant_a",
-        "abandoned_nuclear_plant_b"
-      ],
-      "reason": "Exceção temporária: estrutura em reconstrução em paralelo; o passo automático será aplicado na integração."
-    }
-  },
+  "temporary_excluded_structures": {},
   "forbidden_block_entity_keys": [
     "Items",
     "items",
