@@ -3551,6 +3551,9 @@ def main():
         canvas = builder()
         eq = integrate_structure(sid, sid, canvas, p16_states)
         apply_identity(sid, sid, canvas)
+        if sid == "industrial_bunker":
+            from structures_p12.mobilia import bunker
+            bunker(canvas)
         nbt_path = DATA / "structure" / f"{sid}.nbt"
         write_gzip_nbt(nbt_path, canvas.to_nbt())
 

@@ -17,7 +17,7 @@ MAGIC = {"botania", "ars_nouveau", "occultism", "forbidden_arcanus", "naturesaur
 # A alteração de uma bancada não pode autorizar outro tema por consequência.
 ALLOWED = {
     "field_lab": {"computercraft"},
-    "industrial_bunker": {"immersiveengineering", "mekanism"},
+    "industrial_bunker": {"factory_blocks"},
     "aeronautics_hangar": {"aeronautics"},
     "ocean_platform": {"tfmg", "createdieselgenerators"},
     "abandoned_modern_city": {"farmersdelight", "lightmanscurrency", "computercraft"},
@@ -43,7 +43,8 @@ ALLOWED = {
 # Contrato independente da lista de coordenadas. Cada variante inicial deve cumprir as
 # promessas do livro, inclusive quando uma ala opcional de jigsaw não nascer.
 REQUIRED = {
-    "industrial_bunker": {"immersiveengineering:heavy_engineering"},
+    "industrial_bunker": {"factory_blocks:metalbox", "factory_blocks:engineer",
+                          "factory_blocks:grinder", "factory_blocks:factory"},
     "aeronautics_hangar": {"aeronautics:andesite_propeller"},
     "ocean_platform": {"tfmg:pumpjack_base", "createdieselgenerators:pumpjack_bearing"},
     "oil_refinery_complex": {"tfmg:surface_scanner", "tfmg:steel_distillation_controller",

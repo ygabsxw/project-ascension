@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Mobília do bunker industrial
+
+O bunker recebeu 351 blocos em células de ar, com rádio, dormitório, copa, banho, enfermaria, oficina, estoque e estufa de emergência. As quatro máquinas da bancada viraram as carcaças de `dev5/maquinas-progressao` (`fe2f80d`). Nenhum baú novo. Os 14 baús originais, a porta de ferro com dois botões, o jigsaw e as entidades de bloco foram preservados. Na integração, regenerar a peça e reaplicar o passo de progressão e loot do Dev 5 para incluir os barris.
+
+`python tests/geracao/teste_mobilia.py industrial_bunker` projeta 11/181 setores sem mobília (6,1%) e alcança a porta, 14 baús e 48 barris a partir da entrada. A lista bruta de `devmine-c1-cenarios.json` tem 126 vazios, não os 111 do resumo. Os 11 restantes ficam na faixa do piso externo em Y=24–27. A conta usa o setor original de 6 × 4 × 6, sem recalcular a amostragem do jogo. `python tools/audit_scenarios.py industrial_bunker` confere o manifesto e as bancadas. Falta repetir no cliente.
+
 ## 31/12/2026 — Usina em patamares, aguardando a terceira rodada
 
 Na branch `construcoes-tematicas`, a grade de 81 pontos de `663e67d` foi substituída por cinco sondas locais e o espaçamento retornou a 79/35. A usina A tem 23 peças e B tem 16. A simulação local de sete relevos por variante alcançou 21/21 recipientes com loot e 59/59 portas em cada par. A medição por posição separa a linha de base de 92 e 112 colunas do terreno novo. O teto segue em 20.

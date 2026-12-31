@@ -60,7 +60,7 @@
         36,
         59
       ],
-      "blocks_non_air": 31489,
+      "blocks_non_air": 31840,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -89,12 +89,7 @@
         "ascension:chests/bunker_cooling"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/industrial_bunker.nbt",
-      "recoverable_equipment": [
-        "immersiveengineering:heavy_engineering",
-        "immersiveengineering:light_engineering",
-        "mekanism:crusher",
-        "mekanism:enrichment_chamber"
-      ],
+      "recoverable_equipment": [],
       "license": "CC0-1.0"
     },
     {

@@ -32,7 +32,9 @@ WORKSHOP = ("immersiveengineering:light_engineering", ENGINEERING)
 SCENES = {
     # Legado. No campus a bancada fica na sala de rádio, longe das duas estufas.
     "field_lab": [(50, 11, 17, "north", RADIO)],
-    "industrial_bunker": [(58, 9, 4, "south", WORKSHOP), (68, 9, 20, "north", CRUSHING)],
+    # As quatro carcaças decorativas da Era I seguem structure_progression_rules.json.
+    "industrial_bunker": [(58, 9, 4, "south", ("factory_blocks:metalbox", "factory_blocks:engineer")),
+                          (68, 9, 20, "north", ("factory_blocks:grinder", "factory_blocks:factory"))],
     "aeronautics_hangar": [(24, 3, 4, "south", ("aeronautics:gyroscopic_propeller_bearing", "aeronautics:andesite_propeller"))],
     "rail_depot": [(33, 5, 27, "south", SIGNAL)],
     "abyssal_research_station": [(49, 5, 9, "west", (SONAR,)),

@@ -1,0 +1,205 @@
+"""Mobília das instalações terrestres. Coordenadas locais na altura dos pés."""
+from __future__ import annotations
+
+
+class Sala:
+    """Fileiras de frente para a sala, sem ocupar paredes, máquinas ou passagens."""
+
+    def __init__(self, canvas, y):
+        self.c = canvas
+        self.y = y
+
+    def por(self, x, z, bloco, altura=0, **props):
+        pos = x, self.y + altura, z
+        anterior = self.c.blocks.get(pos)
+        if not anterior or anterior[0] != "minecraft:air" or anterior[2]:
+            raise ValueError(f"Mobília em {pos} sobre {anterior}")
+        self.c.set(*pos, bloco if ":" in bloco else "minecraft:" + bloco, props)
+
+    def cama(self, x, z, cor, frente="north"):
+        dx, dz = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}[frente]
+        for a, b, parte in ((x, z, "foot"), (x + dx, z + dz, "head")):
+            self.por(a, b, cor + "_bed", facing=frente, part=parte, occupied="false")
+
+    def linha(self, x, z, frente, itens):
+        """Da esquerda do mapa para a direita ou de norte a sul. + empilha peças."""
+        lateral = frente in ("east", "west")
+        for i, coluna in enumerate(itens.split()):
+            if coluna == "-":
+                continue
+            for h, nome in enumerate(coluna.split("+")):
+                bloco, props = estado(nome, frente)
+                self.por(x + (0 if lateral else i), z + (i if lateral else 0), bloco, h, **props)
+
+
+def estado(nome, frente):
+    rf = "refurbished_furniture:"
+    lado = dict(facing=frente)
+    simples = {"pia": "white_kitchen_sink", "bacia": "white_basin", "vaso": "white_toilet"}
+    if nome in simples:
+        return rf + simples[nome], lado
+    if nome in ("armario", "arquivo"):
+        madeira = "spruce" if nome == "armario" else "birch"
+        return rf + madeira + "_storage_cabinet", dict(**lado, hinge="left", open="false")
+    if nome in ("mesa", "inox", "balcao"):
+        cor = {"mesa": "spruce", "inox": "gray", "balcao": "white"}[nome]
+        return rf + cor + "_kitchen_cabinetry", dict(**lado, shape="default")
+    if nome == "gaveta":
+        return rf + "white_kitchen_drawer", dict(**lado, open="false")
+    if nome == "cadeira":
+        return rf + "spruce_chair", dict(**lado, tucked="false")
+    if nome == "banco":
+        return rf + "gray_stool", {}
+    if nome == "caixa":
+        return rf + "spruce_crate", {"open": "false"}
+    if nome == "barril":
+        return "barrel", dict(**lado, open="false")
+    if nome == "livros":
+        return "supplementaries:book_pile", dict(books="3", waterlogged="false")
+    if nome == "papeis":
+        return "cluttered:paper_pile", dict(**lado, waterlogged="false")
+    if nome == "luz":
+        return "lantern", dict(hanging="false", waterlogged="false")
+    if nome == "esmeril":
+        return "grindstone", dict(**lado, face="floor")
+    if nome in ("lectern", "loom", "stonecutter"):
+        return nome, lado
+    if nome == "radio":
+        return "note_block", dict(powered="false", note="0", instrument="harp")
+    if nome == "painel":
+        return "black_concrete", {}
+    if nome == "chave":
+        return "lever", dict(**lado, face="floor", powered="false")
+    return nome, {}
+
+
+def galerias(s, nivel):
+    # Os bancos e pontos de serviço ficam encostados nas paredes. A faixa
+    # pintada e suas duas vizinhas continuam livres, inclusive nas curvas.
+    linha = s.linha
+    alas = (
+        ("inox+chave bacia", "banco mesa+papeis", "armario barril", "caixa caixa+caixa",
+         "inox+luz arquivo", "composter mesa+potted_fern", "balcao+potted_bamboo pia"),
+        ("barril crafting_table", "caixa+caixa caixa", "esmeril armario", "mesa+livros lectern",
+         "banco inox+papeis", "caixa barril", "bacia gaveta"),
+        ("banco bacia", "arquivo arquivo", "mesa+papeis banco", "armario mesa+luz",
+         "balcao+potted_fern gaveta", "banco banco", "bookshelf lectern"),
+    )[nivel]
+    for (x, z, f), itens in zip(((12, 24, "east"), (16, 31, "west"), (62, 24, "east"),
+                                  (62, 32, "east"), (37, 13, "east"), (41, 18, "west"),
+                                  (37, 39, "east")), alas):
+        linha(x, z, f, itens)
+    # Nas paredes das galerias horizontais, interromper os conjuntos antes das esquinas.
+    norte = (("caixa armario", "barril caixa+caixa", "inox+papeis banco", "bacia inox+chave"),
+             ("banco armario", "caixa+caixa barril", "arquivo mesa+livros", "inox+luz crafting_table"),
+             ("banco banco", "mesa+potted_fern arquivo", "bacia armario", "bookshelf mesa+papeis"))[nivel]
+    for x, itens in zip((19, 25, 32, 55), norte):
+        linha(x, 27 if x != 32 else 25, "south", itens)
+    sul = (("barril caixa caixa", "inox+chave inox+luz", "balcao+potted_fern bacia", "composter barril"),
+           ("caixa+caixa caixa", "barril crafting_table", "caixa mesa+papeis", "banco mesa+livros"),
+           ("mesa+potted_bamboo banco", "armario bacia", "banco banco", "arquivo lectern"))[nivel]
+    for x, itens in zip((25, 31, 43, 49), sul):
+        linha(x, 44, "south", itens)
+    linha(41, 42, "west", ("mesa+potted_bamboo banco", "caixa armario", "banco banco")[nivel])
+    # Átrio de cada andar. Nada no poço, nos lances da escada e no eixo da cruz.
+    if nivel == 2:
+        linha(43, 24, "south", "balcao+potted_fern pia gaveta")
+        linha(44, 31, "north", "arquivo balcao+papeis")
+        s.cama(43, 32, "white", "south")
+        s.cama(45, 32, "light_blue", "south")
+        linha(34, 30, "north", "banco mesa+livros banco")
+    elif nivel == 1:
+        linha(36, 24, "south", "mesa+livros lectern")
+        linha(42, 24, "south", "barril caixa caixa+caixa")
+        linha(43, 32, "north", "crafting_table esmeril armario")
+    else:
+        linha(35, 24, "south", "inox+radio inox+chave inox+papeis")
+        linha(42, 24, "south", "bacia arquivo")
+        linha(44, 31, "north", "barril inox+luz")
+
+
+def bunker(c):
+    # Cada nível conserva as quatro salas industriais e os dois acessos originais.
+    for n in range(3):
+        galerias(Sala(c, 1 + n * 8), n)
+
+    # Posto de proteção na saída do poço. Sem bloquear a escada em (70, 46).
+    Sala(c, 28).linha(68, 44, "east", "armario bacia")
+    s = Sala(c, 17)
+    l = s.linha
+    # Segurança, rádio e arquivo. A divisória quebrada permanece como estava.
+    l(6, 6, "east", "armario armario mesa+luz")
+    l(19, 6, "south", "mesa+radio mesa+chave mesa+papeis")
+    l(12, 17, "north", "cartography_table mesa+livros banco")
+    l(17, 19, "north", "arquivo armario")
+    l(20, 17, "north", "arquivo mesa+radio")
+    l(60, 19, "north", "mesa+papeis lectern arquivo")
+    l(68, 19, "north", "bookshelf mesa+livros")
+    # Dormitório e refeitório. Banho privativo atrás do biombo, junto às camas.
+    l(6, 50, "east", "pia mesa+potted_fern")
+    l(12, 51, "north", "banco banco - banco")
+    l(12, 52, "north", "mesa+flower_pot mesa mesa+potted_brown_mushroom mesa")
+    l(22, 39, "west", "vaso - bacia")
+    for z in range(38, 41):
+        for h in range(3):
+            s.por(20, z, "light_blue_stained_glass", h)
+    l(22, 49, "west", "gaveta pia balcao")
+    # Depósito, entrada e inventário do turno.
+    l(55, 39, "east", "caixa barril")
+    l(60, 38, "south", "arquivo armario")
+    l(55, 43, "east", "caixa caixa+caixa")
+    l(60, 45, "south", "mesa+papeis cadeira")
+    l(55, 49, "east", "armario barril")
+    l(61, 52, "north", "caixa caixa+caixa lectern")
+    l(66, 53, "north", "barril caixa")
+
+    s = Sala(c, 9)
+    l = s.linha
+    # Prensas e oficina. Bancadas de ferramentas fora do curso das prensas.
+    l(6, 6, "south", "armario crafting_table inox+esmeril")
+    l(12, 6, "south", "caixa inox+papeis barril")
+    l(19, 6, "south", "stonecutter inox+luz")
+    l(12, 19, "north", "bacia armario")
+    l(55, 6, "east", "caixa+caixa barril")
+    l(60, 6, "south", "crafting_table inox+esmeril armario")
+    l(66, 6, "south", "bacia inox+papeis")
+    l(60, 19, "north", "caixa armario")
+    # Recebimento, pesagem e expedição, deixando a ferrovia desimpedida.
+    l(12, 38, "south", "caixa barril caixa+caixa")
+    l(19, 38, "south", "lectern arquivo")
+    l(12, 53, "north", "caixa caixa+caixa")
+    l(19, 53, "north", "mesa+papeis banco")
+    l(55, 39, "east", "armario arquivo")
+    l(55, 43, "east", "banco mesa+papeis")
+    l(66, 41, "south", "mesa+radio mesa+chave")
+    l(60, 52, "north", "cartography_table mesa+livros")
+    l(67, 52, "north", "caixa barril")
+
+    s = Sala(c, 1)
+    l = s.linha
+    # Manutenção das turbinas, posto do eletricista, bancada de hidráulica.
+    l(13, 7, "south", "armario inox+chave")
+    l(22, 7, "west", "barril esmeril")
+    l(6, 13, "east", "inox+papeis banco")
+    l(13, 13, "south", "inox+chave inox+radio")
+    l(20, 13, "west", "armario caixa")
+    l(12, 19, "north", "crafting_table inox+luz")
+    l(55, 6, "east", "armario caixa")
+    l(67, 6, "south", "mesa+radio mesa+chave")
+    l(60, 13, "south", "banco inox+papeis")
+    l(70, 13, "south", "arquivo armario")
+    l(60, 19, "north", "barril mesa+luz")
+    l(12, 38, "south", "bacia inox+chave")
+    l(19, 38, "south", "barril armario")
+    l(6, 43, "east", "caixa crafting_table")
+    l(22, 43, "west", "esmeril bacia")
+    l(6, 49, "east", "gaveta pia")
+    l(12, 53, "north", "barril caixa")
+    l(19, 53, "north", "inox+papeis armario")
+    # Estufa de emergência ao lado do circuito de água, com mudas e fungos.
+    l(55, 39, "east", "composter mesa+potted_bamboo")
+    l(61, 39, "south", "balcao+potted_fern balcao+potted_azalea_bush")
+    l(55, 44, "east", "mesa+potted_brown_mushroom mesa+potted_red_mushroom")
+    l(55, 49, "east", "barril bacia")
+    l(61, 53, "north", "mesa+potted_fern mesa+potted_flowering_azalea_bush")
+    l(66, 53, "north", "composter balcao+potted_bamboo")
