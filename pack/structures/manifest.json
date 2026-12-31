@@ -4590,11 +4590,11 @@
       "title": "Abrigo de Emergência Lunar",
       "phase": 17,
       "size": [
-        23,
-        12,
-        19
+        33,
+        17,
+        27
       ],
-      "blocks_non_air": 1313,
+      "blocks_non_air": 2557,
       "biomes": [
         "ad_astra:lunar_wastelands",
         "rocketnautics:lunar_highlands",
@@ -4615,31 +4615,42 @@
           "pool": "ascension:lunar_emergency_bunker",
           "weight": 1,
           "size": [
-            23,
-            12,
-            19
+            33,
+            17,
+            27
           ],
-          "blocks_non_air": 1313,
+          "blocks_non_air": 2557,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_emergency_bunker.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:energizer",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
+        "ad_astra:moon_stone_bricks",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:solar_panel",
+        "ad_astra:polished_moon_stone",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
-        "ad_astra:steel_plating",
+        "ad_astra:steel_pillar",
+        "ad_astra:steel_plating_stairs",
         "ad_astra_giselle_addon:fuel_loader",
-        "ad_astranautics:steel_engine",
-        "ae2:quartz_glass",
         "computercraft:computer_normal",
-        "rocketnautics:booster_thruster",
-        "rocketnautics:lunar_regolith_brick",
-        "rocketnautics:sputnik",
-        "rocketnautics:titanium_casing"
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
+        "simplylight:illuminant_light_blue_block_on",
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     }

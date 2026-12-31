@@ -1443,35 +1443,274 @@ def build_deep_space_observatory() -> StructureCanvas:
 
 
 def build_lunar_emergency_bunker() -> StructureCanvas:
-    """Pressurized lunar surface refuge built from lunar regolith bricks, titanium casing, and airlock."""
-    c = StructureCanvas(23, 12, 19)
-    # Foundation pad
-    _box(c, 1, 0, 1, 21, 1, 17, "rocketnautics:lunar_regolith_brick")
-    _hollow(c, 3, 1, 3, 19, 7, 15, TI_CASE, floor=FLOOR, roof=STEEL)
-    # Airlock vestibule on south side
-    _hollow(c, 9, 1, 15, 13, 5, 18, STEEL, floor=FLOOR, roof=HULL)
-    _box(c, 11, 2, 18, 11, 3, 18, AIR)
-    _box(c, 11, 2, 15, 11, 3, 15, AIR)
-    # Windows & roof lights
-    _box(c, 6, 4, 3, 16, 5, 3, GLASS)
-    c.set(7, 6, 9, LIGHT)
-    c.set(15, 6, 9, LIGHT)
-    # Exterior solar rack & antenna
-    _solar_wing(c, 4, 8, 5, 10, 9)
-    _antenna(c, 17, 8, 13, 2)
-    c.set(14, 8, 8, "ad_astra:solar_panel")
-    # Interior survival & salvage gear
-    c.set(5, 2, 5, "ad_astra:oxygen_loader", {"facing": "south"})
-    c.set(6, 2, 5, "ad_astra:oxygen_distributor", {"facing": "south"})
-    c.set(8, 2, 5, "ad_astra_giselle_addon:fuel_loader")
-    c.set(10, 2, 5, "ad_astra:energizer", {"facing": "south"})
-    c.set(16, 2, 5, "computercraft:computer_normal", {"facing": "south"})
-    c.set(17, 2, 5, "rocketnautics:sputnik")
-    c.set(5, 2, 13, "refurbished_furniture:light_gray_sofa", {"facing": "north"})
-    c.set(17, 2, 13, "ad_astranautics:steel_engine", {"facing": "north"})
-    c.set(15, 2, 13, "rocketnautics:booster_thruster", {"facing": "up", "powered": "false"})
-    _chest(c, 11, 2, 13, "north", "p17_lunar_bunker_common")
-    _chest(c, 13, 2, 13, "north", "p17_lunar_bunker_vault")
+    """Derelict lunar surface refuge: armored regolith foundation & berm, vaulted pressurized habitat dome, double-door airlock with exterior ramp, emergency comms tower, tilted solar rack, external fuel skid, and survival/propulsion interior."""
+    c = StructureCanvas(33, 17, 27)
+    cx = 16
+
+    WHITE = "immersiveengineering:sheetmetal_colored_white"
+    LGRAY = "immersiveengineering:sheetmetal_colored_light_gray"
+    IRON_SM = "immersiveengineering:sheetmetal_iron"
+    STEEL_SM = "immersiveengineering:sheetmetal_steel"
+    COPPER_SM = "immersiveengineering:sheetmetal_copper"
+    ORANGE_SM = "immersiveengineering:sheetmetal_colored_orange"
+    CASING = "tfmg:heavy_machinery_casing"
+    LPIPES = "factory_blocks:large_pipes"
+    HAZARD = "factory_blocks:hazard"
+    VENT = "factory_blocks:vent"
+    MBOX = "factory_blocks:metalbox"
+    CIRC = "factory_blocks:circuit"
+    GCIRC = "factory_blocks:gcircuit"
+    SCAF = "immersiveengineering:steel_scaffolding_standard"
+    ASCAF = "immersiveengineering:alu_scaffolding_standard"
+    GRATE = "immersiveengineering:steel_scaffolding_grate_top"
+    AFENCE = "immersiveengineering:alu_fence"
+    CELL_B = "immersiveengineering:slab_sheetmetal_colored_blue"
+    CELL_K = "immersiveengineering:slab_sheetmetal_colored_black"
+    CELL_STEEL = "immersiveengineering:slab_sheetmetal_steel"
+    REG_BRICK = "rocketnautics:lunar_regolith_brick"
+    MOON_BRICK = "ad_astra:moon_stone_bricks"
+    MOON_POL = "ad_astra:polished_moon_stone"
+    REG = "rocketnautics:lunar_regolith"
+    WIN = "minecraft:light_blue_stained_glass"
+    TINT = "minecraft:tinted_glass"
+    QUARTZ = "minecraft:smooth_quartz"
+    DOOR = "mcwdoors:metal_windowed_door"
+    LAMP = "ad_astra:small_white_industrial_lamp"
+    BLIGHT = "simplylight:illuminant_light_blue_block_on"
+    NW = {"waterlogged": "false"}
+    SLAB_B = {"type": "bottom", "waterlogged": "false"}
+
+    # ------------------------------------------------------------------ 1. Chamfered Lunar Regolith Foundation Pad & Radiation Berm (Y=0..3)
+    for x in range(2, 31):
+        for z in range(2, 25):
+            dx, dz = abs(x - cx), abs(z - 13)
+            if dx + dz > 20:
+                continue
+            # Solid lunar pad at Y=0..1 so beard_thin blends smoothly into lunar terrain
+            pad_blk = MOON_BRICK if (dx + dz >= 18) else REG_BRICK if (x + z) % 3 != 0 else MOON_POL
+            c.set(x, 0, z, pad_blk)
+            if dx + dz <= 19:
+                c.set(x, 1, z, MOON_POL if (dx <= 10 and dz <= 7) else REG_BRICK if (x + z) % 2 == 0 else MOON_BRICK)
+
+    # Sloped regolith radiation berm hugging the West, North and East flanks of the habitat (Y=2..4)
+    for x in range(4, 29):
+        for z in range(3, 21):
+            dx, dz = abs(x - cx), abs(z - 12)
+            # Only around the outer skirt of the vaulted dome
+            if 9 <= dx <= 12 and dz <= 7:
+                h_max = 4 if dx == 9 else (3 if dx == 10 else 2)
+                for y in range(2, h_max + 1):
+                    c.set(x, y, z, REG_BRICK if y < h_max else REG if (x + z) % 2 == 0 else MOON_BRICK)
+            elif dx <= 10 and 7 <= dz <= 9 and z < 12:
+                h_max = 4 if dz == 7 else (3 if dz == 8 else 2)
+                for y in range(2, h_max + 1):
+                    c.set(x, y, z, REG_BRICK if y < h_max else REG if (x + z) % 2 == 0 else MOON_BRICK)
+
+    # ------------------------------------------------------------------ 2. Vaulted Pressurized Habitat Dome (X=7..25, Y=2..9, Z=5..19)
+    # Cross-section along Z (Z=5..19, center Z=12) arches over Y=2..9!
+    dome_cells = set()
+    for x in range(7, 26):
+        for z in range(5, 20):
+            dx, dz = abs(x - cx), abs(z - 12)
+            if dx + dz > 14:
+                continue  # chamfered corners
+            for y in range(2, 10):
+                # Vaulted barrel roof taper in Z and slight bevel at X ends
+                if y == 9 and (dz > 3 or dx > 7):
+                    continue
+                if y == 8 and (dz > 5 or dx > 8):
+                    continue
+                if y == 7 and dz > 6:
+                    continue
+                dome_cells.add((x, y, z))
+
+    n18 = [(a, b, d) for a in (-1, 0, 1) for b in (-1, 0, 1) for d in (-1, 0, 1) if 1 <= abs(a) + abs(b) + abs(d) <= 2]
+    for x, y, z in dome_cells:
+        on_skin = any((x + a, y + b, z + d) not in dome_cells for a, b, d in n18)
+        if not on_skin:
+            c.set(x, y, z, AIR)
+            continue
+        if y == 2:
+            blk = FLOOR
+        elif y == 9:
+            blk = ORANGE_SM if x in (11, 16, 21) else STEEL_SM if abs(z - 12) == 3 else WHITE
+        elif x in (7, 11, 16, 21, 25):
+            blk = ORANGE_SM if y == 6 else STEEL_SM
+        elif z == 5 and y in (4, 5) and x in (13, 14, 15, 17, 18, 19):
+            blk = WIN  # North lunar horizon viewport
+        elif z == 19 and y in (4, 5) and x in (10, 11, 21, 22):
+            blk = TINT
+        elif y in (7, 8):
+            blk = LGRAY if (z + x) % 2 == 0 else WHITE
+        else:
+            blk = WHITE if y in (4, 5) else LGRAY
+        c.set(x, y, z, blk)
+
+    # Interior floor at Y=2 (leaving headroom Y=3..7)
+    for x, y, z in dome_cells:
+        if y == 2 and (x, 3, z) in dome_cells and c.blocks[(x, 3, z)][0] == AIR:
+            if abs(x - cx) <= 1 or z in (12, 13):
+                c.set(x, 2, z, "minecraft:light_gray_concrete")
+            elif x in (12, 20) and 8 <= z <= 16:
+                c.set(x, 2, z, HAZARD)
+            else:
+                c.set(x, 2, z, HULL)
+    # Central solid anchor block for spacing.centralizar()
+    c.set(cx, 2, 12, FLOOR)
+
+    # Clear north horizon berm right in front of viewport so windows look out over the Moon!
+    for x in range(13, 20):
+        for y in (4, 5, 6):
+            for z in (3, 4):
+                c.set(x, y, z, AIR)
+
+    # ------------------------------------------------------------------ 3. Double-Door Emergency Airlock & Lunar Surface Ramp (South: Z=19..25)
+    for z in range(19, 25):
+        for x in range(14, 19):
+            for y in range(2, 8):
+                wx, wy, wz = x in (14, 18), y in (2, 7), z in (19, 24)
+                if wx and wy:
+                    continue
+                if wx or wy or wz:
+                    if y == 2:
+                        blk = "minecraft:light_gray_concrete" if x == cx else HULL
+                    elif y == 7:
+                        blk = BLIGHT if (x == cx and z == 22) else STEEL_SM if z in (19, 22, 24) else LGRAY
+                    elif z == 24:
+                        blk = ORANGE_SM if y == 6 else STEEL_SM
+                    elif z == 22 and wx and y in (4, 5):
+                        blk = WIN
+                    else:
+                        blk = WHITE if y in (3, 4) else LGRAY
+                    c.set(x, y, z, blk)
+                else:
+                    c.set(x, y, z, AIR)
+
+    # Two hand-openable doors in series ("duas portas, sempre uma fechada" — ATL-048!)
+    for dz_door in (19, 24):
+        c.place_door(cx, 3, dz_door, DOOR, facing="south")
+        c.set(cx, 5, dz_door, WIN)
+        c.set(cx, 6, dz_door, BLIGHT)
+    for y in (3, 4, 5):
+        c.set(cx, y, 18, AIR)
+        c.set(cx, y, 20, AIR)
+        c.set(cx, y, 23, AIR)
+
+    # Exterior entry ramp from lunar surface (Y=1 at Z=25..26) up to airlock threshold (Y=2 at Z=24)
+    for x in range(14, 19):
+        c.set(x, 1, 25, MOON_POL if 15 <= x <= 17 else STEEL_SM)
+        c.set(x, 1, 26, MOON_BRICK)
+        c.set(x, 0, 25, MOON_BRICK)
+        c.set(x, 0, 26, MOON_BRICK)
+    for x in (15, 16, 17):
+        c.set(x, 2, 25, "ad_astra:steel_plating_stairs", {"facing": "north", "half": "bottom", "shape": "straight", "waterlogged": "false"})
+    c.set(14, 2, 25, AFENCE, NW)
+    c.set(18, 2, 25, AFENCE, NW)
+
+    # ------------------------------------------------------------------ 4. Roof Emergency Comms Tower & Tilted Solar Array (Y=9..16)
+    # West solar array mounted on roof truss rack (X=9..14, Z=9..15, Y=9..11)
+    for z in (10, 14):
+        c.set(12, 10, z, SCAF, NW)
+        c.set(10, 9, z, SCAF, NW)
+        c.set(14, 10, z, SCAF, NW)
+    for x in range(9, 15):
+        c.set(x, 11, 12, ASCAF, NW)
+        for z in (9, 10, 11, 13, 14, 15):
+            edge = x in (9, 14) or z in (9, 15)
+            c.set(x, 11, z, CELL_STEEL if edge else CELL_K if x == 12 else CELL_B, SLAB_B)
+    c.set(12, 10, 12, CASING)
+
+    # East emergency beacon & dish mast (X=21, Z=12, Y=9..16)
+    c.set(21, 9, 12, STEEL_SM)
+    c.set(21, 10, 12, CASING)
+    for y in range(11, 16):
+        c.set(21, y, 12, SCAF if y <= 12 else AFENCE, NW)
+    c.set(21, 16, 12, "minecraft:red_stained_glass")
+    c.set(20, 14, 12, "minecraft:lightning_rod", {"facing": "west", "powered": "false", "waterlogged": "false"})
+    c.set(22, 14, 12, "minecraft:lightning_rod", {"facing": "east", "powered": "false", "waterlogged": "false"})
+    # Compact directional dish mounted on mast at Y=12..13, Z=10..11
+    for dx in (-1, 0, 1):
+        for dy in (11, 12, 13):
+            c.set(21 + dx, dy, 10, QUARTZ if (dx == 0 and dy == 12) else IRON_SM)
+    c.set(21, 12, 11, CASING)
+    c.set(21, 12, 9, "minecraft:end_rod", {"facing": "north"})
+
+    # ------------------------------------------------------------------ 5. External Propellant Skid on East Pad (X=25..29, Y=2..6, Z=10..15)
+    for x in range(25, 30):
+        for z in range(10, 16):
+            c.set(x, 2, z, STEEL_SM if (x == 29 or z in (10, 15)) else GRATE, None if (x == 29 or z in (10, 15)) else NW)
+    # Horizontal propellant tank + piping entering bunker wall at X=25
+    for z in (11, 12, 13, 14):
+        c.set(27, 3, z, WHITE if z in (12, 13) else STEEL_SM)
+        c.set(27, 4, z, ORANGE_SM if z == 12 else WHITE if z == 13 else STEEL_SM)
+        c.set(28, 3, z, LGRAY if z in (12, 13) else STEEL_SM)
+        c.set(28, 4, z, WHITE if z in (12, 13) else STEEL_SM)
+    c.set(27, 3, 10, "rocketnautics:hose_anchor", {"facing": "north"})
+    c.set(27, 3, 15, "rocketnautics:hose_anchor", {"facing": "south"})
+    c.set(26, 3, 12, "tfmg:steel_pipe")
+    c.set(26, 4, 12, "tfmg:steel_pipe")
+    c.set(25, 4, 12, LPIPES)
+
+    # ------------------------------------------------------------------ 6. Interior: Airlock Life Support, Crew Quarters, Radio Post & Propulsion Bay
+    # --- Airlock (Z=20..23, Y=3) ---
+    c.set(15, 3, 21, "ad_astra:oxygen_loader", {"facing": "east", "lit": "false", "powered": "false"})
+    c.set(15, 3, 22, "ad_astra:oxygen_distributor", {"face": "floor", "facing": "east", "lit": "false", "powered": "false"})
+    c.set(17, 3, 21, "minecraft:barrel", {"facing": "up", "open": "false"})
+    c.set(17, 4, 21, "create:gray_toolbox", {"facing": "west", "waterlogged": "false"})
+    c.set(17, 3, 22, MBOX)
+
+    # --- North Radio & Telemetry Desk (Z=7, X=13..19, facing horizon window) ---
+    for x in range(13, 20):
+        c.set(x, 3, 7, "minecraft:polished_andesite_stairs", {"facing": "north", "half": "top", "shape": "straight", "waterlogged": "false"})
+    c.set(14, 4, 7, "computercraft:monitor_normal", {"facing": "south"})
+    c.set(16, 4, 7, "computercraft:computer_normal", {"facing": "south", "state": "off"})
+    c.set(18, 4, 7, "computercraft:monitor_normal", {"facing": "south"})
+    c.set(13, 4, 7, "minecraft:lever", {"face": "floor", "facing": "south", "powered": "false"})
+    c.set(19, 4, 7, "minecraft:lever", {"face": "floor", "facing": "south", "powered": "false"})
+    c.set(16, 3, 9, "create:orange_seat", NW)
+    c.set(14, 3, 9, "minecraft:lectern", {"facing": "south", "has_book": "false", "powered": "false"})
+
+    # --- West Crew Quarters & Survival Supplies (X=8..11, Z=8..17) ---
+    c.place_bed(9, 3, 9, color="white", facing="west")
+    c.place_bed(9, 3, 11, color="white", facing="west")
+    c.set(9, 3, 15, "refurbished_furniture:light_gray_sofa", {"facing": "east", "shape": "left"})
+    c.set(9, 3, 16, "refurbished_furniture:light_gray_sofa", {"facing": "east", "shape": "right"})
+    c.set(11, 3, 17, "refurbished_furniture:birch_storage_cabinet", {"facing": "north", "hinge": "left", "open": "false"})
+    _chest(c, 12, 3, 17, "north", "p17_lunar_bunker_common")  # Chest 1 — clear lid!
+    c.set(13, 3, 17, "minecraft:barrel", {"facing": "up", "open": "false"})
+
+    # --- East Propulsion & Salvage Workshop (X=21..24, Z=8..17) ---
+    # Zero ad_astra:energizer (Tier 2 Marte)! Only Era VI-VII lunar-appropriate salvage gear:
+    c.set(23, 3, 9, CASING)
+    c.set(23, 4, 9, "rocketnautics:sputnik")
+    c.set(23, 3, 11, "ad_astra_giselle_addon:fuel_loader")
+    c.set(23, 3, 12, LPIPES)
+    c.set(23, 4, 12, VENT)
+    c.set(23, 3, 14, "ad_astranautics:steel_engine", {"facing": "west", "lit": "false", "power": "0"})
+    c.set(23, 3, 15, "rocketnautics:booster_thruster", {"facing": "up", "powered": "false"})
+    c.set(22, 3, 17, "minecraft:barrel", {"facing": "up", "open": "false"})
+    _chest(c, 20, 3, 17, "north", "p17_lunar_bunker_vault")  # Chest 2 — clear lid!
+    c.set(19, 3, 17, "refurbished_furniture:birch_storage_cabinet", {"facing": "north", "hinge": "left", "open": "false"})
+    c.set(21, 3, 8, MBOX)
+    c.set(21, 4, 8, CIRC)
+    c.set(11, 3, 8, MBOX)
+    c.set(11, 4, 8, GCIRC)
+
+    # Interior partition pillars framing the three zones cleanly (with wide open walkways)
+    for x in (12, 20):
+        for z in (10, 14):
+            for y in (3, 4, 5, 6):
+                if c.blocks.get((x, y, z), (AIR,))[0] == AIR:
+                    c.set(x, y, z, "ad_astra:steel_pillar", {"axis": "y"})
+
+    # Ceiling industrial lamps
+    for lx, lz in ((10, 12), (16, 12), (22, 12), (16, 15)):
+        for ly in (8, 7, 6):
+            if c.blocks.get((lx, ly, lz), (AIR,))[0] == AIR and c.blocks.get((lx, ly + 1, lz), (AIR,))[0] != AIR:
+                c.set(lx, ly, lz, LAMP, {"face": "ceiling", "facing": "north"})
+                break
+
+    _ref_connect_steel_pipes(c)
     return c
 
 
