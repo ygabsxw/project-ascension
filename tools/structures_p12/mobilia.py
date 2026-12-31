@@ -203,3 +203,42 @@ def bunker(c):
     l(55, 49, "east", "barril bacia")
     l(61, 53, "north", "mesa+potted_fern mesa+potted_flowering_azalea_bush")
     l(66, 53, "north", "composter balcao+potted_bamboo")
+
+
+def laboratorio(c):
+    # Térreo do pavilhão central. Bancadas encostadas nos vidros, fora dos
+    # eixos de entrada x=44..46 e de travessia z=26..28. Estufas intactas.
+    l = Sala(c, 4).linha
+    l(42, 25, "south", "arquivo mesa+papeis")
+    l(49, 25, "south", "balcao+potted_fern pia gaveta")
+    l(55, 25, "south", "banco banco mesa+potted_azalea_bush")
+    l(42, 31, "south", "cartography_table mesa+livros")
+    l(42, 38, "east", "arquivo lectern")
+    # Refeitório. Café junto à janela e ilha de devolução das bandejas
+    # separada da passagem entre o dormitório e a copa.
+    l(80, 6, "south", "armario mesa+flower_pot pia gaveta")
+    l(73, 16, "west", "bacia gaveta")
+    l(79, 17, "north", "banco banco")
+    l(79, 18, "north", "mesa mesa+potted_bamboo mesa")
+    l(83, 19, "west", "arquivo bacia")
+    l(72, 25, "south", "balcao+potted_brown_mushroom gaveta pia")
+    # Registro de amostras, lavagem e aferição entre tanques. O corredor
+    # da câmara de pressão segue aberto nas duas divisórias de vidro.
+    l(72, 42, "north", "inox+papeis banco")
+    l(72, 49, "north", "pia gaveta")
+    l(79, 51, "south", "inox+chave inox+papeis arquivo")
+    l(73, 54, "north", "banco lectern")
+    l(72, 63, "north", "armario inox+luz")
+    l(80, 63, "north", "bacia balcao+papeis gaveta")
+    # Mezanino. Leitura, cartografia e catalogação. Deixar a passarela
+    # e o desembarque da escada livres em toda a largura.
+    l = Sala(c, 11).linha
+    l(36, 19, "south", "bookshelf mesa+livros mesa+papeis")
+    l(37, 20, "north", "cadeira")
+    l(42, 20, "south", "cartography_table mesa+papeis")
+    l(42, 21, "north", "cadeira")
+    l(36, 24, "north", "banco banco mesa+potted_fern")
+    l(42, 29, "north", "arquivo arquivo")
+    l(50, 29, "north", "lectern mesa+livros")
+    l(55, 29, "north", "mesa+papeis arquivo balcao+potted_bamboo")
+    l(42, 31, "south", "gaveta")

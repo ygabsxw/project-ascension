@@ -3554,6 +3554,9 @@ def main():
         if sid == "industrial_bunker":
             from structures_p12.mobilia import bunker
             bunker(canvas)
+        elif sid == "field_lab":
+            from structures_p12.mobilia import laboratorio
+            laboratorio(canvas)
         nbt_path = DATA / "structure" / f"{sid}.nbt"
         write_gzip_nbt(nbt_path, canvas.to_nbt())
 

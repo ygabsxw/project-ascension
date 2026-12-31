@@ -28,9 +28,15 @@ VAZIOS = {
         24: {18: [30, 36, 42], 24: [30, 42], 30: [30, 36, 42], 36: [36], 42: [66], 48: [66]},
         28: {42: [66]},
     },
+    "field_lab": {
+        4: {6: [78], 12: [42, 72, 78], 18: [42, 78], 24: [42, 48, 54, 72], 30: [42], 36: [42],
+            42: [72], 48: [72, 78], 54: [72], 60: [72, 78]},
+        8: {18: [36, 42], 24: [36, 42, 48, 54, 60], 30: [42]},
+    },
 }
 # Entrada externa, número de alvos no desenho original, total de setores interiores.
-CASOS = {"industrial_bunker": ((39, 28, 37), 14, 181, mobilia.bunker)}
+CASOS = {"industrial_bunker": ((39, 28, 37), 14, 181, mobilia.bunker),
+         "field_lab": ((45, 4, 70), 14, 116, mobilia.laboratorio)}
 LADOS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
@@ -48,8 +54,12 @@ def percurso(mundo, entrada):
             return False
         if ":ladder" in (nome(x, y, z) + base):
             return True
-        return bool(base) and not livre(x, y - 1, z) and not base.endswith(
-            ("_fence", "_wall", ":water", ":iron_bars", ":chain", "_pane", ":lantern"))
+        # Não aprovar um percurso que só existe subindo nos móveis.
+        return (base.startswith("minecraft:") and not livre(x, y - 1, z) and "potted_" not in base
+                and not base.endswith(("_fence", "_wall", ":water", ":iron_bars", ":chain", "_pane", ":lantern",
+                                       "_bed", ":chest", ":barrel", ":bookshelf", ":lectern", ":note_block",
+                                       ":cauldron", ":composter", ":flower_pot", ":grindstone", ":loom",
+                                       ":crafting_table", ":stonecutter", ":cartography_table")))
 
     assert cabe(*entrada)
     fila, vistos = deque([entrada]), {entrada}
@@ -108,7 +118,12 @@ def conferir(sid):
     c = Conferencia()
     decorar(c)
     antigos = {(x, y, z) for y, linhas in VAZIOS[sid].items() for z, xs in linhas.items() for x in xs}
-    ocupados = {(x // 6 * 6, y // 4 * 4, z // 6 * 6) for x, y, z in c.pontos}
+    # O índice C1 usa a altura dos pés. Objetos na bancada do mezanino
+    # (Y=12) pertencem à mesa de Y=11, não a um andar novo acima dela.
+    bases = {(x, y, z) for x, y, z in c.pontos if (x, y - 1, z) not in c.pontos}
+    ocupados = {(x // 6 * 6, y // 4 * 4, z // 6 * 6) for x, y, z in bases}
+    if sid == "field_lab":
+        assert ocupados <= antigos, ocupados - antigos
     faltam = antigos - ocupados
     assert len(faltam) / total <= 0.15, sorted(faltam)
     print(f"{sid}: {len(c.pontos)} blocos, {len(antigos)} → {len(faltam)}/{total} setores sem mobília "

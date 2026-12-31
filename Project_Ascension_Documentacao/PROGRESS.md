@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Mobília do laboratório de campo
+
+No `field_lab`, 79 células de ar receberam mobília na galeria e no mezanino, no refeitório e nas câmaras de teste. Todas as bases dos móveis caem nos setores vazios da lista C1. Ficam livres dois trechos da entrada norte e a passarela. Nenhum baú novo. Porta, escadas, estufas, jigsaw, recipientes e tabelas originais preservados.
+
+`python tests/geracao/teste_mobilia.py` projeta 3/116 setores ainda vazios (2,6%) no laboratório. O cálculo alcança 14 baús, 17 barris e a porta. Os dois percursos dispensam subir nos móveis. `python tools/audit_scenarios.py industrial_bunker field_lab` verifica os dois NBT e o manifesto. Falta conferir no cliente após a integração do loot de barris. As quatro prévias são cortes dos NBT em cores aproximadas, fora do repositório.
+
 ## 31/12/2026 — Mobília do bunker industrial
 
 O bunker recebeu 351 blocos em células de ar, com rádio, dormitório, copa, banho, enfermaria, oficina, estoque e estufa de emergência. As quatro máquinas da bancada viraram as carcaças de `dev5/maquinas-progressao` (`fe2f80d`). Nenhum baú novo. Os 14 baús originais, a porta de ferro com dois botões, o jigsaw e as entidades de bloco foram preservados. Na integração, regenerar a peça e reaplicar o passo de progressão e loot do Dev 5 para incluir os barris.
