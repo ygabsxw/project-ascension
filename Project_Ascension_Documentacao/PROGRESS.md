@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Usina em patamares, aguardando a terceira rodada
+
+Na branch `construcoes-tematicas`, a grade de 81 pontos de `663e67d` foi substituída por cinco sondas locais e o espaçamento retornou a 79/35. A usina A tem 23 peças e B tem 16. A simulação local de sete relevos por variante alcançou 21/21 recipientes com loot e 59/59 portas em cada par. A medição por posição separa a linha de base de 92 e 112 colunas do terreno novo. O teto segue em 20.
+
+[Procedimento e limites](../docs/terreno-usina.md). Ainda falta compilar e executar o medidor na nuvem, confirmar pelo menos 10 inícios em duas seeds, seis buscas abaixo de cinco segundos e a regressão do aviário. Nenhum jogo, servidor, build ou CI nesta revisão local. A aparência aguarda Cauê.
+
 ## 31/12/2026 — Filtro da usina e interseções com outros mods
 
 **Branch `construcoes-tematicas`, validação offline.** Merge de `24fbbac` com o ajuste do medidor e o [relatório parcial](../docs/teste-geracao-resultado.md). A usina A/B agora verifica o fundo em 81 pontos. O espaçamento provisório de 46 chunks supõe retenção de um terço. A regra de distância ganhou 38 IDs de terceiros, inclusive os três covis e o cemitério do Ice and Fire. Nenhum NBT, missão ou mod alterado nesta revisão.

@@ -2,57 +2,50 @@
 
 Só a usina nuclear recebeu o ajuste. O estilo da variante A precisa ser aprovado antes de ir para outras construções. A primeira rodada em servidor está registrada abaixo.
 
-## O que mudou
+## Terceira rodada · candidata para a nuvem
 
-- `terrain_adaptation` saiu de `beard_thin` para `none`. O beard aplaina o terreno no retângulo da caixa. A altura de início passou de -3 para -10, por causa das oito camadas de fundação.
-- A variante A é o mesmo desenho de antes, [repartido em 22 peças](../tools/structures_p12/usina_terreno.py). A contenção é a raiz. Ruas e trilhas são `terrain_matching`. Torres, turbina, captação, controle, diesel, tanques, administração, guarita, estacionamento e descontaminação ganham a altura do terreno no ponto de ligação. Combustível acompanha a contenção e a subestação acompanha a turbina, por causa dos tubos e da fiação.
-- Fora dos prédios a peça não coloca nem apaga blocos. Cada prédio tem piso de borda irregular, fundação própria e talude.
-- A cerca externa saiu. Ficaram o portão e trechos soltos na subestação. O canal virou uma bacia fechada com comportas. As pontas das ruas se desfazem em cascalho e terra.
-- Ônibus e caminhão saíram da rua para pátios, para o relevo não os entortar.
-- A variante B divide a mesma configuração. Recebeu o mínimo para não piorar sem o beard: peça única com fundação, rio fechado e cerca aberta. Ela ainda não está no estilo novo.
+Em `663e67d` o filtro de 81 pontos exigia amplitude de até 12 blocos em 128 × 128. A rodada em `ae6dfd4:docs/teste-geracao-resultado-2.md` encontrou medianas de 49 e 51 e nenhum início nas duas áreas. O locate mais lento levou 104 s. Em `f2659a1` eram 15 inícios e máximo de 0,6 s. Estes números são históricos.
 
-Os 19 baús e 2 barris com loot das duas variantes, com as mesmas tabelas, as portas, as placas, os estandartes e as carcaças de turbina foram preservados, com contagem comparada ao modelo anterior. O encaixe de centro segue na mesma coluna. A geração falha se o recorte perder um baú ou uma porta. O desenho inicial preservou a distribuição. A revisão de terreno abaixo ajusta o espaçamento e a separação da usina.
+### Seleção e encaixe
 
-## Medidas da prévia (simulação)
+- [spacing.py](../tools/f19/spacing.py) restabelece 79/35 chunks, sal 120201, exclusão de vilas de cinco chunks, pesos 3/2 e os mesmos biomas. A profundidade máxima no centro é dois. Quatro colunas cardeais a 24 blocos recusam diferença maior que 32 em relação à superfície central. Uma enseada lateral ou um penhasco entre sondas ainda podem passar.
+- O [gerador](../tools/structures_p12/usina_terreno.py) mantém a contenção rígida e usa as faixas de terreno para dar alturas locais aos grupos. A passa de 22 para 23 peças, separando a subestação da turbina. B passa de uma para 16, com três compartimentos no canal e um patamar entre as bombas e o núcleo. O ônibus que cruzava uma divisa se desloca seis blocos. Não há aplainamento global. Patamares, escadas embutidas, taludes de um bloco por passo e arrimos acompanham os recortes. Ainda podem aparecer desníveis ou tubulações interrompidas em encostas fortes.
+- A fundação ganhou 12 blocos de estacas e cortina sob a base antiga. Piso local em 22, encaixe central em 12 e início em −22 preservam a referência de superfície menos dez no filtro. A caixa continua no raio de 64 blocos em torno do encaixe. A altura real depende do centro da caixa inicial, que mudou na B.
+- Só a usina usava essa grade relativa. Em `tools/f19/catalog.py` o observatório do Aether e os dois postos do End usam cinco mínimos absolutos para evitar o vazio. Nenhuma dessas regras foi alterada.
 
-| Medida | Plano antes → depois | Inclinado antes → depois |
-|---|---|---|
-| Maior degrau visível no chão | 1 → 1 | 2 → 5 |
-| Terreno natural removido (blocos) | 33.854 → 81 | 75.179 → 2.512 |
-| Portas com menos de dois lados livres, de 28 | 2 → 1 | 2 → 1 |
-| Terreno acima do piso, no lado alto | | até 10 no depois |
+### Acesso e soterramento
 
-O relevo é sintético e o `beard_thin` do "antes" é uma aproximação. O inclinado sobe cerca de 20 blocos de um lado ao outro. Nele, o lado alto dos prédios grandes fica encostado ou enterrado no morro. Tubos entre peças de alturas diferentes ficam desencontrados, como se tivessem rompido.
+O 46/47 da prévia contava até decoração. Era o barril sem loot em (48, +5, 101), bloqueado por caixas na administração A. O baú de loot que a simulação perde ao tratar a passarela fina como ar é o da ponte polar em (49, +18, 44) na A e (30, +16, 32) na B. As coordenadas usam o desenho original e Y relativo ao piso. É uma reprodução da contagem, ainda sem prova de posição nos logs antigos da nuvem.
+
+O Create Deco 2.2.0 define o topo do `CatwalkBlock` de 14/16 a 16/16. A forma tem altura 2/16 e tamanho médio 0,708, abaixo de 0,729 de `BlockStateBase.calculateSolid`. O medidor antigo dependia de `blocksMotion()`. Agora confere a colisão no topo e aceita escadas de mão. A B também tinha a casa diesel fechada em (15, +1, 59) e a tenda bloqueava a porta (78, +1, 50). Os dois vãos foram liberados.
+
+O [medidor](../tests/geracao/Medicao.java) parte do NBT girado para identificar recipientes e portas próprios, inclusive trocas do Lootr. Registra peça, posição local e coordenada mundial de cada falha. Mede colunas brutas sobre piso escrito, base sem terreno e colunas com material natural novo. Só desconta o mesmo bloco na mesma coordenada. Terra nova numa coluna que já tinha um canteiro continua contando. O limite permanece 20.
+
+### Cálculos locais, sem servidor
+
+| Conferência | A | B |
+|---|---:|---:|
+| Colunas naturais do desenho antes e depois, pelas tags vanilla mais pedra e cascalho | 92 | 112 |
+| Colunas de piso avaliáveis com cobertura explícita até o topo do NBT | 5.284 | 6.805 |
+| Recipientes de loot a pé por cenário | 10/10 | 11/11 |
+| Portas a pé por cenário | 28/28 | 31/31 |
+| Cotas de piso na encosta diagonal de 48 blocos | 11 | 8 |
+
+Comparação dos NBT com `663e67d`, sem diferença nas tabelas e posições dos 21 recipientes nem nas 118 metades de portas. A simulação local leu os encaixes e estimou o caminho desde a borda com o algoritmo da prévia. Foram sete relevos por variante, plano, rampa de cerca de oito blocos, quatro direções de subida de cerca de 48 a 50 e a encosta diagonal. O modelo simplifica colisões, não tem decoração posterior nem outras estruturas. As colunas avaliadas escrevem inclusive o ar até o topo, portanto o relevo simulado não acrescenta soterramento nelas. Nenhuma peça rígida escreve na última coluna externa. Os limites reais de 5% exigem comparar o mundo com o ruído natural.
+
+O sorteio linear deixa 97 e 92 candidatos além da exclusão de vilas, antes de biomas e relevo, nos mesmos quadrados que davam 272 e 268 com o passo 46. A frequência final e os tempos de busca não podem ser inferidos dessa conta.
+
+### Reprodução
+
+Em ambiente de desenvolvimento com Pillow, `python tools/previa_terreno.py --encosta` gera as duas vistas simuladas. Para os testes leves, use `python tests/geracao/teste_exclusao.py` e `python tests/geracao/teste_criterios_usina.py`.
+
+Na nuvem, seguindo [o procedimento do teste](teste-geracao.md), rodar em ambiente descartável com Java 21 e Python 3.11 ou superior.
 
 ```console
-python tools/generate_structures.py --only abandoned_nuclear_plant
-python tools/previa_terreno.py
-python tools/audit_scenarios.py
-python tools/audit_structures.py
+python3 tests/geracao/teste_geracao.py --eula --usinas --minutos 60 --por-relevo-prioridade 10
 ```
 
-As imagens vão para `project-ascension-temporario/imagens`, fora do repositório.
-
-## Seleção do terreno e conflitos de geração em 31/12
-
-A [rodada parcial da nuvem](teste-geracao-resultado.md) é anterior a estes filtros. Na seed 19001918, as três usinas A medidas caíram em água ou terreno acidentado. Com desníveis de 19, 34 e 55, ficaram 138 a 269 colunas soterradas, 8 ou 9 de 10 baús acessíveis e 24 a 28 de 28 portas acessíveis. O maior degrau entre peças foi 41. Nenhuma das três alterou o terreno externo segundo a métrica da rodada. As outras quatro usinas eram B. O resultado real depois da mudança ainda depende da nuvem.
-
-### Como a usina escolhe o lugar
-
-As duas variantes compartilham o conjunto. O [gerador de espaçamento](../tools/f19/spacing.py) usa o Lithostitched 1.8.1 já instalado. O ponto avaliado é o centro da peça inicial. Pelo código de `JigsawPlacement.addPieces` e `DelegatingStructure.isValid`, seu Y é a superfície menos 10, pois o encaixe fica na camada zero. `HeightFilterPlacementCondition.test` subtrai a altura consultada do Y desse ponto no modo `heightmap_relative`.
-
-- No centro, `WORLD_SURFACE_WG` e `OCEAN_FLOOR_WG` precisam coincidir. A primeira posição livre acima do piso precisa estar no nível 63 ou acima dele.
-- A grade de 9 × 9 pontos, a cada 16 blocos até ±64, exige piso seco pelo nível do mar e diferença de até 6 para o centro. A faixa relativa vai de −16 a −4, portanto a amplitude máxima entre amostras é 12. A busca para no primeiro ponto inválido.
-- A grade não enxerga cada coluna. Lagos acima do nível do mar fora do centro, valas estreitas e as pontas que passam da malha podem escapar. O classificador da nuvem usa outra malha, de 8 em 8, sobre a caixa completa. Ele reprova usina em água ou relevo acidentado. Medir também o custo das consultas de altura antes de adotar.
-
-**Raridade provisória.** O espaçamento efetivo passou de 79 para 46 chunks e a separação de 35 para 20. Sal 120201, exclusão de vilas de cinco chunks, biomas e pesos A/B de 3/2 foram mantidos. A hipótese inicial é que um terço dos locais passe. Por área grande, há 2,95 vezes mais candidatos, o que daria 98,3% da frequência anterior nessa hipótese. A retenção real é desconhecida.
-
-| Seed, grade de 800 × 800 chunks | Sorteios antes → agora | Após excluir vilas, antes → agora |
-|---|---:|---:|
-| 19001918 | 103 → 306 | 97 → 272 |
-| 20261230 | 101 → 304 | 92 → 268 |
-
-Contagem determinística do sorteio linear no [teste offline](../tests/geracao/teste_exclusao.py), antes de bioma, vizinhos e relevo. Nestas duas grades, manter 189 de 540 candidatos equivale a 35%. Com retenção de 25%, 35% e 50%, a frequência projetada é 71%, 100% e 143% da antiga. Comparar inícios efetivos A+B por área na nuvem. Para recalibrar, multiplicar 46 pela raiz quadrada da razão entre frequência observada e desejada. Aumentar candidatos também pode reservar espaço para uma usina que acabará recusada por relevo.
+Aprovar só com pelo menos dez inícios somados nas duas áreas, os seis tempos abaixo de cinco segundos, acessos e integridade completos, até 20 colunas novas, fora e contorno até 5% e regressão do aviário em (3224, 8) preservada. A aparência aguarda Cauê. Não migrar chunks antigos.
 
 ### Por que o aviário perdeu portas e um baú
 
@@ -75,25 +68,6 @@ Reaplicação dos raios aos inícios já salvos em `espaco-depois`, 58.271 chunk
 | Minas do conjunto terrestre do Repurposed Structures | 35 | 28 | −20% |
 
 Essas amostras diferem dos 20/68 casos da nuvem. Não projetar zero cruzamentos no pack inteiro. O veto usa uma aproximação por distância e bioma. Estruturas ausentes das regras, decoração fora das caixas e alcances maiores que os observados ainda podem cruzar. A queda nas minas merece confirmação em área maior.
-
-### Verificação e próxima rodada
-
-```console
-python tests/geracao/teste_exclusao.py
-python tests/geracao/teste_exclusao.py --amostra CAMINHO/espaco-depois
-python tools/f19/spacing.py
-python tools/audit_progression.py
-```
-
-A segunda linha é opcional e usa os registros antigos de `tests/phase19/spacing.py`. Os testes locais de cenários, estruturas e progressão passaram com 185 NBT distintos, 195 templates e 1.336 missões. A conferência de espaçamento validou 654 registros. Seis casos sintéticos verificaram os filtros de altura. Dez casos sintéticos verificaram o veredito do relatório, incluindo as trocas do Lootr. O catálogo da fase 19 passou com 218 fichas e 728 registros globais. O medidor Java atualizado ainda não foi compilado nem executado.
-
-Na nuvem, em cópia descartável, rodar primeiro a regressão dirigida. A seed 19001918 prioriza o aviário afetado dentro de sua variante.
-
-```console
-python3 tests/geracao/teste_geracao.py --eula --seed 19001918 --quadrado 400 --so ascension:abandoned_nuclear_plant,ascension:genesis_aviary_dome --minutos 45
-```
-
-O campo `aviario` de `resultados.jsonl` guarda os blocos nas seis posições de porta e no baú do relatório original. O teste verifica os sete IDs e aceita a substituição do baú pelo Lootr. Contagem total de baús pode mascarar troca de origem. Se o caso faltar, a regressão desse ponto é inconclusiva. A medição agora lista interseções 3D por peça e reprova cruzamentos com os 38 IDs. Repetir com 20261230 e comparar o total de usinas em `catalogo.json` antes do limite por relevo. Para a frequência dos demais mods, repetir a medição de `tests/phase19/spacing.py` na mesma área com todos os conjuntos. O catálogo do teste dirigido só sorteia os nossos.
 
 ## Para valer em um servidor
 

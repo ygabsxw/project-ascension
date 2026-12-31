@@ -38,9 +38,11 @@ from structures_p12.usina_terreno import CHAO_PECA  # noqa: E402
 
 PRIORIDADE = ["ascension:abandoned_nuclear_plant", "ascension:residential_suburb",
               "ascension:abandoned_hospital", "ascension:field_lab"]
-PILOTO = re.compile(r"ascension:abandoned_nuclear_plant_a(?![a-z0-9_])")  # peça raiz da variante A
-PECAS_PILOTO = 22
-LIMITE_SOTERRADAS = 20   # colunas pavimentadas com terra por cima (canteiros do próprio desenho)
+USINA = PRIORIDADE[0]
+SEEDS = (19001918, 20261230)
+ORIGENS = ["0,0", "4000,4000", "-4000,4000"]
+PECAS = {"a": 23, "b": 16}
+LIMITE_SOTERRADAS = 20   # colunas novas, descontando os blocos naturais dos próprios NBT
 LIMITE_FORA = 0.05       # fração alterada fora das peças, já descontado o ruído do gerador
 LIMITE_RETANGULO = 0.05  # fração do contorno da caixa com degrau criado acima de 2 blocos
 
@@ -251,11 +253,43 @@ def fracao(parte, todo):
     return parte / todo if todo else 0.0
 
 
-def avaliar(saida, interrompido=False):
+def total_usinas(catalogo):
+    return sum(g["sorteios"] for g in catalogo["grupos"] if g["chave"].startswith(USINA + "|"))
+
+
+def validar_buscas(catalogo):
+    buscas = catalogo.get("locate", [])
+    if [b["origem"] for b in buscas] != ORIGENS:
+        return ["faltam origens do locate da usina"]
+    return [f"locate {b['origem']}: {b['segundos']:.3f} s, {b.get('destino', 'sem resultado')}"
+            for b in buscas if not b.get("destino") or not 0 <= b["segundos"] < 5]
+
+
+def avaliar_par(pastas):
+    dados = [json.loads((p / "catalogo.json").read_text(encoding="utf-8")) for p in pastas]
+    if sorted(c["seed"] for c in dados) != sorted(SEEDS) or any(
+            c["chunks"] != 800**2 or not c.get("verificarUsina") for c in dados):
+        raise Parada("a frequência exige as duas seeds de referência, com --quadrado 400 e usina")
+    total = sum(map(total_usinas, dados))
+    codigos = [avaliar(p, frequencia=total) for p in pastas]
+    codigo = 1 if total < 10 or 1 in codigos else max(codigos)
+    texto = (f"{['APROVADO', 'REPROVADO', 'INCONCLUSIVO'][codigo]} — {total} usinas A+B nas duas seeds "
+             f"(mínimo 10). Por seed: " + ", ".join(f"{c['seed']} = {total_usinas(c)}" for c in dados))
+    print(texto)
+    for p in pastas:
+        (p / "FREQUENCIA.md").write_text(texto + "\n", encoding="utf-8")
+    return codigo
+
+
+def avaliar(saida, interrompido=False, frequencia=None):
     catalogo = json.loads((saida / "catalogo.json").read_text(encoding="utf-8"))
     arquivo = saida / "resultados.jsonl"
     casos = [json.loads(x) for x in arquivo.read_text(encoding="utf-8").splitlines()] if arquivo.exists() else []
     cache, falhas, tabela, piloto = {}, [], [], []
+    if catalogo.get("verificarUsina"):
+        falhas.extend(validar_buscas(catalogo))
+        if frequencia is not None and frequencia < 10:
+            falhas.append(f"frequência: {frequencia} usinas nas duas seeds, mínimo 10")
     protegidas = {n for nomes in PROTECAO.values() for n in nomes}
     cruzamentos = []
     for c in casos:
@@ -275,43 +309,54 @@ def avaliar(saida, interrompido=False):
             cruzamentos.append(f"{rotulo} × {outra}")
             if outra.partition("@")[0] in protegidas:
                 falhas.append("exclusão: " + cruzamentos[-1])
-        if c["estrutura"] == "ascension:abandoned_nuclear_plant" and c["relevo"] not in ("plano", "inclinado"):
-            falhas.append(f"terreno: {rotulo}: desnível {c['desnivel']}")
-        itens = [cache.setdefault(p, esperado(p)) for p in c["pecas"]]
+        for p in c["pecas"]:
+            if p not in cache:
+                cache[p] = esperado(p)
+        itens = [cache[p] for p in c["pecas"]]
         sem_nbt = [p for p, i in zip(c["pecas"], itens) if i is None]
         baus = sum(i[0] for i in itens if i)
         portas = sum(i[1] for i in itens if i)
-        if not sem_nbt and (c["baus"] < baus or c["portas"] < portas):
+        if c["estrutura"] != USINA and not sem_nbt and (c["baus"] < baus or c["portas"] < portas):
             falhas.append(f"integridade: {rotulo}: baús {c['baus']}/{baus}, portas {c['portas']}/{portas}")
         fora = max(0.0, fracao(c["perto"]["alteradas"], c["perto"]["colunas"])
                    - fracao(c["longe"]["alteradas"], c["longe"]["colunas"]))
         retangulo = fracao(c["borda_retangulo"]["acima_de_2"], c["borda_retangulo"]["colunas"])
         linha = dict(c=c, rotulo=rotulo, fora=fora, retangulo=retangulo, baus=baus, portas=portas, sem_nbt=len(sem_nbt))
         tabela.append(linha)
-        if any(PILOTO.search(p) for p in c["pecas"]):
-            piloto.append(linha)
-            if len(c["pecas"]) != PECAS_PILOTO:
-                falhas.append(f"piloto: {rotulo}: {len(c['pecas'])} peças, esperadas {PECAS_PILOTO}")
-            if c["relevo"] in ("plano", "inclinado"):
+        if c["estrutura"] == USINA:
+            variante = "a" if USINA + "_a" in c["modelo"] else "b"
+            if sem_nbt or len(c["pecas"]) != PECAS[variante]:
+                falhas.append(f"{rotulo}: {len(c['pecas'])} peças, esperadas {PECAS[variante]}, sem NBT {sem_nbt}")
+            if "falhas_usina" not in c:
+                falhas.append(f"{rotulo}: faltou a conferência por posição")
+                continue
+            falhas.extend(f"{rotulo}: {erro}" for erro in c["falhas_usina"])
+            if c["baus_proprios"] != baus or c["portas_proprias"] * 2 != portas:
+                falhas.append(f"{rotulo}: contagem própria divergente dos NBT")
+            if c["relevo"] in ("plano", "inclinado", "acidentado"):
+                piloto.append(linha)
                 if fora > LIMITE_FORA:
-                    falhas.append(f"piloto: {rotulo}: {fora:.1%} do terreno fora das peças foi alterado")
-                if c["baus_alcancaveis"] < c["baus"]:
-                    falhas.append(f"piloto: {rotulo}: só {c['baus_alcancaveis']} de {c['baus']} baús alcançáveis a pé")
+                    falhas.append(f"{rotulo}: {fora:.1%} do terreno fora das peças foi alterado")
+                if c["baus_alcancaveis"] != baus or c["portas_alcancaveis"] * 2 != portas:
+                    falhas.append(f"{rotulo}: acesso incompleto aos baús ou portas da usina")
                 if c["colunas_soterradas"] > LIMITE_SOTERRADAS:
-                    falhas.append(f"piloto: {rotulo}: {c['colunas_soterradas']} colunas do pátio soterradas")
+                    falhas.append(f"{rotulo}: {c['colunas_soterradas']} colunas do pátio soterradas")
                 if retangulo > LIMITE_RETANGULO:
-                    falhas.append(f"piloto: {rotulo}: degrau em {retangulo:.1%} do contorno da caixa")
+                    falhas.append(f"{rotulo}: degrau em {retangulo:.1%} do contorno da caixa")
     falhas += [f"execução: sorteio: {e}" for e in catalogo["erros"]]
 
-    julgados = [x for x in piloto if x["c"]["relevo"] in ("plano", "inclinado")]
     if falhas:
         veredito, codigo = "REPROVADO", 1
-    elif interrompido:
+    elif interrompido or len(casos) != catalogo["casos"]:
         veredito, codigo = "INCONCLUSIVO (a rodada foi interrompida)", 2
     elif catalogo.get("verificarAviario") and not any(len(c.get("aviario", {})) == 7 for c in casos):
         veredito, codigo = "INCONCLUSIVO (faltou o aviário da regressão em 3224, 8)", 2
-    elif not julgados:
-        veredito, codigo = "INCONCLUSIVO (nenhuma usina A medida em terreno plano ou inclinado)", 2
+    elif not catalogo.get("verificarUsina") and any(g["chave"].startswith(USINA + "|") for g in catalogo["grupos"]):
+        veredito, codigo = "INCONCLUSIVO (catálogo sem os tempos de locate)", 2
+    elif catalogo.get("verificarUsina") and not piloto:
+        veredito, codigo = "INCONCLUSIVO (nenhuma usina em terra medida)", 2
+    elif catalogo.get("verificarUsina") and frequencia is None:
+        veredito, codigo = "INCONCLUSIVO (falta avaliar a frequência com --par ou --usinas)", 2
     else:
         veredito, codigo = "APROVADO", 0
 
@@ -320,16 +365,20 @@ def avaliar(saida, interrompido=False):
           "", "## Critério", "",
           "- Execução: todo caso escolhido nasce e é medido sem erro.",
           "- Integridade (todas as construções): nenhum baú com loot nem porta a menos que nos NBT das peças.",
-          f"- Piloto (usina A): {PECAS_PILOTO} peças; em plano e inclinado, no máximo {LIMITE_FORA:.0%} do terreno fora das peças "
-          f"alterado em mais de 2 blocos (descontado o controle) e degrau criado em no máximo {LIMITE_RETANGULO:.0%} do contorno.",
-          f"- Piloto, em plano e inclinado: todos os baús alcançáveis a pé e no máximo {LIMITE_SOTERRADAS} colunas de pátio soterradas. Portas alcançáveis aparecem na tabela.",
+          f"- Usina A/B em plano, inclinado e acidentado: até {LIMITE_FORA:.0%} fora (descontado o controle), "
+          f"até {LIMITE_RETANGULO:.0%} de degraus no contorno, todos os baús e portas próprios acessíveis.",
+          f"- Até {LIMITE_SOTERRADAS} colunas novas sobre piso escrito. Brutas / base NBT / novas por posição. "
+          "A base exclui só blocos iguais da própria peça, mesmo após girar. Água continua com integridade por posição.",
+          "- Locate abaixo de 5 s em cada origem e pelo menos 10 usinas nas duas áreas de 800 × 800 chunks juntas.",
           "- As outras construções ainda não mudaram: borda e corte delas são referência, não reprovam.", ""]
     md += ["## Exclusão e frequência", "",
            "Casos com cruzamento de peças em 3D / casos com leitura de vizinhos: "
            + f"{sum(bool(c.get('cruzamentos')) for c in casos)}/{sum('cruzamentos' in c for c in casos)}.",
-           "Reprova se uma das 38 estruturas com nova proteção cruzar uma peça ou se a usina A/B cair em água ou relevo acidentado.",
+           "Reprova se uma das 38 estruturas com nova proteção cruzar uma peça.",
            "Usinas sorteadas antes de limitar os casos por relevo: "
-           + str(sum(g["sorteios"] for g in catalogo["grupos"] if g["chave"].startswith("ascension:abandoned_nuclear_plant|"))),
+           + str(total_usinas(catalogo)),
+           *[f"- Locate de {b['origem']} em {b['segundos']:.3f} s até {b.get('destino', 'sem resultado')}"
+             for b in catalogo.get("locate", [])],
            ""] + [f"- {x}" for x in cruzamentos] + [""]
     if falhas:
         md += ["## Falhas", ""] + [f"- {f}" for f in falhas] + [""]
@@ -339,8 +388,9 @@ def avaliar(saida, interrompido=False):
     for x in sorted(tabela, key=lambda x: (-x["fora"], -x["retangulo"])):
         c = x["c"]
         nota = " *" if x["sem_nbt"] else ""
+        soterradas = f"{c.get('colunas_brutas', '-')}/{c.get('colunas_base', '-')}/{c['colunas_soterradas']}"
         md.append(f"| {c['estrutura'].split(':')[1]} | {c['relevo']} | {c['desnivel']} | {len(c['pecas'])} "
-                  f"| {c['baus']}/{x['baus']}{nota} | {c['portas']}/{x['portas']}{nota} | {c['baus_alcancaveis']}/{c['portas_alcancaveis']} | {c['colunas_soterradas']} | {x['fora']:.1%} | {x['retangulo']:.1%} "
+                  f"| {c.get('baus_proprios', c['baus'])}/{x['baus']}{nota} | {2*c['portas_proprias'] if 'portas_proprias' in c else c['portas']}/{x['portas']}{nota} | {c['baus_alcancaveis']}/{c['portas_alcancaveis']} | {soterradas} | {x['fora']:.1%} | {x['retangulo']:.1%} "
                   f"| {c['borda_retangulo']['max']} / {c['borda_pecas']['max']} | {c['blocos_removidos']} | {c['segundos']:.0f} |")
     if any(x["sem_nbt"] for x in tabela):
         md += ["", "\\* há peça sem NBT local; a contagem esperada está incompleta e não reprova."]
@@ -370,12 +420,19 @@ def main():
     ap.add_argument("--por-relevo-prioridade", type=int, default=3)
     ap.add_argument("--so", default="", help="ids separados por vírgula")
     ap.add_argument("--avaliar", type=Path, help="só refaz o relatório de uma pasta de resultados")
+    ap.add_argument("--usinas", action="store_true", help="mede em sequência as duas seeds da regressão de usina e aviário")
+    ap.add_argument("--par", type=Path, nargs=2, help="avalia os dois diretórios de resultados e a frequência conjunta")
     a = ap.parse_args()
     try:
+        if a.par:
+            return avaliar_par(a.par)
         if a.avaliar:
             return avaliar(a.avaliar.resolve())
         if not a.eula:
             raise Parada("passe --eula para aceitar https://aka.ms/MinecraftEULA neste servidor de teste")
+        if a.usinas:
+            a.quadrado = 400
+            a.so = USINA + ",ascension:genesis_aviary_dome"
         base = a.dir.resolve()
         if base == ROOT or ROOT in base.parents:
             raise Parada("--dir precisa ficar fora do repositório")
@@ -391,18 +448,28 @@ def main():
         servidor = preparar_servidor(base, env)
         etapa("compilar o mod de medição (limite 5 min)")
         compilar(servidor, javac, env)
-        configurar(servidor, a)
-        etapa(f"servidor: sorteio e medição (limite {a.limite_servidor} min)")
+        pastas = []
         try:
-            servir(servidor, saida, java, env, a)
+            for seed in SEEDS if a.usinas else (a.seed,):
+                a.seed = seed
+                pasta = saida / str(seed) if a.usinas else saida
+                pasta.mkdir(exist_ok=True)
+                pastas.append(pasta)
+                configurar(servidor, a)
+                etapa(f"servidor: seed {seed}, sorteio e medição (limite {a.limite_servidor} min)")
+                servir(servidor, pasta, java, env, a)
+                if a.usinas and seed != SEEDS[-1]:
+                    # Arquivar o mundo e a medição antes de reutilizar o servidor.
+                    for nome in ("mundo_teste", "medicao"):
+                        (servidor / nome).rename(pasta / nome)
         except Parada:
-            if (saida / "catalogo.json").exists():
-                avaliar(saida, interrompido=True)
+            if pastas and (pastas[-1] / "catalogo.json").exists():
+                avaliar(pastas[-1], interrompido=True)
             raise
         finally:
             (servidor / "mods/medicao.jar").unlink(missing_ok=True)
         etapa("relatório")
-        return avaliar(saida)
+        return avaliar_par(pastas) if a.usinas else avaliar(saida)
     except (Parada, OSError, subprocess.SubprocessError) as erro:
         print(f"\nINCONCLUSIVO: {erro}", file=sys.stderr)
         return 2

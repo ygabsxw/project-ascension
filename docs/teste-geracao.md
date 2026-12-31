@@ -4,13 +4,14 @@ Feito para uma sessão na nuvem (Linux, 4 CPU, 15 GB de RAM). Precisa de Python 
 
 ```console
 git switch construcoes-tematicas && git pull --ff-only
-nohup python3 tests/geracao/teste_geracao.py --eula > teste.log 2>&1 &
-tail -f teste.log
+python3 tests/geracao/teste_geracao.py --eula --usinas --minutos 60 --por-relevo-prioridade 10
 ```
 
 Sem JDK: `sudo apt-get install -y openjdk-21-jdk-headless`. `--eula` aceita a EULA do Minecraft para este servidor de teste (autorizado pelo Cauê).
 
-## O que faz
+O comando acima roda a regressão da usina e do aviário nas seeds 19001918 e 20261230, em sequência e com mundos separados. Reutiliza a instalação. Cada seed tem um subdiretório próprio em resultados e recebe também `FREQUENCIA.md`. Para reavaliar juntos, use `--par PASTA_19001918 PASTA_20261230`. Uma rodada isolada com usina pode reprovar, mas fica inconclusiva para aprovação até a comparação das duas áreas.
+
+## O que faz por padrão, sem --usinas
 
 1. Confere Java e o acesso às origens de download. Uma origem bloqueada aparece pelo nome e o teste para ali.
 2. Monta o pacote do servidor (`tools/pack.py build`), extrai em `~/ascension-teste/servidor` e baixa os mods pelo lock (`tools/install_server.py`, com conferência de hash).
@@ -29,11 +30,15 @@ A saída é 0 para aprovado, 1 para reprovado e 2 quando não deu para concluir.
 | Execução | todo caso escolhido nasce e é medido sem erro | todas |
 | Integridade | nenhum recipiente com loot nem porta a menos que nos NBT das peças | todas |
 | Exclusão | nenhuma interseção de peças com os 38 IDs de proteção adicional | todas |
-| Relevo | plano ou inclinado | usinas A e B |
-| Montagem | 22 peças | usina A |
-| Acesso | todos os baús a pé e até 20 colunas de pátio soterradas | usina A, plano e inclinado |
-| Terreno fora das peças | até 5% das colunas mudam mais de 2 blocos, já descontado o ruído do gerador | usina A, plano e inclinado |
-| Contorno da caixa | degrau criado acima de 2 blocos em até 5% do contorno | usina A, plano e inclinado |
+| Frequência | pelo menos 10 inícios A+B somando as duas áreas de 800 × 800 chunks, antes da amostragem | duas seeds |
+| Locate | encontra a usina em menos de 5 s em cada origem, raio 100, antes do catálogo | (0, 0), (4000, 4000), (−4000, 4000) em cada seed |
+| Montagem | A com 23 peças e B com 16 | usinas |
+| Acesso | todas as portas e recipientes com loot do molde alcançáveis a pé | usinas em plano, inclinado e acidentado |
+| Soterramento | até 20 colunas novas sobre piso escrito, conferidas por posição e bloco | mesmos relevos |
+| Terreno fora das peças | até 5% das colunas mudam mais de 2 blocos, descontado o controle | mesmos relevos |
+| Contorno da caixa | degrau criado acima de 2 blocos em até 5% do contorno | mesmos relevos |
+
+O teste gira os alvos dos NBT para a posição de cada peça. Um recipiente alheio não compensa a perda de um próprio. As duas metades das portas entram na integridade. Para acesso basta chegar à folha inferior. A conferência por posição também registra falhas de acesso em água. A classificação de água indica mais de 20% das amostras molhadas em toda a caixa, mesmo com centro seco.
 
 As outras construções ainda não foram adaptadas. Os números delas servem de referência e de fila de trabalho.
 
@@ -41,4 +46,4 @@ Os limites de 5% são propostos: na simulação, a usina nova marcou 0% nos dois
 
 ## O que já foi conferido
 
-A [primeira rodada](teste-geracao-resultado.md) usou NeoForge 21.1.269 na nuvem. A revisão seguinte acrescentou o registro de cruzamentos em 3D, o filtro da usina e a prioridade ao aviário em (3224, 8). A compilação e a execução dessa revisão ficam para a [próxima rodada na nuvem](terreno-usina.md). Os cruzamentos usam as caixas das peças e não detectam todo dano causado por decoração externa.
+Os resultados de `663e67d` estão em `ae6dfd4:docs/teste-geracao-resultado-2.md`. A nova medição ainda precisa ser compilada e executada na nuvem. Veja [método e limites da simulação](terreno-usina.md). Os cruzamentos usam as caixas das peças e não detectam todo dano causado por decoração externa.

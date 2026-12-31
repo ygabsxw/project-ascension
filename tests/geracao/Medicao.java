@@ -11,6 +11,11 @@ import java.util.concurrent.*;
 import java.util.function.IntConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
@@ -36,6 +41,7 @@ public final class Medicao {
     static final Path DIR = Path.of("medicao");
     static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     static final int MARGEM = 24, PERTO = 8, LONGE = 16;
+    static final String USINA = "ascension:abandoned_nuclear_plant";
     static final String[] RELEVOS = {"plano", "inclinado", "acidentado", "agua"};
 
     record Sorteio(String id, Structure estrutura, ChunkPos chunk, int[] caixa, String modelo, int pecas) {}
@@ -116,6 +122,22 @@ public final class Medicao {
                         .filter(h -> h.key().location().getNamespace().equals("ascension")).map(h -> h));
         var biomas = acesso.registryOrThrow(Registries.BIOME);
         var estruturas = acesso.registryOrThrow(Registries.STRUCTURE);
+
+        // Mesma sequência da rodada 2, antes do catálogo e da geração dos casos.
+        JsonArray buscas = new JsonArray();
+        if (textos(cfg, "so").isEmpty() || textos(cfg, "so").contains(USINA)) {
+            var alvo = HolderSet.<Structure>direct(estruturas.getHolder(ResourceLocation.parse(USINA)).orElseThrow());
+            for (var pos : List.of(BlockPos.ZERO, new BlockPos(4000, 0, 4000), new BlockPos(-4000, 0, 4000))) {
+                long inicio = System.nanoTime();
+                var achado = gerador.findNearestMapStructure(nivel, alvo, pos, 100, false);
+                long nanos = System.nanoTime() - inicio;
+                JsonObject item = new JsonObject();
+                item.addProperty("origem", pos.getX() + "," + pos.getZ());
+                item.addProperty("segundos", nanos / 1e9);
+                if (achado != null) item.addProperty("destino", achado.getFirst().toShortString());
+                buscas.add(item);
+            }
+        }
 
         int q = cfg.get("quadrado").getAsInt();
         List<ChunkPos> chunks = new ArrayList<>();
@@ -207,6 +229,8 @@ public final class Medicao {
                 && (so.isEmpty() || so.contains("ascension:genesis_aviary_dome")));
         out.addProperty("casos", total);
         out.add("grupos", catalogo);
+        out.add("locate", buscas);
+        out.addProperty("verificarUsina", !buscas.isEmpty());
         out.add("semSorteio", semSorteio);
         JsonArray e = new JsonArray();
         erros.forEach(e::add);
@@ -419,30 +443,99 @@ public final class Medicao {
                 }
             }
         }
-        acessos(nivel, inicio, final_, x0, z0, linha);
-        // Terra ou pedra natural acima do chão em coluna pavimentada: veículo ou objeto soterrado (só o piloto).
-        int chao = JsonParser.parseString(config).getAsJsonObject().get("chaoPiloto").getAsInt(), soterradas = 0;
-        for (var p : inicio.getPieces()) {
-            var b = p.getBoundingBox();
-            if (!nomeDaPeca(p).contains("abandoned_nuclear_plant_a") || b.getYSpan() <= 20) continue;
-            for (int x = b.minX(); x <= b.maxX(); x++) {
-                for (int z = b.minZ(); z <= b.maxZ(); z++) {
-                    BlockState piso = nivel.getBlockState(pos.set(x, b.minY() + chao, z));
-                    if (piso.isAir() || natural(piso)) continue;
-                    for (int y = b.minY() + chao + 2; y <= b.maxY(); y++)
-                        if (natural(nivel.getBlockState(pos.set(x, y, z)))) {
-                            soterradas++;
-                            break;
-                        }
-                }
-            }
+        Set<BlockPos> vistos = acessos(nivel, inicio, final_, x0, z0, linha);
+        if (s.id.equals(USINA)) {
+            conferirUsina(nivel, inicio, vistos, linha);
+        } else {
+            linha.addProperty("colunas_soterradas", 0);
         }
-        linha.addProperty("colunas_soterradas", soterradas);
         linha.addProperty("baus", baus);
         linha.addProperty("portas", portas);
         linha.add("pecas", nomes);
         linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
                 .unwrapKey().map(k -> k.location().toString()).orElse("?"));
+    }
+
+    // O molde sem mundo já tem pedra e terra acima do piso. Contar apenas pavimento
+    // que a peça escreveu e descontar só o bloco original na MESMA posição. Uma
+    // segunda camada de terra ali continua sendo soterramento. O teto continua 20.
+    // A caixa também contém vazios (e até baús alheios), por isso usamos o NBT girado.
+    private void conferirUsina(ServerLevel nivel, StructureStart inicio, Set<BlockPos> vistos, JsonObject linha) {
+        int chao = JsonParser.parseString(config).getAsJsonObject().get("chaoPiloto").getAsInt();
+        int base = 0, brutas = 0, novas = 0, baus = 0, portas = 0, abertos = 0, acessiveis = 0;
+        JsonArray falhas = new JsonArray();
+        for (var p : inicio.getPieces()) {
+            var peca = (PoolElementStructurePiece) p;
+            var id = java.util.regex.Pattern.compile("ascension:[a-z0-9_./-]+").matcher(nomeDaPeca(p));
+            if (!id.find()) throw new IllegalStateException(nomeDaPeca(p));
+            var molde = nivel.getStructureManager().get(ResourceLocation.parse(id.group())).orElseThrow();
+            CompoundTag nbt = molde.save(new CompoundTag());
+            var paleta = nbt.getList("palette", Tag.TAG_COMPOUND);
+            var blocos = nbt.getList("blocks", Tag.TAG_COMPOUND);
+            BlockState[] estados = new BlockState[paleta.size()];
+            for (int i = 0; i < paleta.size(); i++)
+                estados[i] = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(paleta.getCompound(i).getString("Name"))).defaultBlockState();
+            Set<BlockPos> patio = new HashSet<>();
+            Map<BlockPos, BlockState> naturais = new HashMap<>();
+            for (int i = 0; i < blocos.size(); i++) {
+                var b = blocos.getCompound(i);
+                BlockState esperado = estados[b.getInt("state")];
+                if (esperado.isAir() || esperado.is(Blocks.STRUCTURE_VOID) || esperado.is(Blocks.JIGSAW)) continue;
+                var xyz = b.getList("pos", Tag.TAG_INT);
+                int y = xyz.getInt(1);
+                BlockPos pos = peca.getPosition().offset(new BlockPos(xyz.getInt(0), y, xyz.getInt(2)).rotate(peca.getRotation()));
+                if (y == chao && !natural(esperado)) patio.add(pos);
+                if (y >= chao + 2 && natural(esperado)) naturais.put(pos, esperado);
+                boolean bau = b.getCompound("nbt").contains("LootTable");
+                boolean porta = BuiltInRegistries.BLOCK.getKey(esperado.getBlock()).getPath().endsWith("_door");
+                if (!porta && !bau) continue;
+                BlockState real = nivel.getBlockState(pos);
+                String nome = BuiltInRegistries.BLOCK.getKey(real.getBlock()).toString();
+                String local = id.group() + " " + xyz + " @ " + pos.toShortString();
+                boolean lootr = bau && (nome.equals("lootr:lootr_chest") || nome.equals("lootr:lootr_barrel"));
+                var entidade = bau ? nivel.getBlockEntity(pos) : null;
+                if (!lootr && (!real.is(esperado.getBlock()) || bau && (entidade == null ||
+                        !entidade.saveWithoutMetadata(nivel.registryAccess()).contains("LootTable")))) {
+                    falhas.add(local + " substituído por " + nome);
+                    continue;
+                }
+                if (porta && paleta.getCompound(b.getInt("state")).getCompound("Properties").getString("half").equals("upper")) continue;
+                if (bau) baus++; else portas++;
+                if (!chega(vistos, pos)) falhas.add(local + " sem acesso a pé");
+                else if (bau) abertos++; else acessiveis++;
+            }
+            for (var piso : patio) {
+                boolean original = false, bruta = false, nova = false;
+                for (int y = piso.getY() + 2; y <= p.getBoundingBox().maxY(); y++) {
+                    var q = new BlockPos(piso.getX(), y, piso.getZ());
+                    var antes = naturais.get(q);
+                    original |= antes != null;
+                    var real = nivel.getBlockState(q);
+                    if (natural(real)) {
+                        bruta = true;
+                        nova |= antes == null || !real.is(antes.getBlock());
+                    }
+                }
+                if (original) base++;
+                if (bruta) brutas++;
+                if (nova) novas++;
+            }
+        }
+        linha.add("falhas_usina", falhas);
+        linha.addProperty("baus_proprios", baus);
+        linha.addProperty("portas_proprias", portas);
+        linha.addProperty("baus_alcancaveis", abertos);
+        linha.addProperty("portas_alcancaveis", acessiveis);
+        linha.addProperty("colunas_base", base);
+        linha.addProperty("colunas_brutas", brutas);
+        linha.addProperty("colunas_soterradas", novas);
+    }
+
+    private static boolean chega(Set<BlockPos> vistos, BlockPos q) {
+        for (int[] d : new int[][] {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}})
+            for (int dy = -1; dy <= 1; dy++)
+                if (vistos.contains(q.offset(d[0], dy, d[1]))) return true;
+        return false;
     }
 
     private static boolean natural(BlockState b) {
@@ -451,7 +544,13 @@ public final class Medicao {
 
     private static boolean passa(ServerLevel nivel, BlockPos p) {
         BlockState b = nivel.getBlockState(p);
-        return !b.blocksMotion() || b.getBlock() instanceof DoorBlock || b.getBlock() instanceof TrapDoorBlock;
+        // Uma chapa no topo do bloco (a passarela da ponte polar) tem colisão
+        // mas pode ter blocksMotion=false. Dá para ficar em cima, não atravessá-la.
+        if (b.isAir() || b.getBlock() instanceof DoorBlock || b.getBlock() instanceof TrapDoorBlock
+                || b.is(BlockTags.CLIMBABLE)) return true;
+        if (b.blocksMotion()) return false;
+        var forma = b.getCollisionShape(nivel, p);
+        return forma.isEmpty() || forma.max(Direction.Axis.Y) < 1.0;
     }
 
     private static boolean fica(ServerLevel nivel, BlockPos p) {
@@ -462,7 +561,7 @@ public final class Medicao {
     }
 
     /** Portas e baús a que um jogador chega andando desde a borda da área medida. */
-    private void acessos(ServerLevel nivel, StructureStart inicio, int[][] alturas, int x0, int z0, JsonObject linha) {
+    private Set<BlockPos> acessos(ServerLevel nivel, StructureStart inicio, int[][] alturas, int x0, int z0, JsonObject linha) {
         int largura = alturas.length, fundo = alturas[0].length;
         var caixa = inicio.getBoundingBox();
         Set<BlockPos> vistos = new HashSet<>();
@@ -500,15 +599,14 @@ public final class Medicao {
                 var be = bloco.hasBlockEntity() ? nivel.getBlockEntity(q) : null;
                 boolean bau = be != null && be.saveWithoutMetadata(nivel.registryAccess()).contains("LootTable");
                 if (!porta && !bau) continue;
-                boolean chega = false;
-                for (int[] d : new int[][] {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}})
-                    for (int dy = -1; dy <= 1; dy++) chega |= vistos.contains(q.offset(d[0], dy, d[1]));
+                boolean chega = chega(vistos, q);
                 if (porta) portas += chega ? 1 : 0;
                 else baus += chega ? 1 : 0;
             }
         }
         linha.addProperty("portas_alcancaveis", portas);
         linha.addProperty("baus_alcancaveis", baus);
+        return vistos;
     }
 
     private static JsonObject resumo(List<Integer> v) {
