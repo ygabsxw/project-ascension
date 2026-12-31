@@ -66,6 +66,8 @@ public final class Integracao {
                 case "amostras" -> amostras(s, JsonParser.parseString(Files.readString(DIR.resolve(a[1]))).getAsJsonObject());
                 case "espaco" -> espaco(s, JsonParser.parseString(Files.readString(DIR.resolve(a[1]))).getAsJsonObject());
                 case "loot" -> loot(s, Integer.parseInt(a[1]), JsonParser.parseString(Files.readString(DIR.resolve(a[2]))).getAsJsonArray());
+                case "blocos" -> blocos(s, JsonParser.parseString(Files.readString(DIR.resolve(a[1]))).getAsJsonArray());
+                case "diag" -> diag(s, JsonParser.parseString(Files.readString(DIR.resolve(a[1]))).getAsJsonArray());
                 case "foto" -> foto(s, a[1], Integer.parseInt(a[2]), Integer.parseInt(a[3]), Integer.parseInt(a[4]), Integer.parseInt(a[5]), a[6]);
                 case "fim" -> LOG.info("ITEST FIM {}", a[1]);
                 default -> LOG.error("ITEST ERRO comando desconhecido {}", a[0]);
@@ -484,7 +486,7 @@ public final class Integracao {
     private static boolean passa(ServerLevel nivel, BlockPos p) {
         BlockState b = nivel.getBlockState(p);
         if (b.isAir() || b.getBlock() instanceof DoorBlock || b.getBlock() instanceof TrapDoorBlock
-                || b.is(BlockTags.CLIMBABLE)) return true;
+                || b.getBlock() instanceof FenceGateBlock || b.is(BlockTags.CLIMBABLE)) return true;
         if (b.blocksMotion()) return false;
         var forma = b.getCollisionShape(nivel, p);
         if (forma.isEmpty() || forma.max(Direction.Axis.Y) < 1.0) return true;
@@ -501,14 +503,23 @@ public final class Integracao {
 
     /** Posições a que um jogador chega andando (ou nadando) desde a borda da área, a partir da superfície. */
     private static Set<BlockPos> percurso(ServerLevel nivel, StructureStart inicio, int[] c) {
+        return percurso(nivel, inicio, c, null, 1);
+    }
+
+    private static Set<BlockPos> percurso(ServerLevel nivel, StructureStart inicio, int[] c, List<BlockPos> sementes) {
+        return percurso(nivel, inicio, c, sementes, 1);
+    }
+
+    private static Set<BlockPos> percurso(ServerLevel nivel, StructureStart inicio, int[] c, List<BlockPos> sementes, int subida) {
         int x0 = c[0] - MARGEM, z0 = c[1] - MARGEM, largura = c[2] - c[0] + 1 + 2 * MARGEM, fundo = c[3] - c[1] + 1 + 2 * MARGEM;
         var caixa = inicio.getBoundingBox();
-        int minY = Math.max(nivel.getMinBuildHeight(), caixa.minY() - 2);
+        int minY = nivel.getMinBuildHeight() + 1;
         Set<BlockPos> vistos = new HashSet<>();
         Deque<BlockPos> frente = new ArrayDeque<>();
         int topoMax = caixa.maxY();
         var pos = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < largura; i++)
+        if (sementes != null) for (BlockPos p : sementes) if (vistos.add(p)) frente.add(p);
+        for (int i = 0; sementes == null && i < largura; i++)
             for (int j = 0; j < fundo; j++) {
                 if (i != 0 && j != 0 && i != largura - 1 && j != fundo - 1) continue;
                 int x = x0 + i, z = z0 + j;
@@ -528,8 +539,11 @@ public final class Integracao {
             BlockPos p = frente.poll();
             List<BlockPos> passos = new ArrayList<>();
             for (int[] d : lados)
-                for (int dy = 1; dy >= -3; dy--)
-                    if (dy < 1 || passa(nivel, p.above(2))) passos.add(p.offset(d[0], dy, d[1]));
+                for (int dy = subida; dy >= -3; dy--) {
+                    boolean cabeca = true;
+                    for (int k = 1; k <= dy; k++) cabeca &= passa(nivel, p.above(1 + k));
+                    if (cabeca) passos.add(p.offset(d[0], dy, d[1]));
+                }
             if (nivel.getBlockState(p).is(BlockTags.CLIMBABLE) || nivel.getBlockState(p.below()).is(BlockTags.CLIMBABLE)
                     || !nivel.getBlockState(p).getFluidState().isEmpty()) {
                 passos.add(p.above());
@@ -545,6 +559,108 @@ public final class Integracao {
         return vistos;
     }
 
+    // ------------------------------------------------------------ diagnóstico de acesso
+
+    /** Refaz o percurso desde a borda e, à parte, desde os dois lados de cada porta (circulação interna). */
+    private void diag(MinecraftServer server, JsonArray casos) {
+        var estruturas = server.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        for (var el : casos) {
+            JsonObject caso = el.getAsJsonObject();
+            fila.add(() -> {
+                try {
+                    ServerLevel nivel = caso.has("dimensao") ? server.getLevel(ResourceKey.create(Registries.DIMENSION,
+                            ResourceLocation.parse(caso.get("dimensao").getAsString()))) : server.overworld();
+                    Structure estrutura = estruturas.get(ResourceLocation.parse(caso.get("estrutura").getAsString()));
+                    ChunkPos chunk = new ChunkPos(caso.get("x").getAsInt() >> 4, caso.get("z").getAsInt() >> 4);
+                    ChunkAccess origem = nivel.getChunk(chunk.x, chunk.z);
+                    StructureStart inicio = nivel.structureManager().getStartForStructure(SectionPos.bottomOf(origem), estrutura, origem);
+                    int[] c = caixa(inicio);
+                    for (int cx = (c[0] - MARGEM) >> 4; cx <= (c[2] + MARGEM) >> 4; cx++)
+                        for (int cz = (c[1] - MARGEM) >> 4; cz <= (c[3] + MARGEM) >> 4; cz++)
+                            nivel.getChunk(cx, cz);
+                    List<BlockPos> portas = new ArrayList<>(), alvos = new ArrayList<>();
+                    for (var p : inicio.getPieces()) {
+                        var b = p.getBoundingBox();
+                        for (BlockPos q : BlockPos.betweenClosed(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ())) {
+                            BlockState bloco = nivel.getBlockState(q);
+                            boolean porta = id(bloco.getBlock()).endsWith("_door") && !nivel.getBlockState(q.below()).is(bloco.getBlock());
+                            var be = bloco.hasBlockEntity() ? nivel.getBlockEntity(q) : null;
+                            boolean cont = be != null && be.saveWithoutMetadata(nivel.registryAccess()).contains("LootTable");
+                            if (porta) portas.add(q.immutable());
+                            if (porta || cont) alvos.add(q.immutable());
+                        }
+                    }
+                    Set<BlockPos> fora = percurso(nivel, inicio, c);
+                    List<BlockPos> sementes = new ArrayList<>();
+                    for (BlockPos p : portas)
+                        for (Direction d : Direction.Plane.HORIZONTAL)
+                            if (fica(nivel, p.relative(d))) sementes.add(p.relative(d));
+                    Set<BlockPos> dentro = percurso(nivel, inicio, c, sementes);
+                    JsonObject o = caso.deepCopy();
+                    o.addProperty("alvos", alvos.size());
+                    o.addProperty("desde_a_borda", alvos.stream().filter(q -> chega(fora, q)).count());
+                    o.addProperty("desde_as_portas", alvos.stream().filter(q -> chega(dentro, q)).count());
+                    o.addProperty("portas", portas.size());
+                    o.addProperty("sementes", sementes.size());
+                    for (BlockPos q : alvos) {
+                        String n = id(nivel.getBlockState(q).getBlock());
+                        String tipo = n.endsWith("_door") ? "porta" : n.endsWith("barrel") ? "barril" : "bau";
+                        o.addProperty("n_" + tipo, (o.has("n_" + tipo) ? o.get("n_" + tipo).getAsInt() : 0) + 1);
+                        if (chega(fora, q)) o.addProperty("borda_" + tipo, (o.has("borda_" + tipo) ? o.get("borda_" + tipo).getAsInt() : 0) + 1);
+                    }
+                    long meta = alvos.stream().filter(q -> chega(fora, q) || chega(dentro, q)).count();
+                    if (alvos.stream().filter(q -> chega(fora, q)).count() < meta) {
+                        for (int n : new int[] {2, 3, 4, 6, 8, 12}) {
+                            Set<BlockPos> v = percurso(nivel, inicio, c, null, n);
+                            long chegou = alvos.stream().filter(q -> chega(v, q)).count();
+                            o.addProperty("com_degrau_" + n, chegou);
+                            if (chegou >= meta) {
+                                o.addProperty("degrau_minimo", n);
+                                break;
+                            }
+                        }
+                    }
+                    BlockPos ref = portas.stream().filter(q -> !chega(fora, q)).findFirst()
+                            .orElse(alvos.stream().filter(q -> !chega(fora, q)).findFirst().orElse(null));
+                    if (ref != null) {
+                        o.addProperty("exemplo", ref.toShortString());
+                        o.addProperty("superficie_no_exemplo", nivel.getHeight(Heightmap.Types.WORLD_SURFACE, ref.getX(), ref.getZ()));
+                        JsonArray viz = new JsonArray();
+                        for (Direction d : Direction.Plane.HORIZONTAL) {
+                            StringBuilder sb = new StringBuilder(d.getName() + ":");
+                            for (int k = 1; k <= 3; k++) {
+                                BlockPos q = ref.relative(d, k);
+                                sb.append(" [").append(id(nivel.getBlockState(q.below()).getBlock())).append(" | ")
+                                        .append(id(nivel.getBlockState(q).getBlock())).append(" | ")
+                                        .append(id(nivel.getBlockState(q.above()).getBlock())).append(']');
+                            }
+                            viz.add(sb.toString());
+                        }
+                        o.add("vizinhos", viz);
+                        // corte horizontal na altura dos pés: # sólido, . passa, ~ líquido, D porta, A visitado desde a borda
+                        JsonArray corte = new JsonArray();
+                        for (int dz = -14; dz <= 14; dz++) {
+                            StringBuilder sb = new StringBuilder();
+                            for (int dx = -24; dx <= 24; dx++) {
+                                BlockPos q = ref.offset(dx, 0, dz);
+                                BlockState st = nivel.getBlockState(q);
+                                sb.append(dx == 0 && dz == 0 ? '@' : id(st.getBlock()).endsWith("_door") ? 'D' : fora.contains(q) ? 'A'
+                                        : !st.getFluidState().isEmpty() ? '~' : passa(nivel, q) ? (passa(nivel, q.below()) ? ' ' : '.') : '#');
+                            }
+                            corte.add(sb.toString());
+                        }
+                        o.add("corte", corte);
+                    }
+                    gravar("diag.jsonl", o.toString());
+                } catch (Throwable x) {
+                    LOG.error("ITEST caso com erro", x);
+                }
+                LOG.info("ITEST caso diag {}", caso.get("estrutura").getAsString());
+            });
+        }
+        fila.add(() -> LOG.info("ITEST FIM diag"));
+    }
+
     // ------------------------------------------------------------ loot
 
     private void loot(MinecraftServer server, int vezes, JsonArray tabelas) {
@@ -558,7 +674,7 @@ public final class Integracao {
             int vazios = 0, totalPilhas = 0;
             Map<String, int[]> itens = new TreeMap<>();
             for (int i = 0; i < vezes; i++) {
-                LootParams params = new LootParams.Builder(nivel).withParameter(LootContextParams.ORIGIN, new Vec3(i * 16, 70, 0))
+                LootParams params = new LootParams.Builder(nivel).withParameter(LootContextParams.ORIGIN, new Vec3(8, 70, 8))  // fixa: um modificador do IE lê o bloco da origem
                         .create(LootContextParamSets.CHEST);
                 List<ItemStack> saida = tabela.getRandomItems(params);
                 saida.removeIf(ItemStack::isEmpty);
@@ -587,6 +703,24 @@ public final class Integracao {
             gravar("loot.jsonl", o.toString());
         }
         LOG.info("ITEST FIM loot");
+    }
+
+    /** Para barris de outros mods: o bloco guarda itens (abre como recipiente)? */
+    private void blocos(MinecraftServer server, JsonArray lista) {
+        for (var el : lista) {
+            Block b = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(el.getAsString()));
+            JsonObject o = new JsonObject();
+            o.addProperty("bloco", el.getAsString());
+            o.addProperty("registrado", id(b).equals(el.getAsString()));
+            o.addProperty("classe", b.getClass().getName());
+            if (b instanceof EntityBlock eb) {
+                var be = eb.newBlockEntity(BlockPos.ZERO, b.defaultBlockState());
+                o.addProperty("entidade", be == null ? "nenhuma" : be.getClass().getName());
+                o.addProperty("inventario", be instanceof net.minecraft.world.Container);
+            }
+            gravar("blocos.jsonl", o.toString());
+        }
+        LOG.info("ITEST FIM blocos");
     }
 
     // ------------------------------------------------------------ foto de blocos (mundo antigo)
