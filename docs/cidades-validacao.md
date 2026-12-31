@@ -1,0 +1,63 @@
+# Sete bairros — validação de 31/12/2026
+
+O piloto do subúrbio está em `c7868e3`. As seis cidades seguintes estão em `dev3/cidades`. As missões, os IDs e a âncora `ascension:centro` foram preservados. A metrópole e a galeria do laboratório não fazem parte das seis. A grade de sorteio do laboratório mudou para compensar as exclusões.
+
+## Montagem e acesso
+
+Cada cidade nova monta 11 peças. Uma avenida escolhe a variante do centro e serve seis lotes. Uma travessa serve mais dois, com sorteio no último. As ruas seguem a altura de cada coluna. Os edifícios ficam na altura de sua entrada, e as ligações por porta ficam na mesma peça. As três cidades da fase 12 mantêm a escolha entre duas histórias com pesos 3 e 2. Nas três vilas da fase 19, a ficha natural é a avenida. Os anexos usam as tabelas simples de despensa da respectiva fase. Os baús especiais permanecem no centro.
+
+| Bairro | Partes em cotas próprias | Portas | Baús | Barris com tabela |
+|---|---|---:|---:|---:|
+| Hospital | Ambulâncias, farmácia, clínica e acampamento ao redor da torre ou da triagem | 33–43 | 9 | 4–5 |
+| Shopping | Galeria ou cinema, feira, alimentação, estacionamento e doca | 9–10 | 5–7 | 6 |
+| Estação | Plataformas e túneis unidos, largo com banca, táxi, bicicletário e manutenção | 20–41 | 4–5 | 5 |
+| Quartel | Garagem e comando juntos, torre, heliponto e treino separados | 11 | 2 | 1 |
+| Esportes | Arquibancada, quadra com placar, piscina e área de exercício | 6 | 2 | 2 |
+| Mangue | Posto e escola ligados no núcleo, alojamento, pesca e mirante sobre estacas | 9 | 2 | 2 |
+
+`python tests/geracao/teste_cidades.py` percorre os NBT publicados no plano, na inclinação e no relevo acidentado do piloto. Foram 54 montagens das seis cidades, cobrindo as combinações de variantes e lotes, sem esgotar todas as rotações. Em cada caso foram conferidos o caminho saindo da rua, as entradas dos lotes, as portas inferiores, a aproximação aos recipientes e o espaço para abrir a tampa dos baús. O teste roda primeiro sem chão externo e depois com terreno nas células que as peças não substituem. A segunda passagem revelou a falta de uma passarela seca até a cabine oeste na estação B, já corrigida. Nenhuma célula escrita diretamente fora das caixas. O teste usa uma aproximação dos blocos com colisão e não simula água corrente, árvores, entidades ou outras estruturas do mundo. O mangue plano tem água ilustrativa na prévia.
+
+Para reproduzir as 12 imagens, use o mesmo comando com `--previas` e Pillow, com saída em `project-ascension-temporario/imagens` no PC de trabalho. Para o piloto use `python tests/geracao/teste_suburbio.py`.
+
+## Custo por ocorrência
+
+Comparação dos NBT publicados com os originais de `c7868e3`, uma peça antes e 11 depois. Entradas incluem ar. Blocos excluem ar e vazios e consideram os estados finais dos encaixes. NBT conta entidades com dados explícitos, exceto jigsaws. A última coluna conta posições de blocos vanilla identificados como entidades, inclusive barris e metades das camas. As duas contagens se sobrepõem.
+
+| Bairro | Entradas antes → depois | Blocos antes → depois | NBT antes → depois | Entidades vanilla antes → depois |
+|---|---:|---:|---:|---:|
+| Hospital | 82.944–87.480 → 50.284–64.134 | 20.287–26.767 → 19.932–24.042 | 10–11 → 13–14 | 115–152 → 117–149 |
+| Shopping | 67.200–83.824 → 56.336–79.718 | 25.094–26.692 → 21.667–26.390 | 8–10 → 11–13 | 20–66 → 15–67 |
+| Estação | 79.360–90.272 → 64.036–71.529 | 49.802–60.876 → 33.247–35.360 | 7–8 → 9–10 | 29–76 → 31–78 |
+| Quartel | 88.730 → 77.843–77.983 | 17.710 → 19.335–19.351 | 2 → 3 | 21 → 22 |
+| Esportes | 54.408 → 63.685 | 16.733 → 19.597–19.673 | 2 → 4 | 35 → 37 |
+| Mangue | 8.819 → 15.079–15.175 | 7.173 → 9.078–9.166 | 2 → 4 | 22 → 27 |
+
+O subúrbio tem 39.460–49.129 blocos em 15–17 peças. A estação continua a mais cara por peça das seis, até 3.215 blocos em média incluindo os túneis. O hospital concentra camas e barris. O total efetivamente carregado com entidades de mods depende do servidor.
+
+## Frequência e vizinhas
+
+`python tests/geracao/frequencia_cidades.py` compara com `6d82e8d`, antes do subúrbio. Usa a fração livre de vilas, os espaçamentos ao quadrado e a perda estimada pelo gerador. O comprimento das ruas das três vilas é fixo e o pivô é central. O limite do jigsaw inclui todos os lotes, inclusive os sorteados. As passarelas do mangue foram encurtadas para caber em 46 blocos de raio. Um chunk adicional na grade das três cidades da fase 12 reduz a disputa nos prados.
+
+| Bairro | Grade em chunks | Frequência projetada em relação à original |
+|---|---:|---:|
+| Subúrbio | 48 → 58 | 100,48% |
+| Hospital | 53 → 61 | 98,03% |
+| Shopping | 52 → 62 | 96,22% |
+| Estação | 52 → 59 | 97,02% |
+| Quartel | 62 → 62 | 99,40% |
+| Esportes | 91 → 89 | 100,95% |
+| Mangue | 47 → 47 | 101,71% |
+
+As sete somam 99,34% da taxa original no modelo. As outras 116 ficaram entre 95,98% e 102,90%. A maior perda foi em `p19_genesis_safari_lodge`. A simulação separada de terceiros estima o efeito direto das sete por bioma homogêneo usando os raios de proteção conhecidos, sem as galerias de minas com alturas especiais. A menor razão foi 95,17%. Ela inclui combinações teóricas de bioma e mod, sem a distribuição real, e não garante o limite em qualquer seed. O gerador ajustou a grade de 17 vizinhas para evitar perdas acumuladas. Não houve alteração no prédio do laboratório nem na cidade moderna.
+
+## Validação em mundo novo
+
+No ambiente de nuvem autorizado, com a EULA já aprovada pelo responsável, executar uma seed por vez e repetir na referência para comparar. A lista abaixo restringe a medição às sete. Para contar também as vizinhas, omitir `--so`. Guardar cada resultado em diretório próprio.
+
+```bash
+for seed in 19001918 20261230; do
+  python3 tests/geracao/teste_geracao.py --eula --seed "$seed" --quadrado 400 --minutos 60 --por-relevo 3 --dir "$HOME/cidades-$(git rev-parse --short HEAD)-$seed" --so ascension:residential_suburb,ascension:abandoned_hospital,ascension:shopping_arcade,ascension:metro_station_ruin,ascension:p19_city_rescue_hq,ascension:p19_city_sports_ground,ascension:p19_city_mangrove_clinic || break
+done
+```
+
+Conferir a borda e o terreno fora (limite de 5%), as saídas dos túneis, os fluidos no mangue, o percurso desde a rua e as missões aplicáveis. O teste local de acesso não mede o tempo de geração, a frequência real, o contorno do terreno ou o funcionamento das missões.

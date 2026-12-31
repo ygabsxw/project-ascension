@@ -46,7 +46,7 @@ def patamar(c, g, lado, x0, fraco, prefixo=PREFIXO, fundo=14):
             novo.set(x, y, z, "minecraft:cobblestone" if rng.random() < .35 else "minecraft:stone")
         for y in range(-g, c.sy - g):
             v = c.blocks.get((x, y + g, z), (AIR, (), None))
-            if y < 0 and v[0] in NATURAL:
+            if y < 0 and (v[0] in NATURAL or prefixo.startswith("ascension:p19_") and (x, y + g, z) not in c.blocks):
                 continue
             if v[0] == "minecraft:jigsaw":
                 v = (AIR, (), None)

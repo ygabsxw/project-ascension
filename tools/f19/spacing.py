@@ -133,7 +133,11 @@ def medir(slug, spec):
         alcance = max(alcance, *(max(ax - b[0], b[3] - ax, az - b[2], b[5] - az) for b in m['boxes']))
         if len(m['boxes']) == 1 and seed > 7:  # peça única: as rotações não mudam o alcance
             break
-    if pecas > 5 and slug not in MONTAGEM_FIXA:  # montagem variada: vale o limite do próprio jogo
+    # Nas vilas as escolhas do último lote têm dimensões idênticas e o
+    # pivô fica no meio exato da rua. A caixa é invariante sob rotação.
+    if slug in ('p19_city_rescue_hq', 'p19_city_sports_ground', 'p19_city_mangrove_clinic'):
+        assert alcance == spec['max_distance_from_center']
+    elif pecas > 5 and slug not in MONTAGEM_FIXA:  # montagem variada: vale o limite do próprio jogo
         alcance = spec['max_distance_from_center'] + 4
     return alcance, sorted(altura)
 
@@ -221,7 +225,10 @@ def _plano(nominal, tabela, grades, mudou=()):
                 s, separacao = original['spacing'], original['separation']
             else:
                 alvo = original['spacing'] * math.sqrt(razao)
-                s = max(minimo + 2, round(alvo))
+                # Em prados o subúrbio, shopping, hospital e metrô disputam os
+                # mesmos biomas. Um chunk adicional reduz a pressão sobre terceiros.
+                reserva = int(k in mudou and k in ('abandoned_hospital', 'shopping_arcade', 'metro_station_ruin'))
+                s = max(minimo + 2, round(alvo) + reserva)
                 separacao = min(s-1, max(minimo, round(original['separation'] * s / original['spacing'])))
             assert minimo <= separacao < s
         out[k] = dict(spacing=s, separation=separacao, cede=cede, perda=round(perda, 3))

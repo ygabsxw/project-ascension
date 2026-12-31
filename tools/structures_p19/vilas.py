@@ -22,7 +22,9 @@ def resgate(original, nome):
             fill(c, 41, 5, 0, 46, 14, 5, AIR)
             fill(c, 22, 4, 22, 26, 4, 27, PASSEIO)
         if nome == "heliporto":
-            fill(c, 0, 5, 16, 4, 14, 20, AIR)
+            # O limite sul corta a marquise da garagem e uma árvore vizinha.
+            fill(c, 0, 5, 15, 5, 14, 20, AIR)
+            fill(c, 11, 10, 20, 13, 10, 20, AIR)
         if nome == "torre":
             fill(c, 0, 5, 10, 11, 6, 11, AIR)
         return c, 4, entrada
@@ -59,6 +61,8 @@ def esportes(original, nome):
         return c, 5, 25
     if nome == "quadra":
         c = cidade.recorte(original, 5, 23, 37, 44, 24)
+        # A última fileira da cobertura pertence à arquibancada.
+        fill(c, 0, 19, 0, 32, 23, 0, AIR)
         fill(c, 22, 5, 17, 26, 5, 21, PASSEIO)
         return c, 5, 16
     if nome == "piscina":
@@ -100,7 +104,9 @@ def palafita(original, nome, prefixo):
         c = cidade.recorte(original, 0, 0, 49, 47)
         for pos in list(c.blocks):
             x, y, z = pos
-            if x >= 28 and z >= 25 or x >= 24 and z >= 30:
+            if (x >= 28 and z >= 25 or x >= 24 and z >= 30 or
+                    x >= 47 and c.blocks[pos][0] in ("minecraft:mangrove_leaves",
+                                                    "minecraft:mangrove_propagule", "minecraft:mangrove_roots")):
                 del c.blocks[pos]
         # O gradil junto à caixa d'água fechava a ligação com a escola.
         for xa, za, xb, zb in ((15, 29, 27, 30), (26, 14, 27, 30), (26, 14, 30, 15)):
@@ -111,6 +117,7 @@ def palafita(original, nome, prefixo):
         x0 = 18
         fill(c, 14, 10, 46, 19, 10, 47, "minecraft:spruce_planks")
         fill(c, 14, 11, 46, 19, 13, 47, AIR)
+        c = cidade.recorte(c, 0, 4, 49, 47)
         c.equipment = set(original.equipment)
     elif nome == "alojamento":
         c = base.canvas(21, 31, 22)
@@ -149,6 +156,10 @@ def palafita(original, nome, prefixo):
                 fill(c, x, 17+min(x-1, 11-x)//2, 2, x, 17+min(x-1, 11-x)//2, 9,
                      "minecraft:" + cor + "_wool" if x%2 else "minecraft:birch_planks")
             if nome == "lavanderia":
+                for x in (2, 10):
+                    fill(c, x, 13, 7, x, 16, 7, "minecraft:mangrove_fence")
+                for x in range(3, 10):
+                    c.set(x, 16, 7, "minecraft:chain", {"axis": "x"})
                 for x in (3, 5, 7):
                     put(c, x, 13, 4, "minecraft:cauldron")
                     put(c, x, 15, 7, "minecraft:white_wool")
@@ -202,6 +213,10 @@ def modelo(sid, original, nome):
         local, g, x = construir(original(), nome)
         if sid == cidade.ESPORTE:
             fill(local, x-2, g, local.sz-1, x+2, g, local.sz-1, PASSEIO)
+            fill(local, x-2, g+1, local.sz-1, x+2, g+2, local.sz-1, AIR)
+            if nome == "quadra":
+                fill(local, 22, g+1, 17, 26, g+1, 21, AIR)
+                put(local, 14, g+1, 20, AIR)
         fill(local, x, g+1, local.sz-1, x, g+2, local.sz-1, AIR)
         c = patamar(local, g, "south", x, nome != "a", prefixo, 10 if g else 9)
         c.equipment = set(original().equipment) if nome == "a" else set()
@@ -226,7 +241,7 @@ def registrar(sid, construtor):
     original = lru_cache(maxsize=1)(construtor)
     spec = base.SPECS[sid]
     meta = spec.meta
-    meta["placement"].update(ground=0, depth=3, radius=50)
+    meta["placement"].update(ground=0, depth=3, radius=46 if sid == cidade.MANGUE else 50)
     meta.update(projection="terrain_matching", floors=[], validation="pendente")
     spec.build = partial(modelo, sid, original, "avenida")
     norte, sul, fundos = cidade.BAIRROS[sid]

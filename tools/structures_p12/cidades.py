@@ -96,10 +96,16 @@ def via(sid, variante, transversal=False):
         for x, lote in zip((10, 50, 90), (norte[0], "centro_" + variante, norte[1])):
             saida(c, x, 0, "north", lote, prefixo)
         sul_x = (8, 33, eixo, 71, 91) if sid == ESPORTE else (12, 32, eixo, 68, 88)
+        if sid == MANGUE:
+            sul_x = (14, 32, eixo, 68, 88)
         for x, lote in zip(sul_x, (*sul[:2], "travessa", *sul[2:])):
             saida(c, x, largura-1, "south", lote, prefixo)
         for x in (() if sid == MANGUE else (18, 38, 62, 82)):
             street_lamp(c, x, 0, 1 if x in (18, 62) else 7, False)
+    if sid == MANGUE and not transversal:
+        c = recorte(c, 4, 0, 96, 4)
+        for x in (0, 92):
+            fill(c, x, 0, 0, x, 0, 4, PASSEIO)
     c.identidade_pronta = True
     return c
 
@@ -280,6 +286,9 @@ def estacao(v, prefixo):
         b, props, tag = c.blocks[60, 3, 8]
         c.set(60, 3, 8, b, dict(props, waterlogged="false"), tag)
     else:
+        # A galeria alagada é o único caminho para a escada da cabine oeste.
+        # Deixar água nos lados e ligar a escada a uma passarela seca.
+        fill(c, 2, 6, 2, 40, 6, 2, "minecraft:stone_bricks")
         for x in (9, 13):
             fill(c, x, 11, 14, x+1, 11, 14, AIR)
         fill(c, 17, 16, 36, 17, 17, 36, AIR)
@@ -301,6 +310,8 @@ def estacao(v, prefixo):
                 if (c.blocks.get((x, y, z), (AIR,))[0] in ("minecraft:stone", "minecraft:dirt")
                         and c.blocks.get((x, y+1, z), (AIR,))[0] in ("minecraft:stone", "minecraft:dirt")):
                     c.blocks.pop((x, y, z))
+            if not praca and c.blocks.get((x, g-1, z), (AIR,))[0] in ("minecraft:dirt", "minecraft:stone"):
+                c.blocks.pop((x, g-1, z))
     for pos, (b, props, tag) in list(c.blocks.items()):
         if b in ("mcwdoors:metal_door", "mcwdoors:metal_windowed_door", "minecraft:iron_door"):
             c.blocks[pos] = "minecraft:dark_oak_door", props, tag

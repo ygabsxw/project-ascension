@@ -2014,7 +2014,7 @@
         6,
         9
       ],
-      "blocks_non_air": 64415,
+      "blocks_non_air": 60995,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -2190,7 +2190,7 @@
             31,
             40
           ],
-          "blocks_non_air": 27399,
+          "blocks_non_air": 25900,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_a.nbt"
         },
         {
@@ -2202,7 +2202,7 @@
             31,
             47
           ],
-          "blocks_non_air": 25782,
+          "blocks_non_air": 23861,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_b.nbt"
         }
       ],

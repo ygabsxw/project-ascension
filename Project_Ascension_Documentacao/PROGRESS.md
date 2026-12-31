@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — conferir o efeito das sete grades e o acesso pelo terreno
+
+Em dev3/cidades, 54 montagens sintéticas das seis cidades passaram com e sem terreno residual. A estação B ganhou passagem seca na galeria. Reduzi o raio do mangue e ajustei as grades após calcular o efeito nos outros mods. Frequência projetada das sete em 99,34%, menor razão entre as 116 vizinhas em 95,98% e cenário de terceiros em 95,17%. Ver docs/cidades-validacao.md para custos, método, limites e teste na nuvem. Geração real, acesso em jogo, missões e desempenho pendentes.
+
 ## 31/12/2026 — ligar as palafitas do mangue por passarelas
 
 Posto e escola conservam os baús no núcleo. Alojamento em patamar independente e passarelas baixas levam a pesca, lavanderia, viveiro, feira, ancoradouro e mirante. Seis casos sintéticos, com e sem terreno nas células não escritas, nove portas, dois baús e dois barris com tabela acessíveis em cada caso, zero escrita fora. Água nas imagens é ilustrativa. Falta confirmar fluidos e vegetação na nuvem.
