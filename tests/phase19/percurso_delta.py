@@ -6,10 +6,12 @@ Corredor fechado com nove pisos que o minecraft:delta pode trocar por lava (x 9 
 Antes a barreira que marcava a lava contava como chão, e a rota passava por cima dela em y 8.
 
 A lava também escorre: a chapa do teto em cima de uma luminária vira lava, derruba a luminária e enche a sala. Foi assim na Usina Terminador do
-servidor (30/12), e o molde de verdade entra aqui com o telhado antigo e com o atual.
+servidor (30/12), e o molde de verdade entra aqui inteiro como era em c49a99d (lido do git), só com o telhado antigo e como está hoje.
 """
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from structures_p12 import percurso as P  # noqa: E402
@@ -47,14 +49,49 @@ def sala(luminaria, teto="minecraft:stone"):
     return c
 
 
+def tres_fontes(fontes=((2, 7, 10), (3, 7, 9), (3, 7, 11))):
+    """Teia em (3, 7, 10) sobre um vão, cercada de fontes. Com três, a lava cai e também anda: (4, 7, 10), (4, 6, 10), (5, 6, 10) e o corredor em
+    x 5, y 3, que ela cobre de z 7 a 13. O baú fica em (5, 3, 19) e a entrada em z 0. Caso do Dev Minecraft 3."""
+    size, bau = (9, 10, 22), (5, 3, 19)
+    c = {(x, y, z): ("minecraft:nether_bricks", {}) for x in range(9) for y in range(2, 10) for z in range(22)}
+    vaos = [(5, y, z) for y in (3, 4) for z in range(20)] + [(5, 5, 10), (5, 6, 10), (4, 6, 10), (4, 7, 10), (3, 6, 10), (3, 5, 10), (3, 8, 10)]
+    for p in vaos + [(x, y + 1, z) for x, y, z in fontes]:
+        c.pop(p, None)
+    c[3, 7, 10], c[bau] = ("minecraft:cobweb", {}), ("minecraft:chest", {})
+    for p in fontes:
+        c[p] = ("minecraft:stone", {})
+    assert P.fontes_do_delta(c, 6) == set(fontes)
+    modo = dict(MODO, solo=3)
+    assert not P.baus_sem_rota(c, size, [bau], modo, None)
+    lava = P.escorre(c, set(fontes), size, 2)
+    return sorted(z for x, y, z in lava if (x, y) == (5, 3)), not P.baus_sem_rota(P.pior_caso(c, size, 6, False), size, [bau], modo, None)
+
+
+def usina_de(commit):
+    """O .nbt inteiro da usina como estava em `commit`, montado e testado no lugar do atual."""
+    nome = "p19_space_mercury_crawler.nbt"
+    nbt = subprocess.run(["git", "show", f"{commit}:pack/kubejs/data/ascension/structure/{nome}"], cwd=P.ROOT, capture_output=True, check=True).stdout
+    ler = P.read_gzip_nbt
+    with tempfile.TemporaryDirectory() as pasta:
+        velho = Path(pasta) / nome
+        velho.write_bytes(nbt)
+        P.preview._cache.clear()
+        P.read_gzip_nbt = P.preview.read_gzip_nbt = lambda p: ler(velho if Path(p).name == nome else p)
+        try:
+            return usina(None)
+        finally:
+            P.read_gzip_nbt = P.preview.read_gzip_nbt = ler
+            P.preview._cache.clear()
+
+
 def usina(telhado):
-    """O molde publicado, com as chapas em cima das luminárias em tijolo do Nether (como está) ou no material antigo."""
+    """O molde publicado, com as chapas em cima das luminárias em tijolo do Nether (como está) ou no material antigo. None: o molde como vier."""
     for semente in range(1, 40):
         cells, size, baus, modo = P.montar("p19_space_mercury_crawler", semente)
         if all(p == v[1] for p, v in baus.items()):  # peça sem giro: as posições são as do molde
             break
     cells = dict(cells)
-    for x in (21, 26, 31, 36, 46):
+    for x in (21, 26, 31, 36, 46) if telhado else ():
         assert cells[x, 25, 31][0] == "minecraft:nether_bricks", (x, cells[x, 25, 31])
         if telhado == "antigo":
             cells[x, 25, 31] = ("ad_astra:steel_plating" if x == 46 else "createdeco:brass_sheet_metal", {})
@@ -91,6 +128,9 @@ def main():
         ("lava do teto derruba a luminária e fecha a sala", abre(sala(lustre), False), False),
         ("luminária sob tijolo do Nether fica no lugar", abre(sala(lustre, "minecraft:nether_bricks"), False), True),
         ("teto com ar embaixo não vira lava", abre(sala(None), False), True),
+        ("lava que cai entre três fontes também anda para os lados e fecha o corredor", tres_fontes(), (list(range(7, 14)), False)),
+        ("entre duas fontes ela só cai", tres_fontes(((2, 7, 10), (3, 7, 9))), ([], True)),
+        ("Usina Terminador inteira de c49a99d reprova os dois baús", usina_de("c49a99d"), [(22, 15, 25), (47, 18, 31)]),
         ("Usina Terminador com o telhado antigo reprova no baú do fundo, como no servidor", usina("antigo"), [(47, 18, 31)]),
         ("Usina Terminador com o telhado atual mantém os dois baús", usina("atual"), []),
     ]

@@ -102,6 +102,7 @@ def cede(nome):
 
 def escorre(cells, fontes, size, chao):
     """Células que a lava ocupa a partir das fontes: cai enquanto houver vão ou bloco miúdo embaixo e, onde para, anda três blocos.
+    Caindo, só anda para os lados se for fonte ou tiver três fontes vizinhas na horizontal.
     Vênus e Mercúrio não são ultrawarm: o nível cai de 2 em 2 (8, 6, 4, 2). O jogo prefere o lado do buraco mais próximo; aqui vai para todos."""
     nivel, fila = dict.fromkeys(fontes, 8), deque(fontes)
     aberto = lambda p: -1 <= p[0] <= size[0] and -1 <= p[2] <= size[2] and p[1] >= chao and cede(cells.get(p, (AIR,))[0])  # noqa: E731
@@ -112,7 +113,7 @@ def escorre(cells, fontes, size, chao):
             if nivel.get(baixo, 0) < 8:
                 nivel[baixo] = 8
                 fila.append(baixo)
-            if p not in fontes:
+            if p not in fontes and sum((x + dx, y, z + dz) in fontes for dx, dz in N4) < 3:  # FlowingFluid.spread, sourceNeighborCount
                 continue
         n = nivel[p] - 2
         for dx, dz in N4 if n > 0 else ():

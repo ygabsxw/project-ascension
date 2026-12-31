@@ -229,8 +229,8 @@ Os três primeiros baús podem acontecer num mundo de verdade; dá para abrir ca
 
 No mundo do servidor de teste com c49a99d, a Usina Terminador nasceu em x 352 z -1099 e em x 399 z 70. Nos dois lugares o baú (47, 18, 31) ficou sem rota: o `delta` trocou por lava a chapa em cima das luminárias, a lava derrubou a luminária, desceu e inundou os cômodos.
 
-- **`--delta` agora calcula a lava escorrendo** (`escorre` em `percurso.py`): ela cai enquanto houver vão ou bloco que ela derruba, e anda três blocos onde para, como em Vênus e Mercúrio. É mais rígido que o jogo: supõe toda fonte possível acesa ao mesmo tempo e lava para todos os lados.
-- **Regressão:** 17 de 17. A usina com o telhado antigo reprova no mesmo baú do servidor; com o atual, passa.
+- **`--delta` agora calcula a lava escorrendo** (`escorre` em `percurso.py`): ela cai enquanto houver vão ou bloco que ela derruba, e anda três blocos onde para, como em Vênus e Mercúrio. Caindo, também anda para os lados se tiver três fontes vizinhas, como no jogo (regra acrescentada na revisão). É mais rígido que o jogo: supõe toda fonte possível acesa ao mesmo tempo e lava para todos os lados.
+- **Regressão:** 20 de 20. O molde inteiro da usina em c49a99d, lido do git, reprova os dois baús; só com o telhado antigo, reprova o mesmo baú do servidor; o atual passa.
 - **Moldes:** 24 blocos viraram tijolo do Nether, em `CELULAS` (`structures_p12/entradas.py`) e `structures_p19/espaco_interno.py`. Tamanho, baús, loot, encaixes e os demais blocos são idênticos.
 
 | Molde | Blocos | Posições | Baús sem rota no pior caso, antes | Depois |
