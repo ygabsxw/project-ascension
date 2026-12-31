@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — ligar as duas estações ao largo e às paradas
+
+Vias e galerias subterrâneas contínuas, superfície recortada, banca, ponto de táxi, bicicletário, oficina ferroviária e café. A cabine do vagão afundado ganhou acesso seco pelo poço. Em 12 montagens sintéticas, 20 ou 41 portas, quatro ou cinco baús e cinco barris com tabela por caso acessíveis. Zero escrita fora. Conferir a água e o recobrimento dos túneis na nuvem.
+
 ## 31/12/2026 — separar a galeria comercial da feira e da doca
 
 Shopping A ou cinegaleria B com livraria, padaria, feira, comida, entrega e floricultura. Abertos o acesso ao balcão e o corredor da tela. Em 12 montagens sintéticas, todas as 9–10 portas, 5–7 baús e seis barris com tabela por caso foram alcançados. Zero escrita fora. Pendentes os efeitos de geração real.

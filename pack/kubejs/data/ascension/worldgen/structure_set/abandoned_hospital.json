@@ -7,8 +7,8 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 62,
-    "separation": 27,
+    "spacing": 60,
+    "separation": 26,
     "salt": 120103,
     "exclusion_zone": {
       "other_set": "minecraft:villages",

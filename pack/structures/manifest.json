@@ -2010,11 +2010,11 @@
       "title": "Estação de Metrô Subterrânea",
       "phase": 12,
       "size": [
-        64,
-        31,
-        40
+        101,
+        6,
+        9
       ],
-      "blocks_non_air": 110678,
+      "blocks_non_air": 64415,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -2025,39 +2025,184 @@
         "regions_unexplored:barley_fields"
       ],
       "heightmap": "WORLD_SURFACE_WG",
-      "jigsaw_depth": 1,
+      "jigsaw_depth": 3,
       "spacing": 70,
       "separation": 30,
       "loot_table": "ascension:chests/p12_metro_station",
       "additional_loot_tables": [
         "ascension:chests/p12_metro_staff",
         "ascension:chests/p12_metro_cache",
-        "ascension:chests/p12_city_hospital"
+        "ascension:chests/p12_city_hospital",
+        "ascension:chests/p12_suburb_despensa"
       ],
-      "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_a.nbt",
+      "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_avenida_a.nbt",
       "templates": [
         {
-          "location": "ascension:metro_station_ruin_a",
+          "location": "ascension:metro_station_ruin_avenida_a",
           "pool": "ascension:metro_station_ruin",
           "weight": 3,
+          "size": [
+            101,
+            6,
+            9
+          ],
+          "blocks_non_air": 901,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_avenida_a.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_avenida_b",
+          "pool": "ascension:metro_station_ruin",
+          "weight": 2,
+          "size": [
+            101,
+            6,
+            9
+          ],
+          "blocks_non_air": 901,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_avenida_b.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_banca",
+          "pool": "ascension:metro_station_ruin/banca",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1004,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_banca.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_bilheteria",
+          "pool": "ascension:metro_station_ruin/bilheteria",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1114,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_bilheteria.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_taxi",
+          "pool": "ascension:metro_station_ruin/taxi",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1006,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_taxi.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_espera",
+          "pool": "ascension:metro_station_ruin/espera",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1109,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_espera.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_cafe",
+          "pool": "ascension:metro_station_ruin/cafe",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1106,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_cafe.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_bicicletas",
+          "pool": "ascension:metro_station_ruin/bicicletas",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1004,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_bicicletas.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_manutencao",
+          "pool": "ascension:metro_station_ruin/manutencao",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 1028,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_manutencao.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_jardim",
+          "pool": "ascension:metro_station_ruin/jardim",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 853,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_jardim.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_bosque",
+          "pool": "ascension:metro_station_ruin/jardim",
+          "weight": 1,
+          "size": [
+            15,
+            21,
+            15
+          ],
+          "blocks_non_air": 927,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_bosque.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_travessa",
+          "pool": "ascension:metro_station_ruin/travessa",
+          "weight": 1,
+          "size": [
+            7,
+            6,
+            41
+          ],
+          "blocks_non_air": 281,
+          "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_travessa.nbt"
+        },
+        {
+          "location": "ascension:metro_station_ruin_a",
+          "pool": "ascension:metro_station_ruin/centro_a",
+          "weight": 1,
           "size": [
             64,
             31,
             40
           ],
-          "blocks_non_air": 49802,
+          "blocks_non_air": 27399,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_a.nbt"
         },
         {
           "location": "ascension:metro_station_ruin_b",
-          "pool": "ascension:metro_station_ruin",
-          "weight": 2,
+          "pool": "ascension:metro_station_ruin/centro_b",
+          "weight": 1,
           "size": [
             56,
             31,
-            52
+            47
           ],
-          "blocks_non_air": 60876,
+          "blocks_non_air": 25782,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_b.nbt"
         }
       ],

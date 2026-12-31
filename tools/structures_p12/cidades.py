@@ -8,10 +8,13 @@ from .bairro import FRACO, PASSEIO, VAZIO, entrada, patamar, saida
 from .kit import AIR, car, bench, door, fill, finish, loot, put, ring, street_lamp, tree
 from .terreno import _encaixe
 
+METRO = "metro_station_ruin"
 SHOP = "shopping_arcade"
 HOSP = "abandoned_hospital"
 # Norte, sul, travessa. A ordem dos lotes segue o sentido oeste-leste.
 BAIRROS = {
+    METRO: (("banca", "bilheteria"), ("taxi", "espera", "cafe", "bicicletas"),
+            ("manutencao", "jardim")),
     SHOP: (("livraria", "padaria"), ("estacionamento", "feira", "comida", "doca"),
            ("floricultura", "quiosque")),
     HOSP: (("farmacia", "clinica"), ("ambulancias", "jardim", "campanha", "apoio"),
@@ -43,6 +46,8 @@ def via(sid, variante, transversal=False):
                 if rng.random() < .45:
                     continue
                 b = rng.choice(("minecraft:gravel", "minecraft:grass_block", "minecraft:coarse_dirt"))
+            if sid == METRO and b == "minecraft:gray_concrete":
+                b = "minecraft:polished_andesite" if j % 2 else "minecraft:cobblestone"
             if sid == SHOP and b == PASSEIO:
                 b = "minecraft:bricks" if (i+j) % 5 else "minecraft:polished_granite"
             put(c, x, 0, z, b)
@@ -217,11 +222,109 @@ def mercado(c, nome, rng):
             bench(c, 9, 1, 11, "north", 3)
 
 
+def estacao(v, prefixo):
+    # As vias, plataformas e galerias têm passagens subterrâneas contínuas.
+    # Preservar a abóbada. Retirar o asfalto e a terra acima dos túneis laterais.
+    c = urban.build_metro_station_ruin_a() if v == "a" else recorte(urban.build_metro_station_ruin_b(), 0, 0, 55, 46)
+    g = urban.MG
+    x0 = 32 if v == "a" else 25
+    if v == "a":
+        # Desobstruir a saída do mezanino e a porta do chefe da estação.
+        fill(c, 27, 8, 15, 27, 9, 16, AIR)
+        put(c, 12, 15, 25, AIR)
+        put(c, 13, 15, 29, AIR)
+        put(c, 57, 2, 10, "minecraft:gray_concrete")
+        # Manter o vagão afundado e a água fora da cabine. O poço chega ao piso.
+        for x in range(52, 62):
+            for z in range(5, 12):
+                for y in range(3, 6):
+                    if c.blocks[x, y, z][0] == "minecraft:water":
+                        put(c, x, y, z, "minecraft:glass" if z in (5, 11) or x in (52, 61) else AIR)
+        for y in range(3, 6):
+            put(c, 58, y, 7, "minecraft:deepslate_bricks")
+            c.set(58, y, 8, "minecraft:ladder", {"facing": "south", "waterlogged": "false"})
+        b, props, tag = c.blocks[60, 3, 8]
+        c.set(60, 3, 8, b, dict(props, waterlogged="false"), tag)
+    else:
+        for x in (9, 13):
+            fill(c, x, 11, 14, x+1, 11, 14, AIR)
+        fill(c, 17, 16, 36, 17, 17, 36, AIR)
+    for x in range(c.sx):
+        for z in range(c.sz):
+            if v == "a":
+                praca = (x <= 34 and 6 <= z <= 29 or 30 <= x <= 34 and z >= 30
+                         or 31 <= x <= 60 and 7 <= z <= 10 or 55 <= x <= 61 and 5 <= z <= 11
+                         or 36 <= x <= 42 and 13 <= z <= 18)
+                if z >= 30 and praca:
+                    fill(c, x, g+1, z, x, g+6, z, AIR)
+            else:
+                praca = 14 <= x <= 45 and z >= 27 or 21 <= x <= 30 and 20 <= z <= 26
+            if not praca:
+                for y in range(g, c.sy):
+                    c.blocks.pop((x, y, z), None)
+            # Só a casca, sem preencher rocha que já existe no mundo.
+            for y in range(g-1):
+                if (c.blocks.get((x, y, z), (AIR,))[0] in ("minecraft:stone", "minecraft:dirt")
+                        and c.blocks.get((x, y+1, z), (AIR,))[0] in ("minecraft:stone", "minecraft:dirt")):
+                    c.blocks.pop((x, y, z))
+    for pos, (b, props, tag) in list(c.blocks.items()):
+        if b in ("mcwdoors:metal_door", "mcwdoors:metal_windowed_door", "minecraft:iron_door"):
+            c.blocks[pos] = "minecraft:dark_oak_door", props, tag
+    entrada(c, x0, g+1, c.sz-1, "south", prefixo)
+    return c
+
+
+def transporte(c, nome, rng):
+    fill(c, 1, 0, 1, 13, 0, 14, "minecraft:polished_andesite")
+    if nome == "banca":
+        urban._newsstand(c, rng, 4, 4, 0, "south", "green")
+        bench(c, 5, 1, 11, "south", 4)
+    elif nome == "taxi":
+        for x in (4, 10):
+            car(c, x, 0, 7, "south", "yellow", rng)
+            fill(c, x-1, 3, 7, x+1, 3, 7, "minecraft:black_concrete")
+        for x in (1, 7, 13):
+            fill(c, x, 0, 1, x, 0, 11, "minecraft:yellow_concrete")
+    elif nome == "bicicletas":
+        for x in (3, 6, 9, 12):
+            fill(c, x, 1, 5, x, 1, 8, "minecraft:iron_bars")
+        for x in (1, 13):
+            tree(c, x, 1, 2, "birch", rng, 5)
+        street_lamp(c, 2, 0, 11, False)
+    elif nome == "manutencao":
+        for z in (5, 9):
+            for x in range(1, 14):
+                put(c, x, 0, z, "minecraft:spruce_planks")
+                c.set(x, 1, z, "minecraft:rail", {"shape": "east_west", "waterlogged": "false"})
+        urban._flatcar(c, rng, 3, 11, 1, 5, "sleepers")
+    else:
+        cor = {"cafe": "brown", "bilheteria": "blue", "espera": "cyan"}[nome]
+        for x in (2, 12):
+            for z in (3, 9):
+                fill(c, x, 1, z, x, 4, z, "minecraft:polished_andesite")
+        fill(c, 1, 5, 2, 13, 5, 10, f"minecraft:{cor}_concrete")
+        fill(c, 3, 5, 4, 11, 5, 8, "minecraft:light_blue_stained_glass")
+        fill(c, 3, 1, 3, 11, 3, 3, "minecraft:glass_pane")
+        if nome == "espera":
+            for z in (5, 8):
+                bench(c, 4, 1, z, "south", 6)
+        else:
+            fill(c, 3, 1, 7, 9, 1, 7, "minecraft:smooth_quartz")
+            if nome == "bilheteria":
+                for x in (3, 6, 9):
+                    fill(c, x, 2, 7, x, 4, 7, "minecraft:glass_pane")
+            else:
+                put(c, 4, 2, 7, "minecraft:cake")
+            loot(c, 4, 1, 4, FRACO, barrel=True)
+
+
 def anexo(nome):
     c = StructureCanvas(15, 12, 15)
     rng = Random(712 + len(nome))
     fill(c, 0, 0, 0, 14, 0, 14, "minecraft:grass_block")
-    if any(nome in grupo for grupo in BAIRROS[SHOP]):
+    if nome != "jardim" and any(nome in grupo for grupo in BAIRROS[METRO]):
+        transporte(c, nome, rng)
+    elif any(nome in grupo for grupo in BAIRROS[SHOP]):
         mercado(c, nome, rng)
     elif nome in CORES:
         pavilhao(c, nome)
@@ -257,6 +360,8 @@ def anexo(nome):
 def lote(sid, nome):
     prefixo = f"ascension:{sid}/"
     if nome in ("a", "b"):
+        if sid == METRO:
+            return estacao(nome, prefixo)
         c, x = {HOSP: hospital, SHOP: shopping}[sid](nome)
         return patamar(c, 5, "south", x, False, prefixo)
     c = anexo(nome)
@@ -272,7 +377,7 @@ def configurar(spec):
     variantes = [(loc[-1], w) for loc, w, _ in spec["elements"]]
     for v, _ in variantes:
         grupos["centro_" + v] = [v]
-    spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=54 if sid == SHOP else 50,
+    spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=54 if sid == SHOP else 52 if sid == METRO else 50,
                 village_exclusion=8, start_projection="terrain_matching", ignore_waterlogging=True,
                 elements=[(sid + "_avenida_" + v, w, partial(via, sid, v)) for v, w in variantes])
     spec["additional_loot_tables"].append("ascension:chests/" + FRACO)

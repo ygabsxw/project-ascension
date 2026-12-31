@@ -6,8 +6,8 @@
       "weight": 3,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:metro_station_ruin_a",
-        "projection": "rigid",
+        "location": "ascension:metro_station_ruin_avenida_a",
+        "projection": "terrain_matching",
         "processors": "minecraft:empty"
       }
     },
@@ -15,8 +15,8 @@
       "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ascension:metro_station_ruin_b",
-        "projection": "rigid",
+        "location": "ascension:metro_station_ruin_avenida_b",
+        "projection": "terrain_matching",
         "processors": "minecraft:empty"
       }
     }
