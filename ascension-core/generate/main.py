@@ -118,6 +118,11 @@ for tag, blocks in [('mineable/pickaxe',catalog['blocks']+list(MACHINES)),
     write(out/'data/minecraft','tags/block/'+tag,{'replace':False,'values':list(map(key,blocks))})
 write(out,'ascensioncore/catalog',catalog)
 write(out,'ascensioncore/processes',processes())
+text('machine.ascensioncore.cross','Base incompleta. Use quatro carcaças em cruz.', 'Place four casings in a cross below.')
+text('machine.ascensioncore.ring','Base incompleta. Use oito carcaças em anel.', 'Place eight casings in a ring below.')
+text('machine.ascensioncore.waiting','Confira as entradas e a amostra no JEI.', 'Check inputs and sample in JEI.')
+text('machine.ascensioncore.full','Retire a saída.', 'Clear output.')
+text('machine.ascensioncore.paused','Pausa por redstone.', 'Paused by redstone.')
 for code, words in lang.items():
     write(assets,'lang/'+code,words)
 # Render a larger contact sheet outside of the JAR.

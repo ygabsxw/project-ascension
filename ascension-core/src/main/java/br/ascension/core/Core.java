@@ -62,6 +62,7 @@ public final class Core {
             .icon(() -> item("ascension_star").getDefaultInstance())
             .displayItems((params, out) -> ITEMS.getEntries().forEach(entry -> out.accept(entry.get())))
             .build());
+        Controller.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
