@@ -206,8 +206,9 @@ def bunker(c):
 
 
 def sem_vegetacao(c):
-    """Interior em cave_air. O Biomes O' Plenty (sprouts_undergrowth) sorteia brotos em qualquer altura, depois da
-    estrutura, em todo bloco que seja minecraft:air; cave_air é ar para o jogo e não passa nesse filtro."""
+    """Interior em cave_air. O Biomes O' Plenty sorteia brotos (patch_sprouts_* no Overworld) depois da estrutura,
+    em todo bloco que seja minecraft:air; cave_air é ar para o jogo e não passa nesse filtro.
+    As demais construções passam por apply_interior_air.py."""
     for pos, (nome, props, dados) in list(c.blocks.items()):
         if nome == "minecraft:air":
             c.blocks[pos] = "minecraft:cave_air", props, dados

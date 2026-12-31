@@ -27,7 +27,7 @@ Ordem: **servidor primeiro, com backup; jogadores depois.**
 **Construções e loot**
 
 - A usina nuclear passa a acompanhar o relevo, e a Nexus Tower e os fósseis de planície e de penhasco deixam de nascer em cima dela e das outras construções grandes.
-- O bunker industrial e o laboratório de campo ganham mobília. No bunker, os cubos de cor no alto das estantes viram livros e caixotes, e não nasce mais broto do Biomes O' Plenty no piso.
+- O bunker industrial e o laboratório de campo ganham mobília. No bunker, os cubos de cor no alto das estantes viram livros e caixotes, e não nasce mais broto do Biomes O' Plenty no piso, o que passa a valer para os cômodos com teto das outras construções.
 - Seis construções do espaço foram redesenhadas.
 - Em órbita e na Lua, as nossas construções ficam mais raras e afastadas entre si: ao menos 18,5 chunks (296 blocos) de um ponto sorteado ao outro. Esse afastamento não vale para as do Ad Astra ([detalhes](#órbita-e-lua)).
 - Máquinas acima da era de cada lugar viraram blocos decorativos.
@@ -52,6 +52,10 @@ Arquivos que saem:
 - `SSRD-2.1.3-1.21.1.jar`
 - `xaerominimap-neoforge-1.21.1-26.6.0.jar`
 - `xaeroworldmap-neoforge-1.21.1-1.47.0.jar`
+
+## Antes de parar ou reiniciar
+
+**Antes de parar ou reiniciar o servidor:** todos saem, espere 2 minutos, rode `save-all flush` no console e só então `stop`. Jogando sozinho no PC, saia da Lua e espere 2 minutos no mundo normal antes de fechar. É uma limitação conhecida: depois de passar pela Lua, o salvamento ainda pode travar, e a causa está aberta. O servidor dedicado sem jogadores fechou 5 de 5 vezes, em até 5,2 s.
 
 ## 1. Servidor
 
@@ -117,7 +121,7 @@ Na terceira rodada do teste de geração (`docs/teste-geracao-resultado-3.md`, b
 
 - `ars_additions:nexus_tower`, `unusual_prehistory:plains_fossil` e `unusual_prehistory:cliff_fossil` passam a ceder lugar às **11 construções com alcance de 64 blocos ou mais**, a usina entre elas. As nossas não mudam. Junto da usina, a torre não nasce a até 6 chunks do ponto sorteado; os fósseis, a até 5.
 - Estimativa pela grade de sorteio, sem considerar biomas: a torre fica com pelo menos 63% da frequência e o fóssil com 67%. O de planície é alvo de missão.
-- O teste de geração passa a contar os blocos do molde perdidos dentro das peças. Acima de 50 numa usina, reprova. O limite ainda não foi calibrado com uma rodada limpa, e o `Medicao.java` alterado não foi compilado.
+- O teste de geração reprova a usina acima de 100 blocos visíveis perdidos (peças rígidas, acima do piso, expostos ao ar, sem terreno natural nem água). O total perdido fica só como referência, porque minério e terra passam de 7 mil em toda usina (rodada 4). O `Medicao.java` alterado não foi compilado.
 
 Casos a repetir, todos com o comando acima: seed `20261230`, usina A em (5656, 3112) e em (−1992, 4440); e a soma de pelo menos 10 usinas nas seeds `19001918` e `20261230`.
 

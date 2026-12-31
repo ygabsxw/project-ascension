@@ -5,10 +5,29 @@
 O `beard_thin` nivela o terreno pela base do molde, não pelo piso, e abria um fosso. `tools/assentar.py` corta o aterro sob o piso em 42 construções, que passam a nascer com `start_height` 0; o poço de carga da siderúrgica ficou com um bloco. Frequência, loot e espaçamento iguais. Na simulação (`tools/previa_acesso.py`, numpy) todas as portas das 42 são alcançadas nos três relevos; sobram barris altos em algumas. Passam `audit_structures`, `audit_structure_progression --check-all` e `audit_scenarios`. Nada testado em servidor ou jogo.
 
 [Tabela, prévias, peças que ficaram de fora e comando da nuvem](../docs/construcoes-acesso.md). `field_lab` (Dev Minecraft 2) e as cidades (Dev Minecraft 3) não foram tocados.
+## Para a 0.9.2
+
+- `irons_spellbooks:pyromancer_tower` cede lugar ao `industrial_bunker` (regra própria; até uns 10% menos torres, custo aceito).
+
+## 31/12/2026 — Trava em "Saving worlds" e medidor da usina
+
+Os 8 `placed_feature` do Regions Unexplored 0.6.3 sem o filtro `lithostitched:in_structure` entraram em `pack/kubejs/data/regions_unexplored/` (arquivos do Dev Mine; conferidos contra o JAR, só esse passo saiu). Tirar quando o mod corrigir (Lithostitched, issue 115). O medidor da usina passa a reprovar pelo dano visível (`blocos_visiveis_perdidos`, limite 100). `Medicao.java` não foi compilado aqui (sem JDK).
+
+## 31/12/2026 — Barris do Alex's Caves com loot
+
+`alexscaves:metal_barrel` e `rusty_barrel` têm inventário e não recebem tabela pelo nosso passo de loot: 60 abriam vazios (usina 22, `deep_mining_shaft` 22, `hydroelectric_dam` 16). O gerador usa `minecraft:barrel`, e o `apply_structure_progression.py` preenche (12 cheios por peça, o resto sucata). `audit_structure_progression.py` conta todo bloco terminado em `barrel`, menos os três tanques de fluido (`FLUID_BARRELS`). Não testado em jogo.
+
+A `irons_spellbooks:pyromancer_tower` sobre o bunker em (-2536, -840) não mudou: a missão "Torres habitadas" pede para achar a torre, e o bunker (alcance 39) fica fora de `CEDEM_AS_GRANDES` (alcance 64 ou mais). O Líder aceitou a regra para a 0.9.2.
+
+## 31/12/2026 — Cômodos sem broto e cubo da bilheteria
+
+No Overworld o broto vem de `patch_sprouts_*` (9 biomas do BOP, na altura da superfície original), e não de `sprouts_undergrowth`, que só existe no bioma `undergrowth` do Nether. O filtro é o mesmo, então `cave_air` vale para os dois. `tools/apply_interior_air.py` grava como `cave_air` o ar com teto e paredes nas construções desses biomas (127 peças de 172); cômodo com piso de terra, pátio e área aberta ficam. O `apply_structure_progression.py` chama o passo no final. Corredor que continua na peça vizinha pode ficar de fora. Não testado em jogo.
+
+Dos cubos das outras oito construções, só o da bilheteria de `shopping_arcade_b` era solto e virou `supplementaries:jar`. Os demais são velas de barco, boias, carroceria de vagão, tanque, mastro de sinal e resto de parede. A regeneração também redistribuiu 21 blocos de musgo e capim no telhado dessa peça.
 
 ## 31/12/2026 — Bunker sem cubo solto e sem broto
 
-Os 21 cubos de cor sobre estantes, tábuas e toras saíram (`BUNKER_TOPOS`). O broto visto pelo Dev Mine é `biomesoplenty:sprout`: a feature `sprouts_undergrowth` sorteia em toda a altura do mundo, depois da estrutura, em qualquer `minecraft:air`. `sem_vegetacao` grava o interior como `cave_air`, que o filtro dela não aceita. Outras construções com interior em biomas com essa feature têm a mesma exposição. Falta confirmar em jogo.
+Os 21 cubos de cor sobre estantes, tábuas e toras saíram (`BUNKER_TOPOS`). O broto visto pelo Dev Mine é `biomesoplenty:sprout`, colocado depois da estrutura em qualquer `minecraft:air`. `sem_vegetacao` grava o interior como `cave_air`, que esse filtro não aceita. Falta confirmar em jogo.
 
 ## 31/12/2026 — Versão 0.9.1 e colisão da usina
 
