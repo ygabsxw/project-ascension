@@ -130,7 +130,12 @@ def conferir(sid):
     barris = [p for p, nome in mundo.items() if nome == "minecraft:barrel"]
     fechados = [p for p in barris if not any((p[0] + dx, p[1], p[2] + dz) in vistos for dx, dz in LADOS)]
     assert not fechados, fechados
-
+    if sid == "field_lab":                  # dormitório: toda cama com um lado livre e o eixo central aberto
+        camas = [p for p, nome in mundo.items() if nome.endswith("_bed")]
+        presas = [(x, y, z) for x, y, z in camas if not any((x + dx, y, z + dz) in vistos for dx, dz in LADOS)]
+        assert len(camas) == 16 and not presas, (len(camas), presas)
+        eixo = {(x, 11, z) for x in range(74, 79) for z in range(8, 29)} - vistos
+        assert not eixo, sorted(eixo)
     class Conferencia:
         def __init__(self):
             self.blocks = dict.fromkeys(mundo, ("minecraft:air", (), None))

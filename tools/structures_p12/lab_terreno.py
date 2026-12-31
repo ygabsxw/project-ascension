@@ -8,7 +8,7 @@ from __future__ import annotations
 from nbt_lib import StructureCanvas
 
 from . import terreno
-from .terreno import Ligacao, Parte
+from .terreno import Ligacao, Parte, ruido
 from .usina_terreno import _montar
 
 G = 3                                   # camada do chão no canvas do campus
@@ -56,6 +56,21 @@ def _arvore(c):
         c.blocks[x, y, z + 1] = v
 
 
+# Estrada do portão sul até a borda da peça, no nível do piso e sobre fundação. É a chegada garantida:
+# onde o terreno em volta afunda, ela atravessa; de lado, o talude desce em degraus.
+ACESSO = [(x, z) for x in range(43, 48) for z in range(70, 81)]
+
+
+def _acesso(c):
+    for x, z in ACESSO:
+        velho = c.blocks.get((x, G, z))
+        if not velho or velho[0] in (terreno.AIR,) + terreno.NATURAL:
+            r = ruido(x, z, "acesso", 2)
+            nome = ("minecraft:mossy_stone_bricks" if r < 0.25 else
+                    "minecraft:cracked_stone_bricks" if r < 0.4 else "minecraft:stone_bricks")
+            c.blocks[x, G, z] = (nome, (), None)
+
+
 def _folhas(origem):
     """Copas e canteiros plantados pelo campus (folhas persistentes) não são vegetação do mundo."""
     return frozenset((x, z) for (x, y, z), v in origem.items()
@@ -65,10 +80,12 @@ def _folhas(origem):
 def recortar(cheio: StructureCanvas) -> dict[str, StructureCanvas]:
     """Recebe o campus pronto (equipado e mobiliado) e devolve as peças, pelo nome de PARTES."""
     _arvore(cheio)
+    _acesso(cheio)
     pavimento = {(x, z): v for (x, y, z), v in cheio.blocks.items()
                  if y == G and v[0] != terreno.AIR and v[0] not in terreno.NATURAL and v[0] != "minecraft:water"}
     pecas = _montar(cheio, PARTES, LIGACOES, RAIZ, CENTRO, pavimento, set(),
-                    g=G, rotas=ROTAS[RAIZ], pool=POOL, fixas=_folhas(cheio.blocks))
+                    g=G, rotas=ROTAS[RAIZ], pool=POOL,
+                    fixas=_folhas(cheio.blocks) | frozenset(ACESSO))
     for c in pecas.values():
         c.identidade_pronta = True
     perdidos = _perdidos(cheio.blocks, pecas)

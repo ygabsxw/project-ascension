@@ -14,7 +14,7 @@
         44,
         53
       ],
-      "blocks_non_air": 107469,
+      "blocks_non_air": 108295,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -49,7 +49,7 @@
             44,
             41
           ],
-          "blocks_non_air": 14805,
+          "blocks_non_air": 14875,
           "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_ala_leste.nbt"
         },
         {
@@ -109,7 +109,7 @@
             44,
             34
           ],
-          "blocks_non_air": 16630,
+          "blocks_non_air": 17386,
           "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_entrada.nbt"
         },
         {

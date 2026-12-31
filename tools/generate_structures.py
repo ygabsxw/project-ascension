@@ -3587,8 +3587,9 @@ def main():
             bunker(canvas)
             sem_vegetacao(canvas)
         elif sid == "field_lab":
-            from structures_p12.mobilia import laboratorio
+            from structures_p12.mobilia import dormitorio, laboratorio
             laboratorio(canvas)
+            dormitorio(canvas)
         nbt_path = DATA / "structure" / f"{sid}.nbt"
         templates = []
         if sid == "field_lab":          # repartido em peças que seguem o relevo
