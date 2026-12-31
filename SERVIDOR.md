@@ -21,7 +21,7 @@ Crie o grupo no FTB Teams antes de avançar. Confira a equipe e marque a base no
 
 O servidor e **todos os jogadores** precisam do `packetfixer-3.3.1-1.20.5-1.21.X-merged.jar` em `mods/` e do mesmo `config/packetfixer.properties`. Os dois arquivos fazem parte dos pacotes `core`, `visual` e `fallback` a partir de 31/12/2026. Quem instalou antes precisa acrescentá-los e reiniciar o jogo ou o servidor.
 
-O mod aumenta o limite de tamanho dos pacotes de rede. Sem ele, um jogador pode cair ao entrar, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O mod reescreve o arquivo de configuração ao abrir e acrescenta comentários; os valores não mudam. A entrada no servidor com o mod **ainda aguarda confirmação** (veja o [PROGRESS](Project_Ascension_Documentacao/PROGRESS.md)).
+O mod aumenta o limite de tamanho dos pacotes de rede. Sem ele, um jogador pode cair ao entrar, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O mod reescreve o arquivo de configuração ao abrir e acrescenta comentários; os valores não mudam. Com o mod, a entrada no servidor hospedado **funcionou em 31/12/2026**; sem ele, o mesmo jogador tinha caído nas duas tentativas. Sessão longa, voz entre jogadores e a entrada dos outros amigos ainda não foram testadas (veja o [PROGRESS](Project_Ascension_Documentacao/PROGRESS.md)).
 
 ### Voz por proximidade e ferramentas FTB Admin (Fase 10)
 

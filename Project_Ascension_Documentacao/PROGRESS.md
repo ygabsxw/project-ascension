@@ -2,14 +2,16 @@
 
 ## 31/12/2026 — Hotfix de conexão com o Packet Fixer
 
-**Estado: mod no pacote; entrada no servidor pendente de confirmação.** O Cauê caiu duas vezes ao entrar no servidor hospedado, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O Viana enviou o hotfix com o Packet Fixer `3.3.1` para o cliente.
+**Estado: mod no pacote e entrada no servidor confirmada com o Cauê em 31/12, às 01:18.** Antes, sem o mod, o Cauê caiu duas vezes em duas tentativas ao entrar no servidor hospedado, na fase de configuração, com `CorruptedFrameException: length wider than 21-bit`. O Viana enviou o hotfix com o Packet Fixer `3.3.1` para o cliente.
 
-- **Dedução, não confirmada:** o servidor parece já ter o mod, porque enviou um pacote maior que o limite normal do jogo. Falta conferir na pasta `mods` do servidor.
+- **Dedução, não confirmada:** o servidor parece já ter o mod, porque enviou um pacote maior que o limite normal do jogo. A entrada com o mod combina com isso, mas não prova. Falta conferir na pasta `mods` do servidor.
 - **Mod:** Modrinth `c7m1mi73` / `2C41Q8WX`, MIT, sem dependências. O JAR do Viana é idêntico ao oficial (SHA-512). Entrou nos dois lados de `core`, `visual` e `fallback`. Lock: 375 mods; `core` 370/339/372, `visual` 373/339/375, `fallback` 369/338/371. O laboratório `cosmonautics` ficou como estava.
 - **Configuração:** `pack/config/packetfixer.properties`, com o conteúdo do hotfix. `varInt21=4` aumenta o prefixo de tamanho de 3 para 4 bytes; os outros limites seguem o padrão do mod. O mod reescreve o arquivo ao abrir e acrescenta comentários.
-- **Visto no Windows:** o cliente `core` com o hotfix chegou a carregar o Packet Fixer 3.3.1. Isso não prova a conexão.
+- **Visto no Windows:** o cliente `core` com o hotfix carregou o Packet Fixer 3.3.1.
+- **Entrada confirmada:** conexão iniciada às 01:18:08 e jogador no mundo às 01:18:16, com chat e voz carregando. A consulta ao servidor mostrou dois jogadores online. O log do cliente não teve nova exceção de conexão até 01:18:33.
+- **Não testado:** sessão longa, voz entre jogadores e entrada dos outros amigos.
 
-**Falta:** confirmar a entrada no servidor, primeiro do Cauê e depois de outro jogador; conferir o mod no servidor; gerar e entregar os ZIPs novos. Os pacotes de `1b142c3` não têm o Packet Fixer.
+**Falta:** testar o que está em "Não testado"; conferir o mod na pasta do servidor; gerar e entregar os ZIPs novos. Os pacotes de `1b142c3` não têm o Packet Fixer.
 
 ## 31/12/2026 — Pacotes de `1b142c3` e importação no CurseForge (Windows)
 
