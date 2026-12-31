@@ -7,7 +7,7 @@
   "start_pool": "ascension:orbital_fuel_refinery",
   "size": 1,
   "start_height": {
-    "absolute": 139
+    "absolute": 149
   },
   "max_distance_from_center": 48,
   "use_expansion_hack": false,

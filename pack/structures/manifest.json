@@ -4391,11 +4391,11 @@
       "title": "Refinaria Orbital de Propelente",
       "phase": 17,
       "size": [
-        29,
-        15,
-        21
+        49,
+        25,
+        39
       ],
-      "blocks_non_air": 922,
+      "blocks_non_air": 3246,
       "biomes": [
         "ad_astra:orbit"
       ],
@@ -4414,33 +4414,43 @@
           "pool": "ascension:orbital_fuel_refinery",
           "weight": 1,
           "size": [
-            29,
-            15,
-            21
+            49,
+            25,
+            39
           ],
-          "blocks_non_air": 922,
+          "blocks_non_air": 3246,
           "nbt_file": "pack/kubejs/data/ascension/structure/orbital_fuel_refinery.nbt"
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:cryo_freezer",
-        "ad_astra:desh_fluid_pipe",
         "ad_astra:fuel_refinery",
-        "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
-        "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
+        "ad_astra:small_white_industrial_lamp",
         "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
-        "ad_astra:steel_plating",
         "ad_astra_giselle_addon:fuel_loader",
-        "ae2:quartz_glass",
+        "computercraft:computer_normal",
+        "computercraft:monitor_normal",
+        "immersiveengineering:alu_fence",
+        "immersiveengineering:alu_scaffolding_standard",
+        "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_white",
+        "immersiveengineering:sheetmetal_copper",
+        "immersiveengineering:sheetmetal_iron",
+        "immersiveengineering:sheetmetal_steel",
+        "immersiveengineering:slab_sheetmetal_colored_black",
+        "immersiveengineering:slab_sheetmetal_colored_blue",
+        "immersiveengineering:slab_sheetmetal_iron",
+        "immersiveengineering:slab_sheetmetal_steel",
+        "immersiveengineering:steel_fence",
+        "immersiveengineering:steel_scaffolding_grate_top",
+        "immersiveengineering:steel_scaffolding_standard",
         "mekanism:electrolytic_separator",
-        "rocketnautics:engine_nozzle",
-        "rocketnautics:engine_pipes",
         "rocketnautics:hose_anchor",
-        "rocketnautics:magnetic_stabilizer",
-        "rocketnautics:titanium_block"
+        "tfmg:heavy_machinery_casing",
+        "tfmg:steel_pipe"
       ],
       "license": "CC0-1.0"
     },
