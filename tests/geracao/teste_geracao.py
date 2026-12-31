@@ -33,11 +33,13 @@ AQUI = Path(__file__).resolve().parent
 ROOT = AQUI.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from nbt_lib import _Reader  # noqa: E402
+from structures_p12.usina_terreno import CHAO_PECA  # noqa: E402
 
 PRIORIDADE = ["ascension:abandoned_nuclear_plant", "ascension:residential_suburb",
               "ascension:abandoned_hospital", "ascension:field_lab"]
 PILOTO = re.compile(r"ascension:abandoned_nuclear_plant_a(?![a-z0-9_])")  # peça raiz da variante A
 PECAS_PILOTO = 22
+LIMITE_SOTERRADAS = 20   # colunas pavimentadas com terra por cima (canteiros do próprio desenho)
 LIMITE_FORA = 0.05       # fração alterada fora das peças, já descontado o ruído do gerador
 LIMITE_RETANGULO = 0.05  # fração do contorno da caixa com degrau criado acima de 2 blocos
 
@@ -172,7 +174,7 @@ def configurar(servidor, a):
     (servidor / "medicao/config.json").write_text(json.dumps({
         "quadrado": a.quadrado, "minutos": a.minutos, "porRelevo": a.por_relevo,
         "porRelevoPrioridade": a.por_relevo_prioridade, "prioridade": PRIORIDADE,
-        "so": [s for s in a.so.split(",") if s]}), encoding="utf-8")
+        "so": [s for s in a.so.split(",") if s], "chaoPiloto": CHAO_PECA}), encoding="utf-8")
 
 
 def servir(servidor, saida, java, env, a):
@@ -276,6 +278,10 @@ def avaliar(saida, interrompido=False):
             if c["relevo"] in ("plano", "inclinado"):
                 if fora > LIMITE_FORA:
                     falhas.append(f"piloto: {rotulo}: {fora:.1%} do terreno fora das peças foi alterado")
+                if c["baus_alcancaveis"] < c["baus"]:
+                    falhas.append(f"piloto: {rotulo}: só {c['baus_alcancaveis']} de {c['baus']} baús alcançáveis a pé")
+                if c["colunas_soterradas"] > LIMITE_SOTERRADAS:
+                    falhas.append(f"piloto: {rotulo}: {c['colunas_soterradas']} colunas do pátio soterradas")
                 if retangulo > LIMITE_RETANGULO:
                     falhas.append(f"piloto: {rotulo}: degrau em {retangulo:.1%} do contorno da caixa")
     falhas += [f"execução: sorteio: {e}" for e in catalogo["erros"]]
@@ -297,17 +303,18 @@ def avaliar(saida, interrompido=False):
           "- Integridade (todas as construções): nenhum baú com loot nem porta a menos que nos NBT das peças.",
           f"- Piloto (usina A): {PECAS_PILOTO} peças; em plano e inclinado, no máximo {LIMITE_FORA:.0%} do terreno fora das peças "
           f"alterado em mais de 2 blocos (descontado o controle) e degrau criado em no máximo {LIMITE_RETANGULO:.0%} do contorno.",
+          f"- Piloto, em plano e inclinado: todos os baús alcançáveis a pé e no máximo {LIMITE_SOTERRADAS} colunas de pátio soterradas. Portas alcançáveis aparecem na tabela.",
           "- As outras construções ainda não mudaram: borda e corte delas são referência, não reprovam.", ""]
     if falhas:
         md += ["## Falhas", ""] + [f"- {f}" for f in falhas] + [""]
     md += ["## Casos", "",
-           "| Construção | Relevo | Desnível | Peças | Baús | Portas | Fora alterado | Contorno >2 | Degrau máx. contorno / peças | Blocos removidos | s |",
-           "|---|---|---|---|---|---|---|---|---|---|---|"]
+           "| Construção | Relevo | Desnível | Peças | Baús | Portas | Baús/portas a pé | Soterradas | Fora alterado | Contorno >2 | Degrau máx. contorno / peças | Blocos removidos | s |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for x in sorted(tabela, key=lambda x: (-x["fora"], -x["retangulo"])):
         c = x["c"]
         nota = " *" if x["sem_nbt"] else ""
         md.append(f"| {c['estrutura'].split(':')[1]} | {c['relevo']} | {c['desnivel']} | {len(c['pecas'])} "
-                  f"| {c['baus']}/{x['baus']}{nota} | {c['portas']}/{x['portas']}{nota} | {x['fora']:.1%} | {x['retangulo']:.1%} "
+                  f"| {c['baus']}/{x['baus']}{nota} | {c['portas']}/{x['portas']}{nota} | {c['baus_alcancaveis']}/{c['portas_alcancaveis']} | {c['colunas_soterradas']} | {x['fora']:.1%} | {x['retangulo']:.1%} "
                   f"| {c['borda_retangulo']['max']} / {c['borda_pecas']['max']} | {c['blocos_removidos']} | {c['segundos']:.0f} |")
     if any(x["sem_nbt"] for x in tabela):
         md += ["", "\\* há peça sem NBT local; a contagem esperada está incompleta e não reprova."]

@@ -159,6 +159,9 @@ def recorte_rigido(origem, parte, g, portas_g, geral=frozenset()):
         for y, v in coluna.items():
             if y > g and not (vegetacao(v[0]) and (x, z) not in estrutura):
                 por(x, y + FUNDO, z, *v)
+        for y in range(topo + 1, c.sy):            # no morro nada do piso fica soterrado
+            if (x - parte.x1, y, z - parte.z1) not in c.blocks:
+                por(x, y, z, AIR)
     for (x, z), y in livres.items():
         for h in (0, 1, 2):
             if (x, y + FUNDO + h, z) == (x, topo + 1 + h, z):
@@ -170,6 +173,9 @@ def recorte_rigido(origem, parte, g, portas_g, geral=frozenset()):
     for (x, z), d in distancias(sementes, larga, TALUDE).items():
         if d == 0 or (x, z) in piso or (x, z) in geral or not parte.tem(x, z):
             continue
+        for y in range(topo + d + 1, c.sy):        # corte em degraus de um bloco no lado alto
+            if (x - parte.x1, y, z - parte.z1) not in c.blocks:
+                por(x, y, z, AIR)
         altura = topo - d - (1 if ruido(x, z, "degrau", 2) > 0.62 else 0)
         if altura < 0:
             continue

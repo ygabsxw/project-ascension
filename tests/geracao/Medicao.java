@@ -16,7 +16,10 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.*;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -40,6 +43,7 @@ public final class Medicao {
 
     private final Deque<Caso> fila = new ArrayDeque<>();
     private boolean ativo;
+    private String config;
     private long prazo;
     private int total;
 
@@ -92,7 +96,8 @@ public final class Medicao {
     // ------------------------------------------------------------ catálogo
 
     private void catalogar(MinecraftServer server) throws Exception {
-        JsonObject cfg = JsonParser.parseString(Files.readString(DIR.resolve("config.json"))).getAsJsonObject();
+        config = Files.readString(DIR.resolve("config.json"));
+        JsonObject cfg = JsonParser.parseString(config).getAsJsonObject();
         ServerLevel nivel = server.overworld();
         var acesso = server.registryAccess();
         var gerador = nivel.getChunkSource().getGenerator();
@@ -349,11 +354,96 @@ public final class Medicao {
                 }
             }
         }
+        acessos(nivel, inicio, final_, x0, z0, linha);
+        // Terra ou pedra natural acima do chão em coluna pavimentada: veículo ou objeto soterrado (só o piloto).
+        int chao = JsonParser.parseString(config).getAsJsonObject().get("chaoPiloto").getAsInt(), soterradas = 0;
+        for (var p : inicio.getPieces()) {
+            var b = p.getBoundingBox();
+            if (!nomeDaPeca(p).contains("abandoned_nuclear_plant_a") || b.getYSpan() <= 20) continue;
+            for (int x = b.minX(); x <= b.maxX(); x++) {
+                for (int z = b.minZ(); z <= b.maxZ(); z++) {
+                    BlockState piso = nivel.getBlockState(pos.set(x, b.minY() + chao, z));
+                    if (piso.isAir() || natural(piso)) continue;
+                    for (int y = b.minY() + chao + 2; y <= b.maxY(); y++)
+                        if (natural(nivel.getBlockState(pos.set(x, y, z)))) {
+                            soterradas++;
+                            break;
+                        }
+                }
+            }
+        }
+        linha.addProperty("colunas_soterradas", soterradas);
         linha.addProperty("baus", baus);
         linha.addProperty("portas", portas);
         linha.add("pecas", nomes);
         linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
                 .unwrapKey().map(k -> k.location().toString()).orElse("?"));
+    }
+
+    private static boolean natural(BlockState b) {
+        return b.is(BlockTags.DIRT) || b.is(BlockTags.SAND) || b.is(Blocks.STONE) || b.is(Blocks.GRAVEL);
+    }
+
+    private static boolean passa(ServerLevel nivel, BlockPos p) {
+        BlockState b = nivel.getBlockState(p);
+        return !b.blocksMotion() || b.getBlock() instanceof DoorBlock || b.getBlock() instanceof TrapDoorBlock;
+    }
+
+    private static boolean fica(ServerLevel nivel, BlockPos p) {
+        if (!passa(nivel, p) || !passa(nivel, p.above())) return false;
+        BlockState aqui = nivel.getBlockState(p), base = nivel.getBlockState(p.below());
+        return aqui.is(BlockTags.CLIMBABLE) || aqui.getBlock() instanceof LiquidBlock
+                || !passa(nivel, p.below()) && !base.is(BlockTags.FENCES) && !base.is(BlockTags.WALLS);
+    }
+
+    /** Portas e baús a que um jogador chega andando desde a borda da área medida. */
+    private void acessos(ServerLevel nivel, StructureStart inicio, int[][] alturas, int x0, int z0, JsonObject linha) {
+        int largura = alturas.length, fundo = alturas[0].length;
+        var caixa = inicio.getBoundingBox();
+        Set<BlockPos> vistos = new HashSet<>();
+        Deque<BlockPos> frente = new ArrayDeque<>();
+        for (int i = 0; i < largura; i++)
+            for (int j = 0; j < fundo; j++) {
+                if (i != 0 && j != 0 && i != largura - 1 && j != fundo - 1) continue;
+                BlockPos p = new BlockPos(x0 + i, alturas[i][j], z0 + j);
+                if (vistos.add(p)) frente.add(p);
+            }
+        int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!frente.isEmpty()) {
+            BlockPos p = frente.poll();
+            List<BlockPos> passos = new ArrayList<>();
+            for (int[] d : lados)
+                for (int dy = 1; dy >= -3; dy--)
+                    if (dy < 1 || passa(nivel, p.above(2))) passos.add(p.offset(d[0], dy, d[1]));
+            if (nivel.getBlockState(p).is(BlockTags.CLIMBABLE) || nivel.getBlockState(p.below()).is(BlockTags.CLIMBABLE)) {
+                passos.add(p.above());
+                passos.add(p.below());
+            }
+            for (BlockPos q : passos) {
+                if (q.getX() < x0 || q.getX() >= x0 + largura || q.getZ() < z0 || q.getZ() >= z0 + fundo
+                        || q.getY() < caixa.minY() || q.getY() > caixa.maxY() + 30 || vistos.contains(q) || !fica(nivel, q)) continue;
+                vistos.add(q);
+                frente.add(q);
+            }
+        }
+        int portas = 0, baus = 0;
+        for (var p : inicio.getPieces()) {
+            var b = p.getBoundingBox();
+            for (BlockPos q : BlockPos.betweenClosed(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ())) {
+                BlockState bloco = nivel.getBlockState(q);
+                boolean porta = bloco.getBlock() instanceof DoorBlock && !nivel.getBlockState(q.below()).is(bloco.getBlock());
+                var be = bloco.hasBlockEntity() ? nivel.getBlockEntity(q) : null;
+                boolean bau = be != null && be.saveWithoutMetadata(nivel.registryAccess()).contains("LootTable");
+                if (!porta && !bau) continue;
+                boolean chega = false;
+                for (int[] d : new int[][] {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}})
+                    for (int dy = -1; dy <= 1; dy++) chega |= vistos.contains(q.offset(d[0], dy, d[1]));
+                if (porta) portas += chega ? 1 : 0;
+                else baus += chega ? 1 : 0;
+            }
+        }
+        linha.addProperty("portas_alcancaveis", portas);
+        linha.addProperty("baus_alcancaveis", baus);
     }
 
     private static JsonObject resumo(List<Integer> v) {

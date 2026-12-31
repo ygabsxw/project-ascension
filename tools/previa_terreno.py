@@ -196,6 +196,43 @@ def portas_tapadas(escritos, v):
     return tapadas, total
 
 
+PASSA = ("_door", "ladder", "sign", "banner", "torch", "carpet", "rail", "button", "lever", "trapdoor", "water",
+         "cobweb", "pressure_plate", "snow")
+
+
+def acessos(v, relevo, area):
+    """(portas, total, baús, total) a que um jogador chega andando desde a borda do terreno."""
+    def passa(p):
+        n = v.get(p)
+        return n is None or vegetacao(n) and "leaves" not in n or any(k in n for k in PASSA)
+
+    def fica(x, y, z):
+        base = v.get((x, y - 1, z))
+        return passa((x, y, z)) and passa((x, y + 1, z)) and (
+            "ladder" in v.get((x, y, z), "") or "water" in v.get((x, y, z), "")
+            or base is not None and not passa((x, y - 1, z)) and "fence" not in base and not base.endswith("_wall"))
+
+    x1, z1, x2, z2 = area
+    fila = [(x, relevo(x, z), z) for x in range(x1, x2) for z in range(z1, z2) if x in (x1, x2 - 1) or z in (z1, z2 - 1)]
+    vistos = set(fila)
+    while fila:
+        x, y, z = fila.pop()
+        passos = [(x + dx, y + dy, z + dz) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)) for dy in (1, 0, -1, -2, -3)
+                  if dy < 1 or passa((x, y + 2, z))]
+        passos += [(x, y + 1, z), (x, y - 1, z)] if "ladder" in v.get((x, y, z), "") + v.get((x, y - 1, z), "") else []
+        for q in passos:
+            if q not in vistos and x1 <= q[0] < x2 and z1 <= q[2] < z2 and fica(*q):
+                vistos.add(q)
+                fila.append(q)
+
+    def perto(x, y, z):
+        return any((x + dx, y + dy, z + dz) in vistos
+                   for dx, dz in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)) for dy in (-1, 0, 1))
+    portas = [p for p, n in v.items() if n.endswith("_door") and v.get((p[0], p[1] - 1, p[2])) != n]
+    baus = [p for p, n in v.items() if n.endswith(("chest", "barrel"))]
+    return sum(perto(*p) for p in portas), len(portas), sum(perto(*p) for p in baus), len(baus)
+
+
 # ---------------------------------------------------------------- desenho
 CORES = [("water", (66, 142, 215)), ("asphalt", (58, 60, 64)), ("grass_block", (98, 138, 66)), ("coarse_dirt", (122, 92, 62)),
          ("dirt", (134, 96, 67)), ("gravel", (138, 132, 126)), ("mossy", (104, 122, 92)), ("cobblestone", (122, 122, 122)),
@@ -308,7 +345,9 @@ def main():
             antes=bordas(relevo, beard, velho, pisos(velho, lambda x, z: piso_velho)),
             depois=bordas(relevo, relevo, novo, piso_novo),
             portas_com_menos_de_2_lados_livres_antes=portas_tapadas(velho, mv),
-            portas_com_menos_de_2_lados_livres_depois=portas_tapadas(novo, mn))
+            portas_com_menos_de_2_lados_livres_depois=portas_tapadas(novo, mn),
+            portas_e_baus_alcancaveis_antes=acessos(mv, beard, area),
+            portas_e_baus_alcancaveis_depois=acessos(mn, relevo, area))
         for nome, desenho, legenda in (("cima", de_cima, "de cima"), ("lado", de_lado, "de lado"), ("3d", isometrica, "em 3D")):
             painel(f"Usina nuclear A, terreno {rotulo}, vista {legenda} (simulação)",
                    desenho(mv, area), desenho(mn, area), args.saida / f"usina_{rotulo}_{nome}.png")
