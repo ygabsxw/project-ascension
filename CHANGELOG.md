@@ -1,5 +1,12 @@
 # Histórico do Project Ascension
 
+## 0.9.0 · 30/12/2026 · Acesso e desempenho
+
+- Corrige o registro ausente do orbe de tecnomancia do Cataclysm Spellbooks, que fazia o JEI repetir centenas de erros na aba da bigorna arcana. O registro também segue no servidor para funcionar no multiplayer.
+
+- Protege os últimos quatro blocos da rota até o baú da gôndola do Laboratório Atmosférico de Vênus B. Repõe o degrau da clínica Santa Luzia e libera o patamar e a entrada do posto no aviário Tenda das Asas. O auditor deixa de usar flores sem colisão como piso e mantém a altura real de cercas e muros.
+- Perfis principais iniciam com 6 chunks de renderização, 5 de simulação, 60 FPS e dois trabalhadores do Sodium. O Visual mantém LOD 64 com geração distante desligada e limita os trabalhadores do Distant Horizons a dois. Shaders e objetos distantes do DH ficam desligados de partida. O terreno em LOD continua disponível.
+
 ## 0.9.0 · 29/12/2026 · Candidata local (Fases 9–18)
 
 - **Expansão de mods (`226 → 374` no lock):** `core` `369/338/371`, `visual` `372/338/374`, `fallback` `368/337/370`, mais laboratório espacial `cosmonautics` (`21/19/21`).

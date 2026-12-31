@@ -167,11 +167,18 @@ def main():
         ("teto com ar embaixo não vira lava", abre(sala(None), False), True),
         ("lava que cai entre três fontes também anda para os lados e fecha o corredor", tres_fontes(), (list(range(7, 14)), False)),
         ("entre duas fontes ela só cai", tres_fontes(((2, 7, 10), (3, 7, 9))), ([], True)),
-        ("Usina Terminador inteira de c49a99d reprova os dois baús", usina_de("c49a99d"), [(22, 15, 25), (47, 18, 31)]),
+        ("Usina Terminador de c49a99d ainda perde o baú do fundo com o pulo medido de Mercúrio", usina_de("c49a99d"), [(47, 18, 31)]),
         ("Usina Terminador com o telhado antigo reprova no baú do fundo, como no servidor", usina("antigo"), [(47, 18, 31)]),
         ("Usina Terminador com o telhado atual mantém os dois baús", usina("atual"), []),
     ]
     casos += alturas()
+    flor = corredor()
+    flor[10, 6, 1] = ("minecraft:azure_bluet", {})
+    postos, _, _ = P.alcance(flor, SIZE, MODO, None)
+    casos.extend([
+        ("azure bluet deixa o jogador andar na altura do piso", (10, 6, 1) in postos, True),
+        ("azure bluet não serve de apoio para os pés", (10, 7, 1) in postos, False),
+    ])
     ruins = [n for n, obtido, certo in casos if obtido != certo]
     for n, obtido, certo in casos:
         print("OK   " if obtido == certo else "FALHA", n)

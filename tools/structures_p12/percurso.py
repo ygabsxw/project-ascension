@@ -17,6 +17,7 @@ Peças de encaixe entram montadas (sementes 1 a 3; vale o baú alcançado na mon
 """
 from __future__ import annotations
 
+import argparse
 from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -38,12 +39,19 @@ SOLIDO = ("corrugated", "_slab", "slab_", "_stairs", "stairs_", "railing", "rail
 # Só palavra inteira conta: "fern" não pode casar com infernal_spire_block, nem "_door" com treasure_doorway ou "snow" com snowman.
 PALAVRA = re.compile("(^|[_/])(" + "|".join(sorted((w.strip("_") for w in vistoria.PASSABLE_WORDS), key=len, reverse=True)) + ")s?(?=[_/]|$)")
 INTEIROS = ("air", "cave_air", "water", "light", "structure_void", "torchflower")
+# Flores vanilla sem colisão que não têm nenhum dos nomes de planta acima.
+FLORES_SEM_COLISAO = frozenset({
+    "minecraft:azure_bluet", "minecraft:wither_rose", "minecraft:sunflower", "minecraft:lilac",
+    "minecraft:rose_bush", "minecraft:peony", "minecraft:pitcher_plant", "minecraft:pitcher_crop",
+})
 
 
 @lru_cache(None)
 def passable(nome):
     curto = nome.split(":")[-1]
-    return vistoria.passable(nome) and not any(w in nome for w in SOLIDO) and (curto in INTEIROS or bool(PALAVRA.search(curto)))
+    return nome in FLORES_SEM_COLISAO or curto in INTEIROS or (
+        vistoria.passable(nome) and not any(w in nome for w in SOLIDO) and bool(PALAVRA.search(curto))
+    )
 
 
 @lru_cache(None)
@@ -169,7 +177,7 @@ def pior_caso(cells, size, acima, coluna):
     return out
 
 
-def montar(sid, seed):
+def montar(sid, seed, delta=False):
     spec = json.loads((DATA / f"worldgen/structure/{sid}.json").read_text(encoding="utf-8"))
     r = preview.assemble("ascension:" + sid, seed, spec=spec)
     base = [min(b[i] for b in r["boxes"]) for i in range(3)]
@@ -195,7 +203,7 @@ def montar(sid, seed):
     barba = planeta and not flutua and spec.get("terrain_adaptation", "none").startswith("beard")
     if barba:
         solo = max(r_base(r, base) + 1, solo - 2)
-    if "--delta" in sys.argv:
+    if delta:
         r["blocks"] = pior_caso(r["blocks"], r["size"], solo + 4, COLUNA in lugares)
     return r["blocks"], r["size"], baus, dict(mar=mar, flutua=flutua, solo=solo, barba=barba, pulo=PULOS[9.807] if flutua or mar else pulo(lugares))
 
@@ -413,13 +421,13 @@ def baus_sem_rota(cells, size, baus, modo, livres):
     return fora
 
 
-def uma(sid):
+def uma(sid, delta=False):
     """{(peça, posição): (abre com porta livre?, abre com a lista atual?)} somando as três sementes."""
     out, pool = {}, json.loads((DATA / f"worldgen/structure/{sid}.json").read_text(encoding="utf-8"))["start_pool"]
     unica = sorted({e["element"]["location"] for e in preview.load_pool(pool)["elements"]})
     vistos = set()
     for seed in range(1, 40):
-        cells, size, baus, modo = montar(sid, seed)
+        cells, size, baus, modo = montar(sid, seed, delta=delta)
         inicio = {v[0] for v in baus.values()} & {u.split(":")[1] for u in unica}
         if seed > 3 and inicio <= vistos:
             if {u.split(":")[1] for u in unica} <= vistos:
@@ -428,27 +436,36 @@ def uma(sid):
         vistos |= {p[0] for p in baus.values()}
         if seed > 1 and all(v in out for v in baus.values()) and all(all(out[v]) for v in baus.values()):
             continue
-        for i, livres in enumerate((portas.FERRO, None)):
-            ruins = set(baus_sem_rota(cells, size, baus, modo, livres))
-            for p, v in baus.items():
-                out.setdefault(v, [False, False])
-                out[v][i] |= p not in ruins
+        ruins = set(baus_sem_rota(cells, size, baus, modo, None))
+        # Abrir as outras portas só pode ajudar. Se todos chegam, não há motivo
+        # para rodar uma segunda busca sobre a mesma geometria.
+        presos = set(baus_sem_rota(cells, size, sorted(ruins), modo, portas.FERRO)) if ruins else set()
+        for p, v in baus.items():
+            resultado = out.setdefault(v, [False, False])
+            resultado[0] |= p not in presos
+            resultado[1] |= p not in ruins
     return sid, out
 
 
 def main():
-    filtros = [a for a in sys.argv[1:] if not a.startswith("-")]
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("filtros", nargs="*", help="substrings dos IDs de estrutura")
+    modo = parser.add_mutually_exclusive_group()
+    modo.add_argument("--todas", action="store_true")
+    modo.add_argument("--delta", action="store_true")
+    parser.add_argument("--workers", type=int, choices=range(1, 6), default=1)
+    args = parser.parse_args()
     bases = ["lunar_mining_colony", "venus_atmospheric_lab", "mercury_solar_observatory", "glacio_cryo_outpost", "mars_biosphere", "orbital_derelict"]
     sids = bases + sorted(p.stem for p in (DATA / "worldgen/structure").glob("p19_*.json"))
-    if "--todas" in sys.argv:
+    if args.todas:
         sids = sorted(p.stem for p in (DATA / "worldgen/structure").glob("*.json"))
-    if "--delta" in sys.argv:
+    if args.delta:
         sids = sorted(p.stem for p in (DATA / "worldgen/structure").glob("*.json") if DELTA & biomas(f"#ascension:has_structure/{p.stem}"))
-    if filtros:
-        sids = [s for s in sids if any(f in s for f in filtros)]
+    if args.filtros:
+        sids = [s for s in sids if any(f in s for f in args.filtros)]
     total, ruim = [0, 0, 0], 0
-    with ProcessPoolExecutor(min(5, os.cpu_count() or 1)) as ex:
-        for sid, r in ex.map(uma, sids):
+    with ProcessPoolExecutor(min(args.workers, os.cpu_count() or 1)) as ex:
+        for sid, r in ex.map(uma, sids, [args.delta] * len(sids)):
             por = {}
             for (peca, pos), (solto, real) in sorted(r.items()):
                 d = por.setdefault(peca, [0, [], []])

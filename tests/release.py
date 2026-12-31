@@ -47,22 +47,42 @@ def check_profiles():
             assert servers[profile] == pack.files_for(selected, "server")
             assert not any(n.startswith(("kubejs/client_scripts/", "schematics/")) for n in server.namelist())
             for config in ("config/modernfix-mixins.properties", "config/everycomp-client.toml",
-                           "config/fancymenu/options.txt", "config/jei/client/default/jei-client.ini"):
+                           "config/fancymenu/options.txt", "config/jei/client/default/jei-client.ini",
+                           "options.txt", "config/sodium-options.json"):
                 assert "overrides/" + config in client.namelist() and config not in server.namelist()
+            options = dict(line.split(":", 1) for line in client.read("overrides/options.txt").decode().splitlines())
+            assert (options["renderDistance"], options["simulationDistance"], options["maxFps"]) == ("6", "5", "60")
+            sodium = json.loads(client.read("overrides/config/sodium-options.json"))
+            assert sodium["performance"]["chunk_builder_threads"] == 2
             dh = "overrides/config/DistantHorizons.toml"
             assert (dh in client.namelist()) == (profile == "visual")
             assert "config/DistantHorizons.toml" not in server.namelist()
             if profile == "visual":
                 cfg = tomllib.loads(client.read(dh).decode())
                 assert cfg["common"]["worldGenerator"]["generatorPlan"] == "DISABLED"
-                assert cfg["client"]["advanced"]["graphics"]["quality"]["lodChunkRenderDistanceRadius"] == 64
+                assert cfg["common"]["multiThreading"]["numberOfThreads"] == 2
+                graphics = cfg["client"]["advanced"]["graphics"]
+                assert graphics["quality"]["lodChunkRenderDistanceRadius"] == 64
+                assert graphics["quality"]["maxHorizontalResolution"] == "TWO_BLOCKS"
+                assert graphics["enableSsao"] is graphics["enableAntiAliasing"] is False
+                assert graphics["genericRendering"]["enableGenericRendering"] is False
+                assert b"enableShaders=false" in client.read("overrides/config/iris.properties")
             for side, bundle, prefix in (("server", server, ""), ("client", client, "overrides/")):
                 for source, rel in pack.overrides(profile, side):
                     assert bundle.read(prefix + rel.as_posix()) == source.read_bytes()
                 assert (prefix + "config/ssrd-common.toml" in bundle.namelist()) == (profile != "fallback")
                 cfg = tomllib.loads(bundle.read(prefix + "config/everycomp-hazardous.toml").decode())
                 assert {"another_furniture", "chipped", "handcrafted", "rechiseled"} <= set(cfg["module"]["blacklist"])
+                creative = tomllib.loads(bundle.read(prefix + "config/everycomp-common.toml").decode())["general"]
+                assert creative["creative_tab"] is creative["tab_item_search"] is creative["no_mod_creative_tab"] is True
                 assert json.loads(bundle.read(prefix + "kubejs/config/web_server.json"))["enabled"] is False
+                orb = json.loads(bundle.read(prefix + "kubejs/data/cataclysm_spellbooks/irons_spellbooks/"
+                                                    "upgrade_orb_type/technomancy_power.json"))
+                assert orb == {
+                    "amount": 0.05, "attribute": "cataclysm_spellbooks:technomancy_spell_power",
+                    "containerItem": {"count": 1, "id": "cataclysm_spellbooks:technomancy_upgrade_orb"},
+                    "operation": "add_multiplied_base",
+                }
             props = dict(line.split("=", 1) for line in server.read("server.properties").decode().splitlines())
             assert props["online-mode"] == props["white-list"] == props["enforce-whitelist"] == "true"
             assert props["server-ip"] == "127.0.0.1" and props["pvp"] == "false"

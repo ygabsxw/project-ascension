@@ -3,8 +3,19 @@ _version = 6
 [common.worldGenerator]
 generatorPlan = "DISABLED"
 
+[common.multiThreading]
+numberOfThreads = 2
+
+[client.advanced.graphics]
+enableSsao = false
+enableAntiAliasing = false
+
 [client.advanced.graphics.quality]
 lodChunkRenderDistanceRadius = 64
+maxHorizontalResolution = "TWO_BLOCKS"
+
+[client.advanced.graphics.genericRendering]
+enableGenericRendering = false
 
 [client.advanced.autoUpdater]
 enableAutoUpdater = false

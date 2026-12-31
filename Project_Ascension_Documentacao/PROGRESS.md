@@ -1,5 +1,53 @@
 # Estado do desenvolvimento
 
+## 30/12/2026 — Core real no Mac e correção do JEI
+
+O perfil instalado com nome Core tinha os três opcionais do Visual. O teste isolado manteve os 369 JARs do Core (mais a sonda), o Java 21 ARM64, o heap de 8.704 MiB, as distâncias 6/5 e o mundo descartável do Farol e Doca. Desativou Distant Horizons, Iris e Iris Flywheel Compat, manteve as variantes do Every Compat e os itens na própria aba, sem copiá-los às abas dos mods de origem.
+
+O Cataclysm Spellbooks 1.1.11 referencia o orbe de tecnomancia, mas o JAR não inclui sua definição para a bigorna arcana. O datapack comum registra `technomancy_power` com o atributo e o item confirmados no JAR. Usa a mesma operação e intensidade do orbe equivalente. O JEI indexou os mesmos 104.788 ingredientes; as 859 ocorrências do erro de registro não reapareceram. Nenhum mod ou receita do pacote foi removido por essa correção.
+
+| Medição no Mac M5 16 GB | Referência instalada (Visual) | Core com correções |
+|---|---:|---:|
+| Até à entrada no mundo | ~280 s | 216 s |
+| Carregamento do JEI | 121,4 s | 81,1 s |
+| Memória física do processo após o JEI | 13,6 GiB | 13,3 GiB |
+| Farol, média de FPS | 16,7 | 33,6 |
+| Farol, p95 do quadro | 62,0 ms | 38,3 ms |
+| Farol, p95 do tick local | 200,8 ms | 77,4 ms |
+
+Uma rodada por configuração, janela focada, resolução 2120×1360 e posição igual no Farol. Core completou as duas cenas, salvou e saiu com código 0. A exploração não é comparável (trajetos diferentes) e ainda produziu picos ao gerar terreno. A partida local segue pesada: 22 coletas completas, pior pausa de 4,52 s, mesmo com menos JARs visuais. Não baixar o heap para poupar RAM sem testar. O servidor dedicado, preferencialmente noutra máquina, evita concentrar jogo e simulação no mesmo Mac; a economia ainda não foi medida.
+
+No CurseForge local, as três extensões visuais foram desativadas de forma reversível, sem apagar os JARs. Aplicadas só a opção de abas e a correção do orbe; preservados os pools de variantes do Every Compat, demais preferências e saves pessoais. A lista de mods já aberta no launcher não foi regravada. O Visual continua opção nos pacotes novos. Backup com instruções em `dist/perf-mac/backup-core-dot-20261230-235527/`; logs em `dist/perf-mac/benchmark/core-dot/`.
+
+`tests/release.py` passou para os três perfis principais e o laboratório, incluindo os checksums e a presença da correção nos pacotes cliente/servidor. Novos arquivos em `dist/perf-mac/export-dot/`, sem substituir a exportação anterior. Teste do cliente validou o servidor integrado, não conectou dois jogadores reais nem foi executado pela interface do CurseForge no perfil pessoal.
+
+## 30/12/2026 — Medição do cliente em jogo no Mac
+
+**As duas cenas foram executadas nas cópias isoladas.** A execução de referência registrou falha nativa depois das cenas, no encerramento. A candidata salvou o mundo e encerrou as tarefas do jogo no log, mas a sessão anterior não registrou o código de saída. A cópia de medição em `dist/perf-mac/benchmark/atual/` pulou a tela descartável de acessibilidade. Ela usa os 372 JARs e as configurações do perfil instalado, incluindo seus módulos do Every Compat. O mundo de referência é uma cópia do Farol e Doca, na semente 19001918. Nenhum save pessoal foi aberto.
+
+A medição aguarda o término do JEI antes de registrar tempos de quadro parados no farol e durante exploração. O gravador da JVM registra pausas de coleta de lixo. A amostragem do macOS registra memória residente e, em pontos de controle, o tamanho físico do processo, que também considera memória comprimida.
+
+A referência entrou no mundo em 280 s. O JEI adicionou 104.788 ingredientes e terminou aos 404 s. O macOS registrou 13,6 GiB de memória física do processo após o JEI. A primeira amostra no farol foi de 16,7 FPS, com p95 de 62,0 ms por quadro e p95 de 200,8 ms por tick. Uma captura da thread gráfica durante a espera após o JEI mostrou o Every Compat inserindo variantes nas abas criativas dos mods de origem, apesar de já existir uma aba dedicada. A candidata mantém os itens da aba dedicada e desativa as inserções nas abas de origem. Ela também simplifica os efeitos e a resolução dos LODs do Distant Horizons, mantendo raio 64, o mesmo heap e a mesma dimensão de janela.
+
+A candidata reduziu a espera do JEI de 121,4 s para 86,9 s e o tamanho físico, medido logo após o JEI, de 13,6 para 13,3 GiB. A aba do Every Compat continuou mostrando 41.529 de seus 41.530 itens registrados. Em ambas as rodadas houve 24 coletas completas de heap, com a maior pausa perto de 4 s. Não usar a diferença de FPS como ganho confirmado: o foco da janela mudou no farol, e a exploração terminou em posições diferentes. O heap de 8.704 MiB ainda ficou perto de esgotar; reduzir o limite agora pode piorar as pausas.
+
+## 30/12/2026 — Acesso aos baús e desempenho no Mac
+
+**Correções locais e instalação de desempenho concluídas.** O conferidor trata `minecraft:azure_bluet` e outras flores vanilla sem colisão como passagem e usa um único trabalhador por padrão. Cercas e muros conservam a colisão de 1,5 bloco. A trilha para o baú (38,9,18) de Vênus B recebeu quatro blocos de tijolos do Nether. A clínica Santa Luzia (`city_mx_clinic_b`) recuperou um degrau interno. O posto do aviário (`genesis_aviary_dome_b`) recebeu o piso entre o patamar e a porta dupla, e a cama foi recuada. As correções dos moldes valem em geração nova. Tabelas de loot, posições dos baús e conjuntos de estruturas foram preservados.
+
+O perfil instalado com nome Core contém os três JARs exclusivos do Visual. Estava com Distant Horizons em 256 chunks de LOD e geração distante ativa, shaders habilitados nas preferências do Iris, renderização e simulação em 12 e limite de 260 FPS. O limite de heap era 9.216 MiB. O pack exportado passa a iniciar em 6 chunks de renderização, 5 de simulação, 60 FPS com VSync e dois trabalhadores de malha do Sodium. O Visual continua com LOD 64 e geração distante desligada, agora com shaders desativados de partida. Os mods e registros de conteúdo são os mesmos.
+
+O perfil pessoal recebeu os mesmos limites de vídeo, 8.704 MiB de heap máximo, indexação de texto de dicas do JEI desligada e servidor web do KubeJS desativado. Distant Horizons e Iris ficaram instalados. A geração distante e os shaders ficaram desligados. Também foi desativada a renderização dos objetos genéricos do DH, pois o log do Mac registrava uma exceção de OpenGL ao tentar desenhá-los. A pasta `dist/perf-mac/backup-curseforge-20261230-230435/` guarda as sete preferências anteriores. Nenhum mundo pessoal ou registro do Every Compat foi alterado.
+
+**Validações**
+
+- `tests/phase19/percurso_delta.py` passou em 34 de 34 casos. `percurso.py --delta` encontrou caminho para 12 de 12 baús sob o pior caso de lava e colunas. A rodada completa com a regra de cerca avaliou 762 baús em 123 estruturas. Ela apontou três reprovações novas na Terra, na clínica e no aviário. A revalidação dos dois moldes corrigidos e do farol passou para os 74 baús das três estruturas. A auditoria ainda aponta seis casos anteriores às mudanças, três na usina nuclear e três atrás de portas que exigem redstone em Gênese e no metrô.
+- O dedicado com 338 JARs recriou, na semente 19001918, o laboratório B de Vênus em (-448,176), a Usina Terminador de Mercúrio e o Farol e Doca B. Os sete baús tinham a tabela correta e foram convertidos em Lootr. O auditor achou caminhos no terreno salvo até os sete. O Spark registrou 19,99 TPS e p95 de 12,9 ms nos últimos dez segundos após a geração. Na reabertura, um jogador simulado usou o clique normal e recebeu loot nos três baús visados. A primeira tentativa enviou o comando duas vezes e interferiu no jogador simulado. A repetição com um único comando confirmou mira livre e loot nos três.
+- `tests/release.py` passou para os três perfis principais e o laboratório. Os pacotes novos estão em `dist/perf-mac/export/`, com SHA-256. O ZIP anterior foi preservado. O perfil pessoal recebeu as preferências de desempenho, e os três moldes corrigidos estão nos pacotes novos.
+- O cliente gráfico Visual isolado inicializou com Java 21 ARM64 e 8.704 MiB de heap, mas ficou na tela de carregamento sem abrir a cópia do mundo. A medição de FPS e RAM em jogo fica pendente de partida real. Não extrapolar a medição de memória da abertura para gameplay. Cliente e servidor de teste foram encerrados.
+
+Para a limpeza do SSD, guardar `dist/perf-mac/backup-curseforge-20261230-230435/`, `dist/perf-mac/export/`, os logs de validação na raiz de `dist/perf-mac/` e o mundo de evidência `dist/perf-mac/server/world-access/`. Preservar os saves pessoais no CurseForge. Os JARs fixados e caches de teste são reproduzíveis.
+
 ## 30/12/2026 — Entradas das orbitais e proteção contra lava na `main`
 
 **Estado:** na `main` por pedido do Cauê (30/12, 22:47), antes do fim da validação. Os moldes são os do commit `286f921`, testado no servidor. **O cliente não foi aberto com esta versão.** O conferidor de caminhos (`percurso.py`) entrou com uma regra nova que ainda não rodou por inteiro.

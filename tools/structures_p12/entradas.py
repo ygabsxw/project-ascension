@@ -18,8 +18,21 @@ ENTRADAS = {
 }
 # molde: (posição, bloco esperado, bloco novo)
 TROCAS = {
-    "coastal_lighthouse_drydock_b": ((9, 12, 23), "minecraft:chain", None),
-    "city_dt_gallery": ((10, 5, 5), "refurbished_furniture:recycle_bin", AIR),
+    "coastal_lighthouse_drydock_b": [((9, 12, 23), "minecraft:chain", None)],
+    "city_dt_gallery": [((10, 5, 5), "refurbished_furniture:recycle_bin", AIR)],
+    # O vão na escada deixava a enfermaria ao alcance apenas pela fachada.
+    "city_mx_clinic_b": [
+        ((6, 3, 4), AIR, ("minecraft:smooth_quartz_stairs", dict(facing="east", half="bottom", shape="straight", waterlogged="false"))),
+    ],
+    # Completa o patamar e recua a cama para liberar a porta dupla do posto dos tratadores.
+    "genesis_aviary_dome_b": [
+        ((4, 10, 22), AIR, "jurassicreborn:araucaria_planks"),
+        ((5, 10, 22), AIR, "jurassicreborn:araucaria_planks"),
+        ((4, 11, 19), "minecraft:white_bed", AIR),
+        ((4, 11, 20), "minecraft:white_bed", AIR),
+        ((4, 11, 17), AIR, ("minecraft:white_bed", dict(facing="south", occupied="false", part="foot"))),
+        ((4, 11, 18), AIR, ("minecraft:white_bed", dict(facing="south", occupied="false", part="head"))),
+    ],
 }
 # molde: trechos (de, até) do piso no caminho dos baús, em tijolo do Nether.
 # No bioma infernal de Vênus, minecraft:delta troca piso por lava e ad_astra:infernal_spire_column ergue colunas dentro da base, em lugares
@@ -28,7 +41,8 @@ TRILHAS = {
     "venus_atmospheric_lab_f19a": [((26, 8, 13), (26, 8, 17)), ((26, 8, 19), (26, 8, 21)), ((26, 8, 23), (26, 8, 23)),
                                    ((25, 1, 23), (27, 1, 23)), ((25, 1, 24), (25, 1, 24)), ((27, 1, 24), (27, 1, 24)), ((41, 1, 54), (41, 1, 55))],
     "venus_atmospheric_lab_f19b": [((39, 8, 40), (41, 8, 40)), ((39, 8, 37), (39, 8, 39)), ((31, 8, 37), (38, 8, 37)), ((31, 8, 24), (31, 8, 36)),
-                                   ((31, 8, 20), (31, 8, 22)), ((32, 8, 20), (33, 8, 20)), ((35, 8, 20), (38, 8, 20)), ((38, 8, 19), (38, 8, 19)),
+                                   ((31, 8, 20), (31, 8, 22)), ((32, 8, 20), (33, 8, 20)), ((35, 8, 20), (38, 8, 20)),
+                                   ((35, 8, 19), (38, 8, 19)), ((37, 8, 18), (37, 8, 18)),
                                    ((30, 1, 48), (30, 1, 52)), ((30, 1, 44), (30, 1, 46)), ((30, 1, 38), (30, 1, 42)), ((29, 1, 38), (29, 1, 38)), ((23, 1, 38), (27, 1, 38)),
                                    ((20, 1, 38), (21, 1, 38)), ((20, 1, 39), (20, 1, 41))],
 }
@@ -49,11 +63,12 @@ CELULAS = {
 def acertar(loc, c):
     if loc in ENTRADAS:
         entrada(c, *ENTRADAS[loc])
-    if loc in TROCAS:
-        pos, velho, novo = TROCAS[loc]
-        if c.blocks[pos][0] != velho:
+    for pos, velho, novo in TROCAS.get(loc, ()):
+        if c.blocks[pos][0] != velho or c.blocks[pos][2]:
             raise ValueError(f"{loc}: esperava {velho} em {pos}, há {c.blocks[pos][0]}")
-        if novo:
+        if isinstance(novo, tuple):
+            c.set(*pos, *novo)
+        elif novo:
             c.set(*pos, novo)
         else:
             del c.blocks[pos]
