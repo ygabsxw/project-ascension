@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Segunda rodada de geração: reprovada
+
+**Branch `claude/teste-geracao-2`, servidor descartável.** O filtro de terreno da `663e67d` praticamente apaga a usina: nenhuma em 800 × 800 chunks nas duas seeds (9 e 6 em `c135a3a`), e o `locate` dela chegou a 104 s. Nas duas usinas A achadas mais longe, em inclinado, falta acesso a 1 baú e há 105 e 280 colunas soterradas. O aviário em (3224, 8) saiu inteiro. Só documentação mudou.
+
+- [Resultado completo e números](../docs/teste-geracao-resultado-2.md). Próxima ação: rever a regra de terreno da usina antes de levar a `663e67d` a um servidor; decisão do Cauê.
+
 ## 31/12/2026 — Filtro da usina e interseções com outros mods
 
 **Branch `construcoes-tematicas`, validação offline.** Merge de `24fbbac` com o ajuste do medidor e o [relatório parcial](../docs/teste-geracao-resultado.md). A usina A/B agora verifica o fundo em 81 pontos. O espaçamento provisório de 46 chunks supõe retenção de um terço. A regra de distância ganhou 38 IDs de terceiros, inclusive os três covis e o cemitério do Ice and Fire. Nenhum NBT, missão ou mod alterado nesta revisão.
