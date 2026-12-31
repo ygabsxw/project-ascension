@@ -1,0 +1,44 @@
+// The NeoForge installer already produces Mojang-named, patched 1.21.1 classes.
+// Compile against this exact distribution, without downloading a second game.
+plugins { id 'base' }
+version = '0.20.0-dev'
+def server = file(findProperty('server') ?: '../dist/f20/server')
+def libraries = new File(server, 'libraries')
+def neo = new File(libraries, 'net/neoforged/neoforge/21.1.269')
+def cp = files(new File(neo, 'neoforge-21.1.269-server.jar'),
+    fileTree(libraries) {
+        include '**/*.jar'
+        exclude 'net/minecraft/**', 'net/neoforged/neoforge/**'
+    }, new File(neo, 'neoforge-21.1.269-universal.jar'),
+    fileTree(libraries) { include 'net/minecraft/server/**/*-srg.jar' },
+    fileTree(new File(server, 'mods')) {
+        include 'jei-1.21.1-*.jar', 'curios-*.jar', 'ftb-*.jar', 'adastra-*.jar',
+                'architectury-*.jar', 'silent-*.jar', 'common-storage-lib-*.jar'
+    })
+def generated = layout.buildDirectory.dir('generated')
+def classes = layout.buildDirectory.dir('classes')
+tasks.register('generate', Exec) {
+    inputs.files(fileTree('generate') { include '**/*.py', '**/*.json' })
+    outputs.dir(generated)
+    commandLine 'python3', 'generate/main.py', generated.get().asFile
+}
+tasks.register('compileJava', Exec) {
+    def sources = fileTree('src/main/java') { include '**/*.java' }
+    inputs.files(sources, cp)
+    outputs.dir(classes)
+    doFirst {
+        if (!new File(neo, 'neoforge-21.1.269-server.jar').exists())
+            throw new GradleException("Informe -Pserver=/perfil/servidor com NeoForge 21.1.269")
+        delete classes
+        commandLine([findProperty('javac') ?: 'javac', '--release', '21', '-encoding', 'UTF-8',
+                     '-proc:none', '-classpath', cp.asPath, '-d', classes.get().asFile] + sources.files.sort())
+    }
+}
+tasks.register('jar', Jar) {
+    dependsOn 'generate', 'compileJava'
+    from classes, generated, 'src/main/resources'
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+}
+assemble.dependsOn 'jar'
