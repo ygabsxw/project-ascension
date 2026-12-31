@@ -176,10 +176,12 @@ def load_worldgen_index():
         }
 
     pools = {}
-    for pf in sorted((DATA / "worldgen" / "template_pool").glob("*.json")):
+    pool_dir = DATA / "worldgen" / "template_pool"
+    for pf in sorted(pool_dir.rglob("*.json")):
         pdata = json.loads(pf.read_text(encoding="utf-8"))
         locs = [el["element"]["location"] for el in pdata.get("elements", []) if el.get("element", {}).get("location")]
-        pools[f"ascension:{pf.stem}"] = {"fallback": pdata.get("fallback", "minecraft:empty"), "locations": locs}
+        rel = pf.relative_to(pool_dir).with_suffix("").as_posix()
+        pools[f"ascension:{rel}"] = {"fallback": pdata.get("fallback", "minecraft:empty"), "locations": locs}
 
     legacy_map: dict[str, str] = {}
     if MANIFEST_PATH.is_file():
@@ -200,6 +202,13 @@ def resolve_rule(block_id: str, rules: dict) -> dict | None:
     ns = block_id.split(":", 1)[0]
     if ns in rules.get("namespace_defaults", {}):
         return rules["namespace_defaults"][ns]
+    return None
+
+
+def structure_cap_for(sid: str, rule: dict) -> int | None:
+    caps = rule.get("allowed_structure_caps")
+    if caps and sid in caps:
+        return int(caps[sid])
     return None
 
 
@@ -293,9 +302,10 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
                 continue
             if is_structure_allowed(sid, rule):
                 continue
+            struct_cap = structure_cap_for(sid, rule)
             min_tier = float(rule.get("min_tier", 1.0))
-            max_cnt = rule.get("max_count_per_structure")
-            tier_fail = min_tier > access_tier
+            max_cnt = struct_cap if struct_cap is not None else rule.get("max_count_per_structure")
+            tier_fail = False if struct_cap is not None else (min_tier > access_tier)
             count_fail = (max_cnt is not None) and (total_cnt > int(max_cnt))
             if tier_fail or count_fail:
                 kind = "ETAPA" if tier_fail else "ESTOQUE"

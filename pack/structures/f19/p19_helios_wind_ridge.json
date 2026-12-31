@@ -36,7 +36,8 @@
     "regions_unexplored:clover",
     "factory_blocks:cables",
     "factory_blocks:gears",
-    "factory_blocks:metalbox"
+    "factory_blocks:metalbox",
+    "immersiveengineering:slab_sheetmetal_colored_blue"
   ],
   "recoverable": [
     "computercraft:computer_normal"

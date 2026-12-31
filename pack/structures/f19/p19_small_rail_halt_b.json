@@ -10,7 +10,8 @@
   "biomes": [],
   "equipment": [
     "create:hand_crank",
-    "create:portable_storage_interface"
+    "create:portable_storage_interface",
+    "create:track_signal"
   ],
   "decoration": [
     "regions_unexplored:brown_painted_planks",
@@ -29,7 +30,8 @@
   ],
   "recoverable": [
     "create:hand_crank",
-    "create:portable_storage_interface"
+    "create:portable_storage_interface",
+    "create:track_signal"
   ],
   "recovery": "Trilhos e equipamentos saem com picareta ou Wrench. O resto é madeira e brita comuns.",
   "manual": [

@@ -22,7 +22,9 @@
     "regions_unexplored:mountains",
     "regions_unexplored:pine_slopes"
   ],
-  "equipment": [],
+  "equipment": [
+    "railways:semaphore"
+  ],
   "decoration": [
     "mcwdoors:spruce_classic_door",
     "mcwdoors:metal_door",
@@ -30,7 +32,9 @@
     "handcrafted:spruce_desk",
     "refurbished_furniture:spruce_chair"
   ],
-  "recoverable": [],
+  "recoverable": [
+    "railways:semaphore"
+  ],
   "recovery": "Trilhos à mão; semáforo e bancadas com picareta. A alvenaria é da estrutura.",
   "manual": [],
   "compatibility": "Core · sem alimentação",

@@ -38,6 +38,7 @@ from audit_structure_progression import (
     is_structure_allowed,
     load_worldgen_index,
     resolve_rule,
+    structure_cap_for,
 )
 from nbt_lib import (
     TAG_BYTE,
@@ -121,6 +122,10 @@ EMBEDDED_SUBSTITUTE_SPECS: dict[str, dict[str, list[str]]] = {
     "immersiveengineering:sheetmetal_colored_white": {},
     "immersiveengineering:sheetmetal_colored_yellow": {},
     "immersiveengineering:sheetmetal_steel": {},
+    "immersiveengineering:slab_sheetmetal_colored_blue": {
+        "type": ["top", "bottom", "double"],
+        "waterlogged": ["true", "false"],
+    },
     "jurassicreborn:corrugated_steel": {},
     "minecraft:air": {},
     "minecraft:basalt": {"axis": ["x", "y", "z"]},
@@ -151,6 +156,7 @@ EMBEDDED_SUBSTITUTE_SPECS: dict[str, dict[str, list[str]]] = {
 SAFE_PROP_DEFAULTS: dict[str, str] = {
     "facing": "north",
     "axis": "y",
+    "type": "bottom",
     "orientation": "north",
     "lit": "false",
     "powered": "false",
@@ -342,9 +348,15 @@ def _scan_nbt_worker(args: tuple[str, dict]):
     links: set[str] = set()
     pos_map: dict[str, list[tuple[int, int, int]]] = collections.defaultdict(list)
     fixed_counts: collections.Counter[str] = collections.Counter()
+    non_air = 0
+    rec_blocks: set[str] = set()
     for btag in root.value["blocks"].value:
         bd = btag.value
         bname = pal[bd["state"].value][0]
+        if bname not in ("minecraft:air", "minecraft:structure_void"):
+            non_air += 1
+            if bname.partition(":")[0] in RECOVERABLE_NS or bname == "create:track_signal":
+                rec_blocks.add(bname)
         if bname == "minecraft:jigsaw" and "nbt" in bd:
             nd = bd["nbt"].value
             if "pool" in nd and nd["pool"].value != "minecraft:empty":
@@ -355,7 +367,7 @@ def _scan_nbt_worker(args: tuple[str, dict]):
                     fixed_counts[fs] += 1
         if bname in relevant:
             pos_map[bname].append(tuple(x.value for x in bd["pos"].value))
-    return nf.stem, sorted(links), dict(pos_map), dict(fixed_counts)
+    return nf.stem, sorted(links), dict(pos_map), dict(fixed_counts), non_air, sorted(rec_blocks)
 
 
 def _apply_nbt_worker(args: tuple[str, dict, dict, bool]):
@@ -467,9 +479,13 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
     jigsaw_links: dict[str, list[str]] = {}
     stem_block_positions: dict[str, dict[str, list[tuple[int, int, int]]]] = {}
     stem_fixed_counts: dict[str, dict[str, int]] = {}
+    stem_non_air: dict[str, int] = {}
+    stem_recoverable: dict[str, set[str]] = {}
     with concurrent.futures.ProcessPoolExecutor() as ex:
-        for stem, links, pos_map, f_cnts in ex.map(_scan_nbt_worker, [(str(p), rules) for p in nbt_files]):
+        for stem, links, pos_map, f_cnts, non_air, rec_blks in ex.map(_scan_nbt_worker, [(str(p), rules) for p in nbt_files]):
             jigsaw_links[stem] = links
+            stem_non_air[stem] = non_air
+            stem_recoverable[stem] = set(rec_blks)
             if pos_map:
                 stem_block_positions[stem] = pos_map
             if f_cnts:
@@ -537,13 +553,15 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
                 continue
             if is_structure_allowed(sid, rule):
                 continue
+            struct_cap = structure_cap_for(sid, rule)
             min_tier = float(rule.get("min_tier", 1.0))
-            max_cnt = rule.get("max_count_per_structure")
+            max_cnt = struct_cap if struct_cap is not None else rule.get("max_count_per_structure")
+            tier_fail = False if struct_cap is not None else (min_tier > access_tier)
             sub = rule.get("substitute") if rule.get("action") == "TROCAR" else "minecraft:air"
             if not sub:
                 raise ValueError(f"Regra TROCAR sem substituto para {bname}")
 
-            if min_tier > access_tier:
+            if tier_fail:
                 for stem, pos in occs:
                     plan[stem][pos] = (bname, sub)
             elif max_cnt is not None and (len(occs) + struct_fixed.get(bname, 0)) > int(max_cnt):
@@ -574,36 +592,29 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
 
     # Third pass: synchronize pack/structures/manifest.json and pack/structures/f19/*.json
     manifest_updated = False
-    if MANIFEST_PATH.is_file() and modified_nbts:
+    if MANIFEST_PATH.is_file():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         for ws in manifest.get("worldgen_structures", []):
             sid = ws["id"].split(":", 1)[1]
             if not include_excluded and sid in excluded_cfg:
                 continue
             parts = ws.get("templates") or [ws]
-            touched = any(Path(p["nbt_file"]).stem in modified_nbts for p in parts)
-            if not touched:
-                continue
             recovered: set[str] = set()
             total_non_air = 0
             for part in parts:
                 pstem = Path(part["nbt_file"]).stem
                 if pstem in new_nbt_counts:
                     cnts = new_nbt_counts[pstem]
+                    part_non_air = sum(cnts.values())
+                    part_rec = {b for b in cnts if b.partition(":")[0] in RECOVERABLE_NS or b == "create:track_signal"}
                 else:
-                    r_nbt = read_gzip_nbt_typed(ROOT / part["nbt_file"])
-                    r_pal = extract_palette(r_nbt)
-                    cnts = collections.Counter()
-                    for btag in r_nbt.value["blocks"].value:
-                        bn = r_pal[btag.value["state"].value][0]
-                        if bn not in ("minecraft:air", "minecraft:structure_void"):
-                            cnts[bn] += 1
-                part_non_air = sum(cnts.values())
+                    part_non_air = stem_non_air[pstem]
+                    part_rec = stem_recoverable[pstem]
                 if part.get("blocks_non_air") != part_non_air:
                     part["blocks_non_air"] = part_non_air
                     manifest_updated = True
                 total_non_air += part_non_air
-                recovered.update(b for b in cnts if b.partition(":")[0] in RECOVERABLE_NS or b == "create:track_signal")
+                recovered.update(part_rec)
             if ws.get("blocks_non_air") != total_non_air:
                 ws["blocks_non_air"] = total_non_air
                 manifest_updated = True

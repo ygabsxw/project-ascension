@@ -9,6 +9,7 @@ from audit_structure_progression import (
     is_structure_allowed,
     load_worldgen_index,
     resolve_rule,
+    structure_cap_for,
 )
 from structures_p12.tech_integration import KITS, RECOVERABLE_NS, check_site, columns
 from structures_p12.scenarios import SCENES
@@ -24,6 +25,8 @@ def expected_block_for(sid: str, bid: str) -> str:
         return bid
     rule = resolve_rule(bid, PROG_RULES)
     if not rule or rule.get("action") == "MANTER" or is_structure_allowed(sid, rule):
+        return bid
+    if structure_cap_for(sid, rule) is not None:
         return bid
     dim_key = _WORLDGEN_STRUCTS.get(sid, {}).get("dim_key", "overworld")
     access = PROG_RULES.get("structure_access_overrides", {}).get(
@@ -85,7 +88,7 @@ REQUIRED = {
     **{s: {"jurassicreborn:fossil_cleaner"} for s in ("genesis_digsite_lab", "genesis_island_complex", "genesis_research_paddock")},
     "abandoned_nuclear_plant": {"bigreactors:reinforced_turbinecasing"},
     "hydroelectric_dam": {"factory_blocks:fan_side"},
-    **{s: {"factory_blocks:cables", "create:andesite_casing"} for s in ("rail_depot", "metro_station_ruin", "genesis_monorail_quarantine")},
+    **{s: {"railways:semaphore", "create:track_signal"} for s in ("rail_depot", "metro_station_ruin", "genesis_monorail_quarantine")},
     **{s: {"hybrid_aquatic:bell_buoy"} for s in ("abandoned_port", "cargo_shipwreck", "research_vessel_wreck", "coastal_lighthouse_drydock")},
 }
 

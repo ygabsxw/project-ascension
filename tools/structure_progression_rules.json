@@ -417,8 +417,8 @@
     "extended_industrialization:lv_solar_panel": {
       "min_tier": 4.0,
       "action": "TROCAR",
-      "substitute": "minecraft:daylight_detector",
-      "reason": "Painel solar elétrico LV do MI (Analog Circuit + Basic Machine Hull + Motor = Era IV), gera energia grátis."
+      "substitute": "immersiveengineering:slab_sheetmetal_colored_blue",
+      "reason": "Painel solar elétrico LV do MI (Analog Circuit + Basic Machine Hull + Motor = Era IV), gera energia grátis; laje metálica azul escura mantém visual baixo de painel."
     },
     "oritech:drone_port_block": {
       "min_tier": 6.0,
@@ -477,14 +477,14 @@
     "powah:solar_panel_starter": {
       "min_tier": 3.0,
       "action": "TROCAR",
-      "substitute": "minecraft:daylight_detector",
-      "reason": "Exige powah:dielectric_casing (Era III) e gera FE grátis no Overworld (42 unidades em uma estrutura)."
+      "substitute": "immersiveengineering:slab_sheetmetal_colored_blue",
+      "reason": "Exige powah:dielectric_casing (Era III) e gera FE grátis no Overworld (42 unidades em uma estrutura); laje metálica azul mantém visual de painel."
     },
     "powah:solar_panel_basic": {
       "min_tier": 3.0,
       "action": "TROCAR",
-      "substitute": "minecraft:daylight_detector",
-      "reason": "Exige powah:dielectric_casing + capacitor_basic (Era III–IV) e gera FE grátis."
+      "substitute": "immersiveengineering:slab_sheetmetal_colored_blue",
+      "reason": "Exige powah:dielectric_casing + capacitor_basic (Era III–IV) e gera FE grátis; laje metálica azul mantém visual de painel."
     },
     "powah:energy_cell_basic": {
       "min_tier": 3.0,
@@ -815,9 +815,17 @@
     },
     "create:track_signal": {
       "min_tier": 3.0,
+      "allowed_structure_caps": {
+        "metro_station_ruin": 4,
+        "rail_depot": 4,
+        "genesis_monorail_quarantine": 4,
+        "p19_small_rail_halt": 4,
+        "p19_city_rail_viaduct": 4,
+        "p19_industry_oil_rail_terminal": 4
+      },
       "action": "TROCAR",
       "substitute": "create:andesite_casing",
-      "reason": "Exige create:electron_tube + create:railway_casing (Era III); decisão conservadora: trocar no Overworld."
+      "reason": "Mantido como exceção ferroviária com limite (<=4 por construção); trocar fora das ferroviárias ou acima do limite."
     },
     "create:track_station": {
       "min_tier": 3.0,
@@ -827,9 +835,17 @@
     },
     "railways:semaphore": {
       "min_tier": 3.0,
+      "allowed_structure_caps": {
+        "metro_station_ruin": 4,
+        "rail_depot": 4,
+        "genesis_monorail_quarantine": 4,
+        "p19_small_rail_halt": 4,
+        "p19_city_rail_viaduct": 4,
+        "p19_industry_oil_rail_terminal": 4
+      },
       "action": "TROCAR",
       "substitute": "factory_blocks:cables",
-      "reason": "Exige create:electron_tube (Era III): 9 unidades no Overworld; decisão conservadora: trocar."
+      "reason": "Mantido como exceção ferroviária com limite (<=4 por construção); trocar fora das ferroviárias ou acima do limite."
     },
     "createdeco:blue_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_blue", "reason": "Herda Item Vault do Create (contêiner funcional + peso de tick/memória em massa)." },
     "createdeco:brown_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_brown", "reason": "Herda Item Vault do Create em grande quantidade." },
