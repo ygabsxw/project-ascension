@@ -135,7 +135,8 @@ def raios():
     for vizinhas in as_grandes.values():
         assert S.USINA in vizinhas and all(alcance[k][0] >= S.GRANDE for k in vizinhas)
     rodada3(as_grandes)
-    grandes = {k for k, v in alcance.items() if v[0] >= S.GRANDE}
+    altura = S.read(S.TABELA)["altura"]
+    grandes = {k for k, v in alcance.items() if v[0] >= S.GRANDE and "minecraft:overworld" in altura[k][1]}
     colonias = {t: matriz.pop(t) for t in S.COLONIAS}
     for vizinhas in colonias.values():
         assert set(vizinhas) == grandes | {"field_lab"} and vizinhas["field_lab"] >= (84 + alcance["field_lab"][0]) // 16
