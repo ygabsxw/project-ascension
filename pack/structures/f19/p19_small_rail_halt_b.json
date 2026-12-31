@@ -10,15 +10,13 @@
   "biomes": [],
   "equipment": [
     "create:hand_crank",
-    "create:portable_storage_interface",
-    "create:track_signal"
+    "create:portable_storage_interface"
   ],
   "decoration": [
     "regions_unexplored:brown_painted_planks",
     "regions_unexplored:gray_painted_slab",
     "create:track",
     "regions_unexplored:gray_painted_planks",
-    "create:railway_casing",
     "regions_unexplored:brown_painted_slab",
     "create:andesite_ladder",
     "create:industrial_iron_block",
@@ -31,8 +29,7 @@
   ],
   "recoverable": [
     "create:hand_crank",
-    "create:portable_storage_interface",
-    "create:track_signal"
+    "create:portable_storage_interface"
   ],
   "recovery": "Trilhos e equipamentos saem com picareta ou Wrench. O resto é madeira e brita comuns.",
   "manual": [

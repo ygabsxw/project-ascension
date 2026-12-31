@@ -35,6 +35,16 @@
     "outer_planets": 8.0
   },
   "structure_access_overrides": {},
+  "temporary_excluded_structures": {
+    "abandoned_nuclear_plant": {
+      "templates": ["abandoned_nuclear_plant_a", "abandoned_nuclear_plant_b"],
+      "reason": "Exceção temporária: estrutura em reconstrução em paralelo; o passo automático será aplicado na integração."
+    },
+    "orbital_fuel_refinery": {
+      "templates": ["orbital_fuel_refinery"],
+      "reason": "Exceção temporária: estrutura em ajuste em outra branch; o passo automático será aplicado na integração."
+    }
+  },
   "forbidden_block_entity_keys": [
     "Items",
     "items",
@@ -252,8 +262,7 @@
       "min_tier": 5.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:metalbox",
-      "doubt": true,
-      "reason": "Exige quartz_enriched_iron (Era V); também é pedido na quest opcional recuperacao_tecnologica ('Servidores Abandonados')."
+      "reason": "Exige quartz_enriched_iron (Era V); decisão conservadora: trocar por carcaça decorativa."
     },
     "mekanism:chemical_crystallizer": {
       "min_tier": 8.0,
@@ -274,11 +283,10 @@
       "reason": "Receita exige Ultimate Control Circuit (Era VIII) + Refined Obsidian + Steel Casing."
     },
     "mekanism:isotopic_centrifuge": {
-      "min_tier": 7.6,
+      "min_tier": 8.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:fan_side",
-      "doubt": true,
-      "reason": "Receita exige Ultimate Control Circuit (Era VIII), mas só aparece em Glacio (Tier 4, pós-Nuclear/Calorite)."
+      "reason": "Receita exige Ultimate Control Circuit (Era VIII); decisão conservadora: trocar em Glacio (Era VII T4)."
     },
     "mekanism:crusher": {
       "min_tier": 4.0,
@@ -398,8 +406,7 @@
       "min_tier": 6.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:fan_side",
-      "doubt": true,
-      "reason": "Receita exige Cyanite (subproduto de reator nuclear na Era VI); citado na quest opcional recuperacao_tecnologica ('Turbina sem Dono')."
+      "reason": "Receita exige Cyanite (subproduto de reator nuclear na Era VI); decisão conservadora: trocar no Overworld."
     },
     "modern_industrialization:steel_compressor": {
       "min_tier": 4.0,
@@ -507,8 +514,7 @@
       "min_tier": 2.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:grinder",
-      "doubt": true,
-      "reason": "Máquina cinética usada na entrada da Era III (chapas/fios); aparece no Overworld (Era I)."
+      "reason": "Máquina cinética usada na entrada da Era III (chapas/fios); decisão conservadora: trocar no Overworld (Era I)."
     },
     "immersiveengineering:coil_lv": {
       "min_tier": 3.0,
@@ -550,8 +556,7 @@
       "min_tier": 3.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:engineer",
-      "doubt": true,
-      "reason": "Exige aço + electrum + component_steel (multiblocos pesados Era III–IV); citado na quest opcional recuperacao_tecnologica ('Blocos de Engenharia')."
+      "reason": "Exige aço + electrum + component_steel (multiblocos pesados Era III–IV); decisão conservadora: trocar no Overworld."
     },
     "immersiveengineering:light_engineering": {
       "min_tier": 3.0,
@@ -812,8 +817,7 @@
       "min_tier": 3.0,
       "action": "TROCAR",
       "substitute": "create:andesite_casing",
-      "doubt": true,
-      "reason": "Exige create:electron_tube + create:railway_casing (Era III); citado na quest opcional recuperacao_tecnologica."
+      "reason": "Exige create:electron_tube + create:railway_casing (Era III); decisão conservadora: trocar no Overworld."
     },
     "create:track_station": {
       "min_tier": 3.0,
@@ -825,8 +829,7 @@
       "min_tier": 3.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:cables",
-      "doubt": true,
-      "reason": "Exige create:electron_tube (Era III): 9 unidades no Overworld; citado na quest opcional recuperacao_tecnologica."
+      "reason": "Exige create:electron_tube (Era III): 9 unidades no Overworld; decisão conservadora: trocar."
     },
     "createdeco:blue_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_blue", "reason": "Herda Item Vault do Create (contêiner funcional + peso de tick/memória em massa)." },
     "createdeco:brown_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_brown", "reason": "Herda Item Vault do Create em grande quantidade." },
@@ -848,22 +851,19 @@
       "min_tier": 3.0,
       "action": "TROCAR",
       "substitute": "create:andesite_casing",
-      "doubt": true,
       "reason": "Exige Brass Casing + Gyroscopic Mechanism (Era III veículos) no Overworld (Era I)."
     },
     "create_submarine:sonar": {
       "min_tier": 3.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:gcircuit",
-      "doubt": true,
-      "reason": "Exige Precision Mechanism + chapas de latão (Era III veículos); citado na quest opcional recuperacao_tecnologica."
+      "reason": "Exige Precision Mechanism + chapas de latão (Era III veículos) no Overworld."
     },
     "create_submarine:oxygene_diffuser": {
       "min_tier": 3.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:vent",
-      "doubt": true,
-      "reason": "Exige Electron Tube + Redstone Link (Era III) e é ingrediente direto de ascension:abyssal_catalyst (Era X); citado em recuperacao_tecnologica."
+      "reason": "Exige Electron Tube + Redstone Link (Era III) e é ingrediente direto de ascension:abyssal_catalyst (Era X)."
     },
     "create_submarine:electrolyzer": {
       "min_tier": 3.0,
@@ -880,8 +880,8 @@
     "simulated:throttle_lever": {
       "min_tier": 2.0,
       "action": "TROCAR",
-      "substitute": "minecraft:lever",
-      "reason": "Exige create:brass_casing (Era II) em p19_small_stranded_convoy e p19_small_downed_aircraft (Overworld Era I)."
+      "substitute": "create:andesite_casing",
+      "reason": "Exige create:brass_casing (Era II) em p19_small_stranded_convoy e p19_small_downed_aircraft (Overworld Era I); substituto sólido sem risco de soltar."
     },
     "simulated:docking_connector": {
       "min_tier": 3.0,
@@ -900,12 +900,18 @@
     "simulated:light_blue_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
     "simulated:red_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
     "simulated:yellow_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
+    "jurassicreborn:fossil_cleaner": {
+      "min_tier": 3.0,
+      "allowed_structure_prefixes": ["genesis_", "p19_genesis_"],
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Permitido apenas nas construções Genesis; trocar nos locais fora dela (p19_sea_abyssal_lab, p19_sea_icebreaker, p19_link_science)."
+    },
     "jurassicreborn:dna_processor": {
       "min_tier": 3.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:gcircuit",
-      "doubt": true,
-      "reason": "Pula a etapa inicial do Genesis (Fossil Cleaner + Grinder + Digitizer); citado em recuperacao_tecnologica e projeto_genesis."
+      "reason": "Pula a etapa inicial do Genesis (Fossil Cleaner + Grinder + Digitizer); decisão: trocar em todas."
     },
     "jurassicreborn:egg_processor": {
       "min_tier": 3.0,
@@ -959,8 +965,7 @@
       "min_tier": 3.0,
       "action": "TROCAR",
       "substitute": "factory_blocks:gcircuit",
-      "doubt": true,
-      "reason": "Aparece em p19_polar_seed_vault; docs/phase18 indica dúvida se é decorativo no JR 1.4.2."
+      "reason": "Aparece em p19_polar_seed_vault; decisão conservadora: trocar."
     },
     "jurassicreborn:steel_block": {
       "min_tier": 1.0,
@@ -971,8 +976,9 @@
     },
     "computercraft:turtle_normal": {
       "min_tier": 3.0,
-      "action": "TIRAR",
-      "reason": "Robô programável solto (mineração/construção automática) no Overworld (p19_nexus_automation_foundry)."
+      "action": "TROCAR",
+      "substitute": "refurbished_furniture:computer",
+      "reason": "Robô programável (mineração/construção automática) no Overworld (p19_nexus_automation_foundry); substituído por PC decorativo para manter contagem exata de blocos."
     },
     "computercraft:wireless_modem_advanced": {
       "min_tier": 3.0,
@@ -1020,8 +1026,7 @@
       "min_tier": 8.0,
       "action": "TROCAR",
       "substitute": "ad_astra:steel_factory_block",
-      "doubt": true,
-      "reason": "Aparece em orbital_derelict (Era VII Tier 1); no pack o normalizador do addon foi travado na Era VIII — conferir se este bloco também deve ser restrito à Era VIII."
+      "reason": "Aparece em orbital_derelict (Era VII Tier 1); decisão conservadora: trocar para respeitar a Era VIII."
     },
     "ad_astra:steel_block": {
       "min_tier": 7.0,
@@ -1035,22 +1040,20 @@
       "max_count_per_structure": 8,
       "action": "TROCAR",
       "substitute": "ad_astra:moon_stone",
-      "doubt": true,
-      "reason": "44 minérios de Desh em asteroid_mining_rig (bioma ad_astra:orbit, alcançável em Órbita da Terra sem pousar na Lua)."
+      "reason": "44 minérios de Desh em asteroid_mining_rig (bioma ad_astra:orbit): manter até 8 e trocar o excedente."
     },
     "cosmowarp:moon_crystal_ore": {
       "min_tier": 7.0,
       "max_count_per_structure": 0,
       "action": "TROCAR",
       "substitute": "ad_astra:moon_stone",
-      "doubt": true,
-      "reason": "30 minérios de Moon Crystal (base do Warp Crystal Era VIII) em asteroid_mining_rig na órbita Tier 1."
+      "reason": "30 minérios de Moon Crystal (base do Warp Crystal Era VIII) em asteroid_mining_rig: decisão conservadora: trocar todos."
     },
     "cosmowarp:crystal_driver": {
-      "min_tier": 7.0,
-      "action": "MANTER",
-      "doubt": true,
-      "reason": "Quest espaco_exploracao_interplanetaria diz que o Crystal Driver pode ser feito antes da Era VIII; porém aparece pronto em deep_space_observatory (Órbita Tier 1)."
+      "min_tier": 8.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "reason": "Aparece pronto em deep_space_observatory (Órbita Tier 1); decisão conservadora: trocar."
     },
     "rocketnautics:titanium_block": {
       "min_tier": 7.0,
@@ -1064,8 +1067,7 @@
       "max_count_per_structure": 8,
       "action": "TROCAR",
       "substitute": "ad_astra:moon_stone",
-      "doubt": true,
-      "reason": "43 minérios de titânio em asteroid_mining_rig (bioma ad_astra:orbit, alcançável em Órbita da Terra Tier 1)."
+      "reason": "43 minérios de titânio em asteroid_mining_rig (bioma ad_astra:orbit): manter até 8 e trocar o excedente."
     },
     "ad_astranautics:steel_engine": {
       "min_tier": 6.0,

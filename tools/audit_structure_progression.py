@@ -203,10 +203,21 @@ def resolve_rule(block_id: str, rules: dict) -> dict | None:
     return None
 
 
-def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = False):
+def is_structure_allowed(sid: str, rule: dict) -> bool:
+    allowed = rule.get("allowed_structures")
+    if allowed and sid in allowed:
+        return True
+    prefixes = rule.get("allowed_structure_prefixes")
+    if prefixes and any(sid.startswith(p) for p in prefixes):
+        return True
+    return False
+
+
+def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = False, include_excluded: bool = False):
     rules = json.loads(rules_path.read_text(encoding="utf-8"))
     dim_tiers: dict[str, float] = rules["dimension_access_tier"]
     struct_overrides: dict[str, float] = rules.get("structure_access_overrides", {})
+    excluded_cfg: dict[str, dict] = rules.get("temporary_excluded_structures", {})
     forbidden_be_keys: list[str] = rules.get("forbidden_block_entity_keys", [])
 
     structures, pools, legacy_map = load_worldgen_index()
@@ -249,6 +260,7 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
     block_violations: list[dict] = []
     be_violations: list[dict] = []
     loot_violations: list[dict] = []
+    excluded_seen: list[dict] = []
 
     # Check active structures (aggregating block counts per structure across its templates)
     loot_to_structs: dict[str, set[str]] = collections.defaultdict(set)
@@ -267,9 +279,19 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
                 struct_counts[bname] += cnt
                 block_templates[bname].append(f"{stem}({cnt})")
 
+        if not include_excluded and sid in excluded_cfg:
+            excluded_seen.append({
+                "structure": sid,
+                "templates": stems,
+                "reason": excluded_cfg[sid].get("reason", "Exceção temporária"),
+            })
+            continue
+
         for bname, total_cnt in sorted(struct_counts.items()):
             rule = resolve_rule(bname, rules)
             if not rule or rule.get("action") == "MANTER":
+                continue
+            if is_structure_allowed(sid, rule):
                 continue
             min_tier = float(rule.get("min_tier", 1.0))
             max_cnt = rule.get("max_count_per_structure")
@@ -376,12 +398,14 @@ def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = Fal
             "legacy_only_nbts": len(legacy_only),
             "orphan_nbts": orphan_nbts,
             "worldgen_structures": len(structures),
+            "excluded_structures": len(excluded_seen),
             "block_violations": len(block_violations),
             "unique_violating_blocks": len({v["block"] for v in block_violations}),
             "violating_structures": len({v["structure"] for v in block_violations}),
             "be_violations": len(be_violations),
             "loot_violations": len(loot_violations),
         },
+        "excluded_structures": excluded_seen,
         "block_violations": block_violations,
         "be_violations": be_violations,
         "loot_violations": loot_violations,
@@ -392,11 +416,17 @@ def main():
     ap = argparse.ArgumentParser(description="Verifica blocos acima da etapa permitida nas construções.")
     ap.add_argument("--rules", type=Path, default=DEFAULT_RULES, help="Caminho do arquivo JSON de regras.")
     ap.add_argument("--include-legacy", action="store_true", help="Inclui os 13 NBT legados fora de pool ativo.")
+    ap.add_argument("--include-excluded", action="store_true", help="Inclui estruturas marcadas em temporary_excluded_structures.")
     ap.add_argument("--check-loot", action="store_true", help="Verifica também tabelas de loot referenciadas.")
     ap.add_argument("--json", type=Path, default=None, help="Grava relatório completo em JSON.")
     args = ap.parse_args()
 
-    report = audit(args.rules, include_legacy=args.include_legacy, check_loot=args.check_loot)
+    report = audit(
+        args.rules,
+        include_legacy=args.include_legacy,
+        check_loot=args.check_loot,
+        include_excluded=args.include_excluded,
+    )
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -404,8 +434,8 @@ def main():
     s = report["summary"]
 
     print(
-        f"Estruturas: {s['worldgen_structures']} | NBTs lidos: {s['total_nbt_files']} "
-        f"(ativos={s['active_nbts']}, legados={s['legacy_only_nbts']}, órfãos={len(s['orphan_nbts'])})"
+        f"Estruturas: {s['worldgen_structures']} (exceções temporárias={s['excluded_structures']}) | "
+        f"NBTs lidos: {s['total_nbt_files']} (ativos={s['active_nbts']}, legados={s['legacy_only_nbts']}, órfãos={len(s['orphan_nbts'])})"
     )
     print(
         f"Violações de blocos: {s['block_violations']} ocorrências "
@@ -413,6 +443,11 @@ def main():
         f"BlockEntities com carga: {s['be_violations']}"
         + (f" | Violações de loot: {s['loot_violations']}" if args.check_loot else "")
     )
+
+    if report["excluded_structures"]:
+        print("\n[EXCEÇÕES TEMPORÁRIAS — IGNORADAS ATÉ INTEGRAÇÃO]")
+        for ex in report["excluded_structures"]:
+            print(f"  - {ex['structure']} ({', '.join(ex['templates'])}): {ex['reason']}")
 
     if report["be_violations"]:
         print("\n[BLOCK ENTITIES COM DADOS PROIBIDOS]")

@@ -89,12 +89,7 @@
         "ascension:chests/bunker_cooling"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/industrial_bunker.nbt",
-      "recoverable_equipment": [
-        "immersiveengineering:heavy_engineering",
-        "immersiveengineering:light_engineering",
-        "mekanism:crusher",
-        "mekanism:enrichment_chamber"
-      ],
+      "recoverable_equipment": [],
       "license": "CC0-1.0"
     },
     {
@@ -129,8 +124,7 @@
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/aeronautics_hangar.nbt",
       "recoverable_equipment": [
-        "aeronautics:andesite_propeller",
-        "aeronautics:gyroscopic_propeller_bearing"
+        "aeronautics:andesite_propeller"
       ],
       "license": "CC0-1.0"
     },
@@ -168,10 +162,7 @@
         "ascension:chests/rail_driver"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/rail_depot.nbt",
-      "recoverable_equipment": [
-        "create:track_signal",
-        "railways:semaphore"
-      ],
+      "recoverable_equipment": [],
       "license": "CC0-1.0"
     },
     {
@@ -204,9 +195,7 @@
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abyssal_research_station.nbt",
       "recoverable_equipment": [
-        "create_submarine:ballast_tank",
-        "create_submarine:oxygene_diffuser",
-        "create_submarine:sonar"
+        "create_submarine:ballast_tank"
       ],
       "license": "CC0-1.0"
     },
@@ -280,10 +269,7 @@
         "ascension:chests/rig_tools"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/ocean_platform.nbt",
-      "recoverable_equipment": [
-        "createdieselgenerators:pumpjack_bearing",
-        "tfmg:pumpjack_base"
-      ],
+      "recoverable_equipment": [],
       "license": "CC0-1.0"
     },
     {
@@ -319,7 +305,6 @@
       "nbt_file": "pack/kubejs/data/ascension/structure/genesis_digsite_lab.nbt",
       "recoverable_equipment": [
         "jurassicreborn:amber_ore",
-        "jurassicreborn:dna_processor",
         "jurassicreborn:fossil_cleaner"
       ],
       "license": "CC0-1.0"
@@ -451,7 +436,8 @@
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
         "ad_astra:polished_mars_stone",
-        "ad_astra:steel_block"
+        "ad_astra:steel_block",
+        "ad_astra:steel_plating"
       ],
       "license": "CC0-1.0"
     },
@@ -1283,6 +1269,8 @@
         "farmersdelight:oak_cabinet",
         "farmersdelight:stove",
         "immersiveengineering:clinker_brick",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_red",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:warning_sign_attention",
         "immersiveengineering:warning_sign_electric",
@@ -1378,7 +1366,9 @@
         "farmersdelight:cutting_board",
         "farmersdelight:oak_cabinet",
         "farmersdelight:stove",
-        "immersiveengineering:clinker_brick"
+        "immersiveengineering:clinker_brick",
+        "immersiveengineering:sheetmetal_colored_green",
+        "immersiveengineering:sheetmetal_colored_red"
       ],
       "license": "CC0-1.0"
     },
@@ -1442,6 +1432,9 @@
       "recoverable_equipment": [
         "computercraft:computer_normal",
         "computercraft:monitor_normal",
+        "immersiveengineering:sheetmetal_colored_green",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:strip_curtain",
         "immersiveengineering:warning_sign_attention",
@@ -1507,6 +1500,8 @@
         }
       ],
       "recoverable_equipment": [
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_iron",
         "lightmanscurrency:cash_register",
         "lightmanscurrency:display_case"
@@ -1571,10 +1566,8 @@
         }
       ],
       "recoverable_equipment": [
-        "create:track_signal",
         "immersiveengineering:steel_fence_gate",
-        "immersiveengineering:warning_sign_attention",
-        "railways:semaphore"
+        "immersiveengineering:warning_sign_attention"
       ],
       "license": "CC0-1.0"
     },
@@ -1731,8 +1724,7 @@
         "immersiveengineering:clinker_brick",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
-        "immersiveengineering:heavy_engineering",
-        "immersiveengineering:light_engineering",
+        "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_colored_yellow",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
@@ -1910,7 +1902,6 @@
         }
       ],
       "recoverable_equipment": [
-        "createdieselgenerators:diesel_engine",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
         "immersiveengineering:concrete_pillar",
@@ -1918,6 +1909,7 @@
         "immersiveengineering:concrete_tile",
         "immersiveengineering:sheetmetal_colored_gray",
         "immersiveengineering:sheetmetal_colored_light_gray",
+        "immersiveengineering:sheetmetal_colored_red",
         "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_colored_yellow",
         "immersiveengineering:sheetmetal_iron",
@@ -1929,13 +1921,9 @@
         "immersiveengineering:steel_fence",
         "immersiveengineering:steel_scaffolding_standard",
         "immersiveengineering:wooden_barrel",
-        "pneumaticcraft:refinery",
-        "pneumaticcraft:small_tank",
         "tfmg:asphalt",
         "tfmg:concrete_smokestack",
-        "tfmg:metal_smokestack",
-        "tfmg:steel_distillation_controller",
-        "tfmg:surface_scanner"
+        "tfmg:metal_smokestack"
       ],
       "license": "CC0-1.0"
     },
@@ -2003,11 +1991,13 @@
         "immersiveengineering:concrete_brick_cracked",
         "immersiveengineering:concrete_pillar",
         "immersiveengineering:concrete_reinforced",
-        "immersiveengineering:heavy_engineering",
         "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_colored_gray",
+        "immersiveengineering:sheetmetal_colored_green",
         "immersiveengineering:sheetmetal_colored_light_gray",
         "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
         "immersiveengineering:slab_concrete",
@@ -2016,9 +2006,7 @@
         "immersiveengineering:steel_fence",
         "immersiveengineering:steel_fence_gate",
         "immersiveengineering:steel_scaffolding_standard",
-        "modern_industrialization:steel_compressor",
-        "tfmg:asphalt",
-        "tfmg:heavy_machinery_casing"
+        "tfmg:asphalt"
       ],
       "license": "CC0-1.0"
     },
@@ -2108,8 +2096,6 @@
         "immersiveengineering:steel_fence",
         "immersiveengineering:steel_fence_gate",
         "immersiveengineering:wooden_barrel",
-        "mekanism:crusher",
-        "mekanism:enrichment_chamber",
         "tfmg:asphalt"
       ],
       "license": "CC0-1.0"
@@ -2172,7 +2158,6 @@
         }
       ],
       "recoverable_equipment": [
-        "bigreactors:reinforced_turbinecasing",
         "immersiveengineering:clinker_brick",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
@@ -2268,17 +2253,16 @@
         }
       ],
       "recoverable_equipment": [
-        "ae2:drive",
         "computercraft:computer_normal",
         "computercraft:monitor_normal",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_colored_yellow",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
         "immersiveengineering:slab_concrete",
-        "immersiveengineering:steel_scaffolding_standard",
-        "refinedstorage:machine_casing"
+        "immersiveengineering:steel_scaffolding_standard"
       ],
       "license": "CC0-1.0"
     },
@@ -2556,6 +2540,15 @@
         "hybrid_aquatic:oak_crate",
         "hybrid_aquatic:spruce_crate",
         "immersiveengineering:metal_barrel",
+        "immersiveengineering:sheetmetal_colored_blue",
+        "immersiveengineering:sheetmetal_colored_brown",
+        "immersiveengineering:sheetmetal_colored_cyan",
+        "immersiveengineering:sheetmetal_colored_gray",
+        "immersiveengineering:sheetmetal_colored_green",
+        "immersiveengineering:sheetmetal_colored_light_blue",
+        "immersiveengineering:sheetmetal_colored_orange",
+        "immersiveengineering:sheetmetal_colored_red",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_colored_yellow",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel"
@@ -2626,6 +2619,7 @@
         "hybrid_aquatic:dead_thorn_coral_wall_fan",
         "hybrid_aquatic:oak_crate",
         "immersiveengineering:metal_barrel",
+        "immersiveengineering:sheetmetal_colored_white",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
         "immersiveengineering:steel_scaffolding_standard"
@@ -2685,7 +2679,6 @@
       ],
       "recoverable_equipment": [
         "create_submarine:ballast_tank",
-        "create_submarine:sonar",
         "create_submarine:submarine_propeller",
         "hybrid_aquatic:dead_lophelia_coral",
         "hybrid_aquatic:dead_lophelia_coral_fan",
@@ -2982,6 +2975,7 @@
       "recoverable_equipment": [
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_green",
         "immersiveengineering:sheetmetal_colored_orange",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel",
@@ -3004,7 +2998,6 @@
         "jurassicreborn:dicksonia",
         "jurassicreborn:dicroidium_zuberi",
         "jurassicreborn:dictyophyllum",
-        "jurassicreborn:dna_processor",
         "jurassicreborn:encephalartos",
         "jurassicreborn:food_crate_herbivore",
         "jurassicreborn:fossil_cleaner",
@@ -3034,7 +3027,6 @@
         "jurassicreborn:small_cycad",
         "jurassicreborn:small_royal_fern",
         "jurassicreborn:steel_bars",
-        "jurassicreborn:steel_block",
         "jurassicreborn:stripped_araucaria_log",
         "jurassicreborn:tempskya",
         "jurassicreborn:trash_can",
@@ -3107,6 +3099,7 @@
         }
       ],
       "recoverable_equipment": [
+        "immersiveengineering:sheetmetal_colored_orange",
         "jurassicreborn:araucaria_leaves",
         "jurassicreborn:araucaria_log",
         "jurassicreborn:araucaria_planks",
@@ -3124,7 +3117,6 @@
         "jurassicreborn:dicksonia",
         "jurassicreborn:dicroidium_zuberi",
         "jurassicreborn:dictyophyllum",
-        "jurassicreborn:dna_processor",
         "jurassicreborn:encephalartos",
         "jurassicreborn:fossil_cleaner",
         "jurassicreborn:ginkgo_leaves",
@@ -3257,7 +3249,6 @@
         "jurassicreborn:small_cycad",
         "jurassicreborn:small_royal_fern",
         "jurassicreborn:steel_bars",
-        "jurassicreborn:steel_block",
         "jurassicreborn:stripped_araucaria_log",
         "jurassicreborn:tempskya",
         "jurassicreborn:umaltolepis",
@@ -3322,7 +3313,6 @@
       ],
       "recoverable_equipment": [
         "create_submarine:ballast_tank",
-        "create_submarine:pump_controller",
         "immersiveengineering:sheetmetal_iron",
         "jurassicreborn:araucaria_leaves",
         "jurassicreborn:araucaria_log",
@@ -3404,7 +3394,6 @@
         }
       ],
       "recoverable_equipment": [
-        "create:track_signal",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:wooden_barrel",
         "jurassicreborn:araucaria_leaves",
@@ -3426,9 +3415,7 @@
         "jurassicreborn:reinforced_stone_slab",
         "jurassicreborn:reinforced_stone_tiles",
         "jurassicreborn:steel_bars",
-        "jurassicreborn:steel_block",
-        "jurassicreborn:stripped_araucaria_log",
-        "railways:semaphore"
+        "jurassicreborn:stripped_araucaria_log"
       ],
       "license": "CC0-1.0"
     },
@@ -3492,6 +3479,7 @@
         "jurassicreborn:araucaria_planks",
         "jurassicreborn:araucaria_stairs",
         "jurassicreborn:clear_glass_pane",
+        "jurassicreborn:corrugated_steel",
         "jurassicreborn:corrugated_steel_slab",
         "jurassicreborn:gypsum_pathway",
         "jurassicreborn:gypsum_tiles",
@@ -3502,7 +3490,6 @@
         "jurassicreborn:reinforced_stone_slab",
         "jurassicreborn:reinforced_stone_tiles",
         "jurassicreborn:steel_bars",
-        "jurassicreborn:steel_block",
         "jurassicreborn:stripped_araucaria_log"
       ],
       "license": "CC0-1.0"
@@ -3564,6 +3551,7 @@
         "computercraft:monitor_normal",
         "immersiveengineering:concrete",
         "immersiveengineering:concrete_brick_cracked",
+        "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:sheetmetal_steel"
       ],
@@ -3634,7 +3622,6 @@
         "pack/kubejs/data/ascension/structure/lunar_mining_colony_c.nbt"
       ],
       "recoverable_equipment": [
-        "ad_astra:energizer",
         "ad_astra:etrionic_blast_furnace",
         "ad_astra:iron_plating",
         "ad_astra:moon_cobblestone",
@@ -3648,6 +3635,7 @@
         "ad_astra:oxygen_loader",
         "ad_astra:polished_moon_stone",
         "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_factory_block",
         "ad_astra:steel_plating_slab",
         "ad_astra:steel_plating_stairs",
         "advancedperipherals:environment_detector",
@@ -3781,11 +3769,8 @@
         "mekanism:basic_chemical_tank",
         "mekanism:basic_energy_cube",
         "mekanism:basic_fluid_tank",
-        "mekanism:chemical_crystallizer",
-        "mekanism:chemical_dissolution_chamber",
         "mekanism:chemical_infuser",
         "mekanism:chemical_oxidizer",
-        "mekanism:chemical_washer",
         "mekanism:electric_pump",
         "mekanism:electrolytic_separator",
         "mekanism:rotary_condensentrator",
@@ -3971,10 +3956,8 @@
         "immersiveengineering:steel_scaffolding_standard",
         "mekanism:basic_energy_cube",
         "mekanism:basic_fluid_tank",
-        "mekanism:chemical_crystallizer",
         "mekanism:chemical_infuser",
         "mekanism:electric_pump",
-        "mekanism:isotopic_centrifuge",
         "mekanism:resistive_heater",
         "pneumaticcraft:thermopneumatic_processing_plant",
         "simplylight:illuminant_light_blue_block_on"
@@ -4111,16 +4094,13 @@
       ],
       "recoverable_equipment": [
         "ad_astra:compressor",
-        "ad_astra:cryo_freezer",
-        "ad_astra:energizer",
-        "ad_astra:gravity_normalizer",
         "ad_astra:iron_panel",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
         "ad_astra:oxygen_loader",
-        "ad_astra:oxygen_sensor",
         "ad_astra:radio",
         "ad_astra:small_white_industrial_lamp",
+        "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
         "ad_astra:steel_plating",
         "ad_astra:water_pump",
@@ -4365,7 +4345,6 @@
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:energizer",
         "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
         "ad_astra:iron_plating_slab",
@@ -4373,15 +4352,11 @@
         "ad_astra:steel_factory_block",
         "ad_astra:steel_pillar",
         "ad_astra:steel_plating",
-        "ad_astranautics:steel_engine",
         "ae2:crafting_unit",
         "ae2:quartz_glass",
         "computercraft:computer_advanced",
         "mekanism:metallurgic_infuser",
-        "rocketnautics:hologram_block",
-        "rocketnautics:rcs_thruster",
-        "rocketnautics:rocket_thruster",
-        "rocketnautics:thruster_mount"
+        "simplylight:illuminant_block_on"
       ],
       "license": "CC0-1.0"
     },
@@ -4483,20 +4458,15 @@
       ],
       "recoverable_equipment": [
         "ad_astra:moon_desh_ore",
+        "ad_astra:moon_stone",
         "ad_astra:oxygen_distributor",
         "ad_astra:steel_factory_block",
         "ad_astra:steel_plating",
         "ae2:drive",
         "ae2:quartz_glass",
         "computercraft:computer_normal",
-        "cosmowarp:moon_crystal_ore",
         "mekanism:enrichment_chamber",
-        "rocketnautics:lunar_aged_basalt",
-        "rocketnautics:lunar_regolith",
-        "rocketnautics:rcs_thruster",
-        "rocketnautics:sputnik",
-        "rocketnautics:titanium_casing",
-        "rocketnautics:titanium_ore"
+        "simplylight:illuminant_block_on"
       ],
       "license": "CC0-1.0"
     },
@@ -4550,10 +4520,7 @@
         "ae2:quartz_glass",
         "computercraft:computer_advanced",
         "computercraft:monitor_advanced",
-        "cosmowarp:crystal_driver",
-        "rocketnautics:hologram_block",
-        "rocketnautics:magnetic_stabilizer",
-        "rocketnautics:sputnik"
+        "simplylight:illuminant_block_on"
       ],
       "license": "CC0-1.0"
     },
@@ -4597,7 +4564,6 @@
         }
       ],
       "recoverable_equipment": [
-        "ad_astra:energizer",
         "ad_astra:iron_pillar",
         "ad_astra:iron_plating",
         "ad_astra:oxygen_distributor",
@@ -4606,13 +4572,9 @@
         "ad_astra:steel_factory_block",
         "ad_astra:steel_plating",
         "ad_astra_giselle_addon:fuel_loader",
-        "ad_astranautics:steel_engine",
         "ae2:quartz_glass",
         "computercraft:computer_normal",
-        "rocketnautics:booster_thruster",
-        "rocketnautics:lunar_regolith_brick",
-        "rocketnautics:sputnik",
-        "rocketnautics:titanium_casing"
+        "simplylight:illuminant_block_on"
       ],
       "license": "CC0-1.0"
     }

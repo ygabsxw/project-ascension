@@ -20,12 +20,8 @@
     "create:mechanical_press",
     "create:rope_pulley",
     "create_submarine:ballast_tank",
-    "create_submarine:pump_controller",
-    "create_submarine:sonar",
     "create_submarine:submarine_propeller",
-    "create_submarine:water_thruster",
-    "mekanism:energized_smelter",
-    "simulated:docking_connector"
+    "create_submarine:water_thruster"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -48,12 +44,8 @@
     "create:mechanical_press",
     "create:rope_pulley",
     "create_submarine:ballast_tank",
-    "create_submarine:pump_controller",
-    "create_submarine:sonar",
     "create_submarine:submarine_propeller",
-    "create_submarine:water_thruster",
-    "mekanism:energized_smelter",
-    "simulated:docking_connector"
+    "create_submarine:water_thruster"
   ],
   "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
   "manual": [

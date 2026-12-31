@@ -13,9 +13,7 @@
     "minecraft:warped_forest"
   ],
   "equipment": [
-    "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "immersiveengineering:capacitor_lv"
+    "computercraft:computer_normal"
   ],
   "decoration": [
     "mcwfurnitures:warped_modern_desk",
@@ -25,9 +23,7 @@
     "supplementaries:globe"
   ],
   "recoverable": [
-    "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "immersiveengineering:capacitor_lv"
+    "computercraft:computer_normal"
   ],
   "recovery": "Computadores, modem e capacitores saem com picareta. A obsidiana exige picareta de diamante.",
   "manual": [

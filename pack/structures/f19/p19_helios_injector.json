@@ -9,9 +9,7 @@
   "dimension": "minecraft:overworld",
   "biomes": [],
   "equipment": [
-    "computercraft:computer_normal",
-    "immersiveengineering:coil_hv",
-    "immersiveengineering:coil_mv"
+    "computercraft:computer_normal"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -27,9 +25,7 @@
     "refurbished_furniture:birch_chair"
   ],
   "recoverable": [
-    "computercraft:computer_normal",
-    "immersiveengineering:coil_hv",
-    "immersiveengineering:coil_mv"
+    "computercraft:computer_normal"
   ],
   "recovery": "Bobinas, terminais e bombas saem com picareta ou martelo de engenharia. Ímãs e detector são cenário de concreto e cobre.",
   "manual": [

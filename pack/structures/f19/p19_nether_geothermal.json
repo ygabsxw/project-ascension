@@ -17,13 +17,9 @@
     "computercraft:computer_normal",
     "create:steam_engine",
     "create:stressometer",
-    "createaddition:alternator",
-    "immersiveengineering:capacitor_lv",
-    "powah:thermo_generator_basic",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_freezer",
-    "refurbished_furniture:light_fridge",
-    "tfmg:steel_mechanical_pump"
+    "refurbished_furniture:light_fridge"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -34,24 +30,24 @@
     "immersiveengineering:sheetmetal_iron",
     "immersiveengineering:steel_scaffolding_grate_top",
     "immersiveengineering:concrete_brick",
-    "tfmg:steel_pipe",
     "create:fluid_tank",
     "create:metal_girder",
-    "tfmg:heavy_machinery_casing",
     "factory_blocks:gvent",
-    "immersiveengineering:stairs_steel_scaffolding_grate_top"
+    "immersiveengineering:stairs_steel_scaffolding_grate_top",
+    "create:industrial_iron_block",
+    "factory_blocks:exhaust",
+    "factory_blocks:gears",
+    "factory_blocks:large_pipes",
+    "factory_blocks:metalbox",
+    "tfmg:industrial_pipe"
   ],
   "recoverable": [
     "computercraft:computer_normal",
     "create:steam_engine",
     "create:stressometer",
-    "createaddition:alternator",
-    "immersiveengineering:capacitor_lv",
-    "powah:thermo_generator_basic",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_freezer",
-    "refurbished_furniture:light_fridge",
-    "tfmg:steel_mechanical_pump"
+    "refurbished_furniture:light_fridge"
   ],
   "recovery": "Motores a vapor, alternador, geradores térmicos e bombas saem com picareta ou chave do Create, sempre vazios.",
   "manual": [

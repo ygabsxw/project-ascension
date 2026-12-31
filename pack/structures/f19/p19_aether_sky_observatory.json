@@ -30,11 +30,11 @@
     "aether:pillar",
     "aether:skyroot_leaves",
     "deep_aether:holystone_tile_stairs",
-    "create:brass_block",
     "aether:holystone_brick_slab",
     "aether:stripped_skyroot_log",
     "aether:holystone_brick_wall",
-    "aether:quicksoil_glass"
+    "aether:quicksoil_glass",
+    "aether:carved_stone"
   ],
   "recoverable": [
     "aether:altar",

@@ -483,3 +483,43 @@ Violações de blocos: 359 ocorrências (153 blocos únicos em 93 estruturas) | 
 Estruturas: 123 | NBTs lidos: 321 (ativos=307, legados=13, órfãos=1)
 Violações de blocos: 370 ocorrências (153 blocos únicos em 95 estruturas) | BlockEntities com carga: 0 | Violações de loot: 407
 ```
+
+---
+
+## 9. Aplicação Automática das Trocas (Passo Pós-Gerador)
+
+As decisões conservadoras de blocos foram consolidadas em `tools/structure_progression_rules.json` e aplicadas automaticamente por `tools/apply_structure_progression.py`:
+
+- **Idempotente e determinístico:** lê `tools/structure_progression_rules.json`, substitui blocos acima da etapa ou acima de `max_count_per_structure`, preserva propriedades válidas de orientação (`facing`, `axis`, `waterlogged`, etc.), remove o BlockEntity (`nbt`) da máquina trocada e mantém intactos baús, barris, `LootTable`, portas, jigsaws, `size`, `DataVersion` e a contagem total de blocos. Também mantém sincronizados `pack/structures/manifest.json` e `pack/structures/f19/*.json`.
+- **Reaplicação após geradores:** basta rodar `python tools/apply_structure_progression.py` depois de `tools/generate_structures.py` ou `tools/structures_p19/make.py` (na segunda execução, o resultado é `0 NBTs alterados / 0 blocos trocados`).
+- **Resultado da aplicação:** **162 NBTs alterados**, **16.127 blocos trocados** (**155 IDs únicos**), `manifest.json` atualizado e **75 fichas F19** atualizadas (`218/218` aprovadas em `catalog.inspect`, 0 erros).
+- **Exceções temporárias visíveis no verificador e no aplicador:**
+  - `abandoned_nuclear_plant` (`abandoned_nuclear_plant_a`, `abandoned_nuclear_plant_b`) — em reconstrução em paralelo; será incluída na integração.
+  - `orbital_fuel_refinery` (`orbital_fuel_refinery`) — em ajuste em outra branch; será incluída na integração.
+- **Verificador após a aplicação:** `python tools/audit_structure_progression.py` passa com **exit 0** (`0` violações de blocos fora das 2 exceções temporárias visíveis; `0` BlockEntities com carga). `audit_scenarios.py`, `audit_structures.py` e `audit_progression.py` passam com **0 erros**.
+
+---
+
+## 10. Missões Afetadas em `recuperacao_tecnologica.snbt` (Somente Proposta — Arquivo Não Editado)
+
+| Missão (ID) | Situação atual | Proposta de ajuste (tarefa + texto) |
+|---|---|---|
+| **Kit de Desmontagem** (`25B62E2539C7E5F0`) | **Texto errado:** promete máquinas desmontáveis de Mekanism, IE, PneumaticCraft e Ender IO nas ruínas do Overworld. | **Tarefa:** manter checkmark. **Texto proposto:** *"As ruínas guardam peças básicas, blocos industriais e equipamentos compatíveis com cada região. Leve Wrench do Create, picareta de ferro, baú portátil e comida. Máquinas de eras avançadas foram preservadas apenas em instalações espaciais, quando você já tiver tecnologia para chegar até lá."* |
+| **Blocos de Engenharia** (`2ADD84D511DF6802`) | **Impossível por saque + texto errado:** pede `immersiveengineering:heavy_engineering` (trocado por `factory_blocks:engineer`) e cita compressor na fábrica e crusher/enrichment na mina (trocados). | **Tarefa proposta:** trocar item para `factory_blocks:engineer` (ou `create:industrial_iron_block` / checkmark de exploração). **Texto proposto:** *"O bunker industrial, a fábrica automotiva e a mina profunda preservam estruturas metálicas e painéis de engenharia pesada reaproveitáveis na sua oficina. Procure a sala técnica no andar de faixa laranja e leve os blocos industriais decorativos; os baús continuam com suprimentos individuais pelo Lootr."* |
+| **Turbina sem Dono** (`1C424548680C0783`) | **Impossível por saque na hidrelétrica (e na usina nuclear após integração) + texto errado:** pede `bigreactors:reinforced_turbinecasing` (trocado por `factory_blocks:fan_side`). | **Tarefa proposta:** trocar item para `factory_blocks:fan_side` (ou mover a missão de carcaça de turbina para instalações espaciais da Era VII+). **Texto proposto:** *"A hidrelétrica e a usina abandonada ainda exibem grandes dutos e painéis de ventilação da casa de máquinas. O maquinário nuclear útil já foi desmontado antes do abandono, mas você pode aproveitar os painéis industriais e os baús da sala de controle."* |
+| **Laboratório de Fósseis** (`7998F7AEADD58D7D`) | **Tarefa OK** (`jurassicreborn:fossil_cleaner` mantido nas estruturas Genesis), **texto parcialmente errado:** cita o `DNA Processor` ao lado (trocado por `factory_blocks:gcircuit`). | **Tarefa:** manter `jurassicreborn:fossil_cleaner`. **Texto proposto:** *"Procure o Fossil Cleaner no laboratório da escavação, no parque ou no núcleo de operações das ilhas Genesis. Ele lava fósseis para iniciar sua linha genética; os demais equipamentos de DNA terão de ser fabricados na sua base conforme a progressão."* |
+| **Servidores Abandonados** (`698483D856C3EBA4`) | **Impossível por saque + texto errado:** pede `refinedstorage:machine_casing` e cita `ae2:drive` no centro de dados (trocados por `factory_blocks:metalbox` e `factory_blocks:megacell`). | **Tarefa proposta:** trocar item para `computercraft:computer_normal` (mantido no centro de dados) ou `factory_blocks:megacell`. **Texto proposto:** *"O centro de dados ainda mantém terminais do CC: Tweaked e racks industriais antigos. Os núcleos de rede digital não sobreviveram ao abandono, mas os computadores comuns podem ser retirados e programados na sua base."* |
+| **Semáforos e Trilhos** (`3293B8E6AC480C25`) | **Impossível por saque + texto errado:** pede `railways:semaphore` e cita `create:track_signal` (trocados por `factory_blocks:cables` e `create:andesite_casing`). | **Tarefa proposta:** trocar item para `create:track` ou `railways:buffer` (mantidos nas estações/pátios). **Texto proposto:** *"O metrô, o depósito ferroviário e o monotrilho da Genesis guardam trilhos, para-choques e peças estruturais prontas para reaproveitar na sua malha. A sinalização eletrônica precisará ser fabricada quando você dominar os tubos de elétron."* |
+| **Boias e Sinais do Mar** (`1F508A2B61824C48`) | **Tarefa OK** (`hybrid_aquatic:bell_buoy` mantido), **texto parcialmente errado:** cita `sonar` e `oxygene_diffuser` na base abissal e no submarino (trocados por `factory_blocks:gcircuit` e `factory_blocks:vent`). | **Tarefa:** manter `hybrid_aquatic:bell_buoy`. **Texto proposto:** *"Procure o par de boias no armazém do porto, nos cargueiros ou navios de pesquisa naufragados e na doca do farol e leve a que tem sino. A base abissal e o submarino acidentado ainda preservam tanques de lastro e hélices básicas; deixe uma rota de subida livre antes de descer."* |
+| **Parque com Peças Antigas** (`32E073DAE2C9DC91`) e **Base de Segunda Mão** (`303066B8BE5B9DFA`) | **Sem quebra direta** (cercas, aço corrugado e móveis mantidos; `Base de Segunda Mão` apenas depende de `Blocos de Engenharia`). | Manter textos atuais após atualizar `Blocos de Engenharia`. |
+
+---
+
+## 11. Proposta Curta para os Baús (Aguardando Decisão — Nenhum Loot Alterado)
+
+- **Regra única por etapa:** nenhum baú pode sortear item cuja `min_tier` seja maior que a etapa de acesso da estrutura (`Overworld = Era I`, `Nether/Aether/End = Era II`, `Órbita/Lua = Era VII T1`, `Marte/Fobos = T2`, `Vênus/Mercúrio = T3`, `Glacio = T4`, `Luas externas = Era VIII+`).
+- **Volume atingido:** saem **52 itens únicos** em **419 entradas de pool** distribuídas por **117 tabelas** (407 pares item-tabela).
+- **O que entra no lugar (por etapa):**
+  - *Overworld (Era I):* materiais de progressão inicial e exploração úteis sem pular era — lingotes/pepitas de ferro, cobre e zinco, `create:andesite_alloy`, `minecraft:redstone`, carvão, `immersiveengineering:treated_wood_horizontal`, cabos/arames simples de cobre, ferramentas de ferro, comida/kits médicos, lanternas, livros e mapas.
+  - *Órbita e Lua (Era VII T1):* lingotes/chapas de aço e `ad_astra:desh_ingot` / `desh_plate`, `ad_astra:ice_shard`, combustível/latas de oxigênio, `create:electron_tube` e peças até Era VI (sem Ostrum de Marte, Calorite de Vênus ou metais da Era VIII).
+- **Algum baú ficaria sem graça?** Das 117 tabelas afetadas, **0 ficariam com 2 ou menos itens no total**, porém **3 pools secundários ficariam completamente vazios** se apenas removêssemos os itens sem reposição: `chests/p19_helios_control` (pool 1), `chests/p19_nexus_data` (pool 1) e `chests/p19_site_zero_council` (pool 1). Com a reposição temática acima, todos os baús mantêm variedade e utilidade real sem entregar atalhos de Era.

@@ -9,8 +9,6 @@
   "dimension": "minecraft:overworld",
   "biomes": [],
   "equipment": [
-    "create:contraption_controls",
-    "immersiveengineering:capacitor_lv",
     "refurbished_furniture:computer"
   ],
   "decoration": [
@@ -25,8 +23,6 @@
     "supplementaries:pedestal"
   ],
   "recoverable": [
-    "create:contraption_controls",
-    "immersiveengineering:capacitor_lv",
     "refurbished_furniture:computer"
   ],
   "recovery": "Terminais, telas e unidades saem com picareta e devem voltar vazios ao inventário. Concreto e ardósia não são recuperáveis como equipamento.",

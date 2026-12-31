@@ -20,18 +20,10 @@
   ],
   "equipment": [
     "functionalstorage:birch_4",
-    "immersiveengineering:capacitor_lv",
     "jurassicreborn:cleaning_station",
-    "jurassicreborn:dna_extractor",
-    "jurassicreborn:dna_sequencer",
-    "jurassicreborn:dna_storage",
-    "jurassicreborn:dna_synthesizer",
-    "jurassicreborn:embryonic_machine",
-    "jurassicreborn:incubator",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_freezer",
-    "refurbished_furniture:light_fridge",
-    "tfmg:freezer"
+    "refurbished_furniture:light_fridge"
   ],
   "decoration": [
     "immersiveengineering:concrete",
@@ -51,18 +43,10 @@
   ],
   "recoverable": [
     "functionalstorage:birch_4",
-    "immersiveengineering:capacitor_lv",
     "jurassicreborn:cleaning_station",
-    "jurassicreborn:dna_extractor",
-    "jurassicreborn:dna_sequencer",
-    "jurassicreborn:dna_storage",
-    "jurassicreborn:dna_synthesizer",
-    "jurassicreborn:embryonic_machine",
-    "jurassicreborn:incubator",
     "refurbished_furniture:computer",
     "refurbished_furniture:light_freezer",
-    "refurbished_furniture:light_fridge",
-    "tfmg:freezer"
+    "refurbished_furniture:light_fridge"
   ],
   "recovery": "Gaveteiros, sequenciador, extrator e armazém de DNA saem com picareta. Retire o conteúdo antes.",
   "manual": [

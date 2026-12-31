@@ -16,13 +16,10 @@
   ],
   "equipment": [
     "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
     "create:basin",
     "create:depot",
     "create:mechanical_press",
-    "create:millstone",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "create:millstone"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -34,13 +31,10 @@
   ],
   "recoverable": [
     "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
     "create:basin",
     "create:depot",
     "create:mechanical_press",
-    "create:millstone",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "create:millstone"
   ],
   "recovery": "Prensa, moinhos, computadores e capacitores saem com picareta. As pilhas são blocos comuns.",
   "manual": [

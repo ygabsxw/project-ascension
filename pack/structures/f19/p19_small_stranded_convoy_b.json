@@ -9,9 +9,6 @@
   "dimension": "minecraft:overworld",
   "biomes": [],
   "equipment": [
-    "simulated:brown_portable_engine",
-    "simulated:green_portable_engine",
-    "simulated:navigation_table",
     "simulated:rope_winch",
     "simulated:steering_wheel"
   ],
@@ -29,9 +26,6 @@
     "regions_unexplored:green_painted_stairs"
   ],
   "recoverable": [
-    "simulated:brown_portable_engine",
-    "simulated:green_portable_engine",
-    "simulated:navigation_table",
     "simulated:rope_winch",
     "simulated:steering_wheel"
   ],
