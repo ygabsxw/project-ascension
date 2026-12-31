@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.function.IntConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -42,6 +43,13 @@ public final class Medicao {
     record Caso(Sorteio sorteio, String relevo, int desnivel) {}
 
     private final Deque<Caso> fila = new ArrayDeque<>();
+    private final ExecutorService alturas = Executors.newFixedThreadPool(
+            Math.max(2, Runtime.getRuntime().availableProcessors()), r -> {
+                Thread th = new Thread(r, "medicao-altura");
+                th.setContextClassLoader(Medicao.class.getClassLoader());
+                th.setDaemon(true);
+                return th;
+            });
     private boolean ativo;
     private String config;
     private long prazo;
@@ -230,19 +238,38 @@ public final class Medicao {
         return nomeDaPeca(s.getPieces().get(0));
     }
 
+    /** getBaseHeight é cara e independente por ponto (o jigsaw já a chama fora da thread do servidor). */
+    private void emParalelo(int n, IntConsumer tarefa) {
+        List<Callable<Object>> tarefas = new ArrayList<>(n);
+        for (int k = 0; k < n; k++) {
+            int i = k;
+            tarefas.add(Executors.callable(() -> tarefa.accept(i)));
+        }
+        try {
+            for (Future<Object> f : alturas.invokeAll(tarefas)) f.get();
+        } catch (InterruptedException | ExecutionException x) {
+            throw new RuntimeException(x);
+        }
+    }
+
     /** Relevo natural (sem a estrutura) sob a caixa, pelo ruído do gerador. */
-    private static Caso classificar(ServerLevel nivel, Sorteio s) {
+    private Caso classificar(ServerLevel nivel, Sorteio s) {
         var gerador = nivel.getChunkSource().getGenerator();
         var ruido = nivel.getChunkSource().randomState();
+        List<int[]> pontos = new ArrayList<>();
+        for (int x = s.caixa[0]; x <= s.caixa[2]; x += 8)
+            for (int z = s.caixa[1]; z <= s.caixa[3]; z += 8) pontos.add(new int[] {x, z});
+        int[] fundos = new int[pontos.size()], topos = new int[pontos.size()];
+        emParalelo(pontos.size(), k -> {
+            int[] p = pontos.get(k);
+            fundos[k] = gerador.getBaseHeight(p[0], p[1], Heightmap.Types.OCEAN_FLOOR_WG, nivel, ruido);
+            topos[k] = gerador.getBaseHeight(p[0], p[1], Heightmap.Types.WORLD_SURFACE_WG, nivel, ruido);
+        });
         List<Integer> alturas = new ArrayList<>();
         int molhadas = 0;
-        for (int x = s.caixa[0]; x <= s.caixa[2]; x += 8) {
-            for (int z = s.caixa[1]; z <= s.caixa[3]; z += 8) {
-                int fundo = gerador.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, nivel, ruido);
-                int topo = gerador.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, nivel, ruido);
-                if (topo > fundo) molhadas++;
-                alturas.add(fundo);
-            }
+        for (int k = 0; k < fundos.length; k++) {
+            if (topos[k] > fundos[k]) molhadas++;
+            alturas.add(fundos[k]);
         }
         Collections.sort(alturas);
         int desnivel = alturas.get((int) ((alturas.size() - 1) * 0.95)) - alturas.get((int) ((alturas.size() - 1) * 0.05));
@@ -277,10 +304,13 @@ public final class Medicao {
         var ruido = nivel.getChunkSource().randomState();
         int[][] natural = new int[largura][fundo], final_ = new int[largura][fundo];
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        emParalelo(largura, i -> {
+            for (int j = 0; j < fundo; j++)
+                natural[i][j] = gerador.getBaseHeight(x0 + i, z0 + j, Heightmap.Types.OCEAN_FLOOR_WG, nivel, ruido);
+        });
         for (int i = 0; i < largura; i++) {
             for (int j = 0; j < fundo; j++) {
                 int x = x0 + i, z = z0 + j;
-                natural[i][j] = gerador.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, nivel, ruido);
                 int y = nivel.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
                 for (; y > nivel.getMinBuildHeight(); y--) {
                     BlockState b = nivel.getBlockState(pos.set(x, y, z));
