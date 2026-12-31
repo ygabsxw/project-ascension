@@ -4,7 +4,7 @@
 
 Na branch `construcoes-tematicas`, a grade de 81 pontos de `663e67d` foi substituída por cinco sondas locais e o espaçamento retornou a 79/35. A usina A tem 23 peças e B tem 16. A simulação local de sete relevos por variante alcançou 21/21 recipientes com loot e 59/59 portas em cada par. A medição por posição separa a linha de base de 92 e 112 colunas do terreno novo. O teto segue em 20.
 
-[Procedimento e limites](../docs/terreno-usina.md). Ainda falta compilar e executar o medidor na nuvem, confirmar pelo menos 10 inícios em duas seeds, seis buscas abaixo de cinco segundos e a regressão do aviário. Nenhum jogo, servidor, build ou CI nesta revisão local. A aparência aguarda Cauê.
+[Procedimento e limites](../docs/terreno-usina.md). Ainda falta compilar e executar o medidor na nuvem, confirmar pelo menos 10 inícios em duas seeds, seis buscas abaixo de cinco segundos e a regressão do aviário. Nenhum jogo, servidor, build ou CI nesta revisão local. Cauê aprovou o visual da A em 31/12 às 07h33. O relatório agora compara as duas métricas no mesmo mundo e sonda três casos da A e o maior corte da B fora da área de frequência. O sorteio do marcador marítimo confere, mas a razão da ausência do início não consta no log.
 
 ## 31/12/2026 — Filtro da usina e interseções com outros mods
 

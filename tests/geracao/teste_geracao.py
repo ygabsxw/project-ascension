@@ -177,7 +177,7 @@ def configurar(servidor, a):
     (servidor / "medicao/config.json").write_text(json.dumps({
         "quadrado": a.quadrado, "minutos": a.minutos, "porRelevo": a.por_relevo,
         "porRelevoPrioridade": a.por_relevo_prioridade, "prioridade": PRIORIDADE,
-        "so": [s for s in a.so.split(",") if s], "chaoPiloto": CHAO_PECA}), encoding="utf-8")
+        "referenciasUsina": a.usinas, "so": [s for s in a.so.split(",") if s], "chaoPiloto": CHAO_PECA}), encoding="utf-8")
 
 
 def servir(servidor, saida, java, env, a):
@@ -334,7 +334,8 @@ def avaliar(saida, interrompido=False, frequencia=None):
             if c["baus_proprios"] != baus or c["portas_proprias"] * 2 != portas:
                 falhas.append(f"{rotulo}: contagem própria divergente dos NBT")
             if c["relevo"] in ("plano", "inclinado", "acidentado"):
-                piloto.append(linha)
+                if f"{c['x']}, {c['z']}" not in catalogo.get("referenciasUsina", {}):
+                    piloto.append(linha)
                 if fora > LIMITE_FORA:
                     falhas.append(f"{rotulo}: {fora:.1%} do terreno fora das peças foi alterado")
                 if c["baus_alcancaveis"] != baus or c["portas_alcancaveis"] * 2 != portas:
@@ -382,6 +383,25 @@ def avaliar(saida, interrompido=False, frequencia=None):
            ""] + [f"- {x}" for x in cruzamentos] + [""]
     if falhas:
         md += ["## Falhas", ""] + [f"- {f}" for f in falhas] + [""]
+    if catalogo.get("referenciasUsina"):
+        md += ["## Referências de aabec42 fora da área de frequência", "",
+               *[f"- ({pos}) {modelo}" for pos, modelo in catalogo["referenciasUsina"].items()], ""]
+    pares = [x for x in tabela if "metrica_antiga" in x["c"]]
+    if pares:
+        md += ["## Mesma usina com as duas métricas", "",
+               "Cada linha usa os mesmos chunks gerados. A antiga percorre a caixa e usa blocksMotion. "
+               "A nova identifica o conteúdo pelo NBT girado e reconhece a passarela. "
+               "Só a nova decide o resultado. A antiga não media soterramento na B.",
+               "", "| Modelo | x, z | Baús a pé antiga → nova | Portas a pé antiga → nova | Soterradas antiga → nova |",
+               "|---|---|---|---|---|"]
+        for x in pares:
+            c = x["c"]
+            a = c["metrica_antiga"]
+            variante = "A" if USINA + "_a" in c["modelo"] else "B"
+            md.append(f"| {variante} | {c['x']}, {c['z']} | {a['baus_alcancaveis']}/{a['baus']} → "
+                      f"{c['baus_alcancaveis']}/{x['baus']} | {a['portas_alcancaveis']} → {c['portas_alcancaveis']}/{x['portas']//2} "
+                      f"| {a.get('colunas_soterradas', '—')} → {c['colunas_soterradas']} |")
+        md.append("")
     md += ["## Casos", "",
            "| Construção | Relevo | Desnível | Peças | Baús | Portas | Baús/portas a pé | Soterradas | Fora alterado | Contorno >2 | Degrau máx. contorno / peças | Blocos removidos | s |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]

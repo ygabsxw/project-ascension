@@ -11,6 +11,8 @@ Sem JDK: `sudo apt-get install -y openjdk-21-jdk-headless`. `--eula` aceita a EU
 
 O comando acima roda a regressão da usina e do aviário nas seeds 19001918 e 20261230, em sequência e com mundos separados. Reutiliza a instalação. Cada seed tem um subdiretório próprio em resultados e recebe também `FREQUENCIA.md`. Para reavaliar juntos, use `--par PASTA_19001918 PASTA_20261230`. Uma rodada isolada com usina pode reprovar, mas fica inconclusiva para aprovação até a comparação das duas áreas.
 
+Em `--usinas`, o catálogo sonda também os três inclinados da A e a B de maior corte da [primeira rodada](terreno-usina.md), todos fora do quadrado da seed 19001918. Eles não aumentam a frequência. Os que tiverem início entram na fila e passam pelos mesmos critérios. `RELATORIO.md` identifica os pontos sem início e compara, nos mesmos chunks, a contagem antiga da caixa e o percurso corrigido com posições do NBT. A métrica antiga não avaliava soterramento na B. Só a nova decide o resultado.
+
 ## O que faz por padrão, sem --usinas
 
 1. Confere Java e o acesso às origens de download. Uma origem bloqueada aparece pelo nome e o teste para ali.

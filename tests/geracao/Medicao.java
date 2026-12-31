@@ -220,6 +220,27 @@ public final class Medicao {
             for (var e : escolhidos.entrySet())
                 if (!prioridade.contains(e.getKey().substring(0, e.getKey().indexOf('|'))))
                     fila.addAll(e.getValue().getOrDefault(r, List.of()));
+        // Os quatro pontos de aabec42 ficam fora da janela 800 x 800.
+        // Sondar separadamente e em série, com os conjuntos do mundo real.
+        // Nunca somá-los a grupos, de onde sai a frequência das duas seeds.
+        JsonObject referencias = new JsonObject();
+        if (normal.getLevelSeed() == 19001918L && cfg.has("referenciasUsina") && cfg.get("referenciasUsina").getAsBoolean()) {
+            var usina = estruturas.getHolder(ResourceLocation.parse(USINA)).orElseThrow().value();
+            for (int[] par : new int[][] {{2840, -9528}, {-8664, -11096}, {-15768, -1000}, {-8792, 3144}}) {
+                ChunkPos p = new ChunkPos(par[0] >> 4, par[1] >> 4);
+                if (p.x >= -q && p.x < q && p.z >= -q && p.z < q) continue;
+                ProtoChunk chunk = new ProtoChunk(p, UpgradeData.EMPTY, nivel, biomas, null);
+                gerador.createStructures(acesso, normal, nivel.structureManager(), chunk, nivel.getStructureManager());
+                var v = chunk.getAllStarts().get(usina);
+                String chave = par[0] + ", " + par[1];
+                if (v == null || !v.isValid()) {
+                    referencias.addProperty(chave, "sem início na sondagem, sem comparação");
+                    continue;
+                }
+                referencias.addProperty(chave, modelo(v));
+                fila.add(classificar(nivel, new Sorteio(USINA, usina, p, caixa(v), modelo(v), v.getPieces().size())));
+            }
+        }
         total = fila.size();
 
         JsonObject out = new JsonObject();
@@ -229,6 +250,7 @@ public final class Medicao {
                 && (so.isEmpty() || so.contains("ascension:genesis_aviary_dome")));
         out.addProperty("casos", total);
         out.add("grupos", catalogo);
+        out.add("referenciasUsina", referencias);
         out.add("locate", buscas);
         out.addProperty("verificarUsina", !buscas.isEmpty());
         out.add("semSorteio", semSorteio);
@@ -318,6 +340,11 @@ public final class Medicao {
         if (inicio == null || !inicio.isValid()) {
             linha.addProperty("erro", "o sorteio não nasceu na geração real");
             return;
+        }
+        // A variante medida é a do mundo, mesmo quando o catálogo diverge.
+        if (s.id.equals(USINA)) {
+            linha.addProperty("modelo_sorteado", s.modelo);
+            linha.addProperty("modelo", modelo(inicio));
         }
         int[] c = caixa(inicio);
         // As referências de cada chunk incluem estruturas que começaram fora do prédio.
@@ -443,8 +470,17 @@ public final class Medicao {
                 }
             }
         }
-        Set<BlockPos> vistos = acessos(nivel, inicio, final_, x0, z0, linha);
+        // Mesmo mundo e mesmos alvos da caixa para a referência histórica.
+        // Só o segundo percurso usa o piso corrigido e os alvos exatos da usina.
+        JsonObject antiga = s.id.equals(USINA) ? new JsonObject() : linha;
+        acessos(nivel, inicio, final_, x0, z0, antiga, false);
         if (s.id.equals(USINA)) {
+            antiga.addProperty("baus", baus);
+            antiga.addProperty("portas", portas);
+            if (modelo(inicio).contains("abandoned_nuclear_plant_a"))
+                antiga.addProperty("colunas_soterradas", soterradasAntigas(nivel, inicio));
+            linha.add("metrica_antiga", antiga);
+            Set<BlockPos> vistos = acessos(nivel, inicio, final_, x0, z0, linha, true);
             conferirUsina(nivel, inicio, vistos, linha);
         } else {
             linha.addProperty("colunas_soterradas", 0);
@@ -454,6 +490,29 @@ public final class Medicao {
         linha.add("pecas", nomes);
         linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
                 .unwrapKey().map(k -> k.location().toString()).orElse("?"));
+    }
+
+    // aabec42 só avaliava a A. Repetir a heurística com a altura atual
+    // do piso, inclusive onde o NBT deixou o terreno intacto.
+    private int soterradasAntigas(ServerLevel nivel, StructureStart inicio) {
+        int chao = JsonParser.parseString(config).getAsJsonObject().get("chaoPiloto").getAsInt();
+        int total = 0;
+        var pos = new BlockPos.MutableBlockPos();
+        for (var p : inicio.getPieces()) {
+            var b = p.getBoundingBox();
+            if (!nomeDaPeca(p).contains("abandoned_nuclear_plant_a") || b.getYSpan() <= 20) continue;
+            for (int x = b.minX(); x <= b.maxX(); x++)
+                for (int z = b.minZ(); z <= b.maxZ(); z++) {
+                    var piso = nivel.getBlockState(pos.set(x, b.minY() + chao, z));
+                    if (piso.isAir() || natural(piso)) continue;
+                    for (int y = b.minY() + chao + 2; y <= b.maxY(); y++)
+                        if (natural(nivel.getBlockState(pos.set(x, y, z)))) {
+                            total++;
+                            break;
+                        }
+                }
+        }
+        return total;
     }
 
     // O molde sem mundo já tem pedra e terra acima do piso. Contar apenas pavimento
@@ -501,8 +560,9 @@ public final class Medicao {
                 }
                 if (porta && paleta.getCompound(b.getInt("state")).getCompound("Properties").getString("half").equals("upper")) continue;
                 if (bau) baus++; else portas++;
-                if (!chega(vistos, pos)) falhas.add(local + " sem acesso a pé");
-                else if (bau) abertos++; else acessiveis++;
+                if (!chega(vistos, pos)) {
+                    if (!linha.get("relevo").getAsString().equals("agua")) falhas.add(local + " sem acesso a pé");
+                } else if (bau) abertos++; else acessiveis++;
             }
             for (var piso : patio) {
                 boolean original = false, bruta = false, nova = false;
@@ -542,26 +602,30 @@ public final class Medicao {
         return b.is(BlockTags.DIRT) || b.is(BlockTags.SAND) || b.is(Blocks.STONE) || b.is(Blocks.GRAVEL);
     }
 
-    private static boolean passa(ServerLevel nivel, BlockPos p) {
+    private static boolean passa(ServerLevel nivel, BlockPos p, boolean corrigido) {
         BlockState b = nivel.getBlockState(p);
+        if (!corrigido) return !b.blocksMotion() || b.getBlock() instanceof DoorBlock || b.getBlock() instanceof TrapDoorBlock;
         // Uma chapa no topo do bloco (a passarela da ponte polar) tem colisão
         // mas pode ter blocksMotion=false. Dá para ficar em cima, não atravessá-la.
         if (b.isAir() || b.getBlock() instanceof DoorBlock || b.getBlock() instanceof TrapDoorBlock
                 || b.is(BlockTags.CLIMBABLE)) return true;
         if (b.blocksMotion()) return false;
         var forma = b.getCollisionShape(nivel, p);
-        return forma.isEmpty() || forma.max(Direction.Axis.Y) < 1.0;
+        if (forma.isEmpty() || forma.max(Direction.Axis.Y) < 1.0) return true;
+        // Uma haste estreita não é um piso para o jogador de largura 0,6.
+        return forma.toAabbs().stream().noneMatch(c -> c.maxY >= 1.0 &&
+                c.minX <= 0.2 && c.maxX >= 0.8 && c.minZ <= 0.2 && c.maxZ >= 0.8);
     }
 
-    private static boolean fica(ServerLevel nivel, BlockPos p) {
-        if (!passa(nivel, p) || !passa(nivel, p.above())) return false;
+    private static boolean fica(ServerLevel nivel, BlockPos p, boolean corrigido) {
+        if (!passa(nivel, p, corrigido) || !passa(nivel, p.above(), corrigido)) return false;
         BlockState aqui = nivel.getBlockState(p), base = nivel.getBlockState(p.below());
         return aqui.is(BlockTags.CLIMBABLE) || aqui.getBlock() instanceof LiquidBlock
-                || !passa(nivel, p.below()) && !base.is(BlockTags.FENCES) && !base.is(BlockTags.WALLS);
+                || !passa(nivel, p.below(), corrigido) && !base.is(BlockTags.FENCES) && !base.is(BlockTags.WALLS);
     }
 
     /** Portas e baús a que um jogador chega andando desde a borda da área medida. */
-    private Set<BlockPos> acessos(ServerLevel nivel, StructureStart inicio, int[][] alturas, int x0, int z0, JsonObject linha) {
+    private Set<BlockPos> acessos(ServerLevel nivel, StructureStart inicio, int[][] alturas, int x0, int z0, JsonObject linha, boolean corrigido) {
         int largura = alturas.length, fundo = alturas[0].length;
         var caixa = inicio.getBoundingBox();
         Set<BlockPos> vistos = new HashSet<>();
@@ -578,18 +642,19 @@ public final class Medicao {
             List<BlockPos> passos = new ArrayList<>();
             for (int[] d : lados)
                 for (int dy = 1; dy >= -3; dy--)
-                    if (dy < 1 || passa(nivel, p.above(2))) passos.add(p.offset(d[0], dy, d[1]));
+                    if (dy < 1 || passa(nivel, p.above(2), corrigido)) passos.add(p.offset(d[0], dy, d[1]));
             if (nivel.getBlockState(p).is(BlockTags.CLIMBABLE) || nivel.getBlockState(p.below()).is(BlockTags.CLIMBABLE)) {
                 passos.add(p.above());
                 passos.add(p.below());
             }
             for (BlockPos q : passos) {
                 if (q.getX() < x0 || q.getX() >= x0 + largura || q.getZ() < z0 || q.getZ() >= z0 + fundo
-                        || q.getY() < caixa.minY() || q.getY() > caixa.maxY() + 30 || vistos.contains(q) || !fica(nivel, q)) continue;
+                        || q.getY() < caixa.minY() || q.getY() > caixa.maxY() + 30 || vistos.contains(q) || !fica(nivel, q, corrigido)) continue;
                 vistos.add(q);
                 frente.add(q);
             }
         }
+        if (corrigido) return vistos; // conferirUsina conta só os alvos do molde
         int portas = 0, baus = 0;
         for (var p : inicio.getPieces()) {
             var b = p.getBoundingBox();

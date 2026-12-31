@@ -1,6 +1,6 @@
 # Usina nuclear: ajuste ao terreno (piloto para aprovação)
 
-Só a usina nuclear recebeu o ajuste. O estilo da variante A precisa ser aprovado antes de ir para outras construções. A primeira rodada em servidor está registrada abaixo.
+Só a usina nuclear recebeu o ajuste. Cauê aprovou o visual da A em 31/12 às 07h33. A aplicação em outras construções aguarda a validação na nuvem e um novo pedido. A primeira rodada em servidor está registrada abaixo.
 
 ## Terceira rodada · candidata para a nuvem
 
@@ -37,6 +37,37 @@ Comparação dos NBT com `663e67d`, sem diferença nas tabelas e posições dos 
 
 O sorteio linear deixa 97 e 92 candidatos além da exclusão de vilas, antes de biomas e relevo, nos mesmos quadrados que davam 272 e 268 com o passo 46. A frequência final e os tempos de busca não podem ser inferidos dessa conta.
 
+### Mesmos casos, antes de mudar os prédios
+
+Leitura de `aabec42:docs/teste-geracao-resultado.md`, seed 19001918. As duas colunas de acesso usam os mesmos prédios antigos. A penúltima coluna é a classificação manual do relatório para material do terreno sobre piso próprio. O novo Java ainda precisa ser executado.
+
+| x, z | Baús no teste antigo | Baús no diagnóstico corrigido | Soterradas antigas | Terreno sobre piso | Contorno acima de 2 |
+|---|---:|---:|---:|---:|---:|
+| 2840, −9528 | 9/10 | 9/10 | 242 | 0 | 2,6% |
+| −8664, −11096 | 9/10 | 9/10 | 249 | 7 | 3,8% |
+| −15768, −1000 | 9/20 | 10/10 | 94 | 5 | 8,9% |
+
+A correção de medida sozinha deixaria os dois primeiros casos com a contenção inacessível e o terceiro com 45/506 degraus no contorno. Na borda leste do desenho (x=125), os NBT antigos escreviam 35 colunas da turbina, 36 da subestação, 24 dos tanques e 17 do diesel. O recorte novo deixa essas 112 colunas livres. Isso não permite prever o percentual no mundo.
+
+Conferi as 59 portas inferiores no eixo de abertura, até três passos de cada lado. Sete chegam perto de uma junta. As outras 52 têm os três passos dentro da própria peça em ambas as direções.
+
+| Variante e porta em x, z do desenho | Vizinho e ligação |
+|---|---|
+| A, contenção (54, 69) | Escadas em ambas as faces da descontaminação, z=70 e 71. |
+| A, guarita (18, 97) e controle (83 e 84, 81) | Entrada e rua leste seguem o terreno. Nenhum prédio rígido começa na soleira. |
+| B, núcleo (34, 53) | Corredor em z=54 e 55 até as escadas para a turbina em x=73. |
+| B, bombas (54 e 55, 19) | Trilha norte e patamar preso diretamente às bombas, com escadas em x=56 até o núcleo. |
+
+As escadas de junta têm 23 blocos verticais. Na B, simular +4 e −5 entre bombas e núcleo e depois entre núcleo e turbina deu 42/42 alvos em cada um dos quatro cenários. As simulações não cobrem qualquer abismo ou decoração posterior. A B continua no pool com peso 2/5. Seu maior corte histórico foi de 122.033 blocos em (−8792, 3144).
+
+Os 19 baús e dois barris com loot nos NBT da usina usam tabelas `ascension:chests/p12_nuclear_*`. O teste identifica cada alvo por peça e posição, preservando a conferência mesmo quando o Lootr substitui um recipiente. A rodada `--usinas` compara as duas métricas nos mesmos chunks. Também sonda em série as quatro coordenadas acima, fora da frequência. Se o novo filtro recusar uma delas, o relatório registra ausência de comparação.
+
+### Marcador marítimo, sem mudança no pack
+
+Na seed 19001918, (−10184, 216) é o centro do chunk (−637, 13). Recalcular `random_spread` linear com passo 38, separação 19 e sal 2010458391 pelo algoritmo de `tests/geracao/teste_exclusao.py:candidato` produz exatamente esse chunk. O conjunto não tem exclusão de vila. As três variantes têm encaixe `ascension:centro` em (9,7,9), (7,17,7) e (8,14,10). O marcador aceita quatro biomas de oceano e tem veto de vizinhos por densidade e bioma. Há um candidato de quebra-gelo em (−638, 17), dentro dos quatro chunks de veto, mas ele exige oceano congelado ou praia de neve. O sorteio desse vizinho não prova o veto.
+
+Em `aabec42:tests/geracao/Medicao.java`, o catálogo paraleliza `createStructures` em ProtoChunks com `createForFlat` restrito aos conjuntos Ascension. A geração real usa o estado completo. O relatório confirma variação de 1111 para 1099 inícios com a mesma seed. O chunk salvo não tem início, portanto o sumiço antecede a colocação dos blocos. A causa exata fica aberta. Para isolá-la, comparar no mesmo chunk as duas sondagens em série, com os conjuntos restritos e completos, registrar bioma e vetos e comparar com a passada paralela. Nenhum arquivo do marcador foi alterado.
+
 ### Reprodução
 
 Em ambiente de desenvolvimento com Pillow, `python tools/previa_terreno.py --encosta` gera as duas vistas simuladas. Para os testes leves, use `python tests/geracao/teste_exclusao.py` e `python tests/geracao/teste_criterios_usina.py`.
@@ -47,7 +78,7 @@ Na nuvem, seguindo [o procedimento do teste](teste-geracao.md), rodar em ambient
 python3 tests/geracao/teste_geracao.py --eula --usinas --minutos 60 --por-relevo-prioridade 10
 ```
 
-Aprovar só com pelo menos dez inícios somados nas duas áreas, os seis tempos abaixo de cinco segundos, acessos e integridade completos, até 20 colunas novas, fora e contorno até 5% e regressão do aviário em (3224, 8) preservada. A aparência aguarda Cauê. Não migrar chunks antigos.
+Aprovar só com pelo menos dez inícios somados nas duas áreas, os seis tempos abaixo de cinco segundos, acessos e integridade completos, até 20 colunas novas, fora e contorno até 5% e regressão do aviário em (3224, 8) preservada. A aprovação visual da A não substitui o teste de geração. Não migrar chunks antigos.
 
 ### Por que o aviário perdeu portas e um baú
 
@@ -73,4 +104,4 @@ Essas amostras diferem dos 20/68 casos da nuvem. Não projetar zero cruzamentos 
 
 ## Para valer em um servidor
 
-Ainda depende de aprovação visual e da nova rodada. Com backup e servidor parado, sincronizar a árvore gerada de `pack/kubejs/data/ascension/` da revisão aprovada, inclusive NBT e pools do piloto, `worldgen/structure`, `worldgen/structure_set`, `worldgen/density_function/espaco`, `lithostitched/worldgen_modifier` e as tags de estruturas e biomas. Não misturar grupos de revisões diferentes. O cliente multiplayer não precisa trocar arquivos para essa mudança de geração. Chunks já salvos não são reparados. Na divisa, inícios salvos podem continuar no lado novo e a distribuição nova não garante afastamento de uma construção antiga.
+Ainda depende da nova rodada. Com backup e servidor parado, sincronizar a árvore gerada de `pack/kubejs/data/ascension/` da revisão aprovada, inclusive NBT e pools do piloto, `worldgen/structure`, `worldgen/structure_set`, `worldgen/density_function/espaco`, `lithostitched/worldgen_modifier` e as tags de estruturas e biomas. Não misturar grupos de revisões diferentes. O cliente multiplayer não precisa trocar arquivos para essa mudança de geração. Chunks já salvos não são reparados. Na divisa, inícios salvos podem continuar no lado novo e a distribuição nova não garante afastamento de uma construção antiga.
