@@ -51,8 +51,10 @@ def comparar(ref="6d82e8d"):
     if ref == "6d82e8d":
         print("Subúrbio, modelo de área invalidado pelo piloto:", f"{razoes[bairro]:.2%}")
         razoes[bairro] = sum(map(len, publicados().values())) / sum(map(len, ANTIGA.values()))
-        # Hospital sem pivôs medidos: só a perda para as vilas, na mesma grade.
-        razoes["abandoned_hospital"] = sobra_das_vilas(53, 23, 120103)
+        # Sem pivôs medidos: só a perda para as vilas, na grade da base.
+        for k in s.GRADE_DA_BASE[1:]:
+            p = json.loads((s.DATA / f"worldgen/structure_set/{k}.json").read_text())["placement"]
+            razoes[k] = sobra_das_vilas(p["spacing"], p["separation"], p["salt"])
     for k in s.ANTES:
         print(k, antes["final"][k]["spacing"], depois["final"][k]["spacing"], f"{razoes[k]:.2%}")
     total = sum(taxa(antes, k)*razoes[k] for k in s.ANTES) / sum(taxa(antes, k) for k in s.ANTES)

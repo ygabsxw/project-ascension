@@ -53,7 +53,7 @@ python3 tests/geracao/validar_suburbio.py "$base-19001918" "$base-20261230"
 
 ## Hospital no mesmo reteste
 
-O hospital recebeu a mesma regra de sorteio do subúrbio: grade 53/23 da base (estava 60/26), quadrado 7 e raio > 8 das vilas. O cálculo da perda para as vilas dá 89,6% da base, sem bioma, cessão ou encosta; não há pivôs medidos do hospital. Com os dois assim, as outras 116 ficam em 95,1% ou mais, e o cenário teórico de terceiros cai para 88,8% (`dungeons_arise:ceryneian_hind` em prado). Shopping e estação ainda usam a grade ampliada.
+O hospital recebeu a mesma regra de sorteio do subúrbio: grade 53/23 da base (estava 60/26), quadrado 7 e raio > 8 das vilas. O cálculo da perda para as vilas dá 89,6% da base, sem bioma, cessão ou encosta; não há pivôs medidos do hospital. Com os dois assim, as outras 116 ficam em 95,1% ou mais, e o cenário teórico de terceiros cai para 88,8% (`dungeons_arise:ceryneian_hind` em prado). Depois de `ecc6e26`, shopping e estação receberam a mesma regra em commit separado (grades 52, cerca de 89,5% da base no cálculo). Com as quatro, a soma das sete fica em 94,75%, as outras 116 em 95,6% ou mais e o cenário teórico de terceiros cai para **82,1%** (`dungeons_arise:kisegi_sanctuary` em prado). Reverter esse commit se o reteste não confirmar a regra ou se a perda de terceiros não for aceita.
 
 Comando dos dois juntos, da raiz do commit, com a base `6d82e8d` para a frequência do hospital:
 

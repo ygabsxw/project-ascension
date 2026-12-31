@@ -172,7 +172,7 @@ ANTES = {
 # 01c3322 mediu 16/30 no subúrbio: a vantagem prevista por subir na ordem de
 # preferência não se confirmou. Estas cidades conservam o sorteio da base,
 # com o quadrado de 7 das vilas mais a distância radial de 8.
-GRADE_DA_BASE = ('residential_suburb', 'abandoned_hospital')
+GRADE_DA_BASE = ('residential_suburb', 'abandoned_hospital', 'shopping_arcade', 'metro_station_ruin')
 
 
 def plano(nominal, tabela):
