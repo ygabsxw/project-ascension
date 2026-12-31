@@ -37,6 +37,7 @@ from audit_structure_progression import (
     STRUCT_DIR,
     is_structure_allowed,
     load_worldgen_index,
+    resolve_barrel_tables,
     resolve_rule,
     structure_cap_for,
 )
@@ -335,6 +336,76 @@ def extract_palette(root: NbtTag) -> list[tuple[str, dict[str, str]]]:
     return out
 
 
+_BARREL_OPEN_HINTS = (
+    "air", "void", "water", "torch", "lantern", "carpet", "button", "lever",
+    "rail", "ladder", "chain", "bars", "pane", "fence", "trapdoor", "door",
+    "slab", "stairs", "sign", "banner", "wire", "cable", "pipe", "rod",
+    "grate", "catwalk", "railing", "scaffolding", "pressure_plate", "vine",
+    "grass", "flower", "candle", "snow", "cobweb", "glass",
+)
+_BARREL_PARTIAL_BLOCKS = {
+    "cluttered:cardboard_box_open",
+    "another_furniture:birch_shelf",
+    "another_furniture:oak_shelf",
+    "another_furniture:spruce_shelf",
+    "supplementaries:sack",
+    "minecraft:chest",
+    "minecraft:trapped_chest",
+    "minecraft:cauldron",
+    "minecraft:grindstone",
+}
+
+
+def _is_non_sealing_neighbor(bname: str | None) -> bool:
+    if bname is None or bname in _BARREL_PARTIAL_BLOCKS:
+        return True
+    short = bname.split(":", 1)[-1]
+    return any(h in short for h in _BARREL_OPEN_HINTS)
+
+
+def _select_spaced_barrels(
+    empty_barrels: list[tuple[tuple[int, int, int], bool]],
+    filled_positions: list[tuple[int, int, int]],
+    budget: int,
+) -> set[tuple[int, int, int]]:
+    """Seleciona deterministicamente até `budget` barris vazios bem distribuídos no espaço."""
+    if budget <= 0 or not empty_barrels:
+        return set()
+    if len(empty_barrels) <= budget:
+        return {pos for pos, _ in empty_barrels}
+
+    # Prioriza barris acessíveis (não selados nas 6 faces) antes dos selados
+    open_cands = sorted([pos for pos, sealed in empty_barrels if not sealed], key=lambda p: (p[1], p[0], p[2]))
+    sealed_cands = sorted([pos for pos, sealed in empty_barrels if sealed], key=lambda p: (p[1], p[0], p[2]))
+    chosen: list[tuple[int, int, int]] = []
+    anchors: list[tuple[int, int, int]] = list(filled_positions)
+
+    def pick_from(pool: list[tuple[int, int, int]]):
+        remaining = list(pool)
+        while remaining and len(chosen) < budget:
+            if not anchors:
+                nxt = remaining.pop(0)
+            else:
+                best_idx = 0
+                best_dist = -1
+                for idx, cand in enumerate(remaining):
+                    dmin = min(
+                        (cand[0] - a[0]) ** 2 + (cand[1] - a[1]) ** 2 + (cand[2] - a[2]) ** 2
+                        for a in anchors
+                    )
+                    if dmin > best_dist:
+                        best_dist = dmin
+                        best_idx = idx
+                nxt = remaining.pop(best_idx)
+            chosen.append(nxt)
+            anchors.append(nxt)
+
+    pick_from(open_cands)
+    if len(chosen) < budget:
+        pick_from(sealed_cands)
+    return set(chosen)
+
+
 def _scan_nbt_worker(args: tuple[str, dict]):
     path_str, rules = args
     nf = Path(path_str)
@@ -350,13 +421,31 @@ def _scan_nbt_worker(args: tuple[str, dict]):
     fixed_counts: collections.Counter[str] = collections.Counter()
     non_air = 0
     rec_blocks: set[str] = set()
+    has_barrel = any(bn == "minecraft:barrel" for bn, _ in pal)
+    pos_to_name: dict[tuple[int, int, int], str] = {}
+    empty_barrel_positions: list[tuple[int, int, int]] = []
+    filled_barrel_positions: list[tuple[int, int, int]] = []
+    size_tag = root.value.get("size")
+    size = tuple(x.value for x in size_tag.value) if size_tag else (0, 0, 0)
+
     for btag in root.value["blocks"].value:
         bd = btag.value
         bname = pal[bd["state"].value][0]
+        pos = tuple(x.value for x in bd["pos"].value)
+        if has_barrel:
+            pos_to_name[pos] = bname
         if bname not in ("minecraft:air", "minecraft:structure_void"):
             non_air += 1
             if bname.partition(":")[0] in RECOVERABLE_NS or bname == "create:track_signal":
                 rec_blocks.add(bname)
+        if bname == "minecraft:barrel":
+            bnbt = bd["nbt"].value if "nbt" in bd else {}
+            has_lt = "LootTable" in bnbt and bool(bnbt["LootTable"].value)
+            has_items = "Items" in bnbt and len(bnbt["Items"].value) > 0
+            if has_lt or has_items:
+                filled_barrel_positions.append(pos)
+            else:
+                empty_barrel_positions.append(pos)
         if bname == "minecraft:jigsaw" and "nbt" in bd:
             nd = bd["nbt"].value
             if "pool" in nd and nd["pool"].value != "minecraft:empty":
@@ -366,12 +455,37 @@ def _scan_nbt_worker(args: tuple[str, dict]):
                 if fs and fs not in ("minecraft:air", "minecraft:structure_void", "minecraft:cave_air"):
                     fixed_counts[fs] += 1
         if bname in relevant:
-            pos_map[bname].append(tuple(x.value for x in bd["pos"].value))
-    return nf.stem, sorted(links), dict(pos_map), dict(fixed_counts), non_air, sorted(rec_blocks)
+            pos_map[bname].append(pos)
+
+    empty_barrels_info: list[tuple[tuple[int, int, int], bool]] = []
+    for pos in empty_barrel_positions:
+        x, y, z = pos
+        sealed = True
+        for dx, dy, dz in ((0, 1, 0), (0, -1, 0), (0, 0, -1), (0, 0, 1), (1, 0, 0), (-1, 0, 0)):
+            nx, ny, nz = x + dx, y + dy, z + dz
+            if 0 <= nx < size[0] and 0 <= ny < size[1] and 0 <= nz < size[2]:
+                nb = pos_to_name.get((nx, ny, nz), "minecraft:air")
+            else:
+                nb = None
+            if _is_non_sealing_neighbor(nb):
+                sealed = False
+                break
+        empty_barrels_info.append((pos, sealed))
+
+    return (
+        nf.stem,
+        sorted(links),
+        dict(pos_map),
+        dict(fixed_counts),
+        non_air,
+        sorted(rec_blocks),
+        empty_barrels_info,
+        filled_barrel_positions,
+    )
 
 
-def _apply_nbt_worker(args: tuple[str, dict, dict, bool]):
-    path_str, pos_changes, state_specs, dry_run = args
+def _apply_nbt_worker(args: tuple[str, dict, dict, dict, bool]):
+    path_str, pos_changes, barrel_loot_plan, state_specs, dry_run = args
     path = Path(path_str)
     stem = path.stem
     root = read_gzip_nbt_typed(path)
@@ -400,6 +514,8 @@ def _apply_nbt_worker(args: tuple[str, dict, dict, bool]):
     counts_after: collections.Counter[str] = collections.Counter()
     new_protected: dict[tuple[int, int, int], tuple[str, dict[str, str], str | None]] = {}
     changed_here = 0
+    barrels_here = 0
+    barrels_by_table: collections.Counter[str] = collections.Counter()
     replaced_block: collections.Counter[str] = collections.Counter()
     replaced_pair: collections.Counter[tuple[str, str]] = collections.Counter()
 
@@ -433,6 +549,27 @@ def _apply_nbt_worker(args: tuple[str, dict, dict, bool]):
             replaced_pair[(bname, sub_block)] += 1
             final_name, final_props = sub_block, new_props
             final_lt = None
+        elif pos in barrel_loot_plan:
+            assert bname == "minecraft:barrel", f"{stem} {pos}: esperava minecraft:barrel, achou {bname}"
+            old_bnbt = dict(bd["nbt"].value) if "nbt" in bd else {}
+            assert "LootTable" not in old_bnbt and not (
+                "Items" in old_bnbt and len(old_bnbt["Items"].value) > 0
+            ), f"{stem} {pos}: tentativa de sobrescrever barril já preenchido"
+            target_lt = barrel_loot_plan[pos]
+            old_bnbt.setdefault("id", nbt_string("minecraft:barrel"))
+            old_bnbt["LootTable"] = nbt_string(target_lt)
+            st_idx = intern_state(bname, bprops)
+            new_bd = {
+                "pos": bd["pos"],
+                "state": nbt_int(st_idx),
+                "nbt": nbt_compound(old_bnbt),
+            }
+            new_blocks_tags.append(nbt_compound(new_bd))
+            changed_here += 1
+            barrels_here += 1
+            barrels_by_table[target_lt] += 1
+            final_name, final_props = bname, bprops
+            final_lt = target_lt
         else:
             st_idx = intern_state(bname, bprops)
             new_bd = {
@@ -452,8 +589,14 @@ def _apply_nbt_worker(args: tuple[str, dict, dict, bool]):
         if final_name in ("minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest", "minecraft:jigsaw") or final_name.endswith("_door"):
             new_protected[pos] = (final_name, final_props, final_lt)
 
+    expected_protected = dict(old_protected)
+    for bpos, target_lt in barrel_loot_plan.items():
+        oname, oprops, olt = expected_protected[bpos]
+        assert oname == "minecraft:barrel" and olt is None
+        expected_protected[bpos] = (oname, oprops, target_lt)
+
     assert len(new_blocks_tags) == old_total_blocks, f"{stem}: contagem de entradas divergente"
-    assert new_protected == old_protected, f"{stem}: alteração indevida em baú/porta/jigsaw/loot"
+    assert new_protected == expected_protected, f"{stem}: alteração indevida em baú/porta/jigsaw/loot"
     air_removals = sum(1 for _, sub in pos_changes.values() if sub == "minecraft:air")
     assert sum(counts_after.values()) == old_non_air - air_removals, f"{stem}: contagem não-ar divergente"
 
@@ -462,7 +605,7 @@ def _apply_nbt_worker(args: tuple[str, dict, dict, bool]):
         root.value["blocks"] = nbt_list(TAG_COMPOUND, new_blocks_tags)
         write_gzip_nbt_typed(path, root)
 
-    return stem, changed_here, dict(replaced_block), dict(replaced_pair), dict(counts_after)
+    return stem, changed_here, barrels_here, dict(barrels_by_table), dict(replaced_block), dict(replaced_pair), dict(counts_after)
 
 
 def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded: bool = False, workers: int = 1) -> dict:
@@ -475,19 +618,21 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
     structures, pools, _ = load_worldgen_index()
     nbt_files = sorted(STRUCT_DIR.glob("*.nbt"))
 
-    # Single scan of all NBTs for jigsaw links + relevant block positions + fixed jigsaw final_states
+    # Single scan of all NBTs for jigsaw links + relevant block positions + fixed jigsaw final_states + barrels
     jigsaw_links: dict[str, list[str]] = {}
     stem_block_positions: dict[str, dict[str, list[tuple[int, int, int]]]] = {}
     stem_fixed_counts: dict[str, dict[str, int]] = {}
     stem_non_air: dict[str, int] = {}
     stem_recoverable: dict[str, set[str]] = {}
+    stem_empty_barrels: dict[str, list[tuple[tuple[int, int, int], bool]]] = {}
+    stem_filled_barrels: dict[str, list[tuple[int, int, int]]] = {}
     scan_args = [(str(p), rules) for p in nbt_files]
     if workers > 1:
         with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
             scan_iter = list(ex.map(_scan_nbt_worker, scan_args))
     else:
         scan_iter = [_scan_nbt_worker(a) for a in scan_args]
-    for stem, links, pos_map, f_cnts, non_air, rec_blks in scan_iter:
+    for stem, links, pos_map, f_cnts, non_air, rec_blks, eb_info, fb_pos in scan_iter:
         jigsaw_links[stem] = links
         stem_non_air[stem] = non_air
         stem_recoverable[stem] = set(rec_blks)
@@ -495,6 +640,10 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
             stem_block_positions[stem] = pos_map
         if f_cnts:
             stem_fixed_counts[stem] = f_cnts
+        if eb_info:
+            stem_empty_barrels[stem] = eb_info
+        if fb_pos:
+            stem_filled_barrels[stem] = fb_pos
 
     struct_to_nbts: dict[str, list[str]] = {}
     for sid, sinfo in structures.items():
@@ -575,16 +724,49 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
                 for stem, pos in ordered[keep_budget:]:
                     plan[stem][pos] = (bname, sub)
 
-    # Parallel apply pass only on NBTs that have changes
+    # Build deterministic barrel loot plan for active non-excluded templates
+    barrel_plan: dict[str, dict[tuple[int, int, int], str]] = {}
+    barrel_cfg = rules.get("barrel_loot_rules", {})
+    max_full_per_tpl = int(barrel_cfg.get("max_full_barrels_per_template", 12))
+    stem_to_active_sids: dict[str, list[str]] = collections.defaultdict(list)
+    for sid, stems in sorted(struct_to_nbts.items()):
+        if not include_excluded and sid in excluded_cfg:
+            continue
+        for stem in stems:
+            if stem not in excluded_templates:
+                stem_to_active_sids[stem].append(sid)
+
+    for stem, sids in sorted(stem_to_active_sids.items()):
+        eb_info = stem_empty_barrels.get(stem)
+        if not eb_info:
+            continue
+        min_access = min(
+            struct_overrides.get(s, dim_tiers.get(structures[s]["dim_key"], 1.0))
+            for s in sids
+        )
+        full_table, overflow_table = resolve_barrel_tables(stem, sids, min_access, rules)
+        filled_pos = stem_filled_barrels.get(stem, [])
+        full_budget = max(0, max_full_per_tpl - len(filled_pos))
+        chosen_full = _select_spaced_barrels(eb_info, filled_pos, full_budget)
+        bmap: dict[tuple[int, int, int], str] = {}
+        for pos, _ in eb_info:
+            bmap[pos] = full_table if pos in chosen_full else overflow_table
+        barrel_plan[stem] = bmap
+
+    # Apply pass only on NBTs that have block changes or barrel loot assignments
     modified_nbts: dict[str, int] = {}
+    modified_block_nbts: set[str] = set()
     replaced_by_block: collections.Counter[str] = collections.Counter()
     replaced_by_pair: collections.Counter[tuple[str, str]] = collections.Counter()
+    barrels_assigned_by_table: collections.Counter[str] = collections.Counter()
+    total_barrels_assigned = 0
     new_nbt_counts: dict[str, collections.Counter[str]] = {}
 
+    all_target_stems = sorted(set(plan.keys()) | set(barrel_plan.keys()))
     work_items = [
-        (str(STRUCT_DIR / f"{stem}.nbt"), pos_changes, state_specs, dry_run)
-        for stem, pos_changes in sorted(plan.items())
-        if pos_changes
+        (str(STRUCT_DIR / f"{stem}.nbt"), plan.get(stem, {}), barrel_plan.get(stem, {}), state_specs, dry_run)
+        for stem in all_target_stems
+        if plan.get(stem) or barrel_plan.get(stem)
     ]
     if work_items:
         if workers > 1:
@@ -592,11 +774,15 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
                 apply_iter = list(ex.map(_apply_nbt_worker, work_items))
         else:
             apply_iter = [_apply_nbt_worker(w) for w in work_items]
-        for stem, changed_here, r_blk, r_pair, cnts in apply_iter:
+        for stem, changed_here, barrels_here, b_by_tbl, r_blk, r_pair, cnts in apply_iter:
             if changed_here > 0:
                 modified_nbts[stem] = changed_here
+                if r_blk:
+                    modified_block_nbts.add(stem)
                 replaced_by_block.update(r_blk)
                 replaced_by_pair.update(r_pair)
+                barrels_assigned_by_table.update(b_by_tbl)
+                total_barrels_assigned += barrels_here
                 new_nbt_counts[stem] = collections.Counter(cnts)
 
     # Third pass: synchronize pack/structures/manifest.json and pack/structures/f19/*.json
@@ -635,8 +821,9 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
             MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     f19_updated: list[str] = []
-    if F19_DIR.is_dir() and modified_nbts:
-        for stem, cnts in sorted(new_nbt_counts.items()):
+    if F19_DIR.is_dir() and modified_block_nbts:
+        for stem in sorted(modified_block_nbts):
+            cnts = new_nbt_counts[stem]
             f19_path = F19_DIR / f"{stem}.json"
             if not f19_path.is_file():
                 continue
@@ -670,8 +857,10 @@ def apply_progression(rules_path: Path, dry_run: bool = False, include_excluded:
         "dry_run": dry_run,
         "excluded_structures": excluded_report,
         "modified_nbts_count": len(modified_nbts),
-        "total_blocks_replaced": sum(modified_nbts.values()),
+        "total_blocks_replaced": sum(replaced_by_block.values()),
         "unique_blocks_replaced": len(replaced_by_block),
+        "total_barrels_assigned": total_barrels_assigned,
+        "barrels_assigned_by_table": dict(sorted(barrels_assigned_by_table.items(), key=lambda kv: (-kv[1], kv[0]))),
         "manifest_updated": manifest_updated,
         "f19_records_updated": f19_updated,
         "modified_nbts": modified_nbts,
@@ -700,9 +889,14 @@ def main():
     print(
         f"{mode}NBTs alterados: {res['modified_nbts_count']} | "
         f"Blocos trocados: {res['total_blocks_replaced']} ({res['unique_blocks_replaced']} IDs únicos) | "
+        f"Barris preenchidos: {res['total_barrels_assigned']} | "
         f"manifest.json: {'atualizado' if res['manifest_updated'] else 'intacto'} | "
         f"fichas F19 atualizadas: {len(res['f19_records_updated'])}"
     )
+    if res["barrels_assigned_by_table"]:
+        print("[LOOT DE BARRIS APLICADO POR TABELA]")
+        for tbl, cnt in res["barrels_assigned_by_table"].items():
+            print(f"  - {tbl}: {cnt}")
     if res["excluded_structures"]:
         print("[EXCEÇÕES TEMPORÁRIAS — PULADAS]")
         for ex in res["excluded_structures"]:

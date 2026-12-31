@@ -106,6 +106,9 @@ def _parse_nbt_worker(args: tuple[str, list[str]]):
     jigsaw_names: set[str] = set()
     loot_tables: set[str] = set()
     bad_bes: list[dict] = []
+    empty_barrels: list[list[int]] = []
+    barrel_total = 0
+    barrel_with_loot = 0
     forbidden_set = set(forbidden_be_keys)
 
     for b in blocks:
@@ -127,6 +130,14 @@ def _parse_nbt_worker(args: tuple[str, list[str]]):
         if bname in ("minecraft:air", "minecraft:structure_void", "minecraft:cave_air"):
             continue
         counts[bname] += 1
+        if bname == "minecraft:barrel":
+            barrel_total += 1
+            has_lt = bool(bnbt and bnbt.get("LootTable"))
+            has_items = bool(bnbt and bnbt.get("Items"))
+            if has_lt or has_items:
+                barrel_with_loot += 1
+            else:
+                empty_barrels.append(list(b["pos"]))
         if bnbt:
             if "LootTable" in bnbt:
                 loot_tables.add(bnbt["LootTable"])
@@ -140,6 +151,9 @@ def _parse_nbt_worker(args: tuple[str, list[str]]):
         "jigsaw_names": sorted(jigsaw_names),
         "loot_tables": sorted(loot_tables),
         "bad_bes": bad_bes,
+        "barrel_total": barrel_total,
+        "barrel_with_loot": barrel_with_loot,
+        "empty_barrels": empty_barrels,
     }
 
 
@@ -273,6 +287,39 @@ def structure_cap_for(sid: str, rule: dict) -> int | None:
     return None
 
 
+def resolve_barrel_tables(stem: str, struct_ids: list[str], min_access: float, rules: dict) -> tuple[str, str]:
+    """Retorna (full_table, overflow_table) para barris de um template/estrutura."""
+    bcfg = rules.get("barrel_loot_rules", {})
+    tier_tables = bcfg.get("tier_tables", {})
+    overflow_cfg = bcfg.get("overflow_tables", {})
+    default_ov = overflow_cfg.get("default", "ascension:barrels/scraps")
+    space_ov = overflow_cfg.get("space", "ascension:barrels/space_scraps")
+
+    if min_access >= 7.2:
+        return tier_tables.get("space_deep", "ascension:barrels/space_deep"), space_ov
+    if min_access >= 7.0:
+        return tier_tables.get("space_t1", "ascension:barrels/space_t1"), space_ov
+    if min_access >= 2.0:
+        return tier_tables.get("frontier", "ascension:barrels/dimension_frontier"), default_ov
+
+    overrides = bcfg.get("template_overrides", {})
+    if stem in overrides:
+        return overrides[stem], default_ov
+
+    kw_groups = bcfg.get("overworld_theme_keywords", [])
+    stem_low = stem.lower()
+    for grp in kw_groups:
+        if any(kw in stem_low for kw in grp.get("keywords", [])):
+            return grp["table"], default_ov
+
+    combined_sids = " ".join(s.lower() for s in struct_ids)
+    for grp in kw_groups:
+        if any(kw in combined_sids for kw in grp.get("keywords", [])):
+            return grp["table"], default_ov
+
+    return bcfg.get("overworld_default", "ascension:barrels/urban"), default_ov
+
+
 def is_structure_allowed(sid: str, rule: dict) -> bool:
     allowed = rule.get("allowed_structures")
     if allowed and sid in allowed:
@@ -342,11 +389,14 @@ def audit(
     block_violations: list[dict] = []
     be_violations: list[dict] = []
     jigsaw_anchor_issues: list[dict] = []
+    empty_barrel_issues: list[dict] = []
     loot_violations: list[dict] = []
     loot_quality_issues: list[dict] = []
     quest_issues: list[dict] = []
     excluded_seen: list[dict] = []
     struct_present_blocks: dict[str, set[str]] = {}
+    active_barrel_total = 0
+    active_barrel_with_loot = 0
 
     # Verifica para TODAS as construções ativas se start_jigsaw_name existe em >=1 peça do start_pool
     for sid, sinfo in sorted(structures.items()):
@@ -399,6 +449,19 @@ def audit(
                 "reason": excluded_cfg[sid].get("reason", "Exceção temporária"),
             })
             continue
+
+        for stem in stems:
+            info = nbt_data[stem]
+            active_barrel_total += info.get("barrel_total", 0)
+            active_barrel_with_loot += info.get("barrel_with_loot", 0)
+            eb = info.get("empty_barrels", [])
+            if eb:
+                empty_barrel_issues.append({
+                    "structure": sid,
+                    "nbt": stem,
+                    "count": len(eb),
+                    "sample_positions": eb[:5],
+                })
 
         for bname, total_cnt in sorted(struct_counts.items()):
             rule = resolve_rule(bname, rules)
@@ -466,9 +529,11 @@ def audit(
 
     if check_loot:
         loot_rules = rules.get("loot_rules", {})
+        existing_loot_ids: set[str] = set()
         for lf in sorted(LOOT_DIR.rglob("*.json")):
             rel = lf.relative_to(LOOT_DIR).with_suffix("").as_posix()
             lt_id = f"ascension:{rel}"
+            existing_loot_ids.add(lt_id)
             sids = sorted(loot_to_structs.get(lt_id, set()))
             if not sids:
                 continue
@@ -559,6 +624,13 @@ def audit(
                             "proposal": lrule.get("proposal", ""),
                         })
 
+        for lt_id, sids_set in sorted(loot_to_structs.items()):
+            if lt_id.startswith("ascension:") and lt_id not in existing_loot_ids:
+                loot_quality_issues.append({
+                    "loot_table": lt_id,
+                    "issue": f"Tabela referenciada por {sorted(sids_set)} não existe em {LOOT_DIR}",
+                })
+
     if check_quests:
         rec_path = FTBQ_CHAPTERS_DIR / "recuperacao_tecnologica.snbt"
         if not rec_path.is_file():
@@ -627,6 +699,10 @@ def audit(
             "violating_structures": len({v["structure"] for v in block_violations}),
             "be_violations": len(be_violations),
             "jigsaw_anchor_issues": len(jigsaw_anchor_issues),
+            "active_barrels_total": active_barrel_total,
+            "active_barrels_with_loot": active_barrel_with_loot,
+            "empty_barrels_count": sum(i["count"] for i in empty_barrel_issues),
+            "empty_barrel_templates": len(empty_barrel_issues),
             "loot_violations": len(loot_violations),
             "loot_quality_issues": len(loot_quality_issues),
             "quest_issues": len(quest_issues),
@@ -636,6 +712,7 @@ def audit(
         "block_violations": block_violations,
         "be_violations": be_violations,
         "jigsaw_anchor_issues": jigsaw_anchor_issues,
+        "empty_barrel_issues": empty_barrel_issues,
         "loot_violations": loot_violations,
         "loot_quality_issues": loot_quality_issues,
         "quest_issues": quest_issues,
@@ -686,7 +763,9 @@ def main():
         f"Violações de blocos: {s['block_violations']} ocorrências "
         f"({s['unique_violating_blocks']} blocos únicos em {s['violating_structures']} estruturas) | "
         f"BlockEntities com carga: {s['be_violations']} | "
-        f"Âncoras jigsaw ausentes: {s['jigsaw_anchor_issues']}{extra}"
+        f"Âncoras jigsaw ausentes: {s['jigsaw_anchor_issues']} | "
+        f"Barris ativos sem loot: {s['empty_barrels_count']} "
+        f"({s['active_barrels_with_loot']}/{s['active_barrels_total']} preenchidos){extra}"
     )
 
     if report["excluded_structures"]:
@@ -701,6 +780,13 @@ def main():
                 f"  - {j['structure']}: pede start_jigsaw_name='{j['start_jigsaw_name']}' "
                 f"em start_pool='{j['start_pool']}', mas nenhuma peça ({j['start_templates']}) tem esse jigsaw"
             )
+
+    if report["empty_barrel_issues"]:
+        print("\n[BARRIS ATIVOS SEM LOOT]")
+        for eb in report["empty_barrel_issues"][:30]:
+            print(f"  - {eb['structure']} ({eb['nbt']}): {eb['count']} barris vazios (ex: {eb['sample_positions'][:3]})")
+        if len(report["empty_barrel_issues"]) > 30:
+            print(f"  ... e mais {len(report['empty_barrel_issues']) - 30} peças.")
 
     if report["be_violations"]:
         print("\n[BLOCK ENTITIES COM DADOS PROIBIDOS]")
@@ -745,6 +831,7 @@ def main():
         report["block_violations"]
         or report["be_violations"]
         or report["jigsaw_anchor_issues"]
+        or report["empty_barrel_issues"]
         or (check_loot and (report["loot_violations"] or report["loot_quality_issues"]))
         or (check_quests and report["quest_issues"])
     )

@@ -3510,5 +3510,108 @@
         ]
       }
     ]
+  },
+  "barrel_loot_rules": {
+    "max_full_barrels_per_template": 12,
+    "tier_tables": {
+      "space_deep": "ascension:barrels/space_deep",
+      "space_t1": "ascension:barrels/space_t1",
+      "frontier": "ascension:barrels/dimension_frontier"
+    },
+    "overflow_tables": {
+      "default": "ascension:barrels/scraps",
+      "space": "ascension:barrels/space_scraps"
+    },
+    "overworld_default": "ascension:barrels/urban",
+    "template_overrides": {
+      "city_mx_clinic_a": "ascension:barrels/hospital",
+      "city_mx_clinic_b": "ascension:barrels/hospital",
+      "genesis_wing_maintenance": "ascension:barrels/workshop",
+      "genesis_wing_vet": "ascension:barrels/hospital",
+      "genesis_visitor_center_a": "ascension:barrels/urban",
+      "p19_genesis_safari_lodge": "ascension:barrels/urban",
+      "p19_link_dock": "ascension:barrels/maritime",
+      "p19_sea_abyssal_lab_research": "ascension:barrels/laboratory",
+      "p19_sea_dome_settlement_homes": "ascension:barrels/urban",
+      "p19_sea_dome_settlement_market": "ascension:barrels/urban"
+    },
+    "overworld_theme_keywords": [
+      {
+        "table": "ascension:barrels/hospital",
+        "keywords": [
+          "hospital",
+          "clinic",
+          "rescue",
+          "quarantine",
+          "vet"
+        ]
+      },
+      {
+        "table": "ascension:barrels/maritime",
+        "keywords": [
+          "port",
+          "sea_",
+          "ocean",
+          "abyss",
+          "ship",
+          "submarine",
+          "marina",
+          "lighthouse",
+          "drydock",
+          "ferry",
+          "tanker",
+          "icebreaker",
+          "fishing",
+          "diver",
+          "atlantis",
+          "dock",
+          "coast"
+        ]
+      },
+      {
+        "table": "ascension:barrels/laboratory",
+        "keywords": [
+          "lab",
+          "data_center",
+          "genesis",
+          "seed_vault",
+          "directorate",
+          "deep_dish",
+          "weather",
+          "radio_hut",
+          "rift_observatory"
+        ]
+      },
+      {
+        "table": "ascension:barrels/workshop",
+        "keywords": [
+          "factory",
+          "industrial",
+          "industry",
+          "bunker",
+          "refinery",
+          "rail",
+          "metro",
+          "mining",
+          "mine",
+          "quarry",
+          "steel",
+          "helios",
+          "thermal",
+          "collider",
+          "wind_ridge",
+          "nuclear",
+          "foundry",
+          "hangar",
+          "airfield",
+          "launch",
+          "aircraft",
+          "convoy",
+          "water_works",
+          "mill",
+          "works"
+        ]
+      }
+    ]
   }
 }
