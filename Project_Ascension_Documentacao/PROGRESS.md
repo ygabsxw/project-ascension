@@ -46,6 +46,23 @@ Na branch `construcoes-tematicas`, a grade de 81 pontos de `663e67d` foi substit
 
 **Falta:** seguir o roteiro de [otimizacao-resultado.md](../docs/otimizacao-resultado.md) nas máquinas reais e decidir sobre as propostas.
 
+## 31/12/2026 — JourneyMap no lugar do Xaero (branch `mapa-journeymap`)
+
+**Estado: troca pronta nos arquivos; nenhum teste em jogo.** Pedido do Cauê. Saem Xaero's Minimap `26.6.0`, Xaero's World Map `1.47.0` e a XaeroLib embutida. Entra o JourneyMap `6.0.12` (Modrinth `lfHFW1mp` / `Gd0iKn8F`), só no cliente. Lock: 374 mods; `core` 369/337/371, `visual` 372/337/374, `fallback` 368/336/370.
+
+- **Versão:** a 6.0.12 só tem correções sobre a 6.0.11. Entre elas: travamento ao sair de um mundo solo, mapa quebrado perto de jogador ou mob em equipe sem cor, e pontos perdidos. Saiu em 30/12, então tem pouco tempo de uso. A 6.0.11 fica como alternativa.
+- **Licença:** todos os direitos reservados. O pack pode incluir o mod se o JAR for baixado do Modrinth ou do CurseForge na instalação. Não colocar o JAR dentro de ZIP distribuído (`overrides/mods`).
+- **Entrada no servidor (lido no bytecode):**
+  - Os canais de rede do Xaero e do JourneyMap são opcionais. A documentação do JourneyMap confirma que o servidor não precisa dele.
+  - O Xaero registra 12 efeitos em `minecraft:mob_effect`, ligado por padrão. O NeoForge 21.1.269 sincroniza esse registro e desconecta o cliente que não tem algum item (`neoforge.network.registries.sync.server-with-unknown-keys`).
+  - Por isso, **um cliente sem Xaero deve ser recusado por um servidor que tenha o Xaero na configuração padrão**. O contrário é aceito. Ordem: servidor primeiro, jogadores depois.
+  - A configuração do servidor hospedado não foi vista.
+- **Compatibilidade (metadados e classes):** Waystones, MineColonies e Create têm integração própria com o JourneyMap, e a 6.0.12 atende às versões mínimas pedidas por MineColonies e Create. O minimapa do FTB Chunks vem desligado por padrão; o mapa de claims continua no M.
+- **Teclas:** vírgula, `Insert`, `Home` e `Ctrl+J` estavam livres no perfil completo. Só valem em instalação nova.
+- **Missões:** `intro_corpse_security` e `p11u_13` mudaram só o texto; os IDs são os mesmos.
+- **Pontos do Xaero:** o JourneyMap tem o botão **Import External** na lista de pontos. Ele lê a pasta `xaero`, que precisa continuar na instância.
+
+**Falta:** abrir o cliente, conferir minimapa, teclas e importação de pontos; entrar em um servidor sem o Xaero; testar as duas saídas para servidor ainda com o Xaero ([SERVIDOR.md](../SERVIDOR.md#troca-do-xaero-pelo-journeymap)). A branch não foi para a `main`.
 
 ## 31/12/2026 — Hotfix de conexão com o Packet Fixer
 

@@ -75,10 +75,10 @@ def build_p11_intro_campaign() -> list[dict]:
                  "Se um colega não enxergar o desbloqueio, peça que saia e entre de novo no servidor. Continuando o problema, confira se ele está mesmo na equipe.",
                  check="Conferi minha equipe FTB Teams, claims e atalhos (Ultimine/Quests/Mapa).", icon="ftbfiltersystem:smart_filter", xp=50, deps=["p11u_00"]),
             step("p11u_13", "Morri. E Agora?", "Corpse, mapa e plano de volta",
-                 "Ao morrer, seus itens ficam em um corpo no local. O histórico de mortes do Corpse guarda a posição, e o mapa do Xaero marca o ponto.",
+                 "Ao morrer, seus itens ficam em um corpo no local. O histórico de mortes do Corpse guarda a posição, e o JourneyMap marca o ponto no mapa.",
                  "Antes de correr de volta, pegue comida, armadura simples e um bloco de fuga. Descubra o que causou a morte: o perigo continua lá.",
                  "Deixe um conjunto reserva perto da cama. Para lava, vazio e espaço, a melhor recuperação é não levar o que você não pode perder.",
-                 check="Localizei o menu de teclas do Xaero e do Corpse.", icon="minecraft:compass", xp=40, deps=["p11u_00"]),
+                 check="Localizei o menu de teclas do JourneyMap e do Corpse.", icon="minecraft:compass", xp=40, deps=["p11u_00"]),
         ],
         cols=5,
     )

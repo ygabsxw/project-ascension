@@ -1,6 +1,6 @@
 # Project Ascension 0.9.0 · Servidor dedicado
 
-Use o ZIP de servidor do perfil escolhido. Clientes `core` e `visual` usam os mesmos **339 mods** de servidor. Para `fallback`, todos devem trocar juntos (**338 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
+Use o ZIP de servidor do perfil escolhido. Clientes `core` e `visual` usam os mesmos **337 mods** de servidor. Para `fallback`, todos devem trocar juntos (**336 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
 
 O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor pode expulsar jogadores em naves Aeronautics em movimento, jetpacks ou armaduras de voo com a mensagem "Flying is not enabled". Isso não concede voo a ninguém; só desliga a expulsão automática. Servidores já instalados precisam mudar essa linha à mão. A whitelist continua obrigatória.
 
@@ -35,6 +35,19 @@ Faça **uma** das opções, só no servidor, e reinicie:
 2. **Se o painel não aceitar argumentos:** em `config/packetfixer.properties` do servidor, troque `timeout=120` por `timeout=20`. O valor precisa ficar abaixo de 30. Ele também reduz o prazo do login para 20 segundos.
 
 Não aumente o `timeout` sozinho: a pergunta demora mais e a queda continua. Os jogadores não precisam mudar nada. O ajuste ainda não foi testado no servidor.
+
+### Troca do Xaero pelo JourneyMap
+
+O JourneyMap fica só no cliente. O servidor não precisa dele nem do Xaero.
+
+**Atualize o servidor primeiro, depois os jogadores.** Por padrão, o Xaero registra 12 efeitos de status no servidor. O NeoForge compara essa lista na entrada e recusa o cliente que não conhece os efeitos (`server-with-unknown-keys`). Um cliente que ainda tem o Xaero entra em um servidor sem ele.
+
+Se o servidor precisar manter o Xaero por enquanto, há duas saídas:
+
+1. **No servidor:** com ele desligado, mude para `false` as opções `register_minimap_status_effects` em `config/xaero/minimap/common.cfg` e `register_status_effects` em `config/xaero/world-map/common.cfg`, e ligue de novo.
+2. **No cliente:** registre os mesmos 12 efeitos por um script de inicialização do KubeJS.
+
+As duas saídas e a ordem de atualização vêm da leitura do código; nenhuma foi testada em jogo.
 
 ### Voz por proximidade e ferramentas FTB Admin (Fase 10)
 

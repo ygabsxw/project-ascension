@@ -11,6 +11,14 @@
 - **O servidor não muda.** A lista de mods, as configurações e os scripts do servidor são os mesmos do commit `c135a3a`; não é preciso reinstalar.
 - Contagens de JARs (cliente/servidor/índice): `core` `372/339/374`, `visual` `373/339/375`, `fallback` `369/338/371`. `core` e `visual` levam mais 3 pacotes de shader. O lock segue com 375 mods, e nenhum mudou de versão.
 
+## 0.9.0 · 31/12/2026 · JourneyMap no lugar do Xaero
+
+- Troca Xaero's Minimap `26.6.0` e Xaero's World Map `1.47.0` pelo JourneyMap `6.0.12` (Modrinth), só no cliente, em `core`, `visual` e `fallback`. **Ainda não foi testado em jogo.**
+- **O servidor precisa ser atualizado antes dos jogadores.** Um servidor com o Xaero na configuração padrão recusa clientes sem ele. Veja a [ordem de atualização](SERVIDOR.md#troca-do-xaero-pelo-journeymap).
+- Em instalação nova, o mapa abre na vírgula, `Insert` cria um ponto, `Home` abre a lista de pontos e `Ctrl+J` mostra ou esconde o minimapa. Quem já joga mantém o próprio `options.txt`.
+- Atualiza o texto de duas missões, sem mudar os IDs.
+- Contagens (cliente/servidor/índice): `core` `369/337/371`, `visual` `372/337/374`, `fallback` `368/336/370`; lock `375 → 374`. O laboratório `cosmonautics` não muda.
+
 ## 0.9.0 · 31/12/2026 · Hotfix de conexão
 
 - Acrescenta o Packet Fixer `3.3.1` (Modrinth, MIT) nos dois lados de `core`, `visual` e `fallback`, com `config/packetfixer.properties`. O motivo foi a queda ao entrar no servidor com `CorruptedFrameException: length wider than 21-bit`. **O erro de 21 bits não voltou, mas a entrada ainda não foi confirmada:** em 31/12 o jogador apareceu online e caiu em "carregando terreno" nas duas tentativas. O ajuste é no servidor e está em [SERVIDOR.md](SERVIDOR.md#queda-em-carregando-terreno). O servidor e todos os jogadores precisam atualizar juntos.

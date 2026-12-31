@@ -83,9 +83,12 @@ def check_profiles():
                     assert entry["env"][side] == ("required" if side in mod["sides"] else "unsupported")
             assert "c7m1mi73" in {m["project_id"] for m in pack.files_for(selected, "client")}, "Packet Fixer fora do cliente"
             check_shaders(profile, selected, client, server)
+            assert "lfHFW1mp" in {m["project_id"] for m in pack.files_for(selected, "client")}, "JourneyMap fora do cliente"
+            assert not any("xaero" in m["filename"].lower() for m in selected["mods"]), "Xaero de volta ao perfil"
             servers[profile] = json.loads(server.read("server-lock.json"))["mods"]
             assert servers[profile] == pack.files_for(selected, "server")
             assert "c7m1mi73" in {m["project_id"] for m in servers[profile]}, "Packet Fixer fora do servidor"
+            assert "lfHFW1mp" not in {m["project_id"] for m in servers[profile]}, "JourneyMap é só do cliente"
             assert not any(n.startswith(("kubejs/client_scripts/", "schematics/")) for n in server.namelist())
             script = "kubejs/client_scripts/02_ascension_desempenho.js"
             assert "overrides/" + script in client.namelist(), "Atalhos de desempenho fora do cliente"

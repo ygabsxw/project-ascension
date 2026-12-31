@@ -17,7 +17,7 @@ Documentação técnica e índice editorial do livro de missões didático em po
 ## 2. Estrutura do livro (6 grupos · 28 capítulos · 181 missões · 14 quest links · 4 tabelas)
 
 ### Grupo 1 · Guia & Primeiros Passos (2 capítulos)
-1. `01_boas_vindas_ftb` — **Bem-vindo, FTB & Sobrevivência** (`10` quests): proposta das 10 eras, FTB Teams, FTB Chunks (claims/force-load), FTB Ultimine, JEI/Jade/Polymorph, Mochilas (`Sophisticated Backpacks`), armazenamento inicial (`Functional Storage`), `Nature's Compass`, `Waystones`, `Corpse`/`Xaero`/`SecurityCraft`.
+1. `01_boas_vindas_ftb` — **Bem-vindo, FTB & Sobrevivência** (`10` quests): proposta das 10 eras, FTB Teams, FTB Chunks (claims/force-load), FTB Ultimine, JEI/Jade/Polymorph, Mochilas (`Sophisticated Backpacks`), armazenamento inicial (`Functional Storage`), `Nature's Compass`, `Waystones`, `Corpse`/`JourneyMap`/`SecurityCraft`.
 2. `02_glossario_sistemas` — **Glossário Técnico & Performance** (`8` quests): `FE`, `SU & RPM`, pressão (`bar`), canais `AE2` vs `RS`, unificação (`Almost Unified`), diferença de oxigênio `Deep Seas` vs `Ad Astra`, performance/`Sodium`/`SSRD`/`Distant Horizons` (LOD) e política de Eras/EMC.
 
 ### Grupo 2 · Campanha Principal — Dez Eras (6 capítulos + 14 quest links)
