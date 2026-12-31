@@ -8,6 +8,7 @@ Junta mobília e usina no relevo, máquinas, loot e barris, desempenho e shaders
 - **SSRD removido** de todos os perfis: fazia a água piscar.
 - **Shader inicial:** Complementary Reimagined `r5.10.1`, desligado. A pasta de ajustes do Mac fica no MakeUp.
 - **Usina nuclear:** entra na regra de máquinas e barris por era.
+- **Colisão da usina:** a Nexus Tower (Ars Additions) e os fósseis de planície e de penhasco (Unusual Prehistory) cedem lugar só à usina. O teste de geração passa a contar blocos do molde perdidos. Não testado em jogo.
 - **Contagens** (cliente/servidor/índice): `core` `370/336/372`, `visual` `371/336/373`, `fallback` `368/336/370`; lock `373`, mais 3 pacotes de shader.
 - **Inventário mais limpo (só no cliente).** Saíram os botões de criativo, dia, noite, chuva e a lixeira duplicada, a barra de perfis e os botões de edição do Inventory Profiles. O minimapa some com o inventário ou um baú aberto. As teclas não mudaram.
 

@@ -381,6 +381,12 @@ PROTECAO = {
 }
 GELO = 'iceandfire:ice_dragon_roost'
 
+# Nascem em cima da usina (docs/teste-geracao-resultado-3.md; o fóssil de penhasco entra por ser da mesma
+# família). Cedem só a ela: ceder a todas as nossas deixaria a torre com 6% da frequência, e o fóssil,
+# que é alvo de missão, com 19%. Assim ficam com mais de 97% e a usina não muda.
+SO_USINA = {'ars_additions:nexus_tower': 32,
+            'unusual_prehistory:plains_fossil': 24, 'unusual_prehistory:cliff_fossil': 24}
+
 # (altura máxima da peça, alcance horizontal máximo) não dominados dos
 # 35 inícios arquivados em espaco-depois, lista do Overworld. O ponto mais
 # alto de uma mina raramente está na sua extremidade. Savana sem amostra.
@@ -417,9 +423,10 @@ def terceiros(tabela, nominal):
         if v['slug'] in CAVERNAS:
             files[DATA / f"tags/worldgen/biome/cavernas/{v['slug']}.json"] = dict(
                 replace=False, values=[dict(id='alexscaves:' + CAVERNAS[v['slug']], required=False)])
-    for t, v in protegidos(tabela).items():
+    so_usina = {t: dict(alcance=[raio] * len(NIVEIS), dims=['minecraft:overworld']) for t, raio in SO_USINA.items()}
+    for t, v in (protegidos(tabela) | so_usina).items():
         perto = []
-        for j in sorted(nominal):
+        for j in [USINA] if t in SO_USINA else sorted(nominal):
             alc = v['alcance'][nivel(tabela, j)]
             if t.startswith(MINA) and (pontos := GALERIAS.get(t.removeprefix(MINA))):
                 base = tabela['altura'].get(j, [40])[0]

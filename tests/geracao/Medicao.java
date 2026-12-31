@@ -487,6 +487,7 @@ public final class Medicao {
         }
         linha.addProperty("baus", baus);
         linha.addProperty("portas", portas);
+        conferirBlocos(nivel, inicio, linha);
         linha.add("pecas", nomes);
         linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
                 .unwrapKey().map(k -> k.location().toString()).orElse("?"));
@@ -589,6 +590,55 @@ public final class Medicao {
         linha.addProperty("colunas_base", base);
         linha.addProperty("colunas_brutas", brutas);
         linha.addProperty("colunas_soterradas", novas);
+    }
+
+    // Outra estrutura por cima pode apagar blocos sem tocar em baú nem porta
+    // (nexus_tower na turbina: 2.040 blocos). Conta o que o molde escreveu e o mundo não tem.
+    private void conferirBlocos(ServerLevel nivel, StructureStart inicio, JsonObject linha) {
+        // Peças vizinhas dividem posições; vale o bloco de qualquer uma delas.
+        Map<BlockPos, Set<String>> esperados = new HashMap<>();
+        for (var p : inicio.getPieces()) {
+            if (!(p instanceof PoolElementStructurePiece peca)) continue;
+            var id = java.util.regex.Pattern.compile("ascension:[a-z0-9_./-]+").matcher(nomeDaPeca(p));
+            if (!id.find()) continue;
+            var molde = nivel.getStructureManager().get(ResourceLocation.parse(id.group()));
+            if (molde.isEmpty()) continue;
+            CompoundTag nbt = molde.get().save(new CompoundTag());
+            var paleta = nbt.getList("palette", Tag.TAG_COMPOUND);
+            var blocos = nbt.getList("blocks", Tag.TAG_COMPOUND);
+            for (int i = 0; i < blocos.size(); i++) {
+                var b = blocos.getCompound(i);
+                String nome = paleta.getCompound(b.getInt("state")).getString("Name");
+                if (nome.equals("minecraft:air") || nome.equals("minecraft:cave_air")
+                        || nome.equals("minecraft:structure_void") || nome.equals("minecraft:jigsaw")) continue;
+                var xyz = b.getList("pos", Tag.TAG_INT);
+                BlockPos pos = peca.getPosition().offset(
+                        new BlockPos(xyz.getInt(0), xyz.getInt(1), xyz.getInt(2)).rotate(peca.getRotation()));
+                esperados.computeIfAbsent(pos, k -> new HashSet<>()).add(nome);
+            }
+        }
+        int perdidos = 0;
+        Map<String, Integer> tipos = new TreeMap<>();
+        for (var e : esperados.entrySet()) {
+            String achado = BuiltInRegistries.BLOCK.getKey(nivel.getBlockState(e.getKey()).getBlock()).toString();
+            if (e.getValue().contains(achado) || conversaoDoJogo(e.getValue(), achado)) continue;
+            perdidos++;
+            tipos.merge(String.join("|", new TreeSet<>(e.getValue())) + " -> " + achado, 1, Integer::sum);
+        }
+        linha.addProperty("blocos_molde", esperados.size());
+        linha.addProperty("blocos_perdidos", perdidos);
+        JsonObject maiores = new JsonObject();
+        tipos.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(8)
+                .forEach(t -> maiores.addProperty(t.getKey(), t.getValue()));
+        linha.add("blocos_perdidos_tipos", maiores);
+    }
+
+    private static boolean conversaoDoJogo(Set<String> molde, String achado) {
+        if (achado.startsWith("lootr:lootr_")) return true; // o Lootr troca baús e barris
+        if (achado.equals("minecraft:dirt")) return molde.contains("minecraft:grass_block")
+                || molde.contains("minecraft:dirt_path") || molde.contains("minecraft:farmland");
+        if (achado.equals("minecraft:grass_block")) return molde.contains("minecraft:dirt");
+        return achado.equals("minecraft:ice") && molde.contains("minecraft:water");
     }
 
     private static boolean chega(Set<BlockPos> vistos, BlockPos q) {

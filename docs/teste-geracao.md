@@ -32,6 +32,7 @@ A saída é 0 para aprovado, 1 para reprovado e 2 quando não deu para concluir.
 | Execução | todo caso escolhido nasce e é medido sem erro | todas |
 | Integridade | nenhum recipiente com loot nem porta a menos que nos NBT das peças | todas |
 | Exclusão | nenhuma interseção de peças com os 38 IDs de proteção adicional | todas |
+| Blocos do molde | até 50 perdidos dentro das peças (limite proposto, sem rodada limpa para calibrar) | usinas; nas outras o relatório só lista |
 | Frequência | pelo menos 10 inícios A+B somando as duas áreas de 800 × 800 chunks, antes da amostragem | duas seeds |
 | Locate | encontra a usina em menos de 5 s em cada origem, raio 100, antes do catálogo | (0, 0), (4000, 4000), (−4000, 4000) em cada seed |
 | Montagem | A com 23 peças e B com 16 | usinas |
