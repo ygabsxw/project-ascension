@@ -2,6 +2,13 @@
 
 ## 0.9.1 · 31/12/2026 · Atualização integrada
 
+Junta mobília e usina no relevo, máquinas, loot e barris, desempenho e shaders, e o JourneyMap. **Sem teste em jogo.** Passos e volta atrás em [docs/atualizacao-0.9.1.md](docs/atualizacao-0.9.1.md). Os itens abaixo, de 0.9.0, descrevem cada parte.
+
+- **Servidor:** saem SSRD, Xaero's Minimap e Xaero's World Map (`339 → 336` mods). Atualize o servidor antes dos jogadores.
+- **SSRD removido** de todos os perfis: fazia a água piscar.
+- **Shader inicial:** Complementary Reimagined `r5.10.1`, desligado. A pasta de ajustes do Mac fica no MakeUp.
+- **Usina nuclear:** entra na regra de máquinas e barris por era.
+- **Contagens** (cliente/servidor/índice): `core` `370/336/372`, `visual` `371/336/373`, `fallback` `368/336/370`; lock `373`, mais 3 pacotes de shader.
 - **Inventário mais limpo (só no cliente).** Saíram os botões de criativo, dia, noite, chuva e a lixeira duplicada, a barra de perfis e os botões de edição do Inventory Profiles. O minimapa some com o inventário ou um baú aberto. As teclas não mudaram.
 
 ## 0.9.0 · 31/12/2026 · Desempenho do cliente e shaders
