@@ -194,12 +194,12 @@ Comando: `python tools/structures_p19/coverage.py` (conta só o que está no Git
 
 - **Causa:** `minecraft:delta` roda depois da construção e troca por lava o piso fechado por baixo e pelos lados, com ar só em cima. Existe no bioma infernal de Vênus e em `ad_astra:mercury_deltas`. Em Vênus, `ad_astra:infernal_spire_column` também ergue colunas dentro da base.
 - **Vênus a e b:** o caminho até os baús virou tijolo do Nether, que os dois deixam em paz (`TRILHAS` e `DEGRAUS` em `structures_p12/entradas.py`). São 17 blocos trocados em `_f19a` e 66 em `_f19b`, onde a escada também sobe dois blocos além do terraço. Nenhum baú mudou de lugar.
-- **Mercúrio, `p19_space_mercury_crawler`:** mesma trilha em 4 pisos do habitáculo, (14, 17, 31), (15, 17, 31), (16, 17, 31) e (18, 17, 31), em `structures_p19/espaco_interno.py`. O resto do corredor tem vão embaixo e o delta não age. Os outros 96.749 blocos do molde são idênticos. No pior caso, antes 1 de 2 baús tinha rota; agora, 2 de 2.
+- **Mercúrio, `p19_space_mercury_crawler`:** mesma trilha em 4 pisos do habitáculo, (14, 17, 31), (15, 17, 31), (16, 17, 31) e (18, 17, 31), em `structures_p19/espaco_interno.py`. O resto do corredor tem vão embaixo e o delta não age. Os outros 96.749 blocos do molde são idênticos. A trilha resiste, mas **o baú (47, 18, 31) continua sem rota no jogo**: ver "Lava pelo teto", abaixo.
 - **`percurso.py`:** o pulo segue a gravidade do planeta (tabela `GRAVIDADE`), aceita vão de até três blocos e, nos planetas, parte do chão 2 blocos abaixo do piso. `--delta` testa o pior caso de lava e colunas nos andares de cima.
 
 | Conferência (30/12, 20:16 a 20:45, moldes finais) | Resultado |
 |---|---|
-| `percurso.py --delta` | 4 construções, 12 de 12 baús com rota |
+| `percurso.py --delta`, refeito às 20:57 com o verificador corrigido | 4 construções, 10 de 12 baús com rota; ver abaixo |
 | `percurso.py --todas` | 123 construções, 762 baús; sem rota só os 6 já conhecidos: 3 por porta de ferro (`genesis_wing_bunker` 2, `metro_station_ruin_b` 1) e 3 em `abandoned_nuclear_plant` |
 | `structures_p19/check.py` | 196 de 196 |
 | `real.py`, `catalog.py`, `spacing.py` | 209 modelos sem divergência; 695 e 621 registros sem mudança |
@@ -218,7 +218,35 @@ Os 6 baús da Terra sem rota no mundo salvo corrigem a conta anterior, que dava 
 
 Os três primeiros baús podem acontecer num mundo de verdade; dá para abrir caminho quebrando pedra. Nada foi mudado por isso.
 
-Falta: ver em jogo, em mundo novo, as trilhas de Vênus e Mercúrio com lava e colunas de verdade.
+### Verificador corrigido (30/12, 21:00)
+
+- **Defeito, achado na revisão:** `pior_caso` marcava a lava com três barreiras, e `alcance` aceitava a barreira como chão. A rota andava por cima da lava. O resultado anterior do `--delta`, 12 de 12, não valia.
+- **Agora:** a lava ocupa só a célula do piso. Lava, outros líquidos perigosos e colunas não servem de apoio. Os dois blocos acima da lava ficam vedados ao corpo, mesmo pulando; a mira passa.
+- **Regressão:** `python tests/phase19/percurso_delta.py`, 12 de 12. O corredor com nove pisos de lava reprova; a versão de c49a99d o aprovava.
+- **`--todas` não foi repetido:** nenhum dos 321 moldes cita lava, barreira ou outro bloco tratado pela regra nova, então a rota sem `--delta` é a mesma.
+
+| Molde | Baús no pior caso |
+|---|---|
+| `venus_atmospheric_lab_f19a` | (26, 9, 12) e (42, 2, 52) com rota |
+| `venus_atmospheric_lab_f19b` | (20, 2, 42) e (38, 9, 18) com rota |
+| `p19_space_venus_vault` | (17, 9, 26) e (28, 9, 34) com rota |
+| `mercury_solar_observatory_f19a` | (22, 16, 30) e (40, 3, 19) com rota |
+| `mercury_solar_observatory_f19b` | (35, 3, 15) com rota; **(46, 7, 34) sem rota**, nem pulando vão de até três blocos |
+| `p19_space_mercury_crawler` | (47, 18, 31) com rota no cálculo, mas ver abaixo; **(22, 15, 25) sem rota** no caso rígido, com rota se valer pular um vão de 1 bloco de lava no convés |
+
+### Lava pelo teto na Usina Terminador (aberto, pede mudança de molde)
+
+No mundo do servidor de teste com c49a99d, a usina nasceu em dois lugares, x 352 z -1099 e x 399 z 70. Nos dois, o baú (47, 18, 31) ficou sem rota. O `delta` trocou por lava a chapa do teto em cima de luminárias; a lava derrubou a luminária, desceu e inundou os cômodos. A trilha do piso estava inteira. O baú (22, 15, 25) teve rota nos dois.
+
+- **Pontos expostos:** as luminárias em (21, 24, 31), (26, 24, 31), (31, 24, 31), (36, 24, 31) e (46, 24, 31). Três cederam num lugar e uma no outro.
+- **Correção proposta, não feita:** tijolo do Nether nas 5 células do teto acima delas, em y 25.
+- **Limite do `--delta`:** ele não calcula lava escorrendo, por isso aprova esse baú. As outras bases também têm luminária sob chapa que pode virar lava. Falta avaliar uma a uma.
+
+No mesmo mundo, Vênus a e b tiveram 2 de 2 baús com rota nos dois lugares de cada uma. Um dos lugares da b não tinha lava.
+
+### Cano trocado em Vênus b
+
+Em `venus_atmospheric_lab_f19b`, o `tfmg:brass_pipe` de (22, 2, 38) virou degrau de tijolo do Nether. É um corte decorativo no cano, mantido de propósito.
 
 ## Pendente em jogo
 

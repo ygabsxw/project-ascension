@@ -59,6 +59,7 @@ GRAVIDADE = {"ad_astra:lunar": 1.622, "rocketnautics:lunar": 1.622, "ad_astra:me
              "adastraplanets:callisto": 1.235, "adastraplanets:triton": .779, "adastraplanets:pluto": .62, "adastraplanets:eris": .82}
 COLUNA = "ad_astra:infernal_venus_barrens"  # além do delta, ergue ad_astra:infernal_spire_column
 DELTA = {COLUNA, "ad_astra:mercury_deltas"}  # têm minecraft:delta, que troca piso fechado por lava
+LAVA, COLUNA_CHEIA = "minecraft:lava", "minecraft:barrier"
 FIRMES = ("bedrock", "nether_bricks", "nether_brick_fence", "nether_brick_stairs", "nether_wart", "chest", "spawner")
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -82,16 +83,23 @@ def pulo(lugares):
     return min(5, int(h))
 
 
+def sem_apoio(nome):
+    """Líquido que queima ou engole e a coluna do pior caso: não dá para ficar em pé em cima."""
+    curto = nome.split(":")[-1]
+    return nome == COLUNA_CHEIA or curto in ("lava", "flowing_lava") or curto.startswith(("still_", "flowing_", "molten_")) or curto.endswith("_fluid_block")
+
+
 def pior_caso(cells, size, acima, coluna):
     """O que o bioma pode fazer dentro da base, tudo de uma vez, conforme o código do jogo e do Ad Astra.
-    Delta: piso com ar só em cima vira lava. Coluna: o ar em cima de qualquer apoio enche até o teto. Os FIRMES ficam de fora dos dois."""
+    Delta: piso com ar só em cima vira lava, só na célula do piso. Coluna: o ar em cima de qualquer apoio enche até o teto.
+    Os FIRMES ficam de fora dos dois. Nem lava nem coluna servem de apoio: ver sem_apoio e vedado em alcance."""
     nome = lambda p: cells.get(p, (AIR,))[0]  # noqa: E731
     firme = lambda p: nome(p).split(":")[1] in FIRMES  # noqa: E731
     out = dict(cells)
     for (x, y, z), v in cells.items():
         if y >= acima and v[0] != AIR and not firme((x, y, z)) and nome((x, y + 1, z)) == AIR \
                 and not any(nome((x + i, y + j, z + k)) == AIR for i, j, k in ((0, -1, 0), (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))):
-            out.update({(x, y + i, z): ("minecraft:barrier", {}) for i in (0, 1, 2) if not i or nome((x, y + i, z)) == AIR})
+            out[x, y, z] = (LAVA, {})
     for x in range(size[0]) if coluna else ():
         for z in range(size[2]):
             apoio = False
@@ -99,7 +107,7 @@ def pior_caso(cells, size, acima, coluna):
                 if nome((x, y, z)) != AIR:
                     apoio = not firme((x, y, z))
                 elif apoio and y > acima:
-                    out[x, y, z] = ("minecraft:barrier", {})
+                    out[x, y, z] = (COLUNA_CHEIA, {})
     return out
 
 
@@ -153,14 +161,17 @@ def alcance(cells, size, modo, livres):
         return vazio if p[1] >= 0 or modo["flutua"] else "terreno"
 
     grades = {p: {d for d in BRACO if dict(v[1] or {}).get(d) == "true"} for p, v in cells.items() if v[0].endswith("_railing")}
-    livre = lambda p: p in grades or passable(nome(p))  # noqa: E731
+    # Os dois blocos acima da lava ficam vedados ao corpo, mas não à mira. Um pulo venceria um vão de lava estreito; aqui não vale,
+    # nem pulando nem caindo: errar o pulo mata, e a borda real da lava muda de mundo para mundo. É o caso mais rígido.
+    vedado = {(x, y + i, z) for (x, y, z), v in cells.items() if v[0].endswith(":lava") for i in (1, 2)}
+    livre = lambda p: p not in vedado and (p in grades or passable(nome(p)))  # noqa: E731
     fechadas = portas.fechadas(cells, livres)
 
     def pode(x, y, z):
         if not (livre((x, y, z)) and livre((x, y + 1, z))):
             return False
         aqui, chao = nome((x, y, z)), nome((x, y - 1, z))
-        return (not passable(chao)) or climbable(aqui) or climbable(chao)
+        return not (passable(chao) or sem_apoio(chao)) or climbable(aqui) or climbable(chao)
 
     def barra(de, para):
         d = {(0, -1): "north", (0, 1): "south", (-1, 0): "west", (1, 0): "east"}.get((para[0] - de[0], para[2] - de[2]))
