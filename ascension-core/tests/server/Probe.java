@@ -96,6 +96,8 @@ public class Probe {
                 .get(Core.id(advanced?"resonant_casing":"precision_casing")).defaultBlockState());
         }
         var state=BuiltInRegistries.BLOCK.get(Core.id(b.machine())).defaultBlockState();
+        for (String name : List.of("sable:silent_assembly_removal","create:non_movable","mekanism:cardboard_blacklist"))
+            check(state.is(TagKey.create(Registries.BLOCK,ResourceLocation.parse(name))),"move "+name);
         level.setBlockAndUpdate(pos,state);
         BlockEntity be=level.getBlockEntity(pos);
         BlockEntityTicker ticker=state.getTicker(level,be.getType());

@@ -119,7 +119,8 @@ for tag, blocks in [('mineable/pickaxe',catalog['blocks']+list(MACHINES)),
                     ('needs_diamond_tool',[m+'_ore' for m in NATURAL])]:
     write(out/'data/minecraft','tags/block/'+tag,{'replace':False,'values':list(map(key,blocks))})
 # Relocation captures block NBT before onRemove would return the inventory.
-for path in ('c/tags/block/relocation_not_supported','create/tags/block/non_movable'):
+for path in ('c/tags/block/relocation_not_supported','create/tags/block/non_movable',
+             'sable/tags/block/silent_assembly_removal'):
     write(out/'data',path,{'replace':False,'values':list(map(key,MACHINES))})
 write(out,'ascensioncore/catalog',catalog)
 write(out,'ascensioncore/processes',processes())
