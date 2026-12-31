@@ -1,0 +1,451 @@
+#!/usr/bin/env python3
+"""Audita todos os NBT de estruturas naturais (e opcionalmente loot tables) contra as regras de progressão.
+
+Falha (exit code 1) quando qualquer construção ativa contém:
+  - bloco cuja etapa mínima (min_tier) excede a etapa de acesso da construção;
+  - bloco de armazenamento/recurso acima do limite (max_count_per_structure);
+  - block entity pré-carregada com itens, energia, fluido ou químicos.
+
+As regras ficam separadas em tools/structure_progression_rules.json.
+
+Uso:
+    python tools/audit_structure_progression.py
+    python tools/audit_structure_progression.py --check-loot
+    python tools/audit_structure_progression.py --include-legacy
+    python tools/audit_structure_progression.py --json dist/auditoria_progressao.json
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import concurrent.futures
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from nbt_lib import read_gzip_nbt
+
+DATA = ROOT / "pack" / "kubejs" / "data" / "ascension"
+STRUCT_DIR = DATA / "structure"
+LOOT_DIR = DATA / "loot_table"
+F19_DIR = ROOT / "pack" / "structures" / "f19"
+MANIFEST_PATH = ROOT / "pack" / "structures" / "manifest.json"
+DEFAULT_RULES = ROOT / "tools" / "structure_progression_rules.json"
+
+SAFE_BE_BLOCKS = {"minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest", "minecraft:jigsaw"}
+
+
+def _parse_nbt_worker(args: tuple[str, list[str]]):
+    path_str, forbidden_be_keys = args
+    nf = Path(path_str)
+    stem = nf.stem
+    nbt = read_gzip_nbt(nf)
+    palette = nbt.get("palette", [])
+    blocks = nbt.get("blocks", [])
+    names = [p.get("Name", "") for p in palette]
+    counts: collections.Counter[str] = collections.Counter()
+    jigsaw_pools: set[str] = set()
+    loot_tables: set[str] = set()
+    bad_bes: list[dict] = []
+    forbidden_set = set(forbidden_be_keys)
+
+    for b in blocks:
+        bname = names[b["state"]]
+        bnbt = b.get("nbt")
+        if bname == "minecraft:jigsaw" and bnbt:
+            pool = bnbt.get("pool")
+            if pool and pool != "minecraft:empty":
+                jigsaw_pools.add(pool)
+            fs = bnbt.get("final_state", "")
+            if fs and not fs.startswith("minecraft:air"):
+                fs_block = fs.partition("[")[0]
+                if fs_block not in ("minecraft:air", "minecraft:structure_void", "minecraft:cave_air"):
+                    counts[fs_block] += 1
+            continue
+        if bname in ("minecraft:air", "minecraft:structure_void", "minecraft:cave_air"):
+            continue
+        counts[bname] += 1
+        if bnbt:
+            if "LootTable" in bnbt:
+                loot_tables.add(bnbt["LootTable"])
+            if bname not in SAFE_BE_BLOCKS and not bname.endswith(("_sign", "_banner")):
+                hits = sorted(forbidden_set & set(bnbt.keys()))
+                if hits:
+                    bad_bes.append({"block": bname, "pos": b["pos"], "keys": hits})
+    return stem, {
+        "counts": dict(counts),
+        "jigsaw_pools": sorted(jigsaw_pools),
+        "loot_tables": sorted(loot_tables),
+        "bad_bes": bad_bes,
+    }
+
+
+def classify_dimension(biomes: list[str], f19_dim: str | None) -> str:
+    if f19_dim:
+        direct = {
+            "minecraft:overworld": "overworld",
+            "minecraft:the_nether": "nether",
+            "minecraft:the_end": "end",
+            "aether:the_aether": "aether",
+            "ad_astra:moon": "moon",
+            "ad_astra:mars": "mars",
+            "ad_astra:mercury": "mercury",
+            "ad_astra:venus": "venus",
+            "ad_astra:glacio": "glacio",
+            "ad_astra:earth_orbit": "orbit",
+            "ad_astra:moon_orbit": "orbit",
+            "ad_astra:mars_orbit": "orbit",
+            "ad_astra:venus_orbit": "orbit",
+            "ad_astra:mercury_orbit": "orbit",
+            "ad_astra:glacio_orbit": "orbit",
+            "adastraplanets:phobos": "phobos",
+            "adastraplanets:io": "io",
+            "adastraplanets:europa": "europa",
+            "adastraplanets:titan": "titan",
+        }
+        if f19_dim in direct:
+            return direct[f19_dim]
+        if f19_dim.startswith("adastraplanets:"):
+            return "outer_planets"
+    # Infer conservatively (lowest access tier if multiple biomes exist)
+    dims = set()
+    for b in biomes:
+        if b == "ad_astra:orbit" or "orbit" in b:
+            dims.add("orbit")
+        elif b.startswith("ad_astra:lunar") or "moon" in b or b.startswith("rocketnautics:lunar"):
+            dims.add("moon")
+        elif b.startswith("ad_astra:martian") or "mars" in b:
+            dims.add("mars")
+        elif b.startswith("ad_astra:mercury"):
+            dims.add("mercury")
+        elif b.startswith("ad_astra:venus") or "venus" in b:
+            dims.add("venus")
+        elif b.startswith("ad_astra:glacio") or "glacio" in b:
+            dims.add("glacio")
+        elif b.startswith("adastraplanets:phobos"):
+            dims.add("phobos")
+        elif b.startswith("adastraplanets:io"):
+            dims.add("io")
+        elif b.startswith("adastraplanets:europa"):
+            dims.add("europa")
+        elif b.startswith("adastraplanets:titan"):
+            dims.add("titan")
+        elif b.startswith("adastraplanets:"):
+            dims.add("outer_planets")
+        elif b.startswith(("aether:", "the_aether:", "deep_aether:")):
+            dims.add("aether")
+        elif any(n in b for n in ("nether", "basalt_deltas", "crimson_forest", "warped_forest", "soul_sand_valley")):
+            dims.add("nether")
+        elif any(e in b for e in ("end_", "the_end")):
+            dims.add("end")
+        else:
+            dims.add("overworld")
+    return sorted(dims)[0] if len(dims) == 1 else ("overworld" if "overworld" in dims else sorted(dims)[0])
+
+
+def load_worldgen_index():
+    f19_meta = {}
+    if F19_DIR.is_dir():
+        for jf in sorted(F19_DIR.glob("*.json")):
+            d = json.loads(jf.read_text(encoding="utf-8"))
+            f19_meta[d["id"]] = d
+
+    structures = {}
+    for sf in sorted((DATA / "worldgen" / "structure").glob("*.json")):
+        sid = sf.stem
+        sdata = json.loads(sf.read_text(encoding="utf-8"))
+        bref = sdata.get("biomes", "")
+        biomes: list[str] = []
+        if isinstance(bref, str) and bref.startswith("#ascension:"):
+            tp = DATA / "tags" / "worldgen" / "biome" / f"{bref.split(':', 1)[1]}.json"
+            if tp.is_file():
+                for v in json.loads(tp.read_text(encoding="utf-8")).get("values", []):
+                    biomes.append(v["id"] if isinstance(v, dict) else v)
+        elif isinstance(bref, str):
+            biomes.append(bref)
+        elif isinstance(bref, list):
+            biomes.extend(bref)
+        dim_key = classify_dimension(biomes, f19_meta.get(sid, {}).get("dimension"))
+        structures[sid] = {
+            "start_pool": sdata.get("start_pool", ""),
+            "biomes": sorted(set(biomes)),
+            "dim_key": dim_key,
+        }
+
+    pools = {}
+    for pf in sorted((DATA / "worldgen" / "template_pool").glob("*.json")):
+        pdata = json.loads(pf.read_text(encoding="utf-8"))
+        locs = [el["element"]["location"] for el in pdata.get("elements", []) if el.get("element", {}).get("location")]
+        pools[f"ascension:{pf.stem}"] = {"fallback": pdata.get("fallback", "minecraft:empty"), "locations": locs}
+
+    legacy_map: dict[str, str] = {}
+    if MANIFEST_PATH.is_file():
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        for w in manifest.get("worldgen_structures", []):
+            sid = w["id"].split(":", 1)[1]
+            for rel in w.get("legacy_templates", []):
+                legacy_map[Path(rel).stem] = sid
+
+    return structures, pools, legacy_map
+
+
+def resolve_rule(block_id: str, rules: dict) -> dict | None:
+    if block_id in rules.get("block_rules", {}):
+        return rules["block_rules"][block_id]
+    if block_id in rules.get("decorative_allowlist", []):
+        return None
+    ns = block_id.split(":", 1)[0]
+    if ns in rules.get("namespace_defaults", {}):
+        return rules["namespace_defaults"][ns]
+    return None
+
+
+def audit(rules_path: Path, include_legacy: bool = False, check_loot: bool = False):
+    rules = json.loads(rules_path.read_text(encoding="utf-8"))
+    dim_tiers: dict[str, float] = rules["dimension_access_tier"]
+    struct_overrides: dict[str, float] = rules.get("structure_access_overrides", {})
+    forbidden_be_keys: list[str] = rules.get("forbidden_block_entity_keys", [])
+
+    structures, pools, legacy_map = load_worldgen_index()
+    nbt_files = sorted(STRUCT_DIR.glob("*.nbt"))
+
+    nbt_data = {}
+    with concurrent.futures.ProcessPoolExecutor() as ex:
+        for stem, info in ex.map(_parse_nbt_worker, [(str(p), forbidden_be_keys) for p in nbt_files]):
+            nbt_data[stem] = info
+
+    # Map each structure to its reachable NBTs
+    struct_to_nbts: dict[str, list[str]] = {}
+    active_nbts: set[str] = set()
+    for sid, sinfo in structures.items():
+        visited_pools: set[str] = set()
+        queue = [sinfo["start_pool"]]
+        reached: set[str] = set()
+        while queue:
+            pid = queue.pop(0)
+            if not pid or pid == "minecraft:empty" or pid in visited_pools:
+                continue
+            visited_pools.add(pid)
+            pinfo = pools.get(pid)
+            if not pinfo:
+                continue
+            if pinfo["fallback"] and pinfo["fallback"] != "minecraft:empty":
+                queue.append(pinfo["fallback"])
+            for loc in pinfo["locations"]:
+                stem = loc.split(":", 1)[1] if ":" in loc else loc
+                if stem not in reached and stem in nbt_data:
+                    reached.add(stem)
+                    for tp in nbt_data[stem]["jigsaw_pools"]:
+                        queue.append(tp)
+        struct_to_nbts[sid] = sorted(reached)
+        active_nbts.update(reached)
+
+    legacy_only = sorted(set(legacy_map.keys()) - active_nbts)
+    orphan_nbts = sorted(set(nbt_data.keys()) - active_nbts - set(legacy_map.keys()))
+
+    block_violations: list[dict] = []
+    be_violations: list[dict] = []
+    loot_violations: list[dict] = []
+
+    # Check active structures (aggregating block counts per structure across its templates)
+    loot_to_structs: dict[str, set[str]] = collections.defaultdict(set)
+    for sid, stems in sorted(struct_to_nbts.items()):
+        dim_key = structures[sid]["dim_key"]
+        access_tier = struct_overrides.get(sid, dim_tiers.get(dim_key, 1.0))
+        struct_counts: collections.Counter[str] = collections.Counter()
+        block_templates: dict[str, list[str]] = collections.defaultdict(list)
+        for stem in stems:
+            info = nbt_data[stem]
+            for lt in info["loot_tables"]:
+                loot_to_structs[lt].add(sid)
+            for be in info["bad_bes"]:
+                be_violations.append({"structure": sid, "nbt": stem, **be})
+            for bname, cnt in info["counts"].items():
+                struct_counts[bname] += cnt
+                block_templates[bname].append(f"{stem}({cnt})")
+
+        for bname, total_cnt in sorted(struct_counts.items()):
+            rule = resolve_rule(bname, rules)
+            if not rule or rule.get("action") == "MANTER":
+                continue
+            min_tier = float(rule.get("min_tier", 1.0))
+            max_cnt = rule.get("max_count_per_structure")
+            tier_fail = min_tier > access_tier
+            count_fail = (max_cnt is not None) and (total_cnt > int(max_cnt))
+            if tier_fail or count_fail:
+                kind = "ETAPA" if tier_fail else "ESTOQUE"
+                if tier_fail and count_fail:
+                    kind = "ETAPA+ESTOQUE"
+                block_violations.append({
+                    "kind": kind,
+                    "scope": "active",
+                    "structure": sid,
+                    "dimension": dim_key,
+                    "access_tier": access_tier,
+                    "block": bname,
+                    "min_tier": min_tier,
+                    "count": total_cnt,
+                    "max_allowed": max_cnt,
+                    "action": rule.get("action", "TROCAR"),
+                    "substitute": rule.get("substitute"),
+                    "doubt": bool(rule.get("doubt", False)),
+                    "templates": block_templates[bname],
+                    "reason": rule.get("reason", ""),
+                })
+
+    if include_legacy:
+        for stem in legacy_only:
+            sid = legacy_map[stem]
+            dim_key = structures.get(sid, {}).get("dim_key", "overworld")
+            access_tier = struct_overrides.get(sid, dim_tiers.get(dim_key, 1.0))
+            info = nbt_data[stem]
+            for be in info["bad_bes"]:
+                be_violations.append({"structure": f"LEGACY:{sid}", "nbt": stem, **be})
+            for bname, cnt in sorted(info["counts"].items()):
+                rule = resolve_rule(bname, rules)
+                if not rule or rule.get("action") == "MANTER":
+                    continue
+                min_tier = float(rule.get("min_tier", 1.0))
+                max_cnt = rule.get("max_count_per_structure")
+                if min_tier > access_tier or (max_cnt is not None and cnt > int(max_cnt)):
+                    block_violations.append({
+                        "kind": "LEGACY",
+                        "scope": "legacy",
+                        "structure": f"LEGACY:{sid}",
+                        "dimension": dim_key,
+                        "access_tier": access_tier,
+                        "block": bname,
+                        "min_tier": min_tier,
+                        "count": cnt,
+                        "max_allowed": max_cnt,
+                        "action": rule.get("action", "TROCAR"),
+                        "substitute": rule.get("substitute"),
+                        "doubt": bool(rule.get("doubt", False)),
+                        "templates": [f"{stem}({cnt})"],
+                        "reason": rule.get("reason", ""),
+                    })
+
+    if check_loot:
+        loot_rules = rules.get("loot_rules", {})
+        for lf in sorted(LOOT_DIR.rglob("*.json")):
+            rel = lf.relative_to(LOOT_DIR).with_suffix("").as_posix()
+            lt_id = f"ascension:{rel}"
+            sids = sorted(loot_to_structs.get(lt_id, set()))
+            if not sids:
+                continue
+            min_access = min(
+                struct_overrides.get(s, dim_tiers.get(structures[s]["dim_key"], 1.0))
+                for s in sids
+            )
+            dims = sorted({structures[s]["dim_key"] for s in sids})
+            data = json.loads(lf.read_text(encoding="utf-8"))
+            seen_items: set[str] = set()
+
+            def walk(entries):
+                for e in entries:
+                    if e.get("type") == "minecraft:item" and e.get("name"):
+                        seen_items.add(e["name"])
+                    walk(e.get("children", []))
+
+            for pool in data.get("pools", []):
+                walk(pool.get("entries", []))
+
+            for item in sorted(seen_items):
+                lrule = loot_rules.get(item)
+                if not lrule:
+                    continue
+                req = float(lrule["min_tier"])
+                if req > min_access:
+                    loot_violations.append({
+                        "loot_table": lt_id,
+                        "item": item,
+                        "min_tier": req,
+                        "min_access_tier": min_access,
+                        "dimensions": dims,
+                        "structures": sids,
+                        "proposal": lrule.get("proposal", ""),
+                    })
+
+    return {
+        "summary": {
+            "total_nbt_files": len(nbt_files),
+            "active_nbts": len(active_nbts),
+            "legacy_only_nbts": len(legacy_only),
+            "orphan_nbts": orphan_nbts,
+            "worldgen_structures": len(structures),
+            "block_violations": len(block_violations),
+            "unique_violating_blocks": len({v["block"] for v in block_violations}),
+            "violating_structures": len({v["structure"] for v in block_violations}),
+            "be_violations": len(be_violations),
+            "loot_violations": len(loot_violations),
+        },
+        "block_violations": block_violations,
+        "be_violations": be_violations,
+        "loot_violations": loot_violations,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Verifica blocos acima da etapa permitida nas construções.")
+    ap.add_argument("--rules", type=Path, default=DEFAULT_RULES, help="Caminho do arquivo JSON de regras.")
+    ap.add_argument("--include-legacy", action="store_true", help="Inclui os 13 NBT legados fora de pool ativo.")
+    ap.add_argument("--check-loot", action="store_true", help="Verifica também tabelas de loot referenciadas.")
+    ap.add_argument("--json", type=Path, default=None, help="Grava relatório completo em JSON.")
+    args = ap.parse_args()
+
+    report = audit(args.rules, include_legacy=args.include_legacy, check_loot=args.check_loot)
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    s = report["summary"]
+
+    print(
+        f"Estruturas: {s['worldgen_structures']} | NBTs lidos: {s['total_nbt_files']} "
+        f"(ativos={s['active_nbts']}, legados={s['legacy_only_nbts']}, órfãos={len(s['orphan_nbts'])})"
+    )
+    print(
+        f"Violações de blocos: {s['block_violations']} ocorrências "
+        f"({s['unique_violating_blocks']} blocos únicos em {s['violating_structures']} estruturas) | "
+        f"BlockEntities com carga: {s['be_violations']}"
+        + (f" | Violações de loot: {s['loot_violations']}" if args.check_loot else "")
+    )
+
+    if report["be_violations"]:
+        print("\n[BLOCK ENTITIES COM DADOS PROIBIDOS]")
+        for v in report["be_violations"]:
+            print(f"  - {v['structure']} ({v['nbt']}) {v['block']} @ {v['pos']}: {v['keys']}")
+
+    if report["block_violations"]:
+        print("\n[BLOCOS ACIMA DA ETAPA OU DO LIMITE DE RECURSO]")
+        by_struct = collections.defaultdict(list)
+        for v in report["block_violations"]:
+            by_struct[(v["structure"], v["dimension"], v["access_tier"])].append(v)
+        for (sid, dim, acc), items in sorted(by_struct.items()):
+            print(f"  {sid} ({dim}, acesso Era {acc:g}):")
+            for v in items:
+                sub = f" -> {v['substitute']}" if v["substitute"] else ""
+                tag = " [DÚVIDA]" if v["doubt"] else ""
+                print(
+                    f"    - [{v['kind']}] {v['block']} x{v['count']} "
+                    f"(req Era {v['min_tier']:g}) => {v['action']}{sub}{tag}"
+                )
+
+    if args.check_loot and report["loot_violations"]:
+        print("\n[TABELAS DE LOOT ACIMA DA ETAPA]")
+        by_item = collections.defaultdict(list)
+        for v in report["loot_violations"]:
+            by_item[(v["item"], v["min_tier"])].append(v)
+        for (item, req), rows in sorted(by_item.items()):
+            tables = [r["loot_table"] for r in rows]
+            print(f"  - {item} (req Era {req:g}): {len(tables)} tabelas ({', '.join(tables[:5])}{'...' if len(tables) > 5 else ''})")
+
+    has_fail = bool(report["block_violations"] or report["be_violations"] or (args.check_loot and report["loot_violations"]))
+    sys.exit(1 if has_fail else 0)
+
+
+if __name__ == "__main__":
+    main()

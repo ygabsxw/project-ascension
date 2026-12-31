@@ -1,0 +1,1208 @@
+{
+  "schema": 1,
+  "description": "Regras de progressão para blocos em estruturas naturais do Project Ascension. Usado por tools/audit_structure_progression.py. Edite min_tier, max_count_per_structure, action e substitute conforme as decisões de balanceamento.",
+  "tier_legend": {
+    "1.0": "Era I — Pedra (Overworld superfície/subsolo/costa, acesso imediato)",
+    "2.0": "Era II — Metais (Create Andesito/Latão, IE Coque/Alto-Forno, Nether, Aether, End conservador)",
+    "3.0": "Era III — Mecânica (Núcleo Elétrico: Alternador, Dynamo, Coil LV, Powah inicial, Petróleo, Veículos)",
+    "4.0": "Era IV — Elétrica (Processador Digital: Mekanism básico, MI elétrico/aço, Oritech, Ender IO, IF, Extended Ind.)",
+    "5.0": "Era V — Digital (Controlador Industrial: AE2, Refined Storage)",
+    "6.0": "Era VI — Nuclear (Controlador Aeroespacial: Fissão/Turbina Mekanism, Extreme Reactors, PCB PNC, Motores Espaciais)",
+    "7.0": "Era VII — Espacial Tier 1 (Órbita da Terra / Lua — Foguete Tier 1)",
+    "7.2": "Era VII — Espacial Tier 2 (Marte / Fobos — Foguete Tier 2, Ostrum)",
+    "7.4": "Era VII — Espacial Tier 3 (Vênus / Mercúrio — Foguete Tier 3, Calorite)",
+    "7.6": "Era VII — Espacial Tier 4 (Glacio — Foguete Tier 4)",
+    "8.0": "Era VIII — Interplanetária (Luas de Júpiter Tier 5, Mekanism Ultimate, Gravity Normalizer, Warp Drive)",
+    "8.5": "Era VIII — Interplanetária (Luas de Saturno Tier 6)",
+    "9.0": "Era IX — Cósmica (Tier 8-10, Antimatéria, Oritech Endgame, Hyper Drive)",
+    "10.0": "Era X — Ascensão"
+  },
+  "dimension_access_tier": {
+    "overworld": 1.0,
+    "nether": 2.0,
+    "aether": 2.0,
+    "end": 2.0,
+    "orbit": 7.0,
+    "moon": 7.0,
+    "mars": 7.2,
+    "phobos": 7.2,
+    "venus": 7.4,
+    "mercury": 7.4,
+    "glacio": 7.6,
+    "io": 8.0,
+    "europa": 8.0,
+    "titan": 8.5,
+    "outer_planets": 8.0
+  },
+  "structure_access_overrides": {},
+  "forbidden_block_entity_keys": [
+    "Items",
+    "items",
+    "inventory",
+    "Inventory",
+    "ForgeCaps",
+    "Energy",
+    "energy",
+    "StoredEnergy",
+    "stored_energy",
+    "Fluid",
+    "fluid",
+    "FluidName",
+    "Fuel",
+    "mekData",
+    "tank",
+    "mana",
+    "source",
+    "source_amount",
+    "chemicals",
+    "gas",
+    "power",
+    "charge"
+  ],
+  "namespace_defaults": {
+    "projecte": { "min_tier": 4.0, "action": "TIRAR", "reason": "Transmutação/EMC fora de estruturas naturais." },
+    "draconicevolution": { "min_tier": 8.0, "action": "TIRAR", "reason": "Endgame Draconic Evolution." },
+    "avaritia": { "min_tier": 9.0, "action": "TIRAR", "reason": "Endgame Re:Avaritia." },
+    "fluxnetworks": { "min_tier": 4.0, "action": "TIRAR", "reason": "Rede sem fio FE travada na Era IV." },
+    "entangled": { "min_tier": 5.0, "action": "TIRAR", "reason": "Acesso remoto travado na Era V." },
+    "tesseract": { "min_tier": 5.0, "action": "TIRAR", "reason": "Transporte interdimensional travado na Era V." },
+    "quarryplus": { "min_tier": 5.0, "action": "TIRAR", "reason": "Mineradora automática travada na Era V." },
+    "industrialforegoingsouls": { "min_tier": 6.0, "action": "TIRAR", "reason": "Aceleração de máquinas travada na Era VI." },
+    "ae2": { "min_tier": 5.0, "action": "TROCAR", "substitute": "factory_blocks:megacell", "reason": "Rede digital ME é pilar da Era V." },
+    "refinedstorage": { "min_tier": 5.0, "action": "TROCAR", "substitute": "factory_blocks:megacell", "reason": "Rede digital RS é pilar da Era V." },
+    "mekanism": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:factory", "reason": "Mekanism é Rota A da Era IV." },
+    "mekanismgenerators": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:fan_side", "reason": "Geradores Mekanism pertencem à Era IV–VI." },
+    "modern_industrialization": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:sturdy", "reason": "Modern Industrialization elétrico/aço pertence à Era IV." },
+    "extended_industrialization": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:wgpanel", "reason": "Addon de máquinas elétricas do MI (Era IV+)." },
+    "oritech": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:engineer", "reason": "Oritech é Rota C da Era IV." },
+    "enderio": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:metalbox", "reason": "Ender IO integra a Rota C da Era IV." },
+    "industrialforegoing": { "min_tier": 4.0, "action": "TROCAR", "substitute": "factory_blocks:grate", "reason": "Industrial Foregoing usa plástico e pertence à Era IV." },
+    "pneumaticcraft": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:metalbox", "reason": "PneumaticCraft inicia na Era III–IV e alimenta o PCB da Era VI." },
+    "bigreactors": { "min_tier": 6.0, "action": "TROCAR", "substitute": "factory_blocks:fan_side", "reason": "Extreme Reactors é Rota B da Era VI (Nuclear)." },
+    "powah": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:wgpanel", "reason": "Powah usa Dielectric Casing (marco Era III) e gera FE." },
+    "ad_astra": { "min_tier": 7.0, "action": "TROCAR", "substitute": "ad_astra:steel_factory_block", "reason": "Máquinas espaciais Ad Astra pertencem à Era VII+." },
+    "ad_astra_giselle_addon": { "min_tier": 7.0, "action": "TROCAR", "substitute": "ad_astra:steel_factory_block", "reason": "Addon espacial Ad Astra (Era VII–VIII)." },
+    "ad_astranautics": { "min_tier": 6.0, "action": "TIRAR", "reason": "Propulsão espacial travada na Era VI." },
+    "rocketnautics": { "min_tier": 7.0, "action": "TROCAR", "substitute": "ad_astra:steel_plating", "reason": "Componentes espaciais Cosmonautics (Era VI–VII)." },
+    "cosmowarp": { "min_tier": 8.0, "action": "TIRAR", "reason": "Tecnologia de dobra espacial (Era VIII–IX)." }
+  },
+  "decorative_allowlist": [
+    "ad_astra:calorite_pillar",
+    "ad_astra:calorite_plating",
+    "ad_astra:calorite_plating_stairs",
+    "ad_astra:chiseled_mars_stone_bricks",
+    "ad_astra:chiseled_venus_stone_bricks",
+    "ad_astra:conglomerate",
+    "ad_astra:cracked_mars_stone_bricks",
+    "ad_astra:desh_plating",
+    "ad_astra:earth_globe",
+    "ad_astra:glacio_cobblestone",
+    "ad_astra:glacio_globe",
+    "ad_astra:glacio_stone",
+    "ad_astra:glacio_stone_bricks",
+    "ad_astra:iron_panel",
+    "ad_astra:iron_pillar",
+    "ad_astra:iron_plating",
+    "ad_astra:iron_plating_slab",
+    "ad_astra:iron_plating_stairs",
+    "ad_astra:mars_cobblestone",
+    "ad_astra:mars_pillar",
+    "ad_astra:mars_sand",
+    "ad_astra:mars_stone",
+    "ad_astra:mars_stone_brick_stairs",
+    "ad_astra:mars_stone_brick_wall",
+    "ad_astra:mars_stone_bricks",
+    "ad_astra:mercury_cobblestone",
+    "ad_astra:mercury_globe",
+    "ad_astra:mercury_stone",
+    "ad_astra:mercury_stone_bricks",
+    "ad_astra:moon_cobblestone",
+    "ad_astra:moon_deepslate",
+    "ad_astra:moon_sand",
+    "ad_astra:moon_stone",
+    "ad_astra:moon_stone_brick_slab",
+    "ad_astra:moon_stone_bricks",
+    "ad_astra:permafrost",
+    "ad_astra:permafrost_bricks",
+    "ad_astra:permafrost_tiles",
+    "ad_astra:polished_mars_stone",
+    "ad_astra:polished_mercury_stone",
+    "ad_astra:polished_moon_stone",
+    "ad_astra:polished_venus_stone",
+    "ad_astra:radio",
+    "ad_astra:small_white_industrial_lamp",
+    "ad_astra:steel_factory_block",
+    "ad_astra:steel_panel",
+    "ad_astra:steel_pillar",
+    "ad_astra:steel_plating",
+    "ad_astra:steel_plating_slab",
+    "ad_astra:steel_plating_stairs",
+    "ad_astra:steel_trapdoor",
+    "ad_astra:vent",
+    "ad_astra:venus_cobblestone",
+    "ad_astra:venus_sand",
+    "ad_astra:venus_sandstone",
+    "ad_astra:venus_sandstone_bricks",
+    "ad_astra:venus_stone",
+    "ad_astra:venus_stone_brick_slab",
+    "ad_astra:venus_stone_brick_stairs",
+    "ad_astra:venus_stone_bricks",
+    "ad_astra:white_flag",
+    "ae2:quartz_glass",
+    "ae2:sky_stone_block",
+    "ae2:smooth_sky_stone_block",
+    "rocketnautics:lunar_aged_basalt",
+    "rocketnautics:lunar_fragmented_rock",
+    "rocketnautics:lunar_loose_regolith",
+    "rocketnautics:lunar_regolith",
+    "rocketnautics:lunar_regolith_brick",
+    "rocketnautics:lunar_rock",
+    "rocketnautics:lunar_rock_smooth",
+    "rocketnautics:lunar_rock_spiky",
+    "rocketnautics:lunar_rock_tall",
+    "rocketnautics:lunar_shattered_regolith",
+    "rocketnautics:lunar_shattered_regolith_slab",
+    "rocketnautics:titanium_casing",
+    "rocketnautics:hologram_block",
+    "rocketnautics:engine_nozzle",
+    "rocketnautics:engine_pipes",
+    "rocketnautics:hose_anchor",
+    "rocketnautics:thruster_mount"
+  ],
+  "block_rules": {
+    "ae2:controller": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:bcircuit",
+      "reason": "Ingrediente direto do marco da Era V (ascension:industrial_controller, Rota A)."
+    },
+    "ae2:drive": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:megacell",
+      "reason": "Exige ae2:engineering_processor e cabo Fluix (Era V)."
+    },
+    "ae2:dense_energy_cell": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:bcircuit",
+      "reason": "Armazenamento energético avançado do AE2 (8x Energy Cell + Calculation Processor, Era V)."
+    },
+    "ae2:molecular_assembler": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Autocrafting AE2 (Formation/Annihilation Core, Era V)."
+    },
+    "ae2:pattern_provider": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Autocrafting AE2 (Era V)."
+    },
+    "ae2:crafting_unit": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:megacell",
+      "reason": "Bloco de CPU de autocrafting AE2 (Calculation + Logic Processor, Era V)."
+    },
+    "ae2:wireless_access_point": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:cables",
+      "reason": "Acesso sem fio ME (Wireless Receiver + Calculation Processor, Era V)."
+    },
+    "ae2:energy_acceptor": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Conversor FE→AE da rede ME (Era V)."
+    },
+    "ae2:inscriber": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Máquina de gravação de processadores AE2 (Era V)."
+    },
+    "refinedstorage:controller": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Ingrediente direto do marco da Era V (ascension:industrial_controller, Rota B)."
+    },
+    "refinedstorage:disk_drive": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:megacell",
+      "reason": "Exige refinedstorage:advanced_processor e machine_casing (Era V)."
+    },
+    "refinedstorage:crafting_grid": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:bcircuit",
+      "reason": "Terminal de rede com bancada do Refined Storage (Era V)."
+    },
+    "refinedstorage:grid": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:bcircuit",
+      "reason": "Terminal de rede do Refined Storage (Era V)."
+    },
+    "refinedstorage:machine_casing": {
+      "min_tier": 5.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "doubt": true,
+      "reason": "Exige quartz_enriched_iron (Era V); também é pedido na quest opcional recuperacao_tecnologica ('Servidores Abandonados')."
+    },
+    "mekanism:chemical_crystallizer": {
+      "min_tier": 8.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Receita exige Ultimate Control Circuit (Era VIII) + Refined Obsidian + Steel Casing."
+    },
+    "mekanism:chemical_dissolution_chamber": {
+      "min_tier": 8.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Receita exige Ultimate Control Circuit (Era VIII) + Refined Obsidian + Steel Casing."
+    },
+    "mekanism:chemical_washer": {
+      "min_tier": 8.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Receita exige Ultimate Control Circuit (Era VIII) + Refined Obsidian + Steel Casing."
+    },
+    "mekanism:isotopic_centrifuge": {
+      "min_tier": 7.6,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:fan_side",
+      "doubt": true,
+      "reason": "Receita exige Ultimate Control Circuit (Era VIII), mas só aparece em Glacio (Tier 4, pós-Nuclear/Calorite)."
+    },
+    "mekanism:crusher": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:grinder",
+      "reason": "Máquina Mekanism (Basic Circuit + Steel Casing = Era IV)."
+    },
+    "mekanism:enrichment_chamber": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Máquina Mekanism de duplicação de minério (Basic Circuit + Steel Casing = Era IV)."
+    },
+    "mekanism:energized_smelter": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Fornalha elétrica Mekanism (Basic Circuit + Steel Casing = Era IV)."
+    },
+    "mekanism:electrolytic_separator": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:piping",
+      "reason": "Separador eletrolítico Mekanism (Alloy Infused + Electrolytic Core = Era IV)."
+    },
+    "mekanism:electric_pump": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:large_pipes",
+      "reason": "Bomba elétrica Mekanism (Steel Casing + Alloy Infused = Era IV)."
+    },
+    "mekanism:chemical_infuser": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:piping",
+      "reason": "Infusor químico Mekanism (Basic Circuit + Steel Casing = Era IV)."
+    },
+    "mekanism:chemical_oxidizer": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:piping",
+      "reason": "Oxidador químico Mekanism (Era IV)."
+    },
+    "mekanism:basic_energy_cube": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:bcircuit",
+      "reason": "Bateria Mekanism (Steel Casing + Energy Tablet + Alloy Infused = Era IV)."
+    },
+    "mekanism:basic_fluid_tank": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Tanque portátil de 32 baldes com Alloy Infused (Era IV)."
+    },
+    "mekanism:basic_chemical_tank": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Tanque químico Mekanism com Ósmio + Alloy Infused (Era IV)."
+    },
+    "mekanism:formulaic_assemblicator": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Autocrafter Mekanism (Era IV)."
+    },
+    "mekanism:metallurgic_infuser": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Porta de entrada do Mekanism (Era IV)."
+    },
+    "mekanism:precision_sawmill": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:grinder",
+      "reason": "Serraria elétrica Mekanism (Era IV)."
+    },
+    "mekanism:pressurized_reaction_chamber": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "PRC do Mekanism (Era IV–VI)."
+    },
+    "mekanism:resistive_heater": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Aquecedor elétrico Mekanism (Era IV)."
+    },
+    "mekanism:rotary_condensentrator": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:piping",
+      "reason": "Condensador rotativo Mekanism (Era IV)."
+    },
+    "mekanismgenerators:heat_generator": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Gerador de energia FE (#ascension:era3_generators, Era III)."
+    },
+    "mekanismgenerators:turbine_casing": {
+      "min_tier": 6.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_plating",
+      "reason": "Bloco estrutural de turbina Mekanism (Era VI Nuclear)."
+    },
+    "mekanismgenerators:turbine_vent": {
+      "min_tier": 6.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:vent",
+      "reason": "Ventilação de turbina Mekanism (Era VI Nuclear)."
+    },
+    "bigreactors:reinforced_turbinecasing": {
+      "min_tier": 6.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:fan_side",
+      "doubt": true,
+      "reason": "Receita exige Cyanite (subproduto de reator nuclear na Era VI); citado na quest opcional recuperacao_tecnologica ('Turbina sem Dono')."
+    },
+    "modern_industrialization:steel_compressor": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:sturdy",
+      "reason": "Máquina de aço do MI (Bronze Compressor + Steel Upgrade, Era III–IV)."
+    },
+    "extended_industrialization:lv_solar_panel": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "minecraft:daylight_detector",
+      "reason": "Painel solar elétrico LV do MI (Analog Circuit + Basic Machine Hull + Motor = Era IV), gera energia grátis."
+    },
+    "oritech:drone_port_block": {
+      "min_tier": 6.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:engineer",
+      "reason": "Exige Superconductor + Advanced Computing Engine + Unholy Intelligence (Endgame Oritech, Era VI+)."
+    },
+    "oritech:laser_arm_block": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:engineer",
+      "reason": "Exige Enderic Lens + Carbon Fibre + Plating (Era IV–V)."
+    },
+    "oritech:assembler_block": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:factory",
+      "reason": "Montadora Oritech (Adamant Ingot + Motor, Era IV)."
+    },
+    "oritech:foundry_block": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Fundição Oritech (Electrum + Motor, Era IV)."
+    },
+    "oritech:pulverizer_block": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:grinder",
+      "reason": "Pulverizador Oritech (Motor + Níquel, Era IV)."
+    },
+    "oritech:charger_block": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:bcircuit",
+      "reason": "Carregador elétrico Oritech (Aço + Energy Pipe, Era IV)."
+    },
+    "oritech:machine_extender": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:sturdy",
+      "reason": "Exige Duratium Ingot + Machine Core 2 + Plating (Era IV–V)."
+    },
+    "oritech:machine_plating_block": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:large_plating",
+      "reason": "Plating do Oritech (Plástico + Aço no Assembler, Era IV)."
+    },
+    "oritech:machine_core_1": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Núcleo de multibloco Oritech (Era IV)."
+    },
+    "powah:solar_panel_starter": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "minecraft:daylight_detector",
+      "reason": "Exige powah:dielectric_casing (Era III) e gera FE grátis no Overworld (42 unidades em uma estrutura)."
+    },
+    "powah:solar_panel_basic": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "minecraft:daylight_detector",
+      "reason": "Exige powah:dielectric_casing + capacitor_basic (Era III–IV) e gera FE grátis."
+    },
+    "powah:energy_cell_basic": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:bcircuit",
+      "reason": "Bateria FE Powah (Dielectric Casing + Capacitor Basic, Era III–IV)."
+    },
+    "powah:thermo_generator_basic": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Gerador termoelétrico Powah (Dielectric Casing, Era III–IV) no Nether (acessível na Era II)."
+    },
+    "createaddition:alternator": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gears",
+      "reason": "Ingrediente direto do marco da Era III (ascension:electrical_core, Rota A)."
+    },
+    "createaddition:electric_motor": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gears",
+      "reason": "Exige Mechanical Crafting + Brass + Capacitor (Era III)."
+    },
+    "createaddition:rolling_mill": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:grinder",
+      "doubt": true,
+      "reason": "Máquina cinética usada na entrada da Era III (chapas/fios); aparece no Overworld (Era I)."
+    },
+    "immersiveengineering:coil_lv": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:copper_casing",
+      "reason": "Ingrediente direto do marco da Era III (ascension:electrical_core, Rota B)."
+    },
+    "immersiveengineering:coil_mv": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:cables",
+      "reason": "Bobina de média tensão (Electrum, Era III)."
+    },
+    "immersiveengineering:coil_hv": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:cables",
+      "reason": "Bobina de alta tensão (Aço, Era III–IV)."
+    },
+    "immersiveengineering:capacitor_lv": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Capacitor FE do IE (dropa inteiro via tile_drop; Era III)."
+    },
+    "immersiveengineering:capacitor_mv": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Capacitor MV do IE (Electrum + Níquel, dropa inteiro via tile_drop; Era III–IV)."
+    },
+    "immersiveengineering:capacitor_hv": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "reason": "Capacitor HV do IE (HOP Graphite + Alumínio, Era IV)."
+    },
+    "immersiveengineering:heavy_engineering": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:engineer",
+      "doubt": true,
+      "reason": "Exige aço + electrum + component_steel (multiblocos pesados Era III–IV); citado na quest opcional recuperacao_tecnologica ('Blocos de Engenharia')."
+    },
+    "immersiveengineering:light_engineering": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Bloco de multibloco IE (component_iron + cobre + sheetmetal, Era II–III)."
+    },
+    "immersiveengineering:radiator": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:old_vents",
+      "reason": "Bloco de multibloco pesado IE (Constantan + Aço, Era III–IV); 35 unidades em uma estrutura do Overworld."
+    },
+    "immersiveengineering:charging_station": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:bcircuit",
+      "reason": "Estação de recarga FE (exige coil_lv + electron_tube, Era III)."
+    },
+    "immersiveengineering:connector_hv": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:cables",
+      "reason": "Conector de alta tensão FE (Alumínio + Insulator, Era III) em p19_helios_wind_ridge (Overworld)."
+    },
+    "immersiveengineering:connector_hv_relay": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:cables",
+      "reason": "Relé de alta tensão FE (Alumínio + Insulating Glass, Era III) em p19_helios_wind_ridge (Overworld)."
+    },
+    "immersiveengineering:blastbrick_reinforced": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:clinker_brick",
+      "reason": "Alto-forno reforçado (exige chapas de aço; 150 blocos em p19_city_steel_mill no Overworld)."
+    },
+    "immersiveengineering:blastbrick": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "minecraft:nether_bricks",
+      "reason": "742 blocos de alto-forno (27 fornos de aço grátis) em p19_city_steel_mill no Overworld (Era I)."
+    },
+    "immersiveengineering:cokebrick": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:clinker_brick",
+      "reason": "1.839 blocos de forno de coque (68 fornos grátis) em p19_city_steel_mill no Overworld (Era I)."
+    },
+    "immersiveengineering:storage_aluminum": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 0,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_aluminum",
+      "reason": "Bloco de armazenamento de metal (descompacta em 9 lingotes): 2.772 blocos = 24.948 lingotes de alumínio em p19_space_orbit_solar_array."
+    },
+    "pneumaticcraft:refinery": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:piping",
+      "reason": "Refinaria PneumaticCraft (abre plástico e cadeia do PCB Era VI); aparece no Overworld (Era I)."
+    },
+    "pneumaticcraft:air_compressor": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Compressor de ar PneumaticCraft (Compressed Iron, Era III–IV) no Overworld (Era I)."
+    },
+    "pneumaticcraft:small_tank": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Tanque de 32 baldes com Compressed Iron (Era III–IV) no Overworld (Era I)."
+    },
+    "pneumaticcraft:thermopneumatic_processing_plant": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "reason": "Planta termopneumática (Era IV); só ocorre ativa em Glacio (Tier 4, permitido lá)."
+    },
+    "tfmg:steel_distillation_controller": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:piping",
+      "reason": "Controlador de destilação TFMG (Heavy Machinery Casing + Steel Mechanism + Electron Tube, Era III) no Overworld (Era I)."
+    },
+    "tfmg:surface_scanner": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Scanner de petróleo TFMG (Heavy Machinery Casing + Steel Mechanism + Electron Tube, Era III) no Overworld."
+    },
+    "tfmg:pumpjack_base": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:sturdy",
+      "reason": "Base de pumpjack TFMG (Steel Fluid Tank + Steel Mechanism + Heavy Machinery Casing, Era III) no Overworld."
+    },
+    "tfmg:freezer": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Freezer TFMG (exige Compressor + Electromagnetic Coil + LPG, Era III–IV) no Overworld."
+    },
+    "tfmg:generator": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gears",
+      "reason": "Gerador elétrico TFMG (Steel Mechanism + Magnet + Capacitor, Era III) no Overworld."
+    },
+    "tfmg:electric_motor": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gears",
+      "reason": "Motor elétrico TFMG (Steel Mechanism + Magnet, Era III) no Overworld."
+    },
+    "tfmg:regular_engine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Motor a combustão TFMG (Aço + Heavy Machinery Casing, Era III) no Overworld."
+    },
+    "tfmg:heavy_machinery_casing": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:industrial_iron_block",
+      "reason": "Carcaça de aço pesado usada em 33 receitas TFMG (Era III); 60 unidades no Overworld e 27 no Nether."
+    },
+    "tfmg:steel_fluid_tank": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "immersiveengineering:sheetmetal_steel",
+      "reason": "Tanque industrial de aço TFMG (Era III) no Overworld."
+    },
+    "tfmg:steel_pipe": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "tfmg:industrial_pipe",
+      "reason": "Tubulação funcional de aço TFMG (Era III): 207 unidades no Overworld (176 em p19_industry_oil_rail_terminal) e 53 no Nether."
+    },
+    "tfmg:steel_mechanical_pump": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:large_pipes",
+      "reason": "Bomba mecânica de aço TFMG (Era III) no Overworld e Nether."
+    },
+    "tfmg:steel_fluid_valve": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "tfmg:industrial_pipe",
+      "reason": "Válvula de fluido de aço TFMG (Era III) no Overworld."
+    },
+    "tfmg:coal_coke_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 0,
+      "action": "TROCAR",
+      "substitute": "minecraft:blackstone",
+      "reason": "Descompacta em 9 coal coke: 89 blocos = 801 coques grátis em p19_city_steel_mill, pulando o Coke Oven."
+    },
+    "createdieselgenerators:diesel_engine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Motor diesel (exige Brass Block + Engine Pistons, Era III) no Overworld."
+    },
+    "createdieselgenerators:large_diesel_engine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:exhaust",
+      "reason": "Motor diesel modular grande (exige Diesel Engine + chapas de latão, Era III): 18 unidades no Overworld."
+    },
+    "createdieselgenerators:pumpjack_bearing": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:industrial_iron_block",
+      "reason": "Rolamento de pumpjack (Era III petróleo) no Overworld."
+    },
+    "create:brass_casing": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "create:andesite_casing",
+      "reason": "Ingrediente direto do marco da Era II (ascension:mechanical_assembly, Rota A)."
+    },
+    "create:brass_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 0,
+      "action": "TROCAR",
+      "substitute": "minecraft:cut_copper",
+      "reason": "Bloco de armazenamento de latão (descompacta em 9 Brass Ingots, marco Era II): 159 no Aether, 15 no Overworld, 26 em Vênus."
+    },
+    "create:railway_casing": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:industrial_iron_block",
+      "reason": "Exige Brass Casing + Sturdy Sheet (obsidiana prensada, Era II–III): 103 unidades no Overworld."
+    },
+    "railways:doubleaxle_bogey": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:industrial_iron_block",
+      "reason": "Dropa create:railway_casing ao quebrar (12 unidades no Overworld)."
+    },
+    "create:mechanical_crafter": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gears",
+      "reason": "Exige Brass Casing + Electron Tube (Era II–III): 9 unidades em p19_nexus_automation_foundry (Overworld)."
+    },
+    "create:mechanical_arm": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gears",
+      "reason": "Exige Brass Casing + Precision Mechanism (Era III): 4 unidades no Overworld."
+    },
+    "create:deployer": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gears",
+      "reason": "Exige Brass Hand + Electron Tube (Era II–III): 4 unidades no Overworld."
+    },
+    "create:crushing_wheel": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:grinder",
+      "reason": "Exige Mechanical Crafters (21 blocos, Era III): 2 unidades em p19_industry_quarry (Overworld)."
+    },
+    "create:blaze_burner": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "minecraft:blast_furnace",
+      "reason": "Pula a captura de Blaze no Nether (gargalo de Latão na Era II): 4 unidades em p19_helios_thermal_plant (Overworld)."
+    },
+    "create:rotation_speed_controller": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "reason": "Exige Brass Casing + Precision Mechanism (Era III); hoje só aparece na Lua (Era VII, permitido lá)."
+    },
+    "create:item_vault": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "createdeco:industrial_iron_hull",
+      "reason": "Cofre industrial do Create (8 unidades no Overworld)."
+    },
+    "create:contraption_controls": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:andesite_casing",
+      "reason": "Exige create:electron_tube (Era III): 4 unidades em p19_directorate_site_zero (Overworld)."
+    },
+    "create:flywheel": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "create:large_cogwheel",
+      "reason": "Exige c:ingots/brass (Era II): aparece em p19_helios_thermal_plant (Overworld Era I)."
+    },
+    "create:track_signal": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:andesite_casing",
+      "doubt": true,
+      "reason": "Exige create:electron_tube + create:railway_casing (Era III); citado na quest opcional recuperacao_tecnologica."
+    },
+    "create:track_station": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:andesite_casing",
+      "reason": "Exige create:railway_casing (Era III) em p19_small_rail_halt (Overworld)."
+    },
+    "railways:semaphore": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:cables",
+      "doubt": true,
+      "reason": "Exige create:electron_tube (Era III): 9 unidades no Overworld; citado na quest opcional recuperacao_tecnologica."
+    },
+    "createdeco:blue_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_blue", "reason": "Herda Item Vault do Create (contêiner funcional + peso de tick/memória em massa)." },
+    "createdeco:brown_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_brown", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:cyan_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_cyan", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:gray_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_gray", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:green_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_green", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:light_blue_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_light_blue", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:orange_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_orange", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:red_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_red", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:white_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_white", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "createdeco:yellow_shipping_container": { "min_tier": 1.0, "max_count_per_structure": 16, "action": "TROCAR", "substitute": "immersiveengineering:sheetmetal_colored_yellow", "reason": "Herda Item Vault do Create em grande quantidade." },
+    "industrialforegoing:conveyor": {
+      "min_tier": 4.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:grate",
+      "reason": "Exige plástico (Era IV): 94 unidades em p19_industry_quarry e p19_nexus_automation_foundry (Overworld)."
+    },
+    "aeronautics:gyroscopic_propeller_bearing": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:andesite_casing",
+      "doubt": true,
+      "reason": "Exige Brass Casing + Gyroscopic Mechanism (Era III veículos) no Overworld (Era I)."
+    },
+    "create_submarine:sonar": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "doubt": true,
+      "reason": "Exige Precision Mechanism + chapas de latão (Era III veículos); citado na quest opcional recuperacao_tecnologica."
+    },
+    "create_submarine:oxygene_diffuser": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:vent",
+      "doubt": true,
+      "reason": "Exige Electron Tube + Redstone Link (Era III) e é ingrediente direto de ascension:abyssal_catalyst (Era X); citado em recuperacao_tecnologica."
+    },
+    "create_submarine:electrolyzer": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:piping",
+      "reason": "Exige Electron Tube + Copper Block (Era III) em p19_sea_abyssal_lab (Overworld)."
+    },
+    "create_submarine:pump_controller": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:piping",
+      "reason": "Exige create:transmitter (Electron Tube + Brass Sheet, Era III) em genesis_aquatic_lagoon e p19_sea_abyssal_lab (Overworld)."
+    },
+    "simulated:throttle_lever": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "minecraft:lever",
+      "reason": "Exige create:brass_casing (Era II) em p19_small_stranded_convoy e p19_small_downed_aircraft (Overworld Era I)."
+    },
+    "simulated:docking_connector": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "create:industrial_iron_block",
+      "reason": "Exige Mechanical Crafting + Brass Casing + Electron Tube (Era III) no Overworld."
+    },
+    "simulated:navigation_table": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "minecraft:cartography_table",
+      "reason": "Exige Brass Casing + Precision Mechanism (Era III) no Overworld."
+    },
+    "simulated:brown_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
+    "simulated:green_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
+    "simulated:light_blue_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
+    "simulated:red_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
+    "simulated:yellow_portable_engine": { "min_tier": 3.0, "action": "TROCAR", "substitute": "factory_blocks:exhaust", "reason": "Motor portátil de veículo (Era III) no Overworld." },
+    "jurassicreborn:dna_processor": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "doubt": true,
+      "reason": "Pula a etapa inicial do Genesis (Fossil Cleaner + Grinder + Digitizer); citado em recuperacao_tecnologica e projeto_genesis."
+    },
+    "jurassicreborn:egg_processor": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Máquina final de criação de ovos Genesis (exige Advanced Circuit) no Overworld (Era I)."
+    },
+    "jurassicreborn:incubator": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:metalbox",
+      "reason": "Incubadora de ovos Genesis (10 unidades em estruturas F19 no Overworld)."
+    },
+    "jurassicreborn:dna_storage": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:megacell",
+      "reason": "Exige jurassicreborn:advanced_circuit (10 unidades no Overworld)."
+    },
+    "jurassicreborn:dna_digitizer": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "refurbished_furniture:computer",
+      "reason": "Leitor de DNA Genesis (pula etapa intermediária) em p19_genesis_secret_bunker."
+    },
+    "jurassicreborn:dna_assembler": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Montador de DNA Genesis em p19_genesis_secret_bunker."
+    },
+    "jurassicreborn:dna_sequencer": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Equipamento Genesis em p19_polar_seed_vault (fora do parque Genesis)."
+    },
+    "jurassicreborn:dna_synthesizer": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Equipamento Genesis em p19_polar_seed_vault (fora do parque Genesis)."
+    },
+    "jurassicreborn:embryonic_machine": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Equipamento Genesis em p19_polar_seed_vault (fora do parque Genesis)."
+    },
+    "jurassicreborn:dna_extractor": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "doubt": true,
+      "reason": "Aparece em p19_polar_seed_vault; docs/phase18 indica dúvida se é decorativo no JR 1.4.2."
+    },
+    "jurassicreborn:steel_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 0,
+      "action": "TROCAR",
+      "substitute": "jurassicreborn:corrugated_steel",
+      "reason": "Bloco de armazenamento (descompacta em 9 jurassicreborn:steel_ingot): 1.683 blocos = 15.147 lingotes de aço em 7 estruturas Genesis no Overworld."
+    },
+    "computercraft:turtle_normal": {
+      "min_tier": 3.0,
+      "action": "TIRAR",
+      "reason": "Robô programável solto (mineração/construção automática) no Overworld (p19_nexus_automation_foundry)."
+    },
+    "computercraft:wireless_modem_advanced": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:cables",
+      "reason": "Exige Ender Eye + Ouro (interdimensional, Era III+) no Overworld (14 unidades) e Nether (2)."
+    },
+    "computercraft:computer_advanced": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "computercraft:computer_normal",
+      "reason": "Computador avançado de ouro (6 unidades no Overworld)."
+    },
+    "computercraft:monitor_advanced": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "computercraft:monitor_normal",
+      "reason": "Monitor colorido de ouro (24 unidades no Overworld)."
+    },
+    "advancedperipherals:geo_scanner": {
+      "min_tier": 3.0,
+      "action": "TROCAR",
+      "substitute": "factory_blocks:gcircuit",
+      "reason": "Scanner de minérios de chunk (exige Diamante + Bloco de Redstone + Peripheral Casing): 2 unidades em p19_small_prospect_mine (Overworld)."
+    },
+    "ad_astra:energizer": {
+      "min_tier": 7.2,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "reason": "Receita exige Ostrum Blocks/Plates (Marte, Tier 2) + Diamond Block; aparece na Lua e em Órbita (acessíveis com Tier 1 antes de Marte)."
+    },
+    "ad_astra:cryo_freezer": {
+      "min_tier": 7.2,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "reason": "Receita exige Ostrum Plates (Marte, Tier 2); aparece em Órbita (orbital_derelict, orbital_fuel_refinery) antes de Marte."
+    },
+    "ad_astra:oxygen_sensor": {
+      "min_tier": 7.2,
+      "action": "TROCAR",
+      "substitute": "ad_astra:iron_panel",
+      "reason": "Receita exige Ostrum Plates (Marte, Tier 2); aparece em orbital_derelict (Órbita Tier 1)."
+    },
+    "ad_astra:gravity_normalizer": {
+      "min_tier": 8.0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_factory_block",
+      "doubt": true,
+      "reason": "Aparece em orbital_derelict (Era VII Tier 1); no pack o normalizador do addon foi travado na Era VIII — conferir se este bloco também deve ser restrito à Era VIII."
+    },
+    "ad_astra:steel_block": {
+      "min_tier": 7.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_plating",
+      "reason": "Bloco de armazenamento de aço (descompacta em 9 lingotes): 145 blocos = 1.305 lingotes em mars_colony_outpost."
+    },
+    "ad_astra:moon_desh_ore": {
+      "min_tier": 7.0,
+      "max_count_per_structure": 8,
+      "action": "TROCAR",
+      "substitute": "ad_astra:moon_stone",
+      "doubt": true,
+      "reason": "44 minérios de Desh em asteroid_mining_rig (bioma ad_astra:orbit, alcançável em Órbita da Terra sem pousar na Lua)."
+    },
+    "cosmowarp:moon_crystal_ore": {
+      "min_tier": 7.0,
+      "max_count_per_structure": 0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:moon_stone",
+      "doubt": true,
+      "reason": "30 minérios de Moon Crystal (base do Warp Crystal Era VIII) em asteroid_mining_rig na órbita Tier 1."
+    },
+    "cosmowarp:crystal_driver": {
+      "min_tier": 7.0,
+      "action": "MANTER",
+      "doubt": true,
+      "reason": "Quest espaco_exploracao_interplanetaria diz que o Crystal Driver pode ser feito antes da Era VIII; porém aparece pronto em deep_space_observatory (Órbita Tier 1)."
+    },
+    "rocketnautics:titanium_block": {
+      "min_tier": 7.0,
+      "max_count_per_structure": 0,
+      "action": "TROCAR",
+      "substitute": "ad_astra:steel_plating",
+      "reason": "Bloco de armazenamento de titânio (descompacta em 9 lingotes): 248 blocos = 2.232 lingotes de titânio em orbital_fuel_refinery."
+    },
+    "rocketnautics:titanium_ore": {
+      "min_tier": 7.0,
+      "max_count_per_structure": 8,
+      "action": "TROCAR",
+      "substitute": "ad_astra:moon_stone",
+      "doubt": true,
+      "reason": "43 minérios de titânio em asteroid_mining_rig (bioma ad_astra:orbit, alcançável em Órbita da Terra Tier 1)."
+    },
+    "ad_astranautics:steel_engine": {
+      "min_tier": 6.0,
+      "action": "TIRAR",
+      "reason": "Bloqueado em eras.json (Era VI); permitido apenas fora da Terra (Lua/Órbita Era VII)."
+    },
+    "rocketnautics:rocket_thruster": {
+      "min_tier": 6.0,
+      "action": "TIRAR",
+      "reason": "Bloqueado em eras.json (Era VI); permitido apenas fora da Terra (Órbita Era VII)."
+    },
+    "rocketnautics:booster_thruster": {
+      "min_tier": 6.0,
+      "action": "TIRAR",
+      "reason": "Bloqueado em eras.json (Era VI); permitido apenas fora da Terra (Lua Era VII)."
+    },
+    "rocketnautics:rcs_thruster": {
+      "min_tier": 6.0,
+      "action": "TIRAR",
+      "reason": "Bloqueado em eras.json (Era VI); permitido apenas fora da Terra (Órbita Era VII)."
+    },
+    "minecraft:lodestone": {
+      "min_tier": 2.0,
+      "action": "TROCAR",
+      "substitute": "minecraft:chiseled_stone_bricks",
+      "reason": "Receita vanilla 1.21.1 exige Netherite Ingot; aparece em p19_nexus_archive_library (Overworld Era I)."
+    },
+    "minecraft:iron_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 4,
+      "action": "TROCAR",
+      "substitute": "create:industrial_iron_block",
+      "reason": "Bloco de armazenamento de ferro usado como parede/estrutura (ex.: 1.440 em Glacio, 220 em Mercúrio, 87 na fábrica, 85 no submarino, 44 na siderúrgica)."
+    },
+    "minecraft:gold_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 2,
+      "action": "TROCAR",
+      "substitute": "minecraft:yellow_terracotta",
+      "reason": "29 blocos = 261 lingotes de ouro em submerged_atlantis_district (Overworld Era I)."
+    },
+    "minecraft:raw_iron_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 8,
+      "action": "TROCAR",
+      "substitute": "minecraft:tuff",
+      "reason": "Pilhas maciças de ferro bruto: 306 em cargo_shipwreck (2.754 ferros) e 155 em deep_mining_shaft (1.395 ferros)."
+    },
+    "minecraft:raw_copper_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 8,
+      "action": "TROCAR",
+      "substitute": "minecraft:cut_copper",
+      "reason": "Pilhas maciças de cobre bruto: 344 em cargo_shipwreck e 205 em deep_mining_shaft."
+    },
+    "minecraft:copper_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 8,
+      "action": "TROCAR",
+      "substitute": "minecraft:cut_copper",
+      "reason": "Blocos de armazenamento de cobre (descompactam em 9 lingotes): 33 em research_vessel_wreck, 30 em p19_city_steel_mill e 40 em p19_space_io_forge."
+    },
+    "minecraft:waxed_copper_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 8,
+      "action": "TROCAR",
+      "substitute": "minecraft:waxed_cut_copper",
+      "reason": "Descompacta diretamente em 9 lingotes de cobre: 172 em p19_sea_reef_station (1.548 cobres), 134 em venus_atmospheric_lab e 74 em p19_small_diver_cache."
+    },
+    "minecraft:coal_block": {
+      "min_tier": 1.0,
+      "max_count_per_structure": 16,
+      "action": "TROCAR",
+      "substitute": "minecraft:basalt",
+      "reason": "Pilhas maciças de carvão: 335 em cargo_shipwreck e 86 em p19_city_steel_mill."
+    },
+    "aether:zanite_block": {
+      "min_tier": 2.0,
+      "max_count_per_structure": 2,
+      "action": "TROCAR",
+      "substitute": "aether:carved_stone",
+      "reason": "25 blocos = 225 gemas de Zanite em p19_aether_sky_observatory."
+    }
+  },
+  "loot_rules": {
+    "pneumaticcraft:printed_circuit_board": { "min_tier": 6.0, "proposal": "TIRAR das 9 tabelas do Overworld (ingrediente direto do marco Era VI aerospace_controller); manter apenas em p17_observatory_vault (Órbita)." },
+    "mekanism:advanced_control_circuit": { "min_tier": 4.0, "proposal": "TIRAR das 10 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor)." },
+    "mekanism:alloy_reinforced": { "min_tier": 4.0, "proposal": "TIRAR de p12_nuclear_core (Overworld, ingrediente direto Era IV); manter em p17_refinery_vault (Órbita)." },
+    "mekanism:basic_energy_cube": { "min_tier": 4.0, "proposal": "TIRAR máquina pronta das 3 tabelas de abandoned_nuclear_plant (Overworld)." },
+    "mekanism:basic_control_circuit": { "min_tier": 4.0, "proposal": "TIRAR das 15 tabelas do Overworld (componente Era IV); manter em p17_shipyard_vault (Órbita)." },
+    "mekanism:alloy_infused": { "min_tier": 4.0, "proposal": "TIRAR das tabelas do Overworld (20 tabelas, componente Era IV); manter nas tabelas espaciais (Era VII+)." },
+    "mekanism:hdpe_sheet": { "min_tier": 4.0, "proposal": "TIRAR de p12_nuclear_core (Overworld); manter em p19_space_europa_dock (Europa)." },
+    "enderio:double_layer_capacitor": { "min_tier": 4.0, "proposal": "TIRAR das 6 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor)." },
+    "enderio:basic_capacitor": { "min_tier": 4.0, "proposal": "TIRAR das 11 tabelas do Overworld (componente Era IV)." },
+    "enderio:dark_steel_ingot": { "min_tier": 4.0, "proposal": "TIRAR das 3 tabelas de abandoned_nuclear_plant (Overworld)." },
+    "oritech:biosteel_ingot": { "min_tier": 4.0, "proposal": "TIRAR das 16 tabelas do Overworld (ingrediente direto do marco Era IV digital_processor)." },
+    "oritech:motor": { "min_tier": 4.0, "proposal": "TIRAR das 6 tabelas do Overworld (componente chave das máquinas Oritech Era IV)." },
+    "modern_industrialization:analog_circuit": { "min_tier": 4.0, "proposal": "TIRAR das 6 tabelas do Overworld (circuito elétrico MI Era IV)." },
+    "ae2:calculation_processor": { "min_tier": 5.0, "proposal": "TIRAR de p19_nexus_data, p19_site_zero_council e p19_end_containment_log (Era V no Overworld/End)." },
+    "ae2:logic_processor": { "min_tier": 5.0, "proposal": "TIRAR das 11 tabelas do Overworld (Era V); manter em p17_observatory_tech (Órbita)." },
+    "ae2:cell_component_1k": { "min_tier": 5.0, "proposal": "TIRAR de p19_nexus_data (Overworld, célula de armazenamento ME Era V)." },
+    "ae2:fluix_crystal": { "min_tier": 5.0, "proposal": "TIRAR das 3 tabelas do Overworld (ingrediente direto do marco Era V); manter em mars_comms." },
+    "ae2:certus_quartz_crystal": { "min_tier": 5.0, "proposal": "Avaliar/TIRAR das 4 tabelas do Overworld (dispensa busca de meteorito AE2)." },
+    "ae2:printed_silicon": { "min_tier": 5.0, "proposal": "TIRAR de abandoned_nuclear_plant (Overworld)." },
+    "refinedstorage:basic_processor": { "min_tier": 5.0, "proposal": "TIRAR das 7 tabelas do Overworld (processador RS Era V)." },
+    "refinedstorage:quartz_enriched_iron": { "min_tier": 5.0, "proposal": "TIRAR das 3 tabelas do Overworld (ingrediente direto do marco Era V)." },
+    "immersiveengineering:coil_lv": { "min_tier": 3.0, "proposal": "TIRAR das 16 tabelas do Overworld (ingrediente direto do marco Era III electrical_core)." },
+    "immersiveengineering:component_electronic_adv": { "min_tier": 4.0, "proposal": "TIRAR de p12_nuclear_core e p19_helios_source (Overworld, Era IV)." },
+    "immersiveengineering:component_electronic": { "min_tier": 3.0, "proposal": "TIRAR das 9 tabelas do Overworld (Era III–IV)." },
+    "immersiveengineering:component_steel": { "min_tier": 3.0, "proposal": "TIRAR das tabelas do Overworld (Era III)." },
+    "immersiveengineering:component_iron": { "min_tier": 2.0, "proposal": "Avaliar/reduzir nas 31 tabelas do Overworld (ingrediente direto do marco Era II mechanical_assembly, Rota B)." },
+    "create:brass_ingot": { "min_tier": 2.0, "proposal": "Avaliar/TIRAR das 49 tabelas do Overworld (ingrediente direto do marco Era II, pula Blaze Burner)." },
+    "create:electron_tube": { "min_tier": 3.0, "proposal": "TIRAR das 15 tabelas do Overworld (ingrediente direto do marco Era III)." },
+    "create:precision_mechanism": { "min_tier": 3.0, "proposal": "TIRAR das 19 tabelas do Overworld (componente caro Era III)." },
+    "create:railway_casing": { "min_tier": 3.0, "proposal": "TIRAR das 2 tabelas do Overworld (exige Brass Casing + Sturdy Sheet)." },
+    "create_submarine:oxygene_diffuser": { "min_tier": 3.0, "proposal": "TIRAR das 6 tabelas do Overworld (máquina Era III e ingrediente direto de abyssal_catalyst)." },
+    "create_submarine:sonar": { "min_tier": 3.0, "proposal": "TIRAR das 6 tabelas do Overworld (máquina Era III com Precision Mechanism)." },
+    "createdieselgenerators:distillation_controller": { "min_tier": 3.0, "proposal": "TIRAR das 3 tabelas do Overworld (controlador de torre de destilação Era III)." },
+    "tfmg:surface_scanner": { "min_tier": 3.0, "proposal": "TIRAR das 3 tabelas do Overworld (máquina TFMG Era III)." },
+    "tfmg:steel_mechanism": { "min_tier": 3.0, "proposal": "TIRAR das 5 tabelas do Overworld (componente Era III)." },
+    "tfmg:circuit_board": { "min_tier": 3.0, "proposal": "TIRAR de p12_refinery_control (Overworld)." },
+    "industrialforegoing:plastic": { "min_tier": 4.0, "proposal": "TIRAR das 25 tabelas do Overworld (pula cadeia de látex/plástico Era IV)." },
+    "tfmg:plastic_sheet": { "min_tier": 3.0, "proposal": "TIRAR das 10 tabelas do Overworld (unificado com #c:plastics, pula refino Era III–IV)." },
+    "pneumaticcraft:ingot_iron_compressed": { "min_tier": 3.0, "proposal": "TIRAR das 16 tabelas do Overworld (pula entrada do PneumaticCraft)." },
+    "ad_astra_giselle_addon:rocket_sensor": { "min_tier": 6.0, "proposal": "TIRAR de airport_tower (Overworld, item espacial Era VI+)." },
+    "ad_astra:ostrum_ingot": { "min_tier": 7.2, "proposal": "TIRAR de lunar_parts (Lua) e p12_orbital (Órbita Tier 1) — Ostrum é metal exclusivo de Marte (Tier 2) e ingrediente do marco Era VII." },
+    "ad_astra:ostrum_plate": { "min_tier": 7.2, "proposal": "TIRAR de p17_observatory_vault e p17_refinery_vault (Órbita Tier 1, antes de Marte)." },
+    "ad_astra:cryo_freezer": { "min_tier": 7.2, "proposal": "TIRAR máquina pronta de p17_refinery_vault (Órbita Tier 1, receita exige Ostrum de Marte)." },
+    "ad_astra:energizer": { "min_tier": 7.2, "proposal": "TIRAR máquina pronta de p17_refinery_vault (Órbita Tier 1, receita exige Ostrum de Marte)." },
+    "adastraplanets:abyssium_nugget": { "min_tier": 8.0, "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — Abyssium é metal de Europa (Tier 5, Era VIII)." },
+    "adastraplanets:albedon_nugget": { "min_tier": 8.0, "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — metal de planeta externo (Era VIII+)." },
+    "adastraplanets:aurorium_nugget": { "min_tier": 8.0, "proposal": "TIRAR de p12_orbital (Órbita Tier 1, Era VII) — Aurorium é metal de Ganimedes (Tier 5, Era VIII)." },
+    "cosmowarp:warp_crystal": { "min_tier": 8.0, "proposal": "TIRAR de p17_asteroid_vault e p17_observatory_vault (Órbita Tier 1, Era VII — componente do Warp Drive Era VIII)." },
+    "ad_astra:calorite_ingot": { "min_tier": 7.4, "proposal": "Avaliar em p12_mercury_obs (Mercúrio é Tier 3 igual a Vênus, mas Calorite é nativo de Vênus); manter em Vênus e Glacio." },
+    "ascension:ancient_telemetry_chip": { "min_tier": 4.0, "proposal": "DÚVIDA: Phase 4 previa só em Ancient City/Stronghold/Lua, mas hoje está em 25+ tabelas de superfície do Overworld (atalho para 2x digital_processor)." },
+    "minecraft:diamond_pickaxe": { "min_tier": 2.0, "proposal": "Avaliar/TIRAR de p12_mine_core (Overworld Era I, pula a picareta de ferro da Era I)." },
+    "minecraft:totem_of_undying": { "min_tier": 3.0, "proposal": "Avaliar/TIRAR de p12_hospital_vault (Overworld Era I, item de Woodland Mansion/Raid)." },
+    "minecraft:enchanted_golden_apple": { "min_tier": 3.0, "proposal": "Avaliar/TIRAR de p12_hospital_vault (Overworld Era I)." }
+  }
+}
