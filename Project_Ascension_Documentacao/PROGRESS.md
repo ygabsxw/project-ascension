@@ -1,8 +1,14 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Cômodos sem broto e cubo da bilheteria
+
+No Overworld o broto vem de `patch_sprouts_*` (9 biomas do BOP, na altura da superfície original), e não de `sprouts_undergrowth`, que só existe no bioma `undergrowth` do Nether. O filtro é o mesmo, então `cave_air` vale para os dois. `tools/apply_interior_air.py` grava como `cave_air` o ar com teto e paredes nas construções desses biomas (127 peças de 172); cômodo com piso de terra, pátio e área aberta ficam. O `apply_structure_progression.py` chama o passo no final. Corredor que continua na peça vizinha pode ficar de fora. Não testado em jogo.
+
+Dos cubos das outras oito construções, só o da bilheteria de `shopping_arcade_b` era solto e virou `supplementaries:jar`. Os demais são velas de barco, boias, carroceria de vagão, tanque, mastro de sinal e resto de parede. A regeneração também redistribuiu 21 blocos de musgo e capim no telhado dessa peça.
+
 ## 31/12/2026 — Bunker sem cubo solto e sem broto
 
-Os 21 cubos de cor sobre estantes, tábuas e toras saíram (`BUNKER_TOPOS`). O broto visto pelo Dev Mine é `biomesoplenty:sprout`: a feature `sprouts_undergrowth` sorteia em toda a altura do mundo, depois da estrutura, em qualquer `minecraft:air`. `sem_vegetacao` grava o interior como `cave_air`, que o filtro dela não aceita. Outras construções com interior em biomas com essa feature têm a mesma exposição. Falta confirmar em jogo.
+Os 21 cubos de cor sobre estantes, tábuas e toras saíram (`BUNKER_TOPOS`). O broto visto pelo Dev Mine é `biomesoplenty:sprout`, colocado depois da estrutura em qualquer `minecraft:air`. `sem_vegetacao` grava o interior como `cave_air`, que esse filtro não aceita. Falta confirmar em jogo.
 
 ## 31/12/2026 — Versão 0.9.1 e colisão da usina
 

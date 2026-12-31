@@ -20,6 +20,10 @@ Relevo sintético e caminhada da borda até os alvos (`acessos` de `tools/previa
 | Rampa leve, quatro direções | 1/1 | 31/31 | 14.446 → 3.749 (0°), 14.778 → 2.389 (180°) |
 | Encosta de um bloco a cada quatro | 1/1 | 31/31 | 29.485 → 7.372 |
 
+Em doze relevos irregulares (seis, em duas orientações) e num terreno até 10 blocos mais baixo em volta, também 1/1 porta e 31/31 baús e barris.
+
+A [rodada de integração](teste-integracao-resultado.md) (`claude/teste-integracao`, `9155e64`) achou 2 de 6 laboratórios sem acesso a pé, por um fosso que o `beard_thin` cava em volta da plataforma. Esta versão não usa `beard_thin`, e o talude só desce a partir do piso. Falta repetir os dois casos.
+
 O "antes" usa uma aproximação do `beard_thin`. Na encosta, o maior degrau de terreno cai de 12 para 8 blocos: ainda há arrimo de pedra visível no lado baixo do núcleo, e as alturas das peças chegam a diferir 22 blocos.
 
 `teste_mobilia.py` (remonta as peças em terreno plano), `audit_scenarios.py`, `audit_structures.py`, `audit_structure_progression.py --check-all`, `percurso.py field_lab --todas`, `spacing.py`, `teste_exclusao.py` e `teste_criterios_usina.py` passam. A usina sai byte a byte igual após a generalização do montador.
@@ -30,4 +34,4 @@ O "antes" usa uma aproximação do `beard_thin`. Na encosta, o maior degrau de t
 python3 tests/geracao/teste_geracao.py --eula --so ascension:field_lab --por-relevo-prioridade 10 --minutos 60
 ```
 
-Conferir as nove peças em cada início, baús e porta a pé, soterramento e a aparência em morro. Chunks já gerados não mudam.
+Repetir na seed 19001918 os casos (2104, −472) e (1064, −3432). Conferir as nove peças em cada início, ausência de fosso, baús e porta a pé, soterramento e a aparência em morro. Chunks já gerados não mudam.

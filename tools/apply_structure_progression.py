@@ -900,6 +900,8 @@ def main():
     args = ap.parse_args()
 
     res = apply_progression(args.rules, dry_run=args.dry_run, include_excluded=args.include_excluded, workers=args.workers)
+    from apply_interior_air import aplicar as interiores_sem_broto
+    interiores_sem_broto(args.dry_run)          # depois das trocas, que podem abrir ar novo dentro de cômodo
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
