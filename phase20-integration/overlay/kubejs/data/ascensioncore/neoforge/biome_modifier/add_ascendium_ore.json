@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#ascensioncore:ore_habitats/ascendium",
+  "features": "ascensioncore:ascendium_ore",
+  "step": "underground_ores"
+}

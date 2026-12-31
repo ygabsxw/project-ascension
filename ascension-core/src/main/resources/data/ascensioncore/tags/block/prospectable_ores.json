@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "ascensioncore:ascendium_ore",
+    "ascensioncore:abyssium_ore",
+    "ascensioncore:lunarium_ore",
+    "ascensioncore:solarite_ore",
+    "ascensioncore:cryonite_ore",
+    "ascensioncore:voidium_ore",
+    "ascensioncore:astralium_ore"
+  ]
+}
