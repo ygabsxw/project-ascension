@@ -1,5 +1,9 @@
 # Histórico do Project Ascension
 
+## Menu inicial e carregamento (branch `claude/menu`)
+
+Menu com a arte do pack, botão **Entrar no servidor** e telas de entrada no mundo e no servidor com dica. Só cliente, sem mod novo. Detalhes em [docs/menu.md](docs/menu.md).
+
 ## 0.9.1 · 31/12/2026 · Atualização integrada
 
 Junta mobília e usina no relevo, máquinas, loot e barris, desempenho e shaders, e o JourneyMap. **Sem teste em jogo.** Passos e volta atrás em [docs/atualizacao-0.9.1.md](docs/atualizacao-0.9.1.md). Os itens abaixo, de 0.9.0, descrevem cada parte.

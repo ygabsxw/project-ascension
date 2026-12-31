@@ -1,0 +1,146 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = level_loading_screen
+  render_custom_elements_behind_vanilla = false
+  is_enabled = true
+  widget_identifier_revision = 2
+  layout_index = 0
+}
+
+customization {
+  action = setscale
+  scale = 1.0
+}
+
+customization {
+  action = autoscale
+  basewidth = 960
+  baseheight = 540
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+menu_background {
+  instance_identifier = pa_fundo_level_loading_screen
+  background_type = image
+  image_path = [source:local]/config/fancymenu/assets/ascension/fundo.jpg
+}
+
+element {
+  element_type = image
+  instance_identifier = pa_logo
+  source = [source:local]/config/fancymenu/assets/ascension/logo.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -165
+  y = -195
+  width = 330
+  height = 101
+}
+
+element {
+  element_type = image
+  instance_identifier = pa_placa
+  source = [source:local]/config/fancymenu/assets/ascension/placa_dica.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -240
+  y = 154
+  width = 480
+  height = 50
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = pa_dica
+  source = {"placeholder":"randomtext","values":{"path":"/config/fancymenu/assets/ascension/dicas.txt","interval":"20"}}
+  source_mode = direct
+  interactable = false
+  auto_line_wrapping = true
+  scale = 1.5
+  markdown_look = classic
+  markdown_style_text_color = #F7F2E6FF
+  markdown_style_text_shadow = true
+  markdown_style_padding = 0
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -183
+  y = 163
+  width = 421
+  height = 36
+}
+
+element {
+  element_type = progress_bar
+  instance_identifier = pa_barra
+  progress_source = {"placeholder":"world_load_progress"}
+  value_mode = percentage
+  direction = right
+  background_texture = [source:local]/config/fancymenu/assets/ascension/barra_fundo.png
+  bar_texture = [source:local]/config/fancymenu/assets/ascension/barra_cheia.png
+  smooth_filling_animation = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -240
+  y = 129
+  width = 480
+  height = 17
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = pa_status
+  source = Carregando o mundo...
+  source_mode = direct
+  interactable = false
+  auto_line_wrapping = true
+  scale = 1.5
+  markdown_look = classic
+  markdown_style_text_color = #F7F2E6FF
+  markdown_style_text_shadow = true
+  markdown_style_padding = 0
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -240
+  y = 107
+  width = 300
+  height = 18
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = pa_porcentagem
+  source = |||%n%{"placeholder":"world_load_progress"}%%n%|||
+  source_mode = direct
+  interactable = false
+  auto_line_wrapping = true
+  scale = 1.5
+  markdown_look = classic
+  markdown_style_text_color = #F7F2E6FF
+  markdown_style_text_shadow = true
+  markdown_style_padding = 0
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = 160
+  y = 107
+  width = 80
+  height = 45
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = chunks
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = percentage
+  is_hidden = true
+  anchor_point = vanilla
+}

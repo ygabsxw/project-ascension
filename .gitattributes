@@ -2,6 +2,7 @@
 pack/** text=auto eol=lf
 *.nbt binary
 *.png binary
+*.jpg binary
 tools/*.py text eol=lf
 SERVIDOR.md text eol=lf
 CHANGELOG.md text eol=lf

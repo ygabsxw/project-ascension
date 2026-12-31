@@ -1,0 +1,9 @@
+Arte do menu e das telas de carregamento do Project Ascension
+
+- fundo.jpg: desenhado por código próprio a partir dos blocos da usina do próprio pack
+  (abandoned_nuclear_plant_a*.nbt), com cores próprias. Sem textura do Minecraft ou de mods.
+- logo.png: lettering próprio em polígonos.
+- Botões e a palavra DICA: fonte Barlow Condensed, SIL Open Font License 1.1.
+  As imagens contêm só o desenho das letras; a fonte não é distribuída.
+- barra_*.png e placa_dica.png: formas próprias.
+- Nenhuma arte de terceiros e nenhuma geração paga.

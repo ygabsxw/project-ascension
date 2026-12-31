@@ -1,0 +1,10 @@
+No JEI, aponte para um item: R mostra a receita,%n%U mostra onde ele é usado.
+Segure a tecla do Ultimine (crase, por padrão)%n%para quebrar um veio ou árvore de uma vez.
+Desbloqueou uma Era?%n%Ela vale para toda a sua equipe do FTB Teams.
+Cada equipe protege até 150 chunks%n%e mantém até 12 sempre carregados.
+No Create, mais RPM gasta mais SU.%n%Passou da capacidade, a rede para.
+De engrenagem pequena para grande,%n%o RPM cai pela metade.
+No AE2, o cabo normal leva 8 canais.%n%O cabo denso leva 32.
+PneumaticCraft: pressão acima do limite explode.%n%Use o Safety Tube Module.
+Traje espacial não protege no fundo do mar:%n%Deep Seas e Ad Astra têm ar separado.
+Melhorar a mochila mantém tudo dentro:%n%cobre, ferro, ouro, diamante e netherite.
