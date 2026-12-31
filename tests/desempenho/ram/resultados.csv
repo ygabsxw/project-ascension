@@ -1,2 +1,4 @@
 nome,xmx,jvm,extra,plano,ok,menu_s,entrada_s,menu_rss,menu_reservado,mundo_rss,mundo_reservado,mundo_usado,parado_rss,parado_reservado,pico_rss,vivo,pos_gc_rss,pos_gc_reservado,menu_swap,mundo_swap,parado_swap,recarga_rss,recarga_reservado,recarga_s,movimentos,carga_max_ms,carga_soma_ms,carga_n,entrada_max_ms,entrada_soma_ms,entrada_n,jogando_max_ms,jogando_soma_ms,jogando_n,stalls
 base,9216,,,jogo,1,241.0,255.9,12277,8200,14091,9216,5411,14238,9216,14293,4666,14223,9216,2123,5901,6311,,,,145,1364,14005,149,3680,42434,92,576,2273,18,0
+razoes,9216,-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30,,jogo,1,276.8,154.1,9787,5640,10885,6112,5715,11049,6112,12168,4666,11081,6112,1513,2066,2305,,,,145,656,16162,233,199,5205,55,218,1813,20,0
+periodica,9216,-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30 -XX:G1PeriodicGCInterval=60000,,jogo,1,235.2,213.9,9599,5512,12105,7408,5930,12325,7384,12340,4675,12088,6688,1118,3020,3635,,,,145,838,14463,183,1086,13072,81,464,2313,19,0
