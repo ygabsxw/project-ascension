@@ -38,7 +38,6 @@ Não desmonte nem reconstrua nada antes do passo 1.
 Lidos na página ou no changelog de cada projeto em 31/12/2026:
 
 - **Create: Aeronautics:** os autores avisam que há problemas visuais com o Iris. Balões, asas e vidros são os mais expostos, porque usam a biblioteca Veil, que desenha fora do shader.
-- **SSRD 2.1.3:** com shader ligado, baús e algumas peças do Create ainda podem sumir em veículos distantes.
 - **Create e Flywheel:** com shader, o Flywheel sozinho perde a otimização. O Iris Flywheel Compat 2.4.0, já incluído, a devolve.
 - **Distant Horizons (só no `visual`):** precisa de um shader com programas próprios para ele. Os três têm. No MakeUp, mudar opções do DH pode deixar manchas pretas; desligue e ligue o shader com **K**.
 - **Mac:** o sistema para no OpenGL 4.1. O Complementary tem código próprio para Mac e desliga a luz colorida lá. O MakeUp usa GLSL 1.20, mas o autor só declara testes em Windows e Linux.

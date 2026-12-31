@@ -17,13 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "pack"
 DIST = ROOT / "dist"
 DISTANT_HORIZONS = "uCdwusMi"
-SSRD = "fJ183v3D"
 IRIS = "YL57xq9U"
 IRIS_FLW = "ndHYMY2K"
 PROFILES = {
     "core": {DISTANT_HORIZONS},
     "visual": set(),
-    "fallback": {DISTANT_HORIZONS, SSRD, IRIS, IRIS_FLW},
+    "fallback": {DISTANT_HORIZONS, IRIS, IRIS_FLW},
 }
 SHADERS = "shaderpacks"
 FOLDERS = {"mods": ".jar", SHADERS: ".zip"}
@@ -31,7 +30,7 @@ EXPERIMENTAL_PROFILE = "cosmonautics"
 EXPERIMENTAL_MODS = {
     "uXXizFIs", "aC3cM3Vq", "CwZ8q37q", "lhGA9TYQ", "oWaK0Q19", "mva5q4qZ",
     "LNytGWDc", "u6dRKJwZ", "umyGl7zF", "7tEfOcA7", "sk9knFPE", "T9PomCSv",
-    "AANobbMI", "fJ183v3D", "ftb-chunks-neoforge", "ftb-library-neoforge",
+    "AANobbMI", "ftb-chunks-neoforge", "ftb-library-neoforge",
     "ftb-quests-neoforge", "ftb-teams-neoforge", "ftb-ultimine-neoforge",
     "ftb-xmod-compat-neoforge",
 }
@@ -217,8 +216,6 @@ def iter_tree(base_dir):
 
 def configs(profile):
     for path, rel in iter_tree(PACK / "config"):
-        if profile == "fallback" and rel.as_posix() == "ssrd-common.toml":
-            continue
         yield path, rel
 
 

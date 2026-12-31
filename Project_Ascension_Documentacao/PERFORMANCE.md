@@ -36,8 +36,8 @@ O pacote cliente leva a pasta `ajustes/` na raiz da instância, com um `LEIA-ME.
 
 ## Distant Horizons (requisito visual)
 DH 3.5.0-1.21.1 e 3.4.1 são releases encontradas para NeoForge. DH usa LOD de terreno; distância visual não equivale a chunks ativos/simulação. Cliente-only guarda LODs de regiões exploradas; servidor+cliente pode distribuir LODs se geração distante está configurada conforme docs. Testar mapa, cidades, oceanos, avião, submarino, mudança dimensão, save/reload, cache em disco.
-SSRD (Separate Sable Render Distance) amplia renderização de sublevels Sable/veículos com DH e Sodium, dependendo de versão. Changelog DH 3.3.2 declara SSRD <=1.8.6 incompatível; SSRD 2.1.1 corrigiu DH 3.4.0 especificamente. Não assumir DH 3.5.0 compatível com qualquer SSRD mais antigo; find tuple real de versões Create/Sable/Aero/Sodium/DH/SSRD. Se necessário usar combinação anterior comprovada; se incompatível, perfil sem SSRD ou sem DH preservando veículos e mapa. Não instalar Voxy/Ecstatic junto sem necessidade.
-Iris e três shaders vêm em `core` e `visual`, desligados por padrão (problemas de Aeronautics, SSRD em desenvolvimento e DH exige shader específico). Níveis e limites no [guia dos shaders](../docs/shaders.md). Não usar OptiFine. Distant Generation limitado/desligado por padrão, especialmente enquanto servidor gera chunks e entidades; quando usar Chunky, não rodar geração distante concorrente. LOD não deve ser obrigação para quests ou servidor.
+O SSRD (Separate Sable Render Distance) saiu do pacote em 31/12/2026, em todos os perfis: ele fazia a água piscar. Veículos Sable passam a usar a distância de renderização normal. Não instalar Voxy/Ecstatic junto sem necessidade.
+Iris e três shaders vêm em `core` e `visual`, desligados por padrão (problemas de Aeronautics e DH exige shader específico). Níveis e limites no [guia dos shaders](../docs/shaders.md). Não usar OptiFine. Distant Generation limitado/desligado por padrão, especialmente enquanto servidor gera chunks e entidades; quando usar Chunky, não rodar geração distante concorrente. LOD não deve ser obrigação para quests ou servidor.
 
 ## Perfis iniciais (estimativa, ajustar em máquina real)
 | Perfil | RAM cliente | Distância real | Simulação | DH LOD | Notas |
@@ -52,7 +52,7 @@ Esses valores são propostas de configuração, não exigência ou benchmark gar
 ## Apple Silicon: risco prioritário
 Há relatos de falha nativa Rapier/Sable ao carregar mundo em Macs M1/M2/M4 com builds anteriores. Não comprova bug no M5, nem que versão atual corrija. Antes de gerar todo conteúdo dependente:
 - instância mínima Java 21 arm64 + NeoForge + Create + Sable + Aero, carregar mundo, montar veículo, movimentar, salvar/reabrir;
-- testar DH/Sodium/SSRD incrementalmente;
+- testar DH/Sodium incrementalmente;
 - se falhar, registrar crash e versão, buscar fix compatível documentado (motor alternativo Jolt ainda experimental; não usar como solução automática), usar PC Windows quando disponível ou reduzir stack sem perder save. Não instalar JARs nativos de fonte não confiável; servidor remoto não garante ausência de crash de cliente.
 
 ## Performance de mundo

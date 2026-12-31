@@ -252,10 +252,10 @@ def build_group_01_intro() -> list[dict]:
             ),
             quest(
                 "gloss_perf_lod", 4, 2,
-                "Performance, Sodium, SSRD e Distant Horizons (LOD)",
+                "Performance, Sodium e Distant Horizons (LOD)",
                 "Ajustes ideais para 16 GB de RAM (Mac Apple Silicon e Windows)",
                 [
-                    "Perfis do modpack: 'core' traz Sodium + SSRD (renderização otimizada sem LOD); 'visual' adiciona Distant Horizons (horizontes distantes em LOD); 'fallback' remove SSRD/DH caso surja incompatibilidade gráfica.",
+                    "Perfis do modpack: 'core' traz Sodium (renderização otimizada sem LOD) e shaders desligados; 'visual' adiciona Distant Horizons (horizontes distantes em LOD); 'fallback' tira o Iris e o DH caso surja incompatibilidade gráfica.",
                     "O que é LOD (Level of Detail): o Distant Horizons renderiza terreno muito distante em blocos simplificados com baixo custo de GPU, permitindo enxergar montanhas e oceanos a 64+ chunks de distância.",
                     "Recomendação para 16 GB RAM: aloque 8 GB de heap no launcher, 8 chunks de renderização normal, 5 de simulação e, no perfil visual, comece com 64 chunks de LOD em qualidade baixa (sem shaders)."
                 ],

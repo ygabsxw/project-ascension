@@ -154,18 +154,7 @@
       "license": "LicenseRef-Polyform-Shield-1.0.0",
       "priority": "P0",
       "status": "resolved",
-      "reason": "Renderizador exigido por Deep Seas e SSRD no cliente."
-    },
-    {
-      "name": "Separate Sable Render Distance (Create Aeronautics Addon)",
-      "slug": "ssrd",
-      "provider": "modrinth",
-      "project_id": "fJ183v3D",
-      "mod_id": "ssrd",
-      "license": "LicenseRef-All-Rights-Reserved",
-      "priority": "P1",
-      "status": "resolved",
-      "reason": "Distância dos veículos nos dois lados. Sodium exigido no cliente."
+      "reason": "Renderizador exigido por Deep Seas no cliente."
     },
     {
       "name": "FTB Chunks",
@@ -4416,7 +4405,7 @@
       "name": "Embeddium",
       "priority": "P2",
       "status": "rejected",
-      "reason": "Fase 15: Não empilhar com Sodium 0.8.15 (exigido por Create Deep Seas e SSRD).",
+      "reason": "Fase 15: Não empilhar com Sodium 0.8.15 (exigido por Create Deep Seas).",
       "slug": "embeddium",
       "project_id": "p15-eval-embeddium"
     },

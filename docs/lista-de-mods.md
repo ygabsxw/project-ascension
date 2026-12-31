@@ -1,9 +1,9 @@
 # Lista completa de mods — Project Ascension 0.9.0 (Fase 17)
 
 - **Plataforma:** Minecraft `1.21.1` · NeoForge `21.1.269` · Java `21`
-- **Total de JARs externos no lock:** **374**
+- **Total de JARs externos no lock:** **373**
 - **Pacotes de shader no lock:** **3**, contados à parte dos JARs
-- **Perfis (JARs de cliente / servidor / índice `.mrpack`):** `core` (371/337/373) · `visual` (372/337/374) · `fallback` (368/336/370) · `cosmonautics` lab (21/19/21)
+- **Perfis (JARs de cliente / servidor / índice `.mrpack`):** `core` (370/336/372) · `visual` (371/336/373) · `fallback` (368/336/370) · `cosmonautics` lab (20/18/20)
 - **Hotfix preservado:** `Productive Bees` `1.21.1-13.14.0` (CurseForge `377897` / `8987967`, compatibilidade com `Botania Revived 3.0.10`).
 - **Fonte:** [pack/lock.json](../pack/lock.json) e [pack/catalog.json](../pack/catalog.json)
 
@@ -16,6 +16,10 @@ Só no cliente de `core` e `visual`, desligados por padrão. Iris e Iris Flywhee
 | [MakeUp - Ultra Fast](https://modrinth.com/shader/izsIPI7a) | `9.6c` | Leve | modrinth | LGPL-3.0-or-later |
 | [Complementary Shaders - Reimagined](https://modrinth.com/shader/HVnmMxH1) | `r5.10.1` | Equilibrado | modrinth | LicenseRef-Complementary-1.8 |
 | [Complementary Shaders - Unbound](https://modrinth.com/shader/R6NEzAwj) | `r5.10.1` | Bonito | modrinth | LicenseRef-Complementary-1.8 |
+
+## Saída do SSRD em 31/12/2026 (−1 JAR)
+
+Sai o Separate Sable Render Distance `2.1.3`, do cliente e do servidor, em todos os perfis. Ele fazia a água piscar.
 
 ## Troca do mapa de 31/12/2026 (−2 JARs, +1 JAR)
 
@@ -368,64 +372,63 @@ O perfil experimental `cosmonautics` (21 mods) permanece preservado para diagnó
 | 311 | [ScalableCatsForce](https://www.curseforge.com/projects/320926) | `3.7.1-build-11-with-library` | Ambos | todos | curseforge | LGPL-2.1-only |
 | 312 | [Searchables](https://modrinth.com/mod/fuuu3xnx) | `1.0.2` | Cliente | todos | modrinth | MIT |
 | 313 | [SecurityCraft](https://modrinth.com/mod/v8jzRtAt) | `v1.10.2.1` | Ambos | todos | modrinth | MIT |
-| 314 | [Separate Sable Render Distance (Create Aeronautics Addon)](https://modrinth.com/mod/fJ183v3D) | `2.1.3` | Ambos | `core`, `visual` | modrinth | LicenseRef-All-Rights-Reserved |
-| 315 | [Serene Seasons](https://modrinth.com/mod/e0bNACJD) | `10.1.0.9` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 316 | [ServerCore](https://modrinth.com/mod/4WWQxlQP) | `1.5.19+1.21.1` | Servidor | todos | modrinth | MIT |
-| 317 | [ShatterLib | OctoLib](https://modrinth.com/mod/RH2KUdKJ) | `0.6.3.3+1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 318 | [Shulker Box Tooltip](https://modrinth.com/mod/2M01OLQq) | `5.1.9+1.21.1-neoforge` | Cliente | todos | modrinth | MIT |
-| 319 | [Silent Gear](https://modrinth.com/mod/73mSSnCf) | `1.21.1-4.2.9` | Ambos | todos | modrinth | MIT |
-| 320 | [Silent Lib](https://modrinth.com/mod/BQhuHQo4) | `10.6.0` | Ambos | todos | modrinth | MIT |
-| 321 | [Simple Voice Chat](https://modrinth.com/mod/9eGKb6K1) | `neoforge-1.21.1-2.6.22` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 322 | [Simply Light](https://www.curseforge.com/projects/300331) | `simplylight-1.5.3+1.21.1-b4` | Ambos | todos | curseforge | MIT |
-| 323 | [Sinew](https://modrinth.com/mod/iBgzSrdT) | `1.5.0` | Ambos | todos | modrinth | MIT |
-| 324 | [SmartBrainLib](https://modrinth.com/mod/PuyPazRT) | `1.16.11` | Ambos | todos | modrinth | MPL-2.0 |
-| 325 | [Snow! Real Magic!](https://modrinth.com/mod/iJNje1E8) | `12.2.11+neoforge` | Ambos | todos | modrinth | MIT |
-| 326 | [Sodium](https://modrinth.com/mod/AANobbMI) | `mc1.21.1-0.8.15-neoforge` | Cliente | todos | modrinth | LicenseRef-Polyform-Shield-1.0.0 |
-| 327 | [Sodium Extra](https://modrinth.com/mod/PtjYWJkn) | `mc1.21.1-0.9.7+neoforge` | Cliente | todos | modrinth | LGPL-3.0-only |
-| 328 | [Sophisticated Backpacks](https://modrinth.com/mod/TyCTlI4b) | `1.21.1-3.26.28.2310` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 329 | [Sophisticated Core](https://modrinth.com/mod/nmoqTijg) | `1.21.1-1.5.55.2561` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 330 | [Sophisticated Storage](https://modrinth.com/mod/hMlaZH8f) | `1.21.1-1.6.32.2295` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 331 | [Sound Physics Remastered](https://modrinth.com/mod/qyVF9oeo) | `neoforge-1.21.1-1.5.5` | Cliente | todos | modrinth | GPL-3.0-only |
-| 332 | [spark](https://modrinth.com/mod/l6YH9Als) | `1.10.124-neoforge` | Ambos | todos | modrinth | GPL-3.0-only |
-| 333 | [Structurize](https://www.curseforge.com/projects/298744) | `structurize-1.0.840-1.21.1` | Ambos | todos | curseforge | GPL-3.0-only |
-| 334 | [Super Factory Manager](https://modrinth.com/mod/aecUorJQ) | `4.34.0` | Ambos | todos | modrinth | MPL-2.0 |
-| 335 | [SuperMartijn642's Core Lib](https://modrinth.com/mod/rOUBggPv) | `1.1.30-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 336 | [Supplementaries](https://modrinth.com/mod/fFEIiSDQ) | `1.21.1-4.1.10` | Ambos | todos | modrinth | LicenseRef-Supplementaries-Team-License |
-| 337 | [Supplementaries Squared](https://modrinth.com/mod/dCCkNFwE) | `1.21-1.2.19` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 338 | [TerraBlender](https://modrinth.com/mod/kkmrDlKT) | `4.1.0.8` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 339 | [Tesseract](https://modrinth.com/mod/OUhp5O2m) | `1.0.41-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 340 | [Tesseract API](https://modrinth.com/mod/pHNT1iyc) | `1.12.24-1.21.1` | Ambos | todos | modrinth | MIT |
-| 341 | [The Aether](https://modrinth.com/mod/YhmgMVyu) | `1.21.1-1.5.10-neoforge` | Ambos | todos | modrinth | LicenseRef-Custom |
-| 342 | [The Bumblezone](https://modrinth.com/mod/38tpSycf) | `7.20.5+1.21.1-neoforge` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 343 | [The Lost Cities](https://modrinth.com/mod/8VDCUS3b) | `1.21-8.4.12` | Ambos | todos | modrinth | MIT |
-| 344 | [The Twilight Forest](https://www.curseforge.com/projects/227639) | `4.8.3260` | Ambos | todos | curseforge | LGPL-2.1-only |
-| 345 | [The Undergarden](https://modrinth.com/mod/Ejfl5qDL) | `0.9.7` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 346 | [Titanium](https://modrinth.com/mod/1Ro7m06l) | `1.21-4.0.58` | Ambos | todos | modrinth | MIT |
-| 347 | [Trash Cans](https://modrinth.com/mod/4QrnfueM) | `1.1.3-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 348 | [TrashSlot](https://modrinth.com/mod/vRYk0bv7) | `21.1.11+neoforge-1.21.1` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 349 | [Underwater Village](https://modrinth.com/mod/b4628Bd1) | `1.0.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 350 | [Universal Grid](https://www.curseforge.com/projects/536160) | `1.21.1-0.3.3` | Ambos | todos | curseforge | MIT |
-| 351 | [Unusual Prehistory 2](https://modrinth.com/mod/KwCqEdeN) | `2.0.0-beta4` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 352 | [Upgrade Aquatic](https://modrinth.com/mod/gTuTFFyz) | `7.0.4` | Ambos | todos | modrinth | LicenseRef-Abnormals-License |
-| 353 | [Uranus](https://www.curseforge.com/projects/1010827) | `uranus-3.0-1.21.1-neoforge` | Ambos | todos | curseforge | LGPL-3.0-only |
-| 354 | [Valhelsia Core](https://modrinth.com/mod/HsdNFinx) | `1.1.4` | Ambos | todos | modrinth | LicenseRef-Custom |
-| 355 | [Visuality: Reforged](https://modrinth.com/mod/z13R7Et1) | `3.0.0` | Cliente | todos | modrinth | MIT |
-| 356 | [Waystones](https://modrinth.com/mod/LOpKHB2A) | `21.1.48+neoforge-1.21.1` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 357 | [When Dungeons Arise](https://modrinth.com/mod/8DfbfASn) | `2.1.68` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 358 | [When Dungeons Arise: Seven Seas](https://modrinth.com/mod/ZsrrjDbP) | `1.0.4` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 359 | [Wireless Chargers](https://modrinth.com/mod/nCk7Sfz8) | `1.1.0-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 360 | [XNet](https://modrinth.com/mod/iu1jkWqa) | `1.21-7.0.11` | Ambos | todos | modrinth | MIT |
-| 361 | [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/1eAoo2KR) | `3.8.2+1.21.1-neoforge` | Ambos | todos | modrinth | LGPL-3.0-or-later |
-| 362 | [YUNG's API](https://modrinth.com/mod/Ua7DFN59) | `1.21.1-NeoForge-5.1.9` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 363 | [YUNG's Better Desert Temples](https://modrinth.com/mod/XNlO7sBv) | `1.21.1-NeoForge-4.1.5` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 364 | [YUNG's Better Dungeons](https://modrinth.com/mod/o1C1Dkj5) | `1.21.1-NeoForge-5.1.4` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 365 | [YUNG's Better End Island](https://modrinth.com/mod/2BwBOmBQ) | `1.21.1-NeoForge-3.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 366 | [YUNG's Better Jungle Temples](https://modrinth.com/mod/z9Ve58Ih) | `1.21.1-NeoForge-3.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 367 | [YUNG's Better Mineshafts](https://modrinth.com/mod/HjmxVlSr) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 368 | [YUNG's Better Nether Fortresses](https://modrinth.com/mod/Z2mXHnxP) | `1.21.1-NeoForge-3.1.5` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 369 | [YUNG's Better Ocean Monuments](https://modrinth.com/mod/3dT9sgt4) | `1.21.1-NeoForge-4.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 370 | [YUNG's Better Strongholds](https://modrinth.com/mod/kidLKymU) | `1.21.1-NeoForge-5.1.3` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 371 | [YUNG's Better Witch Huts](https://modrinth.com/mod/t5FRdP87) | `1.21.1-NeoForge-4.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 372 | [YUNG's Bridges](https://modrinth.com/mod/Ht4BfYp6) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 373 | [YUNG's Extras](https://modrinth.com/mod/ZYgyPyfq) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 374 | [ZeroCore](https://modrinth.com/mod/rHpb85Mf) | `1.21.1-2.4.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 314 | [Serene Seasons](https://modrinth.com/mod/e0bNACJD) | `10.1.0.9` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 315 | [ServerCore](https://modrinth.com/mod/4WWQxlQP) | `1.5.19+1.21.1` | Servidor | todos | modrinth | MIT |
+| 316 | [ShatterLib | OctoLib](https://modrinth.com/mod/RH2KUdKJ) | `0.6.3.3+1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 317 | [Shulker Box Tooltip](https://modrinth.com/mod/2M01OLQq) | `5.1.9+1.21.1-neoforge` | Cliente | todos | modrinth | MIT |
+| 318 | [Silent Gear](https://modrinth.com/mod/73mSSnCf) | `1.21.1-4.2.9` | Ambos | todos | modrinth | MIT |
+| 319 | [Silent Lib](https://modrinth.com/mod/BQhuHQo4) | `10.6.0` | Ambos | todos | modrinth | MIT |
+| 320 | [Simple Voice Chat](https://modrinth.com/mod/9eGKb6K1) | `neoforge-1.21.1-2.6.22` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 321 | [Simply Light](https://www.curseforge.com/projects/300331) | `simplylight-1.5.3+1.21.1-b4` | Ambos | todos | curseforge | MIT |
+| 322 | [Sinew](https://modrinth.com/mod/iBgzSrdT) | `1.5.0` | Ambos | todos | modrinth | MIT |
+| 323 | [SmartBrainLib](https://modrinth.com/mod/PuyPazRT) | `1.16.11` | Ambos | todos | modrinth | MPL-2.0 |
+| 324 | [Snow! Real Magic!](https://modrinth.com/mod/iJNje1E8) | `12.2.11+neoforge` | Ambos | todos | modrinth | MIT |
+| 325 | [Sodium](https://modrinth.com/mod/AANobbMI) | `mc1.21.1-0.8.15-neoforge` | Cliente | todos | modrinth | LicenseRef-Polyform-Shield-1.0.0 |
+| 326 | [Sodium Extra](https://modrinth.com/mod/PtjYWJkn) | `mc1.21.1-0.9.7+neoforge` | Cliente | todos | modrinth | LGPL-3.0-only |
+| 327 | [Sophisticated Backpacks](https://modrinth.com/mod/TyCTlI4b) | `1.21.1-3.26.28.2310` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 328 | [Sophisticated Core](https://modrinth.com/mod/nmoqTijg) | `1.21.1-1.5.55.2561` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 329 | [Sophisticated Storage](https://modrinth.com/mod/hMlaZH8f) | `1.21.1-1.6.32.2295` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 330 | [Sound Physics Remastered](https://modrinth.com/mod/qyVF9oeo) | `neoforge-1.21.1-1.5.5` | Cliente | todos | modrinth | GPL-3.0-only |
+| 331 | [spark](https://modrinth.com/mod/l6YH9Als) | `1.10.124-neoforge` | Ambos | todos | modrinth | GPL-3.0-only |
+| 332 | [Structurize](https://www.curseforge.com/projects/298744) | `structurize-1.0.840-1.21.1` | Ambos | todos | curseforge | GPL-3.0-only |
+| 333 | [Super Factory Manager](https://modrinth.com/mod/aecUorJQ) | `4.34.0` | Ambos | todos | modrinth | MPL-2.0 |
+| 334 | [SuperMartijn642's Core Lib](https://modrinth.com/mod/rOUBggPv) | `1.1.30-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 335 | [Supplementaries](https://modrinth.com/mod/fFEIiSDQ) | `1.21.1-4.1.10` | Ambos | todos | modrinth | LicenseRef-Supplementaries-Team-License |
+| 336 | [Supplementaries Squared](https://modrinth.com/mod/dCCkNFwE) | `1.21-1.2.19` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 337 | [TerraBlender](https://modrinth.com/mod/kkmrDlKT) | `4.1.0.8` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 338 | [Tesseract](https://modrinth.com/mod/OUhp5O2m) | `1.0.41-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 339 | [Tesseract API](https://modrinth.com/mod/pHNT1iyc) | `1.12.24-1.21.1` | Ambos | todos | modrinth | MIT |
+| 340 | [The Aether](https://modrinth.com/mod/YhmgMVyu) | `1.21.1-1.5.10-neoforge` | Ambos | todos | modrinth | LicenseRef-Custom |
+| 341 | [The Bumblezone](https://modrinth.com/mod/38tpSycf) | `7.20.5+1.21.1-neoforge` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 342 | [The Lost Cities](https://modrinth.com/mod/8VDCUS3b) | `1.21-8.4.12` | Ambos | todos | modrinth | MIT |
+| 343 | [The Twilight Forest](https://www.curseforge.com/projects/227639) | `4.8.3260` | Ambos | todos | curseforge | LGPL-2.1-only |
+| 344 | [The Undergarden](https://modrinth.com/mod/Ejfl5qDL) | `0.9.7` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 345 | [Titanium](https://modrinth.com/mod/1Ro7m06l) | `1.21-4.0.58` | Ambos | todos | modrinth | MIT |
+| 346 | [Trash Cans](https://modrinth.com/mod/4QrnfueM) | `1.1.3-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 347 | [TrashSlot](https://modrinth.com/mod/vRYk0bv7) | `21.1.11+neoforge-1.21.1` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 348 | [Underwater Village](https://modrinth.com/mod/b4628Bd1) | `1.0.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 349 | [Universal Grid](https://www.curseforge.com/projects/536160) | `1.21.1-0.3.3` | Ambos | todos | curseforge | MIT |
+| 350 | [Unusual Prehistory 2](https://modrinth.com/mod/KwCqEdeN) | `2.0.0-beta4` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 351 | [Upgrade Aquatic](https://modrinth.com/mod/gTuTFFyz) | `7.0.4` | Ambos | todos | modrinth | LicenseRef-Abnormals-License |
+| 352 | [Uranus](https://www.curseforge.com/projects/1010827) | `uranus-3.0-1.21.1-neoforge` | Ambos | todos | curseforge | LGPL-3.0-only |
+| 353 | [Valhelsia Core](https://modrinth.com/mod/HsdNFinx) | `1.1.4` | Ambos | todos | modrinth | LicenseRef-Custom |
+| 354 | [Visuality: Reforged](https://modrinth.com/mod/z13R7Et1) | `3.0.0` | Cliente | todos | modrinth | MIT |
+| 355 | [Waystones](https://modrinth.com/mod/LOpKHB2A) | `21.1.48+neoforge-1.21.1` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 356 | [When Dungeons Arise](https://modrinth.com/mod/8DfbfASn) | `2.1.68` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 357 | [When Dungeons Arise: Seven Seas](https://modrinth.com/mod/ZsrrjDbP) | `1.0.4` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 358 | [Wireless Chargers](https://modrinth.com/mod/nCk7Sfz8) | `1.1.0-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 359 | [XNet](https://modrinth.com/mod/iu1jkWqa) | `1.21-7.0.11` | Ambos | todos | modrinth | MIT |
+| 360 | [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/1eAoo2KR) | `3.8.2+1.21.1-neoforge` | Ambos | todos | modrinth | LGPL-3.0-or-later |
+| 361 | [YUNG's API](https://modrinth.com/mod/Ua7DFN59) | `1.21.1-NeoForge-5.1.9` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 362 | [YUNG's Better Desert Temples](https://modrinth.com/mod/XNlO7sBv) | `1.21.1-NeoForge-4.1.5` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 363 | [YUNG's Better Dungeons](https://modrinth.com/mod/o1C1Dkj5) | `1.21.1-NeoForge-5.1.4` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 364 | [YUNG's Better End Island](https://modrinth.com/mod/2BwBOmBQ) | `1.21.1-NeoForge-3.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 365 | [YUNG's Better Jungle Temples](https://modrinth.com/mod/z9Ve58Ih) | `1.21.1-NeoForge-3.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 366 | [YUNG's Better Mineshafts](https://modrinth.com/mod/HjmxVlSr) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 367 | [YUNG's Better Nether Fortresses](https://modrinth.com/mod/Z2mXHnxP) | `1.21.1-NeoForge-3.1.5` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 368 | [YUNG's Better Ocean Monuments](https://modrinth.com/mod/3dT9sgt4) | `1.21.1-NeoForge-4.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 369 | [YUNG's Better Strongholds](https://modrinth.com/mod/kidLKymU) | `1.21.1-NeoForge-5.1.3` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 370 | [YUNG's Better Witch Huts](https://modrinth.com/mod/t5FRdP87) | `1.21.1-NeoForge-4.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 371 | [YUNG's Bridges](https://modrinth.com/mod/Ht4BfYp6) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 372 | [YUNG's Extras](https://modrinth.com/mod/ZYgyPyfq) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 373 | [ZeroCore](https://modrinth.com/mod/rHpb85Mf) | `1.21.1-2.4.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |

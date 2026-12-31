@@ -17,8 +17,8 @@ import pack
 SHADERS = {"izsIPI7a", "HVnmMxH1", "R6NEzAwj"}
 # Impressão da lista de mods do servidor de c135a3a. Enquanto não mudar, o servidor em uso não precisa ser reinstalado.
 SERVER_MODS = {
-    "core": "6db6e1256a1946f1721d1d5be9f77ed832d2770911fcc2595d2cd94a71059fdf",
-    "fallback": "275ce977f45393cb889e8dca6e0475b6b4ca521d93cce4ef01539d0e4e369a53",
+    "core": "ca6dcfad9f575a41800764545b4aa9e94632996a7f8af8fb843c091d273b42fa",
+    "fallback": "ca6dcfad9f575a41800764545b4aa9e94632996a7f8af8fb843c091d273b42fa",
 }
 
 
@@ -121,7 +121,6 @@ def check_profiles():
                 for source, rel in pack.overrides(profile, side):
                     assert bundle.read(prefix + rel.as_posix()) == source.read_bytes()
                 assert b"varInt21=4" in bundle.read(prefix + "config/packetfixer.properties").splitlines()
-                assert (prefix + "config/ssrd-common.toml" in bundle.namelist()) == (profile != "fallback")
                 cfg = tomllib.loads(bundle.read(prefix + "config/everycomp-hazardous.toml").decode())
                 assert {"another_furniture", "chipped", "handcrafted", "rechiseled"} <= set(cfg["module"]["blacklist"])
                 creative = tomllib.loads(bundle.read(prefix + "config/everycomp-common.toml").decode())["general"]
@@ -141,7 +140,8 @@ def check_profiles():
     for profile, expected in SERVER_MODS.items():
         rows = "".join(f"{m['filename']} {m['hashes']['sha512']}\n" for m in servers[profile])
         assert hashlib.sha256(rows.encode()).hexdigest() == expected, "Mods do servidor mudaram: avise os jogadores"
-    assert servers["fallback"] == [m for m in servers["core"] if m["project_id"] != pack.SSRD]
+    assert servers["fallback"] == servers["core"]
+    assert not any(m["project_id"] == "fJ183v3D" for m in servers["core"]), "SSRD de volta ao pacote"
 
 
 def check_cosmonautics_profile():
