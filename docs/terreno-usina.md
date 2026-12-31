@@ -11,7 +11,7 @@ Só a usina nuclear recebeu o ajuste. O estilo da variante A precisa ser aprovad
 - Ônibus e caminhão saíram da rua para pátios, para o relevo não os entortar.
 - A variante B divide a mesma configuração. Recebeu o mínimo para não piorar sem o beard: peça única com fundação, rio fechado e cerca aberta. Ela ainda não está no estilo novo.
 
-Os 14 baús das duas variantes, as tabelas de loot, as portas e o encaixe de centro foram preservados. A geração falha se o recorte perder um baú ou uma porta. ID da construção, espaçamento, separação, salt, biomas e missões não mudaram.
+Os 19 baús das duas variantes com as mesmas tabelas de loot, as portas, as placas, os estandartes e as carcaças de turbina foram preservados, com contagem comparada ao modelo anterior. O encaixe de centro segue na mesma coluna. A geração falha se o recorte perder um baú ou uma porta. ID da construção, espaçamento, separação, salt, biomas e missões não mudaram.
 
 ## Medidas da prévia (simulação)
 
