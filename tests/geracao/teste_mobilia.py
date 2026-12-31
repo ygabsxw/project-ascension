@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from nbt_lib import read_gzip_nbt
-from structures_p12 import mobilia
+from structures_p12 import lab_terreno, mobilia
 
 # y da faixa -> z -> origens x vazias na rodada C1. Inclui até o piso da guarita.
 VAZIOS = {
@@ -76,20 +76,44 @@ def percurso(mundo, entrada):
     return vistos
 
 
+def blocos(sid):
+    """(posição, estado, nbt) do desenho. O campus vem das peças, remontadas em terreno plano."""
+    def ler(nome):
+        return read_gzip_nbt(ROOT / f"pack/kubejs/data/ascension/structure/{nome}.nbt")
+
+    if sid != "field_lab":
+        n = ler(sid)
+        return [(tuple(b["pos"]), n["palette"][b["state"]], b.get("nbt")) for b in n["blocks"]]
+    pecas = lab_terreno.reunir(ler)
+    # onde nenhuma peça escreve fica o mundo: chão na camada G e ar acima
+    G = lab_terreno.G
+    for x in range(91):
+        for z in range(73):
+            for y in range(G, G + 4):
+                pecas.setdefault((x, y, z), ({"Name": "minecraft:grass_block" if y == G else "minecraft:air"}, None))
+    n = ler(lab_terreno.arquivo(lab_terreno.RAIZ))          # o encaixe de centro fica na fundação
+    centro = [(tuple(b["pos"]), n["palette"][b["state"]], b["nbt"]) for b in n["blocks"]
+              if b.get("nbt", {}).get("name") == "ascension:centro"]
+    for _, _, dados in centro:
+        dados["final_state"] = "minecraft:structure_void"
+    return [(p, estado, dados) for p, (estado, dados) in pecas.items()] + centro
+
+
 def conferir(sid):
     entrada, total_baus, total, decorar = CASOS[sid]
-    n = read_gzip_nbt(ROOT / f"pack/kubejs/data/ascension/structure/{sid}.nbt")
     mundo, baus, portas, ancoras = {}, [], [], []
-    for b in n["blocks"]:
-        estado = n["palette"][b["state"]]
-        nome, p = estado["Name"], tuple(b["pos"])
+    for p, estado, dados in blocos(sid):
+        nome = estado["Name"]
         if nome == "minecraft:jigsaw":
-            ancoras.append(p)
-            nome = b["nbt"]["final_state"].split("[")[0]
+            if dados["name"] == "ascension:centro":
+                ancoras.append(p)
+            nome = dados["final_state"].split("[")[0]
+            if nome == "minecraft:structure_void":
+                continue
         if nome.endswith("_door") and estado["Properties"]["half"] == "lower":
             portas.append(p)
         if nome == "minecraft:chest":
-            assert b["nbt"]["LootTable"].startswith("ascension:chests/")
+            assert dados["LootTable"].startswith("ascension:chests/")
             baus.append(p)
         if sid == "industrial_bunker":
             assert nome != "minecraft:air", f"{p}: ar comum deixa nascer broto dentro"

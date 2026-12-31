@@ -39,7 +39,7 @@ FOLGA = 8  # blocos livres entre duas construções, além das caixas
 AF_ESPACO = {'orbita': 18.5, 'lua': 18.5}
 CHAO = 'lithostitched:'
 USINA = 'abandoned_nuclear_plant'
-MONTAGEM_FIXA = {USINA}  # um elemento por pool de ligação: o alcance medido é o real
+MONTAGEM_FIXA = {USINA, 'field_lab'}  # um elemento por pool de ligação: o alcance medido é o real
 NETHER = {'nether_wastes', 'soul_sand_valley', 'crimson_forest', 'warped_forest', 'basalt_deltas'}
 END = {'the_end', 'end_highlands', 'end_midlands', 'end_barrens', 'small_end_islands'}
 

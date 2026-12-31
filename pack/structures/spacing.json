@@ -151,7 +151,7 @@
       }
     },
     "field_lab": {
-      "start_y": -4,
+      "start_y": -23,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 34,
@@ -613,7 +613,7 @@
     "field_lab": [
       45,
       [
-        0
+        12
       ]
     ],
     "genesis_aquatic_lagoon": [

@@ -230,10 +230,9 @@ LIGACOES_B = [
 ]
 
 
-def _passagens(c, parte, trechos, escadas):
+def _passagens(c, parte, trechos, escadas, g=CHAO_PECA):
     """Patamares na cota do prédio. A escada fica embutida no arrimo,
     com as costas para um pilar, e aflora só onde o outro lado é mais baixo."""
-    g = CHAO_PECA
     for x1, z1, x2, z2 in trechos:
         for x in range(x1, x2 + 1):
             for z in range(z1, z2 + 1):
@@ -266,17 +265,17 @@ ROTAS = {
 }
 
 
-def _montar(cheio, partes, ligacoes, nome_raiz, centro, piso, postes):
+def _montar(cheio, partes, ligacoes, nome_raiz, centro, piso, postes, g=G, rotas=None, pool=POOL, fixas=frozenset()):
     origem = dict(cheio.blocks)
     portas = {p: dict(v[1])["facing"] for p, v in origem.items()
-              if v[0].endswith("_door") and dict(v[1]).get("half") == "lower" and p[1] == G + 1}
-    geral = set().union(*(terreno.planta(origem, p, G, portas)[2] for p in partes if not p.chao))
+              if v[0].endswith("_door") and dict(v[1]).get("half") == "lower" and p[1] == g + 1}
+    geral = set().union(*(terreno.planta(origem, p, g, portas, fixas)[2] for p in partes if not p.chao))
     pecas = {}
     x1, x2 = min(p.x1 for p in partes), max(p.x2 for p in partes)
     z1, z2 = min(p.z1 for p in partes), max(p.z2 for p in partes)
     for parte in partes:
-        c = (terreno.recorte_chao(origem, parte, G, piso, postes) if parte.chao
-             else terreno.recorte_rigido(origem, parte, G, portas, geral))
+        c = (terreno.recorte_chao(origem, parte, g, piso, postes) if parte.chao
+             else terreno.recorte_rigido(origem, parte, g, portas, geral, fixas))
         if not parte.chao:
             # Recuo irregular somente no exterior, sem tocar a casca ou abrir
             # a bacia. O arrimo segue a borda real, inclusive nas reentrâncias.
@@ -295,10 +294,10 @@ def _montar(cheio, partes, ligacoes, nome_raiz, centro, piso, postes):
                         a, b = x + dx, z + dz
                         if (a, terreno.ESTACAS, b) in c.blocks and (a, 0, b) not in c.blocks:
                             c.fill(a, 0, b, a, terreno.ESTACAS - 1, b, "minecraft:andesite")
-            _passagens(c, parte, *ROTAS[nome_raiz])
+            _passagens(c, parte, *(rotas or ROTAS[nome_raiz]), g=g + terreno.FUNDO)
         pecas[parte.nome] = c
-    terreno.conferir_recorte(origem, pecas, partes, G)
-    terreno.ligar(pecas, partes, ligacoes, G, POOL)
+    terreno.conferir_recorte(origem, pecas, partes, g)
+    terreno.ligar(pecas, partes, ligacoes, g, pool)
     raiz, caixa = pecas[nome_raiz], next(p for p in partes if p.nome == nome_raiz)
     # start_height diminui na mesma proporção do prolongamento da fundação.
     # A coluna e a cota consultada pelo filtro continuam as do sorteio original.
