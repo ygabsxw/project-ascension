@@ -15,7 +15,8 @@ from dataclasses import dataclass
 from nbt_lib import StructureCanvas, nbt_string
 
 AIR = "minecraft:air"
-FUNDO = 8          # camadas de fundação abaixo do canvas original
+ESTACAS = 12       # prolongamento sob o arrimo e os pilares, sem escavar o miolo
+FUNDO = 8 + ESTACAS
 TALUDE = 7         # avanço máximo do talude para fora do prédio
 DIRS = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
 OPOSTO = {"north": "south", "south": "north", "east": "west", "west": "east"}
@@ -142,12 +143,18 @@ def recorte_rigido(origem, parte, g, portas_g, geral=frozenset()):
     def por(x, y, z, bloco, pt=(), nbt=None):
         c.blocks[x - parte.x1, y, z - parte.z1] = (bloco, pt, nbt)
 
+    def fundar(x, z, altura, borda):
+        # Oito camadas maciças e a base do molde. Sob elas, cortina de arrimo
+        # na face exposta e estacas a cada quatro blocos no interior.
+        inicio = 0 if borda or (x % 4 == 0 and z % 4 == 0) else ESTACAS
+        for y in range(inicio, altura):
+            por(x, y, z, _fundacao(x, y - ESTACAS, z))
+
     for (x, z) in piso:
         coluna = colunas.get((x, z), {})
         chao = coluna.get(g)
         agua = any(v[0] == "minecraft:water" for v in coluna.values())
-        for y in range(topo):
-            por(x, y, z, _fundacao(x, y, z))
+        fundar(x, z, topo, any((x + dx, z + dz) not in piso for dx, dz in DIRS.values()))
         if agua:                                   # leito e água do reservatório
             for y in range(1, g + 1):
                 if y in coluna:
@@ -176,11 +183,14 @@ def recorte_rigido(origem, parte, g, portas_g, geral=frozenset()):
         for y in range(topo + d + 1, c.sy):        # corte em degraus de um bloco no lado alto
             if (x - parte.x1, y, z - parte.z1) not in c.blocks:
                 por(x, y, z, AIR)
-        altura = topo - d - (1 if ruido(x, z, "degrau", 2) > 0.62 else 0)
+        # Um bloco por passo, também na descida. Antes o ruído podia criar
+        # degraus de dois blocos e interromper a subida a pé.
+        altura = topo - d
         if altura < 0:
             continue
-        for y in range(altura):
-            por(x, y, z, "minecraft:dirt" if y > altura - 3 else _fundacao(x, y, z))
+        fundar(x, z, altura - 2, d == TALUDE or x in (parte.x1, parte.x2) or z in (parte.z1, parte.z2))
+        for y in (altura - 2, altura - 1):
+            por(x, y, z, "minecraft:dirt")
         por(x, altura, z, _manchado(x, z))
     return c
 

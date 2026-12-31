@@ -33,8 +33,6 @@ CENTRO = 'ascension:centro'
 FOLGA = 8  # blocos livres entre duas construções, além das caixas
 CHAO = 'lithostitched:'
 USINA = 'abandoned_nuclear_plant'
-# Hipótese de calibração para a nuvem, não taxa medida. Só afeta o conjunto da usina.
-RETENCAO_USINA = 1 / 3
 MONTAGEM_FIXA = {USINA}  # um elemento por pool de ligação: o alcance medido é o real
 NETHER = {'nether_wastes', 'soul_sand_valley', 'crimson_forest', 'warped_forest', 'basalt_deltas'}
 END = {'the_end', 'end_highlands', 'end_midlands', 'end_barrens', 'small_end_islands'}
@@ -181,31 +179,25 @@ def plano(nominal, tabela):
         minimo = (2 * alcance[k][0] + FOLGA) // 16 + 1
         s = max(minimo + 2, round(p['spacing'] * fator))
         out[k] = dict(spacing=s, separation=min(s - 1, max(minimo, round(p['separation'] * fator))), cede=cede, perda=round(perda, 3))
-    # Só no fim: não propagar uma hipótese de retenção aos outros espaçamentos.
-    if USINA in out:
-        usina = out[USINA]
-        for campo in ('spacing', 'separation'):
-            usina[campo] = round(usina[campo] * math.sqrt(RETENCAO_USINA))
     return out
 
 
 def terreno_usina(spec, alturas):
     """O Y do GenerationStub é a superfície + start_height + Y do encaixe."""
-    if spec.get('project_start_to_heightmap') != 'WORLD_SURFACE_WG' or alturas != [0]:
+    if spec.get('project_start_to_heightmap') != 'WORLD_SURFACE_WG' or len(alturas) != 1:
         raise ValueError('Usina: revisar a referência vertical do filtro')
-    base = spec['start_height']['absolute']
+    base = spec['start_height']['absolute'] + alturas[0]
     def altura(tipo, minimo, maximo):
         return dict(type=CHAO + 'height_filter', range_type=tipo, heightmap='OCEAN_FLOOR_WG',
                     permitted_range=dict(min_inclusive=minimo, max_inclusive=maximo))
 
-    # Primeiro ar acima do piso >= 63 descarta o fundo inundado pelo mar do Overworld.
-    # Relativo = Y do stub - primeiro ar acima do piso. Reprovar no primeiro ponto ruim.
-    seco = altura('absolute', 63, 319)
-    suave = altura('heightmap_relative', base - 6, base + 6)
-    ruim = dict(type=CHAO + 'not', condition=dict(type=CHAO + 'all_of', conditions=[seco, suave]))
-    return [seco, altura('heightmap_relative', base, base),
-            dict(type=CHAO + 'grid', radius=64, distance_between_points=16, condition=ruim,
-                 allowed_count=dict(min_inclusive=0, max_inclusive=0))]
+    # Profundidade no centro (superfície menos fundo), inclusive lagos acima do mar.
+    # Só o núcleo precisa de um patamar. As alas têm suas próprias cotas.
+    # Quatro sondas curtas evitam uma quebra abrupta através do prédio central.
+    penhasco = altura('heightmap_relative', base - 32, base + 32)
+    return [altura('heightmap_relative', base, base + 2)] + [
+        dict(type=CHAO + 'offset', offset=[x, 0, z], condition=penhasco)
+        for x, z in ((24, 0), (-24, 0), (0, 24), (0, -24))]
 
 
 def sem(vizinhas, zona):

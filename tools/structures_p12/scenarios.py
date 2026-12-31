@@ -67,9 +67,9 @@ SCENES = {
     "industrial_village_c": [(8, 3, 43, "west", WORKSHOP)],
 
     # Casas de força, controle da refinaria, linha de montagem, britagem e servidores.
-    # usina em peças: coordenadas locais, com oito camadas de fundação (turbina: origem x 73, z 32)
-    "abandoned_nuclear_plant_a_turbina": [(28, 11, 10, "south", (TURBINE,)), (28, 11, 30, "north", (TURBINE,))],
-    "abandoned_nuclear_plant_b": [(51, 11, 74, "south", (TURBINE, TURBINE))],
+    # usina em peças: coordenadas locais, com piso em y=22 (turbinas A e B nas origens 73,33 e 20,56)
+    "abandoned_nuclear_plant_a_turbina": [(28, 23, 9, "south", (TURBINE,)), (28, 23, 29, "north", (TURBINE,))],
+    "abandoned_nuclear_plant_b_turbina": [(31, 23, 10, "south", (TURBINE, TURBINE))],
     "oil_refinery_complex_a": [(56, 3, 47, "west", REFINING), (54, 8, 49, "south", ("pneumaticcraft:refinery", "pneumaticcraft:small_tank"))],
     "oil_refinery_complex_b": [(10, 3, 76, "north", REFINING), (10, 8, 75, "south", ("pneumaticcraft:refinery", "pneumaticcraft:small_tank"))],
     "oil_refinery_complex_c": [(25, 3, 62, "east", REFINING), (26, 3, 68, "east", ("pneumaticcraft:refinery", "pneumaticcraft:small_tank"))],

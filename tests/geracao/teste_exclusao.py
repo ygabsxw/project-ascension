@@ -30,6 +30,9 @@ def aceita(cond, x, z, y, piso):
         return dentro(h if cond["range_type"] == "absolute" else y - h, cond["permitted_range"])
     if tipo == "all_of":
         return all(aceita(c, x, z, y, piso) for c in cond["conditions"])
+    if tipo == "offset":
+        dx, dy, dz = cond["offset"]
+        return aceita(cond["condition"], x + dx, z + dz, y + dy, piso)
     if tipo == "not":
         return not aceita(cond["condition"], x, z, y, piso)
     assert tipo == "grid"
@@ -70,7 +73,7 @@ def frequencia():
                     for i in range(-405 // s, 405 // s + 1) for j in range(-405 // s, 405 // s + 1)}
 
         vilas = grade(S.VILAS)
-        for p in (dict(pl, spacing=79, separation=35), pl):
+        for p in (dict(pl, spacing=46, separation=20), pl):
             pontos = [(x, z) for x, z in grade(p) if -400 <= x < 400 and -400 <= z < 400]
             livres = sum(all(max(abs(x - u), abs(z - v)) > 5 for u, v in vilas) for x, z in pontos)
             print(seed, p["spacing"], len(pontos), "candidatos,", livres, "fora das zonas de vila.")

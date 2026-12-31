@@ -4248,7 +4248,7 @@ INDUSTRIAL_SPECS: list[dict] = [
         "biomes": INDUSTRIAL_OPEN_BIOMES,
         "heightmap": "WORLD_SURFACE_WG",
         # sem beard: ele aplaina o terreno no retângulo da caixa. A fundação vem nas peças.
-        "start_y": -10,
+        "start_y": -22,
         "terrain_adaptation": "none",
         "jigsaw_size": 8,
         "max_distance_from_center": 96,
@@ -4387,6 +4387,7 @@ def _usina_em_pecas():
     spec["elements"] = [("abandoned_nuclear_plant_a", 3, u.build_nuclear_plant_a),
                         ("abandoned_nuclear_plant_b", 2, u.build_nuclear_plant_b)]
     spec["extra_pools"] = u.EXTRA_POOLS
+    assert spec["start_y"] == -u.CHAO_PECA
     spec["village_exclusion"] = 5   # as peças extras são fixas: a distância das vilas não muda
 
 

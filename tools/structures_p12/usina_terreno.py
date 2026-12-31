@@ -1,4 +1,4 @@
-"""Usina nuclear A sem plataforma: o mesmo canvas de sempre, repartido em peças que seguem o relevo."""
+"""Usina nuclear A/B sem plataforma: o mesmo canvas de sempre, repartido em peças que seguem o relevo."""
 from __future__ import annotations
 
 from functools import lru_cache
@@ -22,7 +22,8 @@ PARTES = [
     Parte("contencao", 40, 34, 70, 70),
     Parte("combustivel", 24, 34, 39, 66),
     Parte("faixa_vapor", 71, 34, 72, 66, chao=True),
-    Parte("turbina", 73, 32, 125, 66),
+    Parte("turbina", 73, 33, 125, 66),
+    Parte("trilha_rede", 74, 32, 125, 32, chao=True),
     Parte("subestacao", 74, -8, 125, 31),
     Parte("trilha_torres", 8, 32, 72, 33, chao=True),
     Parte("torre_oeste", 8, -8, 42, 31),
@@ -47,7 +48,8 @@ LIGACOES = [
     Ligacao("contencao", "combustivel", 40, 50, "west"),
     Ligacao("contencao", "faixa_vapor", 70, 40, "east"),
     Ligacao("faixa_vapor", "turbina", 72, 40, "east"),
-    Ligacao("turbina", "subestacao", 80, 32, "north"),
+    Ligacao("turbina", "trilha_rede", 96, 33, "north"),
+    Ligacao("trilha_rede", "subestacao", 98, 32, "north"),
     Ligacao("contencao", "trilha_torres", 44, 34, "north"),
     Ligacao("trilha_torres", "torre_oeste", 26, 32, "north"),
     Ligacao("trilha_torres", "torre_leste", 58, 32, "north"),
@@ -60,7 +62,7 @@ LIGACOES = [
     Ligacao("rua_portaria", "guarita", 21, 89, "south"),
     Ligacao("rua_centro", "administracao", 39, 89, "south"),
     Ligacao("rua_centro", "estacionamento", 60, 89, "south"),
-    Ligacao("rua_centro", "descontaminacao", 30, 84, "north"),
+    Ligacao("rua_centro", "descontaminacao", 54, 84, "north"),
     Ligacao("rua_leste", "controle", 89, 84, "north"),
     Ligacao("rua_leste", "rua_controle", 94, 84, "north"),
     Ligacao("rua_leste", "diesel", 100, 84, "north"),
@@ -187,6 +189,127 @@ def _pisos(origem):
     return piso
 
 
+# B mantém os dois reatores e a ponte no mesmo nível. As demais alas
+# encontram o terreno nas faixas livres entre os edifícios e na rua sul.
+RAIZ_B = "b"
+CENTRO_B = (63, 51)
+PARTES_B = [
+    Parte("b", 21, 22, 93, 55),
+    Parte("b_norte", 21, 21, 54, 21, chao=True),
+    Parte("b_patamar", 55, 21, 57, 21),
+    Parte("b_bombas", 21, -8, 93, 20),
+    Parte("b_oeste", 0, 39, 20, 41, chao=True),
+    Parte("b_cascos", 0, -8, 20, 38),
+    Parte("b_diesel", 0, 42, 19, 79),
+    Parte("b_trilha", 94, 51, 127, 51, chao=True),
+    Parte("b_torre", 94, -8, 127, 50),
+    Parte("b_rede", 94, 52, 127, 79),
+    Parte("b_rua", 0, 80, 127, 80, chao=True),
+    Parte("b_turbina", 20, 56, 93, 79),
+    Parte("b_guarita", 0, 81, 36, 111),
+    Parte("b_controle", 37, 81, 59, 111),
+    Parte("b_admin", 60, 81, 89, 111),
+    Parte("b_patio", 90, 81, 127, 111),
+]
+LIGACOES_B = [
+    Ligacao("b", "b_norte", 52, 22, "north"),
+    Ligacao("b_bombas", "b_patamar", 55, 20, "south"),
+    Ligacao("b_norte", "b_bombas", 54, 21, "north"),
+    Ligacao("b", "b_oeste", 21, 40, "west"),
+    Ligacao("b_oeste", "b_cascos", 12, 39, "north"),
+    Ligacao("b_oeste", "b_diesel", 14, 41, "south"),
+    Ligacao("b", "b_trilha", 93, 51, "east"),
+    Ligacao("b_trilha", "b_torre", 109, 51, "north"),
+    Ligacao("b_trilha", "b_rede", 111, 51, "south"),
+    Ligacao("b_diesel", "b_rua", 15, 79, "south"),
+    Ligacao("b_rua", "b_turbina", 46, 80, "north"),
+    Ligacao("b_rua", "b_guarita", 27, 80, "south"),
+    Ligacao("b_rua", "b_controle", 50, 80, "south"),
+    Ligacao("b_rua", "b_admin", 73, 80, "south"),
+    Ligacao("b_rua", "b_patio", 106, 80, "south"),
+]
+
+
+def _passagens(c, parte, trechos, escadas):
+    """Patamares na cota do prédio. A escada fica embutida no arrimo,
+    com as costas para um pilar, e aflora só onde o outro lado é mais baixo."""
+    g = CHAO_PECA
+    for x1, z1, x2, z2 in trechos:
+        for x in range(x1, x2 + 1):
+            for z in range(z1, z2 + 1):
+                if not parte.tem(x, z):
+                    continue
+                a, b = x - parte.x1, z - parte.z1
+                if (a, g, b) not in c.blocks:
+                    c.fill(a, 0, b, a, g, b, "minecraft:andesite")
+                for y in range(g + 1, c.sy):
+                    atual = c.blocks.get((a, y, b))
+                    if atual is None or (y <= g + 3 and terreno.vegetacao(atual[0])):
+                        c.set(a, y, b, AIR)
+    for x, z, face in escadas:
+        if not parte.tem(x, z):
+            continue
+        dx, dz = terreno.DIRS[face]
+        a, b = x - parte.x1, z - parte.z1
+        for y in range(g + 1):
+            c.set(a - dx, y, b - dz, "minecraft:andesite")
+            c.set(a, y, b, "minecraft:ladder", {"facing": face, "waterlogged": "false"})
+
+
+# As duas faces têm escada porque a ordem das cotas se inverte com a rotação.
+ROTAS = {
+    RAIZ: ([(36, 65, 50, 65), (50, 65, 50, 71), (50, 71, 54, 71), (54, 70, 54, 83)],
+           [(x, z, "east") for x in (50, 54) for z in (70, 71)]),
+    RAIZ_B: ([(22, 23, 22, 54), (22, 23, 54, 23), (54, 20, 57, 23),
+              (21, 40, 22, 40), (22, 54, 89, 55), (73, 56, 73, 79), (46, 79, 73, 79)],
+             [(21, 40, "south"), (56, 22, "east"), (56, 21, "east"), (73, 55, "east"), (73, 56, "east")]),
+}
+
+
+def _montar(cheio, partes, ligacoes, nome_raiz, centro, piso, postes):
+    origem = dict(cheio.blocks)
+    portas = {p: dict(v[1])["facing"] for p, v in origem.items()
+              if v[0].endswith("_door") and dict(v[1]).get("half") == "lower" and p[1] == G + 1}
+    geral = set().union(*(terreno.planta(origem, p, G, portas)[2] for p in partes if not p.chao))
+    pecas = {}
+    x1, x2 = min(p.x1 for p in partes), max(p.x2 for p in partes)
+    z1, z2 = min(p.z1 for p in partes), max(p.z2 for p in partes)
+    for parte in partes:
+        c = (terreno.recorte_chao(origem, parte, G, piso, postes) if parte.chao
+             else terreno.recorte_rigido(origem, parte, G, portas, geral))
+        if not parte.chao:
+            # Recuo irregular somente no exterior, sem tocar a casca ou abrir
+            # a bacia. O arrimo segue a borda real, inclusive nas reentrâncias.
+            if parte.x1 == x1 or parte.x2 == x2 or parte.z1 == z1 or parte.z2 == z2:
+                margem = set()
+                for x in range(parte.x1, parte.x2 + 1):
+                    for z in range(parte.z1, parte.z2 + 1):
+                        d = min(x - x1, x2 - x, z - z1, z2 - z)
+                        if d == 0 or (d < 6 and (x, z) not in geral and d <= 6 * ruido(x, z, "recuo", 5)):
+                            margem.add((x - parte.x1, z - parte.z1))
+                for q in list(c.blocks):
+                    if (q[0], q[2]) in margem:
+                        del c.blocks[q]
+                for x, z in margem:
+                    for dx, dz in terreno.DIRS.values():
+                        a, b = x + dx, z + dz
+                        if (a, terreno.ESTACAS, b) in c.blocks and (a, 0, b) not in c.blocks:
+                            c.fill(a, 0, b, a, terreno.ESTACAS - 1, b, "minecraft:andesite")
+            _passagens(c, parte, *ROTAS[nome_raiz])
+        pecas[parte.nome] = c
+    terreno.conferir_recorte(origem, pecas, partes, G)
+    terreno.ligar(pecas, partes, ligacoes, G, POOL)
+    raiz, caixa = pecas[nome_raiz], next(p for p in partes if p.nome == nome_raiz)
+    # start_height diminui na mesma proporção do prolongamento da fundação.
+    # A coluna e a cota consultada pelo filtro continuam as do sorteio original.
+    pos = (centro[0] - caixa.x1, terreno.ESTACAS, centro[1] - caixa.z1)
+    estado = raiz.blocks.get(pos, ("minecraft:structure_void",))[0]
+    raiz.blocks[pos] = ("minecraft:jigsaw", (("orientation", "up_north"),), {
+        k: nbt_string(v) for k, v in dict(id="minecraft:jigsaw", pool="minecraft:empty", name="ascension:centro",
+                                           target="minecraft:empty", final_state=estado, joint="aligned").items()})
+    return pecas
+
+
 @lru_cache(maxsize=1)
 def _recortar():
     cheio = industrial.build_nuclear_plant_a()
@@ -196,34 +319,11 @@ def _recortar():
     _veiculos(cheio)
     _tubo_dos_tanques(cheio)
     _deslocar_torre(cheio)
-    origem = dict(cheio.blocks)
-    portas = {p: dict(v[1])["facing"] for p, v in origem.items()
-              if v[0].endswith("_door") and dict(v[1]).get("half") == "lower" and p[1] == G + 1}
-    piso = _pisos(origem)
-    # postes e o trecho de cerca do portão: cabem numa coluna e acompanham o chão
+    # O barril cenográfico do almoxarifado estava cercado de caixas dos dois lados.
+    for y in (G + 5, G + 6):
+        cheio.set(48, y, 100, AIR)
     postes = {(17, z) for z in range(67, 82)} | {(x, 89) for x in range(20, 120)} | {(x, 105) for x in range(9, 17)}
-    geral = set().union(*(terreno.planta(origem, p, G, portas)[2] for p in PARTES if not p.chao))
-    pecas = {}
-    for parte in PARTES:
-        pecas[parte.nome] = (terreno.recorte_chao(origem, parte, G, piso, postes) if parte.chao
-                             else terreno.recorte_rigido(origem, parte, G, portas, geral))
-    terreno.conferir_recorte(origem, pecas, PARTES, G)
-    terreno.ligar(pecas, PARTES, LIGACOES, G, POOL)
-    raiz, caixa = pecas[RAIZ], next(p for p in PARTES if p.nome == RAIZ)
-    centro = (CENTRO_ORIGEM[0] - caixa.x1, 0, CENTRO_ORIGEM[1] - caixa.z1)
-    estado, _, _ = raiz.blocks[centro]
-    raiz.blocks[centro] = ("minecraft:jigsaw", (("orientation", "up_north"),), {
-        k: nbt_string(v) for k, v in dict(id="minecraft:jigsaw", pool="minecraft:empty", name="ascension:centro",
-                                           target="minecraft:empty", final_state=estado, joint="aligned").items()})
-    return pecas
-
-
-# ---------------------------------------------------------------- variante B
-# Ela divide o ajuste de terreno com a A (mesma construção no jogo). Aqui recebe só o mínimo para
-# não piorar sem o beard: peça única sem plataforma, com fundação, rio fechado e cerca aberta.
-# O estilo em peças soltas fica para depois da aprovação.
-PARTE_B = Parte("b", 0, -8, 127, 111)
-CENTRO_B = (63, 51)
+    return _montar(cheio, PARTES, LIGACOES, RAIZ, CENTRO_ORIGEM, _pisos(cheio.blocks), postes)
 
 
 @lru_cache(maxsize=1)
@@ -251,33 +351,30 @@ def _recortar_b():
             falta = min(x + 1, 128 - x, 104 - z) / 14
             if falta < 1 and ruido(x, z, "rua", 2) >= falta:
                 cheio.set(x, y, z, "minecraft:coarse_dirt" if ruido(x, z, "caco", 1) < 0.5 else "minecraft:gravel")
-    origem = dict(cheio.blocks)
-    portas = {p: dict(v[1])["facing"] for p, v in origem.items()
-              if v[0].endswith("_door") and dict(v[1]).get("half") == "lower" and p[1] == G + 1}
-    c = terreno.recorte_rigido(origem, PARTE_B, G, portas)
-    terreno.conferir_recorte(origem, {"b": c}, [PARTE_B], G)
-    centro = (CENTRO_B[0] - PARTE_B.x1, 0, CENTRO_B[1] - PARTE_B.z1)
-    estado = c.blocks.get(centro, ("minecraft:stone",))[0]
-    c.blocks[centro] = ("minecraft:jigsaw", (("orientation", "up_north"),), {
-        k: nbt_string(v) for k, v in dict(id="minecraft:jigsaw", pool="minecraft:empty", name="ascension:centro",
-                                           target="minecraft:empty", final_state=estado, joint="aligned").items()})
-    return c
-
-
-def build_nuclear_plant_b() -> StructureCanvas:
-    fonte = _recortar_b()
-    c = StructureCanvas(fonte.sx, fonte.sy, fonte.sz)
-    c.blocks = dict(fonte.blocks)
-    c.identidade_pronta = True
-    return c
+    # Compartimentos estanques onde as três cotas se encontram no canal.
+    for x in (20, 21, 93, 94):
+        cheio.fill(x, 1, 0, x, G, 7, "minecraft:gray_concrete")
+    # A casa diesel não tinha entrada. Abrir pelo sul sem deslocar o baú.
+    cheio.fill(15, G + 1, 59, 15, G + 3, 61, AIR)
+    # Corredor pela tenda de descontaminação até a porta do reator 2.
+    cheio.fill(78, G + 1, 51, 78, G + 2, 55, AIR)
+    cheio.fill(78, G + 1, 49, 78, G + 2, 49, AIR)
+    # O ônibus não pode ficar partido entre o controle e a administração.
+    onibus = {q: v for q, v in cheio.blocks.items() if 54 <= q[0] <= 66 and 81 <= q[2] <= 83 and q[1] > G}
+    for q in onibus:
+        del cheio.blocks[q]
+    for (x, y, z), v in onibus.items():
+        cheio.blocks[x + 6, y, z] = v
+    piso = {(x, 80): cheio.blocks[x, G, 80] for x in range(3, 126)}
+    return _montar(cheio, PARTES_B, LIGACOES_B, RAIZ_B, CENTRO_B, piso, set())
 
 
 def peca(nome):
-    """Cópia nova de uma peça, para o gerador poder acrescentar equipamentos sem sujar o cache."""
-    fonte = _recortar()[nome]
+    """Cópia nova para a etapa de equipamento."""
+    fonte = (_recortar_b() if nome in NOMES_B else _recortar())[nome]
     c = StructureCanvas(fonte.sx, fonte.sy, fonte.sz)
     c.blocks = dict(fonte.blocks)
-    c.identidade_pronta = True     # placas e estandartes já foram postos no canvas inteiro
+    c.identidade_pronta = True
     return c
 
 
@@ -285,8 +382,15 @@ def build_nuclear_plant_a() -> StructureCanvas:
     return peca(RAIZ)
 
 
+def build_nuclear_plant_b() -> StructureCanvas:
+    return peca(RAIZ_B)
+
+
+NOMES_B = {p.nome for p in PARTES_B}
+
+
 def arquivo(nome):
-    return f"{NOME_A}_{nome}"
+    return f"{POOL}_{nome}" if nome in NOMES_B else f"{NOME_A}_{nome}"
 
 
 EXTRA_POOLS = {
@@ -295,5 +399,5 @@ EXTRA_POOLS = {
         "projection": "terrain_matching" if p.chao else "rigid",
         "elements": [(arquivo(p.nome), 1, (lambda n: lambda: peca(n))(p.nome))],
     }
-    for p in PARTES if p.nome != RAIZ
+    for p in PARTES + PARTES_B if p.nome not in (RAIZ, RAIZ_B)
 }

@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from nbt_lib import _Reader
 from structures_p12.terreno import FUNDO, ruido, vegetacao
-from structures_p12.usina_terreno import CHAO_PECA, PARTES, RAIZ
+from structures_p12.usina_terreno import CHAO_PECA, PARTES, PARTES_B, RAIZ, RAIZ_B
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "pack/kubejs/data/ascension"
@@ -51,17 +51,21 @@ def inclinado(x, z):
     return round(72 + (x - 62) * 0.16 + (z - 54) * 0.09 + ruido(x, z, "morro", 24) * 9 - 4.5)
 
 
+def encosta(x, z):
+    return 94 + round((60 - x) * .25 + (54 - z) * .14 + 2.2 * math.sin(x / 14) * math.cos(z / 21))
+
+
 def terreno_base(relevo, x1, z1, x2, z2):
     return {(x, z): relevo(x, z) for x in range(x1, x2) for z in range(z1, z2)}
 
 
 # ---------------------------------------------------------------- montagem
-def montar(relevo):
+def montar(relevo, variante="a"):
     """Devolve (blocos escritos, caixas, conferências) seguindo os encaixes publicados."""
     estrutura = json.loads((DATA / f"worldgen/structure/{NOME}.json").read_text(encoding="utf-8"))
-    inicio = f"ascension:{NOME}_a"
+    inicio = f"ascension:{NOME}_{variante}"
     tam, blocos = peca(inicio)
-    raiz = next(p for p in PARTES if p.nome == RAIZ)
+    raiz = next(p for p in PARTES + PARTES_B if p.nome == (RAIZ if variante == "a" else RAIZ_B))
     y0 = relevo(raiz.x1 + (tam[0] - 1) // 2, raiz.z1 + (tam[2] - 1) // 2) + estrutura["start_height"]["absolute"] - 1
     fila = [(inicio, (raiz.x1, y0, raiz.z1), False, 0)]   # origem no plano do projeto (x, z), altura do jogo
     feitas, caixas = [], []
@@ -196,7 +200,7 @@ def portas_tapadas(escritos, v):
     return tapadas, total
 
 
-PASSA = ("_door", "ladder", "sign", "banner", "torch", "carpet", "rail", "button", "lever", "trapdoor", "water",
+PASSA = ("_door", "ladder", "sign", "banner", "torch", "carpet", ":rail", "button", "lever", "trapdoor", "water",
          "cobweb", "pressure_plate", "snow")
 
 
@@ -287,11 +291,11 @@ def de_lado(v, area, s=4, alto=BASE + 90):
     return im
 
 
-def isometrica(v, area, s=4):
+def isometrica(v, area, s=4, margem=0):
     largura, fundo = area[2] - area[0], area[3] - area[1]
-    im = Image.new("RGB", ((largura + fundo) * s + 8, (largura + fundo) * s // 2 + 90 * s), (172, 204, 232))
+    im = Image.new("RGB", ((largura + fundo) * s + 8 + 2 * margem, (largura + fundo) * s // 2 + 90 * s + 2 * margem), (172, 204, 232))
     d = ImageDraw.Draw(im)
-    ox, oy = fundo * s + 4, 88 * s
+    ox, oy = fundo * s + 4 + margem, 88 * s
     meia = s / 2
     visiveis = [(x + z + y, x, y, z, nome) for (x, y, z), nome in v.items()
                 if area[0] <= x < area[2] and area[1] <= z < area[3] and y >= 58
@@ -300,7 +304,7 @@ def isometrica(v, area, s=4):
         lx, lz, ly = x - area[0], z - area[1], y - 58
         px, py = ox + (lx - lz) * s, oy + (lx + lz) * meia - (ly - 12) * s
         if (x, y + 1, z) not in v:
-            d.polygon([(px, py - s), (px + s, py - meia), (px, py), (px - s, py - meia)], fill=cor(nome, 1.0 + (y - 72) * 0.022))
+            d.polygon([(px, py - s), (px + s, py - meia), (px, py), (px - s, py - meia)], fill=cor(nome, min(1.25, 1.0 + (y - 72) * 0.012)))
         if (x, y, z + 1) not in v:
             d.polygon([(px - s, py - meia), (px, py), (px, py + s), (px - s, py + meia)], fill=cor(nome, 0.72))
         if (x + 1, y, z) not in v:
@@ -321,13 +325,32 @@ def painel(titulo, esquerda, direita, destino):
     print(destino)
 
 
+def previa_encosta(variante, saida):
+    area = (-15, -18, 141, 129)
+    escritos, caixas, alturas = montar(encosta, variante)
+    v = mundo(encosta, escritos, area)
+    destino = saida / f"usina-{variante}-encosta.png"
+    desenho = isometrica(v, area, margem=44)
+    d = ImageDraw.Draw(desenho)
+    d.text((32, 24), f"Usina nuclear {variante.upper()}", font=fonte(25), fill=(25, 48, 68))
+    d.text((32, 62), f"Encosta simulada  ·  {len(caixas)} peças  ·  {len(alturas)} cotas de piso",
+           font=fonte(16), fill=(38, 67, 91))
+    desenho.save(destino)
+    print(destino, alturas, acessos(v, encosta, area))
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--encosta", action="store_true", help="só A/B atuais em encosta sintética de cerca de 50 blocos")
     ap.add_argument("--antes", default="8592b8a")
     ap.add_argument("--saida", type=Path, default=ROOT.parents[1] / "project-ascension-temporario" / "imagens")
     args = ap.parse_args()
     args.saida.mkdir(parents=True, exist_ok=True)
     area = (-MARGEM, -MARGEM, 124 + MARGEM, 108 + MARGEM)
+    if args.encosta:
+        for variante in ("a", "b"):
+            previa_encosta(variante, args.saida)
+        return
     medidas = {}
     for rotulo, relevo in (("plano", plano), ("inclinado", inclinado)):
         velho, caixa, beard = antes(relevo, args.antes)
