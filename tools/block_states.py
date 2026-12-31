@@ -66,6 +66,8 @@ SERVER_PROPS = {
     "jurassicreborn:fossil_cleaner": {"facing": H4, "half": ["upper", "lower"], "active": ["true", "false"]},
     "jurassicreborn:dna_processor": {"facing": H4, "half": ["upper", "lower"]},
     **{f"hybrid_aquatic:{name}": {"facing": H4} for name in ("bell_buoy", "buoy")},
+    # Força do redstone, exportada pelo servidor (dist/p19/states.json); o blockstate só lista facing.
+    "ad_astranautics:steel_engine": {"power": [str(i) for i in range(16)]},
 }
 _CHAPA = " ".join(f"dndecor:{c}_sheet_metal" for c in ("blue", "cyan", "gray", "green", "orange", "red", "yellow"))
 for _prop, _values, _blocks in (
