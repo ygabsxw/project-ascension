@@ -4247,10 +4247,11 @@ INDUSTRIAL_SPECS: list[dict] = [
         "title": "Usina Nuclear Cenográfica Abandonada",
         "biomes": INDUSTRIAL_OPEN_BIOMES,
         "heightmap": "WORLD_SURFACE_WG",
-        "start_y": -3,
-        "terrain_adaptation": "beard_thin",
-        "jigsaw_size": 1,
-        "max_distance_from_center": 64,
+        # sem beard: ele aplaina o terreno no retângulo da caixa. A fundação vem nas peças.
+        "start_y": -10,
+        "terrain_adaptation": "none",
+        "jigsaw_size": 8,
+        "max_distance_from_center": 96,
         "ignore_waterlogging": False,
         "spacing": 82,
         "separation": 36,
@@ -4377,3 +4378,16 @@ INDUSTRIAL_SPECS: list[dict] = [
         ],
     },
 ]
+
+
+def _usina_em_pecas():
+    """A usina nasce repartida para acompanhar o relevo. Importa no fim: usina_terreno usa este módulo."""
+    from . import usina_terreno as u
+    spec = INDUSTRIAL_SPECS[0]
+    spec["elements"] = [("abandoned_nuclear_plant_a", 3, u.build_nuclear_plant_a),
+                        ("abandoned_nuclear_plant_b", 2, u.build_nuclear_plant_b)]
+    spec["extra_pools"] = u.EXTRA_POOLS
+    spec["village_exclusion"] = 5   # as peças extras são fixas: a distância das vilas não muda
+
+
+_usina_em_pecas()

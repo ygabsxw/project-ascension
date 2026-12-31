@@ -1,0 +1,368 @@
+// Somente no servidor descartável: teste_geracao.py compila, instala em mods/ e remove. Não faz parte do pack.
+// 1) Sorteia as estruturas do pack em um quadrado de chunks, sem gerar terreno, e classifica o relevo de cada ponto.
+// 2) Gera de verdade os chunks dos casos escolhidos, um por tick, e mede o terreno e o conteúdo de cada um.
+package medicao;
+
+import com.google.gson.*;
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.*;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+@Mod("medicao")
+public final class Medicao {
+    static final Path DIR = Path.of("medicao");
+    static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
+    static final int MARGEM = 24, PERTO = 8, LONGE = 16;
+    static final String[] RELEVOS = {"plano", "inclinado", "acidentado", "agua"};
+
+    record Sorteio(String id, Structure estrutura, ChunkPos chunk, int[] caixa, String modelo, int pecas) {}
+
+    record Caso(Sorteio sorteio, String relevo, int desnivel) {}
+
+    private final Deque<Caso> fila = new ArrayDeque<>();
+    private boolean ativo;
+    private long prazo;
+    private int total;
+
+    public Medicao() {
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (ServerStartedEvent e) -> {
+            try {
+                catalogar(e.getServer());
+                ativo = true;
+            } catch (Throwable t) {
+                LOG.error("MEDICAO ERRO", t);
+                e.getServer().halt(false);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> passo(e.getServer()));
+    }
+
+    private void passo(MinecraftServer server) {
+        if (!ativo) return;
+        Caso caso = System.currentTimeMillis() < prazo ? fila.poll() : null;
+        if (caso == null) {
+            ativo = false;
+            LOG.info("MEDICAO FIM restantes={}", fila.size());
+            server.halt(false);
+            return;
+        }
+        long t = System.currentTimeMillis();
+        JsonObject linha = new JsonObject();
+        linha.addProperty("estrutura", caso.sorteio.id);
+        linha.addProperty("modelo", caso.sorteio.modelo);
+        linha.addProperty("relevo", caso.relevo);
+        linha.addProperty("desnivel", caso.desnivel);
+        linha.addProperty("x", caso.sorteio.chunk.getMiddleBlockX());
+        linha.addProperty("z", caso.sorteio.chunk.getMiddleBlockZ());
+        try {
+            medir(server.overworld(), caso, linha);
+        } catch (Throwable x) {
+            LOG.error("MEDICAO caso com erro {}", caso.sorteio.id, x);
+            linha.addProperty("erro", String.valueOf(x));
+        }
+        linha.addProperty("segundos", (System.currentTimeMillis() - t) / 1000.0);
+        try {
+            Files.writeString(DIR.resolve("resultados.jsonl"), linha + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException x) {
+            throw new RuntimeException(x);
+        }
+        LOG.info("MEDICAO caso {}/{} {} {} {} s", total - fila.size(), total, caso.sorteio.id, caso.relevo,
+                (System.currentTimeMillis() - t) / 1000);
+    }
+
+    // ------------------------------------------------------------ catálogo
+
+    private void catalogar(MinecraftServer server) throws Exception {
+        JsonObject cfg = JsonParser.parseString(Files.readString(DIR.resolve("config.json"))).getAsJsonObject();
+        ServerLevel nivel = server.overworld();
+        var acesso = server.registryAccess();
+        var gerador = nivel.getChunkSource().getGenerator();
+        var normal = nivel.getChunkSource().getGeneratorState();
+        normal.ensureStructuresGenerated();
+        var estado = ChunkGeneratorStructureState.createForFlat(normal.randomState(), normal.getLevelSeed(), gerador.getBiomeSource(),
+                acesso.registryOrThrow(Registries.STRUCTURE_SET).holders()
+                        .filter(h -> h.key().location().getNamespace().equals("ascension")).map(h -> h));
+        var biomas = acesso.registryOrThrow(Registries.BIOME);
+        var estruturas = acesso.registryOrThrow(Registries.STRUCTURE);
+
+        int q = cfg.get("quadrado").getAsInt();
+        List<ChunkPos> chunks = new ArrayList<>();
+        for (int x = -q; x < q; x++) for (int z = -q; z < q; z++) chunks.add(new ChunkPos(x, z));
+        Queue<Sorteio> achados = new ConcurrentLinkedQueue<>();
+        Queue<String> erros = new ConcurrentLinkedQueue<>();
+        ExecutorService pool = Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors() - 1), r -> {
+            Thread th = new Thread(r, "medicao");
+            th.setContextClassLoader(Medicao.class.getClassLoader());
+            return th;
+        });
+        for (ChunkPos p : chunks) {
+            pool.execute(() -> {
+                try {
+                    ProtoChunk chunk = new ProtoChunk(p, UpgradeData.EMPTY, nivel, biomas, null);
+                    gerador.createStructures(acesso, estado, nivel.structureManager(), chunk, nivel.getStructureManager());
+                    chunk.getAllStarts().forEach((k, v) -> {
+                        if (v.isValid()) achados.add(new Sorteio(estruturas.getKey(k).toString(), k, p, caixa(v), modelo(v), v.getPieces().size()));
+                    });
+                } catch (Throwable x) {
+                    if (erros.size() < 50) erros.add(p + " " + x);
+                }
+            });
+        }
+        pool.shutdown();
+        while (!pool.awaitTermination(30, TimeUnit.SECONDS))
+            LOG.info("MEDICAO sorteando, {} estruturas até agora", achados.size());
+
+        // Uma chave por estrutura e peça inicial (cobre as variantes A e B).
+        Map<String, List<Sorteio>> grupos = new TreeMap<>();
+        for (Sorteio s : achados) grupos.computeIfAbsent(s.id + "|" + s.modelo, k -> new ArrayList<>()).add(s);
+        var fonte = gerador.getBiomeSource().possibleBiomes();
+        JsonArray semSorteio = new JsonArray();
+        estruturas.holders().filter(h -> h.key().location().getNamespace().equals("ascension"))
+                .filter(h -> h.value().biomes().stream().anyMatch(fonte::contains))
+                .map(h -> h.key().location().toString())
+                .filter(id -> achados.stream().noneMatch(s -> s.id.equals(id)))
+                .forEach(semSorteio::add);
+
+        int porRelevo = cfg.get("porRelevo").getAsInt(), porRelevoPrioridade = cfg.get("porRelevoPrioridade").getAsInt();
+        List<String> prioridade = textos(cfg, "prioridade"), so = textos(cfg, "so");
+        Map<String, Map<String, List<Caso>>> escolhidos = new LinkedHashMap<>();
+        List<String> chaves = new ArrayList<>(grupos.keySet());
+        chaves.removeIf(k -> !so.isEmpty() && !so.contains(k.substring(0, k.indexOf('|'))));
+        chaves.sort(Comparator.comparingInt((String k) -> {
+            int i = prioridade.indexOf(k.substring(0, k.indexOf('|')));
+            return i < 0 ? prioridade.size() : i;
+        }));
+        JsonArray catalogo = new JsonArray();
+        for (String chave : chaves) {
+            List<Sorteio> lista = grupos.get(chave);
+            lista.sort(Comparator.comparingLong((Sorteio s) -> (long) s.chunk.x * s.chunk.x + (long) s.chunk.z * s.chunk.z)
+                    .thenComparingInt(s -> s.chunk.x));
+            Map<String, List<Caso>> porTipo = new HashMap<>();
+            int cota = prioridade.contains(chave.substring(0, chave.indexOf('|'))) ? porRelevoPrioridade : porRelevo;
+            int olhados = 0;
+            for (Sorteio s : lista) {
+                if (olhados++ >= 80 || Arrays.stream(RELEVOS).allMatch(r -> porTipo.getOrDefault(r, List.of()).size() >= cota)) break;
+                Caso c = classificar(nivel, s);
+                List<Caso> destino = porTipo.computeIfAbsent(c.relevo, r -> new ArrayList<>());
+                if (destino.size() < cota) destino.add(c);
+            }
+            escolhidos.put(chave, porTipo);
+            JsonObject o = new JsonObject();
+            o.addProperty("chave", chave);
+            o.addProperty("sorteios", lista.size());
+            JsonArray tipos = new JsonArray();
+            porTipo.keySet().forEach(tipos::add);
+            o.add("relevos", tipos);
+            catalogo.add(o);
+        }
+        // Prioritárias completas primeiro; o resto alterna o relevo, para um corte por tempo cobrir todas.
+        for (var e : escolhidos.entrySet())
+            if (prioridade.contains(e.getKey().substring(0, e.getKey().indexOf('|'))))
+                for (String r : RELEVOS) fila.addAll(e.getValue().getOrDefault(r, List.of()));
+        for (String r : RELEVOS)
+            for (var e : escolhidos.entrySet())
+                if (!prioridade.contains(e.getKey().substring(0, e.getKey().indexOf('|'))))
+                    fila.addAll(e.getValue().getOrDefault(r, List.of()));
+        total = fila.size();
+
+        JsonObject out = new JsonObject();
+        out.addProperty("seed", normal.getLevelSeed());
+        out.addProperty("chunks", chunks.size());
+        out.addProperty("casos", total);
+        out.add("grupos", catalogo);
+        out.add("semSorteio", semSorteio);
+        JsonArray e = new JsonArray();
+        erros.forEach(e::add);
+        out.add("erros", e);
+        Files.writeString(DIR.resolve("catalogo.json"), out.toString());
+        prazo = System.currentTimeMillis() + cfg.get("minutos").getAsInt() * 60_000L;
+        LOG.info("MEDICAO catalogo estruturas={} casos={} erros={}", achados.size(), total, erros.size());
+    }
+
+    private static List<String> textos(JsonObject cfg, String nome) {
+        List<String> out = new ArrayList<>();
+        cfg.getAsJsonArray(nome).forEach(x -> out.add(x.getAsString()));
+        return out;
+    }
+
+    private static int[] caixa(StructureStart s) {
+        int[] c = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+        for (var p : s.getPieces()) {
+            var b = p.getBoundingBox();
+            c[0] = Math.min(c[0], b.minX());
+            c[1] = Math.min(c[1], b.minZ());
+            c[2] = Math.max(c[2], b.maxX());
+            c[3] = Math.max(c[3], b.maxZ());
+        }
+        return c;
+    }
+
+    private static String nomeDaPeca(StructurePiece p) {
+        if (p instanceof PoolElementStructurePiece peca) return peca.getElement().toString();
+        return p.getClass().getSimpleName();
+    }
+
+    private static String modelo(StructureStart s) {
+        return nomeDaPeca(s.getPieces().get(0));
+    }
+
+    /** Relevo natural (sem a estrutura) sob a caixa, pelo ruído do gerador. */
+    private static Caso classificar(ServerLevel nivel, Sorteio s) {
+        var gerador = nivel.getChunkSource().getGenerator();
+        var ruido = nivel.getChunkSource().randomState();
+        List<Integer> alturas = new ArrayList<>();
+        int molhadas = 0;
+        for (int x = s.caixa[0]; x <= s.caixa[2]; x += 8) {
+            for (int z = s.caixa[1]; z <= s.caixa[3]; z += 8) {
+                int fundo = gerador.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, nivel, ruido);
+                int topo = gerador.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, nivel, ruido);
+                if (topo > fundo) molhadas++;
+                alturas.add(fundo);
+            }
+        }
+        Collections.sort(alturas);
+        int desnivel = alturas.get((int) ((alturas.size() - 1) * 0.95)) - alturas.get((int) ((alturas.size() - 1) * 0.05));
+        String relevo = molhadas * 5 > alturas.size() ? "agua" : desnivel <= 3 ? "plano" : desnivel <= 12 ? "inclinado" : "acidentado";
+        return new Caso(s, relevo, desnivel);
+    }
+
+    // ------------------------------------------------------------ medição
+
+    private void medir(ServerLevel nivel, Caso caso, JsonObject linha) {
+        Sorteio s = caso.sorteio;
+        for (int cx = (s.caixa[0] - MARGEM) >> 4; cx <= (s.caixa[2] + MARGEM) >> 4; cx++)
+            for (int cz = (s.caixa[1] - MARGEM) >> 4; cz <= (s.caixa[3] + MARGEM) >> 4; cz++)
+                nivel.getChunk(cx, cz);
+        ChunkAccess origem = nivel.getChunk(s.chunk.x, s.chunk.z);
+        StructureStart inicio = nivel.structureManager().getStartForStructure(SectionPos.bottomOf(origem), s.estrutura, origem);
+        if (inicio == null || !inicio.isValid()) {
+            linha.addProperty("erro", "o sorteio não nasceu na geração real");
+            return;
+        }
+        int[] c = caixa(inicio);
+        int x0 = c[0] - MARGEM, z0 = c[1] - MARGEM, largura = c[2] - c[0] + 1 + 2 * MARGEM, fundo = c[3] - c[1] + 1 + 2 * MARGEM;
+        int[][] dona = new int[largura][fundo]; // 0 fora das peças
+        JsonArray nomes = new JsonArray();
+        for (var p : inicio.getPieces()) {
+            nomes.add(nomeDaPeca(p));
+            var b = p.getBoundingBox();
+            for (int x = b.minX(); x <= b.maxX(); x++)
+                for (int z = b.minZ(); z <= b.maxZ(); z++) dona[x - x0][z - z0] = nomes.size();
+        }
+        var gerador = nivel.getChunkSource().getGenerator();
+        var ruido = nivel.getChunkSource().randomState();
+        int[][] natural = new int[largura][fundo], final_ = new int[largura][fundo];
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < largura; i++) {
+            for (int j = 0; j < fundo; j++) {
+                int x = x0 + i, z = z0 + j;
+                natural[i][j] = gerador.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, nivel, ruido);
+                int y = nivel.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+                for (; y > nivel.getMinBuildHeight(); y--) {
+                    BlockState b = nivel.getBlockState(pos.set(x, y, z));
+                    // vegetação, água e neve solta não contam como chão
+                    if (b.isAir() || b.getBlock() instanceof LiquidBlock || b.is(BlockTags.LEAVES)
+                            || dona[i][j] == 0 && b.is(BlockTags.LOGS) || b.canBeReplaced() || !b.blocksMotion()) continue;
+                    break;
+                }
+                final_[i][j] = y + 1;
+            }
+        }
+
+        // Fora das peças nada deveria mudar. "longe" é o controle: o ruído do próprio gerador no mesmo lugar.
+        int[] colunas = new int[2], mudou = new int[2];
+        long[] removidoFora = new long[2];
+        long removido = 0;
+        for (int i = 0; i < largura; i++) {
+            for (int j = 0; j < fundo; j++) {
+                int corte = Math.max(0, natural[i][j] - final_[i][j]);
+                int distancia = Math.max(Math.max(MARGEM - i, i - (largura - 1 - MARGEM)), Math.max(MARGEM - j, j - (fundo - 1 - MARGEM)));
+                if (distancia <= PERTO) removido += corte;
+                if (dona[i][j] != 0 || distancia > PERTO && distancia <= LONGE) continue;
+                int faixa = distancia <= PERTO ? 0 : 1;
+                colunas[faixa]++;
+                removidoFora[faixa] += corte;
+                if (Math.abs(final_[i][j] - natural[i][j]) > 2) mudou[faixa]++;
+            }
+        }
+        String[] faixas = {"perto", "longe"};
+        for (int f = 0; f < 2; f++) {
+            JsonObject o = new JsonObject();
+            o.addProperty("colunas", colunas[f]);
+            o.addProperty("alteradas", mudou[f]);
+            o.addProperty("blocos_removidos", removidoFora[f]);
+            linha.add(faixas[f], o);
+        }
+        linha.addProperty("blocos_removidos", removido);
+
+        // Degrau criado na borda: diferença de altura que o terreno natural não tinha.
+        // "pecas" inclui paredes de prédio encostadas na divisa; "retangulo" é o contorno da caixa inteira.
+        List<Integer> pecas = new ArrayList<>(), retangulo = new ArrayList<>();
+        int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int i = MARGEM; i < largura - MARGEM; i++) {
+            for (int j = MARGEM; j < fundo - MARGEM; j++) {
+                for (int[] d : lados) {
+                    int a = i + d[0], b = j + d[1];
+                    int degrau = Math.max(0, Math.abs(final_[i][j] - final_[a][b]) - Math.abs(natural[i][j] - natural[a][b]));
+                    if (dona[i][j] != 0 && dona[a][b] != dona[i][j]) pecas.add(degrau);
+                    if (a < MARGEM || a >= largura - MARGEM || b < MARGEM || b >= fundo - MARGEM) retangulo.add(degrau);
+                }
+            }
+        }
+        linha.add("borda_pecas", resumo(pecas));
+        linha.add("borda_retangulo", resumo(retangulo));
+
+        // Conteúdo: baús com tabela de loot e portas dentro das peças.
+        int baus = 0, portas = 0;
+        for (var p : inicio.getPieces()) {
+            var b = p.getBoundingBox();
+            for (int x = b.minX(); x <= b.maxX(); x++) {
+                for (int z = b.minZ(); z <= b.maxZ(); z++) {
+                    for (int y = Math.max(b.minY(), nivel.getMinBuildHeight()); y <= Math.min(b.maxY(), nivel.getMaxBuildHeight() - 1); y++) {
+                        BlockState bloco = nivel.getBlockState(pos.set(x, y, z));
+                        if (bloco.isAir()) continue;
+                        if (BuiltInRegistries.BLOCK.getKey(bloco.getBlock()).getPath().endsWith("_door")) portas++;
+                        if (bloco.hasBlockEntity()) {
+                            var be = nivel.getBlockEntity(pos);
+                            if (be != null && be.saveWithoutMetadata(nivel.registryAccess()).contains("LootTable")) baus++;
+                        }
+                    }
+                }
+            }
+        }
+        linha.addProperty("baus", baus);
+        linha.addProperty("portas", portas);
+        linha.add("pecas", nomes);
+        linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
+                .unwrapKey().map(k -> k.location().toString()).orElse("?"));
+    }
+
+    private static JsonObject resumo(List<Integer> v) {
+        Collections.sort(v);
+        JsonObject o = new JsonObject();
+        o.addProperty("colunas", v.size());
+        o.addProperty("acima_de_2", v.stream().filter(x -> x > 2).count());
+        o.addProperty("p95", v.isEmpty() ? 0 : v.get((int) ((v.size() - 1) * 0.95)));
+        o.addProperty("max", v.isEmpty() ? 0 : v.get(v.size() - 1));
+        return o;
+    }
+}

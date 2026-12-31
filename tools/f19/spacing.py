@@ -32,6 +32,7 @@ TABELA = ROOT / 'pack/structures/spacing.json'
 CENTRO = 'ascension:centro'
 FOLGA = 8  # blocos livres entre duas construções, além das caixas
 CHAO = 'lithostitched:'
+MONTAGEM_FIXA = {'abandoned_nuclear_plant'}  # um elemento por pool de ligação: o alcance medido é o real
 NETHER = {'nether_wastes', 'soul_sand_valley', 'crimson_forest', 'warped_forest', 'basalt_deltas'}
 END = {'the_end', 'end_highlands', 'end_midlands', 'end_barrens', 'small_end_islands'}
 
@@ -131,7 +132,7 @@ def medir(slug, spec):
         alcance = max(alcance, *(max(ax - b[0], b[3] - ax, az - b[2], b[5] - az) for b in m['boxes']))
         if len(m['boxes']) == 1 and seed > 7:  # peça única: as rotações não mudam o alcance
             break
-    if pecas > 5:  # montagem variada: vale o limite do próprio jogo
+    if pecas > 5 and slug not in MONTAGEM_FIXA:  # montagem variada: vale o limite do próprio jogo
         alcance = spec['max_distance_from_center'] + 4
     return alcance, sorted(altura)
 
