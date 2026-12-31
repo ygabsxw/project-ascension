@@ -1,0 +1,15 @@
+{
+  "name": "ascension:p19_city_rescue_hq_grupo_treino",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:p19_city_rescue_hq_treino",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

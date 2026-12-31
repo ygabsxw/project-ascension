@@ -34,7 +34,7 @@ def imagens(slug, v, caso, seed):
     im.save(destino / f"{slug}-{nome}.png")
 
 
-TITULOS = {"metro_station_ruin": "Largo da estação", "shopping_arcade": "Galeria comercial", "abandoned_hospital": "Hospital Regional"}
+TITULOS = {"p19_city_rescue_hq": "Quartel Alvorada", "metro_station_ruin": "Largo da estação", "shopping_arcade": "Galeria comercial", "abandoned_hospital": "Hospital Regional"}
 
 
 def testar(slug):
@@ -43,6 +43,8 @@ def testar(slug):
     assert spec["terrain_adaptation"] == "none" and spec["start_jigsaw_name"] == "ascension:centro"
     pools = [j.load_pool(sid)] + [j.load_pool(sid + "/" + p.stem)
                                   for p in (j.DATA / "worldgen/template_pool" / slug).glob("*.json")]
+    pools.extend(j.load_pool("ascension:" + p.stem)
+                 for p in (j.DATA / "worldgen/template_pool").glob(slug + "_grupo_*.json"))
     modelos = {e["element"]["location"]: e["element"]["projection"] for a in pools for e in a["elements"]}
     vias = {k for k, v in modelos.items() if v == "terrain_matching"}
     vistos, conjuntos, custos = set(), set(), []
@@ -53,7 +55,7 @@ def testar(slug):
             continue
         conjuntos.add(pecas)
         vistos.update(pecas)
-        custo = tuple(map(sum, zip(*(unitario(k.removeprefix(sid + "_"), sid) for k in pecas))))
+        custo = tuple(map(sum, zip(*(unitario("" if k == sid else k.removeprefix(sid + "_"), sid) for k in pecas))))
         custos.append(custo)
         for caso, relevo in RELEVOS.items():
             v, alvos, ruas, caixas, _, _ = montar(seed, relevo, sid, vias, (11,), spec["max_distance_from_center"])

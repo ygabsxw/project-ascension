@@ -1,0 +1,37 @@
+{
+  "id": "p19_city_rescue_hq_heliporto",
+  "title": "Quartel Alvorada · heliporto",
+  "kind": "piece",
+  "category": "serviços",
+  "function": "Bombeiros, resgate aéreo e treinamento",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "biomesoplenty:woodland",
+    "regions_unexplored:deciduous_forest",
+    "bloomingnature:aspen_forest"
+  ],
+  "equipment": [],
+  "decoration": [
+    "immersiveengineering:concrete",
+    "immersiveengineering:sheetmetal_steel",
+    "regions_unexplored:fireweed",
+    "regions_unexplored:blue_lupine",
+    "regions_unexplored:clover",
+    "regions_unexplored:hyssop",
+    "regions_unexplored:daisy",
+    "createdeco:scarlet_bricks",
+    "mcwpaths:andesite_running_bond"
+  ],
+  "recoverable": [],
+  "recovery": "Conferir a ferramenta no Jade, retirar vazio e testar a reinstalação.",
+  "manual": [],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "projection": "rigid"
+}

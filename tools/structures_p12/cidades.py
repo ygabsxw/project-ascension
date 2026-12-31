@@ -8,11 +8,14 @@ from .bairro import FRACO, PASSEIO, VAZIO, entrada, patamar, saida
 from .kit import AIR, car, bench, door, fill, finish, loot, put, ring, street_lamp, tree
 from .terreno import _encaixe
 
+RESGATE = "p19_city_rescue_hq"
 METRO = "metro_station_ruin"
 SHOP = "shopping_arcade"
 HOSP = "abandoned_hospital"
 # Norte, sul, travessa. A ordem dos lotes segue o sentido oeste-leste.
 BAIRROS = {
+    RESGATE: (("torre", "hangar"), ("heliporto", "socorro", "treino", "viaturas"),
+              ("abrigo", "bosque_fechado")),
     METRO: (("banca", "bilheteria"), ("taxi", "espera", "cafe", "bicicletas"),
             ("manutencao", "jardim")),
     SHOP: (("livraria", "padaria"), ("estacionamento", "feira", "comida", "doca"),
@@ -46,6 +49,11 @@ def via(sid, variante, transversal=False):
                 if rng.random() < .45:
                     continue
                 b = rng.choice(("minecraft:gravel", "minecraft:grass_block", "minecraft:coarse_dirt"))
+            if sid == RESGATE:
+                if calcada:
+                    b = "minecraft:gravel" if rng.random() < .6 else "minecraft:coarse_dirt"
+                elif b == "minecraft:yellow_terracotta":
+                    b = "minecraft:red_terracotta"
             if sid == METRO and b == "minecraft:gray_concrete":
                 b = "minecraft:polished_andesite" if j % 2 else "minecraft:cobblestone"
             if sid == SHOP and b == PASSEIO:

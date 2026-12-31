@@ -385,3 +385,7 @@ def rescue_hq():
         lamp_post(c, x, land.top(x, z) + 1, z)
     land.plants(rng, .22, None, [(6, 48, "oak", 6), (36, 47, "birch", 7), (45, 45, "oak", 6), (56, 38, "birch", 8), (58, 27, "oak", 6), (28, 51, "birch", 6)], skip=rect(17, 40, 23, 57))
     return c
+
+from .vilas import registrar
+
+registrar("p19_city_rescue_hq", rescue_hq)

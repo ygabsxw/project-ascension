@@ -1,0 +1,56 @@
+{
+  "id": "p19_city_rescue_hq_a",
+  "title": "Quartel Alvorada · centro",
+  "kind": "piece",
+  "category": "serviços",
+  "function": "Bombeiros, resgate aéreo e treinamento",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "biomesoplenty:woodland",
+    "regions_unexplored:deciduous_forest",
+    "bloomingnature:aspen_forest"
+  ],
+  "equipment": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:white_kitchen_sink"
+  ],
+  "decoration": [
+    "createdeco:scarlet_bricks",
+    "immersiveengineering:sheetmetal_aluminum",
+    "tfmg:asphalt",
+    "immersiveengineering:sheetmetal_steel",
+    "mcwpaths:andesite_running_bond",
+    "immersiveengineering:slab_sheetmetal_aluminum",
+    "immersiveengineering:sheetmetal_colored_yellow",
+    "mcwfurnitures:spruce_wardrobe",
+    "refurbished_furniture:dark_ceiling_light",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "factory_blocks:bwireframe",
+    "immersiveengineering:steel_fence",
+    "factory_blocks:rust",
+    "factory_blocks:wireframe"
+  ],
+  "recoverable": [
+    "refurbished_furniture:computer",
+    "refurbished_furniture:light_freezer",
+    "refurbished_furniture:light_fridge",
+    "refurbished_furniture:light_microwave",
+    "refurbished_furniture:light_stove",
+    "refurbished_furniture:white_kitchen_sink"
+  ],
+  "recovery": "Conferir a ferramenta no Jade, retirar vazio e testar a reinstalação.",
+  "manual": [],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "projection": "rigid"
+}

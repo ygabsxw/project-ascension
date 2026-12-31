@@ -1,0 +1,31 @@
+{
+  "id": "p19_city_rescue_hq_socorro",
+  "title": "Quartel Alvorada · socorro",
+  "kind": "piece",
+  "category": "serviços",
+  "function": "Bombeiros, resgate aéreo e treinamento",
+  "organization": "",
+  "era": 4,
+  "dimension": "minecraft:overworld",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "biomesoplenty:woodland",
+    "regions_unexplored:deciduous_forest",
+    "bloomingnature:aspen_forest"
+  ],
+  "equipment": [],
+  "decoration": [
+    "camping:sleeping_bag_gray",
+    "mcwpaths:andesite_running_bond",
+    "supplementaries:jar"
+  ],
+  "recoverable": [],
+  "recovery": "Conferir a ferramenta no Jade, retirar vazio e testar a reinstalação.",
+  "manual": [],
+  "compatibility": "Core · sem alimentação",
+  "validation": "pendente",
+  "projection": "rigid"
+}

@@ -94,13 +94,13 @@ def montar(seed, relevo, sid=SID, vias=None, quantidade=(15, 17), raio=60):
             base = relevo(x + dx, z + dz) - y
             ruas.append((x + dx, base + y, z + dz))
         else:
-            assert t["centro"] and loc.startswith(sid + "_avenida_")
+            assert t["centro"] and (loc.startswith(sid + "_avenida_") or loc == sid)
             base = 0
         via = loc in (VIAS if vias is None else vias)
         if loc in {SID + "_" + a for a in "abc"}:
             assert t["loot"] & {"ascension:chests/p12_suburb_attic", "ascension:chests/p12_suburb_vault"}
         elif not via and loc not in {sid + "_a", sid + "_b"}:
-            assert t["loot"] <= {"ascension:chests/p12_suburb_despensa"}
+            assert t["loot"] <= {"ascension:chests/p19_city_despensa" if sid.startswith("ascension:p19_") else "ascension:chests/p12_suburb_despensa"}
         custos[0] += len(t["blocks"]) + len(encaixes)
         nj = len(encaixes) + int(bool(t["centro"]))
         custos[1] += nj
@@ -144,7 +144,7 @@ def conferir(seed, caso):
 
 
 def unitario(nome, sid=SID):
-    t = j.load_template(sid + "_" + nome)
+    t = j.load_template(sid + "_" + nome if nome else sid)
     n = len(t["jigsaws"]) + int(bool(t["centro"]))
     blocos = [b[3] for b in t["blocks"]] + [e["final"].split("[")[0] for e in t["jigsaws"]]
     return (len(blocos), sum(b not in (AIR, "minecraft:structure_void") for b in blocos),

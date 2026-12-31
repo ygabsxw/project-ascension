@@ -74,6 +74,9 @@ def registration(m):
                 # Com subsolo ou palafita, o aterro partiria da base da caixa e abriria um fosso em volta.
                 terrain_adaptation='none' if orbit or fixed or g>=10 else 'beard_thin',
                 max_distance_from_center=r,use_expansion_hack=False)
+    if m.get('projection') == 'terrain_matching':
+        require(mode == 'land' and g == 0 and d == 3, slug, 'avenida')
+        spec.update(terrain_adaptation='none', start_height={'absolute': 0}, liquid_settings='ignore_waterlogging')
     if mode in ('coast','seabed'):
         spec['liquid_settings']='ignore_waterlogging'  # senão escadas e lajes do interior nascem alagadas
     if not (orbit or fixed):
@@ -222,7 +225,8 @@ def compile_records(write=False,inventory=False):
         for choice in pool['elements']:
             e=choice['element']
             loc=local(e['location'])
-            require(e['element_type']=='minecraft:single_pool_element' and e['projection']=='rigid'
+            require(e['element_type']=='minecraft:single_pool_element' and e['projection']==models[loc].get('projection','rigid')
+                    and e['projection'] in ('rigid','terrain_matching')
                     and e['processors']==EMPTY and 1<=choice['weight']<=150
                     and models[loc]['kind']!='schematic',path,loc)
             choices.append(loc)

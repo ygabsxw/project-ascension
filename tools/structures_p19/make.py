@@ -67,10 +67,10 @@ def clean(c, slug):
         print("      propriedades ignoradas:", ", ".join(sorted(dropped))[:300])
 
 
-def pool_json(slug, elements):
+def pool_json(slug, elements, projection="rigid"):
     return dict(name="ascension:" + slug, fallback=base.EMPTY, elements=[
         dict(weight=w, element=dict(element_type="minecraft:single_pool_element", location="ascension:" + s,
-                                    projection="rigid", processors=base.EMPTY)) for s, w in elements])
+                                    projection=projection, processors=base.EMPTY)) for s, w in elements])
 
 
 APPLIANCE = re.compile(r"refurbished_furniture:(computer|\w+_(freezer|fridge|stove|microwave|kitchen_sink|electricity_generator))")
@@ -96,9 +96,9 @@ def export(spec):
     path = ROOT / f"pack/schematics/ascension_{spec.slug}.nbt" if plan else DATA / f"structure/{spec.slug}.nbt"
     write_gzip_nbt(path, c.to_nbt())
     if spec.kind == "natural" or spec.pool:
-        save(DATA / f"worldgen/template_pool/{spec.slug}.json", pool_json(spec.slug, spec.pool or [(spec.slug, 1)]))
+        save(DATA / f"worldgen/template_pool/{spec.slug}.json", pool_json(spec.slug, spec.pool or [(spec.slug, 1)], spec.meta.get("projection", "rigid")))
     for name, elements in spec.pools.items():
-        save(DATA / f"worldgen/template_pool/{name}.json", pool_json(name, elements))
+        save(DATA / f"worldgen/template_pool/{name}.json", pool_json(name, elements, "terrain_matching" if spec.meta.get("projection") == "terrain_matching" and name.endswith("_grupo_travessa") else "rigid"))
     for name, table in spec.loot.items():
         save(DATA / f"loot_table/chests/{name}.json", table)
     meta = dict(spec.meta)
