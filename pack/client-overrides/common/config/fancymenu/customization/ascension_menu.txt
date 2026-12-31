@@ -36,10 +36,10 @@ element {
   source = [source:local]/config/fancymenu/assets/ascension/logo.png
   anchor_point = mid-centered
   sticky_anchor = false
-  x = -356
-  y = -186
-  width = 300
-  height = 92
+  x = -365
+  y = -194
+  width = 319
+  height = 97
 }
 
 element {

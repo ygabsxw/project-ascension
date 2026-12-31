@@ -10,10 +10,18 @@ import pack
 
 
 def main():
+    everything = menu.all_outputs()
+    for name, content in everything.items():
+        assert (menu.PACK / name).read_bytes() == content.encode(), f"Rode tools/generate_menu.py: {name}"
     files = menu.outputs()
     for name, content in files.items():
-        assert (menu.CONFIG / name).read_bytes() == content.encode(), f"Rode tools/generate_menu.py: {name}"
         assert content.count("{\n") == content.count("\n}"), f"Bloco aberto: {name}"
+    for name in menu.PRELOAD:
+        assert (menu.ASSETS / name).is_file() and menu.PREFIX + name in menu.options(), name
+    script = menu.menu_script()
+    assert all(name in script for name in menu.MOD_BUTTONS)
+    # Um erro no evento de desenho derruba o jogo.
+    assert "try {" in script and "catch" in script
 
     used = set(re.findall(re.escape(menu.PREFIX) + r"([\w.]+)", "".join(files.values())))
     shipped = {p.name for p in menu.ASSETS.iterdir()} - {"dicas.txt", "LICENCAS.txt"}
@@ -34,8 +42,9 @@ def main():
     for profile in pack.PROFILES:
         def shipped_paths(side):
             return {rel.as_posix() for _, rel in pack.overrides(profile, side)}
-        wanted = {f"config/fancymenu/{name}" for name in files}
+        wanted = {name.removeprefix("client-overrides/common/") for name in everything}
         assert wanted <= shipped_paths("client"), profile
+        assert not wanted & shipped_paths("server"), profile
         assert not any("fancymenu" in path for path in shipped_paths("server")), profile
         assert any(m["project_id"] == "Wq5SjeWM" and m["sides"] == ["client"]
                    for m in pack.select_profile(lock, profile)["mods"]), profile

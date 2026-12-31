@@ -12,7 +12,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "pack" / "client-overrides" / "common" / "config" / "fancymenu"
+PACK = ROOT / "pack"
+CONFIG = PACK / "client-overrides" / "common" / "config" / "fancymenu"
 ASSETS = CONFIG / "assets" / "ascension"
 PREFIX = "[source:local]/config/fancymenu/assets/ascension/"
 
@@ -38,8 +39,8 @@ TIP_SOURCE = ('{"placeholder":"randomtext","values":{"path":'
 PROGRESS = '{"placeholder":"world_load_progress"}'
 
 # Retângulos (x, y, largura, altura) na base 960x540.
-LOGO_MENU = (124, 84, 300, 92)
-LOGO_LOADING = (315, 75, 330, 101)
+LOGO_MENU = (115, 76, 319, 97)
+LOGO_LOADING = (305, 66, 350, 107)
 JOIN = (125, 205, 270, 46)
 MENU_BUTTONS = (
     ("mc_titlescreen_singleplayer_button", "um_jogador", (125, 262, 270, 34)),
@@ -57,6 +58,50 @@ MENU_HIDDEN = (
     "mc_titlescreen_language_button",
     "mc_titlescreen_accessibility_button",
 )
+# Botões que outros mods põem no menu inicial (Create, Flight Control, Deep Seas, Ad Astranautics e
+# Supplementaries). O do Flight Control nasce depois que o FancyMenu monta a tela, então o FancyMenu não o
+# alcança: um script de cliente do KubeJS esconde todos pela classe.
+MOD_BUTTONS = (
+    "com.simibubi.create.infrastructure.gui.OpenCreateMenuButton",
+    "ace.flight.neoforge.client.FlightConfigMenuButton",
+    "com.maxenonyme.createsubmarine.submarine.client.DeepSeasMenuButton",
+    "com.ad_astranautics.core.client.notice.AlphaNoticeTitleButtonHandler$WarningIconButton",
+    "net.mehvahdjukaar.supplementaries.client.screens.ConfigButton",
+)
+# Carregadas junto com o jogo: sem isso a primeira tela de carregamento sai sem a placa da dica.
+PRELOAD = ("fundo.jpg", "logo.png", "placa_dica.png", "barra_fundo.png", "barra_cheia.png")
+
+# Desenhos e botões que só a configuração do próprio mod desliga. Arquivos inteiros, como o mod os grava.
+CUMULUS = """[Menu]
+	#Determines whether the Menu API is enabled or not
+	"Enable Menu API" = true
+	#Sets the current active menu title screen
+	"Active Menu" = "cumulus_menus:minecraft"
+	#Adds a button to the top right of the main menu screen to open a menu selection screen
+	"Enables menu selection button" = false
+
+["World Preview"]
+	#Changes the background panorama into a preview of the latest played world
+	"Enables world preview" = false
+	#Adds a button to the top right of the main menu screen to toggle between the panorama and world preview
+	"Enables toggle world button" = false
+	#Adds a button to the top right of the main menu screen to allow quick loading into a world if the world preview is enabled
+	"Enables quick load button" = false
+"""
+# A frase "Pro Tip" do Aether caía no rodapé das telas de carregamento.
+AETHER = """[Gui]
+	#Adds random trivia and tips to the bottom of loading screens
+	"Enables random trivia" = false
+"""
+# O Ice and Fire escrevia o nome dele por cima da versão do Minecraft.
+ICE_AND_FIRE = """{
+  "client": {
+    "customMainMenu": false,
+    "dragonAuto3rdPerson": false,
+    "siren.shader": true
+  }
+}
+"""
 BAR = (240, 399, 480, 17)
 PLATE = (240, 424, 480, 50)
 TIP = (297, 433, 421, 36)
@@ -215,13 +260,64 @@ def outputs():
     return files
 
 
+def options():
+    preload = "%!source_end!%".join(PREFIX + name for name in PRELOAD)
+    return ("##[customization]\n\n"
+            "B:modpack_mode = 'true';\n"
+            "B:show_customization_overlay = 'false';\n\n\n"
+            "##[tutorial]\n\n"
+            "B:show_welcome_screen = 'false';\n\n\n"
+            "##[loading]\n\n"
+            f"S:preload_resources = '{preload}%!source_end!%';\n")
+
+
+def menu_script():
+    names = "".join(f'  "{name}",\n' for name in MOD_BUTTONS)
+    return f"""// Gerado por tools/generate_menu.py. Não edite à mão.
+// Esconde no menu inicial os botões de outros mods, fora do desenho aprovado. As opções continuam em Mods.
+const botoesDeFora = [
+{names}];
+const TelaInicial = Java.loadClass("net.minecraft.client.gui.screens.TitleScreen");
+const estado = {{ falhou: false }};
+// O KubeJS não expõe getClass; o texto padrão do objeto começa pelo nome da classe.
+// O Rhino não aceita const dentro de try, então o trabalho fica em uma função.
+const esconde = (tela) => tela.children().forEach((peca) => {{
+  if (botoesDeFora.indexOf(String(peca).split("@")[0]) >= 0) peca.visible = false;
+}});
+NativeEvents.onEvent("net.neoforged.neoforge.client.event.ScreenEvent$Render$Pre", (event) => {{
+  if (estado.falhou) return;
+  // Um erro neste evento derruba o jogo: na primeira falha o script desiste e os botões voltam a aparecer.
+  try {{
+    if (event.getScreen() instanceof TelaInicial) esconde(event.getScreen());
+  }} catch (erro) {{
+    estado.falhou = true;
+    console.warn(`[Project Ascension] Botões de outros mods visíveis no menu: ${{erro}}`);
+  }}
+}});
+"""
+
+
+def all_outputs():
+    """Tudo o que o gerador escreve, com o caminho a partir de pack/."""
+    menu_dir = CONFIG.relative_to(PACK).as_posix()
+    config_dir = CONFIG.parent.relative_to(PACK).as_posix()
+    files = {f"{menu_dir}/{name}": content for name, content in outputs().items()}
+    files[f"{menu_dir}/options.txt"] = options()
+    files[f"{config_dir}/cumulus_menus-client.toml"] = CUMULUS
+    files[f"{config_dir}/aether-startup.toml"] = AETHER
+    files[f"{config_dir}/iceandfire/iaf-client.json"] = ICE_AND_FIRE
+    files["kubejs/client_scripts/03_ascension_menu.js"] = menu_script()
+    return files
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="falha se algum arquivo estiver desatualizado")
     check = parser.parse_args().check
     stale = []
-    for name, content in outputs().items():
-        path, data = CONFIG / name, content.encode("utf-8")
+    files = all_outputs()
+    for name, content in files.items():
+        path, data = PACK / name, content.encode("utf-8")
         if path.is_file() and path.read_bytes() == data:
             continue
         stale.append(name)
@@ -230,7 +326,7 @@ def main():
             path.write_bytes(data)
     if check and stale:
         sys.exit("Desatualizado: " + ", ".join(stale))
-    print(f"{len(outputs())} arquivos; {len(stale)} {'desatualizados' if check else 'escritos'}")
+    print(f"{len(files)} arquivos; {len(stale)} {'desatualizados' if check else 'escritos'}")
 
 
 if __name__ == "__main__":

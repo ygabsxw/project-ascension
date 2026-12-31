@@ -6,6 +6,7 @@ Só cliente, com o FancyMenu 3.11.2 que já está no pacote. Nenhum mod novo. A 
 
 - `tools/generate_menu.py`: posições, dicas, endereço do servidor e layouts. Altere aqui e rode `python tools/generate_menu.py`.
 - `pack/client-overrides/common/config/fancymenu/`: saída do gerador (`customization/`, `customizablemenus.txt`, `dicas.txt`) e texturas em `assets/ascension/`, com `LICENCAS.txt`.
+- O gerador também escreve, só no cliente, `kubejs/client_scripts/03_ascension_menu.js` (esconde os botões do Create, Flight Control, Deep Seas, Ad Astranautics e Supplementaries no menu inicial) e a configuração do Cumulus (botões), do Aether (frase "Pro Tip" no carregamento) e do Ice and Fire (nome do mod sobre a versão do Minecraft).
 - `tests/menu.py`: saída atualizada, texturas presentes, só no cliente, barra só onde há progresso real.
 
 ## Telas

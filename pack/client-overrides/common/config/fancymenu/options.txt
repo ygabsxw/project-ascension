@@ -7,3 +7,8 @@ B:show_customization_overlay = 'false';
 ##[tutorial]
 
 B:show_welcome_screen = 'false';
+
+
+##[loading]
+
+S:preload_resources = '[source:local]/config/fancymenu/assets/ascension/fundo.jpg%!source_end!%[source:local]/config/fancymenu/assets/ascension/logo.png%!source_end!%[source:local]/config/fancymenu/assets/ascension/placa_dica.png%!source_end!%[source:local]/config/fancymenu/assets/ascension/barra_fundo.png%!source_end!%[source:local]/config/fancymenu/assets/ascension/barra_cheia.png%!source_end!%';
