@@ -2,6 +2,8 @@
 
 **Candidato de teste privado.** Base `origin/main` 1511090, lock 0.9.1 preservado, Minecraft 1.21.1, NeoForge 21.1.269, Java 21. O overlay continua separado. Não usar o mundo principal ou o servidor hospedado. [Perfis e shaders](f22-cliente.md) · [Memória e Windows](f22-memoria.md) · [Indústria](f22-core.md).
 
+**Atenção à versão.** Durante a validação, `origin/main` avançou para `77b9120` com correções de equipamentos e missão arcana do Core 0.21.1-dev. O kit medido continua na base 1511090. Não use seu delta para atualizar uma instância 0.21.1-dev.
+
 ## Instalação isolada
 
 1. Em pasta nova, confira `SHA256SUMS` conforme o `LEIA-ME.txt` do kit. Importe um dos três MRPACK no Prism ou prepare o cliente pelo repositório com `python3 tools/pack.py --profile core prepare client`. O ZIP de servidor core serve para os três perfis. Extraia-o em outra pasta e siga o SERVIDOR.md incluído. Use apenas cópias novas e fechadas. Nunca sobreponha um ZIP a uma instalação usada. Preserve os saves, teclas, configurações, catálogo Neo Vitae, subníveis e dados FTB antigos.
@@ -74,6 +76,8 @@ O JFR dessa primeira F22 encontrou 288 amostras com `ClientBackpackShapeProvider
 O atlas de pinturas foi de 8192×8192. A dimensão por si só não mede a memória recuperável. No segundo arranque da F22, durante a entrada, o heap usava 5.001 MiB de 8.184 MiB comprometidos, o metaspace usava 976 MiB e o NMT rastreou cerca de 2.249 MiB comprometidos fora do heap. O swap global estava em 5.708 MiB. O ensaio de G1 10/30 e ZGC geracional foi sintético. Mantivemos G1 sem coletas periódicas. A referência teve uma pausa completa de 4,48 s com o heap em 8.701 MiB antes da coleta e 4.356 MiB depois, razão para não reduzir o máximo nesta máquina.
 
 ## Integração e pendências
+
+Em uma cópia temporária de `77b9120`, o patch da F22 para Core e integração aplicou sem conflito, inclusive em `neoforge.mods.toml` e `Probe.java`. Compilação Java 21, sonda, verificações de compatibilidade, empacotamento, teste de instalação e grafo de 1.418 quests com 236 IDs legados passaram nessa cópia. A composição 0.21.1-dev ainda não foi executada em jogo. Em uma futura integração, preserve a versão, as proteções de equipamentos e a missão corrigida da main, regenere o delta e verifique o novo hash em ambos os lados.
 
 - O lock e os sistemas de terreno, estruturas e loot ficaram intactos. Para Cauê, proposta isolada de repetir em cópias da mesma seed a geração acima com JFR por etapa e identificar a peça e o processador antes de intervir. A pilha não identifica o dono da estrutura. Não acumular grandes lotes de forceload no servidor em uso. Manter a orientação de saída da Lua no SERVIDOR.md. As referências `claude/teste-final` cca1981 e `teste-integracao` 9155e64 cobrem mundos anteriores. O acesso 5d9fbe8 ainda reprova alvos em Genesis/Mercúrio e as cidades 25b9a91 não estão homologadas.
 - O Sable desativa mixins do Lithium para acesso a chunks, ticking e agendamento. BadOptimizations desativa o cache de renderizadores com Twilight Forest. Preservados esses bloqueios, o ModernFix dinâmico e o FerriteCore. ServerCore fica sem alterações automáticas de simulação. Nada de SSRD, mudanças de produção, carregamento forçado adicional ou mods novos.
