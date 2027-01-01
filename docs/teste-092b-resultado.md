@@ -1,5 +1,5 @@
 reprovado
-PARCIAL
+FINAL
 
 # Teste 0.9.2b no servidor (revisão 9c8df96), seed 19001918
 
@@ -40,12 +40,24 @@ Reentrada: 0. Chunk carregado de dentro das chamadas: 0. Fila expirada sem traba
 ## 3. Árvores e ruas, com e sem 08/09 — reprovado (3 desníveis seguem sem ligação)
 
 - Tronco/folha em cômodo coberto (53 372 posições da máscara): **26 sem os scripts, 0 com eles**.
-- Desníveis de 2 a 18 entre colunas vizinhas da rua do subúrbio: **7 sem ligação sem os scripts, 3 com eles** (4 ligados; 1 no subúrbio 2672,3952 e 6 no 1792,-3760 na comparação). Falhas:
+- Desníveis de 2 a 18 entre colunas vizinhas da rua do subúrbio: **7 sem ligação sem os scripts, 3 com eles** (4 ligados; dos 7, 1 é do subúrbio 2672,3952 e 6 do 1792,-3760). Falhas:
   - (2661,72,3954) → (2660,76,3954): ar em y 73–75 sob a pista de cima; a escada não tem apoio. Causa: vão atrás do desnível.
   - (1744,65,-3759) → (1744,69,-3760): ar em (1744,67,-3760); mesma causa.
   - (1744,66,-3758) → (1743,68,-3758): apoio e ar corretos, mas nada escrito. Causa provável, não confirmada: o vizinho fica no chunk ao lado (divisa x=1744) e não estava pronto nos 160 ticks.
 - Nada além do previsto foi escrito: 26 `oak_leaves` → `cave_air`, 11 `air` → degrau/andesito/escada; 0 outras, e as 37 continuavam no mundo salvo. Nenhum tronco precisou sair.
 - A comparação bloco a bloco entre as duas rodadas **não serve** para isso: o gerador muda minério, grama e copas entre rodadas (milhares de diferenças por ponto).
+
+## 4. Parada logo após gerar cidade nova — aprovado
+
+Pack sem instrumentação, `forceload` de 14×14 chunks em bairro novo e `stop` (um servidor por parada), do comando ao processo sair:
+
+| Subúrbio | gerar | stop |
+|---|---:|---:|
+| 1792,-3760 | 67,6 s | **3,6 s** |
+| 5760,4720 | 70,3 s | **4,6 s** |
+| -2160,2480 | 54,2 s | **5,8 s** |
+
+Nenhuma travou e não houve erro de script.
 
 ## 5. Fluidos do Cosmonautics — aprovado
 
@@ -53,5 +65,6 @@ Nenhum id das linhas 9 a 30 de `04_ascension_phase17_space.js` ficou de fora (8/
 - `rocketnautics:rocket_fuel` (37): ad_astra:{cryo_fuel,fuel,hydrogen}; createdieselgenerators:{diesel,flowing_diesel,flowing_gasoline,gasoline}; mekanism:{flowing_hydrogen,hydrogen}; minecraft:lava; modern_industrialization:{boosted_diesel,diesel,hydrogen,naphtha}; oritech:{still_diesel,still_fuel,still_naphtha}; pneumaticcraft:{diesel,gasoline,kerosene,lpg}; tfmg:{diesel,flowing_diesel,flowing_gasoline,flowing_hydrogen,flowing_kerosene,flowing_lpg,flowing_napalm,flowing_naphtha,gasoline,hydrogen,kerosene,lpg,napalm,naphtha}
 - `rocketnautics:oxidizer` (6): ad_astra:oxygen, mekanism:oxygen, minecraft:water, modern_industrialization:oxygen, tfmg:{air,flowing_air}
 
-## Item 4
-Em medição.
+## Não medido e medidores
+Cliente e caminhada nos degraus/escadas; rota alternativa em volta dos 3 desníveis; campo esportivo (não nasceu nos pontos testados); tempos com jogador voando (a carga foi por `forceload`); luz, mapas de altura e colisão do Sable (não refeitos aqui); a causa do desnível de (1744,66,-3758). Nas rodadas de geração, `randomTickSpeed`, fogo e mobs ficaram desligados.
+Medidores novos, só em `tests/integracao`: `roteiros/teste092b.py`, `analisar092b.py`, `zz_medir.js`, `zz_medir_inicio.js`. Resultado geral reprovado pelo item 3; itens 1, 2, 4 e 5 aprovados.
