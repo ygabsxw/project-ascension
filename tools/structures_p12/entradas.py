@@ -16,8 +16,30 @@ ENTRADAS = {
     "orbital_relay_satellite": (11, 4, 6, "south", "mcwdoors:metal_reinforced_door", True),
     "orbital_shipyard_berth": (9, 6, 12, "west", "mcwdoors:metal_windowed_door", False),  # a passarela já serve de patamar
 }
+
+
+def escada(face):
+    return "minecraft:ladder", {"facing": face, "waterlogged": "false"}
+
+
 # molde: (posição, bloco esperado, bloco novo)
 TROCAS = {
+    # Garagens abertas. Alcançar os rolos sem fechar o vão para o pátio.
+    # A sede perde duas camadas de aterro depois deste passo. As alas não.
+    "genesis_ops_hub": [
+        ((16, 3, 31), AIR, "minecraft:polished_andesite"),
+        *(((18, y, z), AIR, escada(face)) for z, face in ((30, "south"), (32, "north")) for y in (3, 4)),
+    ],
+    # Passarela suspensa com dois apoios laterais, três colunas de passagem por baixo.
+    "genesis_wing_maintenance": [
+        *(((10, 5, z), AIR, "jurassicreborn:corrugated_steel") for z in range(13, 18)),
+        *(((10, y, z), AIR, "jurassicreborn:corrugated_steel") for z in (13, 17) for y in (3, 4)),
+        *(((9, y, 13), AIR, escada("west")) for y in (3, 4, 5)),
+    ],
+    # Deixar livres os pés e a cabeça em frente ao baú da torre de alimentação.
+    "genesis_wing_herbivore": [
+        ((24, 9, 17), "minecraft:moss_carpet", AIR),
+    ],
     "coastal_lighthouse_drydock_b": [((9, 12, 23), "minecraft:chain", None)],
     "city_dt_gallery": [((10, 5, 5), "refurbished_furniture:recycle_bin", AIR)],
     # O vão na escada deixava a enfermaria ao alcance apenas pela fachada.
@@ -61,6 +83,12 @@ CELULAS = {
 
 
 def acertar(loc, c):
+    if loc == "genesis_wing_herbivore":
+        # Mesma placa e mesmo suporte, um bloco acima da cabeça.
+        de, para = (24, 10, 17), (24, 11, 17)
+        if c.blocks[de][0] != "minecraft:jungle_wall_sign" or c.blocks[para][0] != AIR:
+            raise ValueError(f"{loc}: placa da torre ou vão alterado")
+        c.blocks[de], c.blocks[para] = c.blocks[para], c.blocks[de]
     if loc in ENTRADAS:
         entrada(c, *ENTRADAS[loc])
     for pos, velho, novo in TROCAS.get(loc, ()):

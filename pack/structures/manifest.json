@@ -4025,7 +4025,7 @@
         25,
         47
       ],
-      "blocks_non_air": 56983,
+      "blocks_non_air": 56999,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -4066,7 +4066,7 @@
             25,
             47
           ],
-          "blocks_non_air": 8633,
+          "blocks_non_air": 8638,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_ops_hub.nbt"
         },
         {
@@ -4150,7 +4150,7 @@
             20,
             32
           ],
-          "blocks_non_air": 4759,
+          "blocks_non_air": 4758,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_herbivore.nbt"
         },
         {
@@ -4174,7 +4174,7 @@
             16,
             32
           ],
-          "blocks_non_air": 4673,
+          "blocks_non_air": 4685,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_wing_maintenance.nbt"
         },
         {
@@ -5065,7 +5065,7 @@
         28,
         59
       ],
-      "blocks_non_air": 15810,
+      "blocks_non_air": 15811,
       "biomes": [
         "ad_astra:mercury_deltas"
       ],
@@ -5088,7 +5088,7 @@
             28,
             59
           ],
-          "blocks_non_air": 7978,
+          "blocks_non_air": 7979,
           "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19a.nbt"
         },
         {

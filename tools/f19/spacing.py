@@ -329,6 +329,49 @@ def terreno_bairro(slug, spec, alturas):
     return regras
 
 
+def rotacoes(pontos):
+    for x, z in pontos:
+        for _ in range(4):
+            yield x, z
+            x, z = -z, x
+
+
+# Vértices das alas da ilha e flancos do domo, incluindo a transição do
+# beard_thin. Offsets em blocos a partir do pivô, nas quatro orientações.
+SONDAS = {
+    'genesis_island_complex': [(0, 0), *rotacoes([(96, 0), (44, 20), (44, -20)])],
+    'mars_biosphere': [(0, 0), *rotacoes([(28, 0), (28, 28), (36, 20), (36, -20)])],
+}
+QUEDA = {'genesis_island_complex': 16, 'mars_biosphere': 14}
+SUBIDA = {'genesis_island_complex': 32, 'mars_biosphere': 16}
+
+
+def terreno_piloto(slug, spec, alturas):
+    """O Lithostitched testa Y da origem menos altura do chão na sonda."""
+    if (spec.get('project_start_to_heightmap') != 'WORLD_SURFACE_WG'
+            or spec['start_height'] != {'absolute': 0} or alturas != [0]
+            or spec['terrain_adaptation'] != 'beard_thin'):
+        raise ValueError(f'{slug}: revisar as sondas de encosta')
+    def sonda(x, z, subida=SUBIDA[slug], queda=QUEDA[slug]):
+        altura = dict(type=CHAO + 'height_filter', range_type='heightmap_relative',
+                      heightmap='OCEAN_FLOOR_WG',
+                      permitted_range=dict(min_inclusive=-subida, max_inclusive=queda))
+        return dict(type=CHAO + 'offset', offset=[x, 0, z], condition=altura)
+
+    regras = [sonda(x, z) for x, z in SONDAS[slug]]
+    if slug == 'genesis_island_complex':
+        # Uma elevação isolada pode passar. Recusar se os dois flancos
+        # da mesma ala subirem mais de 16, ou se a ilha inteira estiver
+        # em rampa (uma ponta cai >10 e a oposta sobe >10).
+        for (x, z), (a, b), (c, d) in zip(rotacoes([(96, 0)]), rotacoes([(44, 20)]),
+                                            rotacoes([(44, -20)]), strict=True):
+            regras.append(dict(type=CHAO + 'any_of', conditions=[
+                sonda(x, z, queda=10), sonda(-x, -z, subida=10)]))
+            regras.append(dict(type=CHAO + 'any_of', conditions=[
+                sonda(a, b, subida=16), sonda(c, d, subida=16)]))
+    return regras
+
+
 def sem(vizinhas, zona):
     """Condição: nenhuma das vizinhas [(slug, raio em chunks, regra)] nasce dentro do raio.
 
@@ -417,6 +460,8 @@ def saidas(nominal, tabela, modificadores):
                 regras.append(dict(type=CHAO + 'sample_density', density_function='ascension:espaco/vilas',
                                    min_inclusive=zonas(nominal)[k]))
             regras.extend(terreno_bairro(k, spec, alcance[k][1]))
+        if k in SONDAS:
+            regras.extend(terreno_piloto(k, spec, alcance[k][1]))
         if regras:
             files[DATA / f'lithostitched/worldgen_modifier/{k}.json'] = dict(
                 type=CHAO + 'set_structure_spawn_condition', structures='ascension:' + k, append=True,

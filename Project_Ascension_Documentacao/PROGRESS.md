@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Branch de teste da 0.9.2 (`integracao/teste-0.9.2`)
+
+`dev3/juncao-0.9.2` (`676d421`) recebeu `terreno/patamares` (`bcc7b38`): cidades e acessos da junção mais o filtro de encosta da ilha Genesis e da biosfera. Passaram `spacing.py` (662 registros), `audit_structures` (272 moldes), `audit_scenarios` (262 NBT), `audit_structure_progression --check-all` (2.035/2.035 barris), `teste_exclusao`, `acessos.py` e `acessos_ilha_mercurio.py`. `encostas.py` para na guarda que compara com `c1e8ef2`, porque a junção muda scripts e estruturas; sem a guarda, passa. Sem servidor nem jogo. Nesta branch, `terreno/patamares` já está integrado.
+
 ## 01/01/2027 — Fase 22 e escrita das ruas e dos cômodos
 
 O merge `6965a5b` incorporou `40d41f3` com os dois históricos deste arquivo. Configurações, perfis, instalador, empacotamento, ascension-core e phase20-integration conferem com a main solicitada. O core segue inativo. Passaram os oito testes de memória e quatro de perfis.
@@ -36,6 +40,28 @@ A progressão abastece os barris e preserva a despensa nos anexos. O acesso aos 
 - Passaram `audit_structures` (272 moldes), `audit_scenarios` (262 NBT), `audit_structure_progression --check-all` (123 estruturas, 2.035/2.035 barris ativos com loot), `audit_progression` (1.336 missões), `tests/phase19/acessos.py` (19 casos), `teste_exclusao` e a comparação dos 660 registros de `spacing.py --sem-medir`.
 - Passaram 24 simulações do subúrbio e 54 das outras seis cidades em três relevos. Nos cortes artificiais de divisa, só o subúrbio tem o script de escadas ativo. As outras seis mantiveram perdas de conexão em 18 dos 30 ensaios de divisa, incluindo controles planos na contagem total.
 - Removida a duplicação de `sonda` no merge de `Medicao.java`. Conferência estática dos métodos, sem compilação local por falta de javac. Aguardam a nuvem a geração, frequência, acesso, missões, estabilidade e custo reais. `terreno/patamares` fica para outra integração.
+
+## 01/01/2027 — Retenção de Genesis e da biosfera
+
+Na mesma amostra da seed 19001918, Genesis passou de 10 para 35 posições aceitas em 56 (62,5%). Marte passou de 381 para 415 em 661 (62,8%). Mantidos os conjuntos, distâncias e exclusões. O filtro da ilha verifica também as duas pontas e os flancos de cada ala. As 16 montagens aceitas no modelo continuam sem piora do máximo, com 514/514 alvos nos 14 percursos simples. Acessos independentes em `1cf429a`.
+
+[Limites, missões e verificação na nuvem](../docs/patamares.md). As três missões posteriores têm caminhos alternativos. As duas visitas opcionais ainda precisam das estruturas. O teste local não comprova nascimentos ou distância do `/locate`. Usar `tests/phase19/retencao_encostas.py` nas saídas pareadas de espaçamento da nuvem e conferir as visitas, o relevo e o custo antes de integrar.
+
+## 01/01/2027 — Piloto de encostas, somente Genesis e biosfera
+
+O [teste real de 3a5a289](https://github.com/ygabsxw/project-ascension/blob/472b3d5/docs/teste-patamares-resultado.md) reprovou a intervenção no carregamento. Retirada em `19a18ce`. O commit `1cf429a` leva os acessos de `2ac9732` isoladamente sobre `c1e8ef2`. O novo filtro usa o Lithostitched antes da vegetação. Não escreve blocos. Os outros 14 locais voltaram à geração de `c1e8ef2`.
+
+[Limites, amostra e reprodução](../docs/patamares.md). Passaram os 19 casos, os dez pontos dos moldes, oito controles do evento, 658 registros e três auditores. Em 44 cenários foram aceitos 16, sem piora do máximo simulado nesses 16 frente a `7b7886a`. A perda estimada de posições com bioma compatível foi 46/56 na ilha e 280/661 na biosfera. Não integrar antes de medir frequência real, paredes, custo, vizinhos, árvores, aparência e acesso em mundo novo. Não houve teste de servidor nesta etapa.
+
+## 01/01/2027 — Retorno do servidor, ilha Genesis e observatório
+
+O controle real `5d9fbe8` reprovou `c1e8ef2` em oito rolos de garagem, um baú e um barril. Nas duas garagens há agora acesso aos rolos, o desembarque na torre dos herbívoros ganhou dois blocos de ar e o barril do observatório saiu do canto vulnerável ao delta sem perder a tag. A simulação simples reproduziu nove falhas. A décima, na torre, só apareceu com colisão conservadora. A causa exata do baú no mundo segue pendente.
+
+Ao contar também portas sem `half`, os 286 pares chegaram a 8.151/8.151 alvos, com os mesmos máximos e a mesma pegada de `3a5a289`. Os 19 casos e os três auditores passaram. [Comparação real e testes locais](../docs/patamares.md). Repetir na nuvem com atenção ao desembarque, ao magma e às 13 construções comparáveis. Apenas registrados os rebaixos da Lua, de Titã e do aeródromo.
+
+## 01/01/2027 — Patamares em 16 locais
+
+Em `terreno/patamares`, sobre `c1e8ef2`, o máximo externo diminuiu nos 286 pares contra `7b7886a` e ficou em até 8 blocos no modelo. Acesso a 7.898/7.898 alvos, 19 casos anteriores, três auditores e 658 registros conferidos. A única pilha movida, no centro de dados A, preserva as tags. A área de sorteio não mudou. O entorno alterado cresceu em 260 pares e há mais degraus de três ou mais blocos em 38. [Tabela, gerador, script e limites](../docs/patamares.md). Falta testar no mundo a execução do evento, o visual, os acessos, a frequência e o custo por chunk.
 
 ## 31/12/2026 — ruas do subúrbio sem espera, com degraus
 
