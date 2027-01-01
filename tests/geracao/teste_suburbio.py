@@ -21,7 +21,7 @@ RELEVOS = {
 }
 
 
-def percurso(v, inicio):
+def percurso(v, inicio, *, apoio_real=False):
     def livre(p):
         b = v.get(p, AIR)
         return (b == AIR or b.endswith(PASSA) or vegetacao(b) and "leaves" not in b
@@ -30,7 +30,8 @@ def percurso(v, inicio):
     def cabe(x, y, z):
         if not livre((x, y, z)) or not livre((x, y + 1, z)):
             return False
-        if "minecraft:ladder" in (v.get((x, y, z)), v.get((x, y - 1, z))):
+        # Medicao.fica exige os pés na escada. O espaço acima não é piso.
+        if v.get((x, y, z)) == "minecraft:ladder" or (not apoio_real and v.get((x, y - 1, z)) == "minecraft:ladder"):
             return True
         base = v.get((x, y - 1, z), AIR)
         return (not livre((x, y - 1, z)) and base.startswith(("minecraft:", "mcwpaths:", "immersiveengineering:clinker"))

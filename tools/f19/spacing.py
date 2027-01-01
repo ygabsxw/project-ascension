@@ -260,6 +260,10 @@ def _plano(nominal, tabela, grades, mudou=()):
                 reserva = int(k in mudou and k in ('abandoned_hospital', 'shopping_arcade', 'metro_station_ruin'))
                 s = max(minimo + 2, round(alvo) + reserva)
                 separacao = min(s-1, max(minimo, round(original['separation'] * s / original['spacing'])))
+            # 25b9a91: 11/14 estações. 52 -> 49 dá margem de 12,6% nos
+            # candidatos, sem diminuir a separação mínima ou a proteção de vilas.
+            if k == 'metro_station_ruin' and k in mudou:
+                s = 49
             assert minimo <= separacao < s
         out[k] = dict(spacing=s, separation=separacao, cede=cede, perda=round(perda, 3))
     return out

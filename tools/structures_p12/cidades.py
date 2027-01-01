@@ -284,6 +284,10 @@ def estacao(v, prefixo):
         for y in range(3, 6):
             put(c, 58, y, 7, "minecraft:deepslate_bricks")
             c.set(58, y, 8, "minecraft:ladder", {"facing": "south", "waterlogged": "false"})
+        # O último apoio ficava um bloco abaixo do passeio. A folha em
+        # (58,23,7) não sustenta uma escada. Prolongar a faixa de segurança.
+        put(c, 58, g+1, 7, "minecraft:yellow_concrete")
+        c.set(58, g+1, 8, "minecraft:ladder", {"facing": "south", "waterlogged": "false"})
         b, props, tag = c.blocks[60, 3, 8]
         c.set(60, 3, 8, b, dict(props, waterlogged="false"), tag)
     else:
