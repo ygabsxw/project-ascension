@@ -265,8 +265,9 @@
 		{
 			dependencies: ["364FDEF075F1EFAD"]
 			description: [
-				"Com o pacote de recompensas ativo, derrote o Wither ou Ignis com participação de jogador. Prepare leite contra o Wither, cura e espaço de manobra."
-				"Com o bônus, o Wither rende um fragmento e Ignis rende três. Misture um com a Liga do Vazio no Fabricador. Se o bônus estiver ausente, use um suporte de poções no lugar do fragmento."
+				"Tenha um Fragmento ancestral ou um suporte de poções no inventário. Basta um deles para concluir a missão."
+				"Com as recompensas de chefes ativas, o Wither rende um fragmento e Ignis rende três em mortes creditadas a jogadores. Sem esse bônus, faça o suporte com uma vara de blaze e três pedregulhos."
+				"No Fabricador, combine o item escolhido com uma Liga do Vazio para produzir o Domínio Arcano."
 			]
 			icon: { id: "ascensioncore:ancestral_shard" }
 			id: "6A5FAF1D69F49518"
@@ -278,10 +279,10 @@
 			}]
 			tasks: [{
 				id: "681E8BE4AEF949B9"
-				item: { count: 1, id: "ascensioncore:ancestral_shard" }
+				item: { count: 1, id: "ftbfiltersystem:smart_filter", components: {"ftbfiltersystem:filter": "or(item(ascensioncore:ancestral_shard) item(minecraft:brewing_stand))"} }
 				type: "item"
 			}]
-			title: "Uma alternativa pelo combate"
+			title: "Dois caminhos para o Domínio Arcano"
 			x: 2.0d
 			y: 4.0d
 		}

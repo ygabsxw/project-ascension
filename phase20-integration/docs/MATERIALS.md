@@ -1,6 +1,6 @@
 # Matrizes do Ascension Core
 
-Recursos lidos de `ascension-core-0.21.0-dev.jar`.
+Recursos lidos de `ascension-core-0.21.1-dev.jar`.
 Para atualizar, execute `python3 phase20-integration/tools/materials.py --jar CAMINHO_DO_JAR`.
 Os CSVs usam UTF-8 e IDs completos. Quantidades e FE correspondem ao lote básico.
 

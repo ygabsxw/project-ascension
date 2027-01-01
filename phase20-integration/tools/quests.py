@@ -63,14 +63,21 @@ def chapter(slug, title, icon):
     chapters[slug]=(title,icon,page)
 
 
-def quest(item,x,y,title,lines,*deps,open_block=None,qty=1):
+def quest(item,x,y,title,lines,*deps,open_block=None,qty=1,alternative=None):
     assert item not in seen and (':' in item or item in names), item
     assert not any((x,y)==pos for pos,_ in page)
     seen.add(item)
     parents=[eras[d] if isinstance(d,int) else uid(d) for d in deps]
     desc='\n'.join('\t\t\t\t'+json.dumps(s,ensure_ascii=False) for s in lines)
+    target = f'{{ count: 1, id: "{key(item)}" }}'
+    possession = key(item)
+    if alternative:
+        rule = f'or(item({key(item)}) item({alternative}))'
+        target = ('{ count: 1, id: "ftbfiltersystem:smart_filter", components: '
+                  + '{"ftbfiltersystem:filter": "' + rule + '"} }')
+        possession += ' | ' + alternative
     actions = [f'''id: "{uid('task/'+item)}"
-                item: {{ count: 1, id: "{key(item)}" }}
+                item: {target}
                 type: "item"''']
     if qty != 1:
         actions[0] += f'\n                count: {qty}L'
@@ -81,7 +88,7 @@ def quest(item,x,y,title,lines,*deps,open_block=None,qty=1):
                 to_interact: "{key(open_block)}"
                 type: "interaction"''')
     tasks = '\n            }, {\n                '.join(actions)
-    ledger.append([next(reversed(chapters)),uid(item),title,key(item),qty,
+    ledger.append([next(reversed(chapters)),uid(item),title,possession,qty,
                    key(open_block) if open_block else '', ' | '.join(parents),25])
     page.append(((x,y),f'''\t\t{{
             dependencies: {json.dumps(parents)}
@@ -215,9 +222,10 @@ quest('ascension_star',10,1,'Uma estrela da sua indústria',[
     'Retire a Estrela antes de iniciar outro lote. Com nove entradas diferentes e uma amostra, não sobra posição para um segundo tipo de receita.',
     'Guarde como troféu ou converta em insígnias. Nove estrelas podem formar um bloco reversível. Essa compactação é opcional.'],
     'ascension_alloy',*(d+'_domain' for d in DOMAINS))
-quest('ancestral_shard',2,4,'Uma alternativa pelo combate',[
-    'Com o pacote de recompensas ativo, derrote o Wither ou Ignis com participação de jogador. Prepare leite contra o Wither, cura e espaço de manobra.',
-    'Com o bônus, o Wither rende um fragmento e Ignis rende três. Misture um com a Liga do Vazio no Fabricador. Se o bônus estiver ausente, use um suporte de poções no lugar do fragmento.'],9)
+quest('ancestral_shard',2,4,'Dois caminhos para o Domínio Arcano',[
+    'Tenha um Fragmento ancestral ou um suporte de poções no inventário. Basta um deles para concluir a missão.',
+    'Com as recompensas de chefes ativas, o Wither rende um fragmento e Ignis rende três em mortes creditadas a jogadores. Sem esse bônus, faça o suporte com uma vara de blaze e três pedregulhos.',
+    'No Fabricador, combine o item escolhido com uma Liga do Vazio para produzir o Domínio Arcano.'],9,alternative='minecraft:brewing_stand')
 quest('induction_coil',12,1,'Uma segunda linha de síntese',[
     'Antes de gastar a última insígnia, coloque-a no Fabricador como catalisador. Retire a amostra da Era X. Faça quatro carcaças ressonantes com uma carcaça de precisão, uma Liga Interplanetária, uma pérola do End e um bloco de ferro.',
     'Deixe a insígnia na máquina. Para quatro bobinas, envie uma carcaça ressonante, uma Liga Quântica, um bloco de cobre e um de redstone. Cada lote usa 245.760 FE em 12 segundos.',

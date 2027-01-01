@@ -156,7 +156,7 @@ public class Probe {
                 check(json.result().map(j -> j.toString().contains("ascensioncore:")).orElse(false),"recipe inputs "+recipe);
             });
         }
-        int tasks=0, interactions=0;
+        int tasks=0, interactions=0, alternatives=0;
         for (var chapter : ServerQuestFile.INSTANCE.getAllChapters()) {
             if (!chapter.getPath().map(p -> p.getFileName().toString().startsWith("ascensioncore_")).orElse(false)) continue;
             for (var quest: chapter.getQuests()) for (var task:quest.getTasks()) {
@@ -164,13 +164,20 @@ public class Probe {
                     interactions++;
                     continue;
                 }
-                check(task instanceof ItemTask item && !item.getItemStack().isEmpty() &&
+                if (task.getId()==0x681E8BE4AEF949B9L) {
+                    check(task instanceof ItemTask item && !item.getItemStack().isEmpty()
+                        && item.test(new ItemStack(Core.item("ancestral_shard")))
+                        && item.test(new ItemStack(Items.BREWING_STAND))
+                        && !item.test(new ItemStack(Items.DIRT)) && !item.test(item.getItemStack()),
+                        "FTB arcane alternatives");
+                    alternatives++;
+                } else check(task instanceof ItemTask item && !item.getItemStack().isEmpty() &&
                     item.test(item.getItemStack()) && !item.test(new ItemStack(Items.DIRT)), "FTB "+task);
                 tasks++;
             }
         }
-        check(tasks==82 && interactions==2,"FTB loaded "+tasks+" + "+interactions);
-        System.out.println("F21 FTB items="+tasks+" interactions="+interactions);
+        check(tasks==82 && interactions==2 && alternatives==1,"FTB loaded "+tasks+" + "+interactions);
+        System.out.println("F21 FTB items="+tasks+" interactions="+interactions+" alternatives="+alternatives);
         for (Batch batch : Batch.ALL) testBatch(level,batch);
         System.out.println("F20 batches "+Batch.ALL.size()+" total errors "+failures);
         return failures==0 ? 1:0;
@@ -766,11 +773,13 @@ public class Probe {
             steps.add(() -> drill(c.player,target,false));
             steps.add(() -> drill(b.player,target,true));
             steps.add(() -> a.cmd("ftbchunks unclaim"));
-            steps.add(() -> bossLoot(a.player,"minecraft:wither",1));
-            steps.add(() -> bossLoot(a.player,"cataclysm:ignis",3));
         }
+        // Check both supported installations, including after reopening a world.
+        boolean bonus=server.getPackRepository().getSelectedIds().contains("file/phase20-boss-rewards");
+        steps.add(() -> bossLoot(a.player,"minecraft:wither",bonus ? 1 : 0));
+        steps.add(() -> bossLoot(a.player,"cataclysm:ignis",bonus ? 3 : 0));
         steps.add(() -> {
-            System.out.println("F20 teams reopen="+reopen+" errors "+failures);
+            System.out.println("F20 teams reopen="+reopen+" errors "+failures+" boss bonus="+bonus);
         });
         return 1;
     }

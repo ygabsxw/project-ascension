@@ -50,6 +50,10 @@ final class PoweredTool extends DiggerItem implements Charge.Cell {
         this.energyPerBlock = energyPerBlock;
     }
 
+    @Override public boolean isRepairable(ItemStack stack) {
+        return super.isRepairable(stack) && !Modules.protectedGear(stack);
+    }
+
     @Override public int capacity() { return capacity; }
 
     @Override

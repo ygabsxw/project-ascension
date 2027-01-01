@@ -21,6 +21,10 @@ final class ResonantSword extends SwordItem {
     private static final TagKey<EntityType<?>> VOID_ORIGIN = TagKey.create(Registries.ENTITY_TYPE, Gear.id("void_origin"));
     private final Gear.Family family;
 
+    @Override public boolean isRepairable(ItemStack stack) {
+        return super.isRepairable(stack) && !Modules.protectedGear(stack);
+    }
+
     ResonantSword(Tier tier, Properties properties, Gear.Family family) {
         super(tier, properties);
         this.family = family;

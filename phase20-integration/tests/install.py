@@ -11,7 +11,7 @@ from zipfile import ZipFile
 repo=Path(__file__).resolve().parents[2]
 with TemporaryDirectory() as temp:
     root=Path(temp)
-    with ZipFile(repo/'dist/f21/artifacts/phase21-0.21.0-dev.zip') as archive:
+    with ZipFile(repo/'dist/f21/artifacts/phase21-0.21.1-dev.zip') as archive:
         assert archive.testzip() is None
         archive.extractall(root/'bundle')
     profile=root/'profile'
@@ -66,8 +66,8 @@ with TemporaryDirectory() as temp:
     emc.write_bytes(original)
     prior=snapshot()
     run([*command,'--core-only'],check=True)
-    assert snapshot()=={**prior, Path('mods/ascension-core-0.21.0-dev.jar'):
-        hashlib.sha256((root/'bundle/mods/ascension-core-0.21.0-dev.jar').read_bytes()).hexdigest()}
+    assert snapshot()=={**prior, Path('mods/ascension-core-0.21.1-dev.jar'):
+        hashlib.sha256((root/'bundle/mods/ascension-core-0.21.1-dev.jar').read_bytes()).hexdigest()}
     reject('Use --core-only','--core-only','--world','world')
     run(command,check=True)
     before=snapshot()

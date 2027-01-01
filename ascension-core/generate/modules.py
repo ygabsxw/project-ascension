@@ -138,6 +138,7 @@ def translations(text):
         ('power','Estação · %s FE','Station · %s FE'),('shield','Escudo · %s/%s (recarga compartilhada)','Shield · %s/%s (shared recovery)'),
         ('off','Sem FE · funções energizadas suspensas','No FE · powered abilities suspended'),
         ('repair_hint','Inquebrável · remendo e durabilidade redundantes','Unbreakable · Mending and Unbreaking redundant'),
+        ('safe_repair','Repare com a liga na bigorna. Não combine duas peças.','Repair with alloy in an anvil. Do not combine two pieces.'),
         ('locked','Dados de outra versão. Serviço bloqueado.','Unknown version. Service locked.'),
         ('sample','Insira o bloco como amostra','Insert a sample block'),
         ('effect','%s · %s pt · T%s','%s · %s pt · T%s'),

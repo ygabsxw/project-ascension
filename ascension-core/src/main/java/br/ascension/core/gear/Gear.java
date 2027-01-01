@@ -39,6 +39,8 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import net.neoforged.neoforge.event.GrindstoneEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class Gear {
@@ -118,6 +120,18 @@ public final class Gear {
         ARMOR.register(bus);
         Modules.registerComponents(bus);
         NeoForge.EVENT_BUS.addListener(Modules::tooltip);
+        // The anvil copies the left stack. Never sacrifice a loaded right stack.
+        NeoForge.EVENT_BUS.addListener((AnvilUpdateEvent event) -> {
+            if (event.getLeft().is(event.getRight().getItem()) && Modules.protectedGear(event.getRight()))
+                event.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener((GrindstoneEvent.OnPlaceItem event) -> {
+            var top = event.getTopItem();
+            var bottom = event.getBottomItem();
+            if (!top.isEmpty() && !bottom.isEmpty() && top.is(bottom.getItem())
+                && (Modules.protectedGear(top) || Modules.protectedGear(bottom)))
+                event.setCanceled(true);
+        });
         Abilities.register();
         Mining.register();
         bus.addListener(Gear::registerEnergy);
@@ -224,10 +238,26 @@ public final class Gear {
         }
         Modules.defaults(properties, family);
         Item result = switch (tool) {
-            case PICKAXE -> new PickaxeItem(tier, properties);
-            case AXE -> new AxeItem(tier, properties);
-            case SHOVEL -> new ShovelItem(tier, properties);
-            case HOE -> new HoeItem(tier, properties);
+            case PICKAXE -> new PickaxeItem(tier, properties) {
+                @Override public boolean isRepairable(ItemStack stack) {
+                    return super.isRepairable(stack) && !Modules.protectedGear(stack);
+                }
+            };
+            case AXE -> new AxeItem(tier, properties) {
+                @Override public boolean isRepairable(ItemStack stack) {
+                    return super.isRepairable(stack) && !Modules.protectedGear(stack);
+                }
+            };
+            case SHOVEL -> new ShovelItem(tier, properties) {
+                @Override public boolean isRepairable(ItemStack stack) {
+                    return super.isRepairable(stack) && !Modules.protectedGear(stack);
+                }
+            };
+            case HOE -> new HoeItem(tier, properties) {
+                @Override public boolean isRepairable(ItemStack stack) {
+                    return super.isRepairable(stack) && !Modules.protectedGear(stack);
+                }
+            };
             case SWORD -> new ResonantSword(tier, properties, family);
         };
         CLASSIC_TOOLS.put(result, family);
@@ -292,6 +322,10 @@ public final class Gear {
 
     static final class ExpeditionArmor extends ArmorItem {
         final Family family;
+
+        @Override public boolean isRepairable(ItemStack stack) {
+            return super.isRepairable(stack) && !Modules.protectedGear(stack);
+        }
 
         private ExpeditionArmor(Holder<ArmorMaterial> material, Type type, Properties properties, Family family) {
             super(material, type, properties);

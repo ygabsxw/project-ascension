@@ -30,7 +30,7 @@ for side in ['server','client']:
 build=repo/'ascension-core/build'
 dest=repo/'dist/f21/artifacts'
 dest.mkdir(parents=True,exist_ok=True)
-jar=build/'distributions/ascension-core-0.21.0-dev.jar'
+jar=build/'distributions/ascension-core-0.21.1-dev.jar'
 expected=set(json.loads((phase/'overlay/kubejs/data/ascensioncore/tags/item/protected.json').read_text())['values'])
 if expected != protected_items(jar):
     raise ValueError('Regenere as tags com tools/replication.py antes de empacotar.')
@@ -66,11 +66,11 @@ files['phase21-lock.json']=(json.dumps({
     'base_profiles':profiles, 'base_mods':{n:m['hashes']['sha512'] for n,m in mods.items()},
     'emc_sha256':[before,after],
     'platform':{k:v for k,v in lock['platform'].items() if k!='installer'},
-    'local_mod':{'modId':'ascensioncore','version':'0.21.0-dev','path':'mods/'+jar.name,
+    'local_mod':{'modId':'ascensioncore','version':'0.21.1-dev','path':'mods/'+jar.name,
                  'sides':['client','server'],'profiles':['core','visual','fallback'],'active':False,
                  'source':'ascension-core/','sha256':digest(files['mods/'+jar.name])},
     'files':{k:digest(v) for k,v in sorted(files.items())}},indent=2)+'\n').encode()
-bundle=dest/'phase21-0.21.0-dev.zip'
+bundle=dest/'phase21-0.21.1-dev.zip'
 with ZipFile(bundle,'w') as archive:
     from zipfile import ZipInfo
     for name,data in sorted(files.items()):

@@ -1,14 +1,21 @@
 # Handoff • Gabriel e Cauê • 01/01/2027
 
-**Candidato 0.21.0-dev. Código autorizado para integração na main em 01/01/2027. Ativação na distribuição e release seguem pendentes de homologação.** A área própria está pronta para ensaio privado. O dedicado regular, a experiência do cliente, viagens, saves e duas contas continuam como critérios de aceite. Não usar o servidor hospedado. Nenhuma ação de Git ou publicação faz parte do instalador.
+**Candidato 0.21.1-dev. Correção sobre 1511090, separada da Fase 22. Ativação na distribuição e release seguem pendentes de homologação.** A área própria está pronta para ensaio privado. A experiência do cliente, viagens e duas contas continuam como critérios de aceite. Não usar o servidor hospedado. Nenhuma ação de Git ou publicação faz parte do instalador.
 
 ## Referências e escopo
 
-- Origem do Gabriel em fase20-quality-review, HEAD 0905644 sobre c135a3a. Trabalho F21 local sem commit. Módulo em ascension-core/ e integração em phase20-integration/. As mudanças de terceiros estão apenas no overlay e no instalador de teste. Não distribuir os diretórios locais de QA.
+- A versão 0.21.0-dev entrou na main em 1511090. Módulo em ascension-core/ e integração em phase20-integration/. As mudanças de terceiros estão apenas no overlay e no instalador de teste. Não distribuir os diretórios locais de QA.
 - Base testada de main e integracao/atualizacao-0.9.1 em 7b7886a40235547f1b39b0384eed920788412b46. Lock 0.9.1-core com SHA-256 `1ecae47e600b015862db85d76b1fffb3d36edcdfaaffdcad6b35f3ce77b81f3c`. Minecraft 1.21.1, NeoForge 21.1.269 e Java 21.
 - A comparação local de c135a3a a 7b7886a abrange 763 caminhos. Sem sobreposição direta das duas pastas próprias com a base e as referências locais avaliadas. No GitHub, dev3/cidades df8e118, claude/teste-cidades 25b9a91 e terreno/acesso c1e8ef2. As duas últimas estão além das cópias locais 275b7c1 e f005d1d. Não há diff local integral desses dois avanços. A conferência semântica permanece obrigatória quando a base conjunta estiver disponível.
-- Entrega em dist/f21/artifacts/. JAR `ascension-core-0.21.0-dev.jar` com SHA-256 `20d84ab356123fdefc992efe1d903d12ac2de1a0b9006e8e3e28437ebc100d2f`. O arquivo SHA256SUMS ao lado contém também os hashes do ZIP e de phase21-lock.json. O manifesto interno lista o delta com active=false, hashes por arquivo, scripts e capítulos de referência, versões, perfis e JARs da base. O ZIP traz um único JAR, sem a sonda, mundos, credenciais ou mods externos.
+- Entrega em dist/f21/artifacts/. JAR `ascension-core-0.21.1-dev.jar` com SHA-256 `92b66047990858fbcc3187cc3185f217e84a60e32f016371515e2a88a10d8c98`. O arquivo SHA256SUMS ao lado contém também os hashes do ZIP e de phase21-lock.json. O manifesto interno lista o delta com active=false, hashes por arquivo, scripts e capítulos de referência, versões, perfis e JARs da base. O ZIP traz um único JAR, sem a sonda, mundos, credenciais ou mods externos.
 - Servidor com 336 JARs antes do Core, 337 depois. Mesma seleção para os três perfis. Cliente antes do Core com 370 em core, 371 em visual e 368 em fallback. Visual acrescenta Distant Horizons. Fallback exclui também Iris e Iris Flywheel Compat. Shaders ficam fora da contagem de mods. O cache cliente antigo carece de JourneyMap 6.0.12 em todos os perfis e das versões de Iris, compatibilidade Flywheel e DH conforme o perfil. Não aproveitar o cache como cliente homologado.
+
+## Correções de 0.21.1-dev
+
+- A bancada e o rebolo recusam combinar equipamentos do Core com carga ou módulos. Na bigorna, use a peça à esquerda e a liga à direita. A peça sacrificada não pode carregar módulos ou FE.
+- A missão Dois caminhos para o Domínio Arcano aceita Fragmento ancestral ou suporte de poções. O filtro usa FTB Filter System e FTB XMod Compat já presentes na base. IDs e recompensas permanecem iguais.
+- Após gerar os recursos, rode `python3 phase20-integration/tests/quests_f21.py`. A referência de 77 missões está em `phase20-integration/tests/quests_v3.csv` e dispensa o histórico Git da V3.
+- Não substitua o JAR em uma instalação já alterada. Aplique o ZIP em uma cópia limpa da base e use cópia do mundo para ensaiar a migração. O JAR sozinho não atualiza o capítulo.
 
 ## Alterações desde a V3
 
@@ -27,7 +34,7 @@
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-python3 -m zipfile -e phase21-0.21.0-dev.zip ../ensaio-f21
+python3 -m zipfile -e phase21-0.21.1-dev.zip ../ensaio-f21
 cd ../ensaio-f21
 SERVIDOR=/caminho/absoluto/copia-servidor
 CLIENTE=/caminho/absoluto/copia-cliente
@@ -36,7 +43,7 @@ python3 install_test.py "$SERVIDOR"
 python3 install_test.py "$CLIENTE"
 ```
 
-3. Repetir em cada cliente. Conferir o mesmo JAR nos dois lados. Para o datapack opcional em mundo já existente, incluir `--world world` na aplicação do servidor ou `--world saves/MundoTeste` no singleplayer. Para um mundo novo, gerar e fechar primeiro, depois usar `python3 install_test.py "$SERVIDOR" --world world --bosses-only`. Essa opção não reaplica capítulos normalizados. Manter o nome legado phase20-boss-rewards para evitar duas cópias. Verificar o datapack carregado e o crédito por morte. Não instalar duas vezes sob nomes diferentes.
+3. Decidir sobre o bônus antes do boot. Evitar recarga a quente e mudança de datapack com o servidor em execução. O ensaio de recarga seguido de reentrada simulada excedeu o limite do watchdog. Repetir a instalação em cada cliente. Conferir o mesmo JAR nos dois lados. Para o datapack opcional em mundo já existente, incluir `--world world` na aplicação do servidor ou `--world saves/MundoTeste` no singleplayer. Para um mundo novo, gerar e fechar primeiro, depois usar `python3 install_test.py "$SERVIDOR" --world world --bosses-only`. Essa opção não reaplica capítulos normalizados. Manter o nome legado phase20-boss-rewards para evitar duas cópias. Verificar o datapack carregado e o crédito por morte. Não instalar duas vezes sob nomes diferentes.
 4. A verificação completa recusa base de mods divergente, scripts distintos, capítulos ausentes, extras ou regravados, EMC inesperado, outra versão do Core e colisões nos arquivos do delta. Preservar o diagnóstico e partir de outra cópia limpa se houver conflito. O marcador é uma proteção operacional, não detecta processos em execução. O modo `--core-only` serve apenas para diagnóstico, pois omite certificação, geração dos minérios e proteções econômicas.
 5. Abrir a referência e as variantes separadamente. Seguir [o roteiro](F21_PLAYTEST.md). Em caso de falha, fechar as cópias, guardar logs e restaurar **toda a instância e o mundo correspondentes**. Não abrir o mundo alterado retirando só o JAR. Não há retrogen. Verificar geração apenas em chunks novos.
 

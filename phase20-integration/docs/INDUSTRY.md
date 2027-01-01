@@ -1,4 +1,4 @@
-# Oficina do Ascension Core · 0.21.0-dev
+# Oficina do Ascension Core · 0.21.1-dev
 
 Monte as peças com o painel voltado para você. Nos diagramas, o fundo fica na primeira linha e a frente na última. O piso está um bloco abaixo do painel. Pontos são posições livres, inclusive para cabos e logística. A configuração usa itens sólidos e FE.
 

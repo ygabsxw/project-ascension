@@ -5,12 +5,10 @@ import graphlib
 import json
 from pathlib import Path
 import re
-import subprocess
 
 phase = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--pack', type=Path, default=phase.parent / 'pack')
-parser.add_argument('--v3', default='0905644')
 args = parser.parse_args()
 folder = Path('config/ftbquests/quests')
 base = args.pack / folder
@@ -49,18 +47,19 @@ with (phase / 'docs/F21_QUESTS.csv').open() as stream:
 registered = {f'ascensioncore:{p.stem}' for p in
               (phase.parent/'ascension-core/build/generated/assets/ascensioncore/models/item').glob('*.json')}
 registered.update(('create:sturdy_sheet', 'rocketnautics:titanium_alloy'))
-targets, previous, interactions = {}, set(), 0
+# Snapshot of all V3 chapter, quest, task and reward IDs from 0905644.
+# This commit is not in main's history. Never derive the fixture from the current overlay.
+with Path(__file__).with_name('quests_v3.csv').open() as stream:
+    legacy = {row['quest']: row for row in csv.DictReader(stream)}
+assert len(legacy) == 77
+previous = {row[k] for row in legacy.values() for k in ('chapter', 'quest', 'task', 'reward')}
+targets, interactions = {}, 0
 for chapter in sorted(own.glob('ascensioncore_*.snbt')):
-    old = subprocess.check_output(['git', 'show', f'{args.v3}:{chapter.relative_to(phase.parent)}'],
-                                  cwd=phase.parent, text=True)
     data = decode(chapter.read_text())
     assert data['filename'] == chapter.stem and data['group'] == '113CF6BCDD285672'
     fresh = ids.findall(chapter.read_text())
     assert len(fresh) == len(set(fresh)) and not used.intersection(fresh)
     used.update(fresh)
-    assert set(ids.findall(old)) <= set(fresh)
-    previous.update(ids.findall(old))
-    legacy = {q['id']: q for q in decode(old)['quests']}
     for quest in data['quests']:
         qid = quest['id']
         row = rows.pop(qid)
@@ -71,7 +70,15 @@ for chapter in sorted(own.glob('ascensioncore_*.snbt')):
         reward = quest['rewards'][0]
         assert reward['type'] == 'xp' and reward['xp'] == 25
         item, *extra = quest['tasks']
-        assert item['type'] == 'item' and item['item']['id'] == row['posse'] in registered
+        assert item['type'] == 'item'
+        primary, *alt = row['posse'].split(' | ')
+        assert primary in registered
+        if qid == '6A5FAF1D69F49518':
+            assert primary == 'ascensioncore:ancestral_shard' and alt == ['minecraft:brewing_stand']
+            assert item['item'] == {'count': 1, 'id': 'ftbfiltersystem:smart_filter', 'components': {
+                'ftbfiltersystem:filter': 'or(item(ascensioncore:ancestral_shard) item(minecraft:brewing_stand))'}}
+        else:
+            assert not alt and item['item'] == {'count': 1, 'id': primary}
         assert item.get('count', 1) == int(row['quantidade'])
         assert len(extra) == int(bool(row['interacao_bloco']))
         for action in extra:
@@ -79,9 +86,12 @@ for chapter in sorted(own.glob('ascensioncore_*.snbt')):
             assert action['to_interact'] == row['interacao_bloco'] in registered
             interactions += 1
         if qid in legacy:
-            assert quest['tasks'] == legacy[qid]['tasks'] and quest['rewards'] == legacy[qid]['rewards']
-        targets[row['posse'].split(':')[1]] = qid
-assert not rows and len(previous) == 236 and interactions == 2
+            old = legacy.pop(qid)
+            assert data['id'] == old['chapter'] and reward['id'] == old['reward']
+            assert item['id'] == old['task'] and primary == old['item']
+            assert not extra and set(item) == {'id', 'type', 'item'}
+        targets[primary.split(':')[1]] = qid
+assert not rows and not legacy and len(previous) == 236 and interactions == 2
 order = list(graphlib.TopologicalSorter(graph).static_order())
 assert len(order) == len(graph), set(order) - graph.keys()
 ancestors = {}

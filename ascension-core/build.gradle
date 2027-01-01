@@ -1,7 +1,7 @@
 // The NeoForge installer already produces Mojang-named, patched 1.21.1 classes.
 // Compile against this exact distribution, without downloading a second game.
 plugins { id 'base' }
-version = '0.21.0-dev'
+version = '0.21.1-dev'
 def server = file(findProperty('server') ?: '../dist/f20/server')
 def libraries = new File(server, 'libraries')
 def neo = new File(libraries, 'net/neoforged/neoforge/21.1.269')

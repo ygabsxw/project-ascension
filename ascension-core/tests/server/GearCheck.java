@@ -31,6 +31,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
@@ -43,6 +45,7 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -100,6 +103,7 @@ public final class GearCheck {
         testSpecializations(level);
         testModules(level);
         testSocketSafety(level);
+        testRepairSafety(level);
         testModuleMatrix();
         if (ModList.get().isLoaded("apotheosis")) RadialTest.run();
         testAccessories(level);
@@ -193,6 +197,53 @@ public final class GearCheck {
         require(profiles==80 && covered.size()==(lunar ? 31 : 30) && accepted==(lunar ? 861 : 860),
             "socket matrix F21_GEAR.csv "+profiles+"/"+covered.size()+"/"+accepted);
         System.out.println("F21 socket matrix OK "+profiles+" profiles, "+accepted+" accepted combinations");
+    }
+
+    private static void testRepairSafety(ServerLevel level) {
+        var player=new TestPlayer(level);
+        var manager=level.getRecipeManager();
+        for (String name : List.of("ascendium_pickaxe", "ascendium_helmet", "void_pickaxe",
+                "interplanetary_drill", "ascendium_axe", "ascendium_shovel", "ascendium_hoe",
+                "ascendium_sword", "lunar_chestplate")) {
+            var loaded=modular(name,"battery");
+            var second=modular(name,"efficiency");
+            var plain=stack(name);
+            loaded.setDamageValue(240);
+            second.setDamageValue(150);
+            plain.setDamageValue(120);
+            var charged=plain.copy();
+            charged.getCapability(Capabilities.EnergyStorage.ITEM).receiveEnergy(1,false);
+            var disabled=loaded.copy();
+            var sockets=Modules.state(disabled);
+            Modules.apply(disabled,sockets.edit(0,sockets.get(0),false));
+            disabled.remove(BuiltInRegistries.DATA_COMPONENT_TYPE.get(Core.id("gear_energy")));
+            require(Modules.charge(disabled)==0 && Modules.state(disabled).points()==1,"uncharged module");
+            for (var pair : List.of(List.of(loaded,second), List.of(plain,charged), List.of(disabled,plain))) {
+                var input=CraftingInput.of(2,1,pair);
+                require(manager.getRecipeFor(RecipeType.CRAFTING,input,level).isEmpty(),"unsafe grid "+name);
+                var grind=new GrindstoneMenu(1,player.getInventory());
+                grind.getSlot(0).set(pair.getFirst().copy());
+                grind.getSlot(1).set(pair.getLast().copy());
+                require(grind.getSlot(2).getItem().isEmpty(),"unsafe grindstone "+name);
+            }
+            var anvil=new AnvilMenu(2,player.getInventory());
+            anvil.getSlot(0).set(loaded.copy());
+            anvil.getSlot(1).set(second.copy());
+            require(anvil.getSlot(2).getItem().isEmpty(),"unsafe anvil "+name);
+            require(manager.getRecipeFor(RecipeType.CRAFTING,CraftingInput.of(2,1,List.of(plain,plain.copy())),level)
+                .isPresent(),"plain repair "+name);
+        }
+        var pick=modular("ascendium_pickaxe","battery");
+        pick.setDamageValue(240);
+        var anvil=new AnvilMenu(3,player.getInventory());
+        anvil.getSlot(0).set(pick.copy());
+        anvil.getSlot(1).set(stack("ascendium_alloy"));
+        var result=anvil.getSlot(2).getItem();
+        require(result.is(pick.getItem()) && result.getDamageValue()<240 && Modules.charge(result)==8000
+            && Modules.state(result).equals(Modules.state(pick)),"alloy repair preserves gear");
+        anvil.getSlot(1).set(modular("ascendium_pickaxe","efficiency"));
+        require(anvil.getSlot(2).getItem().isEmpty(),"stale anvil output");
+        System.out.println("F21 repair safety OK: grid, grindstone, anvil, 9 profiles and alloy repair");
     }
 
     private static void testSocketSafety(ServerLevel level) {

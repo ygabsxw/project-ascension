@@ -27,6 +27,10 @@ final class AstraCompat {
 
     static Item lunarChestplate(Holder<ArmorMaterial> material, Item.Properties properties, int durability) {
         return new SpaceSuitItem(material, ArmorItem.Type.CHESTPLATE, 2400, properties, durability) {
+            @Override public boolean isRepairable(ItemStack stack) {
+                return super.isRepairable(stack) && !Modules.protectedGear(stack);
+            }
+
             @Override
             @OnlyIn(Dist.CLIENT)
             public void initializeClient(Consumer<IClientItemExtensions> extensions) {

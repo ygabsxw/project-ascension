@@ -122,6 +122,12 @@ public final class Modules {
         Profile p = PROFILES.get(stack.getItem());
         return p==null ? 0 : p.points;
     }
+    // Vanilla repair_item constructs a fresh stack without either input's components.
+    // Check the component itself, including disabled sockets and unknown versions.
+    static boolean protectedGear(ItemStack stack) {
+        return limit(stack)>0 && (stack.has(DATA) || charge(stack)>0);
+    }
+
     public static int charge(ItemStack stack) { return Charge.level(stack); }
     public static int capacity(ItemStack stack) { return new Charge(stack).getMaxEnergyStored(); }
     public static boolean area(ItemStack stack) { return Charge.enabled(stack); }
@@ -212,6 +218,8 @@ public final class Modules {
         if (naturalRepair(stack) && !stack.has(DataComponents.UNBREAKABLE)) lines.add(text("auto"));
         if (stack.has(DataComponents.UNBREAKABLE) && stack.getTagEnchantments().keySet().stream()
             .anyMatch(h -> h.is(Enchantments.MENDING) || h.is(Enchantments.UNBREAKING))) lines.add(text("repair_hint"));
+        if (protectedGear(stack) && stack.isDamageableItem())
+            lines.add(text("safe_repair").copy().withStyle(ChatFormatting.GRAY));
         if (state.locked()) lines.add(text("locked"));
         if (!state.sockets.isEmpty() && charge(stack)==0) lines.add(text("off"));
         for (int i=0; i<state.sockets.size(); i++) {

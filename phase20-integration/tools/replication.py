@@ -9,7 +9,7 @@ sys.path.insert(0,str(phase))
 from protect_projecte import protected_items
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--jar',type=Path,
-                    default=phase.parent/'ascension-core/build/distributions/ascension-core-0.21.0-dev.jar')
+                    default=phase.parent/'ascension-core/build/distributions/ascension-core-0.21.1-dev.jar')
 jar=parser.parse_args().jar
 data=phase/'overlay/kubejs/data'
 

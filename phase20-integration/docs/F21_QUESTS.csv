@@ -50,7 +50,7 @@ sintese,6A0CB59E6F07C239,Domínio Biológico,ascensioncore:biotic_domain,1,,6D58
 sintese,6E5BE18FDA304E71,Domínio Dimensional,ascensioncore:dimensional_domain,1,,6D58CE2154060833 | 6DC2359468EC4967,25
 sintese,6D5877C83D680EE5,Domínio Computacional,ascensioncore:computing_domain,1,,6D58CE2154060833 | 64B3A3EBA21394C0,25
 sintese,629FC2A1E7CA8AC5,Uma estrela da sua indústria,ascensioncore:ascension_star,1,,61925DB4E6A890E2 | 6150E1D6913AE69D | 606920F2F806E5EB | 6148D6AB8C535F6A | 69A5D81ACD46A354 | 66E5661B7096D773 | 6A0CB59E6F07C239 | 6E5BE18FDA304E71 | 6D5877C83D680EE5,25
-sintese,6A5FAF1D69F49518,Uma alternativa pelo combate,ascensioncore:ancestral_shard,1,,364FDEF075F1EFAD,25
+sintese,6A5FAF1D69F49518,Dois caminhos para o Domínio Arcano,ascensioncore:ancestral_shard | minecraft:brewing_stand,1,,364FDEF075F1EFAD,25
 sintese,6B4200891FED9A12,Uma segunda linha de síntese,ascensioncore:induction_coil,4,ascensioncore:ascension_fabricator,6A913FD78518BD15,25
 oficina,6C88B6B475BA6041,A primeira ferramenta,ascensioncore:ascendium_pickaxe,1,,6C8B13CFE8F86DB3,25
 oficina,6400067A2EA776B5,Coleta de proximidade,ascensioncore:magnetizer,1,,6C8B13CFE8F86DB3,25

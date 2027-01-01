@@ -1,4 +1,4 @@
-# Roteiro de aceitação • 0.21.0-dev
+# Roteiro de aceitação • 0.21.1-dev
 
 Usar [instalações descartáveis](F21_INTEGRATION_HANDOFF.md) e manter o mesmo hash nos dois lados. Uma pessoa joga, a outra anota a primeira dúvida e troca de função no marco seguinte. Para testar solo, concluir a etapa antes de criar a equipe. Para quatro, repetir o caso de isolamento com uma segunda dupla.
 
@@ -10,13 +10,23 @@ Usar [instalações descartáveis](F21_INTEGRATION_HANDOFF.md) e manter o mesmo 
 | Scripts em isolamento | Seis testes Node com API simulada e dados dos JARs. Grafo estático de 1.418 quests acíclico e sem referência ausente. 236 IDs legados preservados. 121 capítulos da base mais cinco próprios |
 | Dados no NeoForge | A sonda verificou receitas, 242 proteções, 82 alvos de item e duas interações. FTB carregou 126 capítulos e 1.418 quests. Verificar ainda a execução das interações e a experiência pelo JEI |
 | Indústria | Ticks controlados, 81 lotes, sinal, saída cheia, rotação, FE, estrutura incompleta, troca de receita, serialização e restauração do controlador em memória. Inserção via API AE2 e extração via API Create com simulação e efetivação. Falta montar as redes e medir em jogo |
-| Save legado | Cópia do mundo de QA V3 forneceu a picareta de Ascêndio com Toque Suave, desgaste 33, 8.192 de 48.000 FE. Não houve teste de todos os dados de jogador, equipe ou restart completo na F21 |
-| Equipamentos | Sonda com jogador sintético. 80 perfis, 2.480 pares avaliados e 861 aceitos individualmente. Afixo Radial real, encaixe e retirada, custos, desgaste, campos, reparo e limites. Gema Radial e ambiente lunar em viagem pendentes |
+| Save legado | Cópia do mundo de QA V3 forneceu a picareta de Ascêndio com Toque Suave, desgaste 33, 8.192 de 48.000 FE. A 0.21.1-dev retomou o equipamento e o refino após reinício do dedicado. Falta migração completa de um mundo jogado |
+| Equipamentos | Sonda com jogador sintético. 80 perfis, 2.480 pares avaliados e 861 aceitos individualmente. Afixo Radial real, encaixe e retirada, custos, desgaste, campos, reparo e limites. O dedicado verificou o tanque no vácuo lunar com jogador simulado. Gema Radial e viagem real pendentes |
 | Referência V3 | Amostra de 974 chunks, transporte de energia por Mekanism e cenários simulados de claims e equipes servem para comparação. Não há duas contas autenticadas nesta rodada |
 
-### Limites do ambiente
+### Histórico do ambiente anterior (0.21.0-dev)
 
-O dedicado sem Core falhou ao abrir o socket local. No GameTest plano, faltou o espaço profundo esperado por Rocketnautics. O ensaio isolado roda no evento de servidor iniciado e solicita parada antes do primeiro tick do universo. O encerramento padrão consulta um testTracker ainda nulo. O resultado da sonda deve ser lido separadamente do encerramento do processo. Houve avisos/erros externos de parsing de receitas, cache de perfil no ProjectE e sincronização do Create Jetpack. Reavaliar no mesmo cenário com e sem Core em dedicado normal. Não atribuir ao Core ou ignorar na promoção sem comparação. O teste de vácuo foi pulado explicitamente. Sem sessão jogável ou cliente 0.9.1 completo.
+Na primeira rodada, o dedicado sem Core falhou ao abrir o socket local. No GameTest plano, faltou o espaço profundo esperado por Rocketnautics. O ensaio isolado roda no evento de servidor iniciado e solicita parada antes do primeiro tick do universo. O encerramento padrão consulta um testTracker ainda nulo. O resultado da sonda deve ser lido separadamente do encerramento do processo. Houve avisos/erros externos de parsing de receitas, cache de perfil no ProjectE e sincronização do Create Jetpack. Reavaliar no mesmo cenário com e sem Core em dedicado normal. Não atribuir ao Core ou ignorar na promoção sem comparação. O teste de vácuo foi pulado explicitamente. Sem sessão jogável ou cliente 0.9.1 completo.
+
+### Regressões de 0.21.1-dev
+
+No dedicado de teste, `f20test` valida o filtro da tarefa 681E8BE4AEF949B9. Sem o datapack opcional, confira também a detecção de um suporte de poções no inventário no cliente. Com o bônus, teste o fragmento em outra equipe. O filtro e um bloco de terra devem ser recusados.
+
+`f20test industry` verifica o reparo em nove perfis, com carga, módulos ativos e módulo desativado sem carga. Na bancada e no rebolo, a combinação protegida deve ficar sem saída. Na bigorna, troque a liga por uma segunda peça equipada e confira se a saída anterior desaparece. Teste o reparo normal com liga e confira módulo, desgaste e FE. Verifique também o texto da dica no cliente.
+
+Em cópia de QA, `save-all flush`, `stop` e nova inicialização seguidos de `f20test resume` confirmaram a peça e o refino. `f20test rejoin` passou com a recompensa opcional ativa. A tentativa adicional de desativar o datapack a quente e executar sondas com três reconexões no mesmo ciclo resultou em parada pelo watchdog (60,11 s). A pilha não identifica o mod responsável. Use instalações separadas e desligadas para comparar versões. Não alterar limites globais do servidor.
+
+Uma terceira partida do dedicado, sem o datapack e com outra cópia do mundo V3, excedeu o limite de 60 s durante a construção de abas criativas, antes dos comandos. A pilha passa por CC:Tweaked, AE2 e ModernFix. Falta isolar o custo e confirmar a sonda de loot revisada sem bônus. As duas alternativas da missão já passaram com o pacote desligado e ligado.
 
 ## Survival, do spawn à segunda linha
 
