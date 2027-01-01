@@ -51,6 +51,41 @@ Com o pack entregue não há o que conferir (nada é escrito). Com as cópias co
   - Pelo JAR 2.0.7: `PhysicsChunkTicketManager.addTicket` copia a seção (`handleChunkSectionAddition`) quando um corpo chega perto; depois só `handleBlockChange` (via `LevelChunk.setBlockState`) atualiza a cópia, e a escrita direta não passa por ele. Vale também para folhas retiradas (colisão fantasma; não medido).
 - Parada das sessões com escrita e cubos: 4 a 24 s.
 
+## Parte 3 — cidades (pack entregue)
+
+Sorteio em 800×800 chunks, seed 19001918. `7b7886a` foi sorteada agora; `df8e118` vem do relatório das cidades. Gerados 49 casos (todos os subúrbios e hospitais, até 3 por modelo e relevo nas outras).
+
+| Tipo | `7b7886a` | `df8e118` | 0.9.2 | Acesso a pé: portas; baús; barris | Casos com falha de acesso |
+|---|---:|---:|---:|---|---|
+| Subúrbio | 20 | 21 | 15 | 1438/1486; 533/556; 337/351 | 6 de 15 |
+| Hospital | 11 | 9 | 10 | 396/400; 457/470; 368/380 | 1 de 10 |
+| Shopping | 12 | 18 | 12 | 118/118; 308/315; 239/246 | 7 de 11 |
+| Metrô | 15 | 11 | **9** | 285/285; 218/218; 177/177 | 0 de 9 |
+| Quartel | 6 | 7 | 4 | 44/44; 32/32; 24/24 | 0 de 4 |
+| Mangue | 1 | 1 | **0** | — | — |
+| Esportes | 0 | 0 | 0 | — | — |
+| Total | 65 | 67 | 50 | | |
+
+**Metrô: 60% de `7b7886a` e 82% de `df8e118`. Meta de 85% não atingida.** Mangue e quartel são amostras pequenas. O relatório anterior viu variação de sorteio entre inicializações; dentro desta, o sorteio repetido deu 0 diferenças.
+
+Acesso (meta 100%: **não atingida** em subúrbio, hospital e shopping):
+
+| Onde (pivô) | Peça e posição | Falha | Causa provável |
+|---|---|---|---|
+| S (−3696,1184), ponto antigo | res_house_a (−3671,39,1218), res_town_b (−3661,36,1218) | 34 portas, 13 baús, 9 barris; 441 colunas soterradas; paredão de 27 em (−3675,39,1220); 2 lotes sem caminho | rua desce num buraco; o filtro de relevo não pega |
+| S (5696,416) | a (5690,79,416); res_house_b (5690,72,374) | 8 portas, 2 baús; 1 baú | `a`: não determinada; house_b: árvore |
+| S (−2160,2480), (5808,2464) | res_house_a (−2126,63,2515); res_town_b (5843,63,2498) | 2 portas, 2 baús; 4 portas, 2 baús | árvore dentro (`09` inativo) |
+| S (−752,−4352), (−1984,4736) | a (−752,65,−4358); res_playground (−2035,61,4761) | 1 baú; 1 barril, lote sem caminho | não determinada; corte na encosta |
+| H (−480,−3792) | hospital_a: x −491..−475, y 60–61, z −3763..−3753 | 4 portas, 13 baús | **térreo inundado** (água em y 60–62 dentro da peça) |
+| Shopping, 7 de 7 casos com shopping_arcade_a | (−470,72,−2117), (−1339,70,−3254), (−6325,101,−4618), (−5659,65,−5686), (3333,66,922), (−2842,65,−2459), (−597,66,−4090) | 1 barril em cada | mesmo ponto do molde: barril sem acesso (defeito do NBT) |
+
+- **Pontos antigos:** shopping (−4640,4416), metrô (−1584,−3168), (−480,−3840), (−4528,4192) e mangue (−5248,−1504) **não são mais inícios** (forçados na medição, não nasceram). S (−3696,1184) continua e continua ruim.
+- **Soterrado:** 1 de 49 casos (o de cima). **Alagado:** só o hospital (−480,−3792), abaixo da entrada; água no ar do molde acima dela: 0.
+- **Paredões** (9+ além do natural, 3+ colunas): S 1/15; H 4/10, pior 39 em (−1595,33,1857), campanha; M 4/9, pior 59 em (−1389,40,4135), bicicletas, 13 colunas; C 4/11, até 15; Q 1/4, 19.
+- **Árvore dentro do ar do molde:** S 7 casos (75 blocos), H 3 (12), M 2 (10), Q 2 (52), C 3 (18). Esperado com o `09` inativo.
+- **Ruas cortadas** (lote sem ligação só pela rua): S 7/194, H 3/90, M 2/81, C 1/99, Q 0/36; sem caminho por chão nenhum: 3 lotes, só em S. Sem escadas, porque o `08` está inativo.
+- **Sobreposição:** 12 casos cruzam estruturas de outros mods (`ae2:meteorite`, templos de `dungeons_arise` e `evilcraft`, santuários `nova_structures` etc.). **Nenhum cruza fenda oceânica, vila das fadas ou centro de dados**, nem outra construção do pack.
+
 ## Medidor (só `tests/`)
 
 - `perfil_bairros.py` não rodava no jogo (`const` no ouvinte: `redeclaration of var`). Corrigido; acrescentei mediana, >50 ms, contadores e `--corrigir` (só altera a cópia).
@@ -58,4 +93,4 @@ Com o pack entregue não há o que conferir (nada é escrito). Com as cópias co
 
 ## Ainda não medido
 
-Partes 3 a 5.
+Partes 4 e 5.
