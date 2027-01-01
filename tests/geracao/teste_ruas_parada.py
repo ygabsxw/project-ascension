@@ -163,7 +163,7 @@ def main():
         presentes = []
         for x, z in pivos:
             s.comando(f"execute positioned {x} 64 {z} run locate structure ascension:residential_suburb")
-            m = re.search(r"\[(-?\d+), ~, (-?\d+)\]", s.esperar("residential_suburb", 900))
+            m = re.search(r"\[(-?\d+), ~, (-?\d+)\]", s.esperar("The nearest ascension:residential_suburb", 900))
             if m and (int(m[1]), int(m[2])) == (x, z):
                 presentes.append((x, z))
         resultado["catalogo_presentes"] = [len(presentes), len(pivos)]
