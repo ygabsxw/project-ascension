@@ -4,13 +4,25 @@ from collections import Counter
 from nbt_lib import TAG_INT, nbt_compound, nbt_int, nbt_list
 
 FABRICAS = {"automotive_factory_a": (81, 98, 30), "automotive_factory_b": (54, 88, 16)}
-SOTAOS = {
+BARRIS = {
+    # Desencostar o estoque atrás das prateleiras, mantendo cada barril no próprio andar.
+    "abandoned_hospital_a": [
+        ((20, 11, 8), (22, 11, 11)), ((20, 11, 9), (25, 11, 9)),
+        ((29, 11, 8), (28, 11, 10)), ((36, 15, 8), (34, 15, 9)),
+        ((22, 19, 20), (24, 19, 19)), ((27, 20, 20), (26, 19, 18)),
+        ((20, 23, 20), (17, 23, 18)),
+    ],
+    "abandoned_hospital_b": [
+        ((6, 20, 20), (7, 19, 18)), ((10, 19, 20), (9, 19, 18)),
+        ((12, 31, 20), (10, 31, 20)), ((16, 31, 20), (15, 31, 18)),
+    ],
+    "shopping_arcade_a": [((4, 20, 31), (4, 20, 28))],
     "p19_terra_alpine_village": [((x, 16, z), (x + dx, 16, z))
                                  for x, dx, zs in ((9, 2, (33, 41)), (17, -2, (35, 41))) for z in zs],
     "p19_terra_alpine_village_b": [((x, 20, z), (x, 20, z + dz))
                                    for z, dz, xs in ((12, 2, (19, 27)), (20, -2, (21, 27))) for x in xs],
 }
-ALVOS = set(FABRICAS) | set(SOTAOS) | {"rail_depot", "mars_biosphere_f19b", "mars_colony_outpost"}
+ALVOS = set(FABRICAS) | set(BARRIS) | {"rail_depot", "mars_biosphere_f19b", "mars_colony_outpost"}
 AR = ("minecraft:air", "minecraft:cave_air", "minecraft:structure_void")
 
 
@@ -65,9 +77,8 @@ def ajustar(stem, blocos, paleta, estado):
             for y in (3, 4):
                 mover((53, y, z), (51 + z - 40, 1, 34 + y))
         colocar((53, 1, 43), "polished_blackstone")
-    elif stem in SOTAOS:
-        # Sob a cumeeira há espaço para ficar de pé. Sob o beiral não havia.
-        for de, para in SOTAOS[stem]:
+    elif stem in BARRIS:
+        for de, para in BARRIS[stem]:
             mover(de, para)
     elif stem == "rail_depot":
         for x in (58, 66):

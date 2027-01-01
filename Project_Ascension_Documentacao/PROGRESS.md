@@ -1,5 +1,15 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Junção da 0.9.2 em dev3/juncao-0.9.2
+
+A partir de `df8e118`, entraram a 0.9.1 (`7b7886a`), os acessos (`c1e8ef2`) e o campus do laboratório (`9cca364`), nessa ordem. O gerador conserva o assentamento nas peças iniciais e a projeção das avenidas. Calcula a grade depois de expandir os biomas. O depósito ferroviário e as duas variantes do centro de lançamento coincidem com os NBT de acesso. As nove peças do laboratório coincidem com as do campus.
+
+A progressão abastece os barris e preserva a despensa nos anexos. O acesso aos estoques exigiu reposicionar barris no hospital e no shopping e ligar o deque da caixa d'água no mangue. A simulação passa a reconhecer `cave_air` e a abertura de barris pela lateral ou por cima. A comparação com a 0.9.1 confirmou 136 plantas e 349 tabelas de loot intactas, duas tabelas de despensa novas, o mesmo lock com JourneyMap, sem Xaero ou SSRD, e os oito arquivos corrigidos do Regions Unexplored.
+
+- Passaram `audit_structures` (272 moldes), `audit_scenarios` (262 NBT), `audit_structure_progression --check-all` (123 estruturas, 2.035/2.035 barris ativos com loot), `audit_progression` (1.336 missões), `tests/phase19/acessos.py` (19 casos), `teste_exclusao` e a comparação dos 660 registros de `spacing.py --sem-medir`.
+- Passaram 24 simulações do subúrbio e 54 das outras seis cidades em três relevos. Nos cortes artificiais de divisa, só o subúrbio tem o script de escadas ativo. As outras seis mantiveram perdas de conexão em 18 dos 30 ensaios de divisa, incluindo controles planos na contagem total.
+- Removida a duplicação de `sonda` no merge de `Medicao.java`. Conferência estática dos métodos, sem compilação local por falta de javac. Aguardam a nuvem a geração, frequência, acesso, missões, estabilidade e custo reais. `terreno/patamares` fica para outra integração.
+
 ## 31/12/2026 — ruas do subúrbio sem espera, com degraus
 
 Ajustes antes da nuvem: consulta que nunca espera no carregamento do chunk, saída imediata sem referência, degraus em desnível de 2 ou 3 e uma escada de mão por trecho em cada chunk. Script desligado nas outras seis até a nuvem aprovar o subúrbio. Passa em simulação; cobertura real da consulta e aspecto no jogo não medidos.

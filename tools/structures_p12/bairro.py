@@ -61,7 +61,11 @@ def patamar(c, g, lado, x0, fraco, prefixo=PREFIXO, fundo=14, patio=False):
             if v[0] in ("mcwdoors:metal_door", "mcwdoors:metal_reinforced_door") or (
                     prefixo != PREFIXO and v[0] in ("mcwdoors:metal_hospital_door", "minecraft:iron_door")):
                 v = ("minecraft:dark_oak_door", v[1], v[2])
-            if fraco and v[2] and "LootTable" in v[2]:
+            # O pós-processamento da progressão dá loot temático aos barris vazios.
+            # Nos anexos, inclusive nos barris reaproveitados, só cabe a despensa.
+            if fraco and v[0] == "minecraft:barrel" and not v[2]:
+                v = (*v[:2], {"id": nbt_string(v[0]), "LootTable": nbt_string("ascension:chests/" + FRACO)})
+            elif fraco and v[2] and "LootTable" in v[2]:
                 v = (*v[:2], dict(v[2], LootTable=nbt_string("ascension:chests/" + FRACO)))
             novo.blocks[x, fundo + y, z] = v
     entrada(novo, x0, fundo + 1, z0, lado, prefixo)

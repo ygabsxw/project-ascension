@@ -59,6 +59,13 @@ def falhas(v, vistos, alvos):
             ok = (x, y, z) in vistos
         else:
             ok = any((x + dx, y, z + dz) in vistos for dx, dz in DIRS.values())
+            if nome == "minecraft:barrel":
+                # A lateral à altura dos olhos também abre. Na terceira fileira
+                # exigir a face livre acima da cabeça. A tampa abre sob os pés.
+                ok |= (x, y+1, z) in vistos or any(
+                    (x+dx, y-1, z+dz) in vistos or
+                    ((x+dx, y-2, z+dz) in vistos and v.get((x+dx, y, z+dz), AIR) == AIR)
+                    for dx, dz in DIRS.values())
             if nome == "minecraft:chest":
                 ok &= v.get((x, y + 1, z), AIR) == AIR
         if not ok:
@@ -131,6 +138,9 @@ def montar(seed, relevo, sid=SID, vias=None, quantidade=(15, 17), raio=60):
             Y = relevo(X, Z) - 1 + y if via else base + y
             if nome == "minecraft:structure_void":
                 continue
+            # O pós-processador contra brotos preserva ar nos cômodos fechados.
+            if nome == "minecraft:cave_air":
+                nome = AIR
             if nome == MARCA:  # o processor: grama só onde havia terreno nessa altura
                 nome = "minecraft:grass_block" if Y < relevo(X, Z) else AIR
             if nome == MARCA_AR:
@@ -173,7 +183,7 @@ def unitario(nome, sid=SID):
     t = j.load_template(sid + "_" + nome if nome else sid)
     n = len(t["jigsaws"]) + int(bool(t["centro"]))
     blocos = [b[3] for b in t["blocks"]] + [e["final"].split("[")[0] for e in t["jigsaws"]]
-    return (len(blocos), sum(b not in (AIR, "minecraft:structure_void") for b in blocos),
+    return (len(blocos), sum(b not in (AIR, "minecraft:cave_air", "minecraft:structure_void") for b in blocos),
             t["tagged"] - n, sum(b.startswith("minecraft:") and b.endswith(
                 (":chest", ":barrel", "_bed", "_banner", "_sign", ":decorated_pot", ":furnace", ":campfire",
                  ":lectern", ":smoker", ":blast_furnace", ":jukebox", ":bell", ":hopper", ":brewing_stand",

@@ -6,7 +6,7 @@ from pathlib import Path
 
 def arvore(j, sid, percurso, falhas, ar):
     t = j.load_template(sid + "_res_town_b")
-    v = {(x, y, z): n for x, y, z, n, _ in t["blocks"]}
+    v = {(x, y, z): ar if n == "minecraft:cave_air" else n for x, y, z, n, _ in t["blocks"]}
     alvos = {(x, y, z): n for x, y, z, n, p in t["blocks"]
              if (x, y, z) in t["containers"] or n.endswith("_door") and p.get("half") == "lower"}
     # Única posição publicada, transformada da rotação de 180°. As demais
@@ -22,13 +22,15 @@ def arvore(j, sid, percurso, falhas, ar):
     sim.update(v)
     assert sim == v  # vegetação antes do molde
     v.update(folhas)  # copa vizinha que chegasse depois
-    assert len(alvos) == 18 and not list(falhas(v, percurso(v, entrada), alvos))
+    assert len(alvos) == 24 and not list(falhas(v, percurso(v, entrada), alvos))
     sem = dict(v)
     for y in range(15, 25):
         sem[15, y, 4] = "minecraft:smooth_quartz" if y in (18, 22) else ar
     erros = list(falhas(sem, percurso(sem, entrada), alvos))
-    assert len(erros) == 8 and len(set(erros) & t["containers"]) == 1, erros
-    print("Copa na escada: 8 falhas sem a segunda subida, zero com ela.")
+    # O pós-processamento pôs loot em seis barris. Um deles fica no andar isolado.
+    assert len(erros) == 9 and sum(alvos[p].endswith("_door") for p in erros) == 7, erros
+    assert sorted(alvos[p] for p in erros if p in t["containers"]) == ["minecraft:barrel", "minecraft:chest"]
+    print("Copa na escada: 9 falhas sem a segunda subida, zero com ela.")
 
 
 def encosta(j, sid, ar):

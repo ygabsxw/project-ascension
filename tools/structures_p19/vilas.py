@@ -114,6 +114,12 @@ def palafita(original, nome, prefixo):
             fill(c, xa, 15, za, xb, 16, zb, AIR)
         for z in (15, 20, 25, 30):
             fill(c, 27, 0, z, 27, 13, z, "minecraft:mangrove_log")
+        # Ligar o deque da caixa d'água à passarela, atravessando o gradil.
+        # Contornar o pilar oeste sem depender do terreno entre as estacas.
+        fill(c, 17, 14, 14, 21, 14, 14, "minecraft:spruce_planks")
+        fill(c, 17, 15, 14, 21, 16, 14, AIR)
+        fill(c, 21, 14, 15, 21, 14, 17, "minecraft:spruce_planks")
+        fill(c, 21, 15, 15, 21, 16, 17, AIR)
         x0 = 18
         fill(c, 14, 10, 46, 19, 10, 47, "minecraft:spruce_planks")
         fill(c, 14, 11, 46, 19, 13, 47, AIR)
@@ -171,7 +177,8 @@ def palafita(original, nome, prefixo):
                 fill(c, 3, 13, 6, 7, 13, 6, "minecraft:mangrove_planks")
                 cidade.loot(c, 4, 13, 4, "p19_city_despensa", barrel=True)
                 if nome == "pesca":
-                    fill(c, 9, 13, 5, 9, 15, 5, "minecraft:barrel")
+                    for y in range(13, 16):
+                        cidade.loot(c, 9, y, 5, "p19_city_despensa", barrel=True)
         elif nome == "ancoradouro":
             cidade.urban._rowboat(c, 6, 13, 6, "x")
         elif nome == "mirante":

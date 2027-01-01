@@ -1020,39 +1020,6 @@ public final class Medicao {
         out.add("ruas", r);
     }
 
-    /** Por que um sorteio do catálogo não está no mundo: chunk, estado real, estado filtrado e locate. */
-    private JsonObject sonda(ServerLevel nivel, Sorteio s) {
-        var acesso = nivel.getServer().registryAccess();
-        var registro = acesso.registryOrThrow(Registries.STRUCTURE);
-        var normal = nivel.getChunkSource().getGeneratorState();
-        var gerador = nivel.getChunkSource().getGenerator();
-        var filtrado = ChunkGeneratorStructureState.createForFlat(normal.randomState(), normal.getLevelSeed(), gerador.getBiomeSource(),
-                acesso.registryOrThrow(Registries.STRUCTURE_SET).holders()
-                        .filter(h -> h.value().structures().stream().anyMatch(e -> e.structure().value() == s.estrutura)).map(h -> h));
-        JsonObject o = new JsonObject();
-        JsonArray noChunk = new JsonArray();
-        nivel.getChunk(s.chunk.x, s.chunk.z).getAllStarts().forEach((k, v) -> {
-            if (v.isValid()) noChunk.add(registro.getKey(k).toString());
-        });
-        o.add("inicios_no_chunk", noChunk);
-        for (var caso : List.of(Map.entry("estado_real", normal), Map.entry("estado_filtrado", filtrado))) {
-            ProtoChunk chunk = new ProtoChunk(s.chunk, UpgradeData.EMPTY, nivel, acesso.registryOrThrow(Registries.BIOME), null);
-            gerador.createStructures(acesso, caso.getValue(), nivel.structureManager(), chunk, nivel.getStructureManager());
-            JsonArray a = new JsonArray();
-            chunk.getAllStarts().forEach((k, v) -> {
-                if (v.isValid()) a.add(registro.getKey(k).toString());
-            });
-            o.add(caso.getKey(), a);
-        }
-        var alvo = HolderSet.<Structure>direct(registro.getHolder(ResourceLocation.parse(s.id)).orElseThrow());
-        var achado = gerador.findNearestMapStructure(nivel, alvo,
-                new BlockPos(s.chunk.getMinBlockX(), 0, s.chunk.getMinBlockZ()), 1, false);
-        o.addProperty("locate_perto", achado == null ? "nada" : achado.getFirst().toShortString());
-        o.addProperty("bioma_no_pivo", nivel.getBiome(new BlockPos(s.chunk.getMinBlockX(), 80, s.chunk.getMinBlockZ()))
-                .unwrapKey().map(k -> k.location().toString()).orElse("?"));
-        return o;
-    }
-
     // aabec42 só avaliava a A. Repetir a heurística com a altura atual
     // do piso, inclusive onde o NBT deixou o terreno intacto.
     private int soterradasAntigas(ServerLevel nivel, StructureStart inicio) {

@@ -1458,7 +1458,9 @@
       "additional_loot_tables": [
         "ascension:chests/p12_suburb_attic",
         "ascension:chests/p12_suburb_vault",
-        "ascension:chests/p12_suburb_despensa"
+        "ascension:chests/p12_suburb_despensa",
+        "ascension:barrels/scraps",
+        "ascension:barrels/urban"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_avenida_a.nbt",
       "templates": [
@@ -1709,6 +1711,7 @@
         "farmersdelight:oak_cabinet",
         "farmersdelight:stove",
         "immersiveengineering:clinker_brick",
+        "immersiveengineering:sheetmetal_colored_red",
         "immersiveengineering:sheetmetal_iron",
         "immersiveengineering:wooden_barrel"
       ],
@@ -1743,7 +1746,9 @@
         "ascension:chests/p12_hospital_pharmacy",
         "ascension:chests/p12_hospital_vault",
         "ascension:chests/p12_quarantine_checkpoint",
-        "ascension:chests/p12_suburb_despensa"
+        "ascension:chests/p12_suburb_despensa",
+        "ascension:barrels/hospital",
+        "ascension:barrels/scraps"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_avenida_a.nbt",
       "templates": [
@@ -1955,7 +1960,9 @@
       "additional_loot_tables": [
         "ascension:chests/p12_mall_food",
         "ascension:chests/p12_mall_cache",
-        "ascension:chests/p12_suburb_despensa"
+        "ascension:chests/p12_suburb_despensa",
+        "ascension:barrels/scraps",
+        "ascension:barrels/urban"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_avenida_a.nbt",
       "templates": [
@@ -2129,6 +2136,7 @@
         }
       ],
       "recoverable_equipment": [
+        "immersiveengineering:sheetmetal_colored_blue",
         "immersiveengineering:sheetmetal_iron",
         "lightmanscurrency:cash_register",
         "lightmanscurrency:display_case"
@@ -2164,7 +2172,9 @@
         "ascension:chests/p12_metro_staff",
         "ascension:chests/p12_metro_cache",
         "ascension:chests/p12_city_hospital",
-        "ascension:chests/p12_suburb_despensa"
+        "ascension:chests/p12_suburb_despensa",
+        "ascension:barrels/scraps",
+        "ascension:barrels/workshop"
       ],
       "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_avenida_a.nbt",
       "templates": [
