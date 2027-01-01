@@ -308,24 +308,32 @@ def terreno_bairro(slug, spec, alturas):
     if (spec.get('project_start_to_heightmap') != 'WORLD_SURFACE_WG'
             or spec['start_height'] != {'absolute': 0} or alturas != [0]):
         raise ValueError(f'{slug}: revisar a origem das sondas de encosta')
-    def sonda(x, z, limite, mapa='WORLD_SURFACE_WG'):
-        altura = dict(type=CHAO + 'height_filter', range_type='heightmap_relative',
-                      heightmap=mapa, permitted_range=dict(min_inclusive=-limite, max_inclusive=limite))
+    def sonda(x, z, minimo, maximo, mapa='WORLD_SURFACE_WG', tipo='heightmap_relative'):
+        altura = dict(type=CHAO + 'height_filter', range_type=tipo, heightmap=mapa,
+                      permitted_range=dict(min_inclusive=minimo, max_inclusive=maximo))
         return dict(type=CHAO + 'offset', offset=[x, 0, z], condition=altura)
 
-    # Uma quebra só numa calçada já leva a casa inteira. Quatro eixos de rua,
-    # miolo e flancos a 24 blocos do eixo. Coordenadas em relação ao pivô,
-    # independentes da rotação, sem procurar estruturas nem carregar chunks.
-    # Em vez de exigir planura, admitir 36 blocos de ponta a ponta.
-    mangue = slug == 'p19_city_mangrove_clinic'
-    regras = []
+    # A sonda recebe Y do pivô menos a altura local: o limite negativo
+    # controla a subida. Manter veto a quebras laterais de -25 e +29.
+    limites = {
+        'metro_station_ruin': ((-28,24), (-22,18), (-28,24)),
+        'residential_suburb': ((-20,20), (-14,14), (-21,21)),
+        'abandoned_hospital': ((-18,18), (-12,12), (-19,19)),
+        'p19_city_mangrove_clinic': ((-7,7),)*3,
+    }.get(slug, ((-18,18), (-11,11), (-19,19)))
+    # O terreno pode despencar só na junção de uma peça. Amostrar o
+    # encaixe do pai, não o centro do lote. As duas travessas do subúrbio
+    # ficam em X ±30, começam em Z 6 e têm ramais em X ±4, Z 28.
+    soleiras = {
+        'metro_station_ruin': [(38,4)],  # bicicletas
+        'residential_suburb': [(26,34), (34,34), (-26,34)],
+        'abandoned_hospital': [(18,4)],  # campanha
+    }
+    regras = [sonda(x,z,52,320,tipo='absolute') for x,z in rotacoes(soleiras.get(slug, ()))]
     if slug == 'metro_station_ruin':
-        # A coluna projetada na água parece plana. Exigir piso sob a entrada.
-        regras.append(sonda(0, 0, 2, 'OCEAN_FLOOR_WG'))
-    for x, z, limite in ((40, 0, 18), (16, 16, 11), (40, 24, 19), (40, -24, 19)):
-        for _ in range(4):
-            regras.append(sonda(x, z, min(7, limite) if mangue else limite))
-            x, z = -z, x
+        regras.append(sonda(0,0,-2,2,'OCEAN_FLOOR_WG'))
+    for (u,v), faixa in zip(((40,0),(16,16),(40,24),(40,-24)), (*limites,limites[2]), strict=True):
+        regras.extend(sonda(x,z,*faixa) for x,z in rotacoes([(u,v)]))
     return regras
 
 
