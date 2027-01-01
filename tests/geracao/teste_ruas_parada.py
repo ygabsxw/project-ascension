@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import queue
+import re
 import shutil
 import statistics
 import subprocess
@@ -158,6 +159,16 @@ def main():
     try:
         s = Servidor(servidor, java, env, a.saida / "tempo.log")
         s.esperar("Done (", 1800)
+        # O sorteio pode mudar entre inicializações: só usar bairros que este mundo tem.
+        presentes = []
+        for x, z in pivos:
+            s.comando(f"execute positioned {x} 64 {z} run locate structure ascension:residential_suburb")
+            m = re.search(r"\[(-?\d+), ~, (-?\d+)\]", s.esperar("residential_suburb", 900))
+            if m and (int(m[1]), int(m[2])) == (x, z):
+                presentes.append((x, z))
+        resultado["catalogo_presentes"] = [len(presentes), len(pivos)]
+        resultado["catalogo_ausentes"] = [p for p in pivos if p not in presentes]
+        pivos = presentes
         cargas = []
         for i, (x, z) in enumerate(pivos[:4]):
             centro = i % 2 == 1
