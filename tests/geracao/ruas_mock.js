@@ -50,9 +50,9 @@ function chunk(cx,cz) {
     getReferencesForStructure:()=>({iterator:()=>{let ativo=true; return {hasNext:()=>ativo,nextLong:()=>{ativo=false;return 0}}}})
   }
 }
-let tentativas=0
+let tentativas=0, localPendente=3
 const fonte = {
-  getChunkNow:chunk, blockChanged:()=>{},
+  getChunkNow:(x,z)=>localPendente-->0?null:chunk(x,z), blockChanged:()=>{},
   getChunkForLighting:(x,z)=>{
     assert.ok(!noEvento)
     if (tentativas++ < 4) return null

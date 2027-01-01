@@ -40,8 +40,8 @@ for (const [id,m] of Object.entries(dados)) {
       getBlockState:q=>({is:v=>pontos.get(key(q))===v,hasBlockEntity:()=>false}),
       setBlockState:(q,v)=>{assert.equal(x,q.x>>4);assert.equal(z,q.z>>4);assert.equal(v,'ar');assert.ok(['folha','tronco'].includes(pontos.get(key(q))));pontos.delete(key(q));total++}
     })
-    let atraso=2
-    const fonte={getChunkNow:chunk,blockChanged:()=>{},getChunkForLighting:()=>atraso-->0?null:{
+    let atraso=2, localPendente=3
+    const fonte={getChunkNow:(x,z)=>localPendente-->0?null:chunk(x,z),blockChanged:()=>{},getChunkForLighting:()=>atraso-->0?null:{
       getStartForStructure:()=>({isValid:()=>true,getPieces:()=>({size:()=>1,get:()=>p})})}}
     const nivel={isClientSide:()=>false,getChunkSource:()=>fonte,registryAccess:()=>({registryOrThrow:()=>({getKey:x=>x})})}
     load({isNewChunk:()=>false})

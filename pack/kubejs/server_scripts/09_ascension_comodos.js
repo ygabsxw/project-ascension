@@ -88,7 +88,10 @@ function comodosPasso(server) {
     const t = comodosFila.shift()
     if (t.fim < comodosTempo) continue
     const c = fonte.getChunkNow(t.x>>4,t.z>>4)
-    if (!c) continue
+    if (!c) {
+      if (!t.partes && t.fim > comodosTempo) comodosFila.push(t)
+      continue
+    }
     if (!t.partes) {
       const origem = fonte.getChunkForLighting(t.cx,t.cz)
       const inicio = origem && origem.getStartForStructure(t.tipo)

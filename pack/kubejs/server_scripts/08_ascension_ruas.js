@@ -37,7 +37,7 @@ for (let z=-5;z<=5;z++) {
   if (z<=-2) { ruaPonto(-42,z); ruaPonto(42,z) }
   if (z>=-2) { ruaPonto(-48,z); ruaPonto(48,z) }
 }
-for (let x of [-30,30]) {
+for (let x=-30; x<=30; x+=60) {
   for (let z=-2;z<=52;z++) ruaPonto(x,z)
   for (let i=-4;i<=4;i++) { ruaPonto(x+i,34); ruaPonto(x+i,51) }
 }
@@ -133,7 +133,12 @@ function ruaProcessar(server) {
     const t = ruaFila.shift()
     if (t.fim < ruaTick) continue
     const chunk = fonte.getChunkNow(t.x>>4, t.z>>4)
-    if (!chunk) continue
+    // O evento pode preceder a disponibilidade de FULL no cache local.
+    // Repetir só antes de iniciar o lote, nunca pedir a carga ou retomar após descarga.
+    if (!chunk || !chunk.hasPrimedHeightmap(ruaAltura)) {
+      if (!t.i && t.fim > ruaTick) ruaFila.push(t)
+      continue
+    }
     const tentativas = t.borda.length
     let n = 0
     while (resto > 0 && (t.i < t.faixa.length || n < tentativas)) {
