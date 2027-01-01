@@ -3269,7 +3269,7 @@ LOOT_TABLES["mars_launch"]["pools"].append({
 })
 
 
-def _pool_json(name, fallback, elements, projection="rigid"):
+def _pool_json(name, fallback, elements, projection="rigid", processors="minecraft:empty"):
     return {
         "name": f"ascension:{name}",
         "fallback": fallback,
@@ -3280,7 +3280,7 @@ def _pool_json(name, fallback, elements, projection="rigid"):
                     "element_type": "minecraft:single_pool_element",
                     "location": f"ascension:{loc}",
                     "projection": projection,
-                    "processors": "minecraft:empty",
+                    "processors": processors,
                 },
             }
             for loc, weight in elements
@@ -3344,7 +3344,7 @@ def generate_phase12(manifest):
             emit(pool_name, pool["elements"])
             write_json(DATA / "worldgen" / "template_pool" / f"{pool_name}.json",
                        _pool_json(pool_name, pool["fallback"], [(l, w) for l, w, _ in pool["elements"]],
-                                  pool.get("projection", "rigid")))
+                                  pool.get("projection", "rigid"), pool.get("processors", "minecraft:empty")))
 
         write_json(DATA / "tags" / "worldgen" / "biome" / "has_structure" / f"{sid}.json",
                    {"replace": False, "values": biome_values(spec["biomes"])})
@@ -3531,6 +3531,9 @@ def main():
         "worldgen_structures": [],
         "player_schematics": [],
     }
+
+    from structures_p12 import talude
+    talude.gerar(DATA, write_json)
 
     # 1. Write loot tables (enriched with Phase 16 thematic pools)
     from structures_p12.loot_p16 import enhance_loot_tables

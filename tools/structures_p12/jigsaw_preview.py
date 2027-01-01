@@ -45,7 +45,9 @@ def load_template(location: str) -> dict:
                 jigsaws.append(dict(pos=(x, y, z), front=props.get("orientation", "north_up").split("_")[0],
                                     name=data.get("name", ""), target=data.get("target", ""),
                                     pool=data.get("pool", "minecraft:empty"),
-                                    final=data.get("final_state", "minecraft:air")))
+                                    final=data.get("final_state", "minecraft:air"),
+                                    priority=int(data.get("placement_priority", 0)),
+                                    selection=int(data.get("selection_priority", 0))))
                 continue
             blocks.append((x, y, z, name, props))
         _cache[location] = dict(size=tuple(nbt["size"]), blocks=blocks, jigsaws=jigsaws, centro=centro,
@@ -149,11 +151,12 @@ def assemble(structure_id: str, seed: int = 1, spec=None, blocks_too=True) -> di
     max_depth = sdef["size"]
     pieces = [root]
     queue = [root]
+    root.priority = 0
     dangling = []
     eixo = load_template(start_loc)["centro"]
     while queue:
-        piece = queue.pop(0)
-        for j in piece.jigsaws():
+        piece = queue.pop(queue.index(max(queue, key=lambda p: p.priority)))
+        for j in sorted(piece.jigsaws(), key=lambda j: -j["selection"]):
             if j.get("used"):
                 continue
             jx, jy, jz = j["wpos"]
@@ -192,6 +195,7 @@ def assemble(structure_id: str, seed: int = 1, spec=None, blocks_too=True) -> di
                             continue
                         pieces.append(child)
                         child.used_jigsaw = k["pos"]
+                        child.priority = j["priority"]
                         queue.append(child)
                         placed = True
                         break

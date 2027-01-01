@@ -1,0 +1,33 @@
+{
+  "name": "ascension:talude/lado_e_21",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 150,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_lado_e_21_12",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    },
+    {
+      "weight": 12,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_lado_e_21_6",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_lado_e_21_3",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    }
+  ]
+}

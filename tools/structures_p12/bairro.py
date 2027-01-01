@@ -3,6 +3,7 @@ from random import Random
 
 from nbt_lib import StructureCanvas, nbt_string
 from .kit import AIR
+from . import talude
 from .terreno import DIRS, NATURAL, _encaixe, vegetacao
 
 PREFIXO = "ascension:residential_suburb/"
@@ -13,7 +14,10 @@ VAZIO = "minecraft:empty"
 
 
 def saida(c, x, z, lado, grupo, prefixo=PREFIXO):
-    _encaixe(c, (x, 1, z), lado, VAZIO, prefixo + "entrada", prefixo + grupo)
+    # Lote espera todas as ruas e lotes antes de abrir os taludes. O prédio
+    # central abre os dele primeiro: é o maior corte e não cabe nas sobras.
+    prioridade = 0 if grupo in ("travessa", "alameda") else -1 if "centro" in grupo else -2
+    _encaixe(c, (x, 1, z), lado, VAZIO, prefixo + "entrada", prefixo + grupo, prioridade=prioridade)
 
 
 def entrada(c, x, y, z, lado, prefixo=PREFIXO):
@@ -28,7 +32,7 @@ def patamar(c, g, lado, x0, fraco, prefixo=PREFIXO, fundo=14, patio=False):
     z0 = c.sz - 1 if dz == 1 else 0
     # No estacionamento a encosta chegou a 15 acima da cota, além da
     # caixa baixa dos carros. Limpar até 16 só nas colunas do próprio pátio.
-    altura = max(c.sy - g, 17) if patio else c.sy - g
+    altura = max(c.sy - g, talude.ALTURA + 1)
     novo = StructureCanvas(c.sx, altura + fundo, c.sz)
     ativos = {(x, z) for (x, y, z), (b, _, _) in c.blocks.items()
               if y > g and b not in (AIR, "minecraft:jigsaw") and not vegetacao(b)}
@@ -66,5 +70,7 @@ def patamar(c, g, lado, x0, fraco, prefixo=PREFIXO, fundo=14, patio=False):
         for y in range(fundo - 8, fundo + 1):
             novo.set(x, y, z0, "minecraft:ladder", {"facing": lado, "waterlogged": "false"})
             novo.set(x, y, z0 - dz, PISO)
+    talude.interior(novo, fundo)
+    talude.ligar(novo, fundo, lado)
     novo.identidade_pronta = fraco
     return novo

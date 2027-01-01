@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from structures_p12 import jigsaw_preview as j
+from structures_p12.talude import MARCA, MARCA_AR, NOME as TALUDE, RAIO, SAIDA, pecas as pecas_talude
 from structures_p12.terreno import AIR, DIRS, vegetacao
 
 SID = "ascension:residential_suburb"
@@ -65,20 +66,29 @@ def falhas(v, vistos, alvos):
 
 
 
+def talude(loc):
+    return loc.startswith("ascension:talude_")
+
+
 def montar(seed, relevo, sid=SID, vias=None, quantidade=(15, 17), raio=60):
     """Usa pools e rotações do montador do pack. Recalcula o Y pelo encaixe do pai."""
     m = j.assemble(sid, seed, blocks_too=False)
-    assert not m["dangling"], m["dangling"]
+    # Talude que não cabe é desistido; lote ou rua faltando continua sendo erro.
+    soltos = [d for d in m["dangling"] if d[2] != TALUDE]
+    assert not soltos, soltos
     cx, cz = m["centro"]
-    assert len(m["pieces"]) in quantidade, m["pieces"]
+    predios = [p for p in m["pieces"] if not talude(p[0])]
+    assert len(predios) in quantidade, predios
     v, alvos, ruas, caixas = {}, {}, [], []
     custos = [0, 0, 0, 0]  # entradas, jigsaws, sólidos finais e NBT explícito após os encaixes
     casas = []
+    cotas = {}  # encaixe de talude do lote (x, z) -> altura no mundo
     for (loc, r, nivel), caixa in zip(m["pieces"], m["boxes"]):
         t = j.load_template(loc)
         p = j.Piece(loc, r, (caixa[0] - cx, 0, caixa[2] - cz), nivel)
         x1, _, z1, x2, _, z2 = p.box
-        assert max(map(abs, (x1, x2, z1, z2))) <= raio
+        # raio vale para ruas e lotes; o talude vai até o raio de encaixe.
+        assert max(map(abs, (x1, x2, z1, z2))) <= (RAIO if talude(loc) else raio)
         assert all(x2 < a or x1 > c or z2 < b or z1 > d for a, b, c, d in caixas)
         caixas.append((x1, z1, x2, z2))
         if "_res_house_" in loc or "_res_town_" in loc:
@@ -87,7 +97,12 @@ def montar(seed, relevo, sid=SID, vias=None, quantidade=(15, 17), raio=60):
                 assert local != loc or max(a-x2, x1-c, b-z2, z1-d) > 8
             casas.append((loc, x1, z1, x2, z2))
         encaixes = list(p.jigsaws())
-        if nivel:
+        if talude(loc):
+            ent, = [e for e in encaixes if e["name"] == TALUDE]
+            x, y, z = ent["wpos"]
+            dx, _, dz = j.VEC[ent["wfront"]]
+            base = cotas[x + dx, z + dz] - y
+        elif nivel:
             ent, = [e for e in encaixes if e["name"] == sid + "/entrada"]
             x, y, z = ent["wpos"]
             dx, _, dz = j.VEC[ent["wfront"]]
@@ -97,21 +112,31 @@ def montar(seed, relevo, sid=SID, vias=None, quantidade=(15, 17), raio=60):
             assert t["centro"] and (loc.startswith(sid + "_avenida_") or loc == sid)
             base = 0
         via = loc in (VIAS if vias is None else vias)
+        if not via:
+            for e in encaixes:
+                if e["name"] == SAIDA:
+                    x, y, z = e["wpos"]
+                    cotas[x, z] = base + y
         if loc in {SID + "_" + a for a in "abc"}:
             assert t["loot"] & {"ascension:chests/p12_suburb_attic", "ascension:chests/p12_suburb_vault"}
-        elif not via and loc not in {sid + "_a", sid + "_b"}:
+        elif not via and not talude(loc) and loc not in {sid + "_a", sid + "_b"}:
             assert t["loot"] <= {"ascension:chests/p19_city_despensa" if sid.startswith("ascension:p19_") else "ascension:chests/p12_suburb_despensa"}
-        custos[0] += len(t["blocks"]) + len(encaixes)
-        nj = len(encaixes) + int(bool(t["centro"]))
-        custos[1] += nj
-        custos[3] += t["tagged"] - nj
+        if not talude(loc):  # o corte é só ar e marcador; o custo dele é contado à parte
+            custos[0] += len(t["blocks"]) + len(encaixes)
+            nj = len(encaixes) + int(bool(t["centro"]))
+            custos[1] += nj
+            custos[3] += t["tagged"] - nj
         for x, y, z, nome, props in t["blocks"] + [(*e["pos"], e["final"].split("[")[0], {}) for e in t["jigsaws"]]:
             X, _, Z = p.world(x, y, z)
             Y = relevo(X, Z) - 1 + y if via else base + y
             if nome == "minecraft:structure_void":
                 continue
+            if nome == MARCA:  # o processor: grama só onde havia terreno nessa altura
+                nome = "minecraft:grass_block" if Y < relevo(X, Z) else AIR
+            if nome == MARCA_AR:
+                nome = AIR
             v[X, Y, Z] = nome
-            if nome != AIR:
+            if nome != AIR and not talude(loc):
                 custos[2] += 1
             if (nome.endswith("_door") and props.get("half") == "lower" or nome == "minecraft:chest"
                     or (x, y, z) in t["containers"]):
@@ -138,6 +163,7 @@ def conferir(seed, caso):
     assert not erros and set(ruas) <= vistos, (seed, caso, erros, set(ruas) - vistos)
     portas = sum(n.endswith("_door") for n in alvos.values())
     baus = sum(n == "minecraft:chest" for n in alvos.values())
+    pecas = [p for p in pecas if not talude(p[0])]
     print(seed, caso, pecas[0][0][-1], len(pecas), "peças,", portas, "portas,", baus,
           "baús,", len(alvos)-portas-baus, "barris com tabela,", custos, "fora", len(fora))
     return pecas
@@ -179,6 +205,11 @@ if __name__ == "__main__":
     assert {SID + "_avenida_" + v for v in "abc"} <= modelos
     assert len(modelos) == 20, modelos
     custo(modelos)
+    # Peça solta passa do raio da grade: só marcador, nunca ar ou bloco sem condição.
+    for sorteio, opcoes in pecas_talude():
+        for nome, _, _ in opcoes:
+            escritos = {b[3] for b in j.load_template("ascension:" + nome)["blocks"]}
+            assert escritos <= {MARCA, MARCA_AR}, (nome, escritos)
     from cortes_suburbio import arvore, encosta, cortes
     arvore(j, SID, percurso, falhas, AIR)
     encosta(j, SID, AIR)

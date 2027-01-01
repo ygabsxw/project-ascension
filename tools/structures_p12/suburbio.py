@@ -9,6 +9,7 @@ from random import Random
 from nbt_lib import StructureCanvas, nbt_string
 from . import city, urban
 from .kit import AIR, bench, car, door, fill, finish, loot, put, ring, street_lamp, tree
+from . import talude
 from .terreno import _encaixe
 from .bairro import FRACO, PASSEIO, VAZIO, entrada, patamar, saida
 
@@ -201,7 +202,7 @@ def configurar(spec):
               "casas": ["res_house_a", "res_house_b"], "loja": ["mercearia"],
               "vagas": ["vagas"], "lago": ["lago"], "posto": ["posto"], "parque": ["res_playground"],
               "baldio": ["lot_vacant"], "verde": ["praca"]}
-    spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=60,
+    spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=talude.RAIO,
                 # Grade efetiva 48/20 em spacing.py. Fora do quadrado, exigir ainda raio > 8.
                 spacing=62, separation=26, village_exclusion=7, start_projection="terrain_matching", ignore_waterlogging=True,
                 elements=[(ID + "_avenida_" + v, w, partial(rua, v)) for v, w in zip("abc", (3, 2, 2))])
@@ -211,4 +212,5 @@ def configurar(spec):
         via = grupo in ("travessa", "alameda")
         spec["extra_pools"][ID + "/" + grupo] = {
             "fallback": VAZIO, "projection": "terrain_matching" if via else "rigid",
+            "processors": "minecraft:empty" if via else talude.PROCESSADOR,
             "elements": [(ID + "_" + n, 1, partial(rua if via else lote, n)) for n in opcoes]}

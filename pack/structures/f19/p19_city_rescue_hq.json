@@ -33,7 +33,7 @@
     "ground": 0,
     "spacing": 64,
     "depth": 3,
-    "radius": 50
+    "radius": 80
   },
   "projection": "terrain_matching"
 }

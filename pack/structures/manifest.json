@@ -1305,7 +1305,7 @@
         24,
         11
       ],
-      "blocks_non_air": 64255,
+      "blocks_non_air": 65436,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1373,10 +1373,10 @@
           "weight": 1,
           "size": [
             54,
-            37,
+            39,
             32
           ],
-          "blocks_non_air": 12311,
+          "blocks_non_air": 12451,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_a.nbt"
         },
         {
@@ -1388,7 +1388,7 @@
             39,
             26
           ],
-          "blocks_non_air": 7606,
+          "blocks_non_air": 7732,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_b.nbt"
         },
         {
@@ -1397,10 +1397,10 @@
           "weight": 1,
           "size": [
             44,
-            31,
+            39,
             44
           ],
-          "blocks_non_air": 10854,
+          "blocks_non_air": 11136,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_c.nbt"
         },
         {
@@ -1445,10 +1445,10 @@
           "weight": 1,
           "size": [
             17,
-            32,
+            39,
             19
           ],
-          "blocks_non_air": 3621,
+          "blocks_non_air": 3638,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_town_a.nbt"
         },
         {
@@ -1457,10 +1457,10 @@
           "weight": 1,
           "size": [
             17,
-            34,
+            39,
             19
           ],
-          "blocks_non_air": 4004,
+          "blocks_non_air": 4031,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_town_b.nbt"
         },
         {
@@ -1469,10 +1469,10 @@
           "weight": 1,
           "size": [
             17,
-            30,
+            39,
             19
           ],
-          "blocks_non_air": 3165,
+          "blocks_non_air": 3194,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_house_a.nbt"
         },
         {
@@ -1481,10 +1481,10 @@
           "weight": 1,
           "size": [
             17,
-            30,
+            39,
             19
           ],
-          "blocks_non_air": 2935,
+          "blocks_non_air": 2967,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_house_b.nbt"
         },
         {
@@ -1493,10 +1493,10 @@
           "weight": 1,
           "size": [
             17,
-            27,
+            39,
             19
           ],
-          "blocks_non_air": 2301,
+          "blocks_non_air": 2372,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_mercearia.nbt"
         },
         {
@@ -1505,10 +1505,10 @@
           "weight": 1,
           "size": [
             17,
-            31,
+            39,
             19
           ],
-          "blocks_non_air": 1722,
+          "blocks_non_air": 1786,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_vagas.nbt"
         },
         {
@@ -1517,10 +1517,10 @@
           "weight": 1,
           "size": [
             17,
-            27,
+            39,
             19
           ],
-          "blocks_non_air": 1855,
+          "blocks_non_air": 1957,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_lago.nbt"
         },
         {
@@ -1532,7 +1532,7 @@
             39,
             12
           ],
-          "blocks_non_air": 2774,
+          "blocks_non_air": 2884,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_posto.nbt"
         },
         {
@@ -1541,10 +1541,10 @@
           "weight": 1,
           "size": [
             17,
-            24,
+            39,
             19
           ],
-          "blocks_non_air": 2597,
+          "blocks_non_air": 2636,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_res_playground.nbt"
         },
         {
@@ -1553,10 +1553,10 @@
           "weight": 1,
           "size": [
             17,
-            22,
+            39,
             9
           ],
-          "blocks_non_air": 1333,
+          "blocks_non_air": 1373,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_lot_vacant.nbt"
         },
         {
@@ -1565,10 +1565,10 @@
           "weight": 1,
           "size": [
             17,
-            27,
+            39,
             19
           ],
-          "blocks_non_air": 1950,
+          "blocks_non_air": 2052,
           "nbt_file": "pack/kubejs/data/ascension/structure/residential_suburb_praca.nbt"
         }
       ],
@@ -1593,7 +1593,7 @@
         24,
         9
       ],
-      "blocks_non_air": 35889,
+      "blocks_non_air": 37394,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1646,10 +1646,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1258,
+          "blocks_non_air": 1317,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_farmacia.nbt"
         },
         {
@@ -1658,10 +1658,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1253,
+          "blocks_non_air": 1312,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_clinica.nbt"
         },
         {
@@ -1670,10 +1670,10 @@
           "weight": 1,
           "size": [
             15,
-            26,
+            34,
             15
           ],
-          "blocks_non_air": 1045,
+          "blocks_non_air": 1091,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_ambulancias.nbt"
         },
         {
@@ -1682,10 +1682,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 853,
+          "blocks_non_air": 954,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_jardim.nbt"
         },
         {
@@ -1694,10 +1694,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 849,
+          "blocks_non_air": 947,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_campanha.nbt"
         },
         {
@@ -1706,10 +1706,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1263,
+          "blocks_non_air": 1322,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_apoio.nbt"
         },
         {
@@ -1718,10 +1718,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1323,
+          "blocks_non_air": 1382,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_capela.nbt"
         },
         {
@@ -1730,10 +1730,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1004,
+          "blocks_non_air": 1098,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_visitas.nbt"
         },
         {
@@ -1742,10 +1742,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 927,
+          "blocks_non_air": 1028,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_bosque.nbt"
         },
         {
@@ -1766,10 +1766,10 @@
           "weight": 1,
           "size": [
             50,
-            36,
+            39,
             43
           ],
-          "blocks_non_air": 14032,
+          "blocks_non_air": 14709,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_a.nbt"
         },
         {
@@ -1781,7 +1781,7 @@
             45,
             31
           ],
-          "blocks_non_air": 9999,
+          "blocks_non_air": 10151,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_hospital_b.nbt"
         }
       ],
@@ -1806,7 +1806,7 @@
         24,
         9
       ],
-      "blocks_non_air": 39909,
+      "blocks_non_air": 40526,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -1858,10 +1858,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1426,
+          "blocks_non_air": 1463,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_livraria.nbt"
         },
         {
@@ -1870,10 +1870,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1432,
+          "blocks_non_air": 1469,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_padaria.nbt"
         },
         {
@@ -1882,10 +1882,10 @@
           "weight": 1,
           "size": [
             15,
-            26,
+            34,
             15
           ],
-          "blocks_non_air": 1008,
+          "blocks_non_air": 1054,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_estacionamento.nbt"
         },
         {
@@ -1894,10 +1894,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 991,
+          "blocks_non_air": 1045,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_feira.nbt"
         },
         {
@@ -1906,10 +1906,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 991,
+          "blocks_non_air": 1045,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_comida.nbt"
         },
         {
@@ -1918,10 +1918,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1046,
+          "blocks_non_air": 1087,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_doca.nbt"
         },
         {
@@ -1930,10 +1930,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1003,
+          "blocks_non_air": 1057,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_floricultura.nbt"
         },
         {
@@ -1942,10 +1942,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 948,
+          "blocks_non_air": 1002,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_quiosque.nbt"
         },
         {
@@ -1954,10 +1954,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 927,
+          "blocks_non_air": 1028,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_bosque.nbt"
         },
         {
@@ -1978,10 +1978,10 @@
           "weight": 1,
           "size": [
             52,
-            35,
+            39,
             42
           ],
-          "blocks_non_air": 16363,
+          "blocks_non_air": 16443,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_a.nbt"
         },
         {
@@ -1990,10 +1990,10 @@
           "weight": 1,
           "size": [
             32,
-            29,
+            39,
             49
           ],
-          "blocks_non_air": 11662,
+          "blocks_non_air": 11721,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_b.nbt"
         }
       ],
@@ -2014,7 +2014,7 @@
         24,
         9
       ],
-      "blocks_non_air": 60995,
+      "blocks_non_air": 64949,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -2067,10 +2067,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1004,
+          "blocks_non_air": 1050,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_banca.nbt"
         },
         {
@@ -2079,10 +2079,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1114,
+          "blocks_non_air": 1160,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_bilheteria.nbt"
         },
         {
@@ -2091,10 +2091,10 @@
           "weight": 1,
           "size": [
             15,
-            26,
+            34,
             15
           ],
-          "blocks_non_air": 1006,
+          "blocks_non_air": 1052,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_taxi.nbt"
         },
         {
@@ -2103,10 +2103,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1109,
+          "blocks_non_air": 1155,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_espera.nbt"
         },
         {
@@ -2115,10 +2115,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1106,
+          "blocks_non_air": 1152,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_cafe.nbt"
         },
         {
@@ -2127,10 +2127,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1004,
+          "blocks_non_air": 1050,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_bicicletas.nbt"
         },
         {
@@ -2139,10 +2139,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 1028,
+          "blocks_non_air": 1074,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_manutencao.nbt"
         },
         {
@@ -2151,10 +2151,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 853,
+          "blocks_non_air": 954,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_jardim.nbt"
         },
         {
@@ -2163,10 +2163,10 @@
           "weight": 1,
           "size": [
             15,
-            21,
+            34,
             15
           ],
-          "blocks_non_air": 927,
+          "blocks_non_air": 1028,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_bosque.nbt"
         },
         {
@@ -2187,10 +2187,10 @@
           "weight": 1,
           "size": [
             64,
-            31,
+            47,
             40
           ],
-          "blocks_non_air": 25900,
+          "blocks_non_air": 27403,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_a.nbt"
         },
         {
@@ -2199,10 +2199,10 @@
           "weight": 1,
           "size": [
             56,
-            31,
+            47,
             47
           ],
-          "blocks_non_air": 23861,
+          "blocks_non_air": 25788,
           "nbt_file": "pack/kubejs/data/ascension/structure/metro_station_ruin_b.nbt"
         }
       ],

@@ -8,7 +8,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "ascension:p19_city_rescue_hq_heliporto",
         "projection": "rigid",
-        "processors": "minecraft:empty"
+        "processors": "ascension:talude"
       }
     }
   ]

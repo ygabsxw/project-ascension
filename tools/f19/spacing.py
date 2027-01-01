@@ -125,20 +125,25 @@ def medir(slug, spec):
         (x, y, z), (sx, _, sz) = t['centro'], t['size']
         altura.add(y)
         alcance = max(alcance, x, z, sx - 1 - x, sz - 1 - z)
+    from structures_p12.talude import RAIO_OBRA
+    limite = RAIO_OBRA.get(slug, spec['max_distance_from_center'])
     pecas = 0
     for seed in range(40):
         m = P.assemble('ascension:' + slug, seed, spec=spec, blocks_too=False)
         pecas = max(pecas, len(m['boxes']))
         ax, az = m['centro']
-        alcance = max(alcance, *(max(ax - b[0], b[3] - ax, az - b[2], b[5] - az) for b in m['boxes']))
+        # O talude passa do raio da obra, mas só corta terreno: não reserva área na grade.
+        alcance = max(alcance, *(max(ax - b[0], b[3] - ax, az - b[2], b[5] - az)
+                                 for p, b in zip(m['pieces'], m['boxes']) if '/talude' not in p[0] and ':talude_' not in p[0]))
         if len(m['boxes']) == 1 and seed > 7:  # peça única: as rotações não mudam o alcance
             break
     # Nas vilas as escolhas do último lote têm dimensões idênticas e o
     # pivô fica no meio exato da rua. A caixa é invariante sob rotação.
     if slug in ('p19_city_rescue_hq', 'p19_city_sports_ground', 'p19_city_mangrove_clinic'):
-        assert alcance == spec['max_distance_from_center']
+        assert alcance == limite
     elif pecas > 5 and slug not in MONTAGEM_FIXA:  # montagem variada: vale o limite do próprio jogo
-        alcance = spec['max_distance_from_center'] + 4
+        assert alcance <= limite, (slug, alcance, limite)
+        alcance = limite + 4
     return alcance, sorted(altura)
 
 

@@ -8,7 +8,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "ascension:p19_city_sports_ground_exercicio",
         "projection": "rigid",
-        "processors": "minecraft:empty"
+        "processors": "ascension:talude"
       }
     }
   ]

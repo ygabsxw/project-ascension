@@ -12,7 +12,7 @@ import hashlib
 from collections import Counter
 from dataclasses import dataclass
 
-from nbt_lib import StructureCanvas, nbt_string
+from nbt_lib import StructureCanvas, nbt_int, nbt_string
 
 AIR = "minecraft:air"
 ESTACAS = 12       # prolongamento sob o arrimo e os pilares, sem escavar o miolo
@@ -214,12 +214,13 @@ def _livre(canvas, pos):
                                              or vegetacao(velho[0]))
 
 
-def _encaixe(canvas, pos, frente, nome, alvo, pool):
+def _encaixe(canvas, pos, frente, nome, alvo, pool, prioridade=0, selecao=0):
     velho = canvas.blocks.get(pos)
     final = "minecraft:structure_void" if velho is None else velho[0]
     canvas.blocks[pos] = ("minecraft:jigsaw", (("orientation", f"{frente}_up"),), {
         k: nbt_string(v) for k, v in dict(id="minecraft:jigsaw", name=nome, target=alvo, pool=pool,
-                                           final_state=final, joint="aligned").items()})
+                                           final_state=final, joint="aligned").items()}
+        | {k: nbt_int(v) for k, v in dict(placement_priority=prioridade, selection_priority=selecao).items() if v})
 
 
 def ligar(pecas, partes, ligacoes, g, prefixo):

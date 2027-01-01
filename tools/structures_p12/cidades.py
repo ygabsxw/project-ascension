@@ -3,7 +3,7 @@ from functools import partial
 from random import Random
 
 from nbt_lib import StructureCanvas
-from . import urban
+from . import talude, urban
 from .bairro import FRACO, PASSEIO, VAZIO, entrada, patamar, saida
 from .kit import AIR, car, bench, door, fill, finish, loot, put, ring, street_lamp, tree
 from .terreno import _encaixe
@@ -317,7 +317,12 @@ def estacao(v, prefixo):
         if b in ("mcwdoors:metal_door", "mcwdoors:metal_windowed_door", "minecraft:iron_door"):
             c.blocks[pos] = "minecraft:dark_oak_door", props, tag
     entrada(c, x0, g+1, c.sz-1, "south", prefixo)
-    return c
+    alta = StructureCanvas(c.sx, max(c.sy, g + talude.ALTURA + 1), c.sz)
+    alta.__dict__.update({k: v for k, v in c.__dict__.items() if k not in ("sy", "blocks")})
+    alta.blocks = dict(c.blocks)
+    talude.interior(alta, g)
+    talude.ligar(alta, g, "south")
+    return alta
 
 
 def transporte(c, nome, rng):
@@ -424,7 +429,7 @@ def configurar(spec):
     variantes = [(loc[-1], w) for loc, w, _ in spec["elements"]]
     for v, _ in variantes:
         grupos["centro_" + v] = [v]
-    spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=54 if sid == SHOP else 52 if sid == METRO else 50,
+    spec.update(start_y=0, terrain_adaptation="none", jigsaw_size=3, max_distance_from_center=talude.RAIO,
                 # Fora do quadrado, spacing.py ainda exige raio > 8 (GRADE_DA_BASE).
                 village_exclusion=7 if sid in ("abandoned_hospital", SHOP, METRO) else 8, start_projection="terrain_matching", ignore_waterlogging=True,
                 elements=[(sid + "_avenida_" + v, w, partial(via, sid, v)) for v, w in variantes])
@@ -434,5 +439,6 @@ def configurar(spec):
         rua = grupo == "travessa"
         spec["extra_pools"][sid + "/" + grupo] = {
             "fallback": VAZIO, "projection": "terrain_matching" if rua else "rigid",
+            "processors": "minecraft:empty" if rua else talude.PROCESSADOR,
             "elements": [(sid + "_" + n, 1, partial(via, sid, n, True) if rua else partial(lote, sid, n))
                          for n in opcoes]}

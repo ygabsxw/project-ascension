@@ -1,8 +1,9 @@
 """Teste leve das peças geradas. Uso: python tests/geracao/teste_cidades.py abandoned_hospital [--previas]."""
 import json
 import sys
-from teste_suburbio import ROOT, RELEVOS, j, percurso, falhas, montar, unitario
+from teste_suburbio import ROOT, RELEVOS, j, percurso, falhas, montar, talude, unitario
 from structures_p12.cidades import BAIRROS
+from structures_p12.talude import RAIO_OBRA
 from cortes_suburbio import cortes
 
 
@@ -53,7 +54,7 @@ def testar(slug):
     vistos, conjuntos, custos = set(), set(), []
     for seed in range(100):
         m = j.assemble(sid, seed, blocks_too=False)
-        pecas = tuple(sorted(p[0] for p in m["pieces"]))
+        pecas = tuple(sorted(p[0] for p in m["pieces"] if not talude(p[0])))
         if pecas in conjuntos:
             continue
         conjuntos.add(pecas)
@@ -61,7 +62,7 @@ def testar(slug):
         custo = tuple(map(sum, zip(*(unitario("" if k == sid else k.removeprefix(sid + "_"), sid) for k in pecas))))
         custos.append(custo)
         for caso, relevo in RELEVOS.items():
-            v, alvos, ruas, caixas, _, _ = montar(seed, relevo, sid, vias, (11,), spec["max_distance_from_center"])
+            v, alvos, ruas, caixas, _, _ = montar(seed, relevo, sid, vias, (11,), RAIO_OBRA[slug])
             dentro = {(x, z) for a, b, c, d in caixas for x in range(a, c+1) for z in range(b, d+1)}
             fora = {(x, z) for x, y, z in v} - dentro
             assert not fora, fora
@@ -95,7 +96,7 @@ def testar(slug):
     assert vistos == set(modelos) and len(conjuntos) == 2*len(pools[0]["elements"]), set(modelos)-vistos
     print("custo", [(min(c), max(c)) for c in zip(*custos)])
     # As escadas das ruas, pelo script real, em degraus nas divisas de chunk.
-    cortes(lambda seed, relevo: montar(seed, relevo, sid, vias, (11,), spec["max_distance_from_center"]),
+    cortes(lambda seed, relevo: montar(seed, relevo, sid, vias, (11,), RAIO_OBRA[slug]),
            vias, percurso, falhas, "minecraft:air", slug)
 
 

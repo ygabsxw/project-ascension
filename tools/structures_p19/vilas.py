@@ -2,7 +2,7 @@
 from functools import lru_cache, partial
 from random import Random
 from nbt_lib import nbt_string
-from structures_p12 import cidades as cidade
+from structures_p12 import cidades as cidade, talude
 from structures_p12.bairro import PASSEIO, patamar
 from structures_p12.kit import AIR, bench, fill, put, tree
 from . import base
@@ -242,7 +242,7 @@ def registrar(sid, construtor):
     original = lru_cache(maxsize=1)(construtor)
     spec = base.SPECS[sid]
     meta = spec.meta
-    meta["placement"].update(ground=0, depth=3, radius=46 if sid == cidade.MANGUE else 50)
+    meta["placement"].update(ground=0, depth=3, radius=46 if sid == cidade.MANGUE else talude.RAIO)
     meta.update(projection="terrain_matching", floors=[], validation="pendente")
     spec.build = partial(modelo, sid, original, "avenida")
     norte, sul, fundos = cidade.BAIRROS[sid]

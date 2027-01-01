@@ -1,0 +1,60 @@
+{
+  "name": "ascension:talude/fundo_17",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 150,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_fundo_17_12_c",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    },
+    {
+      "weight": 25,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_fundo_17_12",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    },
+    {
+      "weight": 12,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_fundo_17_6_c",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_fundo_17_6",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_fundo_17_3_c",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ascension:talude_fundo_17_3",
+        "projection": "rigid",
+        "processors": "ascension:talude_fora"
+      }
+    }
+  ]
+}

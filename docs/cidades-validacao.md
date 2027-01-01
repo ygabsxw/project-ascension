@@ -31,6 +31,10 @@ O cálculo não refaz o bioma, as cessões ou as alturas dos novos locais. O fil
 
 `python tests/geracao/frequencia_cidades.py` usa os 27/30 do subúrbio e mantém a estimativa geométrica para as outras estruturas. A recomposição automática de espaçamentos altera dez grades vizinhas, inclusive três cidades, sem editar seus prédios. Estimativa conjunta de 97,57% e mínimo de 95,31% entre as outras 116, em `medieval_hamlet`. **O teste de estresse de terceiros falha** com 91,37% em `ae2:meteorite` em prado homogêneo. O cenário supõe todas as cidades compatíveis no mesmo bioma e não mede o mundo. Mantido o limite de 95%, com os raios de covis, cemitério e demais estruturas. O teste com `--so` não basta para aprovar a vizinhança. Comparar também o catálogo completo nas duas revisões antes de integrar as sete.
 
+#### De onde veio o erro de 100,5% previsto contra 53% real
+
+A estimativa supunha que o subúrbio da base perdia 47% dos candidatos cedendo lugar a outras estruturas (`perda` 0,634 em `6d82e8d`, fator 0,530) e que o piloto, com preferência maior, perderia só 12% (`perda` 0,13 em `c7868e3`, fator 0,878). Esse ganho de 1,66 vez não apareceu no jogo. Sem ele, a conta bate: grade (48/58)² = 0,685, vezes a exclusão de vilas 23/30 = 0,767, dá 15,8 bairros esperados; saíram 16. A hipótese que explica o medido é que o termo de cessão do modelo superestima muito a perda. Ele sustentava os 99,34% das seis, que ficam **descartados**. As projeções atuais do subúrbio, shopping, hospital e estação contam só a exclusão de vilas (perto de 90%). O efeito nas vizinhas usa o mesmo termo e deve ser pessimista, o que também não foi medido.
+
 ### Ruas e missão
 
 `pack/kubejs/server_scripts/08_ascension_ruas.js` usa o evento de primeira carga de chunk do NeoForge. Só considera ruas projetadas do subúrbio, nas caixas do jigsaw. Consulta inícios com STRUCTURE_STARTS sem criar chunks e lê a borda pelas partes disponíveis para iluminação. Em desníveis de 2 a 18, instala escadas verticais em ar com apoio contínuo, no lado baixo, sem escrever no vizinho. Não há varredura por tick. Uma face sem apoio, obstruída ou sem o vizinho disponível pode continuar sem escada. Conferir a ativação do evento e o custo no jogo. Um erro dentro do evento é capturado e vai ao log uma vez, sem derrubar o chunk: no reteste, procurar `ascension_ruas` no log e tratar qualquer ocorrência como reprovação das escadas. As seis caixas de rua aumentaram de 6 para 24 em altura. Em cada NBT descompactado só o byte da altura mudou. Isso amplia a margem da missão em subida, sem novas células no molde. A missão na entrada de todos os lotes continua obrigatória.
@@ -77,11 +81,38 @@ python3 -c 'import json,sys; print(sum(len(json.load(open(p+"/catalogo.json"))["
 
 A última linha é o total do hospital na base; o segundo `validar` imprime o total novo.
 
+Para ver os taludes do shopping e da estação na mesma rodada, acrescente `ascension:shopping_arcade,ascension:metro_station_ruin` a `ids`.
+
 ## Ruas das outras seis cidades
 
 O script de escadas passou a atender as sete cidades, cada uma com o próprio piso de rua. As 15 peças de rua das seis subiram a caixa de 6 para 24; em cada NBT descompactado só esse byte mudou. `python tests/geracao/teste_cidades.py` roda o script real com degraus de −3, +2, +5 e +17 nas divisas: onde uma rua cruza o degrau, nenhuma conexão, porta ou baú fica perdido. Nas três vilas o corte em x=16 não atravessa rua nesse sorteio. O `make.py` das vilas grava as peças e depois para na conferência, que pede `dist/p19/evidence.json` (índice dos JARs, ausente nesta cópia); essa conferência não rodou.
 
 **Frequência das seis não medida.** As projeções da tabela abaixo usam o mesmo modelo de área que errou no subúrbio (previu 100,5%, saíram 53%). Tratar como sem prova até medir no servidor.
+
+## Taludes nas encostas
+
+Pedido depois das prévias: o shopping, o pátio da estação e o fundo do hospital abriam um corte retangular de paredes retas. Agora o corte sobe em patamares irregulares de 3 blocos, como na usina. Dentro da caixa do lote, as colunas que o molde não escrevia recebem o mesmo perfil. Atrás e dos lados entram peças soltas (`tools/structures_p12/talude.py`), com 12, 6 ou 3 blocos de fundura, a que couber. Nada é posto abaixo do piso, então a peça não é soterrada. O mangue fica fora.
+
+- O raio de encaixe do subúrbio, shopping, hospital, estação, resgate e esportes passou para 80. Em 120 sorteios por cidade, ruas e lotes saíram idênticos; só o talude largo passou a caber. A grade continua reservando o raio antigo (`RAIO_OBRA`), e os 654 registros de espaçamento não mudaram.
+- Por passar do raio reservado, a peça solta (`ascension:talude_fora`) só mexe em terreno natural, folha, tronco e planta. Tábua, tijolo, vidro e terracota de uma vizinha ficam. Pedra, terra e troncos de outra estrutura que esteja a até 80 blocos ainda podem ser cortados.
+- O prédio central abre os taludes dele antes dos lotes pequenos. Nos lados fundos, se o talude inteiro não couber, entra um só na parte de trás.
+
+Colunas com face de terreno exposta de 5 blocos ou mais e de 9 ou mais, média de 6 sorteios, em duas encostas simuladas (`5eea88f` → agora):
+
+| Cidade | Encosta das prévias, ≥5 | ≥9 | Morro, ≥5 | ≥9 |
+|---|---:|---:|---:|---:|
+| Subúrbio | 117 → 42 | 34 → 2 | 220 → 96 | 87 → 6 |
+| Hospital | 88 → 13 | 40 → 1 | 156 → 54 | 90 → 5 |
+| Shopping | 82 → 26 | 43 → 12 | 134 → 71 | 79 → 21 |
+| Estação | 83 → 34 | 0 → 5 | 153 → 92 | 0 → 21 |
+| Resgate | 41 → 13 | 5 → 2 | 102 → 48 | 22 → 4 |
+| Esportes | 55 → 48 | 1 → 0 | 126 → 88 | 25 → 13 |
+
+**Não some tudo.** Ficam quinas e trechos retos onde o vizinho não deixa o talude entrar, mais visíveis na lateral do shopping. A estação ganhou algumas faces de 9 ou mais, que não tinha, e a face mais alta simulada ainda chega a 24 no morro. A medida é de simulação; falta ver no jogo.
+
+**Custo.** O talude acrescenta de 48 a 60 mil posições escritas por cidade (obra: 99 a 163 mil), quase tudo ar, em 13 a 21 peças. O tempo de geração não foi medido. Como o corte sai da caixa dos lotes, o limite de 5% de terreno alterado fora deve ser excedido em encosta; o limite não foi mudado.
+
+O gerador com `--only` calcula as grades antes de os biomas dos mods voltarem à etiqueta e regrava `spacing.json` e quatro grades com valores errados (comportamento anterior a esta mudança). Depois de gerar, devolva esses arquivos do Git e confirme com `python tools/f19/spacing.py`.
 
 ## Retorno da nuvem sobre o piloto (histórico de d65ebae)
 
@@ -136,7 +167,7 @@ O cálculo abaixo não considera o filtro de encosta e superestimou a geração 
 | Esportes | 91 → 89 | 100,95% |
 | Mangue | 47 → 47 | 101,71% |
 
-Antes do retorno à grade 48/20, as sete somavam 99,34% da taxa original no modelo. As outras 116 ficaram entre 95,98% e 102,90%. A maior perda foi em `p19_genesis_safari_lodge`. A simulação separada de terceiros estima o efeito direto das sete por bioma homogêneo usando os raios de proteção conhecidos, sem as galerias de minas com alturas especiais. A menor razão foi 95,17%. Ela inclui combinações teóricas de bioma e mod, sem a distribuição real, e não garante o limite em qualquer seed. O gerador ajustou a grade de 17 vizinhas para evitar perdas acumuladas. Não houve alteração no prédio do laboratório nem na cidade moderna.
+Antes do retorno à grade 48/20, as sete somavam 99,34% da taxa original no modelo (número descartado, ver acima). As outras 116 ficaram entre 95,98% e 102,90%. A maior perda foi em `p19_genesis_safari_lodge`. A simulação separada de terceiros estima o efeito direto das sete por bioma homogêneo usando os raios de proteção conhecidos, sem as galerias de minas com alturas especiais. A menor razão foi 95,17%. Ela inclui combinações teóricas de bioma e mod, sem a distribuição real, e não garante o limite em qualquer seed. O gerador ajustou a grade de 17 vizinhas para evitar perdas acumuladas. Não houve alteração no prédio do laboratório nem na cidade moderna.
 
 ## Validação em mundo novo
 

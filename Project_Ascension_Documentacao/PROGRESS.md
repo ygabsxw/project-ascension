@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — taludes em seis dos sete bairros e origem do erro de frequência
+
+Os cortes retos em encosta viraram patamares irregulares (`talude.py`) no subúrbio e em cinco cidades; o mangue fica fora. Raio de encaixe 80 sem mudar ruas, lotes ou grades. Em simulação as faces altas caíram muito, mas sobram trechos retos (mais no shopping e na estação). O 100,5% previsto contra 53% medido veio do termo de cessão do modelo; os 99,34% estão descartados. Bateria leve e auditorias passam, menos `frequencia_cidades.py` (terceiros 82,1%, já conhecido). Sem servidor nem jogo. Ver `docs/cidades-validacao.md`.
+
 ## 31/12/2026 — hospital com a regra de sorteio do subúrbio
 
 Hospital de volta à grade 53/23, com quadrado 7 e raio > 8 das vilas. Perda calculada para vilas: 89,6% da base, sem medição. Comando de nuvem para subúrbio e hospital juntos em `docs/cidades-validacao.md`. Shopping e estação receberam a mesma regra em commit separado; o cenário teórico de terceiros cai para 82,1%.

@@ -70,7 +70,10 @@ def clean(c, slug):
 def pool_json(slug, elements, projection="rigid"):
     return dict(name="ascension:" + slug, fallback=base.EMPTY, elements=[
         dict(weight=w, element=dict(element_type="minecraft:single_pool_element", location="ascension:" + s,
-                                    projection=projection, processors=base.EMPTY)) for s, w in elements])
+                                    projection=projection,
+                                    # Lotes das vilas: o marcador do talude precisa virar grama ou ar.
+                                    processors="ascension:talude" if slug.startswith("p19_city_") and projection == "rigid"
+                                    else base.EMPTY)) for s, w in elements])
 
 
 APPLIANCE = re.compile(r"refurbished_furniture:(computer|\w+_(freezer|fridge|stove|microwave|kitchen_sink|electricity_generator))")

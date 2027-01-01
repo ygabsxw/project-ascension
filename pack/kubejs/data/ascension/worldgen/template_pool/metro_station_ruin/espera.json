@@ -8,7 +8,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "ascension:metro_station_ruin_espera",
         "projection": "rigid",
-        "processors": "minecraft:empty"
+        "processors": "ascension:talude"
       }
     }
   ]
