@@ -38,6 +38,19 @@ Base `df8e118` (ruas por chunk de bairro): mediana 0,33, p95 89, máximo 4500. A
 
 Paradas sem instrumentação, **pack entregue** (`forceload` de 14×14 chunks em bairro novo e `stop`): **7,4 s** (5760,4720), **9,8 s** (-2160,2480), **6,6 s** (1792,-3760). Base `df8e118`: 5,9, 3,0 e 2,8 s (área lá não registrada). Nenhuma travou. (-2688,-2848) e (-5024,-2128), bairros no relatório anterior, não são bairros nesta rodada.
 
+## Parte 2 — escrita direta na seção
+
+Com o pack entregue não há o que conferir (nada é escrito). Com as cópias corrigidas, 47 blocos em 9 cidades (24 `cave_air`, 17 escadas de mão, 4 degraus, 2 andesitos):
+
+- Persistência: 47/47 iguais antes e depois de salvar e reiniciar; nada reescrito na volta.
+- Mapas de altura (os 4, em 32 colunas): 0 errados antes e depois.
+- Luz (215 células, regra de propagação; formas parciais e vizinhas fora da conta): 0 erradas antes e depois.
+- **Colisão do Sable, sem cliente** (cubos `sable spawn block` soltos sobre degraus; 2 alvos):
+  - Cubo criado depois da escrita: colide. Igual depois de reiniciar.
+  - Corpo já parado a 3 blocos **antes** da escrita, em (1746,65,-3758): a sonda **atravessou o degrau e o andesito de baixo** (parou em y 64,5; no controle rola sobre o degrau). Depois de recarregar, colide de novo. No outro alvo o corpo vizinho caiu numa caverna antes da escrita e a colisão saiu certa.
+  - Pelo JAR 2.0.7: `PhysicsChunkTicketManager.addTicket` copia a seção (`handleChunkSectionAddition`) quando um corpo chega perto; depois só `handleBlockChange` (via `LevelChunk.setBlockState`) atualiza a cópia, e a escrita direta não passa por ele. Vale também para folhas retiradas (colisão fantasma; não medido).
+- Parada das sessões com escrita e cubos: 4 a 24 s.
+
 ## Medidor (só `tests/`)
 
 - `perfil_bairros.py` não rodava no jogo (`const` no ouvinte: `redeclaration of var`). Corrigido; acrescentei mediana, >50 ms, contadores e `--corrigir` (só altera a cópia).
@@ -45,4 +58,4 @@ Paradas sem instrumentação, **pack entregue** (`forceload` de 14×14 chunks em
 
 ## Ainda não medido
 
-Partes 2 a 5.
+Partes 3 a 5.
