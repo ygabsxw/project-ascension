@@ -82,6 +82,7 @@ public final class Integracao {
                 case "foto" -> foto(s, a[1], Integer.parseInt(a[2]), Integer.parseInt(a[3]), Integer.parseInt(a[4]), Integer.parseInt(a[5]), a[6]);
                 case "carregar" -> carregar(s, a[1], JsonParser.parseString(Files.readString(DIR.resolve(a[2]))).getAsJsonArray());
                 case "dano" -> dano(s, a[1]);
+                case "pele" -> pele(s, JsonParser.parseString(Files.readString(DIR.resolve(a[1]))).getAsJsonArray());
                 case "fim" -> LOG.info("ITEST FIM {}", a[1]);
                 default -> LOG.error("ITEST ERRO comando desconhecido {}", a[0]);
             }
@@ -106,9 +107,17 @@ public final class Integracao {
 
     private final Map<ChunkAccess, List<PalettedContainer<BlockState>>> copias = new IdentityHashMap<>();
     private final StringBuilder difs = new StringBuilder();
+    private int dentro, pilhas;
 
     private void antesDoScript(ChunkEvent.Load e) {
         if (!e.isNewChunk() || e.getLevel().isClientSide()) return;
+        // um chunk novo terminando dentro do carregamento de outro: guarda quem o pediu
+        if (dentro++ > 0 && pilhas < 4) {
+            pilhas++;
+            StringBuilder p = new StringBuilder("profundidade " + dentro + " chunk " + e.getChunk().getPos() + "\n");
+            for (var f : new Throwable().getStackTrace()) p.append("  ").append(f).append('\n');
+            gravar("pilha.txt", p.toString());
+        }
         List<PalettedContainer<BlockState>> v = new ArrayList<>();
         for (var sec : e.getChunk().getSections()) v.add(sec.getStates().copy());
         copias.put(e.getChunk(), v);
@@ -117,6 +126,7 @@ public final class Integracao {
     private void depoisDoScript(ChunkEvent.Load e) {
         var antes = copias.remove(e.getChunk());
         if (antes == null) return;
+        dentro--;
         ChunkAccess c = e.getChunk();
         String dim = ((ServerLevel) e.getLevel()).dimension().location().toString();
         var secoes = c.getSections();
@@ -288,6 +298,43 @@ public final class Integracao {
             gravar(saida, o.toString());
         }
         LOG.info("ITEST FIM dano");
+    }
+
+    /** Blocos do alto de cada coluna pedida ([dimensão, x, z]), para saber por que o script a recusou. */
+    private void pele(MinecraftServer server, JsonArray lista) {
+        JsonArray saida = new JsonArray();
+        for (var el : lista) {
+            var v = el.getAsJsonArray();
+            ServerLevel nivel = server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(v.get(0).getAsString())));
+            int x = v.get(1).getAsInt(), z = v.get(2).getAsInt();
+            nivel.getChunk(x >> 4, z >> 4);
+            int y = nivel.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+            JsonArray cima = new JsonArray();
+            var pos = new BlockPos.MutableBlockPos();
+            for (int k = 0; k < 48; k++) cima.add(id(nivel.getBlockState(pos.set(x, y - k, z)).getBlock()));
+            JsonObject o = new JsonObject();
+            o.addProperty("x", x);
+            o.addProperty("z", z);
+            o.addProperty("dim", v.get(0).getAsString());
+            o.addProperty("y", y);
+            o.add("blocos", cima);
+            // estruturas referenciadas cuja caixa inteira cobre a coluna (o script protege as que não terraça)
+            var registro = nivel.registryAccess().registryOrThrow(Registries.STRUCTURE);
+            JsonArray caixas = new JsonArray();
+            for (var ref : nivel.getChunk(x >> 4, z >> 4).getAllReferences().entrySet())
+                for (long origem : ref.getValue()) {
+                    ChunkPos c = new ChunkPos(origem);
+                    var s = nivel.getChunk(c.x, c.z, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(ref.getKey());
+                    if (s == null || !s.isValid()) continue;
+                    var b = s.getBoundingBox();
+                    if (x >= b.minX() && x <= b.maxX() && z >= b.minZ() && z <= b.maxZ())
+                        caixas.add(registro.getKey(ref.getKey()) + " y " + b.minY() + ".." + b.maxY());
+                }
+            o.add("caixas", caixas);
+            saida.add(o);
+        }
+        gravar("pele.jsonl", saida.toString());
+        LOG.info("ITEST FIM pele");
     }
 
     // ------------------------------------------------------------ ordem de carregamento

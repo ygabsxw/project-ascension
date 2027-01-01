@@ -73,48 +73,60 @@ def instrumentar(texto):
         assert texto.count(a) == 1, a
         texto = texto.replace(a, b)
 
-    # KubeJS barra java.lang.System; Instant dá microssegundos.
-    troca("let patErro = false", "let patErro = false\nlet patM = null\nconst patInstante = Java.loadClass('java.time.Instant')\n"
+    # KubeJS barra java.lang.System; Instant dá microssegundos. O carregamento é reentrante
+    # (gravar um bloco pode carregar o vizinho), então cada chamada tem o seu registro numa pilha.
+    troca("let patErro = false", "let patErro = false\nlet patPilha = []\nconst patInstante = Java.loadClass('java.time.Instant')\n"
           "const patUs = () => { const t = patInstante.now(); return t.getEpochSecond() * 1000000 + t.getNano() / 1000 }")
-    troca("  let nivel = event.getLevel()\n", "  patM = {r:'nada',dim:'-',x:0,z:0,refs:0,montar:0,peso:0,prot_t:0,col:0,trilha:0,"
-          "consid:0,mudou:0,nulas:0,prot:0,det:'-',t:patUs()}\n  let nivel = event.getLevel()\n")
+    troca("  let nivel = event.getLevel()\n", "  let patL = {r:'nada',dim:'-',x:0,z:0,refs:0,montar:0,peso:0,prot_t:0,col:0,trilha:0,"
+          "consid:0,mudou:0,nulas:0,prot:0,escr:0,nesc:0,det:'-',prof:patPilha.length,t:patUs()}\n"
+          "  patPilha[patPilha.length-1].m = patL\n  let nivel = event.getLevel()\n")
     troca("  let rocha = patRochas[String(dim)]\n  if (!rocha || rocha.isAir()) return\n",
-          "  let rocha = patRochas[String(dim)]\n  patM.dim = String(dim)\n  patM.x = event.getChunk().getPos().x\n"
-          "  patM.z = event.getChunk().getPos().z\n  if (!rocha || rocha.isAir()) { patM.r = 'sem_rocha'; return }\n")
-    troca("  if (!alvos.length) return\n", "  patM.refs = patUs() - patM.t\n"
-          "  if (!alvos.length) { patM.r = 'sem_ref'; return }\n  let patA = patUs()\n")
-    troca("    if (!origem) return\n", "    if (!origem) {\n      patM.r = 'sem_origem'\n"
-          "      patM.det = (alvo?'alvo':'outro')+'|'+String(reg.getKey(ref[0]))+'|'+patChunk.getX(ref[1])+','+patChunk.getZ(ref[1])\n"
-          "      return\n    }\n")
-    troca("    if (!inicio || !inicio.isValid()) return\n", "    if (!inicio || !inicio.isValid()) {\n      patM.r = 'invalido'\n"
-          "      patM.det = (alvo?'alvo':'outro')+'|'+String(reg.getKey(ref[0]))+'|'+patChunk.getX(ref[1])+','+patChunk.getZ(ref[1])\n"
-          "      return\n    }\n")
-    troca("  let cols = []\n", "  patM.montar = patUs() - patA\n  let cols = []\n")
+          "  let rocha = patRochas[String(dim)]\n  patL.dim = String(dim)\n  patL.x = event.getChunk().getPos().x\n"
+          "  patL.z = event.getChunk().getPos().z\n  if (!rocha || rocha.isAir()) { patL.r = 'sem_rocha'; return }\n")
+    troca("  if (!alvos.length) return\n", "  patL.refs = patUs() - patL.t\n"
+          "  if (!alvos.length) { patL.r = 'sem_ref'; return }\n  let patA = patUs()\n")
+    for a, r in (("    if (!origem) return\n", "sem_origem"), ("    if (!inicio || !inicio.isValid()) return\n", "invalido")):
+        troca(a, a.replace(" return\n", " {\n      patL.r = '%s'\n"
+              "      patL.det = (alvo?'alvo':'outro')+'|'+String(reg.getKey(ref[0]))+'|'+patChunk.getX(ref[1])+','+patChunk.getZ(ref[1])\n"
+              "      return\n    }\n" % r))
+    troca("  let cols = []\n", "  patL.montar = patUs() - patA\n  let cols = []\n")
     troca("      let menor = 1, indice = -1\n", "      let patB = patUs()\n      let menor = 1, indice = -1\n")
     troca("      if (indice < 0 || menor < 0) continue\n",
-          "      patM.peso += patUs() - patB\n      if (indice < 0 || menor < 0) continue\n      patM.consid++\n      let patC = patUs()\n")
+          "      patL.peso += patUs() - patB\n      if (indice < 0 || menor < 0) continue\n      patL.consid++\n      let patC = patUs()\n")
     troca("      if (seguro) cols[indice][16*(x-x0)+z-z0] = patColuna(chunk,x,z,piso,menor,rocha)\n",
-          "      let patD = patUs()\n      patM.prot_t += patD - patC\n      if (seguro) {\n"
-          "        let patR = patColuna(chunk,x,z,piso,menor,rocha)\n        patM.col += patUs() - patD\n"
-          "        cols[indice][16*(x-x0)+z-z0] = patR\n        if (!patR) patM.nulas++\n        else if (patR.mudou) patM.mudou++\n"
-          "      } else patM.prot++\n")
+          "      let patD = patUs()\n      patL.prot_t += patD - patC\n      if (seguro) {\n"
+          "        let patR = patColuna(chunk,x,z,piso,menor,rocha)\n        patL.col += patUs() - patD\n"
+          "        cols[indice][16*(x-x0)+z-z0] = patR\n        if (!patR) patL.nulas++\n        else if (patR.mudou) patL.mudou++\n"
+          "      } else patL.prot++\n")
+    troca("  for (let h = topo; h > alvo; h--) chunk.setBlockState", "  let patW = patUs()\n  for (let h = topo; h > alvo; h--) chunk.setBlockState")
+    troca("  chunk.setBlockState(new patPos(x,alvo,z),pele,false)\n",
+          "  chunk.setBlockState(new patPos(x,alvo,z),pele,false)\n  let patQ = patPilha[patPilha.length-1].m\n"
+          "  patQ.escr += patUs() - patW\n  patQ.nesc += Math.max(0,topo-alvo) + Math.max(0,alvo-y-1) + 1\n")
     troca("  for (let j = 0; j < lotes.length; j++) {\n    patTrilhas", "  let patE = patUs()\n"
           "  for (let j = 0; j < lotes.length; j++) {\n    patTrilhas")
-    troca("lotes[j].cx,lotes[j].cz)\n  }\n}", "lotes[j].cx,lotes[j].cz)\n  }\n  patM.trilha = patUs() - patE\n  patM.r = 'ok'\n}")
+    troca("lotes[j].cx,lotes[j].cz)\n  }\n}", "lotes[j].cx,lotes[j].cz)\n  }\n  patL.trilha = patUs() - patE\n  patL.r = 'ok'\n}")
     troca("""  try {
     patCarregar(event)
   } catch (erro) {
-""", """  patM = null
-  let patT = patUs()
+""", """  let patT = patUs()
+  let patF = {m:null, filhos:0}
+  patPilha.push(patF)
   try {
     patCarregar(event)
-    if (patM) {
-      let m = patM
-      console.info(['PAT',m.dim,m.x,m.z,m.r,Math.round(patUs()-patT),Math.round(m.refs),Math.round(m.montar),Math.round(m.peso),
-        Math.round(m.prot_t),Math.round(m.col),Math.round(m.trilha),m.consid,m.mudou,m.nulas,m.prot,m.det].join(' '))
-    }
   } catch (erro) {
-    if (patM) console.info('PAT_ERRO ' + patM.dim + ' ' + patM.x + ' ' + patM.z + ' ' + erro)
+    if (patF.m) console.info('PAT_ERRO ' + patF.m.dim + ' ' + patF.m.x + ' ' + patF.m.z + ' ' + erro)
+""")
+    troca("""    patErro = true
+  }
+""", """    patErro = true
+  }
+  let patTot = patUs() - patT
+  patPilha.pop()
+  if (patPilha.length) patPilha[patPilha.length-1].filhos += patTot
+  let m = patF.m
+  if (m) console.info(['PAT',m.dim,m.x,m.z,m.r,Math.round(patTot),Math.round(m.refs),Math.round(m.montar),Math.round(m.peso),
+    Math.round(m.prot_t),Math.round(m.col),Math.round(m.trilha),m.consid,m.mudou,m.nulas,m.prot,Math.round(patF.filhos),m.prof,
+    Math.round(m.escr),m.nesc,m.det].join(' '))
 """)
     return texto
 
@@ -165,6 +177,8 @@ def medir(pasta, saida, ordem, nomes):
             else:
                 (itest / "difs.txt").unlink(missing_ok=True)
             shutil.copy(itest / "casos.jsonl", saida / f"{ordem}.jsonl")
+            if (itest / "pilha.txt").exists():
+                shutil.copy(itest / "pilha.txt", saida / f"{ordem}-pilha.txt")
             if (itest / "diag.jsonl").exists():
                 shutil.copy(itest / "diag.jsonl", saida / f"{ordem}-diag.jsonl")
             print("caso", ordem, nome, round(time.time() - t), "s", flush=True)
