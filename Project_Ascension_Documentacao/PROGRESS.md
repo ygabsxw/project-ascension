@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Patamares em 16 locais
+
+Em `terreno/patamares`, sobre `c1e8ef2`, o máximo externo diminuiu nos 286 pares contra `7b7886a` e ficou em até 8 blocos no modelo. Acesso a 7.898/7.898 alvos, 19 casos anteriores, três auditores e 658 registros conferidos. A única pilha movida, no centro de dados A, preserva as tags. A área de sorteio não mudou. O entorno alterado cresceu em 260 pares e há mais degraus de três ou mais blocos em 38. [Tabela, gerador, script e limites](../docs/patamares.md). Falta testar no mundo a execução do evento, o visual, os acessos, a frequência e o custo por chunk.
+
 ## 31/12/2026 — Paredes e validação dos acessos
 
 Os três auditores e as 19 simulações de acesso passaram. O máximo externo aumentou em 332 de 814 comparações de 7b7886a com d86262d. A tabela A de c0c4fc6 tem 17 construções com parede de 20 ou mais. A mina agora usa escadas sem adaptação. As outras 16 são candidatas a patamares. [Resultados, limitações e comandos](../docs/acesso-retorno.md). Ainda sem teste real desta revisão.

@@ -39,7 +39,7 @@ def amostras(geo):
     return x, z, pares, [plano(0, 0) + np.rint(r).astype(int) for r in relevos]
 
 
-def medir(caso, grade):
+def medir(caso, grade, livres=None):
     geo, chao, modo = caso
     x, z, pares, relevos = grade
     # Só estas 24 camadas mudam. Fora delas, a altura continua sendo a natural.
@@ -65,12 +65,19 @@ def medir(caso, grade):
                 return np.abs(h - np.roll(h, -1, axis=eixo))[sel]
             degraus.append(diferenca(topo) - diferenca(natural))
         novos = np.concatenate(degraus)
-        yield int(novos.max(initial=0)), int(np.count_nonzero(novos >= 3))
+        resultado = int(novos.max(initial=0)), int(np.count_nonzero(novos >= 3))
+        if livres is not None:
+            resultado += (int(np.count_nonzero((topo != natural) & livres)),)
+        yield resultado
 
 
 def comparar(slug, antes, depois):
     pool = "ascension:" + slug
     assert elementos(pool, antes) == elementos(pool, depois)
+    # O beard não representa as alterações tardias do listener.
+    from f19.patamares import ALVOS
+    if slug in ALVOS and any(caixas(slug, 0, rev)[2] == "none" for rev in (antes, depois)):
+        raise SystemExit(f"{slug}: use tests/phase19/patamares.py para incluir o ajuste pós-geração")
     resultados = []
     for v in range(len(elementos(pool, antes))):
         a, b = (caixas(slug, v, rev) for rev in (antes, depois))

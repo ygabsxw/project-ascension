@@ -3,7 +3,7 @@
   "biomes": "#ascension:has_structure/abandoned_data_center",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
+  "terrain_adaptation": "none",
   "start_pool": "ascension:abandoned_data_center",
   "size": 1,
   "start_height": {
