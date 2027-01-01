@@ -2,7 +2,6 @@ package br.ascension.core;
 
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.*;
@@ -21,13 +20,58 @@ final class Processor extends BlockEntity implements MenuProvider {
     static final int OUT = 10, RESIDUE = 11, CAPACITY = 2_000_000;
     final String machine;
     final Assembly assembly;
-    private final List<Batch> recipes;
-    private final Set<String> allowed = new HashSet<>();
-    final ItemStackHandler inventory = new ItemStackHandler(RESIDUE+1) {
+    private final RecipeIndex recipeIndex;
+
+    private record Recipe(Batch batch, List<Item> inputs, Item sample,
+                          ItemStack singleOutput, ItemStack doubleOutput, ItemStack residue) {
+        Recipe(Batch batch) {
+            this(batch, batch.inputs().stream().map(Batch::item).toList(),
+                batch.sample()==null ? null : Batch.item(batch.sample()),
+                batch.output(), batch.output().copyWithCount(batch.count()*2), batch.byproduct());
+        }
+
+        ItemStack output(int copies) {
+            return copies==2 ? doubleOutput : singleOutput;
+        }
+    }
+
+    private record RecipeIndex(List<Recipe> recipes, Set<Item> allowed) {
+        // Controllers are created after registration. These fixed recipes contain no world state.
+        static final Map<String,RecipeIndex> BY_MACHINE = build();
+
+        private static Map<String,RecipeIndex> build() {
+            Map<String,RecipeIndex> all = new HashMap<>();
+            for (String machine : Controller.MACHINES) {
+                var recipes = Batch.ALL.stream().filter(b -> b.machine().equals(machine) && b.available())
+                    .map(Recipe::new).toList();
+                Set<Item> allowed = new HashSet<>();
+                for (Recipe recipe : recipes) {
+                    allowed.addAll(recipe.inputs());
+                    if (recipe.sample()!=null) allowed.add(recipe.sample());
+                }
+                all.put(machine, new RecipeIndex(recipes, Set.copyOf(allowed)));
+            }
+            return Map.copyOf(all);
+        }
+    }
+
+    final class InventoryHandler extends ItemStackHandler {
+        InventoryHandler() { super(RESIDUE+1); }
+
         @Override protected void onContentsChanged(int slot) {
             touch(slot);
         }
-    };
+
+        // Match insertItem's item/component comparison and limits without allocating a remainder.
+        boolean canFit(int slot, ItemStack result) {
+            if (result.isEmpty()) return true;
+            var existing = getStackInSlot(slot);
+            return (existing.isEmpty() || ItemStack.isSameItemSameComponents(result, existing))
+                && getStackLimit(slot, result) - existing.getCount() >= result.getCount();
+        }
+    }
+    final InventoryHandler inventory = new InventoryHandler();
+
     // There is no comparator output. The default notification also reads a second
     // neighbour through conducting blocks and can request an unloaded chunk.
     @Override public void setChanged() {
@@ -35,11 +79,11 @@ final class Processor extends BlockEntity implements MenuProvider {
     }
 
     void touch(int slot) {
-        dirty = true;
+        if (slot < OUT) dirty = true;
         setChanged();
     }
     private boolean dirty = true;
-    private Batch running;
+    private Recipe running;
     private Status pending = Status.WAITING;
     private int elapsed;
     // Transient client time. The completion flash outlives LIT on the last batch.
@@ -85,11 +129,7 @@ final class Processor extends BlockEntity implements MenuProvider {
         super(Controller.TYPE.get(), pos, state);
         machine = ((Controller)state.getBlock()).machine;
         assembly = Assembly.forMachine(machine);
-        recipes = Batch.ALL.stream().filter(b -> b.machine().equals(machine) && b.available()).toList();
-        for (Batch recipe : recipes) {
-            allowed.addAll(recipe.inputs());
-            if (recipe.sample()!=null) allowed.add(recipe.sample());
-        }
+        recipeIndex = RecipeIndex.BY_MACHINE.get(machine);
     }
 
     Direction front() { return getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING); }
@@ -102,47 +142,46 @@ final class Processor extends BlockEntity implements MenuProvider {
     }
 
     boolean accepts(int slot, ItemStack stack) {
-        if (isRemoved() || slot < 0 || slot >= OUT || stack.isEmpty() || !allowed.contains(id(stack))) return false;
+        if (isRemoved() || slot < 0 || slot >= OUT || stack.isEmpty() || !recipeIndex.allowed().contains(stack.getItem())) return false;
         // Keep one slot per ingredient, including when a pipe retries every slot.
         for (int i=0; i<OUT; i++)
             if (i != slot && inventory.getStackInSlot(i).is(stack.getItem())) return false;
         return true;
     }
 
-    private static String id(ItemStack stack) {
-        return BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-    }
-
     private void select() {
         dirty = false;
-        Map<String,Integer> present = new HashMap<>();
+        Set<Item> present = new HashSet<>();
         for (int i=0; i<OUT; i++) {
             ItemStack stack = inventory.getStackInSlot(i);
-            if (!stack.isEmpty()) present.putIfAbsent(id(stack),i);
+            if (!stack.isEmpty()) present.add(stack.getItem());
         }
         running = null;
         pending = present.isEmpty() ? Status.WAITING : Status.INVALID;
-        for (Batch b : recipes) {
-            if (b.sample()!=null && present.keySet().containsAll(b.inputs()) && !present.containsKey(b.sample()))
+        for (Recipe recipe : recipeIndex.recipes()) {
+            Item sample = recipe.sample();
+            boolean complete = present.containsAll(recipe.inputs());
+            boolean hasSample = sample == null || present.contains(sample);
+            if (complete && !hasSample)
                 pending = Status.SAMPLE;
-            else if (pending == Status.INVALID && present.keySet().stream()
-                    .allMatch(id -> b.inputs().contains(id) || id.equals(b.sample())))
+            else if (pending == Status.INVALID && present.stream().allMatch(item -> recipe.inputs().contains(item) || item == sample))
                 pending = Status.WAITING;
-            if (present.keySet().containsAll(b.inputs()) && (b.sample()==null || present.containsKey(b.sample()))) {
+            if (complete && hasSample) {
                 // Inputs for the next batch may arrive before this one finishes.
                 // Keep the paid cycle, even across reload, while it is still valid.
-                if (running == null || b.id().equals(batchId)) running = b;
-                if (elapsed == 0 || b.id().equals(batchId)) break;
+                boolean current = recipe.batch().id().equals(batchId);
+                if (running == null || current) running = recipe;
+                if (elapsed == 0 || current) break;
             }
         }
-        String selected = running==null ? "" : running.id();
+        String selected = running==null ? "" : running.batch().id();
         if (!batchId.equals(selected)) {
             batchId = selected;
             elapsed = 0;
             copies = 1;
             setChanged();
         }
-        if (running != null && elapsed >= running.ticks()) elapsed = 0;
+        if (running != null && elapsed >= running.batch().ticks()) elapsed = 0;
         if (running != null && assembly == Assembly.LINE && copies == 2 && !hasPair()) {
             copies = 1;
             elapsed = 0;
@@ -151,11 +190,11 @@ final class Processor extends BlockEntity implements MenuProvider {
     }
 
     private boolean hasPair() {
-        for (String input : running.inputs()) {
+        for (Item input : running.inputs()) {
             boolean found = false;
             for (int slot = 0; slot < OUT; slot++) {
                 ItemStack stack = inventory.getStackInSlot(slot);
-                if (stack.getCount() >= 2 && id(stack).equals(input)) {
+                if (stack.getCount() >= 2 && stack.is(input)) {
                     found = true;
                     break;
                 }
@@ -165,13 +204,8 @@ final class Processor extends BlockEntity implements MenuProvider {
         return true;
     }
 
-    private ItemStack result(int n) {
-        return running.output().copyWithCount(running.count()*n);
-    }
-
-    private boolean fits(int n) {
-        return inventory.insertItem(OUT, result(n), true).isEmpty()
-            && (running.residue()==null || inventory.insertItem(RESIDUE,running.byproduct(),true).isEmpty());
+    private boolean fits(int copies) {
+        return inventory.canFit(OUT, running.output(copies)) && inventory.canFit(RESIDUE, running.residue());
     }
 
     enum Status { MISSING, UNLOADED, MISALIGNED, PAUSED, WAITING, SAMPLE, INVALID, FULL, RESERVE, ENERGY, MODULE, RUNNING }
@@ -210,7 +244,7 @@ final class Processor extends BlockEntity implements MenuProvider {
         var structure = inspect(refresh);
         if (running != null && assembly == Assembly.LINE && elapsed == 0)
             copies = structure.upgraded() && fits(2) && hasPair() ? 2 : 1;
-        power = running == null ? 0 : running.power() * copies;
+        power = running == null ? 0 : running.batch().power() * copies;
         if (assembly == Assembly.REFINERY && structure.upgraded()) power = power * 3 / 4;
         if (structure.formation() == Assembly.Formation.MISSING) return Status.MISSING;
         if (structure.formation() == Assembly.Formation.MISALIGNED) return Status.MISALIGNED;
@@ -224,7 +258,7 @@ final class Processor extends BlockEntity implements MenuProvider {
         if (running == null) return pending;
         if (assembly == Assembly.LINE && copies == 2 && !structure.upgraded()) return Status.MODULE;
         if (!fits(copies)) return Status.FULL;
-        if (assembly == Assembly.RING && elapsed == 0 && energy.getEnergyStored() < running.ticks() * power)
+        if (assembly == Assembly.RING && elapsed == 0 && energy.getEnergyStored() < running.batch().ticks() * power)
             return Status.RESERVE;
         return energy.getEnergyStored() < power ? Status.ENERGY : Status.RUNNING;
     }
@@ -233,21 +267,22 @@ final class Processor extends BlockEntity implements MenuProvider {
         if (dirty) select();
         // A fresh validation on the commit tick keeps the output tied to a complete, loaded structure.
         boolean processing = running != null && energy.getEnergyStored() > 0
-            && evaluate(elapsed + 1 >= running.ticks()) == Status.RUNNING;
+            && evaluate(elapsed + 1 >= running.batch().ticks()) == Status.RUNNING;
         BlockState state = getBlockState();
         if (processing != state.getValue(BlockStateProperties.LIT))
             level.setBlock(worldPosition, state.setValue(BlockStateProperties.LIT, processing), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         if (!processing) return;
         energy.consume(power);
-        if (++elapsed >= running.ticks()) {
+        if (++elapsed >= running.batch().ticks()) {
             // All inputs, output capacity and FE are checked together on the server thread.
-            Set<String> remaining = new HashSet<>(running.inputs());
+            Set<Item> remaining = new HashSet<>(running.inputs());
             for (int i=0; i<OUT; i++) {
                 ItemStack stack = inventory.getStackInSlot(i);
-                if (!stack.isEmpty() && remaining.remove(id(stack))) inventory.extractItem(i,copies,false);
+                if (!stack.isEmpty() && remaining.remove(stack.getItem())) inventory.extractItem(i,copies,false);
             }
-            inventory.insertItem(OUT,result(copies),false);
-            if (running.residue()!=null) inventory.insertItem(RESIDUE,running.byproduct(),false);
+            // The handler may take ownership of the stack, so only insert copies.
+            inventory.insertItem(OUT,running.output(copies).copy(),false);
+            if (!running.residue().isEmpty()) inventory.insertItem(RESIDUE,running.residue().copy(),false);
             if (assembly==Assembly.REFINERY)
                 level.blockEvent(worldPosition,state.getBlock(),Controller.REFINED,0);
             elapsed = 0;
@@ -268,7 +303,7 @@ final class Processor extends BlockEntity implements MenuProvider {
 
     void sync(IndustrialMenu menu) {
         Status status = evaluate(false);
-        menu.sync(status, running, elapsed, power, copies, inspection);
+        menu.sync(status, running == null ? null : running.batch(), elapsed, power, copies, inspection);
     }
 
     void eject() {

@@ -16,3 +16,6 @@ modId="minecraft"
 type="required"
 versionRange="[1.21.1]"
 side="BOTH"
+
+[[mixins]]
+config="ascensioncore.compat.json"

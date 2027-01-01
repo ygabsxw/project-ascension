@@ -17,6 +17,7 @@ import java.util.*;
 import moze_intel.projecte.api.proxy.IEMCProxy;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
@@ -71,6 +72,7 @@ public class Probe {
                 .then(Commands.literal("automation").executes(c -> automation(c.getSource().getServer().overworld())))
                 .then(Commands.literal("drill").executes(c -> drillClaims(c.getSource().getServer())))
                 .then(Commands.literal("resume").executes(c -> industry(c.getSource().getServer().overworld(),true)))
+                .then(Commands.literal("heartbeat").executes(c -> heartbeat(c.getSource().getServer())))
                 .then(Commands.literal("teams").executes(c -> teams(c.getSource().getServer(),false)))
                 .then(Commands.literal("rejoin").executes(c -> teams(c.getSource().getServer(),true)))));
     }
@@ -324,6 +326,42 @@ public class Probe {
         System.out.println("F21 AE2 -> refinery -> Create cumulative errors="+failures);
     }
 
+    private void outputCapacity(ServerLevel level, Batch ore) {
+        build(level,ore.machine(),Direction.NORTH);
+        var player = new GearCheck.TestPlayer(level);
+        player.setPos(Vec3.atCenterOf(PANEL.north()));
+        var menu = ((net.minecraft.world.MenuProvider)level.getBlockEntity(PANEL))
+            .createMenu(1,player.getInventory(),player);
+        var in = level.getCapability(Capabilities.ItemHandler.BLOCK,PANEL,Direction.EAST);
+        var out = level.getCapability(Capabilities.ItemHandler.BLOCK,PANEL,Direction.WEST);
+        var energy = level.getCapability(Capabilities.EnergyStorage.BLOCK,PANEL,Direction.UP);
+        in.insertItem(0,new ItemStack(Batch.item(ore.inputs().getFirst())),false);
+        in.insertItem(1,new ItemStack(Batch.item(ore.sample())),false);
+        int cost = ore.ticks()*ore.power();
+        charge(level,cost);
+
+        var original = ore.output();
+        var renamed = original.copy();
+        renamed.set(DataComponents.CUSTOM_NAME,Component.literal("QA"));
+        menu.getSlot(10).set(renamed);
+        run(level,1);
+        check(energy.getEnergyStored()==cost,"output component mismatch blocks");
+        menu.getSlot(10).set(original.copyWithCount(original.getMaxStackSize()-ore.count()+1));
+        run(level,1);
+        check(energy.getEnergyStored()==cost,"partial output capacity blocks");
+
+        int existing = original.getMaxStackSize()-ore.count();
+        menu.getSlot(10).set(original.copyWithCount(existing));
+        menu.getSlot(11).set(new ItemStack(Items.DIRT));
+        run(level,1);
+        check(energy.getEnergyStored()==cost,"incompatible residue blocks");
+        out.extractItem(11,64,false);
+        run(level,ore.ticks());
+        check(energy.getEnergyStored()==0 && in.getStackInSlot(0).isEmpty()
+            && ItemStack.matches(out.extractItem(10,64,false),original.copyWithCount(existing+ore.count()))
+            && ItemStack.matches(out.extractItem(11,64,false),ore.byproduct()),"resume at exact output capacity");
+    }
+
     int industry(ServerLevel level, boolean reopen) {
         failures=0;
         var ore=Batch.ALL.stream().filter(b->b.id().equals("ascendium_ingot")).findFirst().orElseThrow();
@@ -334,6 +372,7 @@ public class Probe {
             for (Batch b:Batch.ALL) testBatch(level,b);
             System.out.println("F20 industry batches "+Batch.ALL.size()+" errors "+failures);
             transfer(level);
+            outputCapacity(level,ore);
             var pair=Batch.ALL.stream().filter(b->b.id().equals("precision_rotor")).findFirst().orElseThrow();
             build(level,pair.machine(),Direction.WEST);
             var in=level.getCapability(Capabilities.ItemHandler.BLOCK,PANEL,Direction.NORTH);
@@ -503,10 +542,13 @@ public class Probe {
         void cmd(String text) {
             player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(),text);
         }
-        void drain() {
+        int drain() {
+            int replies = 0;
             for (Object msg; (msg=channel.readOutbound())!=null;) {
-                if (msg instanceof ClientboundKeepAlivePacket k)
+                if (msg instanceof ClientboundKeepAlivePacket k) {
+                    replies++;
                     player.connection.handleKeepAlive(new ServerboundKeepAlivePacket(k.getId()));
+                }
                 if (msg instanceof ClientboundSystemChatPacket chat) {
                     String text=chat.content().getString();
                     if (text.contains("mostra") || text.contains("ertifica") || text.contains("metista")
@@ -514,6 +556,7 @@ public class Probe {
                         System.out.println("F20 feedback "+text);
                 }
             }
+            return replies;
         }
         void close() {
             player.connection.onDisconnect(new net.minecraft.network.DisconnectionDetails(Component.literal("End QA")));
@@ -554,6 +597,32 @@ public class Probe {
             for (Sim sim:connected) sim.close();
             connected.clear();
         }
+    }
+
+    // The embedded channel has no network tick loop. Exercise real listener
+    // ticks with no client traffic, then drain and answer the challenge.
+    int heartbeat(MinecraftServer server) {
+        if (!steps.isEmpty()) return 0;
+        var peer = login(server,"F22-Heartbeat");
+        long start = net.minecraft.Util.getMillis();
+        wait = 1;
+        steps.add(new Runnable() {
+            public void run() {
+                try {
+                    peer.player.connection.tick();
+                    int replies = peer.drain();
+                    long ms = net.minecraft.Util.getMillis() - start;
+                    if (replies == 0 && ms < 20000) {
+                        steps.add(this);
+                        return;
+                    }
+                    System.out.println("F22 heartbeat replies="+replies+" elapsed_ms="+ms);
+                } finally {
+                    if (steps.isEmpty()) peer.close();
+                }
+            }
+        });
+        return 1;
     }
 
     // Independent of the campaign commands, team stages and loot modifiers.
