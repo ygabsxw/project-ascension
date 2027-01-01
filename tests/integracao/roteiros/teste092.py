@@ -1,13 +1,14 @@
-"""Roteiros do teste da 0.9.2 no servidor descartável (parte1, parada).
+"""Roteiros do teste da 0.9.2 no servidor descartável (parte1, parada, acesso).
 
 python3 tests/integracao/roteiros/teste092.py parte1 SERVIDOR SAIDA PERFIL
-python3 tests/integracao/roteiros/teste092.py parada SERVIDOR SAIDA
+python3 tests/integracao/roteiros/teste092.py parada SERVIDOR SAIDA [x,z ...]
+python3 tests/integracao/roteiros/teste092.py acesso SERVIDOR SAIDA [construção ...]
 """
 import json, re, shutil, sys, time
 from pathlib import Path
 AQUI = Path(__file__).resolve()
 sys.path.insert(0, str(AQUI.parents[1]))
-from servidor import Servidor, configurar
+from servidor import Servidor, configurar, compilar
 
 SCRIPTS = ("08_ascension_ruas.js", "09_ascension_comodos.js")
 CIDADES = [(5760, 4720), (-2160, 2480), (-2688, -2848), (1792, -3760), (4224, -1952), (2672, 3952),
@@ -36,6 +37,47 @@ def subir(servidor, saida, nome, mundo):
     return srv
 
 
+def casos_acesso(so):
+    """As 42 de teste-acesso-2 (nas posições de lá) mais o campus de (-792,-792); `so` limita os nomes."""
+    texto = (AQUI.parent / "acesso.py").read_text(encoding="utf-8").split('A = """')[1].split('"""')[0]
+    fixos = {"mars_biosphere": (-840, -776), "mercury_solar_observatory": (280, 152), "outer_planets_sanctuary": (-280, -392),
+             "glacio_cryo_outpost": (8, 344), "mars_colony_outpost": (136, 184), "p19_space_mercury_crawler": (440, 104),
+             "p19_space_titan_extractor": (424, 408), "field_lab": (-792, -792)}
+    casos = []
+    for v in [x.split() for x in texto.splitlines()] + [["field_lab"]]:
+        o = {"estrutura": "ascension:" + v[0]}
+        pos = fixos.get(v[0]) or (v[1:] and (int(v[1]), int(v[2])))
+        if pos:
+            o.update(x=pos[0], z=pos[1])
+        if not so or v[0] in so:
+            casos.append(o)
+    return casos
+
+
+def acesso(servidor, saida, so):
+    """Buscas da ilha e da biosfera a partir da origem e depois /itest casos."""
+    shutil.copyfile(compilar(servidor), servidor / "mods/integracao.jar")
+    shutil.rmtree(servidor / "itest", ignore_errors=True)
+    (servidor / "itest").mkdir()
+    (servidor / "itest/casos.json").write_text(json.dumps(casos_acesso(so)))
+    srv = subir(servidor, saida, "acesso", "t092_acesso")
+    try:
+        if not so:
+            for dim, nome in (("minecraft:overworld", "genesis_island_complex"), ("ad_astra:mars", "mars_biosphere")):
+                t = time.time()
+                srv.cmd(f"execute in {dim} positioned 0 100 0 run locate structure ascension:{nome}")
+                achou = srv.esperar(r"The nearest|Could not find", 1200)
+                print(f"locate {nome}: {time.time() - t:.1f} s; {achou.split(']: ', 1)[-1]}", flush=True)
+        srv.cmd("itest casos casos.json")
+        srv.esperar("ITEST FIM casos|ITEST ERRO", 5 * 3600)
+        print("erros:", erros(srv)[0])
+        print("parada:", srv.parar(saida)["segundos"])
+    finally:
+        srv.matar()
+        shutil.copyfile(servidor / "itest/casos.jsonl", saida / "casos.jsonl")
+        (servidor / "mods/integracao.jar").unlink(missing_ok=True)
+
+
 def main():
     acao, servidor, saida = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     saida.mkdir(parents=True, exist_ok=True)
@@ -45,7 +87,9 @@ def main():
     mundo = "t092_" + acao
     shutil.rmtree(servidor / mundo, ignore_errors=True)
     configurar(servidor, mundo)
-    if acao == "parte1":
+    if acao == "acesso":
+        acesso(servidor, saida, sys.argv[4:])
+    elif acao == "parte1":
         orig = {n: (pasta / n).read_bytes() for n in SCRIPTS}
         try:
             for n in SCRIPTS:

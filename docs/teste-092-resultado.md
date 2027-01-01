@@ -86,6 +86,19 @@ Acesso (meta 100%: **não atingida** em subúrbio, hospital e shopping):
 - **Ruas cortadas** (lote sem ligação só pela rua): S 7/194, H 3/90, M 2/81, C 1/99, Q 0/36; sem caminho por chão nenhum: 3 lotes, só em S. Sem escadas, porque o `08` está inativo.
 - **Sobreposição:** 12 casos cruzam estruturas de outros mods (`ae2:meteorite`, templos de `dungeons_arise` e `evilcraft`, santuários `nova_structures` etc.). **Nenhum cruza fenda oceânica, vila das fadas ou centro de dados**, nem outra construção do pack.
 
+## Parte 4 — ilha Genesis e biosfera
+
+Inícios reais (`spacing.py`, quadrado: 1000×1000 chunks na Terra, 400×400 em Marte), `1cf429a` contra a atual (`retencao_encostas.py`):
+
+| Construção | `1cf429a` | 0.9.2 | Retenção (meta 60%) |
+|---|---:|---:|---|
+| genesis_island_complex | 5 | 2 | **40%: reprovado** (amostra muito pequena; não repeti nas seeds 20261230 e 777) |
+| mars_biosphere | 19 | 12 | 63%: passa |
+
+Nenhum início mudou de lugar. A ilha antiga (2920,−840) **é recusada**.
+
+`locate` a partir de (0,0): ilha em (−2416,4272), **4907 blocos, 25,1 s** (antes do filtro: 3033); biosfera em (−1088,272), 1121 blocos, 0,2 s (antes: 794).
+
 ## Medidor (só `tests/`)
 
 - `perfil_bairros.py` não rodava no jogo (`const` no ouvinte: `redeclaration of var`). Corrigido; acrescentei mediana, >50 ms, contadores e `--corrigir` (só altera a cópia).
@@ -93,4 +106,4 @@ Acesso (meta 100%: **não atingida** em subúrbio, hospital e shopping):
 
 ## Ainda não medido
 
-Partes 4 e 5.
+Paredes e acesso da Parte 4 e a Parte 5.
