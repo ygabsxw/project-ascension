@@ -59,7 +59,7 @@ function comodosVegetal(estado) {
   return estado.is(comodosTags.LEAVES) || estado.is(comodosTags.LOGS)
 }
 
-function comodosFaixa(t, c, fonte, s) {
+function comodosFaixa(t, c, escrever, s) {
   const k = s.k, d = s.dados
   s.k += 8
   const y = s.y+parseInt(d.slice(k,k+2),16), v = parseInt(d.slice(k+2,k+4),16)
@@ -74,8 +74,7 @@ function comodosFaixa(t, c, fonte, s) {
     const pos = new comodosPos(x,y,z)
     const estado = c.getBlockState(pos)
     if (!comodosVegetal(estado) || estado.hasBlockEntity()) continue
-    c.setBlockState(pos,comodosAr,false)
-    fonte.blockChanged(pos)
+    if (estado.getFluidState().isEmpty()) escrever(pos,comodosAr)
   }
 }
 
@@ -88,7 +87,8 @@ function comodosPasso(server) {
     const t = comodosFila.shift()
     if (t.fim < comodosTempo) continue
     const c = fonte.getChunkNow(t.x>>4,t.z>>4)
-    if (!c) {
+    const escrever = c && global.ascensionEditorBairro(c, fonte)
+    if (!escrever) {
       if (!t.partes && t.fim > comodosTempo) comodosFila.push(t)
       continue
     }
@@ -104,7 +104,7 @@ function comodosPasso(server) {
     }
     while (t.i<t.partes.length && saldo>0 && Date.now()<prazo) {
       const s = t.partes[t.i]
-      comodosFaixa(t,c,fonte,s)
+      comodosFaixa(t,c,escrever,s)
       saldo--
       if (s.k>=s.dados.length) t.i++
     }

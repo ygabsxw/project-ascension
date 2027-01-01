@@ -2,6 +2,7 @@
 const fs = require('node:fs')
 const vm = require('node:vm')
 const assert = require('node:assert/strict')
+const editor = require('./editor_bairro_mock.js')
 const input = JSON.parse(fs.readFileSync(0, 'utf8'))
 const gravados = [], pisos = new Map(), ocupados = new Set(input.obstaculos.map(p => p.join()))
 for (const [x,y,z,b] of input.pisos) pisos.set([x,z].join(), {y,b})
@@ -9,7 +10,8 @@ let tick, unload, noEvento = false, leituras = 0
 let onLoad
 const api = {
   'ChunkEvent$Load': 'ChunkEvent$Load',
-  BlockPos: class { constructor(x,y,z) {this.x=x; this.y=y; this.z=z} },
+  BlockPos:editor.BlockPos,
+  'Heightmap$Types':{MOTION_BLOCKING_NO_LEAVES:'MOTION_BLOCKING_NO_LEAVES'},
   ChunkPos: {getX:()=>0, getZ:()=>0}, BuiltInRegistries: {BLOCK: {getKey:b=>b}}, ResourceLocation: {},
   Direction: {WEST:'west', EAST:'east', NORTH:'north', SOUTH:'south'},
   Blocks: {POLISHED_TUFF:"minecraft:polished_tuff",LADDER: {defaultBlockState:()=>({setValue:(_,dir)=>dir})},
@@ -18,6 +20,7 @@ const api = {
 }
 const js = fs.readFileSync(__dirname + '/../../pack/kubejs/server_scripts/08_ascension_ruas.js','utf8')
 vm.runInNewContext(js, {
+  global:editor.globalJS,
   console:{error: msg => {throw new Error(msg)}},
   Java:{loadClass:n=>api[n.split('.').pop()] || {}},
   ServerEvents:{tick:fn=>{tick=fn},unloaded:fn=>{unload=fn}},
@@ -25,9 +28,8 @@ vm.runInNewContext(js, {
 })
 function chunk(cx,cz) {
   const local = (x,z) => {assert.equal(x >> 4,cx); assert.equal(z >> 4,cz)}
-  return {
+  return editor.local({
     getPos:()=>({getMinBlockX:()=>cx*16, getMinBlockZ:()=>cz*16}),
-    hasPrimedHeightmap:()=>true,
     getHeight:(_,x,z)=>{assert.ok(!noEvento); leituras++;local(x,z); return pisos.get([x,z].join())?.y ?? 0},
     getBlockState:({x,y,z})=>{
       local(x,z)
@@ -39,20 +41,19 @@ function chunk(cx,cz) {
         getBlock:()=>piso?.b
       }
     },
-    setBlockState:({x,y,z},face)=>{
+    getAllReferences:()=>({isEmpty:()=>false, keySet:()=>({iterator:()=>{let ativo=true
+      return {hasNext:()=>ativo, next:()=>{ativo=false; return 'ascension:' + input.cidade}}}})}),
+    getReferencesForStructure:()=>({iterator:()=>{let ativo=true; return {hasNext:()=>ativo,nextLong:()=>{ativo=false;return 0}}}})
+  },({x,y,z},face)=>{
       local(x,z)
       assert.ok(!ocupados.has([x,y,z].join()))
       ocupados.add([x,y,z].join())
       gravados.push([x,y,z,face])
-    },
-    getAllReferences:()=>({isEmpty:()=>false, keySet:()=>({iterator:()=>{let ativo=true
-      return {hasNext:()=>ativo, next:()=>{ativo=false; return 'ascension:' + input.cidade}}}})}),
-    getReferencesForStructure:()=>({iterator:()=>{let ativo=true; return {hasNext:()=>ativo,nextLong:()=>{ativo=false;return 0}}}})
-  }
+    })
 }
 let tentativas=0, localPendente=3
 const fonte = {
-  getChunkNow:(x,z)=>localPendente-->0?null:chunk(x,z), blockChanged:()=>{},
+  getChunkNow:(x,z)=>localPendente-->0?null:chunk(x,z), ...editor.luz(),
   getChunkForLighting:(x,z)=>{
     assert.ok(!noEvento)
     if (tentativas++ < 4) return null

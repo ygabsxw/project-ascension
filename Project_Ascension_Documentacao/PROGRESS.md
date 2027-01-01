@@ -1,5 +1,15 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Fase 22 e escrita das ruas e dos cômodos
+
+O merge `6965a5b` incorporou `40d41f3` com os dois históricos deste arquivo. Configurações, perfis, instalador, empacotamento, ascension-core e phase20-integration conferem com a main solicitada. O core segue inativo. Passaram os oito testes de memória e quatro de perfis.
+
+Em `472b3d5`, o ensaio de patamares mediu chamadas aninhadas por `SableCommonEvents.handleBlockChange`. No JAR Sable 2.0.7, `plot.LevelChunkMixin.sable$setBlockState` encadeia esse método à escrita por LevelChunk usada nos dois scripts das cidades. Isso identifica a rota, mas ainda não atribui os 4,5 s das ruas ao Sable.
+
+- O editor compartilhado em `kubejs/startup_scripts/02_ascension_bairros.js` usa a seção local e mantém seus contadores, quatro mapas de altura, luz, marca de gravação e notificação de cliente. Só em chunks novos e disponíveis, sem pedir carga. Os degraus seguem a guia da peça porque a gravidade move cada coluna separadamente. A limpeza de vegetação depende da decoração posterior ao molde.
+- Instalar também o script de inicialização e reiniciar o servidor descartável. Um reload de scripts de servidor não basta. Usar o perfil descrito abaixo. Verificar erros de Rhino, queda de tempo e reentrância, persistência, luz, visibilidade e colisão de veículos do Sable antes e depois de recarregar. A escrita direta não executa os eventos normais de bloco nem invalida explicitamente colisões já armazenadas pelo Sable.
+- Passaram `editor_bairro_mock.js`, `comodos_mock.js` (104.284 intrusões artificiais removidas, preservados pedra, fluidos e entidades), 24 + 54 cenários, vagão, doca, cotas, exclusões, máscaras e auditoria das 1.336 missões. O mock rejeita qualquer chamada a `LevelChunk.setBlockState`. O subúrbio manteve zero perdas nos quatro cortes. Nas seis sem escadas dinâmicas, 18/30 ensaios de divisa ainda perdem ligação. Sem servidor ou cliente local.
+
 ## 01/01/2027 — Cidades após o ensaio de 25b9a91
 
 A junção `b92e9b5` recebeu `77b9120` em `ea24ed0`, sem ativar as fases 20 e 21. As correções estão em `dev3/juncao-0.9.2`. A referência da nuvem continua sendo `df8e118`.

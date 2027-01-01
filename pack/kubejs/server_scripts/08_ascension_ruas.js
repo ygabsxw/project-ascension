@@ -51,7 +51,7 @@ function ruaGuia(parte, x, z, local) {
   return {x:x, y:y, z:z, parte:parte, local:local}
 }
 
-function ruaLigar(chunk, fonte, a) {
+function ruaLigar(chunk, fonte, a, escrever) {
   let pendente = false
   for (let i = 0; i < ruaLados.length; i++) {
     const lado = ruaLados[i], x = a.x+lado[0], z = a.z+lado[1]
@@ -61,14 +61,14 @@ function ruaLigar(chunk, fonte, a) {
     if (!local && (!viz || !viz.hasPrimedHeightmap(ruaAltura))) { pendente = true; continue }
     const b = ruaGuia(viz, x, z, local)
     if (!b || b.y-a.y < 2 || b.y-a.y > 18) continue
-    if (b.y-a.y <= 3 && ruaLance(chunk, a, b.y-a.y, lado, fonte)) return true
-    if (ruaDeMao(chunk, {a:a,b:b,lado:lado}, fonte)) return true
+    if (b.y-a.y <= 3 && ruaLance(chunk, a, b.y-a.y, lado, escrever)) return true
+    if (ruaDeMao(chunk, {a:a,b:b,lado:lado}, escrever)) return true
   }
   return !pendente
 }
 
 // Desnível de 2 ou 3: lance de degraus dentro deste chunk, sem precisar pular.
-function ruaLance(chunk, a, alto, lado, fonte) {
+function ruaLance(chunk, a, alto, lado, escrever) {
   const novos = []
   for (let k = 0; k < alto; k++) {
     let x = a.x-k*lado[0], z = a.z-k*lado[1]
@@ -82,11 +82,11 @@ function ruaLance(chunk, a, alto, lado, fonte) {
       if (y <= topo) novos.push([p, y === topo ? ruaDegrau.setValue(ruaFace, lado[3]) : ruaCheio])
     }
   }
-  for (let j = 0; j < novos.length; j++) ruaEscrever(chunk, fonte, novos[j][0], novos[j][1])
+  for (let j = 0; j < novos.length; j++) escrever(novos[j][0], novos[j][1])
   return true
 }
 
-function ruaDeMao(chunk, ponto, fonte) {
+function ruaDeMao(chunk, ponto, escrever) {
   const a = ponto.a, b = ponto.b, lado = ponto.lado, degraus = []
   for (let y = a.y+1; y <= b.y; y++) {
     let p = new ruaPos(a.x, y, a.z), apoio = new ruaPos(b.x, y, b.z)
@@ -95,13 +95,8 @@ function ruaDeMao(chunk, ponto, fonte) {
   }
   if (!chunk.getBlockState(new ruaPos(a.x, b.y+1, a.z)).isAir()) return false
   const escada = ruaEscada.setValue(ruaFace, lado[2])
-  for (let j = 0; j < degraus.length; j++) ruaEscrever(chunk, fonte, degraus[j], escada)
+  for (let j = 0; j < degraus.length; j++) escrever(degraus[j], escada)
   return true
-}
-
-function ruaEscrever(chunk, fonte, pos, estado) {
-  chunk.setBlockState(pos, estado, false)
-  fonte.blockChanged(pos)
 }
 
 function ruaCarregar(event) {
@@ -135,7 +130,8 @@ function ruaProcessar(server) {
     const chunk = fonte.getChunkNow(t.x>>4, t.z>>4)
     // O evento pode preceder a disponibilidade de FULL no cache local.
     // Repetir só antes de iniciar o lote, nunca pedir a carga ou retomar após descarga.
-    if (!chunk || !chunk.hasPrimedHeightmap(ruaAltura)) {
+    const escrever = chunk && global.ascensionEditorBairro(chunk, fonte)
+    if (!escrever) {
       if (!t.i && t.fim > ruaTick) ruaFila.push(t)
       continue
     }
@@ -146,7 +142,7 @@ function ruaProcessar(server) {
       if (t.i < t.faixa.length) pos = t.faixa[t.i++]
       else { pos = t.borda.shift(); n++ }
       const a = ruaGuia(chunk, t.x+(pos&15), t.z+(pos>>4), true)
-      if (a && !ruaLigar(chunk, fonte, a)) t.borda.push(pos)
+      if (a && !ruaLigar(chunk, fonte, a, escrever)) t.borda.push(pos)
       resto--
       if (!(resto & 7) && Date.now() >= prazo) break
     }
