@@ -232,7 +232,8 @@ SONDAS = {
     'genesis_island_complex': [(0, 0), *rotacoes([(96, 0), (44, 20), (44, -20)])],
     'mars_biosphere': [(0, 0), *rotacoes([(28, 0), (28, 28), (36, 20), (36, -20)])],
 }
-QUEDA = {'genesis_island_complex': 10, 'mars_biosphere': 12}
+QUEDA = {'genesis_island_complex': 16, 'mars_biosphere': 14}
+SUBIDA = {'genesis_island_complex': 32, 'mars_biosphere': 16}
 
 
 def terreno_piloto(slug, spec, alturas):
@@ -241,12 +242,24 @@ def terreno_piloto(slug, spec, alturas):
             or spec['start_height'] != {'absolute': 0} or alturas != [0]
             or spec['terrain_adaptation'] != 'beard_thin'):
         raise ValueError(f'{slug}: revisar as sondas de encosta')
-    # Não ajustar blocos. Recusar a construção inteira na primeira quebra.
-    altura = dict(type=CHAO + 'height_filter', range_type='heightmap_relative',
-                  heightmap='OCEAN_FLOOR_WG',
-                  permitted_range=dict(min_inclusive=-16, max_inclusive=QUEDA[slug]))
-    return [dict(type=CHAO + 'offset', offset=[x, 0, z], condition=altura)
-            for x, z in SONDAS[slug]]
+    def sonda(x, z, subida=SUBIDA[slug], queda=QUEDA[slug]):
+        altura = dict(type=CHAO + 'height_filter', range_type='heightmap_relative',
+                      heightmap='OCEAN_FLOOR_WG',
+                      permitted_range=dict(min_inclusive=-subida, max_inclusive=queda))
+        return dict(type=CHAO + 'offset', offset=[x, 0, z], condition=altura)
+
+    regras = [sonda(x, z) for x, z in SONDAS[slug]]
+    if slug == 'genesis_island_complex':
+        # Uma elevação isolada pode passar. Recusar se os dois flancos
+        # da mesma ala subirem mais de 16, ou se a ilha inteira estiver
+        # em rampa (uma ponta cai >10 e a oposta sobe >10).
+        for (x, z), (a, b), (c, d) in zip(rotacoes([(96, 0)]), rotacoes([(44, 20)]),
+                                            rotacoes([(44, -20)]), strict=True):
+            regras.append(dict(type=CHAO + 'any_of', conditions=[
+                sonda(x, z, queda=10), sonda(-x, -z, subida=10)]))
+            regras.append(dict(type=CHAO + 'any_of', conditions=[
+                sonda(a, b, subida=16), sonda(c, d, subida=16)]))
+    return regras
 
 
 def sem(vizinhas, zona):

@@ -4,6 +4,8 @@ Uma origem por chunk. Os mapas salvos após as features são aproximações.
 A contagem de nascimentos requer o sorteio do servidor em mundo novo.
 """
 import argparse
+import json
+import subprocess
 import struct
 import sys
 import zlib
@@ -11,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from nbt_lib import _Reader
-from f19.spacing import DATA, read, SONDAS, QUEDA
+from f19.spacing import DATA, ROOT, read, SONDAS
 
 
 def valor(paleta, i, bits):
@@ -63,20 +65,53 @@ def amostrar(pastas, pontos):
     return saida
 
 
+def adicionais(slug, rev=None):
+    caminho = DATA / f"lithostitched/worldgen_modifier/{slug}.json"
+
+    def condicoes(versao):
+        ref = caminho.relative_to(ROOT).as_posix()
+        obj = json.loads(subprocess.check_output(["git", "show", f"{versao}:{ref}"], cwd=ROOT)) if versao else read(caminho)
+        assert obj["structures"] == "ascension:" + slug and obj["append"]
+        assert obj["spawn_condition"]["type"] == "lithostitched:all_of"
+        return obj["spawn_condition"]["conditions"]
+
+    antes, depois = condicoes("c1e8ef2"), condicoes(rev)
+    assert depois[:len(antes)] == antes
+    return depois[len(antes):]
+
+
+def aceita(sondas, altura, y=70):
+    """Avalia apenas os predicados de relevo acrescentados ao JSON."""
+    def passa(s):
+        if s["type"] == "lithostitched:any_of":
+            return any(passa(filho) for filho in s["conditions"])
+        assert s["type"] == "lithostitched:offset"
+        x, dy, z = s["offset"]
+        c = s["condition"]
+        assert c["heightmap"] == "OCEAN_FLOOR_WG" and c["range_type"] == "heightmap_relative"
+        assert c["type"] == "lithostitched:height_filter"
+        r = c["permitted_range"]
+        return r["min_inclusive"] <= y+dy-altura(x, z) <= r["max_inclusive"]
+    return all(passa(s) for s in sondas)
+
+
 def relatorio(slug, alturas, sondas):
     biomas = read(DATA / f"tags/worldgen/biome/has_structure/{slug}.json")["values"]
     permitidos = {b if isinstance(b, str) else b["id"] for b in biomas}
-    elegiveis = []
+    filtros = [adicionais(slug, rev) for rev in ("d5e71fc", None)]
+    n, contagem = 0, [0, 0]
     for (x, z), (y, _, bioma) in alturas.items():
-        if x%16 or z%16 or not all((x+a,z+b) in alturas for a,b in sondas):
+        if x%16 or z%16 or bioma not in permitidos:
             continue
-        if bioma in permitidos:
-            deltas = [y-alturas[x+a,z+b][1] for a,b in sondas]
-            elegiveis.append((min(deltas), max(deltas)))
-    print(slug, len(elegiveis), "origens no bioma com vizinhança completa")
-    for limite in (8, 10, 12, 16, 20):
-        passou = sum(lo >= -16 and hi <= limite for lo, hi in elegiveis)
-        print("queda", limite, "aceitas", passou, "*" if limite == QUEDA[slug] else "")
+        if not all((x+a,z+b) in alturas for a,b in sondas):
+            continue
+        n += 1
+        for i, regras in enumerate(filtros):
+            contagem[i] += aceita(regras, lambda a,b: alturas[x+a,z+b][1], y)
+    if not n:
+        raise ValueError(f"{slug}: sem origens no bioma com vizinhança completa")
+    print(slug, "sem filtro", n, "d5e71fc", contagem[0], "atual", contagem[1],
+          f"retenção {contagem[1]/n:.1%}", flush=True)
 
 
 if __name__ == "__main__":

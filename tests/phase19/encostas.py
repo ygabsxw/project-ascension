@@ -1,5 +1,6 @@
 """Controle do piloto de encostas. O filtro só recebe alturas anteriores às features."""
 import subprocess
+from amostra_encostas import aceita, adicionais
 import sys
 from pathlib import Path
 
@@ -8,42 +9,37 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import previa_acesso as p
 import previa_paredes as m
-from f19.spacing import SONDAS, QUEDA
+from f19.spacing import SONDAS, QUEDA, SUBIDA
 from structures_p12.jigsaw_preview import assemble
 
 
 def regras(slug):
-    caminho = f"{p.DATA}/lithostitched/worldgen_modifier/{slug}.json"
-    def condicoes(rev):
-        return p._json(caminho, rev)["spawn_condition"]["conditions"]
-    antigas, novas = condicoes("c1e8ef2"), condicoes(None)
-    assert novas[:len(antigas)] == antigas
-    extras = novas[len(antigas):]
-    assert len(extras) == len(set(SONDAS[slug]))
-    for regra, (x, z) in zip(extras, SONDAS[slug], strict=True):
+    extras = adicionais(slug)
+    n = len(set(SONDAS[slug]))
+    assert len(extras) == n + (8 if slug.startswith("genesis") else 0)
+    for regra, (x, z) in zip(extras[:n], SONDAS[slug], strict=True):
         assert regra["type"] == "lithostitched:offset" and regra["offset"] == [x, 0, z]
         assert (-z, x) in SONDAS[slug]
         c = regra["condition"]
         assert c["type"] == "lithostitched:height_filter" and c["range_type"] == "heightmap_relative"
         assert c["heightmap"] == "OCEAN_FLOOR_WG"
-        assert c["permitted_range"] == {"min_inclusive": -16, "max_inclusive": QUEDA[slug]}
+        assert c["permitted_range"] == {"min_inclusive": -SUBIDA[slug], "max_inclusive": QUEDA[slug]}
     return extras
-
-
-def aceita(sondas, altura, y=70):
-    for s in sondas:
-        x, _, z = s["offset"]
-        r = s["condition"]["permitted_range"]
-        if not r["min_inclusive"] <= y-altura(x, z) <= r["max_inclusive"]:
-            return False
-    return True
 
 
 def bordas(slug, sondas):
     # Um único ponto ruim deve impedir o início, nunca produzir meia intervenção.
+    teto = SUBIDA[slug]
     for ponto in SONDAS[slug]:
-        for d, ok in ((-17, False), (-16, True), (QUEDA[slug], True), (QUEDA[slug]+1, False)):
+        for d, ok in ((-teto-1, False), (-teto, True), (QUEDA[slug], True), (QUEDA[slug]+1, False)):
             assert aceita(sondas, lambda x, z: 70-d if (x,z) == ponto else 70) == ok
+    if slug.startswith("genesis"):
+        for x, z in SONDAS[slug][1:5]:
+            assert not aceita(sondas, lambda a,b: 70 + round((x*a+z*b)*.12/96))
+        for i in range(4):
+            lados = {SONDAS[slug][5+i], SONDAS[slug][9+i]}
+            assert not aceita(sondas, lambda a,b: 87 if (a,b) in lados else 70)
+            assert aceita(sondas, lambda a,b: 86 if (a,b) in lados else 70)
     # Cavidades aproximadas dos dois mapas de 472b3d5, em coordenadas relativas.
     a, b = (-43, -23) if slug == "genesis_island_complex" else (-19, -35)
     assert not aceita(sondas, lambda x,z: 30 if abs(x-a)<=4 and abs(z-b)<=4 else 70)

@@ -16,21 +16,38 @@ Em `tools/f19/spacing.py`, depois das exclusões existentes, o Lithostitched 1.8
 
 | Local | Sondas incluindo o centro | Posições relativas em blocos, repetidas nas quatro rotações | Queda máxima | Subida máxima |
 |---|---:|---|---:|---:|
-| Genesis | 13 | (96, 0), (44, ±20) | 10 | 16 |
-| Biosfera | 17 | (28, 0), (28, 28), (36, ±20) | 12 | 16 |
+| Genesis | 13 | (96, 0), (44, ±20) | 16 | 32 |
+| Biosfera | 17 | (28, 0), (28, 28), (36, ±20) | 14 | 16 |
 
-As sondas cobrem as pontas das alas e os lados da biosfera, inclusive a transição externa. Os limites são inclusivos. No modelo, liberar 12 de queda na ilha já deixa passar uma rampa de 12% que piora de 8 para 11. O filtro admite terreno mais alto porque o corte e a queda não têm o mesmo efeito na simulação. As sondas não cobrem todas as colunas. Uma depressão estreita entre elas pode passar, como mostra o controle negativo do teste. Uma ala ausente ainda pode provocar uma recusa.
+Em Genesis, a subida até 32 serve para admitir uma elevação isolada. Se ambos os lados da mesma ala subirem mais de 16, a ilha é recusada. Também é recusada quando uma ponta cai mais de 10 e a oposta sobe mais de 10. Esta segunda regra barra a rampa de 12% que aumentava o máximo de 8 para 11. Contando as repetições nos pares, são até 29 consultas de altura na ilha e 17 na biosfera. Uma depressão estreita entre as sondas ainda pode passar. Uma ala ausente ainda pode provocar uma recusa.
 
-## Custo em locais possíveis
+## Retenção estimada na mesma área
 
-Amostra da seed 19001918 em seis cópias de teste, sem repetir coordenadas por dimensão. Para cada origem de chunk com bioma compatível, exigi todos os pontos disponíveis. As colunas mostram quantas passariam com cada limite de queda, mantendo a subida em 16.
+Amostra idêntica à de `d5e71fc`, seed 19001918, em seis cópias de teste. Cada origem de chunk com bioma compatível e todas as sondas disponíveis entra uma vez por dimensão. O script lê as condições dos dois JSON e aplica ambas às mesmas alturas.
 
-| Local | Origens | 8 | 10 | 12 | 16 | 20 | Perda no piloto |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Genesis | 56 | 9 | **10** | 12 | 18 | 18 | 46/56 (82,1%) |
-| Biosfera | 661 | 307 | 345 | **381** | 434 | 480 | 280/661 (42,4%) |
+| Local | Sem filtro | Primeiro filtro | Ajuste | Retenção estimada |
+|---|---:|---:|---:|---:|
+| Genesis | 56 | 10 (17,9%) | 35 | 62,5% |
+| Biosfera | 661 | 381 (57,6%) | 415 | 62,8% |
 
-**Isto estima a rejeição de terreno.** As origens não foram sorteadas pelo jogo. As cópias cobrem áreas de testes anteriores, próximas entre si. Elas usam os mapas de geração salvos quando disponíveis e, em chunks completos, `MOTION_BLOCKING_NO_LEAVES` e `OCEAN_FLOOR`. Vegetação, água, obras e versões distintas podem enviesar os valores. Não ajustar a raridade a partir desta amostra. A frequência real exige contagem pareada na mesma área e nas mesmas seeds.
+**Ainda falta contar os nascimentos reais.** As posições acima não passaram pelo sorteio. A amostra de Genesis é pequena e concentrada. Usamos mapas de geração salvos quando disponíveis e, em chunks completos, `MOTION_BLOCKING_NO_LEAVES` e `OCEAN_FLOOR`. Vegetação, água e obras podem enviesar os valores. Em Marte, por exemplo, a cota armazenada na origem (448, −656) inclui o teto da própria biosfera. Não se pode usar essa altura para decidir se o mesmo início passará no mundo novo.
+
+## Busca e livro de missões
+
+O sorteio continua em 79/36 chunks para a ilha e 70/31 para a biosfera, com o mesmo sal, biomas, exclusões e prioridades. Reproduzindo `random_spread` com `candidato` e `vila_perto` de `origin/dev3/cidades:tests/geracao/sorteio_bairro.py` para 19001918 na área contínua de `spacing.py`, há 160 posições de ilha em 1.000 × 1.000 chunks, das quais 112 ficam fora da exclusão de vilas. Há 35 de biosfera em 400 × 400 chunks. Estes são totais de grade antes de bioma, cessão e terreno. O medidor de área contínua usa apenas conjuntos do pack. Validar a exclusão das vilas também no mundo com todos os mods.
+
+Os pivôs históricos (2912, −848), (−10816, −10880) e (7632, 5472) na Terra e (448, −656), (−848, −784) e (192, 544) em Marte continuam sorteáveis. Entre esses exemplos, os mais próximos da origem ficam a 3.033 e 577 blocos. São referências anteriores ao filtro. A busca atual e a distância real exigem o servidor.
+
+| Missão | Caminho disponível |
+|---|---|
+| Complexo Gênese e Biosfera Marciana | Visitas opcionais do Atlas. Cada uma ainda exige sua própria estrutura. Os IDs se mantêm. |
+| Laboratório de Fósseis | Basta uma das três visitas. Escavação e parque continuam válidos. Ambos os moldes contêm o Fossil Cleaner. |
+| Relatório 047 | Aceita também GEN-019 ou GEN-028 como pré-requisito. O baú `dig_records` da escavação oferece GEN-047. |
+| Carta sem envelope | Aceita também ATL-048 ou a visita à colônia de Marte. Os baús `mars_crew`, `mars_comms` e `mars_seeds` da colônia oferecem ATL-055. |
+
+A conferência das dependências, dos moldes e do loot não encontrou missão posterior que exija exclusivamente uma das duas visitas. Os dois objetivos de visita precisam de confirmação de geração e detecção pelo FTB Quests.
+
+**Proposta visual sem alterar o NBT nesta etapa.** Recortar os cantos da base da biosfera em arcos assimétricos com pequenas línguas de rocha marciana, preservando os apoios e as entradas. O contorno do terreno gerado pela caixa ainda precisa de inspeção.
 
 ## Regressões locais e teste na nuvem
 
@@ -61,9 +78,21 @@ python tools/audit_scenarios.py
 
 A amostra local usou, em ordem, os mundos de teste `novo-286f921-20261230-2143`, `novo-c49a99d-20261230-204819`, `srv-antigo-antigo-20261230-163042`, `srv-novo-novo-20261230-173454`, `srv-novo-novo-20261230-174346` e `srv-novo-novo-20261230-174821`. Os testes históricos requerem os commits indicados no Git.
 
-Para a nuvem, substituir a pasta de scripts na cópia descartável para evitar que sobre o arquivo removido. O instrumentador de `472b3d5` procura esse arquivo e não serve sem adaptação. Medir os inícios com `tests/phase19/spacing.py medir` nas mesmas áreas e seeds de controle e piloto. Usar `python tests/phase19/spacing.py comparar SAIDA_PILOTO SAIDA_CONTROLE`. Separar o quadrado contínuo da lista de locais conhecidos. Na seed 19001918, registrar aceitação ou recusa em (2920, −840) e (−840, −776). Para locais novos, gerar os controles nas mesmas posições antes de comparar. Validar também os acessos em uma ilha aceita e o barril do observatório em (280, 152).
+### Conferência na nuvem
 
-Ainda sem medição real nesta revisão de frequência, paredes, acessos, tempo máximo de 50 ms por chunk, pedidos de vizinhos, árvores suspensas, iluminação ou contorno. Conferir de cima se a adaptação nativa ainda marca um quadrado. O critério vale por local coincidente, sem misturar mudanças de variante ou rotação.
+1. Em instalações descartáveis limpas, usar `1cf429a` como controle sem filtro e a ponta de `terreno/patamares` como piloto. O instrumentador de `472b3d5` procura o script removido. Não reutilizar a pasta com o evento antigo.
+2. Com os mesmos limites e seeds nas duas versões, medir o número de inícios por dimensão com `tests/phase19/spacing.py medir` ou produzir os mesmos JSON por seed. Separar a lista de locais históricos do quadrado contínuo. O comparador abaixo usa apenas o quadrado, conta posições mantidas e acusa erro se a retenção ficar abaixo de 60% por estrutura, se surgirem locais trocados ou se faltar controle. Começar pela seed 19001918. Se a amostra for pequena, repetir em ambas com 20261230 e 777.
+3. Executar as buscas da origem e, para comparação, dos pontos antigos e de ±9.000 na Terra. Registrar coordenadas, distância e tempo de resposta. Visitar locais aceitos e conferir as duas tarefas do Atlas e os dez acessos.
+4. Medir paredes frente a `7b7886a` em inícios coincidentes. Registrar recusas separadamente. Conferir limite de 50 ms por chunk, chamadas a vizinhos, árvores, contorno, luz e ausência de sobreposição. Nada disso foi validado em servidor nesta revisão.
+
+```sh
+python tests/phase19/retencao_encostas.py SAIDA_CONTROLE SAIDA_PILOTO 19001918
+```
+
+```mcfunction
+execute in minecraft:overworld positioned 0 100 0 run locate structure ascension:genesis_island_complex
+execute in ad_astra:mars positioned 0 100 0 run locate structure ascension:mars_biosphere
+```
 
 ## Controle de servidor da seed 19001918
 

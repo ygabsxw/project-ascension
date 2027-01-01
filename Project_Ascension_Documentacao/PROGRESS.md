@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Retenção de Genesis e da biosfera
+
+Na mesma amostra da seed 19001918, Genesis passou de 10 para 35 posições aceitas em 56 (62,5%). Marte passou de 381 para 415 em 661 (62,8%). Mantidos os conjuntos, distâncias e exclusões. O filtro da ilha verifica também as duas pontas e os flancos de cada ala. As 16 montagens aceitas no modelo continuam sem piora do máximo, com 514/514 alvos nos 14 percursos simples. Acessos independentes em `1cf429a`.
+
+[Limites, missões e verificação na nuvem](../docs/patamares.md). As três missões posteriores têm caminhos alternativos. As duas visitas opcionais ainda precisam das estruturas. O teste local não comprova nascimentos ou distância do `/locate`. Usar `tests/phase19/retencao_encostas.py` nas saídas pareadas de espaçamento da nuvem e conferir as visitas, o relevo e o custo antes de integrar.
+
 ## 01/01/2027 — Piloto de encostas, somente Genesis e biosfera
 
 O [teste real de 3a5a289](https://github.com/ygabsxw/project-ascension/blob/472b3d5/docs/teste-patamares-resultado.md) reprovou a intervenção no carregamento. Retirada em `19a18ce`. O commit `1cf429a` leva os acessos de `2ac9732` isoladamente sobre `c1e8ef2`. O novo filtro usa o Lithostitched antes da vegetação. Não escreve blocos. Os outros 14 locais voltaram à geração de `c1e8ef2`.
