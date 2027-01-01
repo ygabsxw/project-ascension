@@ -58,6 +58,9 @@ public final class Medicao {
                 th.setDaemon(true);
                 return th;
             });
+    private static final String SUBURBIO = "ascension:residential_suburb";
+    /** chunk -> {início do bairro ilegível, vizinhos de borda ilegíveis}, no mesmo evento do script. */
+    private final Map<Long, int[]> leituras = new ConcurrentHashMap<>();
     private boolean ativo;
     private String config;
     private long prazo;
@@ -74,6 +77,7 @@ public final class Medicao {
             }
         });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> passo(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.ChunkEvent.Load e) -> observar(e));
     }
 
     private void passo(MinecraftServer server) {
@@ -107,6 +111,23 @@ public final class Medicao {
         }
         LOG.info("MEDICAO caso {}/{} {} {} {} s", total - fila.size(), total, caso.sorteio.id, caso.relevo,
                 (System.currentTimeMillis() - t) / 1000);
+    }
+
+    private void observar(net.neoforged.neoforge.event.level.ChunkEvent.Load e) {
+        if (!e.isNewChunk() || !(e.getLevel() instanceof ServerLevel nivel)) return;
+        var chunk = e.getChunk();
+        if (chunk.getAllReferences().isEmpty()) return;
+        var registro = nivel.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        for (var entrada : chunk.getAllReferences().entrySet()) {
+            if (!SUBURBIO.equals(String.valueOf(registro.getKey(entrada.getKey())))) continue;
+            var fonte = nivel.getChunkSource();
+            int[] v = {0, 0};
+            for (long ref : entrada.getValue())
+                if (fonte.getChunkForLighting(ChunkPos.getX(ref), ChunkPos.getZ(ref)) == null) v[0] = 1;
+            for (var d : Direction.Plane.HORIZONTAL)
+                if (fonte.getChunkForLighting(chunk.getPos().x + d.getStepX(), chunk.getPos().z + d.getStepZ()) == null) v[1]++;
+            leituras.put(chunk.getPos().toLong(), v);
+        }
     }
 
     // ------------------------------------------------------------ catálogo
@@ -252,6 +273,29 @@ public final class Medicao {
             todos.add(id, lista);
         }
 
+        JsonObject terceiros = null;
+        if (cfg.has("terceiros") && cfg.get("terceiros").getAsBoolean()) {
+            java.util.function.Predicate<String> conta = id -> id.equals("ae2:meteorite") || id.startsWith("dungeons_arise");
+            var outros = ChunkGeneratorStructureState.createForFlat(normal.randomState(), normal.getLevelSeed(), gerador.getBiomeSource(),
+                    acesso.registryOrThrow(Registries.STRUCTURE_SET).holders()
+                            .filter(h -> h.value().structures().stream()
+                                    .anyMatch(x -> x.structure().unwrapKey().map(k -> conta.test(k.location().toString())).orElse(false)))
+                            .map(h -> h));
+            Map<String, Integer> contagem = new TreeMap<>();
+            for (int k = 0; k < chunks.size(); k++) {
+                ProtoChunk chunk = new ProtoChunk(chunks.get(k), UpgradeData.EMPTY, nivel, biomas, null);
+                gerador.createStructures(acesso, outros, nivel.structureManager(), chunk, nivel.getStructureManager());
+                chunk.getAllStarts().forEach((key, v) -> {
+                    String id = String.valueOf(estruturas.getKey(key));
+                    if (v.isValid() && conta.test(id)) contagem.merge(id, 1, Integer::sum);
+                });
+                if (k % 80000 == 0) LOG.info("MEDICAO terceiros {}/{}", k, chunks.size());
+            }
+            terceiros = new JsonObject();
+            for (var e : contagem.entrySet()) terceiros.addProperty(e.getKey(), e.getValue());
+            LOG.info("MEDICAO terceiros {}", terceiros);
+        }
+
         int porRelevo = cfg.get("porRelevo").getAsInt(), porRelevoPrioridade = cfg.get("porRelevoPrioridade").getAsInt();
         List<String> prioridade = textos(cfg, "prioridade"), so = textos(cfg, "so");
         Map<String, Map<String, List<Caso>>> escolhidos = new LinkedHashMap<>();
@@ -329,6 +373,7 @@ public final class Medicao {
         out.add("locate", buscas);
         out.add("locate_alvos", outrasBuscas);
         out.add("sorteios_alvos", todos);
+        if (terceiros != null) out.add("terceiros", terceiros);
         if (repeticao != null) {
             JsonArray d = new JsonArray();
             repeticao.forEach(d::add);
@@ -538,6 +583,7 @@ public final class Medicao {
             linha.add(faixas[f], o);
         }
         linha.addProperty("blocos_removidos", removido);
+        terreno(nivel, inicio, natural, final_, x0, z0, linha);
 
         // Degrau criado na borda: diferença de altura que o terreno natural não tinha.
         // "pecas" inclui paredes de prédio encostadas na divisa; "retangulo" é o contorno da caixa inteira.
@@ -670,6 +716,190 @@ public final class Medicao {
         return ms[1];
     }
 
+    private void terreno(ServerLevel nivel, StructureStart inicio, int[][] natural, int[][] final_, int x0, int z0, JsonObject linha) {
+        int largura = natural.length, fundo = natural[0].length;
+        String[][] dona = new String[largura][fundo], obra = new String[largura][fundo];
+        for (var p : inicio.getPieces()) {
+            var nome = java.util.regex.Pattern.compile("ascension:[a-z0-9_./-]+").matcher(nomeDaPeca(p));
+            String curto = nome.find() ? nome.group().substring(10) : nomeDaPeca(p);
+            var b = p.getBoundingBox();
+            for (int x = b.minX(); x <= b.maxX(); x++)
+                for (int z = b.minZ(); z <= b.maxZ(); z++) {
+                    dona[x - x0][z - z0] = curto;
+                    if (!curto.startsWith("talude")) obra[x - x0][z - z0] = curto;
+                }
+        }
+        // Mesma faixa "perto" de antes, mas com as peças de talude contadas como terreno de fora.
+        int colunas = 0, alteradas = 0;
+        for (int i = 0; i < largura; i++)
+            for (int j = 0; j < fundo; j++) {
+                int distancia = Math.max(Math.max(MARGEM - i, i - (largura - 1 - MARGEM)), Math.max(MARGEM - j, j - (fundo - 1 - MARGEM)));
+                if (obra[i][j] != null || distancia > PERTO) continue;
+                colunas++;
+                if (Math.abs(final_[i][j] - natural[i][j]) > 2) alteradas++;
+            }
+        JsonObject o = new JsonObject();
+        o.addProperty("colunas", colunas);
+        o.addProperty("alteradas", alteradas);
+        linha.add("perto_sem_talude", o);
+
+        // Face de terreno (não de prédio) com 9 ou mais que o terreno natural não tinha, agrupada em reta.
+        var pos = new BlockPos.MutableBlockPos();
+        int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        List<int[]> paredes = new ArrayList<>(); // x0, z0, y do pé, altura máx., comprimento
+        List<String> donas = new ArrayList<>();
+        for (int[] d : lados) {
+            boolean emX = d[0] != 0;
+            for (int u = 1; u < (emX ? largura : fundo) - 1; u++) {
+                int[] aberto = null;
+                for (int w = 1; w < (emX ? fundo : largura) - 1; w++) {
+                    int i = emX ? u : w, j = emX ? w : u, a = i + d[0], b = j + d[1];
+                    int altura = final_[i][j] - final_[a][b];
+                    int criado = altura - Math.max(0, natural[i][j] - natural[a][b]);
+                    // O lado alto é terreno que ficou: sem a trava, fachada com topo de pedra contava.
+                    boolean face = criado >= 9 && (dona[i][j] != null || dona[a][b] != null) && final_[i][j] <= natural[i][j] + 2;
+                    if (face) {
+                        BlockState topo = nivel.getBlockState(pos.set(x0 + i, final_[i][j] - 1, z0 + j));
+                        face = natural(topo) || topo.is(BlockTags.BASE_STONE_OVERWORLD) || topo.is(Blocks.SNOW_BLOCK);
+                    }
+                    if (!face) {
+                        aberto = null;
+                        continue;
+                    }
+                    if (aberto == null) {
+                        aberto = new int[] {x0 + a, z0 + b, final_[a][b], altura, 0};
+                        paredes.add(aberto);
+                        donas.add(String.valueOf(dona[a][b] != null ? dona[a][b] : dona[i][j]));
+                    }
+                    aberto[3] = Math.max(aberto[3], altura);
+                    aberto[4]++;
+                }
+            }
+        }
+        List<Integer> ordem = new ArrayList<>();
+        for (int k = 0; k < paredes.size(); k++) ordem.add(k);
+        ordem.sort(Comparator.comparingInt((Integer k) -> -paredes.get(k)[3] * paredes.get(k)[4]));
+        JsonArray lista = new JsonArray();
+        for (int k : ordem) {
+            int[] v = paredes.get(k);
+            JsonObject item = new JsonObject();
+            item.addProperty("x", v[0]);
+            item.addProperty("y", v[2]);
+            item.addProperty("z", v[1]);
+            item.addProperty("altura", v[3]);
+            item.addProperty("comprimento", v[4]);
+            item.addProperty("peca", donas.get(k));
+            lista.add(item);
+        }
+        linha.add("paredes9", lista);
+    }
+
+    // ------------------------------------------------------------ ruas depois do script
+
+    /** Escadas e degraus que o script pôs no subúrbio (os moldes de rua não têm nenhum) e o que ficou sem ligação. */
+    private void ligacoes(ServerLevel nivel, List<Parte> partes, JsonObject out) {
+        Set<String> pisos = Set.of("minecraft:gray_concrete", "minecraft:white_concrete", "minecraft:yellow_terracotta",
+                "mcwpaths:andesite_running_bond", "minecraft:gray_terracotta", "minecraft:andesite", "minecraft:andesite_stairs");
+        Map<Long, Integer> chao = new HashMap<>();
+        Set<Long> chunks = new TreeSet<>(), comLance = new HashSet<>();
+        Set<BlockPos> maos = new HashSet<>();
+        JsonArray soltas = new JsonArray();
+        int degraus = 0;
+        var pos = new BlockPos.MutableBlockPos();
+        for (var parte : partes) {
+            if (!parte.rua) continue;
+            var c = parte.peca.getBoundingBox();
+            for (int x = c.minX(); x <= c.maxX(); x++)
+                for (int z = c.minZ(); z <= c.maxZ(); z++) {
+                    chunks.add(ChunkPos.asLong(x >> 4, z >> 4));
+                    // Como o script: só o bloco do topo vale como piso. A escada de mão não entra no mapa de alturas.
+                    int y = nivel.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+                    for (int k = y + 1; k <= y + 19; k++)
+                        if (nivel.getBlockState(pos.set(x, k, z)).is(Blocks.LADDER)) {
+                            if (maos.add(pos.immutable()) && !nivel.getBlockState(pos).canSurvive(nivel, pos)) soltas.add(xyz(pos));
+                        }
+                    String id = BuiltInRegistries.BLOCK.getKey(nivel.getBlockState(pos.set(x, y, z)).getBlock()).toString();
+                    if (!pisos.contains(id)) continue;
+                    chao.put(BlockPos.asLong(x, 0, z), y);
+                    if (id.equals("minecraft:andesite_stairs")) {
+                        degraus++;
+                        comLance.add(BlockPos.asLong(x, 0, z));
+                    }
+                }
+        }
+        int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        Map<String, TreeMap<Integer, int[]>> linhas = new TreeMap<>(); // lado:linha -> posição -> {x, y, z, alto}
+        int altos = 0, peloLance = 0;
+        for (var e : chao.entrySet()) {
+            int x = BlockPos.getX(e.getKey()), z = BlockPos.getZ(e.getKey()), y = e.getValue();
+            for (int i = 0; i < 4; i++) {
+                long vizinho = BlockPos.asLong(x + lados[i][0], 0, z + lados[i][1]);
+                Integer v = chao.get(vizinho);
+                if (v == null || v - y < 2) continue;
+                if (v - y > 18) {
+                    altos++;
+                    continue;
+                }
+                if (comLance.contains(e.getKey()) || comLance.contains(vizinho)) peloLance++;
+                linhas.computeIfAbsent(i + ":" + (lados[i][0] != 0 ? x : z), k -> new TreeMap<>())
+                        .put(lados[i][0] != 0 ? z : x, new int[] {x, y, z, v - y});
+            }
+        }
+        int trechos = 0, semLigacao = 0, duplas = 0, naDivisa = 0;
+        JsonArray faltam = new JsonArray(), dobradas = new JsonArray();
+        for (var linha : linhas.values()) {
+            List<Integer> chaves = new ArrayList<>(linha.keySet());
+            int ini = 0;
+            for (int k = 1; k <= chaves.size(); k++) {
+                if (k < chaves.size() && chaves.get(k) == chaves.get(k - 1) + 1) continue;
+                trechos++;
+                int escadas = 0;
+                for (int m = ini; m < k; m++) {
+                    int[] v = linha.get(chaves.get(m));
+                    if (maos.contains(new BlockPos(v[0], v[1] + 1, v[2]))) escadas++;
+                }
+                if (chaves.get(ini) >> 4 != chaves.get(k - 1) >> 4) naDivisa++;
+                int[] meio = linha.get(chaves.get((ini + k - 1) / 2));
+                JsonArray item = new JsonArray();
+                for (int n : meio) item.add(n);
+                item.add(k - ini);
+                if (escadas == 0) {
+                    semLigacao++;
+                    faltam.add(item);
+                } else if (escadas > 1) {
+                    duplas++;
+                    dobradas.add(item);
+                }
+                ini = k;
+            }
+        }
+        int refs = 0, ilegiveis = 0, bordas = 0;
+        for (long c : chunks) {
+            int[] v = leituras.get(c);
+            if (v == null) continue;
+            refs++;
+            ilegiveis += v[0];
+            bordas += v[1];
+        }
+        JsonObject o = new JsonObject();
+        o.addProperty("chunks_de_rua", chunks.size());
+        o.addProperty("chunks_observados", refs);
+        o.addProperty("chunks_inicio_ilegivel", ilegiveis);
+        o.addProperty("vizinhos_ilegiveis", bordas);
+        o.addProperty("escadas_blocos", maos.size());
+        o.addProperty("degraus_blocos", degraus);
+        o.addProperty("trechos_sem_degrau_nem_escada", semLigacao);
+        o.addProperty("trechos_restantes", trechos);
+        o.addProperty("trechos_em_divisa", naDivisa);
+        o.addProperty("trechos_com_2_escadas", duplas);
+        o.addProperty("pares_acima_de_18", altos);
+        o.addProperty("pares_altos_junto_a_lance", peloLance);
+        o.add("soltas", soltas);
+        o.add("sem_ligacao", faltam);
+        o.add("duas_escadas", dobradas);
+        out.add("script_ruas", o);
+    }
+
     // ------------------------------------------------------------ bairro (lotes ligados a ruas por encaixe)
 
     record Bloco(BlockPos pos, int y, BlockState estado, CompoundTag nbt, String orientacao) {}
@@ -763,7 +993,7 @@ public final class Medicao {
         var pos = new BlockPos.MutableBlockPos();
         for (int x = c.minX() - 6; x <= c.maxX() + 6; x++)
             for (int z = c.minZ() - 6; z <= c.maxZ() + 6; z++)
-                for (int y = c.minY() + 8; y <= c.maxY() + 8; y++) {
+                for (int y = c.minY(); y <= c.maxY() + 8; y++) { // desde o fundo: os túneis da estação ficam ali
                     var b = nivel.getBlockState(pos.set(x, y, z));
                     boolean pisou = alcancadas.contains(pos);
                     if (!b.isAir() || pisou)
@@ -861,7 +1091,7 @@ public final class Medicao {
         out.add("totais", totais);
         int soterradasTotal = 0;
         for (var parte : partes) {
-            if (parte.rua) continue;
+            if (parte.rua || parte.nome.startsWith("talude")) continue;
             var e = entradas.get(parte);
             JsonObject lote = new JsonObject();
             lotes.add(lote);
@@ -900,6 +1130,8 @@ public final class Medicao {
                 String tipo = porta ? "portas" : "baus";
                 soma(totais, tipo, 1);
                 soma(lote, tipo, 1);
+                boolean barril = bau && b.estado.is(Blocks.BARREL);
+                if (barril) soma(totais, "barris", 1);
                 boolean lootr = bau && nome.startsWith("lootr:lootr_");
                 if (!lootr && !real.is(b.estado.getBlock())) {
                     trocados.add(parte.nome + " " + b.pos.toShortString() + " virou " + nome);
@@ -911,6 +1143,7 @@ public final class Medicao {
                 }
                 for (var per : percursos)
                     if (chega(per.getValue(), b.pos)) soma(totais, tipo + "_" + per.getKey(), 1);
+                if (barril && chega(pe, b.pos)) soma(totais, "barris_pe", 1);
                 if (chega(pe, b.pos)) soma(lote, tipo + "_pe", 1);
                 else semAcesso.add(parte.nome + " " + tipo + " " + b.pos.toShortString());
             }
@@ -934,7 +1167,7 @@ public final class Medicao {
             soterradasTotal += enterradas;
 
             // Dentro de casa = abaixo de um bloco do molde, onde o molde deixou ar ou nada.
-            int agua = 0, arvore = 0, terra = 0, arvoreNoAr = 0;
+            int agua = 0, arvore = 0, terra = 0, arvoreNoAr = 0, aguaNoAr = 0;
             BlockPos onde = null;
             for (var t : teto.entrySet()) {
                 int x = BlockPos.getX(t.getKey()), z = BlockPos.getZ(t.getKey());
@@ -946,6 +1179,7 @@ public final class Medicao {
                     boolean a = !real.getFluidState().isEmpty(), v = real.is(BlockTags.LOGS) || real.is(BlockTags.LEAVES),
                             n = natural(real);
                     if (a) agua++;
+                    if (a && previsto != null) aguaNoAr++;
                     if (v) arvore++;
                     if (v && previsto != null) arvoreNoAr++;
                     if (n) terra++;
@@ -956,6 +1190,7 @@ public final class Medicao {
             lote.addProperty("arvore_sob_teto", arvore);
             lote.addProperty("terra_sob_teto", terra);
             lote.addProperty("arvore_no_ar_do_molde", arvoreNoAr);
+            lote.addProperty("agua_no_ar_do_molde", aguaNoAr);
             if (onde != null) lote.add("invasao_em", xyz(onde));
 
             int semPe = (lote.has("portas") ? lote.get("portas").getAsInt() - (lote.has("portas_pe") ? lote.get("portas_pe").getAsInt() : 0) : 0)
@@ -964,6 +1199,8 @@ public final class Medicao {
                 despejar(nivel, parte, pivo, pe);
         }
         linha.addProperty("colunas_soterradas", soterradasTotal);
+        if (SUBURBIO.equals(String.valueOf(nivel.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(estrutura))))
+            ligacoes(nivel, partes, out);
 
         Map<Long, BlockPos> via = new LinkedHashMap<>();
         for (var parte : partes) {
