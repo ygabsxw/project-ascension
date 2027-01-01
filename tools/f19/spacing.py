@@ -219,6 +219,36 @@ def terreno_usina(spec, alturas):
         for x, z in ((24, 0), (-24, 0), (0, 24), (0, -24))]
 
 
+def rotacoes(pontos):
+    for x, z in pontos:
+        for _ in range(4):
+            yield x, z
+            x, z = -z, x
+
+
+# Vértices das alas da ilha e flancos do domo, incluindo a transição do
+# beard_thin. Offsets em blocos a partir do pivô, nas quatro orientações.
+SONDAS = {
+    'genesis_island_complex': [(0, 0), *rotacoes([(96, 0), (44, 20), (44, -20)])],
+    'mars_biosphere': [(0, 0), *rotacoes([(28, 0), (28, 28), (36, 20), (36, -20)])],
+}
+QUEDA = {'genesis_island_complex': 10, 'mars_biosphere': 12}
+
+
+def terreno_piloto(slug, spec, alturas):
+    """O Lithostitched testa Y da origem menos altura do chão na sonda."""
+    if (spec.get('project_start_to_heightmap') != 'WORLD_SURFACE_WG'
+            or spec['start_height'] != {'absolute': 0} or alturas != [0]
+            or spec['terrain_adaptation'] != 'beard_thin'):
+        raise ValueError(f'{slug}: revisar as sondas de encosta')
+    # Não ajustar blocos. Recusar a construção inteira na primeira quebra.
+    altura = dict(type=CHAO + 'height_filter', range_type='heightmap_relative',
+                  heightmap='OCEAN_FLOOR_WG',
+                  permitted_range=dict(min_inclusive=-16, max_inclusive=QUEDA[slug]))
+    return [dict(type=CHAO + 'offset', offset=[x, 0, z], condition=altura)
+            for x, z in SONDAS[slug]]
+
+
 def sem(vizinhas, zona):
     """Condição: nenhuma das vizinhas [(slug, raio em chunks, regra)] nasce dentro do raio.
 
@@ -292,6 +322,8 @@ def saidas(nominal, tabela, modificadores):
         regras = modificadores.get(k, []) + ([dict(type=CHAO + 'offset', offset=[8, 0, 8], condition=sem(p[k]['cede'], zonas(nominal)))] if p[k]['cede'] else [])
         if k == USINA:
             regras.extend(terreno_usina(spec, alcance[k][1]))
+        if k in SONDAS:
+            regras.extend(terreno_piloto(k, spec, alcance[k][1]))
         if regras:
             files[DATA / f'lithostitched/worldgen_modifier/{k}.json'] = dict(
                 type=CHAO + 'set_structure_spawn_condition', structures='ascension:' + k, append=True,

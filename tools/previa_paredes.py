@@ -33,10 +33,15 @@ def amostras(geo):
         pares.append((eixo, sel))
     _, _, w, d, _ = geo[0]
     a, b = x - (w - 1) // 2, z - (d - 1) // 2
-    relevos = [0 * x, 0.12 * a, -0.12 * a, 0.12 * b, -0.12 * b,
+    return x, z, pares, perfis(a, b)
+
+
+def perfis(a, b):
+    """Mesmos relevos nas paredes e nas sondas, mesmo fora da grade."""
+    relevos = [0 * a, 0.12 * a, -0.12 * a, 0.12 * b, -0.12 * b,
                .65 * a, -.65 * a, .65 * b, -.65 * b,
                8 * np.sin(a / 7) * np.cos(b / 8), -0.8 * np.hypot(a, b)]
-    return x, z, pares, [plano(0, 0) + np.rint(r).astype(int) for r in relevos]
+    return [plano(0, 0) + np.rint(r).astype(int) for r in relevos]
 
 
 def medir(caso, grade):

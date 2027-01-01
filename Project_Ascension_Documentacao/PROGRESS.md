@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Piloto de encostas, somente Genesis e biosfera
+
+O [teste real de 3a5a289](https://github.com/ygabsxw/project-ascension/blob/472b3d5/docs/teste-patamares-resultado.md) reprovou a intervenção no carregamento. Retirada em `19a18ce`. O commit `1cf429a` leva os acessos de `2ac9732` isoladamente sobre `c1e8ef2`. O novo filtro usa o Lithostitched antes da vegetação. Não escreve blocos. Os outros 14 locais voltaram à geração de `c1e8ef2`.
+
+[Limites, amostra e reprodução](../docs/patamares.md). Passaram os 19 casos, os dez pontos dos moldes, oito controles do evento, 658 registros e três auditores. Em 44 cenários foram aceitos 16, sem piora do máximo simulado nesses 16 frente a `7b7886a`. A perda estimada de posições com bioma compatível foi 46/56 na ilha e 280/661 na biosfera. Não integrar antes de medir frequência real, paredes, custo, vizinhos, árvores, aparência e acesso em mundo novo. Não houve teste de servidor nesta etapa.
+
 ## 01/01/2027 — Retorno do servidor, ilha Genesis e observatório
 
 O controle real `5d9fbe8` reprovou `c1e8ef2` em oito rolos de garagem, um baú e um barril. Nas duas garagens há agora acesso aos rolos, o desembarque na torre dos herbívoros ganhou dois blocos de ar e o barril do observatório saiu do canto vulnerável ao delta sem perder a tag. A simulação simples reproduziu nove falhas. A décima, na torre, só apareceu com colisão conservadora. A causa exata do baú no mundo segue pendente.

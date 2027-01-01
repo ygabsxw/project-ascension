@@ -1,12 +1,75 @@
-# Patamares externos em 16 construções
+# Piloto de encostas em Genesis e na biosfera de Marte
 
-**O maior paredão adicional caiu em todos os 286 pares simulados.** O pior passou de 59 blocos na 0.9.1 e 62 na revisão de acesso para 8 com os patamares. Os 8.151 alvos contados ao longo dos ensaios ficaram acessíveis. Falta medir no mundo e verificar o custo de geração.
+**O teste real reprovou o ajuste de terreno após a geração.** O piloto agora recusa o início inteiro quando o desnível medido é excessivo. Recomendo testar esta opção na nuvem antes de integrar. O principal risco é a perda de locais para a ilha. Para levar apenas os acessos sobre `c1e8ef2`, use `git cherry-pick 1cf429a`. O patch foi conferido em índice isolado. Os quatro NBT são idênticos aos de `2ac9732`.
+
+## Por que retirar o evento
+
+No [servidor com 3a5a289](https://github.com/ygabsxw/project-ascension/blob/472b3d5/docs/teste-patamares-resultado.md), escrever blocos pelo evento de carga acionou o Sable, que pediu vizinhos e disparou até 59 chamadas aninhadas. O pior tempo chegou a 35,6 s. A vegetação e as caixas protegidas deixavam colunas intactas junto a aterros altos. Genesis chegou a 90 blocos e 3.027 colunas de 9 ou mais. A biosfera caiu para 13, mas conservou o desenho quadrado. O servidor também encontrou 53 grupos de troncos suspensos nas 16 estruturas.
+
+O commit `19a18ce` retirou o evento, a configuração e a troca para `none`. O piloto mantém a adaptação nativa `beard_thin` de `c1e8ef2`. Os 14 locais restantes voltaram ao controle, inclusive o centro de dados. As pioras anteriores desses locais continuam pendentes. Não há escrita adicional de blocos, aterro próprio nem alteração de seções, luz ou mapas de altura. Estes continuam sob responsabilidade do gerador normal. Mundos já gerados mantêm as mudanças anteriores.
+
+Um patamar dinâmico por coluna exigiria uma integração com a geração que o pack não expõe hoje nos scripts. Escrever na seção do chunk por fora do Sable também exigiria reproduzir a manutenção da luz e dos mapas. Não alterei código Java, o núcleo, os mods, as caixas ou o espaçamento.
+
+## Como funciona o filtro
+
+Em `tools/f19/spacing.py`, depois das exclusões existentes, o Lithostitched 1.8.1 compara o Y da origem com o chão obtido por `getFirstFreeHeight` em `OCEAN_FLOOR_WG`. A origem é projetada sobre `WORLD_SURFACE_WG`, com altura inicial e encaixe em zero. O teste usa a altura do gerador antes da vegetação. Não procura blocos em chunks prontos. Conferi o sentido da subtração no bytecode de `HeightFilterPlacementCondition.test`.
+
+| Local | Sondas incluindo o centro | Posições relativas em blocos, repetidas nas quatro rotações | Queda máxima | Subida máxima |
+|---|---:|---|---:|---:|
+| Genesis | 13 | (96, 0), (44, ±20) | 10 | 16 |
+| Biosfera | 17 | (28, 0), (28, 28), (36, ±20) | 12 | 16 |
+
+As sondas cobrem as pontas das alas e os lados da biosfera, inclusive a transição externa. Os limites são inclusivos. No modelo, liberar 12 de queda na ilha já deixa passar uma rampa de 12% que piora de 8 para 11. O filtro admite terreno mais alto porque o corte e a queda não têm o mesmo efeito na simulação. As sondas não cobrem todas as colunas. Uma depressão estreita entre elas pode passar, como mostra o controle negativo do teste. Uma ala ausente ainda pode provocar uma recusa.
+
+## Custo em locais possíveis
+
+Amostra da seed 19001918 em seis cópias de teste, sem repetir coordenadas por dimensão. Para cada origem de chunk com bioma compatível, exigi todos os pontos disponíveis. As colunas mostram quantas passariam com cada limite de queda, mantendo a subida em 16.
+
+| Local | Origens | 8 | 10 | 12 | 16 | 20 | Perda no piloto |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Genesis | 56 | 9 | **10** | 12 | 18 | 18 | 46/56 (82,1%) |
+| Biosfera | 661 | 307 | 345 | **381** | 434 | 480 | 280/661 (42,4%) |
+
+**Isto estima a rejeição de terreno.** As origens não foram sorteadas pelo jogo. As cópias cobrem áreas de testes anteriores, próximas entre si. Elas usam os mapas de geração salvos quando disponíveis e, em chunks completos, `MOTION_BLOCKING_NO_LEAVES` e `OCEAN_FLOOR`. Vegetação, água, obras e versões distintas podem enviesar os valores. Não ajustar a raridade a partir desta amostra. A frequência real exige contagem pareada na mesma área e nas mesmas seeds.
+
+## Regressões locais e teste na nuvem
+
+Nos 11 perfis por montagem, só comparamos máximos nos casos aceitos. Foram 16 aceitos de 44, sem piora nesses 16 frente a `7b7886a`. As 28 recusas não contam como paredes resolvidas. A métrica é o maior aumento de desnível entre colunas externas adjacentes, descontado o terreno natural.
+
+| Montagem | Aceitos | Máximo anterior → piloto nos aceitos |
+|---|---:|---:|
+| Genesis simples | 2/11 | 7 → 6 |
+| Genesis com 21 peças | 2/11 | 7 → 6 |
+| Biosfera A | 6/11 | 6 → 6 |
+| Biosfera B | 6/11 | 6 → 6 |
+
+O percurso nos 14 casos aceitos pelo montador simples chegou a 514/514 alvos, somados os cenários. Na ilha de 21 peças só foram medidas as paredes. Também passaram os 19 casos anteriores e os três auditores, com 211 moldes, 2.017 barris ativos com loot e 201 NBT de cenários. Os 658 registros de espaçamento foram conferidos.
+
+O controle com o script antigo reproduziu oito casos de coluna pulada e uma chamada aninhada simulada por caso. Inclui brotos, capim, arbusto, violeta, tapete de musgo, neve fofa, copa com ar embaixo e uma caixa de mina de Y −45 a 320. A versão atual não instala esse evento. O teste de altura confere todos os limites e duas depressões sintéticas próximas aos pontos críticos do relatório. Não são as grades brutas do mundo.
+
+```sh
+python tools/f19/spacing.py
+python tests/phase19/encostas.py
+node tests/phase19/encostas_evento.js
+python tests/phase19/amostra_encostas.py MUNDO_1 MUNDO_2
+python tests/phase19/acessos_ilha_mercurio.py
+python tests/phase19/acessos.py
+python tools/audit_structures.py
+python tools/audit_structure_progression.py --check-all
+python tools/audit_scenarios.py
+```
+
+A amostra local usou, em ordem, os mundos de teste `novo-286f921-20261230-2143`, `novo-c49a99d-20261230-204819`, `srv-antigo-antigo-20261230-163042`, `srv-novo-novo-20261230-173454`, `srv-novo-novo-20261230-174346` e `srv-novo-novo-20261230-174821`. Os testes históricos requerem os commits indicados no Git.
+
+Para a nuvem, substituir a pasta de scripts na cópia descartável para evitar que sobre o arquivo removido. O instrumentador de `472b3d5` procura esse arquivo e não serve sem adaptação. Medir os inícios com `tests/phase19/spacing.py medir` nas mesmas áreas e seeds de controle e piloto. Usar `python tests/phase19/spacing.py comparar SAIDA_PILOTO SAIDA_CONTROLE`. Separar o quadrado contínuo da lista de locais conhecidos. Na seed 19001918, registrar aceitação ou recusa em (2920, −840) e (−840, −776). Para locais novos, gerar os controles nas mesmas posições antes de comparar. Validar também os acessos em uma ilha aceita e o barril do observatório em (280, 152).
+
+Ainda sem medição real nesta revisão de frequência, paredes, acessos, tempo máximo de 50 ms por chunk, pedidos de vizinhos, árvores suspensas, iluminação ou contorno. Conferir de cima se a adaptação nativa ainda marca um quadrado. O critério vale por local coincidente, sem misturar mudanças de variante ou rotação.
 
 ## Controle de servidor da seed 19001918
 
 O [item 4 do teste real em 5d9fbe8](https://github.com/ygabsxw/project-ascension/blob/5d9fbe8/docs/teste-acesso-2-resultado.md#4-paredes-externas) é a referência para repetir a medição. O servidor comparou **duas versões anteriores**. Nenhuma das duas continha estes patamares. Em 35 casos coincidentes o máximo subiu em 20, caiu em 11 e empatou em 4. As colunas de 9 ou mais passaram de 1.231 para 1.443 e as de 20 ou mais de 436 para 448. Houve 42 nascimentos em cada rodada.
 
-Na tabela, cada trio mostra o máximo, as colunas de pelo menos 9 e as de pelo menos 20. Das 16 construções desta branch, 13 admitem comparação. Siderúrgica, térmica e acampamento mudaram de início, variante ou rotação. Os sete casos marcados com asterisco no relatório original ficaram fora das comparações.
+Na tabela, cada trio mostra o máximo, as colunas de pelo menos 9 e as de pelo menos 20. Das 16 construções do primeiro teste, 13 admitem comparação. Siderúrgica, térmica e acampamento mudaram de início, variante ou rotação. Os sete casos marcados com asterisco no relatório original ficaram fora das comparações.
 
 | Construção | X,Z em c1e8ef2 | 7b7886a | c1e8ef2 |
 |---|---|---:|---:|
@@ -41,65 +104,6 @@ A simulação inicial de `3a5a289` só contava portas com `half=lower`. A garage
 
 No observatório, o único alvo sem rota no molde antigo, mesmo sem magma, coincide com o barril perdido em (270,104,135). O teste inclui a camada y=1 no cálculo de fontes do delta. Nem a nova posição nem o preenchimento da antiga são candidatos à troca. O barril conserva a tabela `ascension:barrels/space_deep`. O ensaio planetário com delta encontrou rotas para os 19 recipientes das duas variantes. Ele começa acima do piso, por isso conferi y=1 separadamente. Não há regra global de lava. Os quatro moldes conservam dimensões, posições ocupadas e todas as tags, com deslocamento só da placa e do barril. Repetir a medição na ilha (2920,−840) e no observatório (280,152), registrando os blocos da escada e do desembarque caso a torre ainda falhe.
 
-## Como ler a tabela simulada
+## Histórico
 
-Cada par usa a mesma montagem e o mesmo relevo nas três comparações. As alturas são máximos do desnível adicional entre colunas vizinhas fora das caixas, descontada a diferença natural, até 16 blocos de distância. A coluna **Base** usa `7b7886a`, **Acesso** usa `c1e8ef2` e **Nova** usa os patamares. Os números da nuvem para outros terrenos estão [no relatório anterior](acesso-retorno.md).
-
-**Alvos** soma os resultados de proximidade a pé a portas, baús e barris, com onze repetições por montagem. A **planta** é o máximo de colunas ocupadas pelo molde, incluído o ar explícito. Não mudou. As três últimas colunas medem a pegada adicional em colunas externas à planta cuja altura mudou. Cada máximo pode vir de um relevo diferente. A linha `ilha21` é uma montagem adicional da ilha com 21 peças.
-
-| Local | Pares | Base | Acesso | Nova | Alvos (100%) | Planta | Entorno base | Entorno acesso | Entorno novo |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `genesis_island_complex` | 11 | 57 | 60 | 7 | 616 | 3655 | 1904 | 1934 | 6066 |
-| `ilha21` | 11 | 59 | 62 | 8 | 1518 | 16441 | 6328 | 5367 | 15942 |
-| `p19_helios_wind_ridge` | 11 | 25 | 31 | 4 | 121 | 2726 | 1431 | 1678 | 4232 |
-| `mars_biosphere` | 22 | 29 | 31 | 4 | 737 | 2877 | 1973 | 1973 | 4038 |
-| `p19_terra_deep_dish` | 11 | 25 | 31 | 4 | 143 | 2424 | 1257 | 1953 | 4137 |
-| `glacio_cryo_outpost` | 22 | 29 | 31 | 3 | 275 | 2725 | 2318 | 2316 | 3972 |
-| `p19_genesis_valley_reserve` | 11 | 31 | 31 | 6 | 231 | 8572 | 3772 | 4156 | 9128 |
-| `p19_small_radio_hut` | 33 | 8 | 11 | 2 | 99 | 264 | 495 | 401 | 1707 |
-| `p19_city_steel_mill` | 11 | 31 | 31 | 5 | 132 | 5930 | 2066 | 3081 | 5529 |
-| `p19_terra_roadside_stop` | 11 | 27 | 31 | 3 | 132 | 2863 | 1456 | 1680 | 4153 |
-| `p19_helios_thermal_plant` | 11 | 31 | 33 | 6 | 88 | 7665 | 2427 | 2851 | 6641 |
-| `industrial_village` | 33 | 26 | 29 | 3 | 1991 | 2695 | 1116 | 1111 | 3852 |
-| `p19_industry_recycling_yard` | 11 | 26 | 30 | 3 | 187 | 2421 | 1537 | 1514 | 3961 |
-| `terrestrial_launch_center` | 22 | 30 | 31 | 4 | 440 | 3551 | 1276 | 1285 | 4231 |
-| `abandoned_data_center` | 33 | 26 | 29 | 3 | 1375 | 2695 | 1116 | 1111 | 3852 |
-| `p19_link_industrial` | 11 | 31 | 36 | 5 | 44 | 3675 | 1436 | 1831 | 5736 |
-| `p19_survey_camp` | 11 | 10 | 14 | 2 | 22 | 418 | 705 | 617 | 2014 |
-
-## O que muda no terreno
-
-- O protótipo da ilha reduziu o máximo de 57 para 7 na montagem simples e de 59 para 8 na maior. A última escada precisou de apoio até a primeira coluna natural. A verificação final posiciona a âncora `ascension:centro` no canto do chunk. A expansão cobre os outros 15 locais com pelo menos 20 blocos na amostra histórica, sem a mina.
-- De `tools/structures_p12/talude.py` em `origin/dev3/cidades`, aproveitei o perfil irregular a partir das colunas ocupadas e o cuidado com a vizinhança. As peças extras dos bairros só cortam até 24 blocos acima da cota. Aqui também há vales sob o piso e peças no limite do raio do jigsaw. Acrescentar encaixes poderia disputar espaço com as alas.
-- O gerador conserva tamanho, altura inicial, pools, espaçamento, biomas e condições de geração. Desliga `beard_thin` nos 16 registros e extrai 47 plantas. No primeiro carregamento de um chunk novo, `09_ascension_patamares.js` procura referências locais e nos oito vizinhos disponíveis. Só escreve no chunk atual. Não pede chunks, não espera carregamento e não tenta de novo se a origem faltar.
-- O contorno segue a planta girada, com quinas arredondadas e transição ondulada de até 16 blocos. Nos eixos do núcleo, escadas de mão apoiam subidas de 2 a 10 blocos dentro do mesmo chunk. O solo conserva o bloco de superfície elegível sobre pedra da dimensão, inclusive areia marciana e permafrost em Glacio. As outras caixas referenciadas na faixa vertical de intervenção ficam protegidas. Líquidos, blocos com entidade e materiais fora da lista interrompem a coluna. Em cortes, o novo piso precisa de apoio imediato.
-- No centro de dados A, um barril e sua caixa de papelão ficaram presos entre estante e paredes mesmo no plano, com 47 de 48 alvos alcançados. O gerador desloca a pilha de (19, 6, 31) para (18, 6, 33). A regeneração isolada reproduziu o molde. Tamanho, conjunto de posições, estados e tags completos conferidos contra `c1e8ef2`. As outras três peças da ilha e o observatório são os ajustes posteriores descritos acima.
-
-## Custo e limites
-
-O sorteio não ganhou área de exclusão. **O terreno efetivamente alterado aumentou em 260 de 286 pares** frente à base. No pico da ilha grande, 15.942 colunas mudaram de nível, com 541.221 blocos de diferença acumulada de altura. Essa soma não mede chamadas de escrita nem tempo de CPU. No plano, o ajuste do solo foi zero.
-
-A queda ficou distribuída entre mais degraus. O total de arestas com aumento de pelo menos três blocos passou de 26.347 na base e 23.506 em Acesso para 80.831. Houve aumento frente à base em 38 pares. O máximo menor não garante que todas as faces sejam caminháveis. O acesso exige pelo menos uma rota para cada alvo.
-
-A simulação usa os moldes e as funções JavaScript de perfil e trilhas em terreno seco e contínuo. Testa plano, rampas de 12% e 65% nas quatro direções, ondulação e pico radial. Usa as primeiras opções dos encaixes secundários e uma montagem adicional da ilha com semente 1 do montador local. Não cobre todas as posições, rotações, combinações, cavernas, terreno residual dentro do molde, árvores, líquidos, minérios, vizinhos ou a ordem real de carregamento. O percurso não abre inventários. O teste do evento usa objetos simulados.
-
-**Pendente na nuvem** em mundo novo com os scripts da branch e as mesmas seeds de controle, comparar locais e variantes coincidentes, medir frequência, outras construções, custo por chunk, iluminação, cortes, acessos e trechos nas divisas. Conferir o log por `ascension_patamares` e inspecionar do alto se surge anel quadrado. A presença de materiais protegidos ou a ausência de referências pode deixar colunas sem ajuste. Não houve servidor, cliente, Actions ou medição visual nesta etapa.
-
-## Reprodução local
-
-Na raiz, com Python, NumPy, Node e as revisões `7b7886a`, `c1e8ef2` e `3a5a289` locais. Depois de regenerar moldes e registros, use `python tools/f19/patamares.py --write` para atualizar as plantas. Sem a opção de escrita, o comando só confere.
-
-```sh
-python tools/f19/patamares.py
-python tools/f19/spacing.py
-node tests/phase19/patamares_evento.js
-python tests/phase19/patamares.py
-python tests/phase19/acessos.py
-python tests/phase19/acessos_ilha_mercurio.py
-python tools/structures_p12/percurso.py --delta mercury_solar_observatory
-python tools/audit_structures.py
-python tools/audit_structure_progression.py --check-all
-python tools/audit_scenarios.py
-```
-
-Passaram a conferência dos 658 registros, o teste simulado de evento, os 286 pares, os 19 casos anteriores e os três auditores. Foram 211 moldes no primeiro, 2.017/2.017 barris ativos com loot e registro validado no segundo e 201 NBT distintos no terceiro.
+A [simulação do evento removido](https://github.com/ygabsxw/project-ascension/blob/2ac9732/docs/patamares.md) omitia efeitos reproduzidos no servidor. Seus 286 pares não validam a geração real. O teste de servidor de `472b3d5` usou `3a5a289`, sem os acessos de `2ac9732`.
