@@ -1,0 +1,83 @@
+// The NeoForge installer already produces Mojang-named, patched 1.21.1 classes.
+// Compile against this exact distribution, without downloading a second game.
+plugins { id 'base' }
+version = '0.21.0-dev'
+def server = file(findProperty('server') ?: '../dist/f20/server')
+def libraries = new File(server, 'libraries')
+def neo = new File(libraries, 'net/neoforged/neoforge/21.1.269')
+def clientLibraries = file(findProperty('clientLibraries') ?:
+        "${System.getProperty('user.home')}/Documents/CurseForge/minecraft/Install/libraries")
+def client = fileTree(clientLibraries) {
+    include 'net/minecraft/client/1.21.1-20240808.144430/*-srg.jar',
+            'net/neoforged/neoforge/21.1.269/*-client.jar'
+}
+def cp = files(new File(neo, 'neoforge-21.1.269-server.jar'),
+    fileTree(libraries) {
+        include '**/*.jar'
+        exclude 'net/minecraft/**', 'net/neoforged/neoforge/**'
+    }, new File(neo, 'neoforge-21.1.269-universal.jar'),
+    fileTree(libraries) { include 'net/minecraft/server/**/*-srg.jar' },
+    fileTree(new File(server, 'mods')) {
+        include 'jei-1.21.1-*.jar', 'curios-*.jar', 'ftb-*.jar', 'adastra-*.jar',
+                'architectury-*.jar', 'silent-*.jar', 'common-storage-lib-*.jar',
+                'Apotheosis-*.jar', 'Placebo-*.jar', 'resourcefulconfig-*.jar'
+    }, client)
+def generated = layout.buildDirectory.dir('generated')
+def classes = layout.buildDirectory.dir('classes')
+tasks.register('generate', Exec) {
+    inputs.files(fileTree('generate') { include '**/*.py', '**/*.json' })
+    outputs.dir(generated)
+    commandLine 'python3', 'generate/main.py', generated.get().asFile
+}
+tasks.register('compileJava', Exec) {
+    def sources = fileTree('src/main/java') { include '**/*.java' }
+    inputs.files(sources, cp)
+    outputs.dir(classes)
+    doFirst {
+        if (!new File(neo, 'neoforge-21.1.269-server.jar').exists())
+            throw new GradleException("Informe -Pserver=/perfil/servidor com NeoForge 21.1.269")
+        delete classes
+        commandLine([findProperty('javac') ?: 'javac', '--release', '21', '-encoding', 'UTF-8',
+                     '-proc:none', '-classpath', cp.asPath, '-d', classes.get().asFile] + sources.files.sort())
+    }
+}
+tasks.register('jar', Jar) {
+    dependsOn 'generate', 'compileJava'
+    from classes, generated, 'src/main/resources'
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+}
+assemble.dependsOn 'jar'
+
+// A separate, opt-in test mod. Never package it in the player JAR.
+tasks.register('compileProbe', Exec) {
+    dependsOn 'compileJava'
+    def extra = fileTree(new File(server,'mods')) { include 'chapters-*.jar','ProjectE-*.jar', 'appliedenergistics2-*.jar', 'create-1.21.1-*.jar' }
+    commandLine 'javac','--release','21','-proc:none','-classpath',files(cp,classes,extra).asPath,
+                '-d',layout.buildDirectory.dir('probe').get().asFile,'tests/server/Probe.java','tests/server/GearCheck.java'
+}
+tasks.register('probe', Jar) {
+    dependsOn 'compileProbe'
+    archiveBaseName = 'local-test-only'
+    from layout.buildDirectory.dir('probe')
+    from('tests/server') { include 'META-INF/**' }
+}
+tasks.register('catalogTest', Exec) {
+    dependsOn 'generate'
+    commandLine 'python3','tests/verify.py'
+}
+check.dependsOn 'catalogTest'
+
+// Opt-in local screenshot test for a disposable single-player profile only.
+tasks.register('compileGallery', Exec) {
+    dependsOn 'compileJava'
+    commandLine 'javac','--release','21','-proc:none','-classpath',files(cp,classes).asPath,
+                '-d',layout.buildDirectory.dir('gallery-classes').get().asFile,'tests/client/Gallery.java'
+}
+tasks.register('galleryProbe', Jar) {
+    dependsOn 'compileGallery'
+    archiveBaseName = 'gallery-test-only'
+    from layout.buildDirectory.dir('gallery-classes')
+    from('tests/client') { include 'META-INF/**' }
+}

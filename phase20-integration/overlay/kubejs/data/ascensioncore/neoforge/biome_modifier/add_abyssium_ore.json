@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#ascensioncore:ore_habitats/abyssium",
+  "features": "ascensioncore:abyssium_ore",
+  "step": "underground_ores"
+}

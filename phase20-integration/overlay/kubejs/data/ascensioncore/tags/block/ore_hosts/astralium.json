@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "adastraplanets:carbon_rock",
+      "required": false
+    }
+  ]
+}

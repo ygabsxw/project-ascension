@@ -1,0 +1,22 @@
+produto,rota,insumos,catalisador,FE,ticks,quantidade
+ascensioncore:ascension_alloy,ascension_alloy,ascensioncore:abyssal_alloy + ascensioncore:astral_alloy + ascensioncore:quantum_alloy + ascensioncore:resonator,ascensioncore:ascension_sample,89600,200,4
+ascensioncore:resonator,resonator,ascensioncore:void_alloy + ascensioncore:astral_alloy + minecraft:nether_star,,30720,120,1
+ascensioncore:resonator,resonator_industrial,ascensioncore:void_alloy + ascensioncore:astral_alloy + ascension:industrial_controller,,409600,400,1
+ascensioncore:industrial_domain,industrial_domain,ascensioncore:precision_rotor + ascensioncore:abyssal_alloy,,102400,200,1
+ascensioncore:energy_domain,energy_domain,ascensioncore:thermal_cell + minecraft:redstone_block,,102400,200,1
+ascensioncore:space_domain,space_domain,ascensioncore:orbital_sensor + ascensioncore:interplanetary_alloy,,102400,200,1
+ascensioncore:quantum_domain,quantum_domain,ascensioncore:quantum_alloy + minecraft:echo_shard,,102400,200,1
+ascensioncore:arcane_domain,arcane_domain,ascensioncore:void_alloy + minecraft:enchanted_book,,102400,200,1
+ascensioncore:biotic_domain,biotic_domain,ascensioncore:cryogenic_alloy + minecraft:honey_block + minecraft:moss_block,,102400,200,1
+ascensioncore:dimensional_domain,dimensional_domain,ascensioncore:void_alloy + minecraft:ender_eye,,102400,200,1
+ascensioncore:computing_domain,computing_domain,ascensioncore:quantum_alloy + ae2:engineering_processor,,102400,200,1
+ascensioncore:computing_domain,computing_domain_advanced_processor,ascensioncore:quantum_alloy + refinedstorage:advanced_processor,,102400,200,1
+ascensioncore:quantum_domain,quantum_domain_end_crystal,ascensioncore:quantum_alloy + minecraft:end_crystal,,102400,200,1
+ascensioncore:arcane_domain,arcane_domain_ancestral_shard,ascensioncore:void_alloy + ascensioncore:ancestral_shard,,102400,200,1
+ascensioncore:arcane_domain,arcane_domain_brewing_stand,ascensioncore:void_alloy + minecraft:brewing_stand,,102400,200,1
+ascensioncore:energy_domain,energy_domain_glowstone,ascensioncore:thermal_cell + minecraft:glowstone,,102400,200,1
+ascensioncore:arcane_domain,arcane_domain_conjuration,ascensioncore:void_alloy + ars_nouveau:conjuration_essence,,102400,200,1
+ascensioncore:biotic_domain,biotic_domain_amber,ascensioncore:cryogenic_alloy + jurassicreborn:amber + minecraft:glass_bottle,,102400,200,1
+ascensioncore:ascension_star,ascension_star,ascensioncore:ascension_alloy + ascensioncore:industrial_domain + ascensioncore:energy_domain + ascensioncore:space_domain + ascensioncore:quantum_domain + ascensioncore:arcane_domain + ascensioncore:biotic_domain + ascensioncore:dimensional_domain + ascensioncore:computing_domain,ascensioncore:ascension_sample,1228800,600,1
+ascensioncore:resonant_casing,resonant_casing_series,ascensioncore:precision_casing + ascensioncore:interplanetary_alloy + minecraft:ender_pearl + minecraft:iron_block,ascensioncore:ascension_insignia,245760,240,4
+ascensioncore:induction_coil,induction_coil_series,ascensioncore:resonant_casing + ascensioncore:quantum_alloy + minecraft:copper_block + minecraft:redstone_block,ascensioncore:ascension_insignia,245760,240,4

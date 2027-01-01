@@ -1,0 +1,551 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ascensioncore_prospeccao"
+	group: "113CF6BCDD285672"
+	icon: { id: "ascensioncore:prospector" }
+	id: "684818CB496C08DF"
+	order_index: 200
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["4390E860B37CD493"]
+			description: [
+				"Monte sua equipe antes de certificar. As missões de item detectam posse. Passe o produto pelo inventário antes de automatizar. A confirmação de uma missão não substitui o comando."
+				"Combine bússola, luneta, fragmento de ametista e cobre. A cada cinco segundos, a sonda aponta o minério mais próximo em até 16 blocos carregados. Siga a direção e a diferença de altura. Mesmo nível indica até dois blocos acima ou abaixo."
+				"Procure chunks novos. Leve picareta de diamante ou superior e use Fortuna para obter mais bruto. Toque Suave guarda o bloco. Se o destino estiver ausente, confira o perfil e o overlay antes de viajar."
+			]
+			icon: { id: "ascensioncore:prospector" }
+			id: "619B8A6FB884D9E9"
+			optional: true
+			rewards: [{
+				id: "687E34971C068548"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6CA6D492CF990E34"
+				item: { count: 1, id: "ascensioncore:prospector" }
+				type: "item"
+			}]
+			title: "Sinais na rocha"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["300DE198A3E299CD"]
+			description: [
+				"Faça o painel com processador digital, alto-forno, funil e carcaça de precisão. Para a primeira estrutura, fabrique as retortas com caldeirão, vidro, cobre e carcaça."
+				"Prepare seis carcaças de precisão e cinco retortas. Ponha o painel sobre a retorta central, faça uma cruz de carcaças e complete os dois cantos traseiros. Sobre cada canto traseiro, empilhe duas retortas."
+				"Uma retorta opcional diretamente atrás do painel economiza 25% de FE. A rota abissal rende duas retortas por receita."
+				"Clique com a mão vazia para abrir o painel. Agache e clique para ver a montagem e as coordenadas da peça ausente. Confira o sentido do painel e a carga dos chunks. Redstone pausa o processo."
+				"Olhando para o painel, ligue FE em cima, insira pela esquerda e extraia pela direita. Retire produto e resíduo pela mesma face. Se uma encher, o ciclo para. Retire a amostra pelo menu."
+			]
+			icon: { id: "ascensioncore:exotic_refinery" }
+			id: "6B6375D66EB86080"
+			optional: true
+			rewards: [{
+				id: "6424BB0231CB2B94"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "62B199B8FA2E843C"
+				item: { count: 1, id: "ascensioncore:exotic_refinery" }
+				type: "item"
+			}]
+			title: "A primeira cuba"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["619B8A6FB884D9E9", "300DE198A3E299CD"]
+			description: [
+				"Procure em ardósia do mundo normal, entre Y −58 e −34. Desça por uma escada, marque a volta com tochas e leve água contra a lava."
+				"Siga a direção e a altura da sonda. Extraia com diamante ou melhor e leve o bruto de volta para certificar. Você vai usá-lo para a primeira liga de ferramentas."
+			]
+			icon: { id: "ascensioncore:raw_ascendium" }
+			id: "6DD683ED708F46D0"
+			optional: true
+			rewards: [{
+				id: "656EAE8567AFDEAB"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "61AD7C7EE4EB5C2B"
+				item: { count: 1, id: "ascensioncore:raw_ascendium" }
+				type: "item"
+			}]
+			title: "Veios de Ascêndio"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6DD683ED708F46D0"]
+			description: [
+				"Segure o bruto na mão principal. Com um fragmento de ametista no inventário, digite /ascension_amostra ascendium."
+				"A análise deixa o bruto intacto. Na mesma equipe, repita o comando com outra ametista, sem o bruto. Se falhar, confira seu marco no Mapa Geral. Leve a amostra à Refinaria."
+			]
+			icon: { id: "ascensioncore:ascendium_sample" }
+			id: "62CD3A041C02F786"
+			optional: true
+			rewards: [{
+				id: "697881C437C0F25F"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6B125593326F321D"
+				item: { count: 1, id: "ascensioncore:ascendium_sample" }
+				type: "item"
+			}]
+			title: "Certificar Ascêndio"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["62CD3A041C02F786", "6B6375D66EB86080"]
+			description: [
+				"Na refinaria, combine o bruto com a amostra. A 64 FE/t por 5 s você obtém duas unidades para a primeira liga de ferramentas. A amostra fica na máquina."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e ardósia. Rende uma unidade por ciclo."
+			]
+			icon: { id: "ascensioncore:ascendium_ingot" }
+			id: "6A2A16BC00C024AE"
+			optional: true
+			rewards: [{
+				id: "6EAD9019F594BBC6"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "602D41543BFE08C1"
+				item: { count: 1, id: "ascensioncore:ascendium_ingot" }
+				type: "item"
+			}]
+			title: "Refinar Ascêndio"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["619B8A6FB884D9E9", "7AEEA41D43962C74"]
+			description: [
+				"Procure em ardósia sob oceanos profundos, entre Y −24 e −5. Vá de barco com Respiração Aquática. Procure oceano profundo comum, frio, congelado ou morno. Abra uma galeria seca e sinalize a subida."
+				"Siga a direção e a altura da sonda. Extraia com diamante ou melhor e leve o bruto de volta para certificar. Você vai usá-lo para a picareta de salvamento."
+			]
+			icon: { id: "ascensioncore:raw_abyssium" }
+			id: "6489F4E1952BDBBB"
+			optional: true
+			rewards: [{
+				id: "632B8F042FFF7D56"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "667B16D3F0798037"
+				item: { count: 1, id: "ascensioncore:raw_abyssium" }
+				type: "item"
+			}]
+			title: "Veios de Abíssio"
+			x: 0.0d
+			y: 3.6d
+		}
+		{
+			dependencies: ["6489F4E1952BDBBB"]
+			description: [
+				"Segure o bruto na mão principal. Com um fragmento de ametista no inventário, digite /ascension_amostra abyssium."
+				"A análise deixa o bruto intacto. Na mesma equipe, repita o comando com outra ametista, sem o bruto. Se falhar, confira seu marco no Mapa Geral. Leve a amostra à Refinaria."
+			]
+			icon: { id: "ascensioncore:abyssium_sample" }
+			id: "6D817F6D0ED4E5FB"
+			optional: true
+			rewards: [{
+				id: "6917799F3618437F"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "64C759ECA38996D2"
+				item: { count: 1, id: "ascensioncore:abyssium_sample" }
+				type: "item"
+			}]
+			title: "Certificar Abíssio"
+			x: 2.0d
+			y: 3.6d
+		}
+		{
+			dependencies: ["6D817F6D0ED4E5FB", "6B6375D66EB86080"]
+			description: [
+				"Na refinaria, combine o bruto com a amostra. A 96 FE/t por 6 s você obtém duas unidades para a picareta de salvamento. A amostra fica na máquina."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e prismarinho. Rende uma unidade por ciclo."
+			]
+			icon: { id: "ascensioncore:abyssium_ingot" }
+			id: "619A7677E4D532E6"
+			optional: true
+			rewards: [{
+				id: "64F0B286264B5943"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6804BA5D8BB40454"
+				item: { count: 1, id: "ascensioncore:abyssium_ingot" }
+				type: "item"
+			}]
+			title: "Refinar Abíssio"
+			x: 4.0d
+			y: 3.6d
+		}
+		{
+			dependencies: ["619B8A6FB884D9E9", "16D58037F5FAF927"]
+			description: [
+				"Procure em rocha lunar, entre Y −32 e 32, na Lua do Ad Astra ou na Lua física. Priorize a Lua do Ad Astra. O marco do Farol Orbital exige pisar nela. A Lua física também gera Lunário, mas não cumpre essa visita."
+				"Use a NASA Workbench para o foguete T1. Equipe o traje espacial completo, encha o tanque no Oxygen Loader e vista quatro forros I de lã e aço no Curios."
+				"No Ad Astra, leve Launch Pad, combustível de volta e O₂ reserva. Marque o pouso, recupere a nave e reabasteça antes de partir para a Terra."
+				"Siga a direção e a altura da sonda. Extraia com diamante ou melhor e leve o bruto de volta para certificar. Você vai usá-lo para o sensor orbital."
+			]
+			icon: { id: "ascensioncore:raw_lunarium" }
+			id: "6958762F9E6360DD"
+			optional: true
+			rewards: [{
+				id: "6303F7BB8CCA9A2D"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6804EC85B8C5227E"
+				item: { count: 1, id: "ascensioncore:raw_lunarium" }
+				type: "item"
+			}]
+			title: "Veios de Lunário"
+			x: 0.0d
+			y: 5.2d
+		}
+		{
+			dependencies: ["6958762F9E6360DD"]
+			description: [
+				"Segure o bruto na mão principal. Com um fragmento de ametista no inventário, digite /ascension_amostra lunarium."
+				"A análise deixa o bruto intacto. Na mesma equipe, repita o comando com outra ametista, sem o bruto. Se falhar, confira seu marco no Mapa Geral. Leve a amostra à Refinaria."
+			]
+			icon: { id: "ascensioncore:lunarium_sample" }
+			id: "650468FEA507C9E8"
+			optional: true
+			rewards: [{
+				id: "63DA8BD0602EB0F7"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "65523320D3C74C8C"
+				item: { count: 1, id: "ascensioncore:lunarium_sample" }
+				type: "item"
+			}]
+			title: "Certificar Lunário"
+			x: 2.0d
+			y: 5.2d
+		}
+		{
+			dependencies: ["650468FEA507C9E8", "6B6375D66EB86080"]
+			description: [
+				"Na refinaria, combine o bruto com a amostra. A 128 FE/t por 7 s você obtém duas unidades para o sensor orbital. A amostra fica na máquina."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e lingote de Desh. Rende uma unidade por ciclo."
+			]
+			icon: { id: "ascensioncore:lunarium_ingot" }
+			id: "60943BE4AF0A17E7"
+			optional: true
+			rewards: [{
+				id: "61E6ACA5B7795D37"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "686F5F1B210D0346"
+				item: { count: 1, id: "ascensioncore:lunarium_ingot" }
+				type: "item"
+			}]
+			title: "Refinar Lunário"
+			x: 4.0d
+			y: 5.2d
+		}
+		{
+			dependencies: ["619B8A6FB884D9E9", "4E52762D6C3A5A5B"]
+			description: [
+				"Procure em rocha de Vênus, entre Y 8 e 56. Com Ostrum de Marte, prepare o foguete T3 e os quatro forros II no Curios. Vista o Netherite Space Suit completo com O₂. Faça um teto contra a chuva ácida."
+				"No Ad Astra, leve Launch Pad, combustível de volta e O₂ reserva. Marque o pouso, recupere a nave e reabasteça antes de partir para a Terra."
+				"Siga a direção e a altura da sonda. Extraia com diamante ou melhor e leve o bruto de volta para certificar. Você vai usá-lo para a célula térmica."
+			]
+			icon: { id: "ascensioncore:raw_solarite" }
+			id: "67EEE2D9D1F5C73C"
+			optional: true
+			rewards: [{
+				id: "669716B9FE8E1DD7"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6094A9420530501E"
+				item: { count: 1, id: "ascensioncore:raw_solarite" }
+				type: "item"
+			}]
+			title: "Veios de Solarita"
+			x: 0.0d
+			y: 6.800000000000001d
+		}
+		{
+			dependencies: ["67EEE2D9D1F5C73C"]
+			description: [
+				"Segure o bruto na mão principal. Com um fragmento de ametista no inventário, digite /ascension_amostra solarite."
+				"A análise deixa o bruto intacto. Na mesma equipe, repita o comando com outra ametista, sem o bruto. Se falhar, confira seu marco no Mapa Geral. Leve a amostra à Refinaria."
+			]
+			icon: { id: "ascensioncore:solarite_sample" }
+			id: "6545681DE6218038"
+			optional: true
+			rewards: [{
+				id: "61E6D67E2893C959"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "63F2757651DCF067"
+				item: { count: 1, id: "ascensioncore:solarite_sample" }
+				type: "item"
+			}]
+			title: "Certificar Solarita"
+			x: 2.0d
+			y: 6.800000000000001d
+		}
+		{
+			dependencies: ["6545681DE6218038", "6B6375D66EB86080"]
+			description: [
+				"Na refinaria, combine o bruto com a amostra. A 160 FE/t por 8 s você obtém duas unidades para a célula térmica. A amostra fica na máquina."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e lingote de Calorite. Rende uma unidade por ciclo."
+			]
+			icon: { id: "ascensioncore:solarite_ingot" }
+			id: "661AC3E6B5F4606C"
+			optional: true
+			rewards: [{
+				id: "63D46DDA9E312D7B"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "672B8BFEB6DF0CC3"
+				item: { count: 1, id: "ascensioncore:solarite_ingot" }
+				type: "item"
+			}]
+			title: "Refinar Solarita"
+			x: 4.0d
+			y: 6.800000000000001d
+		}
+		{
+			dependencies: ["619B8A6FB884D9E9", "4E52762D6C3A5A5B"]
+			description: [
+				"Procure em rocha de Glacio, entre Y −16 e 48. Use Calorite de Vênus no foguete T4. Em Proxima Centauri, mantenha os quatro forros II. Há ar na superfície, mas guarde traje e O₂ para sair."
+				"No Ad Astra, leve Launch Pad, combustível de volta e O₂ reserva. Marque o pouso, recupere a nave e reabasteça antes de partir para a Terra."
+				"Siga a direção e a altura da sonda. Extraia com diamante ou melhor e leve o bruto de volta para certificar. Você vai usá-lo para a refrigeração do domínio biológico."
+			]
+			icon: { id: "ascensioncore:raw_cryonite" }
+			id: "688240A301BA7B5D"
+			optional: true
+			rewards: [{
+				id: "6398FFBFA7F2DA86"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "656AF9B7FA65625D"
+				item: { count: 1, id: "ascensioncore:raw_cryonite" }
+				type: "item"
+			}]
+			title: "Veios de Crionita"
+			x: 0.0d
+			y: 8.4d
+		}
+		{
+			dependencies: ["688240A301BA7B5D"]
+			description: [
+				"Segure o bruto na mão principal. Com um fragmento de ametista no inventário, digite /ascension_amostra cryonite."
+				"A análise deixa o bruto intacto. Na mesma equipe, repita o comando com outra ametista, sem o bruto. Se falhar, confira seu marco no Mapa Geral. Leve a amostra à Refinaria."
+			]
+			icon: { id: "ascensioncore:cryonite_sample" }
+			id: "6E19F6F990C5CBF3"
+			optional: true
+			rewards: [{
+				id: "6D67E7A5427C36DA"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "643DC4FB834C537B"
+				item: { count: 1, id: "ascensioncore:cryonite_sample" }
+				type: "item"
+			}]
+			title: "Certificar Crionita"
+			x: 2.0d
+			y: 8.4d
+		}
+		{
+			dependencies: ["6E19F6F990C5CBF3", "6B6375D66EB86080"]
+			description: [
+				"Na refinaria, combine o bruto com a amostra. A 160 FE/t por 8 s você obtém duas unidades para a refrigeração do domínio biológico. A amostra fica na máquina."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e gelo compactado. Rende uma unidade por ciclo."
+			]
+			icon: { id: "ascensioncore:cryonite_crystal" }
+			id: "6C6C6552C4C5B62E"
+			optional: true
+			rewards: [{
+				id: "6787FECE7AEC8C71"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "68E211862E8394E7"
+				item: { count: 1, id: "ascensioncore:cryonite_crystal" }
+				type: "item"
+			}]
+			title: "Refinar Crionita"
+			x: 4.0d
+			y: 8.4d
+		}
+		{
+			dependencies: ["619B8A6FB884D9E9", "364FDEF075F1EFAD"]
+			description: [
+				"Procure em pedra do End nas terras altas e médias das ilhas exteriores, entre Y 36 e 68. Após o Dragão, atravesse o portal pequeno com uma pérola. Marque a passagem de volta, leve outra pérola e evite cavar para baixo."
+				"Siga a direção e a altura da sonda. Extraia com diamante ou melhor e leve o bruto de volta para certificar. Você vai usá-lo para o ressonador."
+			]
+			icon: { id: "ascensioncore:raw_voidium" }
+			id: "6C3516B8CEF9B6BB"
+			optional: true
+			rewards: [{
+				id: "6D2CFA2DDFD03099"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6423DADC799B103A"
+				item: { count: 1, id: "ascensioncore:raw_voidium" }
+				type: "item"
+			}]
+			title: "Veios de Vóidio"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["6C3516B8CEF9B6BB"]
+			description: [
+				"Segure o bruto na mão principal. Com um fragmento de ametista no inventário, digite /ascension_amostra voidium."
+				"A análise deixa o bruto intacto. Na mesma equipe, repita o comando com outra ametista, sem o bruto. Se falhar, confira seu marco no Mapa Geral. Leve a amostra à Refinaria."
+			]
+			icon: { id: "ascensioncore:voidium_sample" }
+			id: "66535D894007D07D"
+			optional: true
+			rewards: [{
+				id: "641569D3CA6B8E80"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "68FA5D8CFE1DD39C"
+				item: { count: 1, id: "ascensioncore:voidium_sample" }
+				type: "item"
+			}]
+			title: "Certificar Vóidio"
+			x: 2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["66535D894007D07D", "6B6375D66EB86080"]
+			description: [
+				"Na refinaria, combine o bruto com a amostra. A 192 FE/t por 9 s você obtém duas unidades para o ressonador. A amostra fica na máquina."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e fruta do coro. Rende uma unidade por ciclo."
+			]
+			icon: { id: "ascensioncore:voidium_ingot" }
+			id: "6B53FBC18D382061"
+			optional: true
+			rewards: [{
+				id: "6DF16FB814754378"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6096CBADD8429796"
+				item: { count: 1, id: "ascensioncore:voidium_ingot" }
+				type: "item"
+			}]
+			title: "Refinar Vóidio"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["619B8A6FB884D9E9", "364FDEF075F1EFAD"]
+			description: [
+				"Procure em rocha de carbono nos sulcos de Fobos, entre Y −36 e 24. Com Desh lunar, faça o foguete T2. Vista o traje pressurizado com O₂ e os quatro forros I do Curios. Se vier cedo, guarde o bruto até a Era IX."
+				"No Ad Astra, leve Launch Pad, combustível de volta e O₂ reserva. Marque o pouso, recupere a nave e reabasteça antes de partir para a Terra."
+				"Siga a direção e a altura da sonda. Extraia com diamante ou melhor e leve o bruto de volta para certificar. Você vai usá-lo para a liga astral e a quântica."
+			]
+			icon: { id: "ascensioncore:raw_astralium" }
+			id: "64AA3C11909CEEF2"
+			optional: true
+			rewards: [{
+				id: "64174AA21EB4961E"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "63B353D07EE144AE"
+				item: { count: 1, id: "ascensioncore:raw_astralium" }
+				type: "item"
+			}]
+			title: "Veios de Astrálio"
+			x: 0.0d
+			y: 11.600000000000001d
+		}
+		{
+			dependencies: ["64AA3C11909CEEF2"]
+			description: [
+				"Segure o bruto na mão principal. Com um fragmento de ametista no inventário, digite /ascension_amostra astralium."
+				"A análise deixa o bruto intacto. Na mesma equipe, repita o comando com outra ametista, sem o bruto. Se falhar, confira seu marco no Mapa Geral. Leve a amostra à Refinaria."
+			]
+			icon: { id: "ascensioncore:astralium_sample" }
+			id: "61CD4869DDFE6E14"
+			optional: true
+			rewards: [{
+				id: "6432EB114D9E623C"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6A0DD94CBEDAE5AF"
+				item: { count: 1, id: "ascensioncore:astralium_sample" }
+				type: "item"
+			}]
+			title: "Certificar Astrálio"
+			x: 2.0d
+			y: 11.600000000000001d
+		}
+		{
+			dependencies: ["61CD4869DDFE6E14", "6B6375D66EB86080"]
+			description: [
+				"Na refinaria, combine o bruto com a amostra. A 192 FE/t por 9 s você obtém duas unidades para a liga astral e a quântica. A amostra fica na máquina."
+				"Para produção contínua no Fabricador, use a mesma amostra, diamante, fragmento de ametista e lingote de Ostrum. Rende uma unidade por ciclo."
+			]
+			icon: { id: "ascensioncore:astralium_ingot" }
+			id: "6EA5E4D6005A5F73"
+			optional: true
+			rewards: [{
+				id: "656E24FD9B5184DD"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6435F344F23527CB"
+				item: { count: 1, id: "ascensioncore:astralium_ingot" }
+				type: "item"
+			}]
+			title: "Refinar Astrálio"
+			x: 4.0d
+			y: 11.600000000000001d
+		}
+	]
+	title: "Expedições e amostras"
+}

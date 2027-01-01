@@ -1,0 +1,336 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ascensioncore_modular"
+	group: "113CF6BCDD285672"
+	icon: { id: "ascensioncore:modification_station" }
+	id: "637A84323FB568C0"
+	order_index: 204
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["6BB38D085014FFE7"]
+			description: [
+				"Monte a estação com carcaça de precisão, bancada de ferraria, comparador e bloco de cobre. Ligue FE em qualquer face."
+				"Abra com a mão vazia e confira se a reserva da estação aumenta. Faça uma Reserva na grade enquanto prepara a primeira ferramenta."
+			]
+			icon: { id: "ascensioncore:modification_station" }
+			id: "6C31835F4A0DB995"
+			optional: true
+			rewards: [{
+				id: "63B7E584AB0DED1F"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6021EEB9D61179D8"
+				item: { count: 1, id: "ascensioncore:modification_station" }
+				type: "item"
+			}]
+			title: "A bancada energizada"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C31835F4A0DB995"]
+			description: [
+				"Na bancada, use bloco de cobre, bloco de redstone, quartzo e repetidor. Mais tarde, a Montadora dispensa o repetidor."
+				"O módulo aumenta o limite de FE da peça em 50%. A carga vem da estação. Confira o total antes e depois de instalar."
+			]
+			icon: { id: "ascensioncore:module_battery" }
+			id: "6B20E5562BAC8194"
+			optional: true
+			rewards: [{
+				id: "6579E7B5DAD1BBC2"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "637238D9F2ABBB78"
+				item: { count: 1, id: "ascensioncore:module_battery" }
+				type: "item"
+			}]
+			title: "Uma reserva maior"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B20E5562BAC8194", "6C8B13CFE8F86DB3"]
+			description: [
+				"Monte o capacete com cinco Ligas de Ascêndio e um lingote de cobre. Na estação, deixe o capacete à esquerda e a Reserva no centro."
+				"Use Instalar com 1.000 FE. Confira a lista. O capacete tem um ponto, independente das demais peças. Desativar mantém o ponto ocupado."
+			]
+			icon: { id: "ascensioncore:ascendium_helmet" }
+			id: "62C9A872A23B6B89"
+			optional: true
+			rewards: [{
+				id: "68FA5A35F739BC2A"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6E0AC25E1B581C16"
+				item: { count: 1, id: "ascensioncore:ascendium_helmet" }
+				type: "item"
+			}]
+			title: "Instalar na peça"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65C4C405AA259958", "6C31835F4A0DB995"]
+			description: [
+				"Na Montadora, combine rotor, Liga de Ascêndio e maçã dourada. Instale Regeneração no peitoral e use Carregar. Cada clique transfere até 8.192 FE."
+				"A cura gasta 700 FE por ponto a cada quatro segundos. Para cuidar da fome, Alimentação exige comida simples no inventário."
+			]
+			icon: { id: "ascensioncore:module_regeneration" }
+			id: "657253C021F0599F"
+			optional: true
+			rewards: [{
+				id: "64BBBE9355019B5F"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "652B4D85F564174F"
+				item: { count: 1, id: "ascensioncore:module_regeneration" }
+				type: "item"
+			}]
+			title: "Transferir energia"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["62C9A872A23B6B89", "63878E41C8685632"]
+			description: [
+				"Na Montadora, junte a Liga Abissal, cenoura dourada e luneta. Retire a Reserva do capacete de Ascêndio para liberar o ponto."
+				"Instale Visão e selecione a linha para Alternar. Se escurecer, confira os 60 FE/s. Para mergulho, troque pela Respiração Aquática."
+			]
+			icon: { id: "ascensioncore:module_vision" }
+			id: "607C54D1778DD5E1"
+			optional: true
+			rewards: [{
+				id: "644B66A3E21A0DFF"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6DC87DD9A0E62600"
+				item: { count: 1, id: "ascensioncore:module_vision" }
+				type: "item"
+			}]
+			title: "Controle de campo"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["63878E41C8685632", "6C31835F4A0DB995"]
+			description: [
+				"Combine Liga Abissal, funil e baú na Montadora. Instale em uma picareta carregada e teste um bloco. O que não couber fica no chão."
+				"Selecione Coleta e use Retirar com a saída direita livre. Reinstale a unidade em outra ferramenta compatível."
+			]
+			icon: { id: "ascensioncore:module_collect" }
+			id: "687B4E24F16A23C7"
+			optional: true
+			rewards: [{
+				id: "6F72ED3AD6FB5770"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "65B33C67E073B27B"
+				item: { count: 1, id: "ascensioncore:module_collect" }
+				type: "item"
+			}]
+			title: "Extrair e reaproveitar"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B20E5562BAC8194", "6838AB790C05AD9F"]
+			description: [
+				"Selecione a Reserva instalada, coloque uma célula térmica no centro e use Evoluir. Para automatizar, envie o módulo anterior e a célula à Montadora."
+				"Confira se Reserva II substituiu a anterior e dobrou a capacidade original. Gaste a carga excedente. Libere a saída e use Retirar. Passe a Reserva II pelo inventário para a missão registrar a posse, depois reinstale."
+			]
+			icon: { id: "ascensioncore:module_battery_plus" }
+			id: "6D8E49EB930B9577"
+			optional: true
+			rewards: [{
+				id: "614313607673F67F"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "61D1B5F916F3DED6"
+				item: { count: 1, id: "ascensioncore:module_battery_plus" }
+				type: "item"
+			}]
+			title: "Evoluir a reserva"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6342DF0019FCA887", "6C31835F4A0DB995"]
+			description: [
+				"Na Montadora, use Liga Interplanetária, comparador e papel. Instale na broca ou numa ferramenta com Área e pontos disponíveis."
+				"Selecione Filtro, ponha um bloco no centro e alterne inclusão ou exclusão. Uma amostra vazia bloqueia o corte. Teste com duas rochas distintas."
+			]
+			icon: { id: "ascensioncore:module_filter" }
+			id: "6D36A6B429D595D0"
+			optional: true
+			rewards: [{
+				id: "6AA0FB08AF767645"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "626AB788B3579BCB"
+				item: { count: 1, id: "ascensioncore:module_filter" }
+				type: "item"
+			}]
+			title: "Definir o corte"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "64D12149E0A9DF7B"]
+			description: [
+				"Produza no Fabricador com ligas Astral e Quântica, ressonador e fragmento de netherita. Gasta um ponto, funciona sem FE e restaura o desgaste anterior na remoção."
+				"Astral e Ascensão já são inquebráveis. Interplanetário e Vazio se reparam com FE quando vestidos ou na mão principal. Não combine os dois módulos de manutenção."
+			]
+			icon: { id: "ascensioncore:module_eternal" }
+			id: "6E595AB4F7F48662"
+			optional: true
+			rewards: [{
+				id: "6C1E81D85B06CB81"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "62299529DF9B4D1D"
+				item: { count: 1, id: "ascensioncore:module_eternal" }
+				type: "item"
+			}]
+			title: "Preservar a peça"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "679AD9862434F9D6"]
+			description: [
+				"No Fabricador, combine ligas Astral e Quântica com um rotor. Use três pontos em uma picareta astral ou superior. Retire Área 3×3 antes de instalar."
+				"Clique com o botão direito na face do bloco. Em multiferramentas, ative o modo de área. O corte custa 480 FE por bloco. Desative Ultimine e respeite os claims. Afixos e gemas Radial do Apotheosis impedem a área do Core."
+				"Escolha Fortuna ou Toque Suave, inclusive nos encantamentos. Toque Suave também impede Fundição."
+			]
+			icon: { id: "ascensioncore:module_area_wide" }
+			id: "6DF561A273EF6E14"
+			optional: true
+			rewards: [{
+				id: "62E7203020BC5937"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6EDF97DF1ED28021"
+				item: { count: 1, id: "ascensioncore:module_area_wide" }
+				type: "item"
+			}]
+			title: "Ferramentas cósmicas"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6A913FD78518BD15"]
+			description: [
+				"No Fabricador, combine a insígnia com Liga da Ascensão, ressonador e Liga Quântica. Aqui a insígnia é consumida. Use-a primeiro na fábrica se quiser ampliar a produção."
+				"Instale no peitoral final. A Síntese usa os três pontos e transfere até 512 FE por segundo a cada outra peça vestida. Confira a carga das botas e recarregue o peitoral."
+			]
+			icon: { id: "ascensioncore:module_synthesis" }
+			id: "61BDE565401CE08D"
+			optional: true
+			rewards: [{
+				id: "6100CD86845E6557"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "60F69D9F535E545C"
+				item: { count: 1, id: "ascensioncore:module_synthesis" }
+				type: "item"
+			}]
+			title: "Reserva compartilhada"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["63890CF0090B1D7E", "648321AF51650425"]
+			description: [
+				"Na Montadora, combine Aço Lunar, sensor orbital e vidro. Instale no peitoral lunar, vista o traje completo e encha o tanque."
+				"Com O₂ e FE o suporte economiza gás em ciclos alternados. Leve reserva. Respiração Aquática não funciona no vácuo."
+			]
+			icon: { id: "ascensioncore:module_oxygen" }
+			id: "67638D9190AC36F4"
+			optional: true
+			rewards: [{
+				id: "6959E82214BA9DB4"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "658A8AAB33B37797"
+				item: { count: 1, id: "ascensioncore:module_oxygen" }
+				type: "item"
+			}]
+			title: "Cada tanque conta"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6342DF0019FCA887", "65C4C405AA259958"]
+			description: [
+				"Na Montadora, use Liga Interplanetária, rotor e carga de fogo. Instale no peitoral com dois pontos livres. No mundo normal, em área permitida, corra e salte olhando para cima."
+				"Se o servidor permitir voo, são até 20 ticks a 240 FE/t. Pouse para repor o tempo. Voo Orbital usa três pontos e até 120 ticks a 420 FE/t. Planeje a queda antes de testar."
+			]
+			icon: { id: "ascensioncore:module_flight" }
+			id: "615993A6B7160AC6"
+			optional: true
+			rewards: [{
+				id: "6D0B5D63A81ADC5D"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6841579175E349C8"
+				item: { count: 1, id: "ascensioncore:module_flight" }
+				type: "item"
+			}]
+			title: "O primeiro impulso"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "679AD9862434F9D6"]
+			description: [
+				"No Fabricador, combine Liga Astral, célula térmica e escudo. Instale no peitoral com dois pontos livres. Cada ponto absorvido custa 400 FE."
+				"O Escudo reduz até 35% do golpe, com reserva de seis pontos. A reserva se recupera um ponto a cada dois segundos. Trocar de peitoral não a repõe. Escudo II ocupa três pontos e chega a 45%."
+			]
+			icon: { id: "ascensioncore:module_shield" }
+			id: "692484012E8A30F5"
+			optional: true
+			rewards: [{
+				id: "6048111F1BB97B26"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6DD76281711C2914"
+				item: { count: 1, id: "ascensioncore:module_shield" }
+				type: "item"
+			}]
+			title: "Defesa em pulsos"
+			x: 2.0d
+			y: 6.0d
+		}
+	]
+	title: "Equipamento modular"
+}

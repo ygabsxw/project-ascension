@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#ascensioncore:ore_habitats/solarite",
+  "features": "ascensioncore:solarite_ore",
+  "step": "underground_ores"
+}
