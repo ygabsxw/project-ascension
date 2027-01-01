@@ -992,7 +992,7 @@ public final class Medicao {
         var pos = new BlockPos.MutableBlockPos();
         for (int x = c.minX() - 6; x <= c.maxX() + 6; x++)
             for (int z = c.minZ() - 6; z <= c.maxZ() + 6; z++)
-                for (int y = c.minY() + 8; y <= c.maxY() + 8; y++) {
+                for (int y = c.minY(); y <= c.maxY() + 8; y++) { // desde o fundo: os túneis da estação ficam ali
                     var b = nivel.getBlockState(pos.set(x, y, z));
                     boolean pisou = alcancadas.contains(pos);
                     if (!b.isAir() || pisou)
