@@ -59,6 +59,14 @@ public class Probe {
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
             event.getDispatcher().register(Commands.literal("f20test").requires(s -> s.hasPermission(4))
                 .executes(c -> verify(c.getSource().getServer()))
+                .then(Commands.literal("recipes").executes(c -> {
+                    try {
+                        return GearCheck.workshop(c.getSource().getServer().overworld());
+                    } catch (RuntimeException e) {
+                        System.out.println("F21 workshop FAIL " + e);
+                        throw e;
+                    }
+                }))
                 .then(Commands.literal("industry").executes(c -> industry(c.getSource().getServer().overworld(),false)))
                 .then(Commands.literal("automation").executes(c -> automation(c.getSource().getServer().overworld())))
                 .then(Commands.literal("drill").executes(c -> drillClaims(c.getSource().getServer())))
@@ -91,6 +99,7 @@ public class Probe {
                     || tool.getDamageValue()!=33 || Modules.charge(tool)!=8192) errors++;
             } else System.out.println("F21 no prior chest");
             if (verify(server)==0) errors++;
+            if (GearCheck.workshop(level)==0) errors++;
             if (industry(level,false)==0) errors++;
             var entity=level.getBlockEntity(PANEL);
             var tag=entity.saveWithFullMetadata(level.registryAccess());
@@ -132,7 +141,7 @@ public class Probe {
                 check(item.getDefaultInstance().is(TagKey.create(Registries.ITEM,ResourceLocation.parse("replication:"+tag))),tag+" "+item);
             protectedCount++;
         }
-        check(count==206 && protectedCount==242, "coverage "+protectedCount);
+        check(count==206 && protectedCount==246, "coverage "+protectedCount);
         System.out.println("F20 items "+count+" protected="+protectedCount+" economy errors "+failures);
         for (String tool : List.of("interplanetary_drill","astral_multitool","ascension_multitool","energy_ring")) {
             ItemStack stack=new ItemStack(Core.item(tool));
@@ -147,7 +156,9 @@ public class Probe {
                 "megacells:cells/cell_component_256m","draconicevolution:tools/draconic_staff",
                 "draconicevolution:tools/chaotic_bow","ascensioncore:infinity_batch",
                 "justdirethings:time_wand","mekanism:module_gravitational_modulating_unit",
-                "draconicevolution:tools/chaotic_staff")) {
+                "draconicevolution:tools/chaotic_staff", "draconicevolution:tools/draconic_chestpiece",
+                "draconicevolution:tools/chaotic_chestpiece", "draconicevolution:tools/chaotic_pickaxe",
+                "buildinggadgets2:gadget_destruction")) {
             var holder=server.getRecipeManager().byKey(ResourceLocation.parse(recipe));
             check(holder.isPresent(),recipe);
             holder.ifPresent(h -> {

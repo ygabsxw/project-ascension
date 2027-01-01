@@ -1,4 +1,5 @@
 """Run after bundle.py. No player directories or Minecraft runtime required."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -9,9 +10,12 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 repo=Path(__file__).resolve().parents[2]
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--bundle',type=Path,default=repo/'dist/f21/artifacts/phase21-0.21.1-dev.zip')
+bundle=parser.parse_args().bundle
 with TemporaryDirectory() as temp:
     root=Path(temp)
-    with ZipFile(repo/'dist/f21/artifacts/phase21-0.21.1-dev.zip') as archive:
+    with ZipFile(bundle) as archive:
         assert archive.testzip() is None
         archive.extractall(root/'bundle')
     profile=root/'profile'

@@ -152,14 +152,16 @@ test("todos os IDs do núcleo recebem as três restrições do Replication", () 
   for (const item of ["powah:nitro_crystal_block", "mysticalagriculture:nitro_crystal_seeds",
     "megacells:256m_crafting_storage", "megacells:portable_item_cell_256m", "avaritia:infinity_nugget",
     "ascension:ascension_core", "draconicevolution:chaotic_staff", "justdirethings:time_wand",
-    "mekanism:module_gravitational_modulating_unit"]) assert.ok(blocked.values.includes(item), item);
+    "mekanism:module_gravitational_modulating_unit", "buildinggadgets2:gadget_destruction",
+    "draconicevolution:draconic_chestpiece", "draconicevolution:chaotic_chestpiece",
+    "draconicevolution:chaotic_pickaxe"]) assert.ok(blocked.values.includes(item), item);
   for (const rule of ["skip_calculation", "cant_be_scanned", "cant_be_disintegrated"]) {
     assert.deepEqual(readTag("replication/tags/item/" + rule),
       { replace: false, values: ["#ascensioncore:protected"] });
   }
 });
 
-test("quatorze substituições preservam os serializers, resultados e parâmetros industriais originais", {
+test("dezoito substituições preservam os serializers, resultados e parâmetros industriais originais", {
   skip: !process.env.F20_BASE_MODS && "Defina F20_BASE_MODS com o diretório mods da base fixada",
 }, () => {
   const { execFileSync } = require("node:child_process");
@@ -178,10 +180,14 @@ test("quatorze substituições preservam os serializers, resultados e parâmetro
     "justdirethings-1.5.7.jar": [["justdirethings", "time_wand", "cryogenic_alloy"]],
     "Powah-6.2.10.jar": [["powah", "energizing/nitro_crystal", "solar_alloy"]],
     "megacells-4.11.0.jar": [["megacells", "cells/cell_component_256m", "quantum_alloy"]],
+    "buildinggadgets2-21.1.1.jar": [["buildinggadgets2", "gadget_destruction", "precision_rotor"]],
     "Draconic-Evolution-1.21.1-3.1.4.633.jar": [
       ["draconicevolution", "tools/draconic_staff", "astral_alloy"],
       ["draconicevolution", "tools/chaotic_bow", "quantum_alloy"],
       ["draconicevolution", "tools/chaotic_staff", "astral_alloy"],
+      ["draconicevolution", "tools/draconic_chestpiece", "thermal_cell"],
+      ["draconicevolution", "tools/chaotic_chestpiece", "quantum_alloy"],
+      ["draconicevolution", "tools/chaotic_pickaxe", "astral_alloy"],
     ],
   };
   const originals = new Map();
@@ -217,7 +223,7 @@ test("quatorze substituições preservam os serializers, resultados e parâmetro
     assert.equal(patched.totalEnergy, original.totalEnergy);
     assert.equal(patched.techLevel, original.techLevel);
     assert.deepEqual(patched.catalyst, original.catalyst);
-    if (id === "draconicevolution:tools/chaotic_staff") {
+    if (patched.type === "draconicevolution:fusion_crafting") {
       assert.equal(patched.ingredients[0].consume, true);
       assert.deepEqual(patched.ingredients.slice(1), original.ingredients.slice(1));
     }
@@ -262,5 +268,5 @@ test("receitas ausentes, alteradas ou duplicadas não removem a original", () =>
       shaped: () => ({ keepIngredient: () => ({ id() {} }) }),
     }) },
   });
-  assert.equal(warnings.length, 14);
+  assert.equal(warnings.length, 18);
 });

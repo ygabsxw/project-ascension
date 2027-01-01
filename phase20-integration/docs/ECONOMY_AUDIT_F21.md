@@ -1,5 +1,7 @@
 # Economia da campanha • F21
 
+Este registro descreve a primeira auditoria. A [revisão de crafts](F21_CRAFT_REVIEW.md) e o CSV atualizado incorporam as rotas da oficina e as proteções adicionais.
+
 **Escopo de teste.** Base 0.9.1 em `7b7886a`, overlay inativo, dados de Minecraft 1.21.1 e NeoForge 21.1.269. [F21_OP.csv](F21_OP.csv) reúne 60 produtos distintos. O campo de marco usa a restrição direta de Chapters. O acesso por materiais pode ocorrer depois dela. O custo representa um lote do JSON nativo antes da substituição. Rotas paralelas mostram saídas JSON reconhecidas, inclusive receitas condicionais. Uma referência em tabela de bloco indica recuperação potencial ao quebrá-lo, não geração espontânea nem disponibilidade em uma sala.
 
 ## Decisões

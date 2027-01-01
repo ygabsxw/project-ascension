@@ -9,6 +9,8 @@ import earth.terrarium.adastra.common.tags.ModItemTags;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -147,6 +149,65 @@ public final class GearCheck {
     private static ItemStack selectIngredient(Ingredient ingredient) {
         var options = ingredient.getItems();
         return options.length == 0 ? ItemStack.EMPTY : options[0].copy();
+    }
+
+    public static int workshop(ServerLevel level) {
+        record Batch(String recipe, String result, int count, String fixture) {}
+        var batches = List.of(
+            new Batch("drill_batch", "create:mechanical_drill", 4, "ascendium_pickaxe"),
+            new Batch("scuba_upgrade", "pneumaticcraft:scuba_upgrade", 1, "abyssal_helmet"),
+            new Batch("wireless_boosters", "ae2:wireless_booster", 4, "orbital_amulet"),
+            new Batch("eclipse_template", "justdirethings:template_eclipsealloy", 1, ""),
+            new Batch("mekasuit_helmet", "mekanism:mekasuit_helmet", 1, "abyssal_helmet"),
+            new Batch("mekasuit_bodyarmor", "mekanism:mekasuit_bodyarmor", 1, "lunar_chestplate"),
+            new Batch("mekasuit_pants", "mekanism:mekasuit_pants", 1, "solar_leggings"),
+            new Batch("mekasuit_boots", "mekanism:mekasuit_boots", 1, "cryogenic_boots"),
+            new Batch("quantum_rings", "ae2:quantum_ring", 2, "dimensional_ring")
+        );
+        for (var batch : batches) {
+            var id = Core.id("workshop_" + batch.recipe());
+            var holder = level.getRecipeManager().byKey(id).orElseThrow();
+            require(holder.value() instanceof ShapedRecipe, "shaped workshop recipe " + id);
+            var recipe = (ShapedRecipe) holder.value();
+            var slots = recipe.getIngredients().stream().map(GearCheck::selectIngredient).toList();
+            ItemStack fixture = batch.fixture().isEmpty() ? ItemStack.EMPTY : slots.stream()
+                .filter(stack -> stack.is(Core.item(batch.fixture()))).findFirst().orElseThrow();
+            if (!fixture.isEmpty()) {
+                fixture.set(DataComponents.CUSTOM_NAME, Component.literal("Gabarito de teste"));
+                if (fixture.isDamageableItem()) {
+                    var battery = Modules.module(stack("module_battery"));
+                    Modules.apply(fixture, Modules.state(fixture).edit(-1, battery, true));
+                    fixture.setDamageValue(33);
+                }
+                if (!batch.fixture().equals("orbital_amulet")) {
+                    var cell = fixture.getCapability(Capabilities.EnergyStorage.ITEM);
+                    require(cell != null && cell.receiveEnergy(8192, false) == 8192, "charge fixture " + id);
+                }
+            }
+            var input = CraftingInput.of(recipe.getWidth(), recipe.getHeight(), slots);
+            var before = fixture.copy();
+            require(recipe.matches(input, level), "match workshop recipe " + id);
+            var output = recipe.assemble(input, level.registryAccess());
+            require(BuiltInRegistries.ITEM.getKey(output.getItem()).toString().equals(batch.result())
+                && output.getCount() == batch.count(), "output workshop recipe " + id);
+            var returned = recipe.getRemainingItems(input).stream().filter(stack -> !stack.isEmpty()).toList();
+            require(before.isEmpty() ? returned.isEmpty() :
+                returned.size() == 1 && ItemStack.matches(returned.getFirst(), before)
+                    && ItemStack.matches(fixture, before), "preserve exactly one fixture " + id);
+            var missing = CraftingInput.of(recipe.getWidth(), recipe.getHeight(), slots.stream()
+                .map(stack -> stack == fixture ? ItemStack.EMPTY : stack).toList());
+            if (!before.isEmpty()) require(!recipe.matches(missing, level), "fixture required " + id);
+        }
+        var spirited = level.getRecipeManager().byKey(Core.id("workshop_spirited_batch")).orElseThrow();
+        var data = net.minecraft.world.item.crafting.Recipe.CODEC.encodeStart(
+            level.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), spirited.value())
+            .getOrThrow().getAsJsonObject();
+        require(data.get("type").getAsString().equals("powah:energizing")
+            && data.get("energy").getAsLong() == 2_500_000
+            && data.getAsJsonObject("result").get("count").getAsInt() == 3
+            && data.getAsJsonArray("ingredients").size() == 3, "energizing batch");
+        System.out.println("F21 workshop OK: 9 crafts assembled, 8 fixtures preserved, 1 energizing batch loaded");
+        return 1;
     }
 
     private static boolean hasModifier(ItemStack stack, EquipmentSlot slot, net.minecraft.core.Holder<Attribute> attribute) {

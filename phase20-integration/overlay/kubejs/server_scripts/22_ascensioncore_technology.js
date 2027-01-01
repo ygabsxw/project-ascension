@@ -16,13 +16,13 @@
     return true;
   }
 
-  function fusionUpgrade(recipe, ingredientIndex, alloy) {
+  function fusionUpgrade(recipe, ingredientIndex, tag, material) {
     var entry = recipe.ingredients && recipe.ingredients[ingredientIndex];
-    if (!entry || !entry.consume || !entry.ingredient || entry.ingredient.tag !== "c:ingots/draconium_awakened") {
+    if (!entry || !entry.consume || !entry.ingredient || entry.ingredient.tag !== tag) {
       return false;
     }
 
-    entry.ingredient = item(alloy);
+    entry.ingredient = item(material);
     return true;
   }
 
@@ -94,11 +94,27 @@
     });
 
     upgrade(event, "draconicevolution:tools/draconic_staff", "draconicevolution:draconic_staff", function (recipe) {
-      return fusionUpgrade(recipe, 0, "astral_alloy");
+      return fusionUpgrade(recipe, 0, "c:ingots/draconium_awakened", "astral_alloy");
     });
 
     upgrade(event, "draconicevolution:tools/chaotic_bow", "draconicevolution:chaotic_bow", function (recipe) {
-      return fusionUpgrade(recipe, 0, "quantum_alloy");
+      return fusionUpgrade(recipe, 0, "c:ingots/draconium_awakened", "quantum_alloy");
+    });
+
+    upgrade(event, "draconicevolution:tools/draconic_chestpiece", "draconicevolution:draconic_chestpiece", function (recipe) {
+      return recipe.techLevel === "draconic" && fusionUpgrade(recipe, 0, "c:ingots/netherite", "thermal_cell");
+    });
+
+    [["chaotic_chestpiece", "quantum_alloy"], ["chaotic_pickaxe", "astral_alloy"]].forEach(function (part) {
+      var output = "draconicevolution:" + part[0];
+      upgrade(event, "draconicevolution:tools/" + part[0], output, function (recipe) {
+        return recipe.techLevel === "chaotic" && fusionUpgrade(recipe, 0, "c:ingots/draconium_awakened", part[1]);
+      });
+    });
+
+    // Demolição em volume pede a primeira oficina. As ferramentas de construção continuam acessíveis.
+    upgrade(event, "buildinggadgets2:gadget_destruction", "buildinggadgets2:gadget_destruction", function (recipe) {
+      return shapedUpgrade(recipe, ["iri", "ere", "ili"], ["iri", "eRe", "ili"], { R: "precision_rotor" });
     });
 
     // Resfriamento para a aceleração, sem alterar multiplicador nem custo do fluido.
