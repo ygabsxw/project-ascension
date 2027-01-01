@@ -24,6 +24,23 @@ import teste_geracao as tg
 SCRIPT = "kubejs/server_scripts/08_ascension_ruas.js"
 
 
+def trechos(log):
+    """Trechos com desnível que o script viu, e os pares que se continuam dos dois lados de uma divisa de chunk."""
+    linhas, lances = {}, 0
+    for linha in log.splitlines():
+        if "RUAS_S " in linha:
+            lado, ini, fim, posta, x, y, z, alto = linha.split("RUAS_S ", 1)[1].split()[:8]
+            linhas.setdefault(lado, set()).add((int(ini), int(fim), int(posta), int(x), int(y), int(z), int(alto)))
+        elif "RUAS_T " in linha:
+            lances += int(linha.split("RUAS_T ", 1)[1].split()[6])
+    todos = [t for v in linhas.values() for t in v]
+    duplas = [[t[3], t[4], t[5]] for v in linhas.values() for t in v for u in v
+              if t[2] and u[2] and u[0] == t[1] + 1 and u[0] % 16 == 0]
+    return {"lances_de_degrau": lances, "trechos_para_escada_de_mao": len(todos), "com_escada": sum(t[2] for t in todos),
+            "sem_escada": [[t[3], t[4], t[5], t[6], t[1] - t[0] + 1] for t in todos if not t[2]][:40],
+            "sem_escada_total": sum(not t[2] for t in todos), "divisa_com_duas": len(duplas), "divisa_exemplos": duplas[:6]}
+
+
 def instrumentar(texto):
     def troca(a, b):
         nonlocal texto
@@ -31,7 +48,14 @@ def instrumentar(texto):
         texto = texto.replace(a, b)
 
     troca("let ruaFalhou = false", "let ruaFalhou = false\nconst ruaSistema = Java.loadClass('java.lang.System')\n"
-          "let ruaNulos = 0, ruaVizinhos = 0")
+          "let ruaNulos = 0, ruaVizinhos = 0, ruaPosta = 0, ruaLances = 0, ruaTrechos = []")
+    for sinal in ("-", "+"):
+        troca(f"ruaDeMao(chunk, pontos[meio{sinal}d])) break",
+              f"ruaDeMao(chunk, pontos[meio{sinal}d])) {{ ruaPosta = 1; break }}")
+    troca("      ini = i\n", "      ruaTrechos.push([linha, pontos[ini].pos, pontos[i-1].pos, ruaPosta, pontos[ini].a.x, "
+          "pontos[ini].a.y, pontos[ini].a.z, pontos[ini].b.y - pontos[ini].a.y].join(' '))\n      ruaPosta = 0\n      ini = i\n")
+    troca("&& ruaLance(chunk, colunas, Number(chave), passo, b.y-a.y, lado)) continue",
+          "&& ruaLance(chunk, colunas, Number(chave), passo, b.y-a.y, lado)) { ruaLances++; continue }")
     troca("if (!origem) continue", "if (!origem) { ruaNulos++; continue }")
     troca("if (!parte) continue", "if (!parte) { ruaVizinhos++; continue }")
     troca("    ruaCarregar(event)\n", """    if (!event.isNewChunk() || event.getLevel().isClientSide()) return
@@ -41,11 +65,14 @@ def instrumentar(texto):
     while (it.hasNext()) if (String(reg.getKey(it.next())) === 'ascension:residential_suburb') tipo = 'bairro'
     ruaNulos = 0
     ruaVizinhos = 0
+    ruaLances = 0
+    ruaTrechos = []
     const t0 = ruaSistema.nanoTime()
     ruaCarregar(event)
     const us = Math.round((ruaSistema.nanoTime() - t0) / 1000)
     const p = event.getChunk().getPos()
-    console.info('RUAS_T ' + tipo + ' ' + us + ' ' + ruaNulos + ' ' + ruaVizinhos + ' ' + p.x + ' ' + p.z)
+    console.info('RUAS_T ' + tipo + ' ' + us + ' ' + ruaNulos + ' ' + ruaVizinhos + ' ' + p.x + ' ' + p.z + ' ' + ruaLances)
+    for (let i = 0; i < ruaTrechos.length; i++) console.info('RUAS_S ' + ruaTrechos[i])
 """)
     return texto
 
@@ -177,6 +204,7 @@ def main():
                                     "media_us": round(statistics.mean(us)), "p95_us": us[int((len(us) - 1) * .95)],
                                     "max_us": us[-1], "com_inicio_nulo": sum(x[1] > 0 for x in v),
                                     "vizinhos_nulos": sum(x[2] for x in v)}
+    resultado["trechos"] = trechos((a.saida / "tempo.log").read_text(encoding="utf-8"))
     for carga in resultado.get("cargas", []):
         px, pz = carga["pivo"]
         perto = [x for x in amostras.get("bairro", []) if abs(x[3] * 16 - px) <= 96 and abs(x[4] * 16 - pz) <= 96]
