@@ -96,12 +96,36 @@ def check_profiles():
             assert "c7m1mi73" in {m["project_id"] for m in servers[profile]}, "Packet Fixer fora do servidor"
             assert "lfHFW1mp" not in {m["project_id"] for m in servers[profile]}, "JourneyMap é só do cliente"
             assert not any(n.startswith(("kubejs/client_scripts/", "schematics/")) for n in server.namelist())
+            for path in (pack.MATERIALS, "config/spark/config.json"):
+                assert client.read("overrides/" + path) == server.read(path)
+            assert json.loads(server.read("config/spark/config.json"))["backgroundProfiler"] is False
+            catalog = json.loads(server.read(pack.MATERIALS))
+            assert len({m["name"] for m in catalog}) == len(catalog) == 12
+            expected = json.loads(server.read("server-lock.json"))["neovitae_sha256"]
+            with TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                path = root / pack.MATERIALS
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps(catalog, sort_keys=True))
+                pack.check_catalog(root, expected)
+                path.write_text("[]")
+                try:
+                    pack.check_catalog(root, expected)
+                except ValueError:
+                    assert path.read_text() == "[]"
+                else:
+                    raise AssertionError("Catálogo do Neo Vitae divergente aceito")
             script = "kubejs/client_scripts/02_ascension_desempenho.js"
             assert "overrides/" + script in client.namelist(), "Atalhos de desempenho fora do cliente"
-            for system in ("windows-placa-dedicada", "mac-apple-silicon"):
-                for name in ("options.txt", "config/sodium-options.json"):
-                    assert f"overrides/ajustes/{system}/{name}" in client.namelist()
+            assert "overrides/ajustes/aplicar_perfil.py" in client.namelist()
+            assert "overrides/ajustes/LEIA-ME.txt" in client.namelist()
+            assert not any(n.startswith("overrides/ajustes/") and n.endswith("options.txt")
+                           for n in client.namelist()), "Template sobrescreveria controles"
             assert not any(n.startswith("ajustes/") for n in server.namelist())
+            particular = "config/particular-common.toml"
+            effects = tomllib.loads(client.read("overrides/" + particular).decode())
+            assert effects["general"]["enabledEffects"] == {"fallingLeaves": False}
+            assert particular not in server.namelist()
             for name in CLIENT_ONLY:
                 assert "overrides/" + name in client.namelist(), f"{name} fora do cliente"
                 assert name not in server.namelist(), f"{name} não vai ao servidor"

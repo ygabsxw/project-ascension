@@ -42,6 +42,21 @@ def require(condition, message):
         raise ValueError(message)
 
 
+MATERIALS = "config/neovitae/materials.json"
+
+
+def catalog_hash(path):
+    data = json.loads(path.read_bytes())
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def check_catalog(root, expected):
+    path = root / MATERIALS
+    require(path.resolve() == path and path.is_file() and catalog_hash(path) == expected,
+            f"Catálogo Neo Vitae divergente em {path}. Preserve o original e o save. "
+            "Use uma cópia nova para o multiplayer e reconcilie os itens antes de migrar.")
+
+
 def describe(data):
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
@@ -306,6 +321,8 @@ def inspect_instance(lock, side, prepare, profile, versioned=False):
             download(mod, path)
         else:
             verify_file(mod, path)
+    if profile in PROFILES and (mods_dir.parent / MATERIALS).exists():
+        check_catalog(mods_dir.parent, catalog_hash(PACK / MATERIALS))
     for source, rel in overrides(profile, side):
         destination = mods_dir.parent / rel
         require(destination.resolve() == destination, f"Arquivo redirecionado: {destination}")
@@ -371,7 +388,10 @@ def build(lock, profile):
         props = (PACK / "experimental" / profile / "server/server.properties"
                  if profile == EXPERIMENTAL_PROFILE else PACK / "server-overrides/server.properties")
         bundle.writestr(zip_entry("server-overrides/server.properties"), props.read_bytes())
-    server_lock.write_bytes(describe({**lock, "mods": files_for(lock, "server")}).encode())
+    server_data = {**lock, "mods": files_for(lock, "server")}
+    if profile in PROFILES:
+        server_data["neovitae_sha256"] = catalog_hash(PACK / MATERIALS)
+    server_lock.write_bytes(describe(server_data).encode())
     with ZipFile(server, "w") as bundle:
         bundle.writestr(zip_entry("server-lock.json"), server_lock.read_bytes())
         for source, rel in overrides(profile, "server"):

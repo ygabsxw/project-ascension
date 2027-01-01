@@ -1,34 +1,29 @@
-Project Ascension · Ajustes por máquina
+Project Ascension · Perfis de vídeo
 
-O pack já vem com os valores seguros (6 chunks, 60 FPS). Use esta pasta só se quiser os valores da sua máquina.
+Feche o jogo. No launcher, abra a pasta da instância que contém mods/ e options.txt.
+O comando precisa de Python 3.11 ou superior. Execute no diretório da instância.
 
-windows-placa-dedicada   PC ou notebook com placa de vídeo dedicada (6 GB de vídeo ou mais)
-mac-apple-silicon        Mac com chip M1 ou mais novo
+macOS, Apple Silicon M5 de 16 GB
+  python3 ajustes/aplicar_perfil.py . mac-apple-silicon performance
 
-INSTALAÇÃO NOVA (jogo ainda não aberto)
-1. Abra a pasta da sua máquina.
-2. Copie options.txt e a pasta config para a pasta da instância, onde fica a pasta mods.
-3. Aceite substituir.
+Windows, no PowerShell
+  py -3 ajustes/aplicar_perfil.py . windows-gtx1650super performance
+  py -3 ajustes/aplicar_perfil.py . windows-rtx4070-laptop balanced
+  py -3 ajustes/aplicar_perfil.py . windows-rtx5060 balanced
 
-QUEM JÁ JOGA: NÃO COPIE O options.txt
-Ele apagaria suas teclas e seu volume. Mude no jogo, em Opções > Vídeo:
+Cada máquina recebe performance, balanced ou quality.
+O comando mostra uma prévia. Repita com --aplicar para gravar os ajustes.
+O script salva os arquivos originais em backup-ajustes-* na instância.
+Para desfazer, feche o jogo e restaure esses arquivos nos caminhos de origem.
+Se mudou opções depois de aplicar, restaure só os campos mostrados na prévia.
 
-                                Windows      Mac
-Distância de renderização       10           6
-Distância de simulação          5            5
-FPS máximo                      120          60
-VSync                           ligado       ligado
-Partículas                      todas        reduzidas
-Nuvens                          detalhadas   rápidas
-Níveis de mipmap                4            2
-Sombras de entidades            ligadas      desligadas
-Distância de entidades          100%         75%
-Mistura de biomas               5x5          3x3
-Shader (tecla K, desligado)     Reimagined   MakeUp
+O perfil de vídeo preserva teclas, idioma, volume, VSync, simulação e saves.
+O Distant Horizons recebe ajustes somente no perfil visual.
+O shader sugerido aparece ao fim. Use --preparar-shader com --aplicar para
+selecioná-lo no core ou visual e deixar os shaders desativados. No jogo,
+abra Opções > Vídeo > Pacotes de sombreadores para ativar e escolher o nível.
+O fallback dispensa o Iris. A escolha pode ser feita também pelos menus do jogo.
 
-MEMÓRIA E JAVA (no launcher, igual nos dois sistemas)
-Memória máxima    8704 MB em máquina de 16 GB; 10240 MB com 32 GB
-Argumentos        -XX:+UseStringDeduplication -XX:ReservedCodeCacheSize=400M
-Java              21 de 64 bits. No Mac, a versão ARM64 (aarch64), nunca a Intel
-
-Travou ou esquentou? Baixe primeiro a distância de renderização, depois as partículas.
+No launcher, use Java 21 ARM64 nativo no Mac e Java 21 x64 no Windows.
+Para as configurações de memória e o roteiro de medição, consulte a documentação
+da Fase 22. Nenhum argumento de Java é aplicado pelo script de vídeo.
