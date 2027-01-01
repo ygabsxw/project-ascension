@@ -52,22 +52,23 @@
   "floors": [
     [
       "Pátio, oficina e lanchonete",
-      4,
-      9,
-      6
+      0,
+      5,
+      2
     ],
     [
       "Coberturas e letreiro",
-      10,
-      25,
-      14
+      6,
+      21,
+      10
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 4,
+    "ground": 0,
     "spacing": 40,
     "depth": 1,
-    "radius": 56
+    "radius": 56,
+    "assentado": true
   }
 }

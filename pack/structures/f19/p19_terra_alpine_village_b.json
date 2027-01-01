@@ -55,27 +55,27 @@
   "floors": [
     [
       "Lago, capela e resgate",
-      6,
-      10,
-      7
+      0,
+      4,
+      1
     ],
     [
       "Patamar da pousada",
-      11,
-      15,
-      12
+      5,
+      9,
+      6
     ],
     [
       "Quartos e campanário",
-      16,
-      20,
-      17
+      10,
+      14,
+      11
     ],
     [
       "Sótão",
-      21,
-      28,
-      22
+      15,
+      22,
+      16
     ]
   ]
 }

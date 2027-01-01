@@ -6,7 +6,7 @@
   "start_pool": "ascension:p19_industry_recycling_yard",
   "size": 1,
   "start_height": {
-    "absolute": -4
+    "absolute": 0
   },
   "terrain_adaptation": "beard_thin",
   "max_distance_from_center": 56,

@@ -607,6 +607,11 @@ def _apply_nbt_worker(args: tuple[str, dict, dict, dict, bool]):
     air_removals = sum(1 for _, sub in pos_changes.values() if sub == "minecraft:air")
     assert sum(counts_after.values()) == old_non_air - air_removals, f"{stem}: contagem não-ar divergente"
 
+    # Primeiro distribuir o loot, depois abrir acessos e mover os barris com as tags originais.
+    from acessos_internos import ALVOS, ajustar
+    if barrels_here and stem in ALVOS:
+        counts_after = ajustar(stem, new_blocks_tags, new_pal_tags, intern_state)
+
     if changed_here > 0 and not dry_run:
         root.value["palette"] = nbt_list(TAG_COMPOUND, new_pal_tags)
         root.value["blocks"] = nbt_list(TAG_COMPOUND, new_blocks_tags)

@@ -27,8 +27,8 @@
     "jurassicreborn:araucaria_planks",
     "jurassicreborn:reinforced_stone",
     "beachparty:thatch_slab",
-    "jurassicreborn:araucaria_log",
     "beachparty:thatch",
+    "jurassicreborn:araucaria_log",
     "jurassicreborn:stripped_araucaria_log",
     "jurassicreborn:clear_glass",
     "jurassicreborn:araucaria_leaves",
@@ -60,28 +60,29 @@
   "floors": [
     [
       "Garagem sob o deque",
-      4,
-      9,
-      7
+      0,
+      5,
+      3
     ],
     [
       "Salão do posto",
-      9,
-      16,
-      12
+      5,
+      12,
+      8
     ],
     [
       "Cabine de vigia",
-      17,
-      24,
-      20
+      13,
+      20,
+      16
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 4,
+    "ground": 0,
     "spacing": 60,
     "depth": 1,
-    "radius": 88
+    "radius": 88,
+    "assentado": true
   }
 }

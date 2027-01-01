@@ -102,10 +102,10 @@
       "title": "Aeroporto Abandonado",
       "size": [
         73,
-        21,
+        19,
         43
       ],
-      "blocks_non_air": 11803,
+      "blocks_non_air": 5525,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -139,10 +139,10 @@
       "title": "Estação Ferroviária Abandonada",
       "size": [
         77,
-        20,
+        18,
         43
       ],
-      "blocks_non_air": 16732,
+      "blocks_non_air": 10112,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -333,10 +333,10 @@
       "title": "Parque de Dinossauros Abandonado",
       "size": [
         97,
-        22,
+        20,
         81
       ],
-      "blocks_non_air": 40583,
+      "blocks_non_air": 24869,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -426,10 +426,10 @@
       "title": "Base Marciana Abandonada",
       "size": [
         99,
-        30,
+        27,
         75
       ],
-      "blocks_non_air": 37933,
+      "blocks_non_air": 15659,
       "biomes": [
         "ad_astra:martian_wastelands",
         "ad_astra:martian_canyon_creek",
@@ -2242,10 +2242,10 @@
       "phase": 12,
       "size": [
         55,
-        28,
+        26,
         49
       ],
-      "blocks_non_air": 46007,
+      "blocks_non_air": 29837,
       "biomes": [
         "minecraft:forest",
         "minecraft:birch_forest",
@@ -2278,10 +2278,10 @@
           "weight": 3,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 14198,
+          "blocks_non_air": 8808,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_a.nbt"
         },
         {
@@ -2290,10 +2290,10 @@
           "weight": 2,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 16536,
+          "blocks_non_air": 11146,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_b.nbt"
         },
         {
@@ -2302,10 +2302,10 @@
           "weight": 2,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 15273,
+          "blocks_non_air": 9883,
           "nbt_file": "pack/kubejs/data/ascension/structure/medieval_hamlet_c.nbt"
         }
       ],
@@ -2323,10 +2323,10 @@
       "phase": 12,
       "size": [
         55,
-        28,
+        26,
         49
       ],
-      "blocks_non_air": 45284,
+      "blocks_non_air": 29114,
       "biomes": [
         "minecraft:forest",
         "minecraft:birch_forest",
@@ -2359,10 +2359,10 @@
           "weight": 3,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 13941,
+          "blocks_non_air": 8551,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_a.nbt"
         },
         {
@@ -2371,10 +2371,10 @@
           "weight": 2,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 16320,
+          "blocks_non_air": 10930,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_b.nbt"
         },
         {
@@ -2383,10 +2383,10 @@
           "weight": 2,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 15023,
+          "blocks_non_air": 9633,
           "nbt_file": "pack/kubejs/data/ascension/structure/industrial_village_c.nbt"
         }
       ],
@@ -2952,10 +2952,10 @@
       "phase": 12,
       "size": [
         100,
-        52,
+        50,
         86
       ],
-      "blocks_non_air": 113356,
+      "blocks_non_air": 63836,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -2987,10 +2987,10 @@
           "weight": 3,
           "size": [
             100,
-            52,
+            50,
             86
           ],
-          "blocks_non_air": 38034,
+          "blocks_non_air": 20834,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_a.nbt"
         },
         {
@@ -2999,10 +2999,10 @@
           "weight": 2,
           "size": [
             96,
-            50,
+            48,
             84
           ],
-          "blocks_non_air": 36402,
+          "blocks_non_air": 20274,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_b.nbt"
         },
         {
@@ -3011,10 +3011,10 @@
           "weight": 2,
           "size": [
             92,
-            54,
+            52,
             88
           ],
-          "blocks_non_air": 38920,
+          "blocks_non_air": 22728,
           "nbt_file": "pack/kubejs/data/ascension/structure/oil_refinery_complex_c.nbt"
         }
       ],
@@ -3051,10 +3051,10 @@
       "phase": 12,
       "size": [
         104,
-        40,
+        38,
         86
       ],
-      "blocks_non_air": 89092,
+      "blocks_non_air": 53898,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -3085,10 +3085,10 @@
           "weight": 3,
           "size": [
             104,
-            40,
+            38,
             86
           ],
-          "blocks_non_air": 42370,
+          "blocks_non_air": 24609,
           "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_a.nbt"
         },
         {
@@ -3097,10 +3097,10 @@
           "weight": 2,
           "size": [
             96,
-            36,
+            34,
             92
           ],
-          "blocks_non_air": 46722,
+          "blocks_non_air": 29289,
           "nbt_file": "pack/kubejs/data/ascension/structure/automotive_factory_b.nbt"
         }
       ],
@@ -3312,10 +3312,10 @@
       "phase": 12,
       "size": [
         55,
-        28,
+        26,
         49
       ],
-      "blocks_non_air": 45558,
+      "blocks_non_air": 29388,
       "biomes": [
         "minecraft:plains",
         "minecraft:savanna",
@@ -3344,10 +3344,10 @@
           "weight": 3,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 17236,
+          "blocks_non_air": 11846,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_a.nbt"
         },
         {
@@ -3356,10 +3356,10 @@
           "weight": 2,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 13148,
+          "blocks_non_air": 7758,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_b.nbt"
         },
         {
@@ -3368,10 +3368,10 @@
           "weight": 2,
           "size": [
             55,
-            28,
+            26,
             49
           ],
-          "blocks_non_air": 15174,
+          "blocks_non_air": 9784,
           "nbt_file": "pack/kubejs/data/ascension/structure/abandoned_data_center_c.nbt"
         }
       ],
@@ -3902,10 +3902,10 @@
       "phase": 12,
       "size": [
         47,
-        27,
+        25,
         47
       ],
-      "blocks_non_air": 61401,
+      "blocks_non_air": 56983,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -3943,10 +3943,10 @@
           "weight": 1,
           "size": [
             47,
-            27,
+            25,
             47
           ],
-          "blocks_non_air": 13051,
+          "blocks_non_air": 8633,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_ops_hub.nbt"
         },
         {
@@ -4176,10 +4176,10 @@
       "phase": 12,
       "size": [
         57,
-        30,
+        29,
         52
       ],
-      "blocks_non_air": 31851,
+      "blocks_non_air": 26115,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -4214,10 +4214,10 @@
           "weight": 3,
           "size": [
             57,
-            30,
+            29,
             52
           ],
-          "blocks_non_air": 16378,
+          "blocks_non_air": 13414,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_a.nbt"
         },
         {
@@ -4226,10 +4226,10 @@
           "weight": 2,
           "size": [
             63,
-            28,
+            27,
             44
           ],
-          "blocks_non_air": 15473,
+          "blocks_non_air": 12701,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_visitor_center_b.nbt"
         }
       ],
@@ -4482,10 +4482,10 @@
       "phase": 12,
       "size": [
         63,
-        26,
+        24,
         51
       ],
-      "blocks_non_air": 31861,
+      "blocks_non_air": 19009,
       "biomes": [
         "minecraft:jungle",
         "minecraft:sparse_jungle",
@@ -4515,10 +4515,10 @@
           "weight": 1,
           "size": [
             63,
-            26,
+            24,
             51
           ],
-          "blocks_non_air": 15451,
+          "blocks_non_air": 9025,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_a.nbt"
         },
         {
@@ -4527,10 +4527,10 @@
           "weight": 1,
           "size": [
             63,
-            26,
+            24,
             51
           ],
-          "blocks_non_air": 16410,
+          "blocks_non_air": 9984,
           "nbt_file": "pack/kubejs/data/ascension/structure/genesis_monorail_quarantine_b.nbt"
         }
       ],
@@ -4645,10 +4645,10 @@
       "phase": 12,
       "size": [
         67,
-        38,
+        36,
         53
       ],
-      "blocks_non_air": 35635,
+      "blocks_non_air": 21431,
       "biomes": [
         "minecraft:desert",
         "minecraft:savanna",
@@ -4671,10 +4671,10 @@
           "weight": 3,
           "size": [
             67,
-            38,
+            36,
             53
           ],
-          "blocks_non_air": 16779,
+          "blocks_non_air": 9677,
           "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_a.nbt"
         },
         {
@@ -4683,10 +4683,10 @@
           "weight": 2,
           "size": [
             67,
-            38,
+            36,
             53
           ],
-          "blocks_non_air": 18856,
+          "blocks_non_air": 11754,
           "nbt_file": "pack/kubejs/data/ascension/structure/terrestrial_launch_center_b.nbt"
         }
       ],
@@ -4708,10 +4708,10 @@
       "phase": 12,
       "size": [
         59,
-        30,
+        28,
         59
       ],
-      "blocks_non_air": 54657,
+      "blocks_non_air": 35677,
       "biomes": [
         "ad_astra:lunar_wastelands"
       ],
@@ -4731,10 +4731,10 @@
           "weight": 3,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 19923,
+          "blocks_non_air": 13621,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19a.nbt"
         },
         {
@@ -4743,10 +4743,10 @@
           "weight": 2,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 17495,
+          "blocks_non_air": 11224,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19b.nbt"
         },
         {
@@ -4755,10 +4755,10 @@
           "weight": 2,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 17239,
+          "blocks_non_air": 10832,
           "nbt_file": "pack/kubejs/data/ascension/structure/lunar_mining_colony_f19c.nbt"
         }
       ],
@@ -4942,10 +4942,10 @@
       "phase": 12,
       "size": [
         59,
-        30,
+        28,
         59
       ],
-      "blocks_non_air": 25033,
+      "blocks_non_air": 15810,
       "biomes": [
         "ad_astra:mercury_deltas"
       ],
@@ -4965,10 +4965,10 @@
           "weight": 3,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 12615,
+          "blocks_non_air": 7978,
           "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19a.nbt"
         },
         {
@@ -4977,10 +4977,10 @@
           "weight": 2,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 12418,
+          "blocks_non_air": 7832,
           "nbt_file": "pack/kubejs/data/ascension/structure/mercury_solar_observatory_f19b.nbt"
         }
       ],
@@ -5027,10 +5027,10 @@
       "phase": 12,
       "size": [
         59,
-        30,
+        28,
         59
       ],
-      "blocks_non_air": 26584,
+      "blocks_non_air": 16985,
       "biomes": [
         "ad_astra:glacio_snowy_barrens",
         "ad_astra:glacio_ice_peaks"
@@ -5049,10 +5049,10 @@
           "weight": 3,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 13932,
+          "blocks_non_air": 8798,
           "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_f19a.nbt"
         },
         {
@@ -5061,10 +5061,10 @@
           "weight": 2,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 12652,
+          "blocks_non_air": 8187,
           "nbt_file": "pack/kubejs/data/ascension/structure/glacio_cryo_outpost_f19b.nbt"
         }
       ],
@@ -5119,10 +5119,10 @@
       "phase": 12,
       "size": [
         55,
-        33,
+        31,
         51
       ],
-      "blocks_non_air": 35555,
+      "blocks_non_air": 18725,
       "biomes": [
         "adastraplanets:europa_ice_shell",
         "adastraplanets:titan_highlands",
@@ -5150,10 +5150,10 @@
           "weight": 3,
           "size": [
             55,
-            33,
+            31,
             51
           ],
-          "blocks_non_air": 10567,
+          "blocks_non_air": 4957,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_a.nbt"
         },
         {
@@ -5162,10 +5162,10 @@
           "weight": 2,
           "size": [
             55,
-            33,
+            31,
             51
           ],
-          "blocks_non_air": 11542,
+          "blocks_non_air": 5932,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_b.nbt"
         },
         {
@@ -5174,10 +5174,10 @@
           "weight": 2,
           "size": [
             55,
-            33,
+            31,
             51
           ],
-          "blocks_non_air": 13446,
+          "blocks_non_air": 7836,
           "nbt_file": "pack/kubejs/data/ascension/structure/outer_planets_sanctuary_c.nbt"
         }
       ],
@@ -5315,10 +5315,10 @@
       "phase": 12,
       "size": [
         59,
-        30,
+        28,
         59
       ],
-      "blocks_non_air": 44326,
+      "blocks_non_air": 33499,
       "biomes": [
         "ad_astra:martian_wastelands"
       ],
@@ -5339,10 +5339,10 @@
           "weight": 2,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 18144,
+          "blocks_non_air": 12654,
           "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19a.nbt"
         },
         {
@@ -5351,10 +5351,10 @@
           "weight": 1,
           "size": [
             59,
-            30,
+            28,
             59
           ],
-          "blocks_non_air": 26182,
+          "blocks_non_air": 20845,
           "nbt_file": "pack/kubejs/data/ascension/structure/mars_biosphere_f19b.nbt"
         }
       ],

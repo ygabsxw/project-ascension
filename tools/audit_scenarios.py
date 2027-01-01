@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 
+from assentar import corte
 from nbt_lib import read_gzip_nbt
 from audit_structure_progression import (
     DEFAULT_RULES,
@@ -104,7 +105,7 @@ def check_theme(sid, loc, name):
         raise ValueError(f"{loc}: {name} fora da Genesis")
 
 
-def inspect(sid, path, authored):
+def inspect(sid, path, authored, cortadas=0):
     loc = path.stem
     nbt = read_gzip_nbt(path)
     palette = nbt["palette"]
@@ -124,13 +125,18 @@ def inspect(sid, path, authored):
         "minecraft:blackstone",
     }
 
+    # O encaixe central vira o bloco final_state ao nascer; com o molde assentado ele fica junto das bancadas.
+    centro = {tuple(b["pos"]): b["nbt"]["final_state"].split("[")[0] for b in nbt["blocks"]
+              if b.get("nbt", {}).get("name") == "ascension:centro"}
+
     def site_get(*p):
-        b = names[grid[p]] if p in grid else ""
+        b = centro.get(p) or (names[grid[p]] if p in grid else "")
         return "create:industrial_iron_block" if b in solid_subs else b
 
     if not authored:
         expected = {}
         for (x, y, z), facing, stack in columns(loc):
+            y -= cortadas  # as cenas estão no canvas; o molde gravado perdeu o aterro (assentar.py)
             check_site(loc, (x, y, z), facing, site_get)
             for h, bid in enumerate(stack):
                 pos = x, y + h, z
@@ -190,7 +196,8 @@ def main():
         total = 0
         for part in row.get("templates", [row]):
             path = ROOT / part["nbt_file"]
-            present, count = inspect(sid, path, bool(row.get("legacy_templates")))
+            inicial = part.get("pool", row["id"]) == row["id"]
+            present, count = inspect(sid, path, bool(row.get("legacy_templates")), corte(sid) if inicial else 0)
             seen.add(path.stem)
             if count != part["blocks_non_air"]:
                 raise ValueError(f"{path.stem}: contagem divergente no manifest")

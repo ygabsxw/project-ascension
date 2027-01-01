@@ -53,34 +53,35 @@
   "floors": [
     [
       "Subestação e sopé",
-      5,
-      9,
-      7
+      0,
+      4,
+      2
     ],
     [
       "Casa de comando",
+      5,
       10,
-      15,
-      11
+      6
     ],
     [
       "Crista e torres",
-      15,
-      36,
-      18
+      10,
+      31,
+      13
     ],
     [
       "Naceles",
-      37,
-      53,
-      38
+      32,
+      48,
+      33
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 5,
+    "ground": 0,
     "spacing": 60,
     "depth": 1,
-    "radius": 60
+    "radius": 60,
+    "assentado": true
   }
 }

@@ -1,7 +1,7 @@
 {
   "antigas": {
     "abandoned_data_center": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 72,
@@ -71,7 +71,7 @@
       }
     },
     "aeronautics_hangar": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 46,
@@ -89,7 +89,7 @@
       }
     },
     "automotive_factory": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 76,
@@ -195,7 +195,7 @@
       }
     },
     "genesis_island_complex": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 80,
@@ -208,7 +208,7 @@
       }
     },
     "genesis_monorail_quarantine": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 74,
@@ -234,7 +234,7 @@
       }
     },
     "genesis_research_paddock": {
-      "start_y": -4,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 46,
@@ -243,7 +243,7 @@
       }
     },
     "genesis_visitor_center": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 72,
@@ -256,7 +256,7 @@
       }
     },
     "glacio_cryo_outpost": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 38,
@@ -287,7 +287,7 @@
       }
     },
     "industrial_village": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 68,
@@ -318,7 +318,7 @@
       }
     },
     "lunar_mining_colony": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 104,
@@ -327,7 +327,7 @@
       }
     },
     "mars_biosphere": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 76,
@@ -336,7 +336,7 @@
       }
     },
     "mars_colony_outpost": {
-      "start_y": -4,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 30,
@@ -345,7 +345,7 @@
       }
     },
     "medieval_hamlet": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 62,
@@ -358,7 +358,7 @@
       }
     },
     "mercury_solar_observatory": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 36,
@@ -389,7 +389,7 @@
       }
     },
     "oil_refinery_complex": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 74,
@@ -438,7 +438,7 @@
       }
     },
     "outer_planets_sanctuary": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 36,
@@ -447,7 +447,7 @@
       }
     },
     "rail_depot": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 44,
@@ -500,7 +500,7 @@
       }
     },
     "terrestrial_launch_center": {
-      "start_y": -3,
+      "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
         "spacing": 78,
@@ -819,7 +819,7 @@
     "p19_city_steel_mill": [
       48,
       [
-        4
+        0
       ]
     ],
     "p19_desert_oasis": [
@@ -879,7 +879,7 @@
     "p19_helios_thermal_plant": [
       67,
       [
-        1
+        0
       ]
     ],
     "p19_helios_wind_ridge": [
@@ -1057,7 +1057,7 @@
     "p19_small_prospect_mine": [
       10,
       [
-        0
+        42
       ]
     ],
     "p19_small_radio_hut": [
@@ -1150,7 +1150,7 @@
     "p19_space_mercury_crawler": [
       33,
       [
-        18
+        0
       ]
     ],
     "p19_space_orbit_debris": [
@@ -1181,7 +1181,7 @@
     "p19_space_titan_extractor": [
       35,
       [
-        5
+        0
       ]
     ],
     "p19_space_venus_vault": [

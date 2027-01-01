@@ -6,7 +6,7 @@
   "start_pool": "ascension:p19_small_trail_shelter",
   "size": 1,
   "start_height": {
-    "absolute": -3
+    "absolute": 0
   },
   "terrain_adaptation": "beard_thin",
   "max_distance_from_center": 32,

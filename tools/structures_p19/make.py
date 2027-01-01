@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 DATA = ROOT / "pack/kubejs/data/ascension"
 
+from assentar import assentar  # noqa: E402
 from nbt_lib import write_gzip_nbt  # noqa: E402
 from structures_p12 import kit as k  # noqa: E402
 from structures_p19 import base, check  # noqa: E402
@@ -97,6 +98,10 @@ def export(spec):
     if not getattr(c, "finished", False):
         k.finish(c)
     clean(c, spec.slug)
+    k_corte = assentar(spec.slug, c)
+    if spec.slug in ("p19_small_prospect_mine", "p19_small_prospect_mine_b", "p19_small_prospect_mine_c"):
+        from structures_p19.terra_pequenas import acessos_lavra
+        k_corte -= acessos_lavra(c)
     path = ROOT / f"pack/schematics/ascension_{spec.slug}.nbt" if plan else DATA / f"structure/{spec.slug}.nbt"
     write_gzip_nbt(path, c.to_nbt())
     if spec.kind == "natural" or spec.pool:
@@ -124,7 +129,11 @@ def export(spec):
                   validation=meta.pop("validation"))
     if floors:
         record["floors"] = floors
+    if k_corte and floors:
+        record["floors"] = [[n, *(max(0, v - k_corte) for v in alturas)] for n, *alturas in floors]
     if spec.kind == "natural":
+        if k_corte:
+            placement = dict(placement, ground=placement["ground"] - k_corte, assentado=True)
         record["placement"] = placement
     record.update(meta)
     save(ROOT / f"pack/structures/f19/{spec.slug}.json", record)

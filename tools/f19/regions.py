@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from f19.catalog import OUT, read, ROOT, DATA, RECORDS, save, compile_records, EMPTY, AIR
 from f19.kit import service_bay, station
+from assentar import assentar
 from nbt_lib import StructureCanvas, write_gzip_nbt
 from structures_p12.common import place_jigsaw
 from structures_p12 import kit as k
@@ -57,7 +58,9 @@ def export(key,c,title,kind,eq,manual,**extra):
     slug=PREFIX+key
     plan=kind=='schematic'
     path=ROOT/f'pack/schematics/ascension_{slug}.nbt' if plan else DATA/f'structure/{slug}.nbt'
-    write_gzip_nbt(path,k.finish(c).to_nbt())
+    c=k.finish(c)
+    k_corte=assentar(slug,c)
+    write_gzip_nbt(path,c.to_nbt())
     if not plan:
         loc='ascension:'+slug
         el=dict(element_type='minecraft:single_pool_element',location=loc,projection='rigid',processors=EMPTY)
@@ -67,6 +70,8 @@ def export(key,c,title,kind,eq,manual,**extra):
         recoverable=[] if plan else eq,recovery='Conferir ferramenta no Jade. Desligar e testar a reinstalação.' if not plan else 'Construção com materiais próprios.',
         manual=manual,compatibility='Core · operação e Schematicannon pendentes',validation='pendente')
     record.update(extra)
+    if k_corte:
+        record['placement']=dict(record['placement'],ground=record['placement']['ground']-k_corte,assentado=True)
     save(RECORDS/f'{slug}.json',record)
 
 

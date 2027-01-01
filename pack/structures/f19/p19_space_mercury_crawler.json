@@ -31,8 +31,8 @@
     "ad_astra:mercury_stone_bricks",
     "ad_astra:steel_plating",
     "createdeco:brass_sheet_metal",
-    "ad_astra:mercury_cobblestone",
     "immersiveengineering:slab_sheetmetal_steel",
+    "ad_astra:mercury_cobblestone",
     "ad_astra:iron_panel",
     "immersiveengineering:steel_fence",
     "immersiveengineering:steel_scaffolding_grate_top",
@@ -61,22 +61,23 @@
   "floors": [
     [
       "Esteiras e trilho",
-      5,
-      11,
-      8
+      1,
+      7,
+      4
     ],
     [
       "Convés e habitáculo",
-      14,
-      22,
-      19
+      10,
+      18,
+      15
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 5,
+    "ground": 1,
     "spacing": 96,
     "depth": 1,
-    "radius": 44
+    "radius": 44,
+    "assentado": true
   }
 }

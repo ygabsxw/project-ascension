@@ -56,34 +56,35 @@
   "floors": [
     [
       "Térreo",
+      1,
       5,
-      9,
-      7
+      3
     ],
     [
       "Sala de controle e fornalha",
-      10,
-      16,
-      13
+      6,
+      12,
+      9
     ],
     [
       "Caldeira",
-      20,
-      27,
-      23
+      16,
+      23,
+      19
     ],
     [
       "Chegada da galeria",
-      28,
-      35,
-      30
+      24,
+      31,
+      26
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 4,
+    "ground": 0,
     "spacing": 120,
     "depth": 1,
-    "radius": 96
+    "radius": 96,
+    "assentado": true
   }
 }

@@ -6,7 +6,7 @@
   "start_pool": "ascension:p19_space_titan_extractor",
   "size": 1,
   "start_height": {
-    "absolute": -6
+    "absolute": 0
   },
   "terrain_adaptation": "beard_thin",
   "max_distance_from_center": 48,

@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from nbt_lib import StructureCanvas, write_gzip_nbt
+from assentar import assentar, corte
 from structures_p12.entradas import acertar
 from structures_p12.identity_p18 import apply_identity
 
@@ -3332,6 +3333,8 @@ def generate_phase12(manifest):
                 if not getattr(canvas, "identidade_pronta", False):
                     apply_identity(sid, loc, canvas)
                 acertar(loc, canvas)
+                if pool_name == sid:
+                    assentar(sid, canvas)
                 path = DATA / "structure" / f"{loc}.nbt"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 write_gzip_nbt(path, canvas.to_nbt())
@@ -3365,7 +3368,7 @@ def generate_phase12(manifest):
             "start_pool": f"ascension:{sid}",
             **({"liquid_settings": "ignore_waterlogging"} if spec["ignore_waterlogging"] else {}),
             "size": spec["jigsaw_size"],
-            "start_height": {"absolute": spec["start_y"]},
+            "start_height": {"absolute": 0 if corte(sid) else spec["start_y"]},
             **({"project_start_to_heightmap": spec["heightmap"]} if spec["heightmap"] else {}),
             "max_distance_from_center": spec["max_distance_from_center"],
             "use_expansion_hack": False,
@@ -3570,6 +3573,8 @@ def main():
         elif sid == "field_lab":
             from structures_p12.mobilia import laboratorio
             laboratorio(canvas)
+        if assentar(sid, canvas):
+            start_y = 0
         nbt_path = DATA / "structure" / f"{sid}.nbt"
         write_gzip_nbt(nbt_path, canvas.to_nbt())
 

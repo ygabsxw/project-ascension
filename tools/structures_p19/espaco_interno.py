@@ -331,6 +331,25 @@ def mercury_crawler():
     rover(c, 25, land.top(25, 47) + 1, 47, "east", FOIL)
     for x, z, r in ((6, 8, 2), (58, 10, 2), (40, 6, 1), (60, 40, 2), (20, 49, 1)):
         rock(c, x, land.top(x, z), z, r, [MS, MC], rng)
+    # Dois acessos independentes. O último piso fica na base do molde,
+    # um abaixo da pista. O delta do bioma poupa tijolos e escadas do Nether.
+    tijolo = "minecraft:nether_bricks"
+    for x in (17, 18):
+        for z in range(48, 54):
+            y = G if z < 51 else G - 1
+            k.fill(c, x, G - 1, z, x, y, z, tijolo)
+            k.fill(c, x, y + 1, z, x, G + 3, z, AIR)
+        k.put(c, x, G, 50, k.stair("minecraft:nether_brick_stairs", "north"))
+    # A escada de serviço a oeste desembarca no corredor do convés.
+    for z in (23, 24):
+        for x in range(8):
+            y = G if x >= 2 else G - 1
+            k.fill(c, x, G - 1, z, x, y, z, tijolo)
+            k.fill(c, x, y + 1, z, x, G + 3, z, AIR)
+        k.put(c, 2, G, z, k.stair("minecraft:nether_brick_stairs", "east"))
+        k.fill(c, 8, G + 1, z, 8, D - 1, z, STEEL)
+        k.fill(c, 7, G + 1, z, 7, D, z, S("minecraft:ladder", facing="west", waterlogged=False))
+        k.put(c, 8, D + 1, z, AIR)
     return trim(c)
 
 

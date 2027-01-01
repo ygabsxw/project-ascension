@@ -30,9 +30,10 @@
   "validation": "pendente",
   "placement": {
     "mode": "land",
-    "ground": 4,
+    "ground": 0,
     "spacing": 86,
     "depth": 2,
-    "radius": 64
+    "radius": 64,
+    "assentado": true
   }
 }

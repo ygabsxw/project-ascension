@@ -32,22 +32,23 @@
   "floors": [
     [
       "Abrigo de equipamentos",
-      2,
-      6,
-      4
+      0,
+      4,
+      2
     ],
     [
       "Plataforma do mastro",
-      13,
-      18,
-      14
+      11,
+      16,
+      12
     ]
   ],
   "placement": {
     "mode": "land",
-    "ground": 2,
+    "ground": 0,
     "spacing": 44,
     "depth": 1,
-    "radius": 32
+    "radius": 32,
+    "assentado": true
   }
 }
