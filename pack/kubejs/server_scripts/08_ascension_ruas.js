@@ -1,12 +1,9 @@
 // O jigsaw projeta cada coluna separadamente. Só depois da decoração
 // conhecemos as duas alturas reais, inclusive nas divisas de chunks.
 const ruaPos = Java.loadClass('net.minecraft.core.BlockPos')
-const ruaChunk = Java.loadClass('net.minecraft.world.level.ChunkPos')
 const ruaMateriais = Java.loadClass('net.minecraft.world.level.block.Blocks')
 const ruaAltura = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES
-const ruaBlocos = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').BLOCK
 const ruaRegistro = Java.loadClass('net.minecraft.core.registries.Registries').STRUCTURE
-const ruaId = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const ruaDir = Java.loadClass('net.minecraft.core.Direction')
 const ruaFace = Java.loadClass('net.minecraft.world.level.block.state.properties.BlockStateProperties').HORIZONTAL_FACING
 const ruaEscada = ruaMateriais.LADDER.defaultBlockState()
@@ -17,67 +14,66 @@ const ruaLados = [[1, 0, ruaDir.WEST, ruaDir.EAST], [-1, 0, ruaDir.EAST, ruaDir.
   [0, 1, ruaDir.NORTH, ruaDir.SOUTH], [0, -1, ruaDir.SOUTH, ruaDir.NORTH]]
 const ruaEvento = Java.loadClass('net.neoforged.neoforge.event.level.ChunkEvent$Load')
 let ruaFalhou = false
-const ruaAsfalto = ['minecraft:gray_concrete', 'minecraft:white_concrete', 'minecraft:yellow_terracotta',
-  'mcwpaths:andesite_running_bond']
-// Só o piso do bairro: cascalho e pedra soltos são terreno. As outras seis
-// cidades entram depois de a nuvem aprovar este (os pisos delas estão em 4690168).
-const ruaCidades = {
-  'ascension:residential_suburb': ['minecraft:gray_terracotta', 'minecraft:andesite']
+// O molde marca um caminho de largura 1, incluindo as derivações para os lotes.
+// Só a coluna baixa é dona do lance, mesmo se passar no canto de quatro chunks.
+// A fila não guarda chunks, níveis ou jogadores. O evento não lê terreno.
+// Faixas de suburbio.rua, relativas a ascension:centro. Indexar uma vez
+// as quatro rotações e só ler os pontos possíveis, sem consultar a origem.
+const ruaChunk = Java.loadClass('net.minecraft.world.level.ChunkPos')
+const ruaMapa = {}
+function ruaPonto(x,z) {
+  for (let r=0; r<4; r++) {
+    const k = (x>>4)+','+(z>>4), p = (x&15)+16*(z&15)
+    if (!ruaMapa[k]) ruaMapa[k] = []
+    if (ruaMapa[k].indexOf(p)<0) ruaMapa[k].push(p)
+    const antigo = x
+    x = -z
+    z = antigo
+  }
+}
+for (let x=-51;x<=52;x++) ruaPonto(x,-2)
+for (let z=-5;z<=5;z++) {
+  ruaPonto(0,z)
+  if (z<=-2) { ruaPonto(-42,z); ruaPonto(42,z) }
+  if (z>=-2) { ruaPonto(-48,z); ruaPonto(48,z) }
+}
+for (let x of [-30,30]) {
+  for (let z=-2;z<=52;z++) ruaPonto(x,z)
+  for (let i=-4;i<=4;i++) { ruaPonto(x+i,34); ruaPonto(x+i,51) }
+}
+const ruaFila = []
+let ruaTick = 0
+function ruaGuia(parte, x, z, local) {
+  if (!parte || !parte.hasPrimedHeightmap(ruaAltura)) return null
+  const y = parte.getHeight(ruaAltura, x, z)
+  const piso = parte.getBlockState(new ruaPos(x, y, z))
+  if (!piso.is(ruaMateriais.POLISHED_TUFF)) return null
+  return {x:x, y:y, z:z, parte:parte, local:local}
 }
 
-function ruaLigar(chunk, fonte, caixas, pisos) {
-  const x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ()
-  const colunas = {}
-  // Ler as quatro bordas, sem pedir carga nem escrever no vizinho.
-  for (let i = 0; i < caixas.length; i++) {
-    let c = caixas[i]
-    for (let x = Math.max(c.minX(), x0-1); x <= Math.min(c.maxX(), x0+16); x++) {
-      for (let z = Math.max(c.minZ(), z0-1); z <= Math.min(c.maxZ(), z0+16); z++) {
-        let foraX = x < x0 || x >= x0+16, foraZ = z < z0 || z >= z0+16
-        if (foraX && foraZ) continue
-        let local = !foraX && !foraZ
-        let parte = local ? chunk : fonte.getChunkForLighting(x >> 4, z >> 4)
-        if (!parte) continue
-        let y = parte.getHeight(ruaAltura, x, z)
-        let piso = parte.getBlockState(new ruaPos(x, y, z))
-        if (pisos.indexOf(String(ruaBlocos.getKey(piso.getBlock()))) < 0) continue
-        colunas[(x-x0+1)*18 + (z-z0+1)] = {x:x, y:y, z:z, parte:parte, local:local}
-      }
-    }
+function ruaLigar(chunk, fonte, a) {
+  let pendente = false
+  for (let i = 0; i < ruaLados.length; i++) {
+    const lado = ruaLados[i], x = a.x+lado[0], z = a.z+lado[1]
+    const local = (x>>4) === (a.x>>4) && (z>>4) === (a.z>>4)
+    // getNow no futuro já existente. Nunca inicializar heightmap de vizinho.
+    const viz = local ? chunk : fonte.getChunkForLighting(x>>4, z>>4)
+    if (!local && (!viz || !viz.hasPrimedHeightmap(ruaAltura))) { pendente = true; continue }
+    const b = ruaGuia(viz, x, z, local)
+    if (!b || b.y-a.y < 2 || b.y-a.y > 18) continue
+    if (b.y-a.y <= 3 && ruaLance(chunk, a, b.y-a.y, lado, fonte)) return true
+    if (ruaDeMao(chunk, {a:a,b:b,lado:lado}, fonte)) return true
   }
-  const linhas = {}
-  for (let chave in colunas) {
-    let a = colunas[chave]
-    if (!a.local) continue
-    for (let i = 0; i < ruaLados.length; i++) {
-      let lado = ruaLados[i], passo = 18*lado[0] + lado[1], b = colunas[Number(chave) + passo]
-      if (!b || b.y-a.y < 2 || b.y-a.y > 18) continue
-      if (b.y-a.y <= 3 && ruaLance(chunk, colunas, Number(chave), passo, b.y-a.y, lado)) continue
-      let linha = i + ':' + (lado[0] ? a.x : a.z)
-      if (!linhas[linha]) linhas[linha] = []
-      linhas[linha].push({pos: lado[0] ? a.z : a.x, a: a, b: b, lado: lado})
-    }
-  }
-  // Escada de mão: um ponto só por trecho contínuo, o mais perto do meio que couber.
-  for (let linha in linhas) {
-    let pontos = linhas[linha].sort((p, q) => p.pos - q.pos), ini = 0
-    for (let i = 1; i <= pontos.length; i++) {
-      if (i < pontos.length && pontos[i].pos === pontos[i-1].pos + 1) continue
-      let meio = (ini + i - 1) >> 1
-      for (let d = 0; d < i - ini; d++) {
-        if (meio-d >= ini && ruaDeMao(chunk, pontos[meio-d])) break
-        if (d && meio+d < i && ruaDeMao(chunk, pontos[meio+d])) break
-      }
-      ini = i
-    }
-  }
+  return !pendente
 }
 
 // Desnível de 2 ou 3: lance de degraus dentro deste chunk, sem precisar pular.
-function ruaLance(chunk, colunas, chave, passo, alto, lado) {
-  const a = colunas[chave], novos = []
+function ruaLance(chunk, a, alto, lado, fonte) {
+  const novos = []
   for (let k = 0; k < alto; k++) {
-    let c = colunas[chave - k*passo]
+    let x = a.x-k*lado[0], z = a.z-k*lado[1]
+    if ((x>>4) !== (a.x>>4) || (z>>4) !== (a.z>>4)) return false
+    let c = k ? ruaGuia(chunk, x, z, true) : a
     if (!c || !c.local || c.y !== a.y) return false
     let topo = a.y + alto - k
     for (let y = a.y+1; y <= topo+2; y++) {
@@ -86,11 +82,11 @@ function ruaLance(chunk, colunas, chave, passo, alto, lado) {
       if (y <= topo) novos.push([p, y === topo ? ruaDegrau.setValue(ruaFace, lado[3]) : ruaCheio])
     }
   }
-  for (let j = 0; j < novos.length; j++) chunk.setBlockState(novos[j][0], novos[j][1], false)
+  for (let j = 0; j < novos.length; j++) ruaEscrever(chunk, fonte, novos[j][0], novos[j][1])
   return true
 }
 
-function ruaDeMao(chunk, ponto) {
+function ruaDeMao(chunk, ponto, fonte) {
   const a = ponto.a, b = ponto.b, lado = ponto.lado, degraus = []
   for (let y = a.y+1; y <= b.y; y++) {
     let p = new ruaPos(a.x, y, a.z), apoio = new ruaPos(b.x, y, b.z)
@@ -99,49 +95,70 @@ function ruaDeMao(chunk, ponto) {
   }
   if (!chunk.getBlockState(new ruaPos(a.x, b.y+1, a.z)).isAir()) return false
   const escada = ruaEscada.setValue(ruaFace, lado[2])
-  for (let j = 0; j < degraus.length; j++) chunk.setBlockState(degraus[j], escada, false)
+  for (let j = 0; j < degraus.length; j++) ruaEscrever(chunk, fonte, degraus[j], escada)
   return true
+}
+
+function ruaEscrever(chunk, fonte, pos, estado) {
+  chunk.setBlockState(pos, estado, false)
+  fonte.blockChanged(pos)
 }
 
 function ruaCarregar(event) {
   if (!event.isNewChunk() || event.getLevel().isClientSide()) return
   const chunk = event.getChunk(), todas = chunk.getAllReferences()
-  // O evento roda para todo chunk novo: sem referência de estrutura, nada mais é consultado.
-  if (todas.isEmpty()) return
-  const nivel = event.getLevel(), estruturas = nivel.registryAccess().registryOrThrow(ruaRegistro)
+  if (todas.isEmpty() || ruaFila.length >= 512) return
+  const estruturas = event.getLevel().registryAccess().registryOrThrow(ruaRegistro)
   const it = todas.keySet().iterator()
   while (it.hasNext()) {
-    let bairro = it.next(), pisos = ruaCidades[String(estruturas.getKey(bairro))]
-    if (pisos) ruaEstrutura(chunk, nivel, bairro, ruaAsfalto.concat(pisos))
-  }
-}
-
-function ruaEstrutura(chunk, nivel, bairro, pisos) {
-  const refs = chunk.getReferencesForStructure(bairro).iterator()
-  while (refs.hasNext()) {
-    // Consulta que nunca espera: dentro do carregamento, esperar pode travar o servidor.
-    // Se o chunk do início não estiver disponível, este trecho fica sem ligação.
-    let ref = refs.nextLong(), fonte = nivel.getChunkSource()
-    let origem = fonte.getChunkForLighting(ruaChunk.getX(ref), ruaChunk.getZ(ref))
-    if (!origem) continue
-    let inicio = origem.getStartForStructure(bairro)
-    if (!inicio || !inicio.isValid()) continue
-    let pecas = inicio.getPieces(), caixas = []
-    for (let i = 0; i < pecas.size(); i++) {
-      let p = pecas.get(i)
-      if (String(p.getElement().getProjection().getName()) === 'terrain_matching') caixas.push(p.getBoundingBox())
+    const bairro = it.next()
+    if (String(estruturas.getKey(bairro)) !== 'ascension:residential_suburb') continue
+    const pos = chunk.getPos()
+    const refs = chunk.getReferencesForStructure(bairro).iterator()
+    while (refs.hasNext()) {
+      const ref = refs.nextLong(), x = pos.getMinBlockX(), z = pos.getMinBlockZ()
+      const faixa = ruaMapa[((x>>4)-ruaChunk.getX(ref))+','+((z>>4)-ruaChunk.getZ(ref))]
+      if (faixa) ruaFila.push({x:x, z:z, faixa:faixa, i:0, fim:ruaTick+160, borda:[]})
     }
-    ruaLigar(chunk, fonte, caixas, pisos)
+    return
   }
 }
 
-// O ouvinte nativo do KubeJS não captura exceções: sem isto, um erro aqui
-// sobe para o carregamento do chunk. Perder a escada é melhor que derrubar.
+function ruaProcessar(server) {
+  ruaTick++
+  if (!ruaFila.length) return
+  const fonte = server.overworld().getChunkSource(), prazo = Date.now()+2
+  let resto = 256, turnos = Math.min(8, ruaFila.length)
+  while (turnos-- > 0 && resto > 0 && Date.now() < prazo) {
+    const t = ruaFila.shift()
+    if (t.fim < ruaTick) continue
+    const chunk = fonte.getChunkNow(t.x>>4, t.z>>4)
+    if (!chunk) continue
+    const tentativas = t.borda.length
+    let n = 0
+    while (resto > 0 && (t.i < t.faixa.length || n < tentativas)) {
+      let pos
+      if (t.i < t.faixa.length) pos = t.faixa[t.i++]
+      else { pos = t.borda.shift(); n++ }
+      const a = ruaGuia(chunk, t.x+(pos&15), t.z+(pos>>4), true)
+      if (a && !ruaLigar(chunk, fonte, a)) t.borda.push(pos)
+      resto--
+      if (!(resto & 7) && Date.now() >= prazo) break
+    }
+    if (t.i < t.faixa.length || t.borda.length) ruaFila.push(t)
+  }
+}
+
+function ruaErro(erro) {
+  if (!ruaFalhou) console.error('ascension_ruas: ' + erro)
+  ruaFalhou = true
+}
 NativeEvents.onEvent(ruaEvento, event => {
   try {
     ruaCarregar(event)
-  } catch (erro) {
-    if (!ruaFalhou) console.error('ascension_ruas: escadas desligadas neste trecho: ' + erro)
-    ruaFalhou = true
-  }
+  } catch (erro) { ruaErro(erro) }
 })
+ServerEvents.tick(event => {
+  try { ruaProcessar(event.server) } catch (erro) { ruaErro(erro) }
+})
+ServerEvents.unloaded(() => { ruaFila.length = 0 })

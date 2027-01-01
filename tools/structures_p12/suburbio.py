@@ -72,6 +72,22 @@ def rua(tipo):
         elif tipo == "longa":
             saida(c, 0, 45, "west", "parque")
             saida(c, 8, 45, "east", "baldio")
+    # Uma faixa de tufo no asfalto e ramais até as soleiras. Ao cruzar a
+    # divisa só há uma coluna candidata por passagem. Preservar o pivô.
+    eixo = 3 if avenida else 4
+    for i in range(9 if avenida else 0, n-8):
+        x, z = (i, eixo) if avenida else (eixo, i)
+        put(c, x, 0, z, "minecraft:polished_tuff")
+    for (x, y, z), (nome, _, tag) in list(c.blocks.items()):
+        if nome != "minecraft:jigsaw" or y != 1 or tag["pool"].value == VAZIO:
+            continue
+        if avenida:
+            for j in range(min(z, eixo), max(z, eixo)+1):
+                if (x, j) != (60, 5):
+                    put(c, x, 0, j, "minecraft:polished_tuff")
+        else:
+            for j in range(min(x, eixo), max(x, eixo)+1):
+                put(c, j, 0, z, "minecraft:polished_tuff")
     c.identidade_pronta = True
     return c
 
