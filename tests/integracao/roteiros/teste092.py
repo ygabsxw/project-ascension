@@ -49,7 +49,12 @@ def casos_acesso(so):
         pos = fixos.get(v[0]) or (v[1:] and (int(v[1]), int(v[2])))
         if pos:
             o.update(x=pos[0], z=pos[1])
-        if not so or v[0] in so:
+        if so and "=" in " ".join(so):  # "nome=x,z": medir naquele início
+            for item in so:
+                n, xz = item.split("=")
+                if n == v[0]:
+                    casos.append(dict(estrutura=o["estrutura"], x=int(xz.split(",")[0]), z=int(xz.split(",")[1])))
+        elif not so or v[0] in so:
             casos.append(o)
     return casos
 

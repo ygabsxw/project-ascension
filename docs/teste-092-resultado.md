@@ -1,20 +1,31 @@
 reprovado
-PARCIAL
+FINAL
 
 # Teste da 0.9.2 no servidor (revisão c4b9e4e), seed 19001918
 
-Servidor descartável em instalação limpa (NeoForge 21.1.269, Java 21, `pack.py build`), um por vez, EULA autorizada pelo dono. `pack/`, `tools/` e construções não mudaram.
+Servidor descartável em instalação limpa (NeoForge 21.1.269, Java 21, `pack.py build`), um por vez, EULA autorizada pelo dono. `pack/`, `tools/` e construções não mudaram; nenhum limite foi afrouxado.
 
 ## Impede a 0.9.2
 
-**Os scripts de ruas (`08`) e de cômodos (`09`) não funcionam no jogo.** Com o pack entregue: zero blocos escritos em 5 bairros. Quatro defeitos, cada um bastando para quebrar (confirmados no servidor; os mocks locais não os pegam):
+1. **Os scripts de ruas (`08`) e de cômodos (`09`) não funcionam no jogo** (zero blocos escritos em 5 bairros). Quatro defeitos, cada um bastando para quebrar; os mocks locais não os pegam:
 
 | # | Script | Defeito | Correção provável |
 |---|---|---|---|
-| 1 | 08 (16 casos), 09 (22) | Rhino: `const` dentro de laço guarda o primeiro valor (script mínimo: `[0,0,0]` em vez de `[0,10,20]`). O `09` só vê a primeira peça (central, sem máscara); o `08` só uma rotação, um vizinho, um ponto | `let` (testado: certo em `for` e `while`) |
-| 2 | 08 linha 50 | `piso.is(Block)` ambíguo com `is(HolderSet)`: `InternalError` | `String(piso.getBlock())` |
-| 3 | 09 `comodosVegetal` | `estado.is(TagKey)` ambíguo com `is(HolderSet)` | `estado.getTags()` |
-| 4 | 09 máscaras | `JsonIO.read` vira número o texto só de dígitos (`1.01e+31`): 15 dos 335 setores, `Cannot convert NaN to int` | `JsonIO.readJson` |
+| a | 08 (16 casos), 09 (22) | Rhino: `const` dentro de laço guarda o primeiro valor (script mínimo: `[0,0,0]` em vez de `[0,10,20]`) | `let` (testado: certo em `for` e `while`) |
+| b | 08 linha 50 | `piso.is(Block)` ambíguo com `is(HolderSet)`: `InternalError` | `String(piso.getBlock())` |
+| c | 09 `comodosVegetal` | `estado.is(TagKey)` ambíguo com `is(HolderSet)` | `estado.getTags()` |
+| d | 09 máscaras | `JsonIO.read` vira número o texto só de dígitos (15 dos 335 setores): `Cannot convert NaN to int` | `JsonIO.readJson` |
+
+2. **Metrô: 60% de `7b7886a`** (82% de `df8e118`; meta 85%).
+3. **Ilha Genesis: 40% dos inícios de `1cf429a`** (2 de 5; meta 60%; amostra muito pequena).
+4. **Acesso das cidades abaixo de 100%:** bairro (−3696,1184) enterrado, hospital (−480,−3792) inundado, um barril sem acesso em todo `shopping_arcade_a`, e árvores dentro de casas (esperado sair com o item 1, não verificado).
+
+## Pode ficar para depois
+
+- Colisão desatualizada do Sable quando um veículo já está perto durante a escrita (volta ao recarregar). Só passa a existir depois de corrigido o item 1.
+- Paredes da ilha aceita: mais colunas ≥9 que em `7b7886a`, com o mesmo máximo.
+- Um baú em `medieval_hamlet` e porta + baú em `outer_planets_sanctuary`, em inícios novos.
+- `pixie_village` 37 → 30 e algumas construções do pack mais raras (Parte 5).
 
 ## Parte 1 — travadas
 
@@ -55,7 +66,7 @@ Com o pack entregue não há o que conferir (nada é escrito). Com as cópias co
 
 Sorteio em 800×800 chunks, seed 19001918. `7b7886a` foi sorteada agora; `df8e118` vem do relatório das cidades. Gerados 49 casos (todos os subúrbios e hospitais, até 3 por modelo e relevo nas outras).
 
-| Tipo | `7b7886a` | `df8e118` | 0.9.2 | Acesso a pé: portas; baús; barris | Casos com falha de acesso |
+| Tipo | `7b7886a` | `df8e118` | 0.9.2 | Acesso a pé: portas; recipientes; destes, barris | Casos com falha de acesso |
 |---|---:|---:|---:|---|---|
 | Subúrbio | 20 | 21 | 15 | 1438/1486; 533/556; 337/351 | 6 de 15 |
 | Hospital | 11 | 9 | 10 | 396/400; 457/470; 368/380 | 1 de 10 |
@@ -72,11 +83,11 @@ Acesso (meta 100%: **não atingida** em subúrbio, hospital e shopping):
 
 | Onde (pivô) | Peça e posição | Falha | Causa provável |
 |---|---|---|---|
-| S (−3696,1184), ponto antigo | res_house_a (−3671,39,1218), res_town_b (−3661,36,1218) | 34 portas, 13 baús, 9 barris; 441 colunas soterradas; paredão de 27 em (−3675,39,1220); 2 lotes sem caminho | rua desce num buraco; o filtro de relevo não pega |
-| S (5696,416) | a (5690,79,416); res_house_b (5690,72,374) | 8 portas, 2 baús; 1 baú | `a`: não determinada; house_b: árvore |
-| S (−2160,2480), (5808,2464) | res_house_a (−2126,63,2515); res_town_b (5843,63,2498) | 2 portas, 2 baús; 4 portas, 2 baús | árvore dentro (`09` inativo) |
-| S (−752,−4352), (−1984,4736) | a (−752,65,−4358); res_playground (−2035,61,4761) | 1 baú; 1 barril, lote sem caminho | não determinada; corte na encosta |
-| H (−480,−3792) | hospital_a: x −491..−475, y 60–61, z −3763..−3753 | 4 portas, 13 baús | **térreo inundado** (água em y 60–62 dentro da peça) |
+| S (−3696,1184), ponto antigo | res_house_a (−3671,39,1218), res_town_b (−3661,36,1218) | 34 portas, 13 recipientes (9 barris); 441 colunas soterradas; paredão de 27 em (−3675,39,1220); 2 lotes sem caminho | rua desce num buraco; o filtro de relevo não pega |
+| S (5696,416) | a (5690,79,416); res_house_b (5690,72,374) | 8 portas, 2 recipientes; 1 recipiente | `a`: não determinada; house_b: árvore |
+| S (−2160,2480), (5808,2464) | res_house_a (−2126,63,2515); res_town_b (5843,63,2498) e res_house_b (5833,63,2498) | 2 portas, 2 recipientes; 4 portas, 3 recipientes | árvore dentro (`09` inativo) |
+| S (−752,−4352), (−1984,4736) | a (−752,65,−4358); res_playground (−2035,61,4761) | 1 recipiente; 1 barril, lote sem caminho | não determinada; corte na encosta |
+| H (−480,−3792) | hospital_a: x −491..−475, y 60–61, z −3763..−3753 | 4 portas, 13 recipientes (12 barris) | **térreo inundado** (água em y 60–62 dentro da peça) |
 | Shopping, 7 de 7 casos com shopping_arcade_a | (−470,72,−2117), (−1339,70,−3254), (−6325,101,−4618), (−5659,65,−5686), (3333,66,922), (−2842,65,−2459), (−597,66,−4090) | 1 barril em cada | mesmo ponto do molde: barril sem acesso (defeito do NBT) |
 
 - **Pontos antigos:** shopping (−4640,4416), metrô (−1584,−3168), (−480,−3840), (−4528,4192) e mangue (−5248,−1504) **não são mais inícios** (forçados na medição, não nasceram). S (−3696,1184) continua e continua ruim.
@@ -95,15 +106,38 @@ Inícios reais (`spacing.py`, quadrado: 1000×1000 chunks na Terra, 400×400 em 
 | genesis_island_complex | 5 | 2 | **40%: reprovado** (amostra muito pequena; não repeti nas seeds 20261230 e 777) |
 | mars_biosphere | 19 | 12 | 63%: passa |
 
-Nenhum início mudou de lugar. A ilha antiga (2920,−840) **é recusada**.
+Retenção nos mesmos inícios; nenhum mudou de lugar. A ilha antiga (2920,−840) é recusada. `locate` de (0,0): ilha (−2416,4272), **4907 blocos, 25,1 s** (antes do filtro: 3033); biosfera (−1088,272), 1121 blocos, 0,2 s (antes: 794).
 
-`locate` a partir de (0,0): ilha em (−2416,4272), **4907 blocos, 25,1 s** (antes do filtro: 3033); biosfera em (−1088,272), 1121 blocos, 0,2 s (antes: 794).
+Paredes (máximo / colunas ≥9 / ≥20) nos mesmos inícios, e acesso (portas; baús; barris):
+
+| Local | `7b7886a` paredes | 0.9.2 paredes | `7b7886a` acesso | 0.9.2 acesso |
+|---|---|---|---|---|
+| Ilha aceita (−2416,4272) | 39/89/6 | **39/188/4** (pior em −2480,70,4317) | 144/147; 35/36; 135/135 | **147/147; 36/36; 135/135** |
+| Biosfera (−1840,368) | 6/0/0 | 6/0/0 | 0/16; 0/2; 0/15 | 16/16; 2/2; 15/15 |
+
+Garagens, torre e baú do herbívoro da ilha: acessíveis. Observatório de Mercúrio (280,152): 10/10; 2/2; **11/11** (era 10/11). Ilha antiga em `7b7886a`, para referência: 67/326/215.
+
+## Parte 5 — o resto
+
+- **Geração:** as 123 construções têm início nas amostras ou no `locate` (esportes: (3520,11984); `directorate_site_zero`: (4592,−9088); `nether_geothermal`: (−1216,−592); `aether_sky_observatory`: (1296,−2608)).
+- **Acesso** (42 de `teste-acesso-2` mais o laboratório; `/itest casos`): portas 554/555, baús 183/185, barris 510/510. Base `c1e8ef2` nas 42: 495/503, 178/179, 513/514. 23 posições antigas já não são inícios (medidas no mais próximo), então os totais não são par a par. As outras 74 construções não tiveram o acesso medido (sem base).
+
+| Falha | Posição | Causa provável |
+|---|---|---|
+| `medieval_hamlet` (1192,−600), 1 baú | `medieval_hamlet_b` local 5,11,5 em (1203,78,−630) | não determinada (início novo; o antigo tinha 3/3) |
+| `outer_planets_sanctuary` (−520,−1128), 1 porta e 1 baú | porta virou ar em (−547,69,−1126); baú (−550,69,−1123) | cruza `adastraplanets:titan/alien_ruin` |
+
+- **Laboratório (−792,−792):** não é mais início. No mais próximo, (−760,−824): 14/14 baús, 17/17 barris, 1/1 porta. Os 3 baús de `field_lab_camaras` não puderam ser repetidos no mesmo relevo.
+- **Terceiros** (área de 30/12, contra `7b7886a`): 1943 × 1941. Dos 72 tipos com 5+, 11 abaixo de 95%: `pixie_village` 37 → 30, naufrágio encalhado 7 → 5, caverna do dragão de fogo 8 → 6; os demais perdem 1 ou 2.
+- **Nossas** (quadrado): 2059 × 2046. Abaixo de 85%: parada de estrada 8 → 3, ilha Genesis 5 → 2, centro de dados 24 → 16, **metrô 19 → 12 (63%)**, biosfera 19 → 12, fundição Nexus 14 → 10, entre outras menores. Pares sobrepostos entre nossas: 7 × 7; com terceiros na área de 30/12: 13 → 8.
+- **Log:** nas contagens de mesmo procedimento, 0 mensagens ERROR/FATAL novas (363 × 362). Nas gerações, além do erro do `08`, só `POI data mismatch` e `Blueprint Repaletter` (sem base de mesmo procedimento).
 
 ## Medidor (só `tests/`)
 
-- `perfil_bairros.py` não rodava no jogo (`const` no ouvinte: `redeclaration of var`). Corrigido; acrescentei mediana, >50 ms, contadores e `--corrigir` (só altera a cópia).
-- Novos: `tests/integracao/roteiros/teste092.py`, `tests/integracao/Verifica.java`. `Medicao.java` ganhou `forcar` (mede pontos antigos). Trazidos `tests/integracao` (472b3d5) e os medidores de 25b9a91.
+- `perfil_bairros.py` não rodava no jogo (`const` no ouvinte: `redeclaration of var`). Corrigido; ganhou mediana, >50 ms, contadores e `--corrigir` (só altera a cópia).
+- `spacing.py` só ligava o servidor no Windows (`win_args.txt`).
+- `Medicao.java` ganhou `forcar` (pontos antigos). Novos `roteiros/teste092.py` e `Verifica.java`. Trazidos `tests/integracao` (472b3d5) e os medidores de 25b9a91.
 
-## Ainda não medido
+## Não medido
 
-Paredes e acesso da Parte 4 e a Parte 5.
+Cliente e aparência; jogador carregando o mundo voando; escadas, ruas cortadas e árvores com `08`/`09` corrigidos no pack; 3 paradas com os scripts funcionando (nas sessões da Parte 2 foram de 4 a 24 s); colisão fantasma de folhas retiradas; seeds 20261230 e 777; caso de esportes (sem sorteio em 800×800); acesso das outras 74 construções; abertura de recipiente e loot.
