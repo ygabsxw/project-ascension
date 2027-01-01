@@ -1942,7 +1942,7 @@
         24,
         9
       ],
-      "blocks_non_air": 40526,
+      "blocks_non_air": 40518,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -2119,7 +2119,7 @@
             39,
             42
           ],
-          "blocks_non_air": 16443,
+          "blocks_non_air": 16435,
           "nbt_file": "pack/kubejs/data/ascension/structure/shopping_arcade_a.nbt"
         },
         {

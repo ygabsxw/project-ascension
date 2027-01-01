@@ -194,7 +194,14 @@ def pavilhao(c, nome):
 
 def shopping(v):
     if v == "a":
-        return recorte(urban.build_shopping_arcade_a(), 0, 0, 51, 41), 25
+        c = urban.build_shopping_arcade_a()
+        # A antiga folha de portão só tinha o topo. Usar uma verga fixa.
+        for z in (11, 16):
+            fill(c, 48, 8, z, 48, 8, z + 2, "minecraft:gray_concrete")
+        # Manter o caminhão. A primeira baia sai pela lateral em z=14.
+        for z, fim in ((11, 14), (16, 18)):
+            fill(c, 49, 6, z, 49, 7, fim, AIR)
+        return recorte(c, 0, 0, 51, 41), 25
     c = urban.build_shopping_arcade_b()
     # A cozinha muda para a praça em frente. Os suprimentos ficam dentro da galeria.
     transferir(c, (32, 6, 58), (23, 6, 46))
