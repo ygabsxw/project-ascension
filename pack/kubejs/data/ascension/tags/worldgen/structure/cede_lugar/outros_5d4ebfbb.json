@@ -8,10 +8,6 @@
     {
       "id": "iceandfire:lightning_dragon_roost",
       "required": false
-    },
-    {
-      "id": "iceandfire:pixie_village",
-      "required": false
     }
   ]
 }

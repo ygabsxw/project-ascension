@@ -148,6 +148,41 @@ def raios():
     return matriz
 
 
+def hospital():
+    """25b9a91. Verifica o sorteio e as condições emitidas, sem simular o bioma real."""
+    h = S.HOSPITAL
+    pl = ler("worldgen/structure_set", h)["placement"]
+    assert ler("worldgen/structure", h)["max_distance_from_center"] == S.CAMPUS
+    for x, z in ((-24, 26), (-53, -262)):
+        assert candidato(pl, x, z, 20261230) == (x, z)
+    antigo = dict(spacing=55, separation=23, salt=120206)
+    assert candidato(antigo, -24, 22, 20261230) == (-24, 22)
+    pixie, = [p.stem for p in (S.DATA / "tags/worldgen/structure/cede_lugar").glob("*.json")
+              if S.PIXIE in {v["id"] for v in S.read(p)["values"]}]
+
+    def busca(origem, alvo):
+        veto = regra(origem)
+        if veto["type"].endswith(":all_of"):
+            veto = veto["conditions"][0]["condition"]
+        bloco, = [b for b in veto["condition"]["conditions"]
+                  if b["conditions"][0]["density_function"] == "ascension:espaco/" + alvo]
+        fora = bloco["conditions"][1]
+        dentro = fora["condition"]["conditions"][1]
+        return fora["radius"] // 16 + 1, dentro["condition"]
+
+    for nome, r in (("abandoned_data_center", 7), (pixie, 8)):
+        raio, teste = busca(nome, h)
+        assert raio == r and raio >= abs(26 - 22)
+        assert teste == dict(type=S.CHAO + "sample_density",
+                             density_function="ascension:espaco/" + h, max_inclusive=.01)
+    raio, teste = busca(h, "ocean_trench")
+    amostra = teste["conditions"][-1]
+    assert raio == 15 and amostra["offset"] == [0, -80, 0]
+    assert amostra["condition"]["condition"]["biomes"] == "#ascension:cavernas/ocean_trench"
+    assert 64 + amostra["offset"][1] == -16
+    print("Hospital: dois pivôs reproduzidos. Reservas de 7 e 8 chunks e fenda a Y -16 no litoral.")
+
+
 def rodada3(as_grandes):
     """docs/teste-geracao-resultado-3.md: as duas usinas em que uma estrutura alheia nasceu em cima."""
     pl = ler("worldgen/structure_set", S.USINA)["placement"]
@@ -212,5 +247,6 @@ if __name__ == "__main__":
     usina()
     frequencia()
     m = raios()
+    hospital()
     if args.amostra:
         amostra(args.amostra, m)

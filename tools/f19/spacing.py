@@ -229,7 +229,12 @@ def _plano(nominal, tabela, grades, mudou=()):
             if not dims[k] & dims[j]:
                 continue
             r = (alcance[k][0] + alcance[j][0] + FOLGA) // 16
-            cede.append((j, r, NOSSA))
+            # O centro de dados cruzou o hospital a quatro chunks mesmo com
+            # raio cinco. Reserve o sorteio inteiro, inclusive em borda de bioma.
+            if (k, j) == ('abandoned_data_center', HOSPITAL):
+                cede.append((j, (alcance[k][0] + CAMPUS + 8) // 16, 'reserva'))
+            else:
+                cede.append((j, r, NOSSA))
             comum = len(nominal[k][2] & nominal[j][2]) / len(nominal[k][2])
             livre = 1 - math.pi * nominal[j][1]['placement'].get('exclusion_zone', {'chunk_count': 0})['chunk_count'] ** 2 / VILAS['spacing'] ** 2
             perda += comum * livre * (2 * r + 1) ** 2 / out[j]['spacing'] ** 2
@@ -237,7 +242,14 @@ def _plano(nominal, tabela, grades, mudou=()):
             degrau = nivel(tabela, k)
             if dims[k] & set(v['dims']) and v['alcance'][degrau]:
                 r, caverna = (alcance[k][0] + v['alcance'][degrau]) // 16, v['slug'] in CAVERNAS
-                cede.append((v['slug'], r, CAVERNA if caverna else None))
+                leitura = CAVERNA if caverna else None
+                if k == HOSPITAL and v['slug'] == 'ocean_trench':
+                    # OceanTrenchStructure.getGenerateYHeight = -16. No litoral,
+                    # Y da superfície - 30 lia acima da fenda. Consultar o bioma
+                    # profundo no centro de cada chunk candidato sem carregar chunks.
+                    leitura = (0, -80, 8, 8)
+                    r = (CAMPUS + v['alcance'][degrau] + 8) // 16
+                cede.append((v['slug'], r, leitura))
                 # As cavernas vêm em grupos dentro do bioma delas: vale a parte medida. A fortaleza sai em qualquer bioma do Nether.
                 perda += v['perda'] if caverna else (2 * r + 1) ** 2 / v['placement']['spacing'] ** 2
         fator = math.exp(-perda / 2)
@@ -320,7 +332,7 @@ def terreno_bairro(slug, spec, alturas):
 def sem(vizinhas, zona):
     """Condição: nenhuma das vizinhas [(slug, raio em chunks, regra)] nasce dentro do raio.
 
-    regra diz como ler o bioma da vizinha: (deslocamento horizontal, vertical, alcance e passo da malha), ou None se nasce em qualquer um.
+    regra diz como ler o bioma da vizinha: (deslocamento horizontal, vertical, alcance e passo da malha), None se nasce em qualquer um ou 'reserva' para guardar o sorteio bruto.
     """
     perto = []
     for j, r, leitura in vizinhas:
@@ -329,12 +341,12 @@ def sem(vizinhas, zona):
             perto.append(sorteio(r))
             continue
         aqui = [sorteio(.01)]
-        if leitura:  # o sorteio diz o chunk; o bioma da vizinha diz se ela nasce mesmo ali
+        if leitura and leitura != 'reserva':  # o sorteio diz o chunk; o bioma da vizinha diz se ela nasce mesmo ali
             lado, y, malha, passo = leitura
             em = dict(type=CHAO + 'in_biome', biomes='#ascension:' + (f'cavernas/{j}' if j in CAVERNAS else f'has_structure/{j}'))
             aqui.append(dict(type=CHAO + 'offset', offset=[lado, y, lado], condition=dict(
                 type=CHAO + 'grid', radius=malha, distance_between_points=passo, condition=em, allowed_count=dict(min_inclusive=1, max_inclusive=999))))
-        if zona.get(j):  # e, se houver uma vila sorteada mais perto que isto, ela não nasce
+        if leitura != 'reserva' and zona.get(j):  # e, se houver uma vila sorteada mais perto que isto, ela não nasce
             aqui.insert(1, dict(type=CHAO + 'sample_density', density_function='ascension:espaco/vilas', min_inclusive=zona[j]))
         aqui = dict(type=CHAO + 'all_of', conditions=aqui) if len(aqui) > 1 else aqui[0]
         r, grade = max(r, 1), lambda raio, passo, cond: dict(type=CHAO + 'grid', radius=16 * raio, distance_between_points=16 * passo,
@@ -357,6 +369,8 @@ def sorteio_de(placement):
 
 # (deslocamento horizontal, vertical, alcance e passo da malha). Lê acima do chão, onde não há bioma de caverna. As nossas
 # nascem com o centro no canto do chunk; o ponto dos outros mods varia dentro do chunk e pode estar no fundo.
+HOSPITAL, CAMPUS = 'abandoned_hospital', 80  # max_distance_from_center, inclui os taludes
+PIXIE = 'iceandfire:pixie_village'
 NOSSA, OUTRO, CAVERNA = (-8, 64, 4, 4), (0, 160, 16, 8), (0, -30, 8, 8)
 VILAS = dict(spacing=34, separation=8, salt=10387312)  # minecraft:villages, como no jogo
 
@@ -576,6 +590,8 @@ def terceiros(tabela, nominal):
                 alc = max((a for y, a in pontos if y >= base), default=0)
                 alc = max(alc, medido[nivel(tabela, j)])
             r = (alc + tabela['alcance'][j][0] + 1) // 16
+            if (t, j) == (PIXIE, HOSPITAL):
+                r = (alc + CAMPUS + 8) // 16
             # Das vilas, a exclusion_zone das nossas já cuida; se a vila também cedesse, sumiriam as duas.
             if alc and set(tabela['altura'].get(j, (0, v['dims']))[1]) & set(v['dims']) and not (v.get('vilas') and zona.get(j, 0) >= r):
                 perto.append((j, r))
@@ -584,7 +600,10 @@ def terceiros(tabela, nominal):
     for (gelo, perto), nomes in sorted(grupos.items()):
         nome = f'outros_{zlib.crc32(repr((gelo, perto)).encode()):08x}'
         # O ponto delas pode estar no fundo: lê o bioma bem acima, onde vale o da superfície.
-        regra = sem([(j, r, OUTRO) for j, r in perto], zona)
+        if PIXIE in nomes and len(nomes) != 1:
+            raise ValueError('A reserva do hospital deve ficar isolada para pixie_village')
+        regra = sem([(j, r, 'reserva' if PIXIE in nomes and j == HOSPITAL else OUTRO)
+                     for j, r in perto], zona)
         if gelo:
             # O wrapper esconde o tipo de StructureManagerMixin do Ice and Fire.
             # Repor a proibição no End (inclusive os biomas frios dos outros mods).
