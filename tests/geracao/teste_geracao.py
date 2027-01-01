@@ -177,7 +177,7 @@ def configurar(servidor, a):
     (servidor / "medicao/config.json").write_text(json.dumps({
         "quadrado": a.quadrado, "minutos": a.minutos, "porRelevo": a.por_relevo,
         "porRelevoPrioridade": a.por_relevo_prioridade, "prioridade": PRIORIDADE,
-        "referenciasUsina": a.usinas, "so": [s for s in a.so.split(",") if s], "chaoPiloto": CHAO_PECA}), encoding="utf-8")
+        "referenciasUsina": a.usinas, "terceiros": a.terceiros, "so": [s for s in a.so.split(",") if s], "chaoPiloto": CHAO_PECA}), encoding="utf-8")
 
 
 def servir(servidor, saida, java, env, a):
@@ -462,6 +462,7 @@ def main():
     ap.add_argument("--memoria", default="9G")
     ap.add_argument("--por-relevo", type=int, default=1)
     ap.add_argument("--por-relevo-prioridade", type=int, default=3)
+    ap.add_argument("--terceiros", action="store_true", help="conta ae2:meteorite e dungeons_arise no mesmo quadrado")
     ap.add_argument("--so", default="", help="ids separados por vírgula")
     ap.add_argument("--avaliar", type=Path, help="só refaz o relatório de uma pasta de resultados")
     ap.add_argument("--usinas", action="store_true", help="mede em sequência as duas seeds da regressão de usina e aviário")
