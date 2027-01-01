@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascension Core · Guia visual V3</title>
+<style>
+:root{color-scheme:dark;--teal:#80edcf;--line:#30404e;--low:#acbccc;--panel:#162330}
+*{box-sizing:border-box}
+body{margin:0;background:#0c151f;color:#eef6ff;font:16px/1.5 system-ui,sans-serif}
+header,main,nav{width:min(1440px,94vw);margin:auto}
+header{padding:32px 0 19px;display:flex;align-items:center;justify-content:space-between}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(24px,4vw,44px);letter-spacing:-.045em;line-height:1.1}
+h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.025em}
+h3{font-size:18px}
+b,strong,header span,nav a[aria-current]{color:var(--teal)}
+nav{border-block:1px solid var(--line);display:flex;gap:0 clamp(12px,1.4vw,22px);flex-wrap:wrap;padding:0 2px}
+nav a{font-size:clamp(14px,1.22vw,16px);color:var(--low);text-decoration:none;padding:14px 0;border-bottom:3px solid transparent;font-weight:600}
+nav a:hover,nav a[aria-current]{border-color:var(--teal)}
+section{padding:25px 0 50px;scroll-margin-top:350px}
+section>p,.intro{color:var(--low);margin:6px 0 22px;max-width:86ch}
+.card p{margin-top:8px}
+label,small,figcaption{display:block;color:var(--low);font-size:14px}
+input,button{font:inherit;padding:10px 16px;border:1px solid #48606e;background:#111e29;color:white;border-radius:6px}
+input{width:min(540px,100%);margin:0 0 18px}
+button{cursor:pointer}
+figure{background:#111e2b;border:1px solid var(--line);overflow:hidden;border-radius:9px}
+figure img{display:block;width:100%;cursor:zoom-in}
+figcaption{padding:10px 15px}
+.pixel{image-rendering:pixelated}
+.compare,.pair,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 22px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:9px;overflow-wrap:anywhere}
+summary,.head{display:flex;align-items:center;gap:16px}
+summary{cursor:pointer}
+summary::after{content:"+";margin-left:auto;color:var(--teal)}
+details[open] summary::after{content:"−"}
+.card a{color:var(--teal);display:inline-block;margin-top:12px}
+.card img,.card canvas{width:52px;flex-shrink:0}
+code{display:block;font:13px/1.55 ui-monospace,monospace;color:#abcddd;margin-top:10px;overflow-wrap:anywhere}
+.table{overflow-x:auto;margin-bottom:24px}
+table{border-collapse:collapse;width:100%;text-align:left}
+td,th{padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:#1a2a39;color:var(--teal)}
+tbody tr:nth-child(even){background:#101c28}
+ol{padding-left:21px}li{margin-bottom:10px}
+dialog{border:1px solid var(--line);padding:10px;background:#101d2d;max-width:98vw}
+dialog::backdrop{background:#040912ee}
+dialog img{display:block;max-width:92vw;max-height:82vh;margin:auto}
+dialog button{display:block;margin:8px 0 0 auto}
+[hidden]{display:none!important}
+@media(max-width:830px){.compare,.pair{grid-template-columns:1fr}nav{gap:0 18px}nav a{padding:8px 0}header{padding:22px 0}header span{font-size:13px}td,th{padding:9px}}
+.forge{display:grid;grid-template-columns:43% 1fr;border-radius:12px;border:1px solid #314653;background:var(--panel);overflow:hidden;margin-bottom:28px}
+.stage{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 48% 45%,#314a59,#101e2b 76%)}
+#preview{cursor:grab;touch-action:none;width:min(100%,470px);height:auto;filter:drop-shadow(8px 13px 8px #0005)}
+#preview:active{cursor:grabbing}
+.series,.versions{display:flex;align-items:center;gap:10px}
+.series{justify-content:space-between}
+.series>div:first-child{flex:1}
+
+#forge-detail{margin-top:4px;color:var(--low);max-width:60ch}
+.versions{position:absolute;top:14px;left:14px;z-index:1;gap:0;background:#101b26;border-radius:8px;padding:3px}
+.versions button{font-size:14px;padding:6px 12px;color:var(--low);background:none;border:none}
+.versions button[aria-pressed=true]{color:var(--teal);background:#1d4445}
+.swatch{position:absolute;bottom:14px;left:14px;text-align:center;pointer-events:none}
+.swatch img{width:clamp(38px,5vw,68px);display:block;margin:auto}
+.bench{padding:clamp(16px,2.3vw,34px);display:flex;flex-direction:column;justify-content:center}
+#alloy,#deposit,#station-module,#station-gear{font:inherit;color:var(--teal);border:1px solid #476373;border-radius:6px;background:#0e1f2b;padding:7px 12px;width:100%;max-width:260px;margin:6px 0 18px}
+#rack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0 22px}
+#rack button{padding:4px 0 9px;font-size:clamp(11px,1vw,15px);color:#d0ddea}
+#rack canvas{width:100%;display:block}
+#rack button[aria-pressed=true],.forge button:hover{background:#193d40;border-color:var(--teal);color:var(--teal)}
+#azimuth{padding:0;margin:10px 0 18px;width:100%;accent-color:var(--teal);cursor:pointer}
+.angles{display:flex;gap:8px;flex-wrap:wrap}
+.angles button{font-size:14px;padding:7px 12px}
+.history{margin:20px 0 32px}
+.history summary{padding:14px 0;border-block:1px solid var(--line);color:var(--teal)}
+.history p{margin:14px 0}
+#acessorios #rack{grid-template-columns:repeat(3,minmax(0,1fr))}
+#acessorios #rack canvas{max-width:116px;margin:auto}
+#acessorios #rack button{overflow-wrap:anywhere}
+#ferramentas>figure,#especiais>figure,#acessorios>figure{margin-bottom:18px}
+@media(max-width:870px){.forge{grid-template-columns:1fr}#preview{width:min(85%,365px);margin-top:47px}#rack{gap:4px}}
+@media(max-width:360px){#acessorios #rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#especiais #rack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:is(#materiais,#estrela) #rack{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 16px}
+:is(#materiais,#estrela) #rack canvas{max-width:106px;margin:auto}
+:is(#materiais,#estrela) #rack button{line-height:1.1;overflow-wrap:anywhere}
+:is(#materiais,#estrela)>figure{margin-bottom:18px}
+:is(#materiais,#estrela) .bench{padding-block:18px}
+:is(#materiais,#estrela) .bench h2{font-size:clamp(20px,2.1vw,28px)}
+:is(#materiais,#estrela) #forge-detail{font-size:15px}
+#site{display:block;font-size:14px}
+#deposit{margin-bottom:10px}
+#mineral-series label{display:inline;margin-right:12px}
+@media(max-width:520px){:is(#materiais,#estrela) #rack{grid-template-columns:repeat(3,minmax(0,1fr))}#deposit{max-width:100%}}
+#star-series{display:flex;gap:6px;margin-bottom:15px;flex-wrap:wrap}
+#star-series button{font-size:14px;padding:7px 12px}
+#star-series button[aria-pressed=true]{color:var(--teal);background:#193d40;border-color:var(--teal)}
+@media(max-width:440px){#estrela #rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#modulos #rack{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#modulos #rack button{padding:1px}
+#modulos #rack span{display:none}
+#modulos .bench{padding-block:20px}
+#modulos>figure{margin-bottom:18px}
+#modulos .card button{margin-top:12px;padding:5px 12px;font-size:14px;color:var(--teal)}
+#module-grade{font-size:14px}
+#modulos #forge-detail{min-height:3em}
+@media(max-width:460px){#modulos #rack{grid-template-columns:repeat(6,minmax(0,1fr))}}
+#industria #rack{grid-template-columns:repeat(5,minmax(0,1fr))}
+#industria #rack canvas{max-width:100px;margin:auto}
+#industria .bench{padding-block:18px}
+#industria #forge-detail{min-height:3em}
+#station-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-block:4px 10px}
+#station-controls label{display:grid;gap:5px;max-width:100%;min-width:0}
+#station-controls select{margin:0;max-width:100%;width:auto;min-width:0}
+#station-controls button{font-size:14px;padding:7px 12px}
+#estacao #rack{display:none}
+#estacao #forge-detail{margin-bottom:22px}
+:is(#assembly-view,#stack-view){display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+:is(#assembly-view,#stack-view) button{padding:6px 10px;font-size:14px}
+:is(#assembly-view,#stack-view) button[aria-pressed=true]{background:#193d40;color:var(--teal);border-color:var(--teal)}
+@media(max-width:560px){#industria #rack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<header><h1>Ascension Core</h1><span>V3 · 0.20.3-dev</span></header>
+<nav aria-label="Catálogo">
+<a href="#materiais">Minérios e lingotes</a><a href="#ferramentas">Ferramentas e trajes</a><a href="#especiais">Especiais</a><a href="#acessorios">Acessórios</a><a href="#estrela">Estrela e componentes</a><a href="#blocos">Blocos 5×5</a>
+<a href="#estacao">Estação</a><a href="#modulos">Módulos</a><a href="#industria">Máquinas</a><a href="#itens">Todos os itens</a>
+</nav>
+<main>
+<section id="materiais">
+<h2>Minérios, lingotes e ligas</h2>
+<p>Escolha o material e gire cada peça para acompanhar o caminho do veio até a liga. Os locais de coleta são os previstos para a campanha.</p>
+<h3>Dentro do jogo</h3>
+<p>Da esquerda para a direita, Ascêndio, Abíssio, Lunário, Solarita, Crionita, Vóidio e Astrálio. Clique para ampliar.</p>
+<!--mineralWall-->
+<div class="pair"><!--photo_materials--><!--photo_wall--><!--mineralPhotos--></div>
+<details class="history"><summary>Histórico dos desenhos 2D e das texturas de bloco</summary>
+<p>As referências 2D mostram os sprites originais dos itens. O visor acima exibe os modelos 3D atuais.</p>
+<!--materials--></details>
+<h3>Onde encontrar</h3>
+<p>Os destinos abaixo são os da integração de campanha, que está desativada. No perfil de teste, use a aba Materiais do criativo para obter brutos e amostras.</p>
+<div class="table"><table><thead><tr><th>Material</th><th>Destino previsto</th><th>Altura Y</th><th>Aplicação</th></tr></thead><tbody>
+<tr><td>Ascêndio</td><td>Ardósia do mundo normal</td><td>−58 a −34</td><td>Rotor, regeneração e velocidade</td></tr>
+<tr><td>Abíssio</td><td>Sob oceanos profundos</td><td>−24 a −5</td><td>Visão, coleta e respiração aquática</td></tr>
+<tr><td>Lunário</td><td>Lua</td><td>−32 a 32</td><td>Sensor orbital e traje pressurizado</td></tr>
+<tr><td>Solarita</td><td>Vênus</td><td>8 a 56</td><td>Fundição e proteção térmica</td></tr>
+<tr><td>Crionita</td><td>Glacio</td><td>−16 a 48</td><td>Isolamento e células térmicas</td></tr>
+<tr><td>Vóidio</td><td>Ilhas exteriores do End</td><td>36 a 68</td><td>Salto dimensional e Toque suave</td></tr>
+<tr><td>Astrálio</td><td>Sulcos de Fobos</td><td>−36 a 24</td><td>Escudo, indestrutibilidade e área 5×5</td></tr>
+</tbody></table></div>
+<p>Chapas do Create e aço atendem à rota estrutural. A liga de titânio do Rocketnautics atende à rota aeroespacial. As dez ligas do Core têm processos próprios.</p>
+</section>
+<section id="ferramentas" hidden>
+<h2>Ferramentas e trajes</h2>
+<p>Escolha uma família e arraste a ferramenta ou a peça de armadura para girá-la. Os nove trajes usam os mesmos modelos do personagem.</p>
+<div class="forge">
+  <div class="stage">
+    <canvas id="preview" width="520" height="520"></canvas>
+    <div class="versions" role="group" aria-label="Versão do modelo">
+      <button id="current3d" aria-pressed="true">Atual</button><button id="before3d" aria-pressed="false">3D anterior</button>
+    </div>
+    <div class="swatch"><img id="original" class="pixel" alt="Desenho anterior"><small>Antes · 2D</small></div>
+  </div>
+  <div class="bench">
+    <div class="series">
+      <div><label for="alloy">Família</label><select id="alloy"></select></div>
+    </div>
+    <div id="mineral-series" hidden>
+      <label for="deposit">Material</label><select id="deposit"></select>
+      <strong id="site"></strong>
+    </div>
+    <div id="star-series" role="group" aria-label="Grupo da Estrela" hidden>
+      <button>Domínios</button><button>Componentes e Estrela</button>
+    </div>
+    <div id="assembly-view" role="group" aria-label="Escala da máquina" hidden>
+      <button>Estrutura completa</button><button>Controlador</button><button>Base</button>
+    </div>
+    <div id="stack-view" role="group" aria-label="Altura da estrutura" hidden>
+      <button>Uma unidade</button><button>Coluna dupla</button>
+    </div>
+    <div id="station-controls" hidden>
+      <label for="station-module">Módulo<select id="station-module"></select></label>
+      <label for="station-gear">Equipamento<select id="station-gear"></select></label>
+      <button type="button" id="station-repeat">Repetir instalação</button>
+    </div>
+    <strong id="module-grade" hidden></strong>
+    <h2 id="forge-title"></h2>
+    <p id="forge-detail"></p>
+    <div id="rack"></div>
+    <label for="azimuth">Arraste a peça ou use a barra para girar</label>
+    <input id="azimuth" type="range" min="-180" max="180" value="-26">
+    <div class="angles"><button data-view="0,0,0">Frente</button><button data-view="90,0,0">Perfil</button><button data-view="perspective">Perspectiva</button><button id="pause-motion" hidden>Pausar animação</button></div>
+  </div>
+</div>
+<h3>Dentro do jogo</h3>
+<!--suitInventory-->
+<p>As oito famílias em molduras. De cima para baixo, picaretas, machados, espadas, pás e enxadas. Clique para ampliar.</p>
+<!--walltools-->
+<div class="pair"><!--equipment--></div>
+<details class="history"><summary>Histórico dos desenhos 2D e trajes da V2 e da V3</summary>
+<p>Os desenhos 2D servem de referência para as formas dos modelos atuais. O traje Interplanetário usa a broca e a escavadeira da linha especial.</p>
+<!--revision-->
+<!--tools-->
+</details>
+<h2>Acessórios, componentes e desenhos 2D</h2><p>Veja os <a href="#acessorios"><strong>acessórios</strong></a> e os <a href="#especiais"><strong>especiais</strong></a> em 3D nas respectivas abas. Explore os <a href="#estrela"><strong>componentes e os oito Domínios da Estrela</strong></a> em 3D. Abra Indústria para conferir cada receita.</p><!--workshop-->
+</section>
+<section id="especiais" hidden>
+<h2>Itens especiais</h2>
+<p>Escolha um item e gire o modelo. Para abrir as ferramentas no jogo, segure uma delas na mão principal, agache e clique com o botão direito no ar.</p>
+<h3>Dentro do jogo</h3>
+<p>Clique nas fotos para ampliar e comparar as duas posições.</p>
+<!--specialWall-->
+<div class="pair"><!--specialPhotos--></div>
+</section>
+<section id="acessorios" hidden>
+<h2>Acessórios</h2>
+<p>Escolha uma peça e arraste para girar. Selecione o magnetizador para comparar os estados ligado e desligado.</p>
+<h3>Dentro do jogo</h3>
+<p>Equipe as peças no Curios ou na mão secundária. Para usar o salto do anel dimensional, segure o anel na mão.</p>
+<!--accessoryWall-->
+<div class="pair"><!--accessoryPhotos--></div>
+</section>
+<section id="estrela" hidden>
+<h2>Estrela da Ascensão</h2>
+<p>Escolha uma peça e arraste para girar. Cada ponta da Estrela traz a cor de um dos oito Domínios.</p>
+<h3>Dentro do jogo</h3>
+<p>Combine os oito Domínios com uma liga da Ascensão no Fabricador. Mantenha a amostra da Ascensão no controlador e reserve 1.228.800 FE. A amostra pode ser reutilizada.</p>
+<!--starWall-->
+<div class="pair"><!--starPhotos--></div>
+</section>
+<section id="blocos" hidden>
+<h2>Blocos de armazenamento</h2>
+<p>Cada cena mostra uma parede e um piso de 5×5, um cubo isolado à direita e uma carcaça de precisão à esquerda. Piso de referência em pedra lisa.</p>
+<input type="search" aria-label="Buscar bloco" placeholder="Buscar bloco ou material"><div class="pair"><!--gallery--></div>
+<!--photo_floor-->
+</section>
+<section id="estacao" hidden>
+<h2>Estação de modificação</h2>
+<p>Combine carcaça de precisão, bancada de ferraria, comparador e bloco de cobre. Conecte FE a uma face da estação. O reservatório guarda 256.000 FE.</p>
+<h3>Dentro do jogo</h3>
+<div class="pair"><!--photo_station--><!--photo_configuration--><!--benchPhotos--></div>
+<div class="pair"><article class="card"><h3>Instalar e evoluir</h3><ol>
+<li>Fabrique Reserva com bloco de cobre, bloco de redstone, quartzo e repetidor. A Montadora dispensa o repetidor.</li>
+<li>Coloque a peça à esquerda e o módulo no centro. Confira a prévia de pontos em <b>Instalar</b>. A instalação consome 1.000 FE.</li>
+<li>Use <b>Carregar</b> para transferir até 8.192 FE por clique. Cada peça guarda sua própria carga.</li>
+<li>Selecione uma linha para alternar ou retirar o módulo. A unidade retirada vai para a direita. Esvazie a saída para repetir.</li>
+<li>Para evoluir Reserva, selecione-a e coloque uma célula térmica no centro. <b>Evoluir</b> consome o material e 23.040 FE. A transformação na estação é imediata.</li>
+</ol></article>
+<article class="card"><h3>Configurar o equipamento</h3>
+<p><b>Desgaste.</b> Astral e Ascensão são inquebráveis de fábrica. Nas linhas anteriores, Indestrutibilidade preserva o dano existente. Interplanetária e Vazio reparam 1 ponto por segundo com 240 FE.</p>
+<p><b>Mineração.</b> Use o botão direito na face central. Nas especiais, agache e use no ar para alternar. Selecione Filtro e insira um bloco de referência. Repita com o mesmo bloco para inverter a regra. Um filtro ativo vazio bloqueia a área.</p>
+<p><b>Voo.</b> Corra, salte e olhe para cima no mundo normal com voo permitido pelo servidor. A assistência dura até 1 ou 6 segundos por salto. Aterrisse para recuperar o tempo.</p>
+<p><b>Defesa.</b> O escudo recupera um ponto a cada 2 s. A proteção de fogo reduz dano por impacto. O suporte lunar economiza oxigênio no conjunto completo do Ad Astra.</p>
+</article></div>
+<h3>Pontos por peça</h3><p>A soma do traje serve para consulta. Pontos livres pertencem à peça em que aparecem.</p>
+<div class="table"><table><thead><tr><th>Família</th><th>Capacete</th><th>Peitoral</th><th>Calças</th><th>Botas</th><th>Traje</th><th>Clássica</th><th>Especial</th></tr></thead><tbody>
+<tr><td>Ascêndio, Abissal, Lunar</td><td>1</td><td>1</td><td>1</td><td>1</td><td>4</td><td>2</td><td>—</td></tr>
+<tr><td>Solar, Criogênica</td><td>1</td><td>2</td><td>1</td><td>1</td><td>5</td><td>3</td><td>—</td></tr>
+<tr><td>Interplanetária</td><td>1</td><td>2</td><td>2</td><td>1</td><td>6</td><td>—</td><td>5</td></tr>
+<tr><td>Vazio</td><td>2</td><td>2</td><td>2</td><td>1</td><td>7</td><td>4</td><td>—</td></tr>
+<tr><td>Astral</td><td>2</td><td>3</td><td>2</td><td>1</td><td>8</td><td>4</td><td>6</td></tr>
+<tr><td>Ascensão</td><td>3</td><td>3</td><td>3</td><td>3</td><td>12</td><td>6</td><td>8</td></tr>
+</tbody></table></div>
+</section>
+<section id="modulos" hidden>
+<h2>Módulos e evoluções</h2>
+<p>Escolha um dos 31 módulos e arraste a peça para girar. Use a vista de frente para comparar o símbolo com o desenho original.</p>
+<h3>Receitas e compatibilidade</h3>
+<p>Cada grupo ocupa uma única posição por equipamento. O custo em FE segue a unidade descrita no efeito.</p>
+<input type="search" aria-label="Buscar módulo" placeholder="Buscar efeito, peça, ingrediente ou ID">
+<div class="cards"><!--modules--></div>
+<h3>Dentro do jogo</h3>
+<p>Clique para ampliar as fotos das molduras, das peças em mãos e da estação.</p>
+<!--moduleWall-->
+<div class="pair"><!--modulePhotos--></div>
+</section>
+<section id="industria" hidden>
+<h2>Máquinas e estruturas</h2>
+<p>Selecione uma máquina ou peça e alterne entre <strong>Repouso</strong> e <strong>Em operação</strong>. Nas bobinas e retortas, compare uma unidade com a coluna dupla.</p>
+<h3>Conexões e montagem</h3>
+<p>Olhando o painel de frente, insira pela esquerda e extraia pela direita. Conecte FE pelo topo, por baixo ou por trás. Agache e clique com a mão vazia para localizar peças ausentes.</p>
+<h3>Refinaria de materiais exóticos</h3>
+<p>Um bruto e a amostra correspondente rendem dois refinados e um subproduto. Extraia as duas saídas. A retorta traseira reduz o custo em 25%.</p>
+<div class="pair"><!--photo_column--><!--photo_refinery--></div>
+<h3>Montadora de precisão</h3>
+<p>Monta componentes, carcaças, cabeçotes e módulos dos tiers I a III. Com o terceiro cabeçote, dois lotes podem avançar juntos pelo dobro de FE/t.</p>
+<div class="pair"><!--photo_line--><!--photo_assembler--></div>
+<h3>Fabricador da Ascensão</h3>
+<p>Produz módulos IV e V, ligas finais, cultivos e <a href="#estrela"><strong>Domínios</strong></a>. Para a Estrela, junte os oito Domínios, a liga da Ascensão e a amostra final reutilizável. Reserve 1.228.800 FE.</p>
+<div class="pair"><!--photo_ring--><!--photo_fabricator--></div>
+<h2>77 processos industriais</h2><p>↻ indica amostra reutilizável. Os valores correspondem a um lote na montagem básica.</p>
+<input type="search" aria-label="Buscar processo" placeholder="Buscar máquina, produto ou insumo">
+<div class="table"><table><thead><tr><th>Máquina</th><th>Entradas</th><th>Saídas</th><th>Consumo</th><th>Total</th></tr></thead><tbody><!--recipes--></tbody></table></div>
+<!--photo_star-->
+</section>
+<section id="itens" hidden>
+<h2>Todos os 206 itens e blocos</h2>
+<p>Abra um item para consultar o ID, a era, as receitas e os usos. As fontes de campanha dependem da integração futura.</p>
+<input type="search" aria-label="Buscar item" placeholder="Buscar por nome, categoria ou ID">
+<div class="cards"><!--all--></div>
+</section>
+</main>
+<dialog><img alt="Imagem ampliada"><button>Fechar</button></dialog>
+<script type="application/json" id="forge-data"><!--forgeData--></script>
+<script>
+<!--forgeJS-->
+</script>
+<script>
+const tabs = [...document.querySelectorAll('nav a')];
+function showTab(){
+  const current = tabs.find(a=>a.hash===location.hash) || tabs[0];
+  for(const tab of tabs){
+    document.querySelector(tab.hash).hidden=tab!==current;
+    if(tab===current) tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  }
+  if(current.hash==='#estacao' || Object.hasOwn(collections,current.hash)) showForge(current.hash);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showTab);
+window.addEventListener('load',showTab);
+showTab();
+const clean = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+for (const search of document.querySelectorAll('input[type=search]')){
+  const section=search.closest('section');
+  const rows=[...section.querySelectorAll('[data-search]')];
+  const empty=document.createElement('p');
+  empty.textContent='Nenhum resultado. Tente outro termo.';
+  empty.hidden=true;
+  search.after(empty);
+  search.addEventListener('input',()=>{
+    const query=clean(search.value.trim());
+    for(const row of rows) row.hidden=!clean(row.dataset.search+' '+row.textContent).includes(query);
+    empty.hidden=rows.some(row=>!row.hidden);
+  });
+}
+const modal=document.querySelector('dialog');
+for(const img of document.querySelectorAll('figure img')){
+  img.tabIndex=0;
+  img.onclick=()=>{
+    modal.querySelector('img').src=img.src;
+    modal.querySelector('img').classList.toggle('pixel',img.classList.contains('pixel'));
+    modal.showModal();
+  };
+  img.onkeydown=e=>{if(e.key==='Enter') img.click()};
+}
+modal.onclick=()=>modal.close();
+</script>
+</html>

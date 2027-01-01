@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "adastraplanets:phobos_grooves",
+      "required": false
+    }
+  ]
+}

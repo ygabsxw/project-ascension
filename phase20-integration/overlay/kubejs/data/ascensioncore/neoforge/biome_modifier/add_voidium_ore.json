@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#ascensioncore:ore_habitats/voidium",
+  "features": "ascensioncore:voidium_ore",
+  "step": "underground_ores"
+}

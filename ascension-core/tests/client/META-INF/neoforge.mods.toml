@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="ascensiongallery"
+version="1.0.0"
+displayName="Ascension Core gallery QA"
+[[dependencies.ascensiongallery]]
+modId="ascensioncore"
+type="required"
+versionRange="[0,)"
+side="CLIENT"

@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="ascensioncoretest"
+version="1.0.0"
+displayName="Ascension Core isolated QA"
+[[dependencies.ascensioncoretest]]
+modId="ascensioncore"
+type="required"
+versionRange="[0,)"
+side="SERVER"

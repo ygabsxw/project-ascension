@@ -1,0 +1,321 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "ascensioncore_sintese"
+	group: "113CF6BCDD285672"
+	icon: { id: "ascensioncore:ascension_star" }
+	id: "6F63A115C330D94B"
+	order_index: 202
+	quest_links: []
+	quests: [
+		{
+			dependencies: ["7DA3CA95CF0B3699"]
+			description: [
+				"Com a Era X liberada, segure o Núcleo da Ascensão da campanha, guarde uma ametista no inventário e digite /ascension_amostra ascension."
+				"A prova preserva o Núcleo. A equipe pode repetir o comando por outro fragmento de ametista. A amostra certificada entra no Fabricador para produzir a liga e a Estrela."
+			]
+			icon: { id: "ascensioncore:ascension_sample" }
+			id: "600DCBF50AEDFDA8"
+			optional: true
+			rewards: [{
+				id: "689F0A9FBD61EBB6"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6A7E63FB8F198F3B"
+				item: { count: 1, id: "ascensioncore:ascension_sample" }
+				type: "item"
+			}]
+			title: "Depois do Núcleo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "65C4C405AA259958", "63878E41C8685632"]
+			description: [
+				"A linha começa no fundo do mar. Alimente a Montadora com pistões e Liga de Ascêndio e reserve a Liga Abissal para o Fabricador."
+				"No Fabricador, reserve 102.400 FE por lote. Cada ciclo leva dez segundos a 512 FE/t."
+				"Rotor de precisão + Liga Abissal"
+				"Retire o domínio e envie para um estoque separado. A Estrela usa uma unidade de cada tipo."
+			]
+			icon: { id: "ascensioncore:industrial_domain" }
+			id: "6150E1D6913AE69D"
+			optional: true
+			rewards: [{
+				id: "6DF7D6AD6B0EC1AD"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6B19FBDA90DE6B7E"
+				item: { count: 1, id: "ascensioncore:industrial_domain" }
+				type: "item"
+			}]
+			title: "Domínio Industrial"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "6838AB790C05AD9F"]
+			description: [
+				"Combine calor e refrigeração na Montadora. Separe o fluxo de células entre esta linha e os módulos."
+				"No Fabricador, reserve 102.400 FE por lote. Cada ciclo leva dez segundos a 512 FE/t."
+				"Célula térmica + bloco de redstone"
+				"Célula térmica + pedra luminosa"
+				"Retire o domínio e envie para um estoque separado. A Estrela usa uma unidade de cada tipo."
+			]
+			icon: { id: "ascensioncore:energy_domain" }
+			id: "606920F2F806E5EB"
+			optional: true
+			rewards: [{
+				id: "6D029A954D312450"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6160C6F10FCDABC6"
+				item: { count: 1, id: "ascensioncore:energy_domain" }
+				type: "item"
+			}]
+			title: "Domínio Energético"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "648321AF51650425", "6342DF0019FCA887"]
+			description: [
+				"Use uma luneta para montar o sensor. Guarde Aço Lunar extra para unir as duas ligas térmicas à produção espacial."
+				"No Fabricador, reserve 102.400 FE por lote. Cada ciclo leva dez segundos a 512 FE/t."
+				"Sensor orbital + Liga Interplanetária"
+				"Retire o domínio e envie para um estoque separado. A Estrela usa uma unidade de cada tipo."
+			]
+			icon: { id: "ascensioncore:space_domain" }
+			id: "6148D6AB8C535F6A"
+			optional: true
+			rewards: [{
+				id: "6D5D0FCF011EDCFD"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6A7ED5F1A5562DCE"
+				item: { count: 1, id: "ascensioncore:space_domain" }
+				type: "item"
+			}]
+			title: "Domínio Espacial"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "64B3A3EBA21394C0"]
+			description: [
+				"Se faltarem fragmentos de eco, fabrique o cristal do End. Reserve outra Liga Quântica para computação."
+				"No Fabricador, reserve 102.400 FE por lote. Cada ciclo leva dez segundos a 512 FE/t."
+				"Liga Quântica + fragmento de eco"
+				"Liga Quântica + cristal do End"
+				"Retire o domínio e envie para um estoque separado. A Estrela usa uma unidade de cada tipo."
+			]
+			icon: { id: "ascensioncore:quantum_domain" }
+			id: "69A5D81ACD46A354"
+			optional: true
+			rewards: [{
+				id: "6753036A9E150F78"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6379FE8D99E24213"
+				item: { count: 1, id: "ascensioncore:quantum_domain" }
+				type: "item"
+			}]
+			title: "Domínio Quântico"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "6DC2359468EC4967"]
+			description: [
+				"Para usar Ars Nouveau, coloque uma Source Gem na Imbuement Chamber. Use Wilden Horn, Starbuncle Shards e livro nos pedestais, com 2.000 Source. Se preferir alquimia, basta o suporte de poções com a Liga do Vazio."
+				"No Fabricador, reserve 102.400 FE por lote. Cada ciclo leva dez segundos a 512 FE/t."
+				"Liga do Vazio + livro encantado"
+				"Liga do Vazio + Fragmento ancestral"
+				"Liga do Vazio + suporte de poções"
+				"Liga do Vazio + Conjuration Essence do Ars Nouveau"
+				"Retire o domínio e envie para um estoque separado. A Estrela usa uma unidade de cada tipo."
+			]
+			icon: { id: "ascensioncore:arcane_domain" }
+			id: "66E5661B7096D773"
+			optional: true
+			rewards: [{
+				id: "69F4B2630576AD6C"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "67853810EC85152C"
+				item: { count: 1, id: "ascensioncore:arcane_domain" }
+				type: "item"
+			}]
+			title: "Domínio Arcano"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "6AD6B760D05F72B5"]
+			description: [
+				"Automatize mel com garrafas em colmeias e cultive musgo com farinha de osso. Outra opção é trocar papel por Âmbar simples com um paleontólogo do Jurassic Reborn. O âmbar com inseto é outro item."
+				"No Fabricador, reserve 102.400 FE por lote. Cada ciclo leva dez segundos a 512 FE/t."
+				"Liga Criogênica + bloco de mel + bloco de musgo"
+				"Liga Criogênica + Âmbar simples do Jurassic Reborn + frasco de vidro"
+				"Retire o domínio e envie para um estoque separado. A Estrela usa uma unidade de cada tipo."
+			]
+			icon: { id: "ascensioncore:biotic_domain" }
+			id: "6A0CB59E6F07C239"
+			optional: true
+			rewards: [{
+				id: "6F33027823274D88"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "656F676F7D20B4F9"
+				item: { count: 1, id: "ascensioncore:biotic_domain" }
+				type: "item"
+			}]
+			title: "Domínio Biológico"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "6DC2359468EC4967"]
+			description: [
+				"Leve uma pérola e pó de blaze para criar o olho. Reserve Liga do Vazio para o ressonador e para magia."
+				"No Fabricador, reserve 102.400 FE por lote. Cada ciclo leva dez segundos a 512 FE/t."
+				"Liga do Vazio + olho do End"
+				"Retire o domínio e envie para um estoque separado. A Estrela usa uma unidade de cada tipo."
+			]
+			icon: { id: "ascensioncore:dimensional_domain" }
+			id: "6E5BE18FDA304E71"
+			optional: true
+			rewards: [{
+				id: "638972C2AA203688"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "68C628E733C19305"
+				item: { count: 1, id: "ascensioncore:dimensional_domain" }
+				type: "item"
+			}]
+			title: "Domínio Dimensional"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6D58CE2154060833", "64B3A3EBA21394C0"]
+			description: [
+				"Escolha o processador da sua rede. Cadastre o domínio como produto de processamento e envie apenas os insumos da rota escolhida."
+				"No Fabricador, reserve 102.400 FE por lote. Cada ciclo leva dez segundos a 512 FE/t."
+				"Liga Quântica + processador de engenharia do AE2"
+				"Liga Quântica + processador avançado do RS"
+				"Retire o domínio e envie para um estoque separado. A Estrela usa uma unidade de cada tipo."
+			]
+			icon: { id: "ascensioncore:computing_domain" }
+			id: "6D5877C83D680EE5"
+			optional: true
+			rewards: [{
+				id: "6F53B9AA2D3B8457"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "6A5ECB0EED13ACA6"
+				item: { count: 1, id: "ascensioncore:computing_domain" }
+				type: "item"
+			}]
+			title: "Domínio Computacional"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61925DB4E6A890E2", "6150E1D6913AE69D", "606920F2F806E5EB", "6148D6AB8C535F6A", "69A5D81ACD46A354", "66E5661B7096D773", "6A0CB59E6F07C239", "6E5BE18FDA304E71", "6D5877C83D680EE5"]
+			description: [
+				"Adicione os oito domínios, uma Liga da Ascensão e a amostra da Era X. Forneça 2.048 FE/t por 30 segundos. A amostra fica na entrada."
+				"Retire a Estrela antes de iniciar outro lote. Com nove entradas diferentes e uma amostra, não sobra posição para um segundo tipo de receita."
+				"Guarde como troféu ou converta em insígnias. Nove estrelas podem formar um bloco reversível. Essa compactação é opcional."
+			]
+			icon: { id: "ascensioncore:ascension_star" }
+			id: "629FC2A1E7CA8AC5"
+			optional: true
+			rewards: [{
+				id: "6E33087C5BC168EE"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "64E5058399A9DF46"
+				item: { count: 1, id: "ascensioncore:ascension_star" }
+				type: "item"
+			}]
+			title: "Uma estrela da sua indústria"
+			x: 10.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["364FDEF075F1EFAD"]
+			description: [
+				"Tenha um Fragmento ancestral ou um suporte de poções no inventário. Basta um deles para concluir a missão."
+				"Com as recompensas de chefes ativas, o Wither rende um fragmento e Ignis rende três em mortes creditadas a jogadores. Sem esse bônus, faça o suporte com uma vara de blaze e três pedregulhos."
+				"No Fabricador, combine o item escolhido com uma Liga do Vazio para produzir o Domínio Arcano."
+			]
+			icon: { id: "ascensioncore:ancestral_shard" }
+			id: "6A5FAF1D69F49518"
+			optional: true
+			rewards: [{
+				id: "651852154ED8D495"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "681E8BE4AEF949B9"
+				item: { count: 1, id: "ftbfiltersystem:smart_filter", components: {"ftbfiltersystem:filter": "or(item(ascensioncore:ancestral_shard) item(minecraft:brewing_stand))"} }
+				type: "item"
+			}]
+			title: "Dois caminhos para o Domínio Arcano"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6A913FD78518BD15"]
+			description: [
+				"Antes de gastar a última insígnia, coloque-a no Fabricador como catalisador. Retire a amostra da Era X. Faça quatro carcaças ressonantes com uma carcaça de precisão, uma Liga Interplanetária, uma pérola do End e um bloco de ferro."
+				"Deixe a insígnia na máquina. Para quatro bobinas, envie uma carcaça ressonante, uma Liga Quântica, um bloco de cobre e um de redstone. Cada lote usa 245.760 FE em 12 segundos."
+				"Clique no painel e pegue quatro bobinas juntas. A tarefa detecta o clique e a posse. Recupere a insígnia no menu. Separe o cultivo da linha de domínios para as duas trabalharem em paralelo."
+			]
+			icon: { id: "ascensioncore:induction_coil" }
+			id: "6B4200891FED9A12"
+			optional: true
+			rewards: [{
+				id: "6F58171F75D79093"
+				xp: 25
+				type: "xp"
+			}]
+			tasks: [{
+				id: "693E7FB0FEBB287F"
+				item: { count: 1, id: "ascensioncore:induction_coil" }
+				type: "item"
+				count: 4L
+			}, {
+				id: "6689D4A36817DB6B"
+				interaction_type: "block"
+				to_interact: "ascensioncore:ascension_fabricator"
+				type: "interaction"
+			}]
+			title: "Uma segunda linha de síntese"
+			x: 12.0d
+			y: 1.0d
+		}
+	]
+	title: "Os oito domínios"
+}

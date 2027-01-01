@@ -1,0 +1,83 @@
+capitulo,quest_id,titulo,posse,quantidade,interacao_bloco,dependencias,xp
+prospeccao,619B8A6FB884D9E9,Sinais na rocha,ascensioncore:prospector,1,,4390E860B37CD493,25
+prospeccao,6B6375D66EB86080,A primeira cuba,ascensioncore:exotic_refinery,1,,300DE198A3E299CD,25
+prospeccao,6DD683ED708F46D0,Veios de Ascêndio,ascensioncore:raw_ascendium,1,,619B8A6FB884D9E9 | 300DE198A3E299CD,25
+prospeccao,62CD3A041C02F786,Certificar Ascêndio,ascensioncore:ascendium_sample,1,,6DD683ED708F46D0,25
+prospeccao,6A2A16BC00C024AE,Refinar Ascêndio,ascensioncore:ascendium_ingot,1,,62CD3A041C02F786 | 6B6375D66EB86080,25
+prospeccao,6489F4E1952BDBBB,Veios de Abíssio,ascensioncore:raw_abyssium,1,,619B8A6FB884D9E9 | 7AEEA41D43962C74,25
+prospeccao,6D817F6D0ED4E5FB,Certificar Abíssio,ascensioncore:abyssium_sample,1,,6489F4E1952BDBBB,25
+prospeccao,619A7677E4D532E6,Refinar Abíssio,ascensioncore:abyssium_ingot,1,,6D817F6D0ED4E5FB | 6B6375D66EB86080,25
+prospeccao,6958762F9E6360DD,Veios de Lunário,ascensioncore:raw_lunarium,1,,619B8A6FB884D9E9 | 16D58037F5FAF927,25
+prospeccao,650468FEA507C9E8,Certificar Lunário,ascensioncore:lunarium_sample,1,,6958762F9E6360DD,25
+prospeccao,60943BE4AF0A17E7,Refinar Lunário,ascensioncore:lunarium_ingot,1,,650468FEA507C9E8 | 6B6375D66EB86080,25
+prospeccao,67EEE2D9D1F5C73C,Veios de Solarita,ascensioncore:raw_solarite,1,,619B8A6FB884D9E9 | 4E52762D6C3A5A5B,25
+prospeccao,6545681DE6218038,Certificar Solarita,ascensioncore:solarite_sample,1,,67EEE2D9D1F5C73C,25
+prospeccao,661AC3E6B5F4606C,Refinar Solarita,ascensioncore:solarite_ingot,1,,6545681DE6218038 | 6B6375D66EB86080,25
+prospeccao,688240A301BA7B5D,Veios de Crionita,ascensioncore:raw_cryonite,1,,619B8A6FB884D9E9 | 4E52762D6C3A5A5B,25
+prospeccao,6E19F6F990C5CBF3,Certificar Crionita,ascensioncore:cryonite_sample,1,,688240A301BA7B5D,25
+prospeccao,6C6C6552C4C5B62E,Refinar Crionita,ascensioncore:cryonite_crystal,1,,6E19F6F990C5CBF3 | 6B6375D66EB86080,25
+prospeccao,6C3516B8CEF9B6BB,Veios de Vóidio,ascensioncore:raw_voidium,1,,619B8A6FB884D9E9 | 364FDEF075F1EFAD,25
+prospeccao,66535D894007D07D,Certificar Vóidio,ascensioncore:voidium_sample,1,,6C3516B8CEF9B6BB,25
+prospeccao,6B53FBC18D382061,Refinar Vóidio,ascensioncore:voidium_ingot,1,,66535D894007D07D | 6B6375D66EB86080,25
+prospeccao,64AA3C11909CEEF2,Veios de Astrálio,ascensioncore:raw_astralium,1,,619B8A6FB884D9E9 | 364FDEF075F1EFAD,25
+prospeccao,61CD4869DDFE6E14,Certificar Astrálio,ascensioncore:astralium_sample,1,,64AA3C11909CEEF2,25
+prospeccao,6EA5E4D6005A5F73,Refinar Astrálio,ascensioncore:astralium_ingot,1,,61CD4869DDFE6E14 | 6B6375D66EB86080,25
+industria,69CC71BCFD12F02E,Chapa reforçada,create:sturdy_sheet,1,,4390E860B37CD493,25
+industria,641B5C242D0E07E8,Liga aeroespacial,rocketnautics:titanium_alloy,1,,6BB38D085014FFE7,25
+industria,606E6D42A67A97DF,Do lingote ao módulo,ascensioncore:precision_assembler,1,ascensioncore:precision_assembler,6C8B13CFE8F86DB3,25
+industria,6C8B13CFE8F86DB3,Liga de Ascêndio,ascensioncore:ascendium_alloy,1,,6A2A16BC00C024AE,25
+industria,63878E41C8685632,Liga Abissal,ascensioncore:abyssal_alloy,1,,619A7677E4D532E6 | 6C8B13CFE8F86DB3,25
+industria,625D81DBFCE658B6,Aço Lunar,ascensioncore:lunasteel,1,,60943BE4AF0A17E7 | 641B5C242D0E07E8,25
+industria,6E432AEC527CF163,Liga Solar,ascensioncore:solar_alloy,1,,661AC3E6B5F4606C | 625D81DBFCE658B6,25
+industria,6AD6B760D05F72B5,Liga Criogênica,ascensioncore:cryogenic_alloy,1,,6C6C6552C4C5B62E,25
+industria,6342DF0019FCA887,Liga Interplanetária,ascensioncore:interplanetary_alloy,1,,6E432AEC527CF163 | 6AD6B760D05F72B5 | 625D81DBFCE658B6,25
+industria,6DC2359468EC4967,Liga do Vazio,ascensioncore:void_alloy,1,,6B53FBC18D382061 | 6C8B13CFE8F86DB3,25
+industria,679AD9862434F9D6,Liga Astral,ascensioncore:astral_alloy,1,,6EA5E4D6005A5F73 | 6342DF0019FCA887,25
+industria,64B3A3EBA21394C0,Liga Quântica,ascensioncore:quantum_alloy,1,,6B53FBC18D382061 | 6EA5E4D6005A5F73 | 6AD6B760D05F72B5,25
+industria,61925DB4E6A890E2,Liga da Ascensão,ascensioncore:ascension_alloy,1,,63878E41C8685632 | 679AD9862434F9D6 | 64B3A3EBA21394C0 | 600DCBF50AEDFDA8 | 64D12149E0A9DF7B,25
+industria,65C4C405AA259958,Rotor de precisão,ascensioncore:precision_rotor,1,,6C8B13CFE8F86DB3,25
+industria,6838AB790C05AD9F,Célula térmica,ascensioncore:thermal_cell,1,,6E432AEC527CF163 | 6AD6B760D05F72B5,25
+industria,648321AF51650425,Sensor orbital,ascensioncore:orbital_sensor,1,,625D81DBFCE658B6,25
+industria,64D12149E0A9DF7B,Ressonador,ascensioncore:resonator,1,,6DC2359468EC4967 | 679AD9862434F9D6,25
+industria,6D58CE2154060833,O anel de síntese,ascensioncore:ascension_fabricator,1,,65C4C405AA259958 | 6838AB790C05AD9F | 648321AF51650425 | 64B3A3EBA21394C0 | 6342DF0019FCA887 | 364FDEF075F1EFAD,25
+sintese,600DCBF50AEDFDA8,Depois do Núcleo,ascensioncore:ascension_sample,1,,7DA3CA95CF0B3699,25
+sintese,6150E1D6913AE69D,Domínio Industrial,ascensioncore:industrial_domain,1,,6D58CE2154060833 | 65C4C405AA259958 | 63878E41C8685632,25
+sintese,606920F2F806E5EB,Domínio Energético,ascensioncore:energy_domain,1,,6D58CE2154060833 | 6838AB790C05AD9F,25
+sintese,6148D6AB8C535F6A,Domínio Espacial,ascensioncore:space_domain,1,,6D58CE2154060833 | 648321AF51650425 | 6342DF0019FCA887,25
+sintese,69A5D81ACD46A354,Domínio Quântico,ascensioncore:quantum_domain,1,,6D58CE2154060833 | 64B3A3EBA21394C0,25
+sintese,66E5661B7096D773,Domínio Arcano,ascensioncore:arcane_domain,1,,6D58CE2154060833 | 6DC2359468EC4967,25
+sintese,6A0CB59E6F07C239,Domínio Biológico,ascensioncore:biotic_domain,1,,6D58CE2154060833 | 6AD6B760D05F72B5,25
+sintese,6E5BE18FDA304E71,Domínio Dimensional,ascensioncore:dimensional_domain,1,,6D58CE2154060833 | 6DC2359468EC4967,25
+sintese,6D5877C83D680EE5,Domínio Computacional,ascensioncore:computing_domain,1,,6D58CE2154060833 | 64B3A3EBA21394C0,25
+sintese,629FC2A1E7CA8AC5,Uma estrela da sua indústria,ascensioncore:ascension_star,1,,61925DB4E6A890E2 | 6150E1D6913AE69D | 606920F2F806E5EB | 6148D6AB8C535F6A | 69A5D81ACD46A354 | 66E5661B7096D773 | 6A0CB59E6F07C239 | 6E5BE18FDA304E71 | 6D5877C83D680EE5,25
+sintese,6A5FAF1D69F49518,Dois caminhos para o Domínio Arcano,ascensioncore:ancestral_shard | minecraft:brewing_stand,1,,364FDEF075F1EFAD,25
+sintese,6B4200891FED9A12,Uma segunda linha de síntese,ascensioncore:induction_coil,4,ascensioncore:ascension_fabricator,6A913FD78518BD15,25
+oficina,6C88B6B475BA6041,A primeira ferramenta,ascensioncore:ascendium_pickaxe,1,,6C8B13CFE8F86DB3,25
+oficina,6400067A2EA776B5,Coleta de proximidade,ascensioncore:magnetizer,1,,6C8B13CFE8F86DB3,25
+oficina,60AFC2E92A872862,Trabalho de mergulho,ascensioncore:abyssal_salvage_pick,1,,63878E41C8685632,25
+oficina,6BD86218D717E70A,Reserva de saúde,ascensioncore:vital_core,1,,63878E41C8685632,25
+oficina,63890CF0090B1D7E,Uma segunda viagem,ascensioncore:lunar_chestplate,1,,625D81DBFCE658B6,25
+oficina,600113D8DF4328B2,Mobilidade orbital,ascensioncore:orbital_amulet,1,,625D81DBFCE658B6 | 648321AF51650425,25
+oficina,6EF0704A4DCA1719,Frio e calor,ascensioncore:thermal_stabilizer,1,,6AD6B760D05F72B5 | 6E432AEC527CF163,25
+oficina,6ED085B0D65F9F81,Energia de reserva,ascensioncore:energy_ring,1,,65C4C405AA259958,25
+oficina,6C16B2CD3226248D,Plano de corte,ascensioncore:interplanetary_drill,1,,6342DF0019FCA887 | 6838AB790C05AD9F | 65C4C405AA259958,25
+oficina,66680119D2264FCD,Um kit em uma peça,ascensioncore:astral_multitool,1,,679AD9862434F9D6 | 64B3A3EBA21394C0 | 65C4C405AA259958,25
+oficina,6CD5A5C76A54706C,Ressonância no End,ascensioncore:astral_sword,1,,679AD9862434F9D6,25
+oficina,6CC8D4A22B0B7156,Impulso dimensional,ascensioncore:dimensional_ring,1,,64B3A3EBA21394C0 | 6DC2359468EC4967,25
+oficina,6A913FD78518BD15,Forja suprema,ascensioncore:ascension_insignia,1,,629FC2A1E7CA8AC5,25
+oficina,670AE7E9878F39AA,Corte de precisão,ascensioncore:ascension_multitool,1,,6A913FD78518BD15,25
+oficina,603FE69DE73E5101,A última lâmina,ascensioncore:ascension_sword,1,,6A913FD78518BD15,25
+modular,6C31835F4A0DB995,A bancada energizada,ascensioncore:modification_station,1,,6BB38D085014FFE7,25
+modular,6B20E5562BAC8194,Uma reserva maior,ascensioncore:module_battery,1,,6C31835F4A0DB995,25
+modular,62C9A872A23B6B89,Instalar na peça,ascensioncore:ascendium_helmet,1,,6B20E5562BAC8194 | 6C8B13CFE8F86DB3,25
+modular,657253C021F0599F,Transferir energia,ascensioncore:module_regeneration,1,,65C4C405AA259958 | 6C31835F4A0DB995,25
+modular,607C54D1778DD5E1,Controle de campo,ascensioncore:module_vision,1,,62C9A872A23B6B89 | 63878E41C8685632,25
+modular,687B4E24F16A23C7,Extrair e reaproveitar,ascensioncore:module_collect,1,,63878E41C8685632 | 6C31835F4A0DB995,25
+modular,6D8E49EB930B9577,Evoluir a reserva,ascensioncore:module_battery_plus,1,,6B20E5562BAC8194 | 6838AB790C05AD9F,25
+modular,6D36A6B429D595D0,Definir o corte,ascensioncore:module_filter,1,,6342DF0019FCA887 | 6C31835F4A0DB995,25
+modular,6E595AB4F7F48662,Preservar a peça,ascensioncore:module_eternal,1,,6D58CE2154060833 | 64D12149E0A9DF7B,25
+modular,6DF561A273EF6E14,Ferramentas cósmicas,ascensioncore:module_area_wide,1,,6D58CE2154060833 | 679AD9862434F9D6,25
+modular,61BDE565401CE08D,Reserva compartilhada,ascensioncore:module_synthesis,1,,6A913FD78518BD15,25
+modular,67638D9190AC36F4,Cada tanque conta,ascensioncore:module_oxygen,1,,63890CF0090B1D7E | 648321AF51650425,25
+modular,615993A6B7160AC6,O primeiro impulso,ascensioncore:module_flight,1,,6342DF0019FCA887 | 65C4C405AA259958,25
+modular,692484012E8A30F5,Defesa em pulsos,ascensioncore:module_shield,1,,6D58CE2154060833 | 679AD9862434F9D6,25
