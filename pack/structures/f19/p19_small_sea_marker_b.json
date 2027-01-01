@@ -15,7 +15,6 @@
   ],
   "equipment": [
     "immersiveengineering:floodlight",
-    "mekanism:basic_fluid_tank",
     "minecraft:cartography_table"
   ],
   "decoration": [
@@ -24,7 +23,6 @@
   ],
   "recoverable": [
     "immersiveengineering:floodlight",
-    "mekanism:basic_fluid_tank",
     "minecraft:cartography_table"
   ],
   "recovery": "Leve holofote, tanque e bancada.",

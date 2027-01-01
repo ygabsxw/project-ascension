@@ -119,10 +119,10 @@ public final class Medicao {
         var gerador = nivel.getChunkSource().getGenerator();
         var normal = nivel.getChunkSource().getGeneratorState();
         normal.ensureStructuresGenerated();
-        // Com --so sem a usina, sortear só esses conjuntos, em uma thread: várias ao mesmo tempo
-        // davam listas diferentes para a mesma seed.
+        // Com --so (inclusive --usinas), sortear só esses conjuntos, em uma thread: várias ao mesmo tempo
+        // davam listas diferentes para a mesma seed. Sem --so o sorteio é paralelo e não vale como contagem.
         List<String> alvos = textos(cfg, "so");
-        boolean emSerie = !alvos.isEmpty() && !alvos.contains(USINA);
+        boolean emSerie = !alvos.isEmpty();
         var estado = ChunkGeneratorStructureState.createForFlat(normal.randomState(), normal.getLevelSeed(), gerador.getBiomeSource(),
                 acesso.registryOrThrow(Registries.STRUCTURE_SET).holders()
                         .filter(h -> h.key().location().getNamespace().equals("ascension"))
@@ -593,6 +593,7 @@ public final class Medicao {
         linha.addProperty("entidades_caixas", entidades);
         linha.addProperty("baus", baus);
         linha.addProperty("portas", portas);
+        conferirBlocos(nivel, inicio, linha, s.id.equals(USINA));
         linha.add("pecas", nomes);
         linha.addProperty("bioma", nivel.getBiome(new BlockPos(s.chunk.getMiddleBlockX(), 80, s.chunk.getMiddleBlockZ()))
                 .unwrapKey().map(k -> k.location().toString()).orElse("?"));
@@ -1019,6 +1020,39 @@ public final class Medicao {
         out.add("ruas", r);
     }
 
+    /** Por que um sorteio do catálogo não está no mundo: chunk, estado real, estado filtrado e locate. */
+    private JsonObject sonda(ServerLevel nivel, Sorteio s) {
+        var acesso = nivel.getServer().registryAccess();
+        var registro = acesso.registryOrThrow(Registries.STRUCTURE);
+        var normal = nivel.getChunkSource().getGeneratorState();
+        var gerador = nivel.getChunkSource().getGenerator();
+        var filtrado = ChunkGeneratorStructureState.createForFlat(normal.randomState(), normal.getLevelSeed(), gerador.getBiomeSource(),
+                acesso.registryOrThrow(Registries.STRUCTURE_SET).holders()
+                        .filter(h -> h.value().structures().stream().anyMatch(e -> e.structure().value() == s.estrutura)).map(h -> h));
+        JsonObject o = new JsonObject();
+        JsonArray noChunk = new JsonArray();
+        nivel.getChunk(s.chunk.x, s.chunk.z).getAllStarts().forEach((k, v) -> {
+            if (v.isValid()) noChunk.add(registro.getKey(k).toString());
+        });
+        o.add("inicios_no_chunk", noChunk);
+        for (var caso : List.of(Map.entry("estado_real", normal), Map.entry("estado_filtrado", filtrado))) {
+            ProtoChunk chunk = new ProtoChunk(s.chunk, UpgradeData.EMPTY, nivel, acesso.registryOrThrow(Registries.BIOME), null);
+            gerador.createStructures(acesso, caso.getValue(), nivel.structureManager(), chunk, nivel.getStructureManager());
+            JsonArray a = new JsonArray();
+            chunk.getAllStarts().forEach((k, v) -> {
+                if (v.isValid()) a.add(registro.getKey(k).toString());
+            });
+            o.add(caso.getKey(), a);
+        }
+        var alvo = HolderSet.<Structure>direct(registro.getHolder(ResourceLocation.parse(s.id)).orElseThrow());
+        var achado = gerador.findNearestMapStructure(nivel, alvo,
+                new BlockPos(s.chunk.getMinBlockX(), 0, s.chunk.getMinBlockZ()), 1, false);
+        o.addProperty("locate_perto", achado == null ? "nada" : achado.getFirst().toShortString());
+        o.addProperty("bioma_no_pivo", nivel.getBiome(new BlockPos(s.chunk.getMinBlockX(), 80, s.chunk.getMinBlockZ()))
+                .unwrapKey().map(k -> k.location().toString()).orElse("?"));
+        return o;
+    }
+
     // aabec42 só avaliava a A. Repetir a heurística com a altura atual
     // do piso, inclusive onde o NBT deixou o terreno intacto.
     private int soterradasAntigas(ServerLevel nivel, StructureStart inicio) {
@@ -1116,6 +1150,76 @@ public final class Medicao {
         linha.addProperty("colunas_base", base);
         linha.addProperty("colunas_brutas", brutas);
         linha.addProperty("colunas_soterradas", novas);
+    }
+
+    // Outra estrutura por cima pode apagar blocos sem tocar em baú nem porta
+    // (nexus_tower na turbina: 2.040 blocos). Conta o que o molde escreveu e o mundo não tem.
+    // O total inclui minério e terra que entram depois; quem reprova a usina é o dano visível.
+    private void conferirBlocos(ServerLevel nivel, StructureStart inicio, JsonObject linha, boolean usina) {
+        // Peças vizinhas dividem posições; vale o bloco de qualquer uma delas.
+        Map<BlockPos, Set<String>> esperados = new HashMap<>();
+        Set<BlockPos> acimaDoPiso = new HashSet<>(); // só de peças rígidas: ruas e trilhas ficam fora
+        int chao = usina ? JsonParser.parseString(config).getAsJsonObject().get("chaoPiloto").getAsInt() : 0;
+        for (var p : inicio.getPieces()) {
+            if (!(p instanceof PoolElementStructurePiece peca)) continue;
+            var id = java.util.regex.Pattern.compile("ascension:[a-z0-9_./-]+").matcher(nomeDaPeca(p));
+            if (!id.find()) continue;
+            var molde = nivel.getStructureManager().get(ResourceLocation.parse(id.group()));
+            if (molde.isEmpty()) continue;
+            CompoundTag nbt = molde.get().save(new CompoundTag());
+            var paleta = nbt.getList("palette", Tag.TAG_COMPOUND);
+            var blocos = nbt.getList("blocks", Tag.TAG_COMPOUND);
+            boolean rigida = usina && peca.getElement().getProjection()
+                    == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID;
+            for (int i = 0; i < blocos.size(); i++) {
+                var b = blocos.getCompound(i);
+                String nome = paleta.getCompound(b.getInt("state")).getString("Name");
+                if (nome.equals("minecraft:air") || nome.equals("minecraft:cave_air")
+                        || nome.equals("minecraft:structure_void") || nome.equals("minecraft:jigsaw")) continue;
+                var xyz = b.getList("pos", Tag.TAG_INT);
+                BlockPos pos = peca.getPosition().offset(
+                        new BlockPos(xyz.getInt(0), xyz.getInt(1), xyz.getInt(2)).rotate(peca.getRotation()));
+                esperados.computeIfAbsent(pos, k -> new HashSet<>()).add(nome);
+                if (rigida && xyz.getInt(1) > chao) acimaDoPiso.add(pos);
+            }
+        }
+        int perdidos = 0, visiveis = 0;
+        Map<String, Integer> tipos = new TreeMap<>();
+        for (var e : esperados.entrySet()) {
+            String achado = BuiltInRegistries.BLOCK.getKey(nivel.getBlockState(e.getKey()).getBlock()).toString();
+            if (e.getValue().contains(achado) || conversaoDoJogo(e.getValue(), achado)) continue;
+            perdidos++;
+            if (acimaDoPiso.contains(e.getKey()) && danoVisivel(nivel, e.getKey())) visiveis++;
+            tipos.merge(String.join("|", new TreeSet<>(e.getValue())) + " -> " + achado, 1, Integer::sum);
+        }
+        linha.addProperty("blocos_molde", esperados.size());
+        linha.addProperty("blocos_perdidos", perdidos);
+        if (usina) linha.addProperty("blocos_visiveis_perdidos", visiveis);
+        JsonObject maiores = new JsonObject();
+        tipos.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(8)
+                .forEach(t -> maiores.addProperty(t.getKey(), t.getValue()));
+        linha.add("blocos_perdidos_tipos", maiores);
+    }
+
+    // Exposto ao ar e que não é água nem terreno (veios, terra e pedras de mods entram depois das estruturas).
+    private static boolean danoVisivel(ServerLevel nivel, BlockPos p) {
+        BlockState b = nivel.getBlockState(p);
+        if (b.is(Blocks.WATER) || natural(b) || b.is(BlockTags.BASE_STONE_OVERWORLD) || b.is(Blocks.CLAY)
+                || b.is(net.neoforged.neoforge.common.Tags.Blocks.STONES)
+                || b.is(net.neoforged.neoforge.common.Tags.Blocks.ORES)
+                || b.is(net.neoforged.neoforge.common.Tags.Blocks.GRAVELS)) return false;
+        if (b.isAir()) return true;
+        for (Direction d : Direction.values())
+            if (nivel.getBlockState(p.relative(d)).isAir()) return true;
+        return false;
+    }
+
+    private static boolean conversaoDoJogo(Set<String> molde, String achado) {
+        if (achado.startsWith("lootr:lootr_")) return true; // o Lootr troca baús e barris
+        if (achado.equals("minecraft:dirt")) return molde.contains("minecraft:grass_block")
+                || molde.contains("minecraft:dirt_path") || molde.contains("minecraft:farmland");
+        if (achado.equals("minecraft:grass_block")) return molde.contains("minecraft:dirt");
+        return achado.equals("minecraft:ice") && molde.contains("minecraft:water");
     }
 
     private static boolean chega(Set<BlockPos> vistos, BlockPos q) {

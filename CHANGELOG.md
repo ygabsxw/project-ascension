@@ -1,5 +1,42 @@
 # Histórico do Project Ascension
 
+## 0.9.1 · 31/12/2026 · Atualização integrada
+
+Junta mobília e usina no relevo, máquinas, loot e barris, desempenho e shaders, e o JourneyMap. **Sem teste em jogo.** Passos e volta atrás em [docs/atualizacao-0.9.1.md](docs/atualizacao-0.9.1.md). Os itens abaixo, de 0.9.0, descrevem cada parte.
+
+- **Versão `0.9.1`:** lock, pacotes (`project-ascension-0.9.1-*`), pastas `dist/0.9.1-*` e nome do servidor. Quem preparou a instância pelo código precisa preparar de novo.
+- **Servidor:** saem SSRD, Xaero's Minimap e Xaero's World Map (`339 → 336` mods). Atualize o servidor antes dos jogadores.
+- **SSRD removido** de todos os perfis: fazia a água piscar.
+- **Shader inicial:** Complementary Reimagined `r5.10.1`, desligado. A pasta de ajustes do Mac fica no MakeUp.
+- **Usina nuclear:** entra na regra de máquinas e barris por era.
+- **Bunker industrial:** 21 cubos coloridos no alto das pilhas de estoque viram livros e caixotes, e o interior passa a `cave_air` para o broto do Biomes O' Plenty não nascer dentro. Vale em área nova. Não testado em jogo.
+- **Brotos dentro das construções:** nos biomas do Biomes O' Plenty que espalham brotos, os cômodos com teto passam a `cave_air`; pátio, jardim e estufa ficam. O cubo amarelo da bilheteria da galeria vira um pote. Vale em área nova. Não testado em jogo.
+- **Barris do Alex's Caves:** os 60 barris da usina, do poço de mineração e da barragem abriam vazios; viram barril comum com a tabela da construção (até 12 cheios por peça, o resto sucata). O auditor passa a recusar barril de itens sem loot. Vale em área nova. Não testado em jogo.
+- **Trava em "Saving worlds" (Regions Unexplored):** 8 `placed_feature` do mod (6 em `patch/`, `lava_fall` e `overworld_lava_delta`) passam a vir do pack sem o filtro `lithostitched:in_structure`, a causa provada da trava ([Lithostitched, issue 115](https://github.com/Apollounknowndev/lithostitched/issues/115)). Só esse passo saiu, conferido contra o JAR 0.6.3. Em troca, essas plantas, cristais e lava podem nascer dentro de construções. Apagar `pack/kubejs/data/regions_unexplored/worldgen/placed_feature/` quando o mod corrigir.
+- **Órbita e Lua:** as nossas construções ficam ao menos 296 blocos umas das outras. As do Ad Astra ficam de fora, porque a regra delas travava o jogo ao salvar. Não testado em jogo nesta versão.
+- **Colisão da usina:** a Nexus Tower (Ars Additions) e os fósseis de planície e de penhasco (Unusual Prehistory) cedem lugar às 11 construções grandes, a usina entre elas, e ficam mais raros (pelo menos 63% e 67% da frequência, sem contar biomas). O teste de geração passa a contar blocos do molde perdidos. Não testado em jogo.
+- **Contagens** (cliente/servidor/índice): `core` `370/336/372`, `visual` `371/336/373`, `fallback` `368/336/370`; lock `373`, mais 3 pacotes de shader.
+- **Inventário mais limpo (só no cliente).** Saíram os botões de criativo, dia, noite, chuva e a lixeira duplicada, a barra de perfis e os botões de edição do Inventory Profiles. O minimapa some com o inventário ou um baú aberto. As teclas não mudaram.
+
+## 0.9.0 · 31/12/2026 · Desempenho do cliente e shaders
+
+- **Abertura e JEI mais rápidos.** Um script de cliente evita contas repetidas de três mods: Lightman's Currency (modelos), Farmer's Delight (receitas da tábua) e Every Compat (abas do criativo). Nenhum item, receita ou tag muda. Medições em `docs/otimizacao-resultado.md`.
+- **Shaders em `core` e `visual`, desligados por padrão.** MakeUp Ultra Fast `9.6c` (leve), Complementary Reimagined `r5.10.1` (equilibrado) e Complementary Unbound `r5.10.1` (bonito), do Modrinth, só no cliente. A tecla **K** liga e desliga. Guia em `docs/shaders.md`.
+- Iris `1.8.14-beta.1` e Iris Flywheel Compat `2.4.0` passam a entrar também no `core`, nas versões já travadas. O `fallback` segue sem os dois e sem shaders.
+- Instalação nova vem sem a tecla **R** do Iris, que recarregava os shaders e batia com a roda de magias e o JEI. Quem já joga precisa apagar essa tecla em Controles.
+- Pasta `ajustes/` no cliente, com opções prontas para Windows com placa dedicada e Mac Apple Silicon. Nada é aplicado sozinho.
+- `tools/pack.py` aceita pacotes de shader (`shaderpacks/`, só `.zip`, só Modrinth, só cliente).
+- **O servidor não muda.** A lista de mods, as configurações e os scripts do servidor são os mesmos do commit `c135a3a`; não é preciso reinstalar.
+- Contagens de JARs (cliente/servidor/índice): `core` `372/339/374`, `visual` `373/339/375`, `fallback` `369/338/371`. `core` e `visual` levam mais 3 pacotes de shader. O lock segue com 375 mods, e nenhum mudou de versão.
+
+## 0.9.0 · 31/12/2026 · JourneyMap no lugar do Xaero
+
+- Troca Xaero's Minimap `26.6.0` e Xaero's World Map `1.47.0` pelo JourneyMap `6.0.12` (Modrinth), só no cliente, em `core`, `visual` e `fallback`. **Ainda não foi testado em jogo.**
+- **O servidor precisa ser atualizado antes dos jogadores.** Um servidor com o Xaero na configuração padrão recusa clientes sem ele. Veja a [ordem de atualização](SERVIDOR.md#troca-do-xaero-pelo-journeymap).
+- Em instalação nova, o mapa abre na vírgula, `Insert` cria um ponto, `Home` abre a lista de pontos e `Ctrl+J` mostra ou esconde o minimapa. Quem já joga mantém o próprio `options.txt`.
+- Atualiza o texto de duas missões, sem mudar os IDs.
+- Contagens (cliente/servidor/índice): `core` `369/337/371`, `visual` `372/337/374`, `fallback` `368/336/370`; lock `375 → 374`. O laboratório `cosmonautics` não muda.
+
 ## 0.9.0 · 31/12/2026 · Hotfix de conexão
 
 - Acrescenta o Packet Fixer `3.3.1` (Modrinth, MIT) nos dois lados de `core`, `visual` e `fallback`, com `config/packetfixer.properties`. O motivo foi a queda ao entrar no servidor com `CorruptedFrameException: length wider than 21-bit`. **O erro de 21 bits não voltou, mas a entrada ainda não foi confirmada:** em 31/12 o jogador apareceu online e caiu em "carregando terreno" nas duas tentativas. O ajuste é no servidor e está em [SERVIDOR.md](SERVIDOR.md#queda-em-carregando-terreno). O servidor e todos os jogadores precisam atualizar juntos.

@@ -30,7 +30,6 @@
     "supplementaries:daub",
     "ars_nouveau:sourcestone_large_bricks",
     "mcwwindows:spruce_window",
-    "create:brass_block",
     "ars_nouveau:sourcestone",
     "ars_nouveau:smooth_sourcestone",
     "mcwdoors:spruce_classic_door",
@@ -40,7 +39,8 @@
     "mcwdoors:metal_reinforced_door",
     "botania:livingrock_bricks",
     "botania:livingwood_log",
-    "cluttered:book_open"
+    "cluttered:book_open",
+    "create:andesite_casing"
   ],
   "recoverable": [
     "ars_nouveau:arcane_pedestal",

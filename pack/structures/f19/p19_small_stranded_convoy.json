@@ -17,9 +17,7 @@
     "create:depot",
     "create:hand_crank",
     "create:mechanical_press",
-    "simulated:light_blue_portable_engine",
-    "simulated:steering_wheel",
-    "simulated:throttle_lever"
+    "simulated:steering_wheel"
   ],
   "decoration": [
     "regions_unexplored:white_painted_planks",
@@ -41,9 +39,7 @@
     "create:depot",
     "create:hand_crank",
     "create:mechanical_press",
-    "simulated:light_blue_portable_engine",
-    "simulated:steering_wheel",
-    "simulated:throttle_lever"
+    "simulated:steering_wheel"
   ],
   "recovery": "Motor, volante e peças de oficina saem com picareta ou Wrench, vazios. Carroceria é de tábua pintada.",
   "manual": [

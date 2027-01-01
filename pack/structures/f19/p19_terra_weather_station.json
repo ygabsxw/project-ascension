@@ -20,8 +20,6 @@
   ],
   "equipment": [
     "computercraft:computer_normal",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv",
     "refurbished_furniture:computer",
     "refurbished_furniture:dark_freezer",
     "refurbished_furniture:dark_fridge",
@@ -46,8 +44,6 @@
   ],
   "recoverable": [
     "computercraft:computer_normal",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv",
     "refurbished_furniture:computer",
     "refurbished_furniture:dark_freezer",
     "refurbished_furniture:dark_fridge",

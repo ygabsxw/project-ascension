@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Índice local de registros, lido dos JARs do lock (dist/0.9.0-core/client/mods) e do cliente vanilla.
+"""Índice local de registros, lido dos JARs do lock (dist/0.9.1-core/client/mods) e do cliente vanilla.
 
 Uso: python3 tools/registry_index.py   (cerca de 30 s; grava dist/p18/registry.json)
 
@@ -15,7 +15,7 @@ from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "dist/p18/registry.json"
-MODS = ROOT / "dist/0.9.0-core/client/mods"
+MODS = ROOT / "dist/0.9.1-core/client/mods"
 VANILLA = ROOT / "dist/vanilla/1.21.1.jar"
 PATTERNS = {
     "biomes": re.compile(r"^data/([^/]+)/worldgen/biome/(.+)\.json$"),

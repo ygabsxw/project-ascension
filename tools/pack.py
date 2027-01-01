@@ -17,19 +17,20 @@ ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "pack"
 DIST = ROOT / "dist"
 DISTANT_HORIZONS = "uCdwusMi"
-SSRD = "fJ183v3D"
 IRIS = "YL57xq9U"
 IRIS_FLW = "ndHYMY2K"
 PROFILES = {
-    "core": {DISTANT_HORIZONS, IRIS, IRIS_FLW},
+    "core": {DISTANT_HORIZONS},
     "visual": set(),
-    "fallback": {DISTANT_HORIZONS, SSRD, IRIS, IRIS_FLW},
+    "fallback": {DISTANT_HORIZONS, IRIS, IRIS_FLW},
 }
+SHADERS = "shaderpacks"
+FOLDERS = {"mods": ".jar", SHADERS: ".zip"}
 EXPERIMENTAL_PROFILE = "cosmonautics"
 EXPERIMENTAL_MODS = {
     "uXXizFIs", "aC3cM3Vq", "CwZ8q37q", "lhGA9TYQ", "oWaK0Q19", "mva5q4qZ",
     "LNytGWDc", "u6dRKJwZ", "umyGl7zF", "7tEfOcA7", "sk9knFPE", "T9PomCSv",
-    "AANobbMI", "fJ183v3D", "ftb-chunks-neoforge", "ftb-library-neoforge",
+    "AANobbMI", "ftb-chunks-neoforge", "ftb-library-neoforge",
     "ftb-quests-neoforge", "ftb-teams-neoforge", "ftb-ultimine-neoforge",
     "ftb-xmod-compat-neoforge",
 }
@@ -45,12 +46,19 @@ def describe(data):
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
+def folder_of(artifact):
+    return artifact.get("folder", "mods")
+
+
 def check_artifact(artifact, algorithms):
+    folder = folder_of(artifact)
+    require(folder in FOLDERS, f"Pasta desconhecida: {folder}")
     require(
-        re.fullmatch(r"[a-zA-Z0-9_.+\- ()\[\]']+\.jar", artifact["filename"])
+        re.fullmatch(r"[a-zA-Z0-9_.+\- ()\[\]']+", artifact["filename"])
+        and artifact["filename"].endswith(FOLDERS[folder])
         and ".." not in artifact["filename"]
         and not artifact["filename"].startswith("."),
-        f"Nome de JAR inválido: {artifact['filename']}",
+        f"Nome de arquivo inválido em {folder}: {artifact['filename']}",
     )
     require(type(artifact["size"]) is int and artifact["size"] > 0, "Tamanho inválido")
     require(set(artifact["hashes"]) == set(algorithms), "Algoritmos de hash incorretos")
@@ -124,6 +132,8 @@ def load_lock():
         require(mod["url"] == base + quote(mod["filename"]), f"URL inválida: {project}")
         sides = set(mod["sides"])
         require(sides and sides <= set(SIDES), f"Lados incorretos: {project}")
+        require(folder_of(mod) == "mods" or (provider == "modrinth" and sides == {"client"}),
+                f"Pacote de shader deve vir do Modrinth e ficar só no cliente: {project}")
         override_reason = mod.get("side_override_reason")
         for side in SIDES:
             upstream = mod["upstream_environment"][side]
@@ -173,6 +183,8 @@ def select_profile(lock, profile):
     else:
         mods = {mod["project_id"]: mod for mod in lock["mods"]
                 if mod["project_id"] not in PROFILES[profile]}
+        if IRIS not in mods:
+            mods = {project: mod for project, mod in mods.items() if folder_of(mod) != SHADERS}
     for project, mod in mods.items():
         for dependency in mod["dependencies"]:
             kind = dependency["dependency_type"]
@@ -204,8 +216,6 @@ def iter_tree(base_dir):
 
 def configs(profile):
     for path, rel in iter_tree(PACK / "config"):
-        if profile == "fallback" and rel.as_posix() == "ssrd-common.toml":
-            continue
         yield path, rel
 
 
@@ -248,7 +258,7 @@ def download(artifact, path):
     if path.exists() or path.is_symlink():
         verify_file(artifact, path)
         return
-    request = Request(artifact["url"], headers={"User-Agent": "Project-Ascension/0.9.0 (local pack)"})
+    request = Request(artifact["url"], headers={"User-Agent": "Project-Ascension/0.9.1 (local pack)"})
     stream = NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False)
     temporary = Path(stream.name)
     try:
@@ -267,10 +277,18 @@ def files_for(lock, side):
     return [mod for mod in lock["mods"] if side in mod["sides"]]
 
 
+def describe_count(files):
+    shaders = sum(folder_of(mod) == SHADERS for mod in files)
+    return f"{len(files) - shaders} mods" + (f" e {shaders} pacotes de shader" if shaders else "")
+
+
 def inspect_instance(lock, side, prepare, profile, versioned=False):
     local = DIST / (lock["version"] if versioned else profile)
     mods_dir = local_folder(local / side / "mods")
     mods = files_for(lock, side)
+    # O jogador pode ter outros shaders; só os JARs de mod são conferidos contra intrusos.
+    for folder in {folder_of(mod) for mod in mods}:
+        local_folder(local / side / folder)
     expected = {mod["filename"] for mod in mods}
     extras = sorted(
         path.name for path in mods_dir.iterdir()
@@ -278,9 +296,9 @@ def inspect_instance(lock, side, prepare, profile, versioned=False):
     )
     require(not extras, f"JARs fora do lock em {mods_dir}: {', '.join(extras)}")
     for mod in mods:
-        path = mods_dir / mod["filename"]
+        path = local / side / folder_of(mod) / mod["filename"]
         if prepare:
-            cached = DIST / profile / side / "mods" / mod["filename"]
+            cached = DIST / profile / side / folder_of(mod) / mod["filename"]
             if versioned and not path.exists() and cached.is_file():
                 verify_file(mod, cached)
                 with cached.open("rb") as source, path.open("xb") as target:
@@ -306,7 +324,7 @@ def inspect_instance(lock, side, prepare, profile, versioned=False):
             download(installer, path)
         else:
             verify_file(installer, path)
-    print(f"{side}: {len(mods)} JAR(s) de mod validado(s) em {mods_dir.parent.relative_to(ROOT)}")
+    print(f"{side}: {describe_count(mods)} validados em {mods_dir.parent.relative_to(ROOT)}")
 
 
 def zip_entry(name):
@@ -329,7 +347,7 @@ def build(lock, profile):
         "dependencies": {"minecraft": platform["minecraft"], "neoforge": platform["neoforge"]},
         "files": [
             {
-                "path": f"mods/{mod['filename']}",
+                "path": f"{folder_of(mod)}/{mod['filename']}",
                 "hashes": mod["hashes"],
                 "env": {
                     side: "required" if side in mod["sides"] else "unsupported" for side in SIDES
@@ -386,7 +404,7 @@ def main():
     try:
         lock = select_profile(load_lock(), args.profile)
         if args.command == "check":
-            print(f"Catálogo e lock válidos ({len(lock['mods'])} mods)")
+            print(f"Catálogo e lock válidos ({describe_count(lock['mods'])})")
         elif args.command == "build":
             build(lock, args.profile)
         else:

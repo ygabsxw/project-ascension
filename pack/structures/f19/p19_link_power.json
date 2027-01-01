@@ -9,15 +9,13 @@
   "biomes": [],
   "era": 4,
   "equipment": [
-    "create:depot",
-    "mekanismgenerators:heat_generator"
+    "create:depot"
   ],
   "decoration": [
     "create:industrial_iron_block"
   ],
   "recoverable": [
-    "create:depot",
-    "mekanismgenerators:heat_generator"
+    "create:depot"
   ],
   "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
   "manual": [

@@ -207,7 +207,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "industrialforegoing:plastic",
+          "name": "immersiveengineering:treated_wood_horizontal",
           "weight": 12,
           "functions": [
             {
@@ -226,17 +226,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:dna/dna_triceratops",
+          "name": "jurassicreborn:amber_aphid",
           "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:dna/dna_stegosaurus",
+          "name": "jurassicreborn:amber",
           "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "jurassicreborn:dna/dna_velociraptor",
+          "name": "jurassicreborn:amber_mosquito",
           "weight": 8
         },
         {
@@ -246,12 +246,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_control_circuit",
+          "name": "minecraft:redstone",
           "weight": 12
         },
         {
           "type": "minecraft:item",
-          "name": "ae2:logic_processor",
+          "name": "immersiveengineering:wire_copper",
           "weight": 10
         },
         {

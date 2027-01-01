@@ -151,15 +151,15 @@ def build_group_01_intro() -> list[dict]:
             ),
             quest(
                 "intro_corpse_security", 6, -1.5,
-                "Corpse, Mapa Xaero & Segurança de Base",
+                "Corpse, JourneyMap & Segurança de Base",
                 "Recupere seu inventário com segurança e proteja cofres",
                 [
                     "Conhecer a recuperação de itens após morte e opções de segurança.",
-                    "Corpse: ao morrer, seus itens ficam seguros no seu corpo sem desaparecer rapidamente. O mod também registra o histórico de mortes no menu do Corpse e marca o ponto no Xaero's Minimap/World Map (tecla 'M').",
+                    "Corpse: ao morrer, seus itens ficam seguros no seu corpo sem desaparecer rapidamente. O mod também registra o histórico de mortes no menu do Corpse e o JourneyMap marca o local da morte no mapa. Veja ou troque a tecla do mapa em Opções > Controles > JourneyMap.",
                     "SecurityCraft: caso queira portas com senha, câmeras ou blocos reforçados na sua base ou parque, pesquise '@securitycraft' no JEI. O mod é liberado para construção sem travar eras.",
                     "Próximo passo: abra o capítulo 'Glossário Técnico & Performance' ou siga direto para 'Mapa Geral das Dez Eras'!"
                 ],
-                [make_checkmark_task("intro_corpse_security", "Entendi o Corpse, Xaero's Map e SecurityCraft")],
+                [make_checkmark_task("intro_corpse_security", "Entendi o Corpse, o JourneyMap e o SecurityCraft")],
                 deps=["intro_ftb_chunks"],
                 rewards=[make_xp_reward("intro_corpse_security", 50)],
                 icon="securitycraft:keypad_chest", shape="rsquare",
@@ -252,10 +252,10 @@ def build_group_01_intro() -> list[dict]:
             ),
             quest(
                 "gloss_perf_lod", 4, 2,
-                "Performance, Sodium, SSRD e Distant Horizons (LOD)",
+                "Performance, Sodium e Distant Horizons (LOD)",
                 "Ajustes ideais para 16 GB de RAM (Mac Apple Silicon e Windows)",
                 [
-                    "Perfis do modpack: 'core' traz Sodium + SSRD (renderização otimizada sem LOD); 'visual' adiciona Distant Horizons (horizontes distantes em LOD); 'fallback' remove SSRD/DH caso surja incompatibilidade gráfica.",
+                    "Perfis do modpack: 'core' traz Sodium (renderização otimizada sem LOD) e shaders desligados; 'visual' adiciona Distant Horizons (horizontes distantes em LOD); 'fallback' tira o Iris e o DH caso surja incompatibilidade gráfica.",
                     "O que é LOD (Level of Detail): o Distant Horizons renderiza terreno muito distante em blocos simplificados com baixo custo de GPU, permitindo enxergar montanhas e oceanos a 64+ chunks de distância.",
                     "Recomendação para 16 GB RAM: aloque 8 GB de heap no launcher, 8 chunks de renderização normal, 5 de simulação e, no perfil visual, comece com 64 chunks de LOD em qualidade baixa (sem shaders)."
                 ],

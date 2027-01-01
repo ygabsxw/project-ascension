@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
 OUT = ROOT / "dist/p19"
-MODS = ROOT / "dist/0.9.0-core/client/mods"
+MODS = ROOT / "dist/0.9.1-core/client/mods"
 REPORTS = OUT / "vanilla/out/reports"
 H4 = ["north", "south", "east", "west"]
 TF = ["true", "false"]

@@ -13,6 +13,50 @@ import backup
 import pack
 
 
+# Configurações do inventário e do minimapa: só no cliente.
+CLIENT_ONLY = (
+    "config/inventoryprofilesnext/inventoryprofiles.json",
+    "config/ftblibrary-client.snbt",
+    "journeymap/config/6.0/journeymap.core.config",
+)
+# Um shader por nível: leve, equilibrado e bonito.
+SHADERS = {"izsIPI7a", "HVnmMxH1", "R6NEzAwj"}
+# Impressão da lista de mods do servidor desde a saída do SSRD. Se mudar, o servidor precisa ser atualizado.
+SERVER_MODS = {
+    "core": "ca6dcfad9f575a41800764545b4aa9e94632996a7f8af8fb843c091d273b42fa",
+    "fallback": "ca6dcfad9f575a41800764545b4aa9e94632996a7f8af8fb843c091d273b42fa",
+}
+
+
+def check_shaders(profile, selected, client, server):
+    shaders = {m["project_id"]: m for m in selected["mods"] if pack.folder_of(m) == pack.SHADERS}
+    config = "overrides/config/iris.properties"
+    if profile == "fallback":
+        assert not shaders and config not in client.namelist()
+        assert not {pack.IRIS, pack.IRIS_FLW} & {m["project_id"] for m in selected["mods"]}
+        return
+    assert set(shaders) == SHADERS
+    assert all(m["sides"] == ["client"] and m["url"].startswith("https://cdn.modrinth.com/") for m in shaders.values())
+    assert {pack.IRIS, pack.IRIS_FLW} <= {m["project_id"] for m in selected["mods"]}
+    iris = dict(row.split("=", 1) for row in client.read(config).decode().splitlines())
+    assert iris["enableShaders"] == "false", "Shader ligado por padrão"
+    assert iris["shaderPack"] in {m["filename"] for m in shaders.values()}
+    for bundle in (client, server):
+        assert not any(n.endswith(".zip") or "shaderpacks/" in n for n in bundle.namelist()), "Shader dentro do pacote"
+    assert "config/iris.properties" not in server.namelist()
+
+
+def check_shader_rules():
+    shader = next(m for m in pack.load_lock()["mods"] if pack.folder_of(m) == pack.SHADERS)
+    pack.check_artifact(shader, ("sha1", "sha512"))
+    for wrong in ({"folder": "mods"}, {"folder": "config"}, {"filename": "x.jar"}, {"filename": "../x.zip"}):
+        try:
+            pack.check_artifact({**shader, **wrong}, ("sha1", "sha512"))
+        except ValueError:
+            continue
+        raise AssertionError(f"Artefato aceito: {wrong}")
+
+
 def check_profiles():
     lock = pack.load_lock()
     servers = {}
@@ -35,7 +79,7 @@ def check_profiles():
             index = json.loads(client.read("modrinth.index.json"))
             assert index["versionId"] == selected["version"]
             assert index["dependencies"] == {k: lock["platform"][k] for k in ("minecraft", "neoforge")}
-            mods = {"mods/" + m["filename"]: m for m in selected["mods"]}
+            mods = {f"{pack.folder_of(m)}/{m['filename']}": m for m in selected["mods"]}
             assert len(index["files"]) == len(mods)
             for entry in index["files"]:
                 mod = mods.pop(entry["path"])
@@ -44,16 +88,30 @@ def check_profiles():
                 for side in pack.SIDES:
                     assert entry["env"][side] == ("required" if side in mod["sides"] else "unsupported")
             assert "c7m1mi73" in {m["project_id"] for m in pack.files_for(selected, "client")}, "Packet Fixer fora do cliente"
+            check_shaders(profile, selected, client, server)
+            assert "lfHFW1mp" in {m["project_id"] for m in pack.files_for(selected, "client")}, "JourneyMap fora do cliente"
+            assert not any("xaero" in m["filename"].lower() for m in selected["mods"]), "Xaero de volta ao perfil"
             servers[profile] = json.loads(server.read("server-lock.json"))["mods"]
             assert servers[profile] == pack.files_for(selected, "server")
             assert "c7m1mi73" in {m["project_id"] for m in servers[profile]}, "Packet Fixer fora do servidor"
+            assert "lfHFW1mp" not in {m["project_id"] for m in servers[profile]}, "JourneyMap é só do cliente"
             assert not any(n.startswith(("kubejs/client_scripts/", "schematics/")) for n in server.namelist())
+            script = "kubejs/client_scripts/02_ascension_desempenho.js"
+            assert "overrides/" + script in client.namelist(), "Atalhos de desempenho fora do cliente"
+            for system in ("windows-placa-dedicada", "mac-apple-silicon"):
+                for name in ("options.txt", "config/sodium-options.json"):
+                    assert f"overrides/ajustes/{system}/{name}" in client.namelist()
+            assert not any(n.startswith("ajustes/") for n in server.namelist())
+            for name in CLIENT_ONLY:
+                assert "overrides/" + name in client.namelist(), f"{name} fora do cliente"
+                assert name not in server.namelist(), f"{name} não vai ao servidor"
             for config in ("config/modernfix-mixins.properties", "config/everycomp-client.toml",
                            "config/fancymenu/options.txt", "config/jei/client/default/jei-client.ini",
                            "options.txt", "config/sodium-options.json"):
                 assert "overrides/" + config in client.namelist() and config not in server.namelist()
             options = dict(line.split(":", 1) for line in client.read("overrides/options.txt").decode().splitlines())
             assert (options["renderDistance"], options["simulationDistance"], options["maxFps"]) == ("6", "5", "60")
+            assert options["key_iris.keybind.reload"] == "key.keyboard.unknown", "R recarregaria os shaders em jogo"
             sodium = json.loads(client.read("overrides/config/sodium-options.json"))
             assert sodium["performance"]["chunk_builder_threads"] == 2
             dh = "overrides/config/DistantHorizons.toml"
@@ -68,12 +126,10 @@ def check_profiles():
                 assert graphics["quality"]["maxHorizontalResolution"] == "TWO_BLOCKS"
                 assert graphics["enableSsao"] is graphics["enableAntiAliasing"] is False
                 assert graphics["genericRendering"]["enableGenericRendering"] is False
-                assert b"enableShaders=false" in client.read("overrides/config/iris.properties")
             for side, bundle, prefix in (("server", server, ""), ("client", client, "overrides/")):
                 for source, rel in pack.overrides(profile, side):
                     assert bundle.read(prefix + rel.as_posix()) == source.read_bytes()
                 assert b"varInt21=4" in bundle.read(prefix + "config/packetfixer.properties").splitlines()
-                assert (prefix + "config/ssrd-common.toml" in bundle.namelist()) == (profile != "fallback")
                 cfg = tomllib.loads(bundle.read(prefix + "config/everycomp-hazardous.toml").decode())
                 assert {"another_furniture", "chipped", "handcrafted", "rechiseled"} <= set(cfg["module"]["blacklist"])
                 creative = tomllib.loads(bundle.read(prefix + "config/everycomp-common.toml").decode())["general"]
@@ -89,8 +145,13 @@ def check_profiles():
             props = dict(line.split("=", 1) for line in server.read("server.properties").decode().splitlines())
             assert props["online-mode"] == props["white-list"] == props["enforce-whitelist"] == "true"
             assert props["server-ip"] == "127.0.0.1" and props["pvp"] == "false"
+            assert props["motd"].endswith(lock["version"].removesuffix("-core")), "Versão antiga no nome do servidor"
     assert servers["core"] == servers["visual"]
-    assert servers["fallback"] == [m for m in servers["core"] if m["project_id"] != pack.SSRD]
+    for profile, expected in SERVER_MODS.items():
+        rows = "".join(f"{m['filename']} {m['hashes']['sha512']}\n" for m in servers[profile])
+        assert hashlib.sha256(rows.encode()).hexdigest() == expected, "Mods do servidor mudaram: avise os jogadores"
+    assert servers["fallback"] == servers["core"]
+    assert not any(m["project_id"] == "fJ183v3D" for m in servers["core"]), "SSRD de volta ao pacote"
 
 
 def check_cosmonautics_profile():
@@ -138,6 +199,7 @@ def check_backup():
 
 
 if __name__ == "__main__":
+    check_shader_rules()
     check_profiles()
     check_cosmonautics_profile()
     check_backup()

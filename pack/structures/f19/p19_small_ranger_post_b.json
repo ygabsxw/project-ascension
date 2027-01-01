@@ -9,19 +9,13 @@
   "dimension": "minecraft:overworld",
   "biomes": [],
   "equipment": [
-    "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "computercraft:computer_normal"
   ],
   "decoration": [
     "supplementaries:globe"
   ],
   "recoverable": [
-    "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "extended_industrialization:lv_solar_panel",
-    "immersiveengineering:capacitor_lv"
+    "computercraft:computer_normal"
   ],
   "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
   "manual": [

@@ -72,7 +72,8 @@ def pool_json(slug, elements, projection="rigid"):
         dict(weight=w, element=dict(element_type="minecraft:single_pool_element", location="ascension:" + s,
                                     projection=projection,
                                     # Lotes das vilas: o marcador do talude precisa virar grama ou ar.
-                                    processors="ascension:talude" if slug.startswith("p19_city_") and projection == "rigid"
+                                    processors="ascension:talude" if slug.startswith(("p19_city_rescue_hq_grupo_", "p19_city_sports_ground_grupo_"))
+                                    and projection == "rigid"
                                     else base.EMPTY)) for s, w in elements])
 
 

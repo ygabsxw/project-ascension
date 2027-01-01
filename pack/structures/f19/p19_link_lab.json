@@ -12,8 +12,7 @@
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
     "create:depot",
-    "jurassicreborn:cleaning_station",
-    "jurassicreborn:fossil_cleaner"
+    "jurassicreborn:cleaning_station"
   ],
   "decoration": [
     "create:industrial_iron_block"
@@ -22,8 +21,7 @@
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
     "create:depot",
-    "jurassicreborn:cleaning_station",
-    "jurassicreborn:fossil_cleaner"
+    "jurassicreborn:cleaning_station"
   ],
   "recovery": "Conferir ferramenta no Jade. Desligar e testar a reinstalação.",
   "manual": [

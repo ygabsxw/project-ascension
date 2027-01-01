@@ -11,7 +11,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:electron_tube",
+          "name": "immersiveengineering:wire_copper",
           "weight": 2
         },
         {

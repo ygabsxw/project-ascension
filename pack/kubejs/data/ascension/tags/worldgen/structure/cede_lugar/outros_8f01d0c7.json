@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "unusual_prehistory:cliff_fossil",
+      "required": false
+    },
+    {
+      "id": "unusual_prehistory:plains_fossil",
+      "required": false
+    }
+  ]
+}

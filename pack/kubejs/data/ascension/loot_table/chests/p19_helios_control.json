@@ -35,17 +35,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_electronic",
+          "name": "minecraft:redstone",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "create:electron_tube",
+          "name": "immersiveengineering:wire_copper",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_control_circuit",
+          "name": "minecraft:copper_ingot",
           "weight": 2
         }
       ]

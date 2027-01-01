@@ -15,7 +15,6 @@
   ],
   "equipment": [
     "create_submarine:barometer",
-    "mekanism:basic_fluid_tank",
     "minecraft:daylight_detector",
     "refurbished_furniture:computer"
   ],
@@ -27,7 +26,6 @@
   ],
   "recoverable": [
     "create_submarine:barometer",
-    "mekanism:basic_fluid_tank",
     "minecraft:daylight_detector",
     "refurbished_furniture:computer"
   ],

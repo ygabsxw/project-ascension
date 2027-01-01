@@ -11,8 +11,7 @@
   "equipment": [
     "computercraft:computer_normal",
     "create:depot",
-    "create:millstone",
-    "immersiveengineering:capacitor_lv"
+    "create:millstone"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel"
@@ -20,8 +19,7 @@
   "recoverable": [
     "computercraft:computer_normal",
     "create:depot",
-    "create:millstone",
-    "immersiveengineering:capacitor_lv"
+    "create:millstone"
   ],
   "recovery": "Os equipamentos saem com picareta. O resto é material comum.",
   "manual": [

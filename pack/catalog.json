@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Fases 0–13 · base 0.8.0, expansão 0.9.0 e integração de veículos.",
+  "scope": "Fases 0–13 · base 0.8.0, expansão 0.9.0, atualização 0.9.1 e integração de veículos.",
   "mods": [
     {
       "name": "FerriteCore",
@@ -154,18 +154,7 @@
       "license": "LicenseRef-Polyform-Shield-1.0.0",
       "priority": "P0",
       "status": "resolved",
-      "reason": "Renderizador exigido por Deep Seas e SSRD no cliente."
-    },
-    {
-      "name": "Separate Sable Render Distance (Create Aeronautics Addon)",
-      "slug": "ssrd",
-      "provider": "modrinth",
-      "project_id": "fJ183v3D",
-      "mod_id": "ssrd",
-      "license": "LicenseRef-All-Rights-Reserved",
-      "priority": "P1",
-      "status": "resolved",
-      "reason": "Distância dos veículos nos dois lados. Sodium exigido no cliente."
+      "reason": "Renderizador exigido por Deep Seas no cliente."
     },
     {
       "name": "FTB Chunks",
@@ -1114,26 +1103,16 @@
       "reason": "Fase 2 (qol): carregado e validado no servidor dedicado 1.21.1 NeoForge 21.1.269."
     },
     {
-      "name": "Xaero's Minimap",
-      "slug": "xaeros-minimap",
+      "name": "JourneyMap",
+      "slug": "journeymap",
       "provider": "modrinth",
-      "project_id": "1bokaNcj",
-      "mod_id": "xaerominimap",
+      "project_id": "lfHFW1mp",
+      "mod_id": "journeymap",
       "license": "LicenseRef-All-Rights-Reserved",
       "priority": "P1",
       "status": "resolved",
-      "reason": "Fase 2 (qol): carregado e validado no servidor dedicado 1.21.1 NeoForge 21.1.269."
-    },
-    {
-      "name": "Xaero's World Map",
-      "slug": "xaeros-world-map",
-      "provider": "modrinth",
-      "project_id": "NcUtCpym",
-      "mod_id": "xaeroworldmap",
-      "license": "LicenseRef-All-Rights-Reserved",
-      "priority": "P1",
-      "status": "resolved",
-      "reason": "Fase 2 (qol): carregado e validado no servidor dedicado 1.21.1 NeoForge 21.1.269."
+      "reason": "Pedido do Cauê em 31/12/2026: substitui o Xaero (minimapa e mapa-múndi). Só no cliente; no servidor é opcional e não foi incluído.",
+      "source": "https://modrinth.com/mod/journeymap"
     },
     {
       "name": "Functional Storage",
@@ -4426,7 +4405,7 @@
       "name": "Embeddium",
       "priority": "P2",
       "status": "rejected",
-      "reason": "Fase 15: Não empilhar com Sodium 0.8.15 (exigido por Create Deep Seas e SSRD).",
+      "reason": "Fase 15: Não empilhar com Sodium 0.8.15 (exigido por Create Deep Seas).",
       "slug": "embeddium",
       "project_id": "p15-eval-embeddium"
     },
@@ -4630,7 +4609,7 @@
       "license": "LGPL-3.0-only",
       "priority": "P2",
       "status": "resolved",
-      "reason": "Fase 17: integrado apenas ao perfil visual (1.8.14-beta.1+1.21.1-neoforge, client-only) para shaders opcionais com Sodium 0.8.15; excluído de core/fallback para estabilidade com Metal/Sable."
+      "reason": "Cliente de core e visual (1.8.14-beta.1+1.21.1-neoforge), com os shaders desligados por padrão. Fora do fallback, que fica sem nenhum shader."
     },
     {
       "name": "Iris & Oculus Flywheel Compat",
@@ -4641,7 +4620,7 @@
       "license": "CC0-1.0",
       "priority": "P2",
       "status": "resolved",
-      "reason": "Fase 17: integrado apenas ao perfil visual (1.21.1+2.4.0-release, client-only) para compatibilidade Flywheel/Create com Iris Shaders."
+      "reason": "Cliente de core e visual (1.21.1+2.4.0-release): mantém o instanciamento do Flywheel/Create quando um shader está ligado."
     },
     {
       "name": "Packet Fixer",
@@ -4654,6 +4633,39 @@
       "status": "resolved",
       "reason": "Hotfix de conexão 31/12/2026: aumenta o limite do prefixo de tamanho dos pacotes de rede (erro 'length wider than 21-bit' na fase de configuração). Nos dois lados, em core, visual e fallback.",
       "source": "https://modrinth.com/mod/packet-fixer"
+    },
+    {
+      "name": "MakeUp - Ultra Fast",
+      "slug": "makeup-ultra-fast-shaders",
+      "provider": "modrinth",
+      "project_id": "izsIPI7a",
+      "mod_id": null,
+      "license": "LGPL-3.0-or-later",
+      "priority": "P2",
+      "status": "resolved",
+      "reason": "Shader leve. LGPL permite redistribuir. Tem programas para Distant Horizons e GLSL 1.20; o autor testou em Windows e Linux, não em Mac."
+    },
+    {
+      "name": "Complementary Shaders - Reimagined",
+      "slug": "complementary-reimagined",
+      "provider": "modrinth",
+      "project_id": "HVnmMxH1",
+      "mod_id": null,
+      "license": "LicenseRef-Complementary-1.8",
+      "priority": "P2",
+      "status": "resolved",
+      "reason": "Shader equilibrado. A licença 1.8 (item 1.2) permite em modpack pelo sistema do Modrinth ou CurseForge, sem alterar o arquivo. Tem programas para Distant Horizons e desliga a luz colorida no Mac."
+    },
+    {
+      "name": "Complementary Shaders - Unbound",
+      "slug": "complementary-unbound",
+      "provider": "modrinth",
+      "project_id": "R6NEzAwj",
+      "mod_id": null,
+      "license": "LicenseRef-Complementary-1.8",
+      "priority": "P2",
+      "status": "resolved",
+      "reason": "Shader bonito. Mesma licença e mesma base do Reimagined, com céu, água e luz mais carregados."
     }
   ]
 }

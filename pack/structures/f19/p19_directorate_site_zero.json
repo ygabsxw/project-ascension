@@ -13,10 +13,7 @@
     "minecraft:windswept_savanna",
     "biomesoplenty:wasteland"
   ],
-  "equipment": [
-    "computercraft:computer_advanced",
-    "computercraft:monitor_advanced"
-  ],
+  "equipment": [],
   "decoration": [
     "immersiveengineering:concrete",
     "immersiveengineering:concrete_leaded",
@@ -30,10 +27,7 @@
     "immersiveengineering:warning_sign_attention",
     "supplementaries:sack"
   ],
-  "recoverable": [
-    "computercraft:computer_advanced",
-    "computercraft:monitor_advanced"
-  ],
+  "recoverable": [],
   "recovery": "Terminais, telas e unidades saem com picareta e devem voltar vazios ao inventário. Concreto e ardósia não são recuperáveis como equipamento.",
   "manual": [
     "Desça pela escada do poço. A lanterna do mar marca o caminho de volta.",

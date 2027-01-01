@@ -4,10 +4,37 @@ from pathlib import Path
 import sys
 
 from nbt_lib import read_gzip_nbt
+from audit_structure_progression import (
+    DEFAULT_RULES,
+    is_structure_allowed,
+    load_worldgen_index,
+    resolve_rule,
+    structure_cap_for,
+)
 from structures_p12.tech_integration import KITS, RECOVERABLE_NS, check_site, columns
 from structures_p12.scenarios import SCENES
 
 ROOT = Path(__file__).resolve().parents[1]
+PROG_RULES = json.loads(DEFAULT_RULES.read_text(encoding="utf-8"))
+_WORLDGEN_STRUCTS, _, _ = load_worldgen_index()
+
+
+def expected_block_for(sid: str, bid: str) -> str:
+    """Resolve o bloco esperado após o passo automático de progressão (exceto exceções temporárias)."""
+    if sid in PROG_RULES.get("temporary_excluded_structures", {}):
+        return bid
+    rule = resolve_rule(bid, PROG_RULES)
+    if not rule or rule.get("action") == "MANTER" or is_structure_allowed(sid, rule):
+        return bid
+    if structure_cap_for(sid, rule) is not None:
+        return bid
+    dim_key = _WORLDGEN_STRUCTS.get(sid, {}).get("dim_key", "overworld")
+    access = PROG_RULES.get("structure_access_overrides", {}).get(
+        sid, PROG_RULES["dimension_access_tier"].get(dim_key, 1.0)
+    )
+    if float(rule.get("min_tier", 1.0)) > access and rule.get("substitute"):
+        return rule["substitute"]
+    return bid
 CATALOG = set().union(*KITS.values())
 # Materiais incorporados pelo construtor original, fora das bancadas de recuperação.
 FABRIC = {"jurassicreborn:corrugated_steel", "tfmg:heavy_machinery_casing",
@@ -40,26 +67,28 @@ ALLOWED = {
 }
 
 
-# Contrato independente da lista de coordenadas. Cada variante inicial deve cumprir as
-# promessas do livro, inclusive quando uma ala opcional de jigsaw não nascer.
+# Contrato independente da lista de coordenadas. Cada variante inicial deve cumprir o
+# estado esperado após a aplicação das regras de progressão (substitutos decorativos no
+# lugar de máquinas acima da etapa).
 REQUIRED = {
     "industrial_bunker": {"factory_blocks:metalbox", "factory_blocks:engineer",
                           "factory_blocks:grinder", "factory_blocks:factory"},
     "aeronautics_hangar": {"aeronautics:andesite_propeller"},
-    "ocean_platform": {"tfmg:pumpjack_base", "createdieselgenerators:pumpjack_bearing"},
-    "oil_refinery_complex": {"tfmg:surface_scanner", "tfmg:steel_distillation_controller",
-                             "createdieselgenerators:diesel_engine", "pneumaticcraft:refinery", "pneumaticcraft:small_tank"},
+    "ocean_platform": {"factory_blocks:sturdy", "create:industrial_iron_block"},
+    "oil_refinery_complex": {"factory_blocks:gcircuit", "factory_blocks:piping",
+                             "factory_blocks:exhaust", "factory_blocks:metalbox"},
     "lunar_crashed_probe": {"ad_astra:oxygen_loader"},
     "mercury_solar_observatory": {"ad_astra:solar_panel", "ad_astra:oxygen_loader"},
-    "abandoned_data_center": {"ae2:drive", "refinedstorage:machine_casing", "computercraft:computer_normal"},
-    "genesis_visitor_center": {"jurassicreborn:dna_processor"},
-    "automotive_factory": {"modern_industrialization:steel_compressor"},
-    "deep_mining_shaft": {"mekanism:crusher", "mekanism:enrichment_chamber"},
-    "crashed_submarine": {"create_submarine:sonar", "create_submarine:ballast_tank", "create_submarine:submarine_propeller"},
-    "abyssal_research_station": {"create_submarine:sonar", "create_submarine:ballast_tank", "create_submarine:oxygene_diffuser"},
+    "abandoned_data_center": {"factory_blocks:megacell", "factory_blocks:metalbox", "computercraft:computer_normal"},
+    "genesis_visitor_center": {"factory_blocks:gcircuit"},
+    "automotive_factory": {"factory_blocks:sturdy"},
+    "deep_mining_shaft": {"factory_blocks:grinder", "factory_blocks:factory"},
+    "crashed_submarine": {"factory_blocks:gcircuit", "create_submarine:ballast_tank", "create_submarine:submarine_propeller"},
+    "abyssal_research_station": {"factory_blocks:gcircuit", "create_submarine:ballast_tank", "factory_blocks:vent"},
     "outer_planets_sanctuary": {"ars_nouveau:arcane_pedestal", "ars_nouveau:source_jar"},
     **{s: {"jurassicreborn:fossil_cleaner"} for s in ("genesis_digsite_lab", "genesis_island_complex", "genesis_research_paddock")},
-    **{s: {"bigreactors:reinforced_turbinecasing"} for s in ("abandoned_nuclear_plant", "hydroelectric_dam")},
+    "abandoned_nuclear_plant": {"factory_blocks:fan_side"},
+    "hydroelectric_dam": {"factory_blocks:fan_side"},
     **{s: {"railways:semaphore", "create:track_signal"} for s in ("rail_depot", "metro_station_ruin", "genesis_monorail_quarantine")},
     **{s: {"hybrid_aquatic:bell_buoy"} for s in ("abandoned_port", "cargo_shipwreck", "research_vessel_wreck", "coastal_lighthouse_drydock")},
 }
@@ -84,29 +113,45 @@ def inspect(sid, path, authored):
     names = [s["Name"] for s in palette]
     grid = {tuple(b["pos"]): b["state"] for b in nbt["blocks"]}
     present = {names[i] for i in set(grid.values())}
+    # Substitutos sólidos decorativos usados em pisos/paredes no lugar de blocos de estoque de metal.
+    solid_subs = {
+        "ad_astra:steel_plating",
+        "jurassicreborn:corrugated_steel",
+        "immersiveengineering:sheetmetal_aluminum",
+        "minecraft:cut_copper",
+        "minecraft:waxed_cut_copper",
+        "minecraft:basalt",
+        "minecraft:blackstone",
+    }
+
+    def site_get(*p):
+        b = names[grid[p]] if p in grid else ""
+        return "create:industrial_iron_block" if b in solid_subs else b
+
     if not authored:
         expected = {}
         for (x, y, z), facing, stack in columns(loc):
-            check_site(loc, (x, y, z), facing, lambda *p: names[grid[p]] if p in grid else "")
+            check_site(loc, (x, y, z), facing, site_get)
             for h, bid in enumerate(stack):
                 pos = x, y + h, z
                 if bid.partition(":")[0] not in ALLOWED[sid]:
                     raise ValueError(f"{loc} {pos}: {bid} incompatível com a função de {sid}")
                 if sid == "field_lab" and 4 <= x <= 24 and (4 <= z <= 28 or 40 <= z <= 64):
                     raise ValueError(f"{loc} {pos}: máquina na estufa")
-                expected[pos] = bid
+                exp_bid = expected_block_for(sid, bid)
+                expected[pos] = exp_bid
                 state = palette[grid[pos]]
                 props = state.get("Properties", {})
-                if state["Name"] != bid or props.get("facing", facing) != facing:
-                    raise ValueError(f"{loc} {pos}: esperava {bid} para {facing}, há {state}")
-                if bid in {"jurassicreborn:fossil_cleaner", "jurassicreborn:dna_processor"}:
+                if state["Name"] != exp_bid or props.get("facing", facing) != facing:
+                    raise ValueError(f"{loc} {pos}: esperava {exp_bid} para {facing}, há {state}")
+                if exp_bid in {"jurassicreborn:fossil_cleaner", "jurassicreborn:dna_processor"}:
                     if props.get("half") != ("lower", "upper")[h]:
                         raise ValueError(f"{loc} {pos}: máquina incompleta")
         for pos, idx in grid.items():
             name = names[idx]
             if name in TRACKED and expected.get(pos) != name:
                 raise ValueError(f"{loc} {pos}: {name} fora da bancada prevista")
-    count = sum(names[i] not in {"minecraft:air", "minecraft:structure_void"} for i in grid.values())
+    count = sum(names[i] not in {"minecraft:air", "minecraft:cave_air", "minecraft:structure_void"} for i in grid.values())
     return present, count
 
 

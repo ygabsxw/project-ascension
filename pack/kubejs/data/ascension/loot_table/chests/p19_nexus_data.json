@@ -31,21 +31,21 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ae2:certus_quartz_crystal",
+          "name": "minecraft:amethyst_shard",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "ae2:logic_processor",
+          "name": "minecraft:redstone",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "ae2:calculation_processor"
+          "name": "immersiveengineering:wire_copper"
         },
         {
           "type": "minecraft:item",
-          "name": "ae2:cell_component_1k"
+          "name": "computercraft:disk"
         }
       ]
     }

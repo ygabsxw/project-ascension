@@ -10,7 +10,6 @@
   "biomes": [],
   "equipment": [
     "simulated:altitude_sensor",
-    "simulated:red_portable_engine",
     "simulated:rope_winch",
     "simulated:steering_wheel"
   ],
@@ -32,7 +31,6 @@
   ],
   "recoverable": [
     "simulated:altitude_sensor",
-    "simulated:red_portable_engine",
     "simulated:rope_winch",
     "simulated:steering_wheel"
   ],

@@ -11,7 +11,6 @@
     "ad_astra:orbit"
   ],
   "equipment": [
-    "ad_astra:energizer",
     "ad_astra:oxygen_loader",
     "ad_astra:water_pump",
     "computercraft:computer_advanced",
@@ -41,7 +40,6 @@
     "factory_blocks:metalbox"
   ],
   "recoverable": [
-    "ad_astra:energizer",
     "ad_astra:oxygen_loader",
     "ad_astra:water_pump",
     "computercraft:computer_advanced",

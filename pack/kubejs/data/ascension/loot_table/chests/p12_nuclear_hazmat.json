@@ -149,8 +149,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 3,
-                "max": 7
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -163,15 +163,15 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:fluorite_gem",
+          "name": "minecraft:amethyst_shard",
           "weight": 16,
           "functions": [
             {
@@ -191,8 +191,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]

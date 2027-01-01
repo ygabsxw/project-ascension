@@ -1,10 +1,33 @@
-# Lista completa de mods — Project Ascension 0.9.0 (Fase 17)
+# Lista completa de mods — Project Ascension 0.9.1
 
 - **Plataforma:** Minecraft `1.21.1` · NeoForge `21.1.269` · Java `21`
-- **Total de JARs externos no lock:** **375**
-- **Perfis (cliente / servidor / índice `.mrpack`):** `core` (370/339/372) · `visual` (373/339/375) · `fallback` (369/338/371) · `cosmonautics` lab (21/19/21)
+- **Total de JARs externos no lock:** **373**
+- **Pacotes de shader no lock:** **3**, contados à parte dos JARs
+- **Perfis (JARs de cliente / servidor / índice `.mrpack`):** `core` (370/336/372) · `visual` (371/336/373) · `fallback` (368/336/370) · `cosmonautics` lab (20/18/20)
 - **Hotfix preservado:** `Productive Bees` `1.21.1-13.14.0` (CurseForge `377897` / `8987967`, compatibilidade com `Botania Revived 3.0.10`).
 - **Fonte:** [pack/lock.json](../pack/lock.json) e [pack/catalog.json](../pack/catalog.json)
+
+## Shaders de 31/12/2026
+
+Só no cliente de `core` e `visual`, desligados por padrão. Iris e Iris Flywheel Compat já estavam no `visual` e passaram a entrar também no `core`. [Guia](shaders.md)
+
+| Pacote de shader | Versão | Nível | Fonte | Licença |
+|---|---|---|---|---|
+| [MakeUp - Ultra Fast](https://modrinth.com/shader/izsIPI7a) | `9.6c` | Leve | modrinth | LGPL-3.0-or-later |
+| [Complementary Shaders - Reimagined](https://modrinth.com/shader/HVnmMxH1) | `r5.10.1` | Equilibrado | modrinth | LicenseRef-Complementary-1.8 |
+| [Complementary Shaders - Unbound](https://modrinth.com/shader/R6NEzAwj) | `r5.10.1` | Bonito | modrinth | LicenseRef-Complementary-1.8 |
+
+## Saída do SSRD em 31/12/2026 (−1 JAR)
+
+Sai o Separate Sable Render Distance `2.1.3`, do cliente e do servidor, em todos os perfis. Ele fazia a água piscar.
+
+## Troca do mapa de 31/12/2026 (−2 JARs, +1 JAR)
+
+Saem Xaero's Minimap `26.6.0` e Xaero's World Map `1.47.0`, com a XaeroLib que vinha dentro deles.
+
+| Mod | Versão | Lado | Perfis | Fonte | Licença |
+|---|---|---|---|---|---|
+| [JourneyMap](https://modrinth.com/mod/lfHFW1mp) | `1.21.1-6.0.12+neoforge` | Cliente | todos | modrinth | LicenseRef-All-Rights-Reserved |
 
 ## Hotfix de conexão de 31/12/2026 (+1 JAR)
 
@@ -23,8 +46,8 @@
 | [Cosmonautics: Warp Drive](https://modrinth.com/mod/hS575ieU) | `1.2.1-beta.1` | Espacial (L1–2) | Ambos | todos | modrinth | MIT |
 | [Create Cosmonautics](https://modrinth.com/mod/micg1iTH) | `26.12.310` | Espacial (L1–2) | Ambos | todos | modrinth | GPL-3.0-or-later |
 | [ImmediatelyFast](https://modrinth.com/mod/5ZwdcRci) | `1.6.16+1.21.1-neoforge` | Expansão/Perf (L3) | Cliente | todos | modrinth | LGPL-3.0-or-later |
-| [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/ndHYMY2K) | `1.21.1+2.4.0-release` | Expansão/Perf (L3) | Cliente | `visual` | modrinth | CC0-1.0 |
-| [Iris Shaders](https://modrinth.com/mod/YL57xq9U) | `1.8.14-beta.1+1.21.1-neoforge` | Expansão/Perf (L3) | Cliente | `visual` | modrinth | LGPL-3.0-only |
+| [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/ndHYMY2K) | `1.21.1+2.4.0-release` | Expansão/Perf (L3) | Cliente | `core` e `visual` | modrinth | CC0-1.0 |
+| [Iris Shaders](https://modrinth.com/mod/YL57xq9U) | `1.8.14-beta.1+1.21.1-neoforge` | Expansão/Perf (L3) | Cliente | `core` e `visual` | modrinth | LGPL-3.0-only |
 | [Lithium](https://modrinth.com/mod/gvQqBUqZ) | `mc1.21.1-0.15.4-neoforge` | Expansão/Perf (L3) | Ambos | todos | modrinth | LGPL-3.0-only |
 | [ServerCore](https://modrinth.com/mod/4WWQxlQP) | `1.5.19+1.21.1` | Expansão/Perf (L3) | Servidor | todos | modrinth | MIT |
 | [Sinew](https://modrinth.com/mod/iBgzSrdT) | `1.5.0` | Expansão/Perf (L3) | Ambos | todos | modrinth | MIT |
@@ -225,130 +248,130 @@ O perfil experimental `cosmonautics` (21 mods) permanece preservado para diagnó
 | 187 | [Integrated Terminals](https://modrinth.com/mod/HmLJoQ1K) | `1.21.1-1.11.5` | Ambos | todos | modrinth | MIT |
 | 188 | [Integrated Tunnels](https://modrinth.com/mod/Etqy1Omb) | `1.21.1-1.13.4-951` | Ambos | todos | modrinth | MIT |
 | 189 | [Inventory Profiles Next](https://modrinth.com/mod/O7RBXm3n) | `neoforge-1.21.1-2.2.5` | Cliente | todos | modrinth | AGPL-3.0-or-later |
-| 190 | [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/ndHYMY2K) | `1.21.1+2.4.0-release` | Cliente | `visual` | modrinth | CC0-1.0 |
-| 191 | [Iris Shaders](https://modrinth.com/mod/YL57xq9U) | `1.8.14-beta.1+1.21.1-neoforge` | Cliente | `visual` | modrinth | LGPL-3.0-only |
+| 190 | [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/ndHYMY2K) | `1.21.1+2.4.0-release` | Cliente | `core` e `visual` | modrinth | CC0-1.0 |
+| 191 | [Iris Shaders](https://modrinth.com/mod/YL57xq9U) | `1.8.14-beta.1+1.21.1-neoforge` | Cliente | `core` e `visual` | modrinth | LGPL-3.0-only |
 | 192 | [Iron's Lib](https://modrinth.com/mod/9nfaJPtX) | `1.21.1-2.5.0` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
 | 193 | [Iron's Spells 'n Spellbooks](https://modrinth.com/mod/s4OWxYQQ) | `1.21.1-3.16.5` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
 | 194 | [Jade Addons (Neo/Forge)](https://modrinth.com/mod/xuDOzCLy) | `6.1.2+neoforge` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
 | 195 | [Jade 🔍](https://modrinth.com/mod/nvQzSEkH) | `15.11.0+neoforge` | Ambos | todos | modrinth | CC-BY-NC-SA-4.0 |
 | 196 | [JEI Integration: Reborn](https://modrinth.com/mod/hh0hqGM2) | `1.0.2` | Cliente | todos | modrinth | MIT |
-| 197 | [Jupiter](https://www.curseforge.com/projects/1072905) | `jupiter-2.3.7-1.21.1-neoforge` | Ambos | todos | curseforge | LGPL-3.0-only |
-| 198 | [Jurassic Reborn](https://modrinth.com/mod/3cnkUCbj) | `1.4.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 199 | [Just Dire Things](https://www.curseforge.com/projects/1002348) | `1.5.7` | Ambos | todos | curseforge | MIT |
-| 200 | [Just Enough Breeding (JEBr)](https://modrinth.com/mod/9Pk89J3g) | `3.3.1` | Cliente | todos | modrinth | MIT |
-| 201 | [Just Enough Items (JEI)](https://modrinth.com/mod/u6dRKJwZ) | `19.76.1.484` | Ambos | todos | modrinth | MIT |
-| 202 | [Just Enough Mekanism Multiblocks](https://modrinth.com/mod/kRaE85yQ) | `7.21` | Cliente | todos | modrinth | MIT |
-| 203 | [Just Enough Professions (JEP)](https://modrinth.com/mod/kB56GtWA) | `4.0.5` | Ambos | todos | modrinth | MIT |
-| 204 | [Just Enough Resources (JER)](https://modrinth.com/mod/uEfK2CXF) | `1.6.0.57` | Cliente | todos | modrinth | LicenseRef-Dont-Be-a-Jerk |
-| 205 | [Kiwi](https://modrinth.com/mod/ufdDoWPd) | `15.8.9+neoforge` | Ambos | todos | modrinth | MIT |
-| 206 | [Konkrete](https://modrinth.com/mod/J81TRJWm) | `1.9.9-1.21-neoforge` | Cliente | todos | modrinth | Apache-2.0 |
-| 207 | [Kotlin for Forge](https://modrinth.com/mod/ordsPcFz) | `5.14.0` | Ambos | todos | modrinth | LGPL-2.1-only |
-| 208 | [KubeJS](https://modrinth.com/mod/umyGl7zF) | `2101.7.2-build.381` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 209 | [KubeJS Create](https://modrinth.com/mod/T38eAZQC) | `2101.3.1-build.18` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 210 | [KubeJS Mekanism](https://modrinth.com/mod/sY2Fy24K) | `2101.1.7-build.18` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 211 | [L_Ender's Cataclysm](https://modrinth.com/mod/46KJle7n) | `3.33` | Ambos | todos | modrinth | CC-BY-NC-ND-4.0 |
-| 212 | [LaserIO](https://www.curseforge.com/projects/626839) | `1.9.11` | Ambos | todos | curseforge | MIT |
-| 213 | [libIPN](https://modrinth.com/mod/onSQdWhM) | `neoforge-1.21.1-6.6.3` | Cliente | todos | modrinth | AGPL-3.0-or-later |
-| 214 | [Lightman's Currency](https://modrinth.com/mod/wvMc8AJt) | `1.21-2.3.0.6` | Ambos | todos | modrinth | Apache-2.0 |
-| 215 | [Lionfish-API](https://modrinth.com/mod/FoVacERa) | `3.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 216 | [Lithium](https://modrinth.com/mod/gvQqBUqZ) | `mc1.21.1-0.15.4-neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 217 | [Lithostitched](https://modrinth.com/mod/XaDC71GB) | `1.8.1-neoforge-21.1` | Ambos | todos | modrinth | MIT |
-| 218 | [Lootr](https://modrinth.com/mod/EltpO5cN) | `1.21.1-1.11.38.128` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 219 | [Macaw's Bridges](https://modrinth.com/mod/GURcjz8O) | `3.1.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 220 | [Macaw's Doors](https://modrinth.com/mod/kNxa8z3e) | `1.1.5` | Ambos | todos | modrinth | MIT |
-| 221 | [Macaw's Fences and Walls](https://modrinth.com/mod/GmwLse2I) | `1.2.1` | Ambos | todos | modrinth | MIT |
-| 222 | [Macaw's Furniture](https://modrinth.com/mod/dtWC90iB) | `3.4.1` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 223 | [Macaw's Holidays](https://modrinth.com/mod/rH20L2Lp) | `1.1.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 224 | [Macaw's Lights and Lamps](https://modrinth.com/mod/w4an97C2) | `1.1.5` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 225 | [Macaw's Paintings](https://modrinth.com/mod/okE6QVAY) | `1.1.0` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 226 | [Macaw's Paths and Pavings](https://modrinth.com/mod/VRLhWB91) | `1.1.1` | Ambos | todos | modrinth | MIT |
-| 227 | [Macaw's Roofs](https://modrinth.com/mod/B8jaH3P1) | `2.3.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 228 | [Macaw's Stairs](https://modrinth.com/mod/iP3wH1ha) | `1.0.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 229 | [Macaw's Trapdoors](https://modrinth.com/mod/n2fvCDlM) | `1.1.5` | Ambos | todos | modrinth | MIT |
-| 230 | [Macaw's Windows](https://modrinth.com/mod/C7I0BCni) | `2.4.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 231 | [Mahou Tsukai](https://modrinth.com/mod/7jOxn6qJ) | `1.36.32` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 232 | [McJtyLib](https://modrinth.com/mod/1Zu0uTEE) | `1.21-9.0.24` | Ambos | todos | modrinth | MIT |
-| 233 | [ME Requester](https://modrinth.com/mod/E6BFl96N) | `1.21.1-1.5.1+neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 234 | [Mechanicals Lib](https://modrinth.com/mod/ProvjTA7) | `1.21.1-1.1.6` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 235 | [MEGA Cells](https://modrinth.com/mod/jjuIRIVr) | `4.11.0` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 236 | [Mekanism](https://modrinth.com/mod/Ce6I4WUE) | `10.7.20.86` | Ambos | todos | modrinth | MIT |
-| 237 | [Mekanism Additions](https://modrinth.com/mod/a6F3uASn) | `10.7.20.86` | Ambos | todos | modrinth | MIT |
-| 238 | [Mekanism Generators](https://modrinth.com/mod/OFVYKsAk) | `10.7.20.86` | Ambos | todos | modrinth | MIT |
-| 239 | [Mekanism Tools](https://modrinth.com/mod/tqQpq1lt) | `10.7.20.86` | Ambos | todos | modrinth | MIT |
-| 240 | [Mekanism: More Machine](https://modrinth.com/mod/qDJXZJTz) | `1.21.1-1.4.3` | Ambos | todos | modrinth | MIT |
-| 241 | [Melody](https://modrinth.com/mod/CVT4pFB2) | `1.0.10-1.21-neoforge` | Cliente | todos | modrinth | MIT |
-| 242 | [MezzConfig](https://modrinth.com/mod/7tEfOcA7) | `0.7.6` | Ambos | todos | modrinth | MIT |
-| 243 | [MineColonies](https://www.curseforge.com/projects/245506) | `minecolonies-1.1.1457-1.21.1-snapshot` | Ambos | todos | curseforge | GPL-3.0-only |
-| 244 | [Modern Industrialization](https://modrinth.com/mod/Gov5Dboq) | `2.5.14` | Ambos | todos | modrinth | MIT |
-| 245 | [ModernFix](https://modrinth.com/mod/nmDcB62a) | `5.29.2+mc1.21.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 246 | [Modonomicon](https://modrinth.com/mod/692GClaE) | `1.21.1-1.124.1` | Ambos | todos | modrinth | MIT AND CC-BY-4.0 |
-| 247 | [Modular Bees](https://www.curseforge.com/projects/1350380) | `1.21.1-3.4-neoforge` | Ambos | todos | curseforge | LGPL-3.0-only |
-| 248 | [Modular Force Field System](https://modrinth.com/mod/Ir9eTVLd) | `5.4.44` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 249 | [Modular Machinery Reborn](https://modrinth.com/mod/oPdlqv8D) | `1.21.1-3.0.27` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 250 | [Modular Routers](https://modrinth.com/mod/EuTS81Z3) | `13.2.7` | Ambos | todos | modrinth | MIT |
-| 251 | [Moonlight Lib](https://modrinth.com/mod/twkfQtEc) | `1.21.1-3.9.12` | Ambos | todos | modrinth | LicenseRef-LGPL-with-additional-dependency-clause |
-| 252 | [More Mekanism Processing](https://modrinth.com/mod/fVa04tKz) | `6.4` | Ambos | todos | modrinth | MIT |
-| 253 | [Mouse Tweaks](https://modrinth.com/mod/aC3cM3Vq) | `1.21-2.26.1-neoforge` | Cliente | todos | modrinth | BSD-3-Clause |
-| 254 | [Mowzie's Mobs](https://modrinth.com/mod/BFbX9xcm) | `1.8.2` | Ambos | todos | modrinth | LicenseRef-Mowzies-Mobs-License |
-| 255 | [MrCrayfish's Furniture: Refurbished](https://www.curseforge.com/projects/897116) | `refurbished_furniture-neoforge-1.21.1-1.0.22` | Ambos | todos | curseforge | MIT |
-| 256 | [Multi-Piston](https://www.curseforge.com/projects/303278) | `multipiston-1.2.58-1.21.1` | Ambos | todos | curseforge | LGPL-3.0-only |
-| 257 | [My Nether's Delight](https://modrinth.com/mod/O53VhQoZ) | `1.10.4.1` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 258 | [Mystical Agradditions](https://modrinth.com/mod/pl0jGXIx) | `8.0.16` | Ambos | todos | modrinth | MIT |
-| 259 | [Mystical Agriculture](https://modrinth.com/mod/C95ReXie) | `8.0.30` | Ambos | todos | modrinth | MIT |
-| 260 | [Naturalist](https://modrinth.com/mod/F8BQNPWX) | `2.1.3+1.21.1-neoforge` | Ambos | todos | modrinth | LicenseRef-Custom |
-| 261 | [Nature's Aura](https://modrinth.com/mod/4cJkN3aF) | `41.10` | Ambos | todos | modrinth | MIT |
-| 262 | [Nature's Compass](https://modrinth.com/mod/fPetb5Kh) | `1.21.1-3.4.0-neoforge` | Ambos | todos | modrinth | CC-BY-NC-SA-4.0 |
-| 263 | [Neo Vitae](https://modrinth.com/mod/rvaW4C93) | `1.21.1-1.1.61` | Ambos | todos | modrinth | MIT |
-| 264 | [Nullscape](https://modrinth.com/mod/LPjGiSO4) | `1.2.14` | Ambos | todos | modrinth | LicenseRef-Stardust-Labs-License |
-| 265 | [Occultism](https://modrinth.com/mod/sbJh4AZw) | `1.21.1-neoforge-1.228.0` | Ambos | todos | modrinth | MIT |
-| 266 | [Ocean's Delight](https://modrinth.com/mod/DGiq4ZSW) | `1.0.4` | Ambos | todos | modrinth | MIT |
-| 267 | [Oritech](https://modrinth.com/mod/4sYI62kA) | `1.2.15` | Ambos | todos | modrinth | CC-BY-4.0 |
-| 268 | [Oritech Sable Compat](https://modrinth.com/mod/bLzzgacQ) | `0.2.0-RELEASE` | Ambos | todos | modrinth | MIT |
-| 269 | [oωo (owo-lib)](https://modrinth.com/mod/ccKDOlHs) | `0.12.15.6-beta.1+1.21` | Ambos | todos | modrinth | MIT |
-| 270 | [Packet Fixer](https://modrinth.com/mod/c7m1mi73) | `3.3.1` | Ambos | todos | modrinth | MIT |
-| 271 | [Papyrus Config Library](https://modrinth.com/mod/LN9BxssP) | `1.1.0-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 272 | [Particular Reforged](https://modrinth.com/mod/pYFUU6cq) | `1.6.3` | Cliente | todos | modrinth | LGPL-3.0-only |
-| 273 | [Patchouli](https://modrinth.com/mod/nU0bVIaL) | `1.21.1-93-neoforge` | Ambos | todos | modrinth | CC-BY-NC-SA-3.0 |
-| 274 | [Pipez](https://modrinth.com/mod/iRmWy6ga) | `neoforge-1.21.1-1.2.31` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 275 | [Placebo](https://modrinth.com/mod/tCkE8p2N) | `1.21.1-9.9.4` | Ambos | todos | modrinth | MIT |
-| 276 | [playerAnimator](https://modrinth.com/mod/gedNE4y2) | `2.0.4+1.21.1-forge` | Ambos | todos | modrinth | MIT |
-| 277 | [PneumaticCraft: Repressurized](https://modrinth.com/mod/ncAcdgk7) | `8.2.24` | Ambos | todos | modrinth | LGPL-2.1-only |
-| 278 | [PolyLib](https://modrinth.com/mod/6lvkzFFj) | `2100.0.3-build.160` | Ambos | todos | modrinth | BSD-4-Clause |
-| 279 | [Polymorph](https://modrinth.com/mod/tagwiZkJ) | `1.2.0+1.21.1` | Ambos | todos | modrinth | LGPL-3.0-or-later |
-| 280 | [Powah!](https://modrinth.com/mod/KZO4S4DO) | `6.2.10-neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 281 | [Prism](https://modrinth.com/mod/1OE8wbN0) | `1.0.11` | Cliente | todos | modrinth | CC-BY-NC-ND-4.0 |
-| 282 | [Productive Bees](https://www.curseforge.com/projects/377897) | `1.21.1-13.14.0` | Ambos | todos | curseforge | LicenseRef-All-Rights-Reserved |
-| 283 | [Productive Metalworks](https://www.curseforge.com/projects/1184570) | `1.21.1-1.15.1` | Ambos | todos | curseforge | LicenseRef-All-Rights-Reserved |
-| 284 | [ProjectE](https://www.curseforge.com/projects/226410) | `PE1.1.0` | Ambos | todos | curseforge | MIT |
-| 285 | [QuarryPlus](https://www.curseforge.com/projects/282837) | `21.1.171` | Ambos | todos | curseforge | LGPL-3.0-only |
-| 286 | [Re:Avaritia](https://modrinth.com/mod/QeB3NRC5) | `1.4.6.r3` | Ambos | todos | modrinth | MIT |
-| 287 | [Rechiseled](https://modrinth.com/mod/B0g2vT6l) | `1.3.0-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 288 | [Rechiseled: Create](https://modrinth.com/mod/E6867niZ) | `1.1.1-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 289 | [Redomesticate](https://modrinth.com/mod/4QTKALKe) | `3.0.0+1.21.1-neoforge` | Ambos | todos | modrinth | GPL-3.0-only |
-| 290 | [Reese's Sodium Options](https://modrinth.com/mod/Bh37bMuy) | `mc1.21.1-2.2.9+neoforge` | Cliente | todos | modrinth | MIT |
-| 291 | [Refined Storage](https://modrinth.com/mod/KDvYkUg3) | `2.0.14` | Ambos | todos | modrinth | MIT |
-| 292 | [Refined Storage - Curios Integration](https://modrinth.com/mod/s6zjL86N) | `1.0.0` | Ambos | todos | modrinth | MIT |
-| 293 | [Refined Storage - JEI Integration](https://modrinth.com/mod/VzR5wiLo) | `1.1.0` | Ambos | todos | modrinth | MIT |
-| 294 | [Refined Storage - Mekanism Integration](https://modrinth.com/mod/QHMDf0Sd) | `1.2.0` | Ambos | todos | modrinth | MIT |
-| 295 | [Refined Storage - Quartz Arsenal](https://modrinth.com/mod/gnwGOmBf) | `1.0.9` | Ambos | todos | modrinth | MIT |
-| 296 | [Refined Types](https://modrinth.com/mod/WvQIise1) | `1.21.1-0.3.2` | Ambos | todos | modrinth | MIT |
-| 297 | [Regions Unexplored](https://modrinth.com/mod/Tkikq67H) | `0.6.3-neoforge-21.1` | Ambos | todos | modrinth | MIT |
-| 298 | [Relics](https://modrinth.com/mod/OCJRPujW) | `0.12.15` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 299 | [Reliquary Reincarnations](https://modrinth.com/mod/fQO83PId) | `1.21.1-2.0.88.1619` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 300 | [Replication](https://modrinth.com/mod/BrYTsfWv) | `1.21-1.2.8a` | Ambos | todos | modrinth | MIT |
-| 301 | [Repurposed Structures - Neoforge/Forge](https://modrinth.com/mod/QDNS5oAT) | `7.5.22+1.21.1-neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 302 | [Resourceful Config](https://modrinth.com/mod/M1953qlQ) | `3.0.11` | Ambos | todos | modrinth | MIT |
-| 303 | [Resourceful Lib](https://modrinth.com/mod/G1hIVOrD) | `3.0.12` | Ambos | todos | modrinth | MIT |
-| 304 | [RFTools Base](https://modrinth.com/mod/hIO8IsD8) | `1.21-6.0.15` | Ambos | todos | modrinth | MIT |
-| 305 | [RFTools Builder](https://modrinth.com/mod/e0IclJLr) | `1.21-7.0.11` | Ambos | todos | modrinth | MIT |
-| 306 | [RFTools Utility](https://modrinth.com/mod/7n3HbHSE) | `1.21-7.0.17` | Ambos | todos | modrinth | MIT |
-| 307 | [Rhino](https://modrinth.com/mod/sk9knFPE) | `2101.2.8-build.91+Rhino-1.21` | Ambos | todos | modrinth | MPL-2.0 |
-| 308 | [Ritchie's Projectile Library](https://modrinth.com/mod/B3pb093D) | `2.1.2` | Ambos | todos | modrinth | MIT |
-| 309 | [Sable](https://modrinth.com/mod/T9PomCSv) | `2.0.7+mc1.21.1` | Ambos | todos | modrinth | LicenseRef-PolyForm-Shield-License-1.0.0 |
-| 310 | [ScalableCatsForce](https://www.curseforge.com/projects/320926) | `3.7.1-build-11-with-library` | Ambos | todos | curseforge | LGPL-2.1-only |
-| 311 | [Searchables](https://modrinth.com/mod/fuuu3xnx) | `1.0.2` | Cliente | todos | modrinth | MIT |
-| 312 | [SecurityCraft](https://modrinth.com/mod/v8jzRtAt) | `v1.10.2.1` | Ambos | todos | modrinth | MIT |
-| 313 | [Separate Sable Render Distance (Create Aeronautics Addon)](https://modrinth.com/mod/fJ183v3D) | `2.1.3` | Ambos | `core`, `visual` | modrinth | LicenseRef-All-Rights-Reserved |
+| 197 | [JourneyMap](https://modrinth.com/mod/lfHFW1mp) | `1.21.1-6.0.12+neoforge` | Cliente | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 198 | [Jupiter](https://www.curseforge.com/projects/1072905) | `jupiter-2.3.7-1.21.1-neoforge` | Ambos | todos | curseforge | LGPL-3.0-only |
+| 199 | [Jurassic Reborn](https://modrinth.com/mod/3cnkUCbj) | `1.4.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 200 | [Just Dire Things](https://www.curseforge.com/projects/1002348) | `1.5.7` | Ambos | todos | curseforge | MIT |
+| 201 | [Just Enough Breeding (JEBr)](https://modrinth.com/mod/9Pk89J3g) | `3.3.1` | Cliente | todos | modrinth | MIT |
+| 202 | [Just Enough Items (JEI)](https://modrinth.com/mod/u6dRKJwZ) | `19.76.1.484` | Ambos | todos | modrinth | MIT |
+| 203 | [Just Enough Mekanism Multiblocks](https://modrinth.com/mod/kRaE85yQ) | `7.21` | Cliente | todos | modrinth | MIT |
+| 204 | [Just Enough Professions (JEP)](https://modrinth.com/mod/kB56GtWA) | `4.0.5` | Ambos | todos | modrinth | MIT |
+| 205 | [Just Enough Resources (JER)](https://modrinth.com/mod/uEfK2CXF) | `1.6.0.57` | Cliente | todos | modrinth | LicenseRef-Dont-Be-a-Jerk |
+| 206 | [Kiwi](https://modrinth.com/mod/ufdDoWPd) | `15.8.9+neoforge` | Ambos | todos | modrinth | MIT |
+| 207 | [Konkrete](https://modrinth.com/mod/J81TRJWm) | `1.9.9-1.21-neoforge` | Cliente | todos | modrinth | Apache-2.0 |
+| 208 | [Kotlin for Forge](https://modrinth.com/mod/ordsPcFz) | `5.14.0` | Ambos | todos | modrinth | LGPL-2.1-only |
+| 209 | [KubeJS](https://modrinth.com/mod/umyGl7zF) | `2101.7.2-build.381` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 210 | [KubeJS Create](https://modrinth.com/mod/T38eAZQC) | `2101.3.1-build.18` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 211 | [KubeJS Mekanism](https://modrinth.com/mod/sY2Fy24K) | `2101.1.7-build.18` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 212 | [L_Ender's Cataclysm](https://modrinth.com/mod/46KJle7n) | `3.33` | Ambos | todos | modrinth | CC-BY-NC-ND-4.0 |
+| 213 | [LaserIO](https://www.curseforge.com/projects/626839) | `1.9.11` | Ambos | todos | curseforge | MIT |
+| 214 | [libIPN](https://modrinth.com/mod/onSQdWhM) | `neoforge-1.21.1-6.6.3` | Cliente | todos | modrinth | AGPL-3.0-or-later |
+| 215 | [Lightman's Currency](https://modrinth.com/mod/wvMc8AJt) | `1.21-2.3.0.6` | Ambos | todos | modrinth | Apache-2.0 |
+| 216 | [Lionfish-API](https://modrinth.com/mod/FoVacERa) | `3.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 217 | [Lithium](https://modrinth.com/mod/gvQqBUqZ) | `mc1.21.1-0.15.4-neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 218 | [Lithostitched](https://modrinth.com/mod/XaDC71GB) | `1.8.1-neoforge-21.1` | Ambos | todos | modrinth | MIT |
+| 219 | [Lootr](https://modrinth.com/mod/EltpO5cN) | `1.21.1-1.11.38.128` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 220 | [Macaw's Bridges](https://modrinth.com/mod/GURcjz8O) | `3.1.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 221 | [Macaw's Doors](https://modrinth.com/mod/kNxa8z3e) | `1.1.5` | Ambos | todos | modrinth | MIT |
+| 222 | [Macaw's Fences and Walls](https://modrinth.com/mod/GmwLse2I) | `1.2.1` | Ambos | todos | modrinth | MIT |
+| 223 | [Macaw's Furniture](https://modrinth.com/mod/dtWC90iB) | `3.4.1` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 224 | [Macaw's Holidays](https://modrinth.com/mod/rH20L2Lp) | `1.1.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 225 | [Macaw's Lights and Lamps](https://modrinth.com/mod/w4an97C2) | `1.1.5` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 226 | [Macaw's Paintings](https://modrinth.com/mod/okE6QVAY) | `1.1.0` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 227 | [Macaw's Paths and Pavings](https://modrinth.com/mod/VRLhWB91) | `1.1.1` | Ambos | todos | modrinth | MIT |
+| 228 | [Macaw's Roofs](https://modrinth.com/mod/B8jaH3P1) | `2.3.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 229 | [Macaw's Stairs](https://modrinth.com/mod/iP3wH1ha) | `1.0.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 230 | [Macaw's Trapdoors](https://modrinth.com/mod/n2fvCDlM) | `1.1.5` | Ambos | todos | modrinth | MIT |
+| 231 | [Macaw's Windows](https://modrinth.com/mod/C7I0BCni) | `2.4.2` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 232 | [Mahou Tsukai](https://modrinth.com/mod/7jOxn6qJ) | `1.36.32` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 233 | [McJtyLib](https://modrinth.com/mod/1Zu0uTEE) | `1.21-9.0.24` | Ambos | todos | modrinth | MIT |
+| 234 | [ME Requester](https://modrinth.com/mod/E6BFl96N) | `1.21.1-1.5.1+neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 235 | [Mechanicals Lib](https://modrinth.com/mod/ProvjTA7) | `1.21.1-1.1.6` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 236 | [MEGA Cells](https://modrinth.com/mod/jjuIRIVr) | `4.11.0` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 237 | [Mekanism](https://modrinth.com/mod/Ce6I4WUE) | `10.7.20.86` | Ambos | todos | modrinth | MIT |
+| 238 | [Mekanism Additions](https://modrinth.com/mod/a6F3uASn) | `10.7.20.86` | Ambos | todos | modrinth | MIT |
+| 239 | [Mekanism Generators](https://modrinth.com/mod/OFVYKsAk) | `10.7.20.86` | Ambos | todos | modrinth | MIT |
+| 240 | [Mekanism Tools](https://modrinth.com/mod/tqQpq1lt) | `10.7.20.86` | Ambos | todos | modrinth | MIT |
+| 241 | [Mekanism: More Machine](https://modrinth.com/mod/qDJXZJTz) | `1.21.1-1.4.3` | Ambos | todos | modrinth | MIT |
+| 242 | [Melody](https://modrinth.com/mod/CVT4pFB2) | `1.0.10-1.21-neoforge` | Cliente | todos | modrinth | MIT |
+| 243 | [MezzConfig](https://modrinth.com/mod/7tEfOcA7) | `0.7.6` | Ambos | todos | modrinth | MIT |
+| 244 | [MineColonies](https://www.curseforge.com/projects/245506) | `minecolonies-1.1.1457-1.21.1-snapshot` | Ambos | todos | curseforge | GPL-3.0-only |
+| 245 | [Modern Industrialization](https://modrinth.com/mod/Gov5Dboq) | `2.5.14` | Ambos | todos | modrinth | MIT |
+| 246 | [ModernFix](https://modrinth.com/mod/nmDcB62a) | `5.29.2+mc1.21.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 247 | [Modonomicon](https://modrinth.com/mod/692GClaE) | `1.21.1-1.124.1` | Ambos | todos | modrinth | MIT AND CC-BY-4.0 |
+| 248 | [Modular Bees](https://www.curseforge.com/projects/1350380) | `1.21.1-3.4-neoforge` | Ambos | todos | curseforge | LGPL-3.0-only |
+| 249 | [Modular Force Field System](https://modrinth.com/mod/Ir9eTVLd) | `5.4.44` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 250 | [Modular Machinery Reborn](https://modrinth.com/mod/oPdlqv8D) | `1.21.1-3.0.27` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 251 | [Modular Routers](https://modrinth.com/mod/EuTS81Z3) | `13.2.7` | Ambos | todos | modrinth | MIT |
+| 252 | [Moonlight Lib](https://modrinth.com/mod/twkfQtEc) | `1.21.1-3.9.12` | Ambos | todos | modrinth | LicenseRef-LGPL-with-additional-dependency-clause |
+| 253 | [More Mekanism Processing](https://modrinth.com/mod/fVa04tKz) | `6.4` | Ambos | todos | modrinth | MIT |
+| 254 | [Mouse Tweaks](https://modrinth.com/mod/aC3cM3Vq) | `1.21-2.26.1-neoforge` | Cliente | todos | modrinth | BSD-3-Clause |
+| 255 | [Mowzie's Mobs](https://modrinth.com/mod/BFbX9xcm) | `1.8.2` | Ambos | todos | modrinth | LicenseRef-Mowzies-Mobs-License |
+| 256 | [MrCrayfish's Furniture: Refurbished](https://www.curseforge.com/projects/897116) | `refurbished_furniture-neoforge-1.21.1-1.0.22` | Ambos | todos | curseforge | MIT |
+| 257 | [Multi-Piston](https://www.curseforge.com/projects/303278) | `multipiston-1.2.58-1.21.1` | Ambos | todos | curseforge | LGPL-3.0-only |
+| 258 | [My Nether's Delight](https://modrinth.com/mod/O53VhQoZ) | `1.10.4.1` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 259 | [Mystical Agradditions](https://modrinth.com/mod/pl0jGXIx) | `8.0.16` | Ambos | todos | modrinth | MIT |
+| 260 | [Mystical Agriculture](https://modrinth.com/mod/C95ReXie) | `8.0.30` | Ambos | todos | modrinth | MIT |
+| 261 | [Naturalist](https://modrinth.com/mod/F8BQNPWX) | `2.1.3+1.21.1-neoforge` | Ambos | todos | modrinth | LicenseRef-Custom |
+| 262 | [Nature's Aura](https://modrinth.com/mod/4cJkN3aF) | `41.10` | Ambos | todos | modrinth | MIT |
+| 263 | [Nature's Compass](https://modrinth.com/mod/fPetb5Kh) | `1.21.1-3.4.0-neoforge` | Ambos | todos | modrinth | CC-BY-NC-SA-4.0 |
+| 264 | [Neo Vitae](https://modrinth.com/mod/rvaW4C93) | `1.21.1-1.1.61` | Ambos | todos | modrinth | MIT |
+| 265 | [Nullscape](https://modrinth.com/mod/LPjGiSO4) | `1.2.14` | Ambos | todos | modrinth | LicenseRef-Stardust-Labs-License |
+| 266 | [Occultism](https://modrinth.com/mod/sbJh4AZw) | `1.21.1-neoforge-1.228.0` | Ambos | todos | modrinth | MIT |
+| 267 | [Ocean's Delight](https://modrinth.com/mod/DGiq4ZSW) | `1.0.4` | Ambos | todos | modrinth | MIT |
+| 268 | [Oritech](https://modrinth.com/mod/4sYI62kA) | `1.2.15` | Ambos | todos | modrinth | CC-BY-4.0 |
+| 269 | [Oritech Sable Compat](https://modrinth.com/mod/bLzzgacQ) | `0.2.0-RELEASE` | Ambos | todos | modrinth | MIT |
+| 270 | [oωo (owo-lib)](https://modrinth.com/mod/ccKDOlHs) | `0.12.15.6-beta.1+1.21` | Ambos | todos | modrinth | MIT |
+| 271 | [Packet Fixer](https://modrinth.com/mod/c7m1mi73) | `3.3.1` | Ambos | todos | modrinth | MIT |
+| 272 | [Papyrus Config Library](https://modrinth.com/mod/LN9BxssP) | `1.1.0-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 273 | [Particular Reforged](https://modrinth.com/mod/pYFUU6cq) | `1.6.3` | Cliente | todos | modrinth | LGPL-3.0-only |
+| 274 | [Patchouli](https://modrinth.com/mod/nU0bVIaL) | `1.21.1-93-neoforge` | Ambos | todos | modrinth | CC-BY-NC-SA-3.0 |
+| 275 | [Pipez](https://modrinth.com/mod/iRmWy6ga) | `neoforge-1.21.1-1.2.31` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 276 | [Placebo](https://modrinth.com/mod/tCkE8p2N) | `1.21.1-9.9.4` | Ambos | todos | modrinth | MIT |
+| 277 | [playerAnimator](https://modrinth.com/mod/gedNE4y2) | `2.0.4+1.21.1-forge` | Ambos | todos | modrinth | MIT |
+| 278 | [PneumaticCraft: Repressurized](https://modrinth.com/mod/ncAcdgk7) | `8.2.24` | Ambos | todos | modrinth | LGPL-2.1-only |
+| 279 | [PolyLib](https://modrinth.com/mod/6lvkzFFj) | `2100.0.3-build.160` | Ambos | todos | modrinth | BSD-4-Clause |
+| 280 | [Polymorph](https://modrinth.com/mod/tagwiZkJ) | `1.2.0+1.21.1` | Ambos | todos | modrinth | LGPL-3.0-or-later |
+| 281 | [Powah!](https://modrinth.com/mod/KZO4S4DO) | `6.2.10-neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 282 | [Prism](https://modrinth.com/mod/1OE8wbN0) | `1.0.11` | Cliente | todos | modrinth | CC-BY-NC-ND-4.0 |
+| 283 | [Productive Bees](https://www.curseforge.com/projects/377897) | `1.21.1-13.14.0` | Ambos | todos | curseforge | LicenseRef-All-Rights-Reserved |
+| 284 | [Productive Metalworks](https://www.curseforge.com/projects/1184570) | `1.21.1-1.15.1` | Ambos | todos | curseforge | LicenseRef-All-Rights-Reserved |
+| 285 | [ProjectE](https://www.curseforge.com/projects/226410) | `PE1.1.0` | Ambos | todos | curseforge | MIT |
+| 286 | [QuarryPlus](https://www.curseforge.com/projects/282837) | `21.1.171` | Ambos | todos | curseforge | LGPL-3.0-only |
+| 287 | [Re:Avaritia](https://modrinth.com/mod/QeB3NRC5) | `1.4.6.r3` | Ambos | todos | modrinth | MIT |
+| 288 | [Rechiseled](https://modrinth.com/mod/B0g2vT6l) | `1.3.0-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 289 | [Rechiseled: Create](https://modrinth.com/mod/E6867niZ) | `1.1.1-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 290 | [Redomesticate](https://modrinth.com/mod/4QTKALKe) | `3.0.0+1.21.1-neoforge` | Ambos | todos | modrinth | GPL-3.0-only |
+| 291 | [Reese's Sodium Options](https://modrinth.com/mod/Bh37bMuy) | `mc1.21.1-2.2.9+neoforge` | Cliente | todos | modrinth | MIT |
+| 292 | [Refined Storage](https://modrinth.com/mod/KDvYkUg3) | `2.0.14` | Ambos | todos | modrinth | MIT |
+| 293 | [Refined Storage - Curios Integration](https://modrinth.com/mod/s6zjL86N) | `1.0.0` | Ambos | todos | modrinth | MIT |
+| 294 | [Refined Storage - JEI Integration](https://modrinth.com/mod/VzR5wiLo) | `1.1.0` | Ambos | todos | modrinth | MIT |
+| 295 | [Refined Storage - Mekanism Integration](https://modrinth.com/mod/QHMDf0Sd) | `1.2.0` | Ambos | todos | modrinth | MIT |
+| 296 | [Refined Storage - Quartz Arsenal](https://modrinth.com/mod/gnwGOmBf) | `1.0.9` | Ambos | todos | modrinth | MIT |
+| 297 | [Refined Types](https://modrinth.com/mod/WvQIise1) | `1.21.1-0.3.2` | Ambos | todos | modrinth | MIT |
+| 298 | [Regions Unexplored](https://modrinth.com/mod/Tkikq67H) | `0.6.3-neoforge-21.1` | Ambos | todos | modrinth | MIT |
+| 299 | [Relics](https://modrinth.com/mod/OCJRPujW) | `0.12.15` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 300 | [Reliquary Reincarnations](https://modrinth.com/mod/fQO83PId) | `1.21.1-2.0.88.1619` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 301 | [Replication](https://modrinth.com/mod/BrYTsfWv) | `1.21-1.2.8a` | Ambos | todos | modrinth | MIT |
+| 302 | [Repurposed Structures - Neoforge/Forge](https://modrinth.com/mod/QDNS5oAT) | `7.5.22+1.21.1-neoforge` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 303 | [Resourceful Config](https://modrinth.com/mod/M1953qlQ) | `3.0.11` | Ambos | todos | modrinth | MIT |
+| 304 | [Resourceful Lib](https://modrinth.com/mod/G1hIVOrD) | `3.0.12` | Ambos | todos | modrinth | MIT |
+| 305 | [RFTools Base](https://modrinth.com/mod/hIO8IsD8) | `1.21-6.0.15` | Ambos | todos | modrinth | MIT |
+| 306 | [RFTools Builder](https://modrinth.com/mod/e0IclJLr) | `1.21-7.0.11` | Ambos | todos | modrinth | MIT |
+| 307 | [RFTools Utility](https://modrinth.com/mod/7n3HbHSE) | `1.21-7.0.17` | Ambos | todos | modrinth | MIT |
+| 308 | [Rhino](https://modrinth.com/mod/sk9knFPE) | `2101.2.8-build.91+Rhino-1.21` | Ambos | todos | modrinth | MPL-2.0 |
+| 309 | [Ritchie's Projectile Library](https://modrinth.com/mod/B3pb093D) | `2.1.2` | Ambos | todos | modrinth | MIT |
+| 310 | [Sable](https://modrinth.com/mod/T9PomCSv) | `2.0.7+mc1.21.1` | Ambos | todos | modrinth | LicenseRef-PolyForm-Shield-License-1.0.0 |
+| 311 | [ScalableCatsForce](https://www.curseforge.com/projects/320926) | `3.7.1-build-11-with-library` | Ambos | todos | curseforge | LGPL-2.1-only |
+| 312 | [Searchables](https://modrinth.com/mod/fuuu3xnx) | `1.0.2` | Cliente | todos | modrinth | MIT |
+| 313 | [SecurityCraft](https://modrinth.com/mod/v8jzRtAt) | `v1.10.2.1` | Ambos | todos | modrinth | MIT |
 | 314 | [Serene Seasons](https://modrinth.com/mod/e0bNACJD) | `10.1.0.9` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
 | 315 | [ServerCore](https://modrinth.com/mod/4WWQxlQP) | `1.5.19+1.21.1` | Servidor | todos | modrinth | MIT |
 | 316 | [ShatterLib | OctoLib](https://modrinth.com/mod/RH2KUdKJ) | `0.6.3.3+1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
@@ -394,20 +417,18 @@ O perfil experimental `cosmonautics` (21 mods) permanece preservado para diagnó
 | 356 | [When Dungeons Arise](https://modrinth.com/mod/8DfbfASn) | `2.1.68` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
 | 357 | [When Dungeons Arise: Seven Seas](https://modrinth.com/mod/ZsrrjDbP) | `1.0.4` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
 | 358 | [Wireless Chargers](https://modrinth.com/mod/nCk7Sfz8) | `1.1.0-neoforge-mc1.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 359 | [Xaero's Minimap](https://modrinth.com/mod/1bokaNcj) | `neoforge-1.21.1-26.6.0` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 360 | [Xaero's World Map](https://modrinth.com/mod/NcUtCpym) | `neoforge-1.21.1-1.47.0` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
-| 361 | [XNet](https://modrinth.com/mod/iu1jkWqa) | `1.21-7.0.11` | Ambos | todos | modrinth | MIT |
-| 362 | [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/1eAoo2KR) | `3.8.2+1.21.1-neoforge` | Ambos | todos | modrinth | LGPL-3.0-or-later |
-| 363 | [YUNG's API](https://modrinth.com/mod/Ua7DFN59) | `1.21.1-NeoForge-5.1.9` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 364 | [YUNG's Better Desert Temples](https://modrinth.com/mod/XNlO7sBv) | `1.21.1-NeoForge-4.1.5` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 365 | [YUNG's Better Dungeons](https://modrinth.com/mod/o1C1Dkj5) | `1.21.1-NeoForge-5.1.4` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 366 | [YUNG's Better End Island](https://modrinth.com/mod/2BwBOmBQ) | `1.21.1-NeoForge-3.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 367 | [YUNG's Better Jungle Temples](https://modrinth.com/mod/z9Ve58Ih) | `1.21.1-NeoForge-3.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 368 | [YUNG's Better Mineshafts](https://modrinth.com/mod/HjmxVlSr) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 369 | [YUNG's Better Nether Fortresses](https://modrinth.com/mod/Z2mXHnxP) | `1.21.1-NeoForge-3.1.5` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 370 | [YUNG's Better Ocean Monuments](https://modrinth.com/mod/3dT9sgt4) | `1.21.1-NeoForge-4.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 371 | [YUNG's Better Strongholds](https://modrinth.com/mod/kidLKymU) | `1.21.1-NeoForge-5.1.3` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 372 | [YUNG's Better Witch Huts](https://modrinth.com/mod/t5FRdP87) | `1.21.1-NeoForge-4.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 373 | [YUNG's Bridges](https://modrinth.com/mod/Ht4BfYp6) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 374 | [YUNG's Extras](https://modrinth.com/mod/ZYgyPyfq) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
-| 375 | [ZeroCore](https://modrinth.com/mod/rHpb85Mf) | `1.21.1-2.4.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |
+| 359 | [XNet](https://modrinth.com/mod/iu1jkWqa) | `1.21-7.0.11` | Ambos | todos | modrinth | MIT |
+| 360 | [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/1eAoo2KR) | `3.8.2+1.21.1-neoforge` | Ambos | todos | modrinth | LGPL-3.0-or-later |
+| 361 | [YUNG's API](https://modrinth.com/mod/Ua7DFN59) | `1.21.1-NeoForge-5.1.9` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 362 | [YUNG's Better Desert Temples](https://modrinth.com/mod/XNlO7sBv) | `1.21.1-NeoForge-4.1.5` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 363 | [YUNG's Better Dungeons](https://modrinth.com/mod/o1C1Dkj5) | `1.21.1-NeoForge-5.1.4` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 364 | [YUNG's Better End Island](https://modrinth.com/mod/2BwBOmBQ) | `1.21.1-NeoForge-3.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 365 | [YUNG's Better Jungle Temples](https://modrinth.com/mod/z9Ve58Ih) | `1.21.1-NeoForge-3.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 366 | [YUNG's Better Mineshafts](https://modrinth.com/mod/HjmxVlSr) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 367 | [YUNG's Better Nether Fortresses](https://modrinth.com/mod/Z2mXHnxP) | `1.21.1-NeoForge-3.1.5` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 368 | [YUNG's Better Ocean Monuments](https://modrinth.com/mod/3dT9sgt4) | `1.21.1-NeoForge-4.1.2` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 369 | [YUNG's Better Strongholds](https://modrinth.com/mod/kidLKymU) | `1.21.1-NeoForge-5.1.3` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 370 | [YUNG's Better Witch Huts](https://modrinth.com/mod/t5FRdP87) | `1.21.1-NeoForge-4.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 371 | [YUNG's Bridges](https://modrinth.com/mod/Ht4BfYp6) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 372 | [YUNG's Extras](https://modrinth.com/mod/ZYgyPyfq) | `1.21.1-NeoForge-5.1.1` | Ambos | todos | modrinth | LGPL-3.0-only |
+| 373 | [ZeroCore](https://modrinth.com/mod/rHpb85Mf) | `1.21.1-2.4.21` | Ambos | todos | modrinth | LicenseRef-All-Rights-Reserved |

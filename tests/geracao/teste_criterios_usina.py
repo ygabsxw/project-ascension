@@ -11,7 +11,7 @@ import teste_geracao as teste
 
 
 class Criterios(unittest.TestCase):
-    def rodada(self, total=10, segundos=4.99, destino=True, externa=False, **mudancas):
+    def rodada(self, total=10, segundos=4.99, destino=True, externa=False, diferencas=(), **mudancas):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
             dirs = []
             for i, seed in enumerate(teste.SEEDS):
@@ -23,6 +23,8 @@ class Criterios(unittest.TestCase):
                 catalogo = dict(seed=seed, chunks=640000, grupos=grupos, casos=1, erros=[], semSorteio=[],
                                 verificarUsina=True, locate=buscas,
                                 referenciasUsina={"2840, -9528": "sem início na sondagem"} if not i else {})
+                if diferencas is not None:
+                    catalogo["sorteio_diferencas"] = list(diferencas)
                 if externa and not i:
                     catalogo["referenciasUsina"]["4, 8"] = "usina A"
                 (pasta / "catalogo.json").write_text(json.dumps(catalogo), encoding="utf-8")
@@ -35,7 +37,8 @@ class Criterios(unittest.TestCase):
                              portas_alcancaveis=28, colunas_soterradas=20, colunas_base=92, colunas_brutas=112,
                              perto=dict(alteradas=5, colunas=100), longe=dict(alteradas=0, colunas=100),
                              borda_retangulo=dict(acima_de_2=5, colunas=100, max=6), borda_pecas=dict(max=10),
-                             blocos_removidos=500, segundos=1)
+                             blocos_removidos=500, blocos_molde=30000, blocos_perdidos=22000,
+                             blocos_visiveis_perdidos=100, segundos=1)
                 if i:
                     linha.update(mudancas)
                 (pasta / "resultados.jsonl").write_text(json.dumps(linha), encoding="utf-8")
@@ -58,6 +61,16 @@ class Criterios(unittest.TestCase):
 
     def test_referencia_externa_nao_substitui_amostra_de_terra(self):
         self.assertEqual(self.rodada(externa=True), 2)
+
+    def test_blocos_do_molde(self):
+        self.assertEqual(self.rodada(blocos_visiveis_perdidos=101,
+                                     blocos_perdidos_tipos={"minecraft:iron_block -> minecraft:air": 101}), 1)
+        self.assertIn("101 blocos visíveis do molde perdidos", self.relatorio)
+        self.assertIn("minecraft:iron_block -> minecraft:air: 101", self.relatorio)
+
+    def test_sorteio_em_serie_e_repetivel(self):
+        self.assertEqual(self.rodada(diferencas=None), 2)
+        self.assertEqual(self.rodada(diferencas=["ascension:abandoned_nuclear_plant [1, 2]"]), 1)
 
     def test_frequencia_conjunta(self):
         self.assertEqual(self.rodada(total=9), 1)

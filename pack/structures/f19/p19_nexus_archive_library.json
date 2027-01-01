@@ -15,9 +15,7 @@
   ],
   "equipment": [
     "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "create:mechanical_pump",
-    "immersiveengineering:capacitor_lv"
+    "create:mechanical_pump"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_steel",
@@ -30,9 +28,7 @@
   ],
   "recoverable": [
     "computercraft:computer_normal",
-    "computercraft:wireless_modem_advanced",
-    "create:mechanical_pump",
-    "immersiveengineering:capacitor_lv"
+    "create:mechanical_pump"
   ],
   "recovery": "Computadores, servidores, bomba, tanques e capacitores saem com picareta.",
   "manual": [

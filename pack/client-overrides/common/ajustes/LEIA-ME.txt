@@ -1,0 +1,34 @@
+Project Ascension · Ajustes por máquina
+
+O pack já vem com os valores seguros (6 chunks, 60 FPS). Use esta pasta só se quiser os valores da sua máquina.
+
+windows-placa-dedicada   PC ou notebook com placa de vídeo dedicada (6 GB de vídeo ou mais)
+mac-apple-silicon        Mac com chip M1 ou mais novo
+
+INSTALAÇÃO NOVA (jogo ainda não aberto)
+1. Abra a pasta da sua máquina.
+2. Copie options.txt e a pasta config para a pasta da instância, onde fica a pasta mods.
+3. Aceite substituir.
+
+QUEM JÁ JOGA: NÃO COPIE O options.txt
+Ele apagaria suas teclas e seu volume. Mude no jogo, em Opções > Vídeo:
+
+                                Windows      Mac
+Distância de renderização       10           6
+Distância de simulação          5            5
+FPS máximo                      120          60
+VSync                           ligado       ligado
+Partículas                      todas        reduzidas
+Nuvens                          detalhadas   rápidas
+Níveis de mipmap                4            2
+Sombras de entidades            ligadas      desligadas
+Distância de entidades          100%         75%
+Mistura de biomas               5x5          3x3
+Shader (tecla K, desligado)     Reimagined   MakeUp
+
+MEMÓRIA E JAVA (no launcher, igual nos dois sistemas)
+Memória máxima    8704 MB em máquina de 16 GB; 10240 MB com 32 GB
+Argumentos        -XX:+UseStringDeduplication -XX:ReservedCodeCacheSize=400M
+Java              21 de 64 bits. No Mac, a versão ARM64 (aarch64), nunca a Intel
+
+Travou ou esquentou? Baixe primeiro a distância de renderização, depois as partículas.

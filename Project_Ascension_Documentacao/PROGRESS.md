@@ -58,6 +58,34 @@ Em `dev3/cidade-suburbio`, sobre `6d82e8d`, só o subúrbio ganhou ruas e lotes.
 
 `python tests/geracao/teste_suburbio.py` passou em 24 montagens sintéticas, cobrindo as 20 peças disponíveis. Em cada relevo, acesso da avenida a 645 portas, 107 baús e 26 barris com tabela em oito bairros. Sem escrita fora das caixas. As auditorias de cenários e de estruturas do subúrbio e a regressão de exclusões passaram. Custos, frequência estimada, limites e próximos testes em `docs/plano-cidades.md`. Pendentes a avaliação das duas prévias e a medição em jogo. O vão da galeria do field_lab em Y=4 fica para a divisão daquele prédio.
 
+
+## Para a 0.9.2
+
+- `irons_spellbooks:pyromancer_tower` cede lugar ao `industrial_bunker` (regra própria; até uns 10% menos torres, custo aceito).
+
+## 31/12/2026 — Trava em "Saving worlds" e medidor da usina
+
+Os 8 `placed_feature` do Regions Unexplored 0.6.3 sem o filtro `lithostitched:in_structure` entraram em `pack/kubejs/data/regions_unexplored/` (arquivos do Dev Mine; conferidos contra o JAR, só esse passo saiu). Tirar quando o mod corrigir (Lithostitched, issue 115). O medidor da usina passa a reprovar pelo dano visível (`blocos_visiveis_perdidos`, limite 100). `Medicao.java` não foi compilado aqui (sem JDK).
+
+## 31/12/2026 — Barris do Alex's Caves com loot
+
+`alexscaves:metal_barrel` e `rusty_barrel` têm inventário e não recebem tabela pelo nosso passo de loot: 60 abriam vazios (usina 22, `deep_mining_shaft` 22, `hydroelectric_dam` 16). O gerador usa `minecraft:barrel`, e o `apply_structure_progression.py` preenche (12 cheios por peça, o resto sucata). `audit_structure_progression.py` conta todo bloco terminado em `barrel`, menos os três tanques de fluido (`FLUID_BARRELS`). Não testado em jogo.
+
+A `irons_spellbooks:pyromancer_tower` sobre o bunker em (-2536, -840) não mudou: a missão "Torres habitadas" pede para achar a torre, e o bunker (alcance 39) fica fora de `CEDEM_AS_GRANDES` (alcance 64 ou mais). O Líder aceitou a regra para a 0.9.2.
+
+## 31/12/2026 — Cômodos sem broto e cubo da bilheteria
+
+No Overworld o broto vem de `patch_sprouts_*` (9 biomas do BOP, na altura da superfície original), e não de `sprouts_undergrowth`, que só existe no bioma `undergrowth` do Nether. O filtro é o mesmo, então `cave_air` vale para os dois. `tools/apply_interior_air.py` grava como `cave_air` o ar com teto e paredes nas construções desses biomas (127 peças de 172); cômodo com piso de terra, pátio e área aberta ficam. O `apply_structure_progression.py` chama o passo no final. Corredor que continua na peça vizinha pode ficar de fora. Não testado em jogo.
+
+Dos cubos das outras oito construções, só o da bilheteria de `shopping_arcade_b` era solto e virou `supplementaries:jar`. Os demais são velas de barco, boias, carroceria de vagão, tanque, mastro de sinal e resto de parede. A regeneração também redistribuiu 21 blocos de musgo e capim no telhado dessa peça.
+
+## 31/12/2026 — Bunker sem cubo solto e sem broto
+
+Os 21 cubos de cor sobre estantes, tábuas e toras saíram (`BUNKER_TOPOS`). O broto visto pelo Dev Mine é `biomesoplenty:sprout`, colocado depois da estrutura em qualquer `minecraft:air`. `sem_vegetacao` grava o interior como `cave_air`, que esse filtro não aceita. Falta confirmar em jogo.
+
+## 31/12/2026 — Versão 0.9.1 e colisão da usina
+
+Na branch `integracao/atualizacao-0.9.1`, a Nexus Tower e os fósseis de planície e de penhasco passam a ceder lugar às 11 construções grandes, a usina entre elas, e o teste de geração conta os blocos do molde perdidos dentro das peças e sorteia em uma thread, conferido em ordem inversa (trazido de `01c3322`). O lock, os pacotes, as pastas `dist/` e o nome do servidor passam a `0.9.1`. Órbita e Lua receberam o espaçamento de `d212de4` sem os conjuntos do Ad Astra (travavam em "Saving worlds"); falta o Dev Mine fechar um mundo com o conjunto integrado. Falta a nuvem repetir a seed 20261230 nas usinas A em (5656, 3112) e (−1992, 4440), somar pelo menos 10 usinas nas duas seeds e compilar o `Medicao.java`. Nada testado em jogo.
 ## 31/12/2026 — Mobília do laboratório de campo
 
 No `field_lab`, 79 células de ar receberam mobília na galeria e no mezanino, no refeitório e nas câmaras de teste. Todas as bases dos móveis caem nos setores vazios da lista C1. Ficam livres dois trechos da entrada norte e a passarela. Nenhum baú novo. Porta, escadas, estufas, jigsaw, recipientes e tabelas originais preservados.
@@ -89,6 +117,38 @@ Na branch `construcoes-tematicas`, a grade de 81 pontos de `663e67d` foi substit
 
 - [Tabela, seis cortes e instalação](../docs/cenarios-tematicos.md). `audit_scenarios.py` conferiu 164 arquivos ativos distintos. `compare_scenarios.py c135a3a` isolou as 1.969 posições alteradas e confirmou que casca, contêineres, portas, placas, jigsaws e distribuição ficaram intactos.
 - `audit_structures.py` e `audit_progression.py` passaram com os índices locais. Sem cliente, servidor ou CI. Ainda falta validar a rotação, a desmontagem e a sincronização das pistas em multiplayer. Aplicação só para geração nova, sem migração de chunks.
+
+## 31/12/2026 — Desempenho do cliente e shaders (branch `claude/otimizacao`)
+
+**Estado: pronto para teste em Windows e Mac reais. Nada disso está na `main`.** Tudo foi medido em uma máquina de nuvem sem placa de vídeo; FPS não foi medido.
+
+- **Diagnóstico:** três mods faziam contas repetidas na abertura e no JEI (Lightman's Currency, Farmer's Delight e Every Compat). Medições em [otimizacao-diagnostico.md](../docs/otimizacao-diagnostico.md).
+- **Correção:** `kubejs/client_scripts/02_ascension_desempenho.js`, só no cliente. JEI de 80–91 s para 50–54 s; menu de 179–203 s para 160–174 s. Itens e receitas do JEI conferidos.
+- **Ajustes por máquina:** pasta `ajustes/` no cliente, aplicada à mão.
+- **Shaders:** MakeUp, Complementary Reimagined e Complementary Unbound em `core` e `visual`, desligados. Iris e Iris Flywheel Compat passaram a entrar no `core`. Os três compilaram no `visual` com OpenGL 4.1 simulado.
+- **Contagens de JARs (cliente/servidor/índice):** `core` 372/339/374, `visual` 373/339/375, `fallback` 369/338/371, mais 3 pacotes de shader em `core` e `visual`. As contagens antigas nos registros abaixo ficam como história.
+- **Servidor:** mesma lista de mods, configurações e scripts de `c135a3a`. O cliente novo entrou em um servidor montado daquele commit, sem mudança.
+- **Não testado:** Windows, Mac, placa de vídeo, FPS, o servidor da equipe e a queda em "carregando terreno".
+
+**Falta:** seguir o roteiro de [otimizacao-resultado.md](../docs/otimizacao-resultado.md) nas máquinas reais e decidir sobre as propostas.
+
+## 31/12/2026 — JourneyMap no lugar do Xaero (branch `mapa-journeymap`)
+
+**Estado: troca pronta nos arquivos; nenhum teste em jogo.** Pedido do Cauê. Saem Xaero's Minimap `26.6.0`, Xaero's World Map `1.47.0` e a XaeroLib embutida. Entra o JourneyMap `6.0.12` (Modrinth `lfHFW1mp` / `Gd0iKn8F`), só no cliente. Lock: 374 mods; `core` 369/337/371, `visual` 372/337/374, `fallback` 368/336/370.
+
+- **Versão:** a 6.0.12 só tem correções sobre a 6.0.11. Entre elas: travamento ao sair de um mundo solo, mapa quebrado perto de jogador ou mob em equipe sem cor, e pontos perdidos. Saiu em 30/12, então tem pouco tempo de uso. A 6.0.11 fica como alternativa.
+- **Licença:** todos os direitos reservados. O pack pode incluir o mod se o JAR for baixado do Modrinth ou do CurseForge na instalação. Não colocar o JAR dentro de ZIP distribuído (`overrides/mods`).
+- **Entrada no servidor (lido no bytecode):**
+  - Os canais de rede do Xaero e do JourneyMap são opcionais. A documentação do JourneyMap confirma que o servidor não precisa dele.
+  - O Xaero registra 12 efeitos em `minecraft:mob_effect`, ligado por padrão. O NeoForge 21.1.269 sincroniza esse registro e desconecta o cliente que não tem algum item (`neoforge.network.registries.sync.server-with-unknown-keys`).
+  - Por isso, **um cliente sem Xaero deve ser recusado por um servidor que tenha o Xaero na configuração padrão**. O contrário é aceito. Ordem: servidor primeiro, jogadores depois.
+  - A configuração do servidor hospedado não foi vista.
+- **Compatibilidade (metadados e classes):** Waystones, MineColonies e Create têm integração própria com o JourneyMap, e a 6.0.12 atende às versões mínimas pedidas por MineColonies e Create. O minimapa do FTB Chunks vem desligado por padrão; o mapa de claims continua no M.
+- **Teclas:** vírgula, `Insert`, `Home` e `Ctrl+J` estavam livres no perfil completo. Só valem em instalação nova.
+- **Missões:** `intro_corpse_security` e `p11u_13` mudaram só o texto; os IDs são os mesmos.
+- **Pontos do Xaero:** o JourneyMap tem o botão **Import External** na lista de pontos. Ele lê a pasta `xaero`, que precisa continuar na instância.
+
+**Falta:** abrir o cliente, conferir minimapa, teclas e importação de pontos; entrar em um servidor sem o Xaero; testar as duas saídas para servidor ainda com o Xaero ([SERVIDOR.md](../SERVIDOR.md#troca-do-xaero-pelo-journeymap)). A branch não foi para a `main`.
 
 ## 31/12/2026 — Hotfix de conexão com o Packet Fixer
 

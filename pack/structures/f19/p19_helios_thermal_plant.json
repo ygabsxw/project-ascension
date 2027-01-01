@@ -16,18 +16,13 @@
   ],
   "equipment": [
     "create:analog_lever",
-    "create:blaze_burner",
     "create:encased_fan",
     "create:fluid_tank",
-    "create:flywheel",
     "create:gearbox",
     "create:hand_crank",
     "create:rope_pulley",
     "create:speedometer",
-    "create:stressometer",
-    "createaddition:alternator",
-    "immersiveengineering:capacitor_lv",
-    "immersiveengineering:capacitor_mv"
+    "create:stressometer"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_colored_white",
@@ -42,18 +37,13 @@
   ],
   "recoverable": [
     "create:analog_lever",
-    "create:blaze_burner",
     "create:encased_fan",
     "create:fluid_tank",
-    "create:flywheel",
     "create:gearbox",
     "create:hand_crank",
     "create:rope_pulley",
     "create:speedometer",
-    "create:stressometer",
-    "createaddition:alternator",
-    "immersiveengineering:capacitor_lv",
-    "immersiveengineering:capacitor_mv"
+    "create:stressometer"
   ],
   "recovery": "Alternadores, volante, bomba, ventilador, capacitores, medidores e queimadores saem com picareta, Wrench ou martelo. Casca, turbina e esteiras são de concreto e chapa.",
   "manual": [

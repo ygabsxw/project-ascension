@@ -31,6 +31,12 @@ DATA = ROOT / 'pack/kubejs/data/ascension'
 TABELA = ROOT / 'pack/structures/spacing.json'
 CENTRO = 'ascension:centro'
 FOLGA = 8  # blocos livres entre duas construções, além das caixas
+# Em órbita e na Lua o bioma é fixo (ad_astra:orbit e ad_astra:lunar_wastelands):
+# um raio Euclidiano em chunks (18.5 ch = 296 blocos) evita aglomeração com custo mínimo no /locate.
+# Vale só entre as nossas. Aplicar o mesmo raio aos conjuntos do Ad Astra (ad_astra:moon_dungeon,
+# lunarian_village, lunar_tower) travava o jogo em "Saving worlds" (testes K2 a K4 do Dev Mine): não recolocar
+# sem repetir esses testes. O moon_dungeon segue cedendo pela regra comum de terceiros(), só sem sobrepor.
+AF_ESPACO = {'orbita': 18.5, 'lua': 18.5}
 CHAO = 'lithostitched:'
 USINA = 'abandoned_nuclear_plant'
 MONTAGEM_FIXA = {USINA}  # um elemento por pool de ligação: o alcance medido é o real
@@ -206,6 +212,19 @@ def _plano(nominal, tabela, grades, mudou=()):
     out = {}
     for i, k in enumerate(ordem):
         p, cede, perda = nominal[k][1]['placement'], [], 0.0
+        espaco_dim = next((d for d in ('orbita', 'lua') if d in dims[k]), None)
+        if espaco_dim:
+            r_espaco = AF_ESPACO[espaco_dim]
+            for j in ordem[:i]:
+                if espaco_dim not in dims[j]:
+                    continue
+                cede.append((j, r_espaco, 'euclid'))
+                perda += math.pi * r_espaco ** 2 / out[j]['spacing'] ** 2
+            fator = math.exp(-perda / 2)
+            minimo = max(math.ceil(r_espaco) + 1, (2 * alcance[k][0] + FOLGA) // 16 + 1)
+            s = max(minimo + 4, round(p['spacing'] * fator))
+            out[k] = dict(spacing=s, separation=min(s - 2, max(minimo, round(p['separation'] * fator))), cede=cede, perda=round(perda, 3))
+            continue
         for j in ordem[:i]:
             if not dims[k] & dims[j]:
                 continue
@@ -305,6 +324,9 @@ def sem(vizinhas, zona):
     perto = []
     for j, r, leitura in vizinhas:
         sorteio = lambda ate: dict(type=CHAO + 'sample_density', density_function='ascension:espaco/' + j, max_inclusive=ate)
+        if leitura == 'euclid':
+            perto.append(sorteio(r))
+            continue
         aqui = [sorteio(.01)]
         if leitura:  # o sorteio diz o chunk; o bioma da vizinha diz se ela nasce mesmo ali
             lado, y, malha, passo = leitura
@@ -491,6 +513,14 @@ PROTECAO = {
 }
 GELO = 'iceandfire:ice_dragon_roost'
 
+# Nascem em cima das construções grandes (usina: docs/teste-geracao-resultado-3.md; o fóssil também cruzou um
+# bairro do subúrbio; o de penhasco entra por ser da mesma família). Cedem às de alcance >= GRANDE: ceder a todas
+# as nossas deixaria a torre com 6% da frequência, e o fóssil, que é alvo de missão, com 19%. Assim ficam com
+# pelo menos 63% e 67% (sem contar biomas) e as nossas não mudam.
+GRANDE = 64
+CEDEM_AS_GRANDES = {'ars_additions:nexus_tower': 32,
+            'unusual_prehistory:plains_fossil': 24, 'unusual_prehistory:cliff_fossil': 24}
+
 # (altura máxima da peça, alcance horizontal máximo) não dominados dos
 # 35 inícios arquivados em espaco-depois, lista do Overworld. O ponto mais
 # alto de uma mina raramente está na sua extremidade. Savana sem amostra.
@@ -527,9 +557,11 @@ def terceiros(tabela, nominal):
         if v['slug'] in CAVERNAS:
             files[DATA / f"tags/worldgen/biome/cavernas/{v['slug']}.json"] = dict(
                 replace=False, values=[dict(id='alexscaves:' + CAVERNAS[v['slug']], required=False)])
-    for t, v in protegidos(tabela).items():
+    as_grandes = {t: dict(alcance=[raio] * len(NIVEIS), dims=['minecraft:overworld']) for t, raio in CEDEM_AS_GRANDES.items()}
+    grandes = [k for k in sorted(nominal) if tabela['alcance'][k][0] >= GRANDE]
+    for t, v in (protegidos(tabela) | as_grandes).items():
         perto = []
-        for j in sorted(nominal):
+        for j in grandes if t in CEDEM_AS_GRANDES else sorted(nominal):
             alc = v['alcance'][nivel(tabela, j)]
             if t.startswith(MINA) and (pontos := GALERIAS.get(t.removeprefix(MINA))):
                 base = tabela['altura'].get(j, [40])[0]
@@ -595,7 +627,7 @@ def tamanho(path):
     return N.read_gzip_nbt(path)['size']
 
 
-def tudo(write=False, somente=None):
+def tudo(write=False, medir_nbts=True, somente=None):
     """Registros finais das construções naturais. Com write, recentra as peças e mede os alcances antes."""
     from f19 import catalog
     nominal, mods = {}, {}
@@ -614,7 +646,7 @@ def tudo(write=False, somente=None):
         registrar_antigas()
     nominal.update(antigas())
     tabela = read(TABELA)
-    if write:
+    if write and medir_nbts:
         from structures_p12 import jigsaw_preview
         pecas = sorted({DATA / f"structure/{loc.split(':')[1]}.nbt" for k, v in nominal.items() if somente is None or k in somente for loc in iniciais(k, v[0])})
         if somente is not None:
@@ -637,8 +669,8 @@ def tudo(write=False, somente=None):
     return files
 
 
-def aplicar(write=False, somente=None):
-    files = tudo(write, somente)
+def aplicar(write=False, medir_nbts=True, somente=None):
+    files = tudo(write, medir_nbts=medir_nbts, somente=somente)
     for path, obj in files.items():
         if write:
             save(path, obj)
@@ -661,4 +693,4 @@ if __name__ == '__main__':
     if '--aprender' in sys.argv:
         aprender(Path(sys.argv[sys.argv.index('--aprender') + 1]))
         raise SystemExit
-    aplicar('--write' in sys.argv)
+    aplicar('--write' in sys.argv, medir_nbts='--sem-medir' not in sys.argv)

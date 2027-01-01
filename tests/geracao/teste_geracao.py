@@ -42,6 +42,9 @@ USINA = PRIORIDADE[0]
 SEEDS = (19001918, 20261230)
 ORIGENS = ["0,0", "4000,4000", "-4000,4000"]
 PECAS = {"a": 23, "b": 16}
+# Usina: blocos visíveis perdidos (peças rígidas, acima do piso, expostos ao ar, sem terreno natural nem água).
+# O total perdido não serve: minério e terra entram depois e passam de 7 mil em toda usina (rodada 4).
+LIMITE_VISIVEIS = 100
 LIMITE_SOTERRADAS = 20   # colunas novas, descontando os blocos naturais dos próprios NBT
 LIMITE_FORA = 0.05       # fração alterada fora das peças, já descontado o ruído do gerador
 LIMITE_RETANGULO = 0.05  # fração do contorno da caixa com degrau criado acima de 2 blocos
@@ -115,7 +118,7 @@ def checar_rede():
     falhas = []
     for host, url in alvos.items():
         try:
-            pedido = Request(url, headers={"User-Agent": "Project-Ascension/0.9.0 (local pack)", "Range": "bytes=0-0"})
+            pedido = Request(url, headers={"User-Agent": "Project-Ascension/0.9.1 (local pack)", "Range": "bytes=0-0"})
             with urlopen(pedido, timeout=30) as resposta:
                 resposta.read(1)
             print("  ok   ", host)
@@ -357,6 +360,10 @@ def avaliar(saida, interrompido=False, frequencia=None):
             falhas.extend(f"{rotulo}: {erro}" for erro in c["falhas_usina"])
             if c["baus_proprios"] != baus or c["portas_proprias"] * 2 != portas:
                 falhas.append(f"{rotulo}: contagem própria divergente dos NBT")
+            if "blocos_visiveis_perdidos" not in c:
+                falhas.append(f"{rotulo}: faltou a conferência dos blocos do molde")
+            elif c["blocos_visiveis_perdidos"] > LIMITE_VISIVEIS:
+                falhas.append(f"{rotulo}: {c['blocos_visiveis_perdidos']} blocos visíveis do molde perdidos")
             if c["relevo"] in ("plano", "inclinado", "acidentado"):
                 if f"{c['x']}, {c['z']}" not in catalogo.get("referenciasUsina", {}):
                     piloto.append(linha)
@@ -369,9 +376,14 @@ def avaliar(saida, interrompido=False, frequencia=None):
                 if retangulo > LIMITE_RETANGULO:
                     falhas.append(f"{rotulo}: degrau em {retangulo:.1%} do contorno da caixa")
     falhas += [f"execução: sorteio: {e}" for e in catalogo["erros"]]
+    diferencas = catalogo.get("sorteio_diferencas")
+    if diferencas:
+        falhas.append(f"execução: sorteio não se repete em ordem inversa: {len(diferencas)} diferenças, ex.: {diferencas[0]}")
 
     if falhas:
         veredito, codigo = "REPROVADO", 1
+    elif catalogo.get("verificarUsina") and diferencas is None:
+        veredito, codigo = "INCONCLUSIVO (sorteio em paralelo não vale como contagem: use --usinas ou --so)", 2
     elif interrompido or len(casos) != catalogo["casos"]:
         veredito, codigo = "INCONCLUSIVO (a rodada foi interrompida)", 2
     elif catalogo.get("verificarAviario") and not any(len(c.get("aviario", {})) == 7 for c in casos):
@@ -387,13 +399,17 @@ def avaliar(saida, interrompido=False, frequencia=None):
 
     md = ["# Teste de geração", "", f"**{veredito}**", "",
           f"Seed {catalogo['seed']}, {catalogo['chunks']} chunks sorteados, {len(casos)} de {catalogo['casos']} casos medidos.",
+          "Sorteio repetido em ordem inversa: " + ("não feito (paralelo)." if diferencas is None
+                                                    else f"{len(diferencas)} diferenças."),
           "", "## Critério", "",
           "- Execução: todo caso escolhido nasce e é medido sem erro.",
+          "- Sorteio da usina em uma thread e igual nas duas ordens.",
           "- Integridade (todas as construções): nenhum baú com loot nem porta a menos que nos NBT das peças.",
           f"- Usina A/B em plano, inclinado e acidentado: até {LIMITE_FORA:.0%} fora (descontado o controle), "
           f"até {LIMITE_RETANGULO:.0%} de degraus no contorno, todos os baús e portas próprios acessíveis.",
           f"- Até {LIMITE_SOTERRADAS} colunas novas sobre piso escrito. Brutas / base NBT / novas por posição. "
           "A base exclui só blocos iguais da própria peça, mesmo após girar. Água continua com integridade por posição.",
+          f"- Usina: até {LIMITE_VISIVEIS} blocos visíveis perdidos (acima do piso, fora ruas, terreno natural e água).",
           "- Locate abaixo de 5 s em cada origem e pelo menos 10 usinas nas duas áreas de 800 × 800 chunks juntas.",
           "- As outras construções ainda não mudaram: borda e corte delas são referência, não reprovam.", ""]
     md += ["## Exclusão e frequência", "",
@@ -425,6 +441,18 @@ def avaliar(saida, interrompido=False, frequencia=None):
             md.append(f"| {variante} | {c['x']}, {c['z']} | {a['baus_alcancaveis']}/{a['baus']} → "
                       f"{c['baus_alcancaveis']}/{x['baus']} | {a['portas_alcancaveis']} → {c['portas_alcancaveis']}/{x['portas']//2} "
                       f"| {a.get('colunas_soterradas', '—')} → {c['colunas_soterradas']} |")
+        md.append("")
+    perdas = sorted((x for x in tabela if x["c"].get("blocos_perdidos")), key=lambda x: -x["c"]["blocos_perdidos"])
+    if perdas:
+        md += ["## Blocos do molde perdidos", "",
+               f"Total por posição, só referência. A usina reprova acima de {LIMITE_VISIVEIS} visíveis.",
+               "", "| Construção | x, z | Perdidos / molde | Visíveis | Maiores trocas (molde -> mundo) |",
+               "|---|---|---|---|---|"]
+        for x in perdas:
+            c = x["c"]
+            trocas = "; ".join(f"{k}: {v}" for k, v in c.get("blocos_perdidos_tipos", {}).items()).replace("|", " ou ")
+            md.append(f"| {c['estrutura'].split(':')[1]} | {c['x']}, {c['z']} | {c['blocos_perdidos']}/{c['blocos_molde']} "
+                      f"| {c.get('blocos_visiveis_perdidos', '—')} | {trocas} |")
         md.append("")
     md += ["## Casos", "",
            "| Construção | Relevo | Desnível | Peças | Baús | Portas | Baús/portas a pé | Soterradas | Fora alterado | Contorno >2 | Degrau máx. contorno / peças | Blocos removidos | s |",

@@ -7,7 +7,7 @@
   "start_pool": "ascension:orbital_shipyard_berth",
   "size": 1,
   "start_height": {
-    "absolute": 153
+    "absolute": 161
   },
   "max_distance_from_center": 48,
   "use_expansion_hack": false,

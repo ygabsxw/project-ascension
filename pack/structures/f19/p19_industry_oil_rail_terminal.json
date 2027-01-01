@@ -19,11 +19,7 @@
     "create:depot",
     "create:gearbox",
     "create:mechanical_press",
-    "create:mechanical_saw",
-    "tfmg:regular_engine",
-    "tfmg:steel_distillation_controller",
-    "tfmg:steel_fluid_valve",
-    "tfmg:steel_mechanical_pump"
+    "create:mechanical_saw"
   ],
   "decoration": [
     "immersiveengineering:sheetmetal_iron",
@@ -35,22 +31,21 @@
     "immersiveengineering:sheetmetal_colored_yellow",
     "immersiveengineering:steel_scaffolding_grate_top",
     "immersiveengineering:concrete_tile",
-    "tfmg:steel_pipe",
     "create:track",
     "immersiveengineering:slab_sheetmetal_colored_yellow",
     "immersiveengineering:slab_concrete",
-    "create:industrial_iron_block"
+    "create:industrial_iron_block",
+    "factory_blocks:exhaust",
+    "factory_blocks:large_pipes",
+    "factory_blocks:piping",
+    "tfmg:industrial_pipe"
   ],
   "recoverable": [
     "computercraft:computer_normal",
     "create:depot",
     "create:gearbox",
     "create:mechanical_press",
-    "create:mechanical_saw",
-    "tfmg:regular_engine",
-    "tfmg:steel_distillation_controller",
-    "tfmg:steel_fluid_valve",
-    "tfmg:steel_mechanical_pump"
+    "create:mechanical_saw"
   ],
   "recovery": "Bombas, motor, oficina e computador saem com picareta ou chave do Create. Trilhos retirados à mão.",
   "manual": [

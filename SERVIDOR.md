@@ -1,6 +1,6 @@
-# Project Ascension 0.9.0 · Servidor dedicado
+# Project Ascension 0.9.1 · Servidor dedicado
 
-Use o ZIP de servidor do perfil escolhido. Clientes `core` e `visual` usam os mesmos **339 mods** de servidor. Para `fallback`, todos devem trocar juntos (**338 mods** sem SSRD). Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
+Use o ZIP de servidor do perfil escolhido. Clientes `core`, `visual` e `fallback` usam os mesmos **336 mods** de servidor. Minecraft 1.21.1, NeoForge 21.1.269, Java 21 de 64 bits e Python 3.11 ou mais novo. O ZIP inclui configurações, receitas, quests e scripts. Os arquivos de terceiros são obtidos das origens do lock durante a instalação. O servidor inclui `AI Improvements`, `Clumps` e `Chunky` (pré-geração opcional) e teve ciclo completo `backup.py save`/`restore` + boot restaurado validados na Fase 15 ([QA e release](docs/phase15-qa-release.md)).
 
 O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor pode expulsar jogadores em naves Aeronautics em movimento, jetpacks ou armaduras de voo com a mensagem "Flying is not enabled". Isso não concede voo a ninguém; só desliga a expulsão automática. Servidores já instalados precisam mudar essa linha à mão. A whitelist continua obrigatória.
 
@@ -10,6 +10,10 @@ O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor 
 2. Execute `python3 tools/install_server.py` com internet. O instalador baixa e confere os mods, depois instala o NeoForge. Em caso de falha, repita. Se a origem negar um arquivo, procure o projeto e o ID exatos em `server-lock.json`, obtenha o arquivo pelo canal oficial e coloque-o em `mods/` com o nome indicado. O instalador NeoForge fica em `downloads/`. Confira com `python3 tools/install_server.py --verify`. Essa verificação offline cobre os mods e o instalador. Um arquivo divergente deve ser separado e investigado antes de tentar novamente.
 3. Em `user_jvm_args.txt`, comece com `-Xms2G` e `-Xmx7G`, uma opção por linha. Acrescente também a linha `-Dneoforge.readTimeout=180` (veja [Queda em "carregando terreno"](#queda-em-carregando-terreno)). Em máquina com 16 GB, use solo ou hospede em outro computador se também for jogar. Execute `sh run.sh nogui` no macOS/Linux ou `.\run.bat nogui` no Windows. Leia a [EULA](https://aka.ms/MinecraftEULA). Apenas se aceitar, ajuste o arquivo gerado `eula.txt` para `eula=true` e repita o comando.
 4. Aguarde `Done`. No console, use `whitelist add NomeDoJogador` para cada participante. Conecte em Multijogador com `127.0.0.1:25565` na mesma máquina. Use `list` para conferir a sessão e `stop` para salvar e encerrar.
+
+## Antes de parar ou reiniciar
+
+**Antes de parar ou reiniciar o servidor:** todos saem, espere 2 minutos, rode `save-all flush` no console e só então `stop`. Jogando sozinho no PC, saia da Lua e espere 2 minutos no mundo normal antes de fechar. É uma limitação conhecida: depois de passar pela Lua, o salvamento ainda pode travar, e a causa está aberta. O servidor dedicado sem jogadores fechou 5 de 5 vezes, em até 5,2 s.
 
 ## Cooperativo
 
@@ -35,6 +39,19 @@ Faça **uma** das opções, só no servidor, e reinicie:
 2. **Se o painel não aceitar argumentos:** em `config/packetfixer.properties` do servidor, troque `timeout=120` por `timeout=20`. O valor precisa ficar abaixo de 30. Ele também reduz o prazo do login para 20 segundos.
 
 Não aumente o `timeout` sozinho: a pergunta demora mais e a queda continua. Os jogadores não precisam mudar nada. O ajuste ainda não foi testado no servidor.
+
+### Troca do Xaero pelo JourneyMap
+
+O JourneyMap fica só no cliente. O servidor não precisa dele nem do Xaero.
+
+**Atualize o servidor primeiro, depois os jogadores.** Por padrão, o Xaero registra 12 efeitos de status no servidor. O NeoForge compara essa lista na entrada e recusa o cliente que não conhece os efeitos (`server-with-unknown-keys`). Um cliente que ainda tem o Xaero entra em um servidor sem ele.
+
+Se o servidor precisar manter o Xaero por enquanto, há duas saídas:
+
+1. **No servidor:** com ele desligado, mude para `false` as opções `register_minimap_status_effects` em `config/xaero/minimap/common.cfg` e `register_status_effects` em `config/xaero/world-map/common.cfg`, e ligue de novo.
+2. **No cliente:** registre os mesmos 12 efeitos por um script de inicialização do KubeJS.
+
+As duas saídas e a ordem de atualização vêm da leitura do código; nenhuma foi testada em jogo.
 
 ### Voz por proximidade e ferramentas FTB Admin (Fase 10)
 

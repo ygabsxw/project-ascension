@@ -9,7 +9,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ad_astra:ostrum_plate",
+          "name": "ad_astra:desh_plate",
           "weight": 10,
           "functions": [
             {
@@ -70,12 +70,21 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ad_astra:cryo_freezer",
-          "weight": 3
+          "name": "ad_astra_giselle_addon:oxygen_can",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
-          "name": "ad_astra:energizer",
+          "name": "ad_astra:fuel_bucket",
           "weight": 3
         },
         {

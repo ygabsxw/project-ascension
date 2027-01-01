@@ -18,7 +18,6 @@
   ],
   "equipment": [
     "create:andesite_casing",
-    "mekanism:basic_fluid_tank",
     "refurbished_furniture:light_freezer"
   ],
   "decoration": [
@@ -35,7 +34,6 @@
   ],
   "recoverable": [
     "create:andesite_casing",
-    "mekanism:basic_fluid_tank",
     "refurbished_furniture:light_freezer"
   ],
   "recovery": "Leve tanque, congelador e caixas de andesito.",

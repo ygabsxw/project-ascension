@@ -17,15 +17,9 @@
   "equipment": [
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "immersiveengineering:capacitor_lv",
-    "jurassicreborn:dna_storage",
-    "jurassicreborn:egg_processor",
     "jurassicreborn:feeder",
     "jurassicreborn:fossil_cleaner",
-    "jurassicreborn:incubator",
     "jurassicreborn:white_security_camera",
-    "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump",
     "refurbished_furniture:computer"
   ],
   "decoration": [
@@ -37,25 +31,23 @@
     "jurassicreborn:reinforced_stone",
     "beachparty:thatch_slab",
     "jurassicreborn:araucaria_slab",
-    "jurassicreborn:steel_block",
     "jurassicreborn:gypsum_tiles",
     "jurassicreborn:reinforced_stone_tiles",
     "regions_unexplored:palm_leaves",
     "jurassicreborn:steel_bars",
-    "immersiveengineering:concrete_brick_cracked"
+    "immersiveengineering:concrete_brick_cracked",
+    "factory_blocks:gcircuit",
+    "factory_blocks:large_pipes",
+    "factory_blocks:megacell",
+    "factory_blocks:metalbox",
+    "jurassicreborn:corrugated_steel"
   ],
   "recoverable": [
     "computercraft:computer_normal",
     "computercraft:monitor_normal",
-    "immersiveengineering:capacitor_lv",
-    "jurassicreborn:dna_storage",
-    "jurassicreborn:egg_processor",
     "jurassicreborn:feeder",
     "jurassicreborn:fossil_cleaner",
-    "jurassicreborn:incubator",
     "jurassicreborn:white_security_camera",
-    "mekanism:basic_fluid_tank",
-    "mekanism:electric_pump",
     "refurbished_furniture:computer"
   ],
   "recovery": "Leve incubadoras, processador de ovos, arquivo de frascos, bomba, tanques e capacitor. As máquinas biológicas não usam energia.",

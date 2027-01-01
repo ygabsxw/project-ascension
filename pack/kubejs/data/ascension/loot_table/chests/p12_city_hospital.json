@@ -98,7 +98,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ascension:ancient_telemetry_chip",
+          "name": "minecraft:compass",
           "weight": 18
         },
         {
@@ -207,7 +207,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "enderio:conduit_binder",
+          "name": "minecraft:clay_ball",
           "weight": 16,
           "functions": [
             {
@@ -221,7 +221,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_universal_cable",
+          "name": "immersiveengineering:wire_copper",
           "weight": 12,
           "functions": [
             {

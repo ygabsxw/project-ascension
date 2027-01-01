@@ -26,12 +26,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mekanism:alloy_infused",
+          "name": "create:andesite_alloy",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_electronic_adv"
+          "name": "minecraft:redstone"
         },
         {
           "type": "minecraft:item",

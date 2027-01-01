@@ -36,12 +36,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "create:electron_tube",
+          "name": "minecraft:redstone",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_electronic",
+          "name": "immersiveengineering:wire_copper",
           "weight": 2
         },
         {

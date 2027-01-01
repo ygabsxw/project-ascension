@@ -105,7 +105,7 @@ def usina():
 
 def raios():
     # Lê a malha realmente publicada. O filtro rápido usa diagonal, a busca final é quadrada.
-    membros = {t for grupo in S.PROTECAO.values() for t in grupo}
+    membros = {t for grupo in S.PROTECAO.values() for t in grupo} | set(S.CEDEM_AS_GRANDES)
     matriz = {}
     for path in (S.DATA / "tags/worldgen/structure/cede_lugar").glob("*.json"):
         ids = {e["id"] for e in S.read(path)["values"]} & membros
@@ -130,6 +130,11 @@ def raios():
             assert t not in matriz
             matriz[t] = vizinhas
     assert set(matriz) == membros
+    as_grandes = {t: matriz.pop(t) for t in S.CEDEM_AS_GRANDES}
+    alcance = S.read(S.TABELA)["alcance"]
+    for vizinhas in as_grandes.values():
+        assert S.USINA in vizinhas and all(alcance[k][0] >= S.GRANDE for k in vizinhas)
+    rodada3(as_grandes)
     # Seed 19001918: coluna inicial do aviário (chunk 201,0), covil e cemitério adjacentes.
     aviario = ler("worldgen/structure_set", "genesis_aviary_dome")["placement"]
     assert candidato(aviario, 201, 0) == (201, 0)
@@ -140,6 +145,20 @@ def raios():
         assert r >= (5 if n.endswith("roost") else 4)
     print(f"Exclusões: {len(matriz)} IDs adicionais, variantes do covil, cemitério e guarda do End conferidos.")
     return matriz
+
+
+def rodada3(as_grandes):
+    """docs/teste-geracao-resultado-3.md: as duas usinas em que uma estrutura alheia nasceu em cima."""
+    pl = ler("worldgen/structure_set", S.USINA)["placement"]
+    for (x, z), alheia, (x0, z0, x1, z1) in (
+            ((5656, 3112), "ars_additions:nexus_tower", (5616, 3101, 5634, 3120)),
+            ((-1992, 4440), "unusual_prehistory:plains_fossil", (-1985, 4387, -1977, 4394))):
+        cx, cz = x // 16, z // 16
+        assert candidato(pl, cx, cz, 20261230) == (cx, cz)
+        longe = max(abs(x0 // 16 - cx), abs(x1 // 16 - cx), abs(z0 // 16 - cz), abs(z1 // 16 - cz))
+        assert as_grandes[alheia][S.USINA] >= longe
+    n = len(next(iter(as_grandes.values())))
+    print(f"Rodada 3: {len(as_grandes)} IDs cedem a {n} construções grandes; os dois casos da usina caem dentro do raio.")
 
 
 def amostra(pasta, matriz):

@@ -83,8 +83,8 @@
       "start_y": 125,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 28,
-        "separation": 12,
+        "spacing": 136,
+        "separation": 66,
         "salt": 170104
       }
     },
@@ -145,8 +145,8 @@
       "start_y": 160,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 34,
-        "separation": 14,
+        "spacing": 144,
+        "separation": 70,
         "salt": 170105
       }
     },
@@ -303,8 +303,8 @@
       "start_y": -8,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 26,
-        "separation": 10,
+        "spacing": 96,
+        "separation": 46,
         "salt": 160401
       }
     },
@@ -312,8 +312,8 @@
       "start_y": 0,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 26,
-        "separation": 11,
+        "spacing": 100,
+        "separation": 48,
         "salt": 170106
       }
     },
@@ -321,8 +321,8 @@
       "start_y": -3,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 38,
-        "separation": 16,
+        "spacing": 104,
+        "separation": 50,
         "salt": 120502
       }
     },
@@ -405,8 +405,8 @@
       "start_y": 144,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 72,
-        "separation": 36,
+        "spacing": 140,
+        "separation": 68,
         "salt": 120507
       }
     },
@@ -414,8 +414,8 @@
       "start_y": 135,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 30,
-        "separation": 12,
+        "spacing": 136,
+        "separation": 66,
         "salt": 170103
       }
     },
@@ -423,8 +423,8 @@
       "start_y": 140,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 24,
-        "separation": 10,
+        "spacing": 132,
+        "separation": 64,
         "salt": 170101
       }
     },
@@ -432,8 +432,8 @@
       "start_y": 150,
       "placement": {
         "type": "minecraft:random_spread",
-        "spacing": 32,
-        "separation": 14,
+        "spacing": 140,
+        "separation": 68,
         "salt": 170102
       }
     },
@@ -566,9 +566,9 @@
       ]
     ],
     "asteroid_mining_rig": [
-      12,
+      18,
       [
-        5
+        7
       ]
     ],
     "automotive_factory": [
@@ -605,9 +605,9 @@
       ]
     ],
     "deep_space_observatory": [
-      13,
+      20,
       [
-        4
+        13
       ]
     ],
     "field_lab": [
@@ -697,9 +697,9 @@
       ]
     ],
     "lunar_emergency_bunker": [
-      11,
+      16,
       [
-        0
+        2
       ]
     ],
     "lunar_mining_colony": [
@@ -757,21 +757,21 @@
       ]
     ],
     "orbital_fuel_refinery": [
-      14,
+      24,
       [
-        4
+        14
       ]
     ],
     "orbital_relay_satellite": [
-      12,
+      19,
       [
-        10
+        7
       ]
     ],
     "orbital_shipyard_berth": [
-      16,
+      23,
       [
-        3
+        11
       ]
     ],
     "outer_planets_sanctuary": [
@@ -1281,14 +1281,14 @@
       "nominal": 72,
       "spacing": 55,
       "separation": 23,
-      "perda": 0.564,
+      "perda": 0.562,
       "cede": 73
     },
     "abandoned_hospital": {
       "nominal": 74,
       "spacing": 53,
       "separation": 23,
-      "perda": 0.352,
+      "perda": 0.356,
       "cede": 20
     },
     "abandoned_modern_city": {
@@ -1323,21 +1323,21 @@
       "nominal": 46,
       "spacing": 29,
       "separation": 12,
-      "perda": 0.929,
+      "perda": 0.917,
       "cede": 51
     },
     "asteroid_mining_rig": {
-      "nominal": 28,
-      "spacing": 27,
-      "separation": 11,
-      "perda": 0.102,
-      "cede": 7
+      "nominal": 136,
+      "spacing": 105,
+      "separation": 51,
+      "perda": 0.518,
+      "cede": 8
     },
     "automotive_factory": {
       "nominal": 76,
       "spacing": 69,
       "separation": 31,
-      "perda": 0.189,
+      "perda": 0.19,
       "cede": 20
     },
     "cargo_shipwreck": {
@@ -1369,17 +1369,17 @@
       "cede": 43
     },
     "deep_space_observatory": {
-      "nominal": 34,
-      "spacing": 33,
-      "separation": 13,
-      "perda": 0.079,
+      "nominal": 144,
+      "spacing": 121,
+      "separation": 59,
+      "perda": 0.351,
       "cede": 6
     },
     "field_lab": {
       "nominal": 34,
       "spacing": 29,
       "separation": 12,
-      "perda": 0.367,
+      "perda": 0.369,
       "cede": 31
     },
     "genesis_aquatic_lagoon": {
@@ -1393,14 +1393,14 @@
       "nominal": 70,
       "spacing": 61,
       "separation": 26,
-      "perda": 0.312,
+      "perda": 0.313,
       "cede": 37
     },
     "genesis_digsite_lab": {
       "nominal": 38,
       "spacing": 29,
       "separation": 12,
-      "perda": 0.565,
+      "perda": 0.567,
       "cede": 32
     },
     "genesis_island_complex": {
@@ -1414,7 +1414,7 @@
       "nominal": 74,
       "spacing": 62,
       "separation": 27,
-      "perda": 0.411,
+      "perda": 0.409,
       "cede": 60
     },
     "genesis_predator_isles": {
@@ -1428,14 +1428,14 @@
       "nominal": 46,
       "spacing": 40,
       "separation": 18,
-      "perda": 0.307,
+      "perda": 0.309,
       "cede": 26
     },
     "genesis_visitor_center": {
       "nominal": 72,
       "spacing": 61,
       "separation": 27,
-      "perda": 0.371,
+      "perda": 0.37,
       "cede": 61
     },
     "glacio_cryo_outpost": {
@@ -1456,35 +1456,35 @@
       "nominal": 42,
       "spacing": 31,
       "separation": 14,
-      "perda": 0.568,
+      "perda": 0.57,
       "cede": 45
     },
     "industrial_village": {
       "nominal": 68,
       "spacing": 58,
       "separation": 24,
-      "perda": 0.327,
+      "perda": 0.326,
       "cede": 73
     },
     "lunar_crashed_probe": {
-      "nominal": 26,
-      "spacing": 26,
-      "separation": 10,
+      "nominal": 96,
+      "spacing": 96,
+      "separation": 46,
       "perda": 0.0,
       "cede": 0
     },
     "lunar_emergency_bunker": {
-      "nominal": 26,
-      "spacing": 24,
-      "separation": 10,
-      "perda": 0.165,
+      "nominal": 100,
+      "spacing": 80,
+      "separation": 38,
+      "perda": 0.457,
       "cede": 4
     },
     "lunar_mining_colony": {
-      "nominal": 38,
-      "spacing": 35,
-      "separation": 15,
-      "perda": 0.188,
+      "nominal": 104,
+      "spacing": 89,
+      "separation": 43,
+      "perda": 0.321,
       "cede": 3
     },
     "mars_biosphere": {
@@ -1505,7 +1505,7 @@
       "nominal": 62,
       "spacing": 52,
       "separation": 22,
-      "perda": 0.341,
+      "perda": 0.34,
       "cede": 75
     },
     "mercury_solar_observatory": {
@@ -1519,7 +1519,7 @@
       "nominal": 70,
       "spacing": 52,
       "separation": 22,
-      "perda": 0.309,
+      "perda": 0.314,
       "cede": 20
     },
     "ocean_platform": {
@@ -1533,36 +1533,36 @@
       "nominal": 74,
       "spacing": 66,
       "separation": 29,
-      "perda": 0.221,
+      "perda": 0.222,
       "cede": 21
     },
     "orbital_derelict": {
-      "nominal": 72,
-      "spacing": 72,
-      "separation": 36,
+      "nominal": 140,
+      "spacing": 140,
+      "separation": 68,
       "perda": 0.0,
       "cede": 0
     },
     "orbital_fuel_refinery": {
-      "nominal": 30,
-      "spacing": 29,
-      "separation": 12,
-      "perda": 0.049,
-      "cede": 5
+      "nominal": 136,
+      "spacing": 123,
+      "separation": 60,
+      "perda": 0.207,
+      "cede": 4
     },
     "orbital_relay_satellite": {
-      "nominal": 24,
-      "spacing": 22,
-      "separation": 9,
-      "perda": 0.136,
-      "cede": 8
+      "nominal": 132,
+      "spacing": 107,
+      "separation": 52,
+      "perda": 0.424,
+      "cede": 7
     },
     "orbital_shipyard_berth": {
-      "nominal": 32,
-      "spacing": 32,
-      "separation": 14,
-      "perda": 0.024,
-      "cede": 4
+      "nominal": 140,
+      "spacing": 122,
+      "separation": 59,
+      "perda": 0.278,
+      "cede": 5
     },
     "outer_planets_sanctuary": {
       "nominal": 36,
@@ -1624,7 +1624,7 @@
       "nominal": 56,
       "spacing": 46,
       "separation": 23,
-      "perda": 0.432,
+      "perda": 0.431,
       "cede": 62
     },
     "p19_directorate_site_zero": {
@@ -1659,7 +1659,7 @@
       "nominal": 56,
       "spacing": 44,
       "separation": 22,
-      "perda": 0.475,
+      "perda": 0.472,
       "cede": 54
     },
     "p19_genesis_secret_bunker": {
@@ -1694,14 +1694,14 @@
       "nominal": 60,
       "spacing": 57,
       "separation": 28,
-      "perda": 0.136,
+      "perda": 0.137,
       "cede": 63
     },
     "p19_industry_oil_rail_terminal": {
       "nominal": 60,
       "spacing": 47,
       "separation": 24,
-      "perda": 0.489,
+      "perda": 0.486,
       "cede": 55
     },
     "p19_industry_quarry": {
@@ -1734,23 +1734,23 @@
     },
     "p19_link_industrial": {
       "nominal": 78,
-      "spacing": 56,
+      "spacing": 55,
       "separation": 28,
-      "perda": 0.688,
+      "perda": 0.69,
       "cede": 34
     },
     "p19_link_rural": {
       "nominal": 60,
       "spacing": 41,
       "separation": 21,
-      "perda": 0.731,
+      "perda": 0.734,
       "cede": 35
     },
     "p19_link_science": {
       "nominal": 86,
-      "spacing": 71,
-      "separation": 35,
-      "perda": 0.391,
+      "spacing": 72,
+      "separation": 36,
+      "perda": 0.371,
       "cede": 36
     },
     "p19_nether_basalt_relay": {
@@ -1939,7 +1939,7 @@
       "nominal": 40,
       "spacing": 36,
       "separation": 18,
-      "perda": 0.236,
+      "perda": 0.235,
       "cede": 88
     },
     "p19_space_europa_drill": {
@@ -1964,17 +1964,17 @@
       "cede": 1
     },
     "p19_space_lunar_farside": {
-      "nominal": 96,
-      "spacing": 88,
-      "separation": 44,
-      "perda": 0.179,
+      "nominal": 116,
+      "spacing": 109,
+      "separation": 55,
+      "perda": 0.117,
       "cede": 1
     },
     "p19_space_lunar_heritage": {
-      "nominal": 80,
-      "spacing": 73,
-      "separation": 36,
-      "perda": 0.189,
+      "nominal": 108,
+      "spacing": 97,
+      "separation": 49,
+      "perda": 0.207,
       "cede": 2
     },
     "p19_space_mars_ice_mine": {
@@ -1999,24 +1999,24 @@
       "cede": 0
     },
     "p19_space_orbit_debris": {
-      "nominal": 84,
-      "spacing": 83,
-      "separation": 42,
-      "perda": 0.023,
+      "nominal": 148,
+      "spacing": 144,
+      "separation": 72,
+      "perda": 0.055,
       "cede": 1
     },
     "p19_space_orbit_ring": {
       "nominal": 160,
-      "spacing": 158,
-      "separation": 79,
-      "perda": 0.027,
+      "spacing": 152,
+      "separation": 76,
+      "perda": 0.107,
       "cede": 2
     },
     "p19_space_orbit_solar_array": {
-      "nominal": 92,
-      "spacing": 91,
-      "separation": 45,
-      "perda": 0.031,
+      "nominal": 152,
+      "spacing": 141,
+      "separation": 70,
+      "perda": 0.153,
       "cede": 3
     },
     "p19_space_phobos_outpost": {
@@ -2065,14 +2065,14 @@
       "nominal": 40,
       "spacing": 29,
       "separation": 15,
-      "perda": 0.642,
+      "perda": 0.639,
       "cede": 68
     },
     "p19_terra_rural_airfield": {
       "nominal": 64,
       "spacing": 44,
       "separation": 22,
-      "perda": 0.744,
+      "perda": 0.747,
       "cede": 44
     },
     "p19_terra_university": {
@@ -2091,9 +2091,9 @@
     },
     "rail_depot": {
       "nominal": 44,
-      "spacing": 29,
-      "separation": 12,
-      "perda": 0.792,
+      "spacing": 30,
+      "separation": 13,
+      "perda": 0.79,
       "cede": 47
     },
     "research_vessel_wreck": {
@@ -2105,16 +2105,16 @@
     },
     "residential_suburb": {
       "nominal": 62,
-      "spacing": 48,
+      "spacing": 47,
       "separation": 20,
-      "perda": 0.13,
+      "perda": 0.14,
       "cede": 15
     },
     "shopping_arcade": {
       "nominal": 72,
       "spacing": 52,
       "separation": 23,
-      "perda": 0.238,
+      "perda": 0.243,
       "cede": 17
     },
     "submerged_atlantis_district": {
@@ -2128,7 +2128,7 @@
       "nominal": 78,
       "spacing": 54,
       "separation": 24,
-      "perda": 0.729,
+      "perda": 0.726,
       "cede": 59
     },
     "venus_atmospheric_lab": {

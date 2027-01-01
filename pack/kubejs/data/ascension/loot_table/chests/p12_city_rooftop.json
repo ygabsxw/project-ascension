@@ -23,7 +23,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:electron_tube",
+          "name": "immersiveengineering:wire_copper",
           "weight": 14,
           "functions": [
             {
@@ -43,8 +43,8 @@
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 5
+                "min": 1,
+                "max": 2
               }
             }
           ]
@@ -79,7 +79,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "immersiveengineering:component_electronic",
+          "name": "minecraft:copper_ingot",
           "weight": 10,
           "functions": [
             {
@@ -140,12 +140,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ascension:ancient_telemetry_chip",
+          "name": "minecraft:compass",
           "weight": 45
         },
         {
           "type": "minecraft:item",
-          "name": "create:precision_mechanism",
+          "name": "create:cogwheel",
           "weight": 15
         },
         {

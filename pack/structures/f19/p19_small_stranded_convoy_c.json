@@ -11,9 +11,7 @@
   "equipment": [
     "create:fluid_tank",
     "create:mechanical_pump",
-    "simulated:steering_wheel",
-    "simulated:throttle_lever",
-    "simulated:yellow_portable_engine"
+    "simulated:steering_wheel"
   ],
   "decoration": [
     "regions_unexplored:white_painted_planks",
@@ -34,9 +32,7 @@
   "recoverable": [
     "create:fluid_tank",
     "create:mechanical_pump",
-    "simulated:steering_wheel",
-    "simulated:throttle_lever",
-    "simulated:yellow_portable_engine"
+    "simulated:steering_wheel"
   ],
   "recovery": "Motor, volante e peças de oficina saem com picareta ou Wrench, vazios. Carroceria é de tábua pintada.",
   "manual": [

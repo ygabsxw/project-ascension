@@ -25,7 +25,7 @@ ITEM_CACHE = ROOT / "dist/p16/item_registry.json"
 VANILLA_CANDIDATES = (ROOT / "dist/vanilla/1.21.1.jar",
                       Path.home() / "Documents/curseforge/minecraft/Install/versions/1.21.1/1.21.1.jar")
 VANILLA = next((p for p in VANILLA_CANDIDATES if p.is_file()), VANILLA_CANDIDATES[0])
-MOD_DIR_CANDIDATES = (ROOT / "dist/p17/final/client/mods", ROOT / "dist/0.9.0-core/client/mods", ROOT / "dist/p15/client/mods")
+MOD_DIR_CANDIDATES = (ROOT / "dist/p17/final/client/mods", ROOT / "dist/0.9.1-core/client/mods", ROOT / "dist/p15/client/mods")
 EXTRA_MOD_DIRS = (ROOT / "dist/p17/space-test/mods-cache",)
 NAME = re.compile(r"^assets/([a-z0-9_.-]+)/blockstates/([a-z0-9_./-]+)\.json$")
 ITEM_NAME = re.compile(r"^assets/([a-z0-9_.-]+)/models/item/([a-z0-9_./-]+)\.json$")
@@ -66,6 +66,8 @@ SERVER_PROPS = {
     "jurassicreborn:fossil_cleaner": {"facing": H4, "half": ["upper", "lower"], "active": ["true", "false"]},
     "jurassicreborn:dna_processor": {"facing": H4, "half": ["upper", "lower"]},
     **{f"hybrid_aquatic:{name}": {"facing": H4} for name in ("bell_buoy", "buoy")},
+    # Força do redstone, exportada pelo servidor (dist/p19/states.json); o blockstate só lista facing.
+    "ad_astranautics:steel_engine": {"power": [str(i) for i in range(16)]},
 }
 _CHAPA = " ".join(f"dndecor:{c}_sheet_metal" for c in ("blue", "cyan", "gray", "green", "orange", "red", "yellow"))
 for _prop, _values, _blocks in (

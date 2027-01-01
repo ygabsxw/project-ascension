@@ -15,14 +15,12 @@
     "minecraft:wooded_badlands"
   ],
   "equipment": [
-    "advancedperipherals:geo_scanner",
     "create:depot",
     "create:hand_crank",
     "create:mechanical_drill"
   ],
   "decoration": [],
   "recoverable": [
-    "advancedperipherals:geo_scanner",
     "create:depot",
     "create:hand_crank",
     "create:mechanical_drill"

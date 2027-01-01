@@ -17,15 +17,7 @@
   ],
   "equipment": [
     "create:fluid_tank",
-    "create:mechanical_pump",
-    "create_submarine:electrolyzer",
-    "create_submarine:oxygene_diffuser",
-    "create_submarine:pump_controller",
-    "immersiveengineering:capacitor_lv",
-    "mekanism:basic_chemical_tank",
-    "mekanism:basic_energy_cube",
-    "mekanism:electrolytic_separator",
-    "mekanismgenerators:heat_generator"
+    "create:mechanical_pump"
   ],
   "decoration": [
     "immersiveengineering:concrete_tile",
@@ -34,26 +26,21 @@
     "immersiveengineering:sheetmetal_colored_yellow",
     "factory_blocks:large_pipes",
     "immersiveengineering:steel_scaffolding_standard",
-    "immersiveengineering:radiator",
     "factory_blocks:rust_plates",
     "create:industrial_iron_block",
     "immersiveengineering:sheetmetal_iron",
     "factory_blocks:exhaust",
     "factory_blocks:large_plating",
     "factory_blocks:metalbox",
-    "factory_blocks:circuit"
+    "factory_blocks:circuit",
+    "factory_blocks:bcircuit",
+    "factory_blocks:old_vents",
+    "factory_blocks:piping",
+    "factory_blocks:vent"
   ],
   "recoverable": [
     "create:fluid_tank",
-    "create:mechanical_pump",
-    "create_submarine:electrolyzer",
-    "create_submarine:oxygene_diffuser",
-    "create_submarine:pump_controller",
-    "immersiveengineering:capacitor_lv",
-    "mekanism:basic_chemical_tank",
-    "mekanism:basic_energy_cube",
-    "mekanism:electrolytic_separator",
-    "mekanismgenerators:heat_generator"
+    "create:mechanical_pump"
   ],
   "recovery": "Trabalhar com respiração garantida. Chave do Create em bombas e tanques; picareta de ferro no restante. Não quebrar a casca antes de esvaziar a ala.",
   "manual": [

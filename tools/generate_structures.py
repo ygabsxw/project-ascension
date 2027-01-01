@@ -447,6 +447,14 @@ def bunker_gallery(c, floor, color):
     c.fill(54, floor + 3, 27, 54, floor + 5, 27, "minecraft:chain")
 
 
+# No alto de cada pilha de estoque vai um objeto do lugar, não um cubo de cor solto.
+BUNKER_TOPOS = {
+    "archive": ("supplementaries:book_pile", {"books": "3", "waterlogged": "false"}),
+    "supplies": ("refurbished_furniture:spruce_crate", {"open": "false"}),
+    "freight": ("refurbished_furniture:spruce_crate", {"open": "false"}),
+}
+
+
 def bunker_room(c, x, floor, z, color, role):
     """Two entrances per room keep both sides of the gallery traversable."""
     y = floor + 1
@@ -491,7 +499,7 @@ def bunker_room(c, x, floor, z, color, role):
                 c.fill(a, y, b, a, y + 3, b + 3, material)
                 c.fill(a, y + 2, b, a, y + 2, b + 3, "minecraft:polished_deepslate")
                 c.set(a, y, b + 1, "minecraft:barrel")
-                c.set(a, y + 4, b + 3, color)
+                c.set(a, y + 4, b + 3, *BUNKER_TOPOS[role])
         c.fill(x - 7, y, z + 3, x - 7, y + 4, z + 5, "minecraft:air")
         c.fill(x - 7, y, z + 4, x - 4, y, z + 4, "minecraft:cracked_stone_bricks")
         if role == "freight":
@@ -3299,7 +3307,7 @@ def generate_phase12(manifest):
     import block_states
 
     states = block_states.load()
-    manifest["version"] = "0.9.0"
+    manifest["version"] = "0.9.1"
     p12_loot_copy = {k: v for k, v in P12_LOOT_TABLES.items()}
     p12_loot_stats = enhance_loot_tables(p12_loot_copy)
     print(f"Phase 16 loot enriched (p12): {p12_loot_stats}")
@@ -3518,7 +3526,7 @@ def main():
         ("ocean_platform", "mar", "Plataforma de Petróleo Abandonada", build_oil_rig, OCEAN_DEEP_BIOMES, "WORLD_SURFACE_WG", -5, "none", 44, 18, 160202, "structure_ocean_platform"),
         ("genesis_digsite_lab", "genesis", "Complexo Paleontológico Abandonado", build_paleo_complex, ["minecraft:desert", "minecraft:savanna", "minecraft:plains", "regions_unexplored:prairie"], "WORLD_SURFACE_WG", -7, "beard_thin", 38, 16, 160301, "structure_genesis_lab"),
         ("genesis_research_paddock", "genesis", "Parque de Dinossauros Abandonado", build_genesis_park, OPEN_LAND_BIOMES, "WORLD_SURFACE_WG", -4, "beard_thin", 46, 20, 160302, "structure_genesis_paddock"),
-        ("lunar_crashed_probe", "espaco", "Nave Lunar Acidentada", build_lunar_wreck, ["ad_astra:lunar_wastelands"], "WORLD_SURFACE_WG", -8, "beard_thin", 26, 10, 160401, "structure_lunar_probe"),
+        ("lunar_crashed_probe", "espaco", "Nave Lunar Acidentada", build_lunar_wreck, ["ad_astra:lunar_wastelands"], "WORLD_SURFACE_WG", -8, "beard_thin", 96, 46, 160401, "structure_lunar_probe"),
         ("mars_colony_outpost", "espaco", "Base Marciana Abandonada", build_mars_base, ["ad_astra:martian_wastelands", "ad_astra:martian_canyon_creek", "ad_astra:martian_polar_caps"], "WORLD_SURFACE_WG", -4, "beard_thin", 30, 12, 160402, "structure_mars_outpost"),
     ]
 
@@ -3556,8 +3564,9 @@ def main():
         eq = integrate_structure(sid, sid, canvas, p16_states)
         apply_identity(sid, sid, canvas)
         if sid == "industrial_bunker":
-            from structures_p12.mobilia import bunker
+            from structures_p12.mobilia import bunker, sem_vegetacao
             bunker(canvas)
+            sem_vegetacao(canvas)
         elif sid == "field_lab":
             from structures_p12.mobilia import laboratorio
             laboratorio(canvas)
@@ -3711,6 +3720,8 @@ def generate_phase17_space(manifest):
             acertar(loc, canvas)
             path = DATA / "structure" / f"{loc}.nbt"
             write_gzip_nbt(path, canvas.to_nbt())
+            from f19 import spacing as _spacing
+            _spacing.centralizar(path)
             templates.append({
                 "location": f"ascension:{loc}",
                 "pool": f"ascension:{sid}",

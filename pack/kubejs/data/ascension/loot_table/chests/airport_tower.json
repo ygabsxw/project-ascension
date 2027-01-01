@@ -30,7 +30,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ad_astra:steel_ingot",
+          "name": "minecraft:iron_ingot",
           "weight": 18,
           "functions": [
             {
@@ -44,7 +44,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "ad_astra:steel_plate",
+          "name": "create:iron_sheet",
           "weight": 16,
           "functions": [
             {
@@ -72,7 +72,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:basic_universal_cable",
+          "name": "immersiveengineering:wire_copper",
           "weight": 12,
           "functions": [
             {
@@ -94,7 +94,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ad_astra:oxygen_gear",
+          "name": "minecraft:compass",
           "weight": 10,
           "functions": [
             {
@@ -108,7 +108,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "ad_astra:gas_tank",
+          "name": "minecraft:bucket",
           "weight": 12,
           "functions": [
             {
@@ -122,7 +122,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "pneumaticcraft:pressure_tube",
+          "name": "create:fluid_pipe",
           "weight": 14,
           "functions": [
             {
@@ -136,7 +136,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:precision_mechanism",
+          "name": "create:cogwheel",
           "weight": 10,
           "functions": [
             {
@@ -155,22 +155,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ad_astra:wrench",
+          "name": "create:wrench",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "ad_astra_giselle_addon:oxygen_can",
+          "name": "minecraft:glass_bottle",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "ad_astra_giselle_addon:rocket_sensor",
+          "name": "minecraft:compass",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "mekanism:advanced_control_circuit",
+          "name": "minecraft:redstone",
           "weight": 10
         },
         {
