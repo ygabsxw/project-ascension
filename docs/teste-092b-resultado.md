@@ -24,6 +24,19 @@ Servidor descartável em instalação limpa (`pack.py build`, NeoForge 21.1.269,
 
 O `locate` também indicou (-5024,-2128) e (3520,11984, campo esportivo), mas não nasceu cidade ali; troquei os dois.
 
+## 2. Tempo por chamada — aprovado
+
+Cópias instrumentadas do `perfil_bairros.py` (sem `--corrigir`), os 10 pontos chunk a chunk por `forceload`, em ms:
+
+| Chamada | n | mediana | p95 | máximo | >50 ms |
+|---|---:|---:|---:|---:|---:|
+| 08 carga | 240 | 0,19 | 0,46 | 2,6 | 0 |
+| 08 tick | 680 | 0,69 | 1,74 | 31,2 | 0 |
+| 09 carga | 708 | 0,08 | 0,23 | 6,3 | 0 |
+| 09 tick | 584 | 1,24 | 2,26 | 22,1 | 0 |
+
+Reentrada: 0. Chunk carregado de dentro das chamadas: 0. Fila expirada sem trabalhar: 0 nos dois. Fila cheia: 0. Pela metade: 87 no `08` (esperando vizinho; inclui bordas da área carregada), 0 no `09`. O `08` viu vizinho indisponível 14 004 vezes (conta cada nova tentativa; não carrega).
+
 ## 3. Árvores e ruas, com e sem 08/09 — reprovado (3 desníveis seguem sem ligação)
 
 - Tronco/folha em cômodo coberto (53 372 posições da máscara): **26 sem os scripts, 0 com eles**.
@@ -40,5 +53,5 @@ Nenhum id das linhas 9 a 30 de `04_ascension_phase17_space.js` ficou de fora (8/
 - `rocketnautics:rocket_fuel` (37): ad_astra:{cryo_fuel,fuel,hydrogen}; createdieselgenerators:{diesel,flowing_diesel,flowing_gasoline,gasoline}; mekanism:{flowing_hydrogen,hydrogen}; minecraft:lava; modern_industrialization:{boosted_diesel,diesel,hydrogen,naphtha}; oritech:{still_diesel,still_fuel,still_naphtha}; pneumaticcraft:{diesel,gasoline,kerosene,lpg}; tfmg:{diesel,flowing_diesel,flowing_gasoline,flowing_hydrogen,flowing_kerosene,flowing_lpg,flowing_napalm,flowing_naphtha,gasoline,hydrogen,kerosene,lpg,napalm,naphtha}
 - `rocketnautics:oxidizer` (6): ad_astra:oxygen, mekanism:oxygen, minecraft:water, modern_industrialization:oxygen, tfmg:{air,flowing_air}
 
-## Itens 2 e 4
+## Item 4
 Em medição.
