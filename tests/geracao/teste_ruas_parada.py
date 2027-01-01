@@ -47,7 +47,9 @@ def instrumentar(texto):
         assert texto.count(a) == 1, a
         texto = texto.replace(a, b)
 
-    troca("let ruaFalhou = false", "let ruaFalhou = false\nconst ruaSistema = Java.loadClass('java.lang.System')\n"
+    # O filtro de classes do KubeJS barra java.lang.System; Instant dá microssegundos.
+    troca("let ruaFalhou = false", "let ruaFalhou = false\nconst ruaInstante = Java.loadClass('java.time.Instant')\n"
+          "const ruaMicros = () => { const t = ruaInstante.now(); return t.getEpochSecond() * 1000000 + t.getNano() / 1000 }\n"
           "let ruaNulos = 0, ruaVizinhos = 0, ruaPosta = 0, ruaLances = 0, ruaTrechos = []")
     for sinal in ("-", "+"):
         troca(f"ruaDeMao(chunk, pontos[meio{sinal}d])) break",
@@ -58,21 +60,22 @@ def instrumentar(texto):
           "&& ruaLance(chunk, colunas, Number(chave), passo, b.y-a.y, lado)) { ruaLances++; continue }")
     troca("if (!origem) continue", "if (!origem) { ruaNulos++; continue }")
     troca("if (!parte) continue", "if (!parte) { ruaVizinhos++; continue }")
+    # Nomes próprios: o Rhino recusa repetir "const refs" que o script já usa.
     troca("    ruaCarregar(event)\n", """    if (!event.isNewChunk() || event.getLevel().isClientSide()) return
-    const refs = event.getChunk().getAllReferences()
-    let tipo = refs.isEmpty() ? 'vazio' : 'outra'
-    const reg = event.getLevel().registryAccess().registryOrThrow(ruaRegistro), it = refs.keySet().iterator()
-    while (it.hasNext()) if (String(reg.getKey(it.next())) === 'ascension:residential_suburb') tipo = 'bairro'
+    let medRefs = event.getChunk().getAllReferences()
+    let medTipo = medRefs.isEmpty() ? 'vazio' : 'outra'
+    let medReg = event.getLevel().registryAccess().registryOrThrow(ruaRegistro), medIt = medRefs.keySet().iterator()
+    while (medIt.hasNext()) if (String(medReg.getKey(medIt.next())) === 'ascension:residential_suburb') medTipo = 'bairro'
     ruaNulos = 0
     ruaVizinhos = 0
     ruaLances = 0
     ruaTrechos = []
-    const t0 = ruaSistema.nanoTime()
+    let medT0 = ruaMicros()
     ruaCarregar(event)
-    const us = Math.round((ruaSistema.nanoTime() - t0) / 1000)
-    const p = event.getChunk().getPos()
-    console.info('RUAS_T ' + tipo + ' ' + us + ' ' + ruaNulos + ' ' + ruaVizinhos + ' ' + p.x + ' ' + p.z + ' ' + ruaLances)
-    for (let i = 0; i < ruaTrechos.length; i++) console.info('RUAS_S ' + ruaTrechos[i])
+    let medUs = Math.round(ruaMicros() - medT0)
+    let medPos = event.getChunk().getPos()
+    console.info('RUAS_T ' + medTipo + ' ' + medUs + ' ' + ruaNulos + ' ' + ruaVizinhos + ' ' + medPos.x + ' ' + medPos.z + ' ' + ruaLances)
+    for (let medI = 0; medI < ruaTrechos.length; medI++) console.info('RUAS_S ' + ruaTrechos[medI])
 """)
     return texto
 
@@ -160,16 +163,16 @@ def main():
             centro = i % 2 == 1
             if centro:
                 s.comando(f"forceload add {x} {z}")
-                s.esperar("force loaded", 900)
+                s.esperar("Marked ", 900)
             inicio = time.time()
             s.comando(area(x, z))
-            s.esperar("force loaded", 900)
+            s.esperar("Marked ", 900)
             cargas.append({"pivo": [x, z], "ordem": "centro primeiro" if centro else "de um canto",
                            "segundos": round(time.time() - inicio, 1)})
             s.comando("forceload remove all")
         for x, z in ((12000, 12000), (-12000, 12000)):
             s.comando(area(x, z))
-            s.esperar("force loaded", 900)
+            s.esperar("Marked ", 900)
             s.comando("forceload remove all")
         resultado["cargas"] = cargas
         resultado["stop_sessao_tempo"] = s.parar()
@@ -184,9 +187,10 @@ def main():
         item = {"pivo": pivo}
         if pivo:
             s.comando("forceload remove all")
+            time.sleep(5)
             inicio = time.time()
             s.comando(area(*pivo))
-            s.esperar("force loaded", 900)
+            s.esperar("Marked ", 900)
             item["geracao_s"] = round(time.time() - inicio, 1)
         item["stop_s"] = s.parar()
         resultado["parada"].append(item)
@@ -209,7 +213,9 @@ def main():
         px, pz = carga["pivo"]
         perto = [x for x in amostras.get("bairro", []) if abs(x[3] * 16 - px) <= 96 and abs(x[4] * 16 - pz) <= 96]
         carga["chunks_bairro"], carga["inicio_nulo"] = len(perto), sum(x[1] > 0 for x in perto)
-    resultado["linhas_ascension_ruas"] = [l for l in textos.splitlines() if "ascension_ruas" in l][:10]
+    resultado["linhas_ascension_ruas"] = [l for l in textos.splitlines() if "ascension_ruas" in l
+                                          and "Loaded " not in l][:10]
+    resultado["erros_do_script"] = [l for l in textos.splitlines() if "08_ascension_ruas" in l and "/ERROR]" in l][:5]
     (a.saida / "ruas_parada.json").write_text(json.dumps(resultado, indent=1), encoding="utf-8")
     print(json.dumps(resultado, indent=1))
 
