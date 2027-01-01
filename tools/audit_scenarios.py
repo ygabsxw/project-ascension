@@ -13,6 +13,7 @@ from audit_structure_progression import (
     structure_cap_for,
 )
 from structures_p12.tech_integration import KITS, RECOVERABLE_NS, check_site, columns
+from structures_p12.lab_terreno import na_peca_inicial
 from structures_p12.scenarios import SCENES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,6 +131,8 @@ def inspect(sid, path, authored, cortadas=0):
               if b.get("nbt", {}).get("name") == "ascension:centro"}
 
     def site_get(*p):
+        if sid == "field_lab":          # as cenas usam o desenho do campus; a peça inicial é um recorte dele
+            p = na_peca_inicial(p)
         b = centro.get(p) or (names[grid[p]] if p in grid else "")
         return "create:industrial_iron_block" if b in solid_subs else b
 
@@ -145,6 +148,8 @@ def inspect(sid, path, authored, cortadas=0):
                 if sid == "field_lab" and 4 <= x <= 24 and (4 <= z <= 28 or 40 <= z <= 64):
                     raise ValueError(f"{loc} {pos}: máquina na estufa")
                 exp_bid = expected_block_for(sid, bid)
+                if sid == "field_lab":
+                    pos = na_peca_inicial(pos)
                 expected[pos] = exp_bid
                 state = palette[grid[pos]]
                 props = state.get("Properties", {})

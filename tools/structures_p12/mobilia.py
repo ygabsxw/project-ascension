@@ -214,6 +214,31 @@ def sem_vegetacao(c):
             c.blocks[pos] = "minecraft:cave_air", props, dados
 
 
+def dormitorio(c):
+    """Andar de cima da ala leste (8 camas). Livres: o eixo x=74..78 entre a escada e a sala, e a chegada da passarela."""
+    s = Sala(c, 11)
+    l = s.linha
+    for x, z in ((71, 8), (82, 8), (71, 16), (82, 16)):          # divisória baixa entre as camas de cada par
+        l(x, z, "east", "bookshelf bookshelf bookshelf")
+    for x, z in ((70, 9), (81, 9), (70, 17), (81, 17)):          # mesa de apoio de cada cama
+        s.por(x, z, "refurbished_furniture:spruce_kitchen_cabinetry", facing="south", shape="default")
+        s.por(x, z, "lantern", 1, hanging="false", waterlogged="false")
+    for x, z in ((73, 9), (84, 9), (73, 17), (84, 17)):
+        l(x, z, "south", "mesa+flower_pot")
+    for x1, z1 in ((69, 13), (80, 13)):                          # tapete entre as fileiras
+        for x in range(x1, x1 + 4):
+            for z in (z1, z1 + 1):
+                s.por(x, z, "gray_carpet")
+    l(68, 6, "south", "armario armario armario - armario armario")
+    l(79, 6, "south", "armario armario armario - armario armario")
+    l(68, 29, "north", "armario armario - arquivo arquivo")
+    l(80, 29, "north", "arquivo arquivo - armario armario")
+    # Mesa de convivência, com cadeiras dos dois lados.
+    l(69, 22, "south", "cadeira - cadeira")
+    l(69, 23, "south", "mesa mesa+potted_fern mesa")
+    l(69, 24, "north", "cadeira - cadeira")
+
+
 def laboratorio(c):
     # Térreo do pavilhão central. Bancadas encostadas nos vidros, fora dos
     # eixos de entrada x=44..46 e de travessia z=26..28. Estufas intactas.

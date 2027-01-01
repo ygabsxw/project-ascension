@@ -39,7 +39,7 @@ FOLGA = 8  # blocos livres entre duas construções, além das caixas
 AF_ESPACO = {'orbita': 18.5, 'lua': 18.5}
 CHAO = 'lithostitched:'
 USINA = 'abandoned_nuclear_plant'
-MONTAGEM_FIXA = {USINA}  # um elemento por pool de ligação: o alcance medido é o real
+MONTAGEM_FIXA = {USINA, 'field_lab'}  # um elemento por pool de ligação: o alcance medido é o real
 NETHER = {'nether_wastes', 'soul_sand_valley', 'crimson_forest', 'warped_forest', 'basalt_deltas'}
 END = {'the_end', 'end_highlands', 'end_midlands', 'end_barrens', 'small_end_islands'}
 
@@ -521,6 +521,9 @@ GRANDE = 64
 CEDEM_AS_GRANDES = {'ars_additions:nexus_tower': 32,
             'unusual_prehistory:plains_fossil': 24, 'unusual_prehistory:cliff_fossil': 24}
 
+# A torre de piromante caía sobre o bunker e cede só a ele: raio de 5 chunks, até uns 10% menos torres. Achar a torre é missão.
+TORRE = 'irons_spellbooks:pyromancer_tower'
+
 # (altura máxima da peça, alcance horizontal máximo) não dominados dos
 # 35 inícios arquivados em espaco-depois, lista do Overworld. O ponto mais
 # alto de uma mina raramente está na sua extremidade. Savana sem amostra.
@@ -557,11 +560,14 @@ def terceiros(tabela, nominal):
         if v['slug'] in CAVERNAS:
             files[DATA / f"tags/worldgen/biome/cavernas/{v['slug']}.json"] = dict(
                 replace=False, values=[dict(id='alexscaves:' + CAVERNAS[v['slug']], required=False)])
-    as_grandes = {t: dict(alcance=[raio] * len(NIVEIS), dims=['minecraft:overworld']) for t, raio in CEDEM_AS_GRANDES.items()}
     grandes = [k for k in sorted(nominal) if tabela['alcance'][k][0] >= GRANDE]
-    for t, v in (protegidos(tabela) | as_grandes).items():
+    # Cedem só a parte das nossas: tipo: (alcance, a quais).
+    so_a = {t: (raio, grandes) for t, raio in CEDEM_AS_GRANDES.items()} \
+        | {TORRE: (48, ['industrial_bunker'])}
+    pontuais = {t: dict(alcance=[raio] * len(NIVEIS), dims=['minecraft:overworld']) for t, (raio, _) in so_a.items()}
+    for t, v in (protegidos(tabela) | pontuais).items():
         perto = []
-        for j in grandes if t in CEDEM_AS_GRANDES else sorted(nominal):
+        for j in so_a[t][1] if t in so_a else sorted(nominal):
             alc = v['alcance'][nivel(tabela, j)]
             if t.startswith(MINA) and (pontos := GALERIAS.get(t.removeprefix(MINA))):
                 base = tabela['altura'].get(j, [40])[0]

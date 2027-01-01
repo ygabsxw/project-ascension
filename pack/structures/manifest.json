@@ -10,11 +10,11 @@
       "category": "terra",
       "title": "Complexo de Pesquisa Abandonado",
       "size": [
-        91,
-        24,
-        73
+        36,
+        44,
+        53
       ],
-      "blocks_non_air": 38405,
+      "blocks_non_air": 108295,
       "biomes": [
         "minecraft:plains",
         "minecraft:sunflower_plains",
@@ -27,6 +27,116 @@
         "regions_unexplored:frozen_tundra"
       ],
       "heightmap": "WORLD_SURFACE_WG",
+      "templates": [
+        {
+          "location": "ascension:field_lab",
+          "pool": "ascension:field_lab",
+          "weight": 1,
+          "size": [
+            36,
+            44,
+            53
+          ],
+          "blocks_non_air": 29665,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab.nbt"
+        },
+        {
+          "location": "ascension:field_lab_ala_leste",
+          "pool": "ascension:field_lab/ala_leste",
+          "weight": 1,
+          "size": [
+            27,
+            44,
+            41
+          ],
+          "blocks_non_air": 14875,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_ala_leste.nbt"
+        },
+        {
+          "location": "ascension:field_lab_estufa_norte",
+          "pool": "ascension:field_lab/estufa_norte",
+          "weight": 1,
+          "size": [
+            26,
+            44,
+            38
+          ],
+          "blocks_non_air": 12948,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_estufa_norte.nbt"
+        },
+        {
+          "location": "ascension:field_lab_estufa_sul",
+          "pool": "ascension:field_lab/estufa_sul",
+          "weight": 1,
+          "size": [
+            26,
+            44,
+            51
+          ],
+          "blocks_non_air": 17229,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_estufa_sul.nbt"
+        },
+        {
+          "location": "ascension:field_lab_rua_oeste",
+          "pool": "ascension:field_lab/rua_oeste",
+          "weight": 1,
+          "size": [
+            2,
+            2,
+            89
+          ],
+          "blocks_non_air": 143,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_rua_oeste.nbt"
+        },
+        {
+          "location": "ascension:field_lab_rua_sul",
+          "pool": "ascension:field_lab/rua_sul",
+          "weight": 1,
+          "size": [
+            36,
+            2,
+            2
+          ],
+          "blocks_non_air": 29,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_rua_sul.nbt"
+        },
+        {
+          "location": "ascension:field_lab_entrada",
+          "pool": "ascension:field_lab/entrada",
+          "weight": 1,
+          "size": [
+            36,
+            44,
+            34
+          ],
+          "blocks_non_air": 17386,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_entrada.nbt"
+        },
+        {
+          "location": "ascension:field_lab_rua_leste",
+          "pool": "ascension:field_lab/rua_leste",
+          "weight": 1,
+          "size": [
+            2,
+            2,
+            48
+          ],
+          "blocks_non_air": 52,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_rua_leste.nbt"
+        },
+        {
+          "location": "ascension:field_lab_camaras",
+          "pool": "ascension:field_lab/camaras",
+          "weight": 1,
+          "size": [
+            25,
+            44,
+            48
+          ],
+          "blocks_non_air": 15968,
+          "nbt_file": "pack/kubejs/data/ascension/structure/field_lab_camaras.nbt"
+        }
+      ],
       "loot_table": "ascension:chests/structure_field_lab",
       "additional_loot_tables": [
         "ascension:chests/field_minerals",

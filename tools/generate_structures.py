@@ -3517,10 +3517,33 @@ def keep_entry(manifest, group, entry_id):
 ONLY, PREVIOUS = load_only()
 
 
+def write_lab_pieces(campus):
+    """Grava as peças do complexo de pesquisa e os pools de ligação. A primeira é a peça inicial."""
+    from structures_p12 import lab_terreno as lab
+
+    pieces = lab.recortar(campus)
+    templates, total = [], 0
+    for name in sorted(pieces, key=lambda n: n != lab.RAIZ):
+        canvas, loc = pieces[name], lab.arquivo(name)
+        path = DATA / "structure" / f"{loc}.nbt"
+        write_gzip_nbt(path, canvas.to_nbt())
+        pool = lab.POOL if name == lab.RAIZ else f"{lab.POOL}/{name}"
+        if name != lab.RAIZ:
+            write_json(DATA / "worldgen" / "template_pool" / f"{pool}.json",
+                       _pool_json(pool, "minecraft:empty", [(loc, 1)], lab.projecao(name)))
+        count = sum(canvas.material_counts().values())
+        total += count
+        templates.append({"location": f"ascension:{loc}", "pool": f"ascension:{pool}", "weight": 1,
+                          "size": [canvas.sx, canvas.sy, canvas.sz], "blocks_non_air": count,
+                          "nbt_file": path.relative_to(ROOT).as_posix()})
+    templates[0]["canvas"] = pieces[lab.RAIZ]
+    return templates, total
+
+
 def main():
     worldgen_specs = [
         # (id, category, title_pt, builder, biomes, heightmap, start_y, terrain_adaptation, spacing, separation, salt, loot_key)
-        ("field_lab", "terra", "Complexo de Pesquisa Abandonado", build_research_complex, OPEN_LAND_BIOMES, "WORLD_SURFACE_WG", -4, "beard_thin", 34, 14, 160101, "structure_field_lab"),
+        ("field_lab", "terra", "Complexo de Pesquisa Abandonado", build_research_complex, OPEN_LAND_BIOMES, "WORLD_SURFACE_WG", -23, "none", 34, 14, 160101, "structure_field_lab"),
         ("industrial_bunker", "terra", "Complexo Industrial Subterrâneo Abandonado", build_bunker_complex, OPEN_LAND_BIOMES, "WORLD_SURFACE_WG", -28, "none", 42, 18, 160102, "structure_industrial_bunker"),
         ("aeronautics_hangar", "terra", "Aeroporto Abandonado", build_airport, OPEN_LAND_BIOMES, "WORLD_SURFACE_WG", -3, "beard_thin", 46, 20, 160103, "structure_aeronautics_hangar"),
         ("rail_depot", "terra", "Estação Ferroviária Abandonada", build_station, OPEN_LAND_BIOMES, "WORLD_SURFACE_WG", -3, "beard_thin", 44, 18, 160104, "structure_rail_depot"),
@@ -3571,12 +3594,18 @@ def main():
             bunker(canvas)
             sem_vegetacao(canvas)
         elif sid == "field_lab":
-            from structures_p12.mobilia import laboratorio
+            from structures_p12.mobilia import dormitorio, laboratorio
             laboratorio(canvas)
+            dormitorio(canvas)
         if assentar(sid, canvas):
             start_y = 0
         nbt_path = DATA / "structure" / f"{sid}.nbt"
-        write_gzip_nbt(nbt_path, canvas.to_nbt())
+        templates = []
+        if sid == "field_lab":          # repartido em peças que seguem o relevo
+            templates, total = write_lab_pieces(canvas)
+            canvas = templates[0].pop("canvas")
+        else:
+            write_gzip_nbt(nbt_path, canvas.to_nbt())
 
         # Biome tag (all entries marked optional=false for verified real biomes)
         write_json(
@@ -3615,7 +3644,7 @@ def main():
                 "terrain_adaptation": adapt,
                 "start_pool": f"ascension:{sid}",
                 **({"liquid_settings": "ignore_waterlogging"} if builder in (build_abyssal_base, build_bunker_complex) else {}),
-                "size": 1,
+                "size": 8 if templates else 1,
                 "start_height": {"absolute": start_y},
                 "project_start_to_heightmap": heightmap,
                 "max_distance_from_center": 64,
@@ -3642,9 +3671,10 @@ def main():
             "category": cat,
             "title": title,
             "size": [canvas.sx, canvas.sy, canvas.sz],
-            "blocks_non_air": sum(canvas.material_counts().values()),
+            "blocks_non_air": total if templates else sum(canvas.material_counts().values()),
             "biomes": biomes,
             "heightmap": heightmap,
+            **({"templates": templates} if templates else {}),
             "loot_table": f"ascension:chests/{lkey}",
             **({"additional_loot_tables": [f"ascension:chests/{key}" for key in EXTRA_SUPPLIES[sid]]}
                if sid in EXTRA_SUPPLIES else {}),
@@ -3684,6 +3714,9 @@ def main():
     from f19.landscapes import extend, expand
     extend()
     expand(manifest)
+    # A perda por vizinhança usa a interseção dos biomas, inclusive os de extend().
+    from f19 import spacing
+    spacing.aplicar(write=True, somente=ONLY)
     write_plans_guide(manifest)
     write_json(PACK / "structures" / "manifest.json", manifest)
     print(
@@ -3808,9 +3841,6 @@ def generate_phase17_space(manifest):
         f"+{len(P17_SPACE_SCHEMATICS)} schematics; Phase 18: +{len(P18_SCHEMATICS)} schematics."
     )
 
-    # Os espaçamentos acima são os nominais; o final sai junto com o das construções da Fase 19.
-    from f19 import spacing
-    spacing.aplicar(write=True, somente=ONLY)
 
 
 if __name__ == "__main__":

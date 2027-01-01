@@ -99,7 +99,7 @@ def _manchado(x, z):
     return "minecraft:coarse_dirt" if r < 0.30 else "minecraft:grass_block"
 
 
-def planta(origem, parte, g, portas_g):
+def planta(origem, parte, g, portas_g, fixas=frozenset()):
     """Colunas que viram piso da peça e o vão diante das portas. Devolve (colunas, estrutura, piso, livres)."""
     colunas = {}
     for (x, y, z), v in origem.items():
@@ -107,6 +107,7 @@ def planta(origem, parte, g, portas_g):
             colunas.setdefault((x, z), {})[y] = v
     estrutura = {p for p, c in colunas.items()
                  if any((y > g and v[0] != AIR and not vegetacao(v[0])) or v[0] == "minecraft:water" for y, v in c.items())}
+    estrutura |= fixas & colunas.keys()
     # passagem limpa e piso diante de cada porta do térreo
     livres = {}
     for (x, y, z), face in portas_g.items():
@@ -131,12 +132,12 @@ def planta(origem, parte, g, portas_g):
     return colunas, estrutura, piso, livres
 
 
-def recorte_rigido(origem, parte, g, portas_g, geral=frozenset()):
+def recorte_rigido(origem, parte, g, portas_g, geral=frozenset(), fixas=frozenset()):
     """Uma peça rígida: prédio, piso com borda irregular, fundação até o fundo e talude.
 
     geral é o piso de todas as peças: o talude de um prédio continua na caixa da vizinha.
     """
-    colunas, estrutura, piso, livres = planta(origem, parte, g, portas_g)
+    colunas, estrutura, piso, livres = planta(origem, parte, g, portas_g, fixas)
     c = StructureCanvas(parte.x2 - parte.x1 + 1, max(y for _, y, _ in origem) + 1 + FUNDO, parte.z2 - parte.z1 + 1)
     topo = g + FUNDO
 

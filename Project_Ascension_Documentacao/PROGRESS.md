@@ -83,7 +83,10 @@ O `beard_thin` nivela o terreno pela base do molde, não pelo piso, e abria um f
 
 ## Para a 0.9.2
 
-- `irons_spellbooks:pyromancer_tower` cede lugar ao `industrial_bunker` (regra própria; até uns 10% menos torres, custo aceito).
+- Feito (só auditores, sem jogo): `irons_spellbooks:pyromancer_tower` cede ao `industrial_bunker` (`TORRE` em `tools/f19/spacing.py`; raio 5 chunks, até 10,5% menos torres nos biomas do bunker).
+- **Limitação conhecida:** uma colônia abandonada do MineColonies pode cruzar o campus do `field_lab` (visto em (-2776, -776): 2 baús trocados). A regra de ceder saiu por custo: o menor raio que garante não haver sobreposição é 8 chunks e tira 30% das colônias em planície e savana (limite do Líder: 10%). Não tentar de novo sem medir o alcance real das colônias.
+- Aberto: (-792, -792), 3 baús das câmaras. **Não reproduzido** em simulação (relevo irregular, encosta, degrau de rocha e cota das câmaras deslocada de -10 a +10), então a geometria não mudou. Falta o `itest diag` ou as alturas do mundo nesse ponto.
+- Aceito pelo Líder: (1064, -3432), contorno 7%. O talude para na borda das caixas das peças; suavizar pede peças maiores, o que muda alcance e espaçamento. Ficou.
 
 ## 31/12/2026 — Trava em "Saving worlds" e medidor da usina
 
