@@ -109,6 +109,15 @@ ServerEvents.tick(e => {{
     return texto, relato
 
 
+def corrigir(js, nome):
+    """Só em cópias de medição. No Rhino, const dentro de laço guarda o primeiro valor, e
+    BlockState.is(Block) é ambíguo com is(HolderSet)."""
+    js = re.sub(r"(?m)^(\s+.*?)\bconst ", r"\1let ", js)
+    if nome == RUAS:
+        js = trocar(js, "!piso.is(ruaMateriais.POLISHED_TUFF)", "String(piso.getBlock()) !== 'Block{minecraft:polished_tuff}'")
+    return js
+
+
 def resumir(log):
     amostras = defaultdict(list)
     for linha in log:
@@ -134,7 +143,7 @@ if __name__ == "__main__":
     ap.add_argument("saida", type=Path, nargs="?")
     ap.add_argument("--antigo", action="store_true")
     ap.add_argument("--log", type=Path)
-    ap.add_argument("--corrigir-is", action="store_true", help="contorna na cópia a ambiguidade de BlockState.is")
+    ap.add_argument("--corrigir", action="store_true", help="contorna na cópia o const em laço e o BlockState.is")
     args = ap.parse_args()
     if args.log:
         with args.log.open(encoding="utf8", errors="replace") as log:
@@ -148,8 +157,7 @@ if __name__ == "__main__":
             base = (subprocess.check_output(["git", "show", "df8e118:" + caminho.as_posix()], cwd=ROOT)
                     if args.antigo else (ROOT / caminho).read_bytes())
             js = instrumentar(base.decode("utf8").replace("\r\n", "\n"), nome, args.antigo)
-            if args.corrigir_is and nome == RUAS and not args.antigo:
-                # Só na cópia de medição: o Rhino não escolhe entre is(Block) e is(HolderSet).
-                js = trocar(js, "!piso.is(ruaMateriais.POLISHED_TUFF)", "String(piso.getBlock()) !== 'Block{minecraft:polished_tuff}'")
+            if args.corrigir and not args.antigo:
+                js = corrigir(js, nome)
             (args.saida / nome).write_text(js, encoding="utf8", newline="\n")
             print(args.saida / nome)
