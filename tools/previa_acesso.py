@@ -178,8 +178,7 @@ def mundo(solido, origem, pecas):
                 v.pop(p, None)
                 continue
             v[p] = nome
-            # Integracao.java conta também os rolos de garagem sem propriedade half.
-            if nome.endswith("_door") and props.get("half") != "upper":
+            if nome.endswith("_door") and props.get("half") == "lower":
                 alvos.append(("portas", p))
             elif nome.endswith("chest"):
                 alvos.append(("baus", p))

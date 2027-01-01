@@ -269,7 +269,6 @@ def zonas(nominal):
 
 def saidas(nominal, tabela, modificadores):
     """Arquivos finais de worldgen. modificadores: condições que a construção já tinha, por slug."""
-    from f19.patamares import ALVOS
     alcance, p, files = tabela['alcance'], plano(nominal, tabela), {}
     df = DATA / 'worldgen/density_function/espaco'
     for eixo in 'xz':  # coordenada do chunk menos a do bloco: leva a conta para a escala em que o jogo sorteia
@@ -279,8 +278,6 @@ def saidas(nominal, tabela, modificadores):
             type='minecraft:mul', argument1=eix, argument2=0.0625)), argument2=dict(type='minecraft:mul', argument1=eix, argument2=-1.0))
     for k, (spec, conj, _) in nominal.items():
         spec, conj = dict(spec), json.loads(json.dumps(conj))
-        if k in ALVOS:
-            spec['terrain_adaptation'] = 'none'
         if 'project_start_to_heightmap' not in spec:  # sem superfície, o encaixe é quem fica na altura pedida
             ys = alcance[k][1]
             if ys[-1] - ys[0] > 2:  # as variantes dividem a mesma altura pedida; 2 blocos não se notam no vazio

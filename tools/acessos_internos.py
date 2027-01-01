@@ -10,7 +10,7 @@ SOTAOS = {
     "p19_terra_alpine_village_b": [((x, 20, z), (x, 20, z + dz))
                                    for z, dz, xs in ((12, 2, (19, 27)), (20, -2, (21, 27))) for x in xs],
 }
-ALVOS = set(FABRICAS) | set(SOTAOS) | {"mercury_solar_observatory_f19a", "abandoned_data_center_a", "rail_depot", "mars_biosphere_f19b", "mars_colony_outpost"}
+ALVOS = set(FABRICAS) | set(SOTAOS) | {"rail_depot", "mars_biosphere_f19b", "mars_colony_outpost"}
 AR = ("minecraft:air", "minecraft:cave_air", "minecraft:structure_void")
 
 
@@ -69,18 +69,6 @@ def ajustar(stem, blocos, paleta, estado):
         # Sob a cumeeira há espaço para ficar de pé. Sob o beiral não havia.
         for de, para in SOTAOS[stem]:
             mover(de, para)
-    elif stem == "mercury_solar_observatory_f19a":
-        # Só o canto fechado das estantes. Fora dele há ar lateral e o delta
-        # deixa o barril em paz. O preenchimento evita expor o chão do canto.
-        mover((20, 1, 31), (23, 1, 31))
-        colocar((20, 1, 31), "nether_bricks")
-    elif stem == "abandoned_data_center_a":
-        # A pilha do canto ficava fechada entre duas paredes, caixas e a estante.
-        mover((19, 6, 31), (18, 6, 33))
-        caixa, ar = por_pos[19, 7, 31], por_pos[18, 7, 33]
-        if nome(caixa) != "cluttered:cardboard_box_open" or nome(ar) not in AR or "nbt" in ar.value:
-            raise ValueError(f"{stem}: pilha do mezanino mudou")
-        caixa.value["pos"], ar.value["pos"] = ar.value["pos"], caixa.value["pos"]
     elif stem == "rail_depot":
         for x in (58, 66):
             colocar((x - 1, 3, 33), "polished_andesite")

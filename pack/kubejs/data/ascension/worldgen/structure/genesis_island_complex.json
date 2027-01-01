@@ -3,7 +3,7 @@
   "biomes": "#ascension:has_structure/genesis_island_complex",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "none",
+  "terrain_adaptation": "beard_thin",
   "start_pool": "ascension:genesis_island_complex",
   "size": 3,
   "start_height": {

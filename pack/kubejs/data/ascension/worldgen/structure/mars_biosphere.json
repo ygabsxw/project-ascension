@@ -3,7 +3,7 @@
   "biomes": "#ascension:has_structure/mars_biosphere",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "none",
+  "terrain_adaptation": "beard_thin",
   "start_pool": "ascension:mars_biosphere",
   "size": 1,
   "start_height": {
