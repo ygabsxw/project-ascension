@@ -4,6 +4,10 @@ A **versão 0.9.1** (candidata local, [atualização](docs/atualizacao-0.9.1.md)
 
 [Resultados e limitações](Project_Ascension_Documentacao/PROGRESS.md) · [Petróleo, ciência, narrativa e revisão das quests (Fase 18)](docs/phase18-petroleum-science-legacy.md) · [Integração Espacial & Expansão (Fase 17)](docs/phase17-expansion-space.md) · [Estruturas, Loot & Recuperação (Fase 16)](docs/phase16-structure-recovery.md) · [QA, Otimização & Release (Fase 15)](docs/phase15-qa-release.md) · [Integração & Balanceamento (Fase 14)](docs/phase14-progression-balancing.md) · [Veículos & Espaço (Fase 13)](docs/phase13-vehicles-space.md) · [Livro de Quests (Fase 11)](docs/phase11-questbook.md) · [Mundo, Magia, Deco & QoL (Fase 10)](docs/phase10-world-magic-deco-qol.md) · [Expansão Tech (Fase 9)](docs/phase9-tech-expansion.md) · [Lista de mods](docs/lista-de-mods.md)
 
+## Testes locais da Fase 22
+
+Consulte o [resultado e os limites](docs/FASE_22.md), os [perfis gráficos](docs/f22-cliente.md) e o [guia de memória](docs/f22-memoria.md). Use uma instância nova. Preserve os saves e o catálogo Neo Vitae de mundos antigos. Confira as [instruções de atualização](SERVIDOR.md#antes-de-atualizar-ou-testar-a-fase-22) antes de copiar arquivos. O JAR de teste e o overlay do Core são um delta opcional separado da base e devem coincidir nos dois lados.
+
 ## Escolher o perfil
 
 | Perfil | Cliente | Servidor | Índice `.mrpack` | Uso |
@@ -21,7 +25,7 @@ O ModernFix carrega modelos sob demanda. O Every Compat guarda os recursos gerad
 
 1. Se já recebeu o arquivo `.mrpack`, passe para o passo 2. Para gerar a partir do código, na raiz do projeto, com Python 3.11 ou superior, rode `python3 tools/pack.py build`. Para outro perfil, use por exemplo `python3 tools/pack.py --profile visual build`. No Windows, pode usar `py -3` em lugar de `python3`.
 2. No Prism Launcher, use **Add Instance → Import** com `dist/project-ascension-0.9.1-core.mrpack` ou o arquivo do perfil escolhido. Confira o Java em **Edit → Settings → Java → Test**. O índice usa Modrinth, Maven do FTB, CurseForge CDN e GitHub Releases. A importação gráfica no Prism ainda precisa de validação. [Importar no Prism](https://prismlauncher.org/wiki/help-pages/zip-import/)
-3. Para CurseForge ou se o launcher recusar alguma origem, crie um perfil vazio com as versões acima. Execute `python3 tools/pack.py --profile core prepare client --versioned` e copie `options.txt` e as pastas `mods`, `config`, `kubejs`, `schematics` e `shaderpacks` de `dist/0.9.1-core/client/` para o perfil novo antes de abri-lo. Substitua `core` pelo perfil desejado no comando e no caminho. Confira com `python3 tools/pack.py --profile core verify client --versioned`. [Criar perfil no CurseForge](https://support.curseforge.com/support/solutions/articles/9000196904-creating-a-custom-profile-modpack)
+3. Para CurseForge ou se o launcher recusar alguma origem, crie um perfil vazio com as versões acima. Execute `python3 tools/pack.py --profile core prepare client --versioned` e copie `options.txt` e as pastas `ajustes`, `mods`, `config`, `kubejs`, `schematics` e `shaderpacks` de `dist/0.9.1-core/client/` para o perfil novo antes de abri-lo. Substitua `core` pelo perfil desejado no comando e no caminho. Confira com `python3 tools/pack.py --profile core verify client --versioned`. [Criar perfil no CurseForge](https://support.curseforge.com/support/solutions/articles/9000196904-creating-a-custom-profile-modpack)
 4. Entre com a conta licenciada, crie um mundo descartável no criativo e siga o roteiro abaixo. Mantenha cada perfil em uma instância separada.
 
 ## Primeira partida
