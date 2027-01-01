@@ -1,9 +1,38 @@
-inconclusivo
+reprovado
 PARCIAL
 
 # Teste 0.9.2b no servidor (revisão 9c8df96), seed 19001918
 
 Servidor descartável em instalação limpa (`pack.py build`, NeoForge 21.1.269, Java 21, 4 CPU, Linux), EULA autorizada pelo dono. Medidores trazidos de `claude/teste-092`; `perfil_bairros.py` mantido o desta branch (sem `--corrigir`). `pack/`, `tools/` e construções não mudaram.
+
+## 1. Scripts no jogo — aprovado
+
+02, 08 e 09 rodaram sem erro de Rhino nem linha `ascension_ruas:`/`ascension_comodos:` (pack entregue, sem correção). 08 escreveu **11** blocos, 09 **26**. Registro: envoltório de `global.ascensionEditorBairro` (`tests/integracao/zz_medir_inicio.js`). 10 pontos (12×12 chunks cada), 6 tipos:
+
+| Ponto (x,z) | Tipo | 08 | 09 |
+|---|---|---:|---:|
+| -2160,2480 | subúrbio | 0 | 16 |
+| 2672,3952 | subúrbio | 0 | 0 |
+| 5760,4720 | subúrbio | 0 | 0 |
+| 1792,-3760 | subúrbio | 11 (5 escadas de mão, 4 degraus, 2 andesitos) | 0 |
+| 5552,4496 | hospital | 0 | 1 |
+| -1584,1872 | hospital | 0 | 9 |
+| -432,-2128 | galeria | 0 | 0 |
+| 896,-2176 | metrô | 0 | 0 |
+| -3552,-3808 | resgate | 0 | 0 |
+| -7248,-496 | clínica do mangue | 0 | 0 |
+
+O `locate` também indicou (-5024,-2128) e (3520,11984, campo esportivo), mas não nasceu cidade ali; troquei os dois.
+
+## 3. Árvores e ruas, com e sem 08/09 — reprovado (3 desníveis seguem sem ligação)
+
+- Tronco/folha em cômodo coberto (53 372 posições da máscara): **26 sem os scripts, 0 com eles**.
+- Desníveis de 2 a 18 entre colunas vizinhas da rua do subúrbio: **7 sem ligação sem os scripts, 3 com eles** (4 ligados; 1 no subúrbio 2672,3952 e 6 no 1792,-3760 na comparação). Falhas:
+  - (2661,72,3954) → (2660,76,3954): ar em y 73–75 sob a pista de cima; a escada não tem apoio. Causa: vão atrás do desnível.
+  - (1744,65,-3759) → (1744,69,-3760): ar em (1744,67,-3760); mesma causa.
+  - (1744,66,-3758) → (1743,68,-3758): apoio e ar corretos, mas nada escrito. Causa provável, não confirmada: o vizinho fica no chunk ao lado (divisa x=1744) e não estava pronto nos 160 ticks.
+- Nada além do previsto foi escrito: 26 `oak_leaves` → `cave_air`, 11 `air` → degrau/andesito/escada; 0 outras, e as 37 continuavam no mundo salvo. Nenhum tronco precisou sair.
+- A comparação bloco a bloco entre as duas rodadas **não serve** para isso: o gerador muda minério, grama e copas entre rodadas (milhares de diferenças por ponto).
 
 ## 5. Fluidos do Cosmonautics — aprovado
 
@@ -11,5 +40,5 @@ Nenhum id das linhas 9 a 30 de `04_ascension_phase17_space.js` ficou de fora (8/
 - `rocketnautics:rocket_fuel` (37): ad_astra:{cryo_fuel,fuel,hydrogen}; createdieselgenerators:{diesel,flowing_diesel,flowing_gasoline,gasoline}; mekanism:{flowing_hydrogen,hydrogen}; minecraft:lava; modern_industrialization:{boosted_diesel,diesel,hydrogen,naphtha}; oritech:{still_diesel,still_fuel,still_naphtha}; pneumaticcraft:{diesel,gasoline,kerosene,lpg}; tfmg:{diesel,flowing_diesel,flowing_gasoline,flowing_hydrogen,flowing_kerosene,flowing_lpg,flowing_napalm,flowing_naphtha,gasoline,hydrogen,kerosene,lpg,napalm,naphtha}
 - `rocketnautics:oxidizer` (6): ad_astra:oxygen, mekanism:oxygen, minecraft:water, modern_industrialization:oxygen, tfmg:{air,flowing_air}
 
-## Itens 1 a 4
+## Itens 2 e 4
 Em medição.
