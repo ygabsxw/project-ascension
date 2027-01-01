@@ -4,11 +4,17 @@ Use o ZIP de servidor do perfil escolhido. Clientes `core`, `visual` e `fallback
 
 O `server.properties` do pacote define `allow-flight=true`. Sem isso o servidor pode expulsar jogadores em naves Aeronautics em movimento, jetpacks ou armaduras de voo com a mensagem "Flying is not enabled". Isso não concede voo a ninguém; só desliga a expulsão automática. Servidores já instalados precisam mudar essa linha à mão. A whitelist continua obrigatória.
 
+## Antes de atualizar ou testar a Fase 22
+
+Extraia em instância nova. Faça backup integral da anterior, inclusive `config/neovitae/materials.json`, dados das equipes e dimensões. O catálogo comum inclui os 12 materiais que o dedicado gerava. O Neo Vitae 1.1.61 podia cadastrar materiais adicionais no primeiro mundo solo, com efeito no próximo início. Trocar o catálogo em um mundo com esses itens pode causar perda. Se houver divergência, conserve o catálogo e o save juntos, não abra esse mundo na cópia nova e use um mundo descartável para ensaiar multiplayer. O instalador valida o catálogo dos novos ZIPs. Não mescle pastas inteiras de configuração.
+
+Em instalação existente, preserve os demais campos de `config/spark/config.json` e ajuste apenas `"backgroundProfiler": false` com o jogo fechado. No Apple Silicon, use `spark tps` para duração dos ticks e JFR para pilhas. Houve falha nativa com o profiler contínuo.
+
 ## Primeira instalação
 
 1. Confira o SHA-256 do ZIP pelo arquivo SHA256 do perfil. Extraia em uma pasta nova e curta, como `C:\Ascension`. Abra um terminal nela. Confira `java -version` e `python3 --version`. No Windows, substitua `python3` por `py -3`.
 2. Execute `python3 tools/install_server.py` com internet. O instalador baixa e confere os mods, depois instala o NeoForge. Em caso de falha, repita. Se a origem negar um arquivo, procure o projeto e o ID exatos em `server-lock.json`, obtenha o arquivo pelo canal oficial e coloque-o em `mods/` com o nome indicado. O instalador NeoForge fica em `downloads/`. Confira com `python3 tools/install_server.py --verify`. Essa verificação offline cobre os mods e o instalador. Um arquivo divergente deve ser separado e investigado antes de tentar novamente.
-3. Em `user_jvm_args.txt`, comece com `-Xms2G` e `-Xmx7G`, uma opção por linha. Acrescente também a linha `-Dneoforge.readTimeout=180` (veja [Queda em "carregando terreno"](#queda-em-carregando-terreno)). Em máquina com 16 GB, use solo ou hospede em outro computador se também for jogar. Execute `sh run.sh nogui` no macOS/Linux ou `.\run.bat nogui` no Windows. Leia a [EULA](https://aka.ms/MinecraftEULA). Apenas se aceitar, ajuste o arquivo gerado `eula.txt` para `eula=true` e repita o comando.
+3. Em `user_jvm_args.txt`, comece com `-Xms2G` e `-Xmx8G`, uma opção por linha. Acrescente também a linha `-Dneoforge.readTimeout=180` (veja [Queda em "carregando terreno"](#queda-em-carregando-terreno)). Em máquina com 16 GB, use solo ou hospede em outro computador se também for jogar. Execute `sh run.sh nogui` no macOS/Linux ou `.\run.bat nogui` no Windows. Leia a [EULA](https://aka.ms/MinecraftEULA). Apenas se aceitar, ajuste o arquivo gerado `eula.txt` para `eula=true` e repita o comando.
 4. Aguarde `Done`. No console, use `whitelist add NomeDoJogador` para cada participante. Conecte em Multijogador com `127.0.0.1:25565` na mesma máquina. Use `list` para conferir a sessão e `stop` para salvar e encerrar.
 
 ## Antes de parar ou reiniciar
@@ -33,7 +39,9 @@ Sinal: o jogador aparece online, fica em "carregando terreno" e recebe "Desconec
 
 Causa provável: ao entrar, o JEI prende o jogo por quase um minuto. O NeoForge derruba quem passa 30 segundos sem mandar nada. No jogo normal, o servidor pergunta a cada 15 segundos se o jogador continua ali, e a resposta sai mesmo com a tela presa. Com `timeout=120`, o Packet Fixer 3.3.1 passa essa pergunta para cada 120 segundos e não muda o limite de 30.
 
-Faça **uma** das opções, só no servidor, e reinicie:
+Nos testes com o **delta F22** do Ascension Core, confirme no log `AscensionCompat net.minecraft.server.network.ServerCommonPacketListenerImpl applied`. A correção separa o envio da pergunta em até 15 s do prazo para a resposta. Mantenha autenticação, whitelist, limites de pacotes e `timeout=120`. Teste uma conexão autenticada sem o aumento de readTimeout somente em uma cópia. Anote o tempo até o primeiro frame controlável, o término do JEI e a reconexão. A entrada externa continua pendente.
+
+Na distribuição base sem o delta, os seguintes contornos são temporários. Faça **uma** das opções, só no servidor, e reinicie:
 
 1. **Recomendada:** acrescente `-Dneoforge.readTimeout=180` aos argumentos do Java, em `user_jvm_args.txt` ou no campo de argumentos da JVM do painel. O valor precisa ser maior que o `timeout` do Packet Fixer. Mantenha `timeout=120`.
 2. **Se o painel não aceitar argumentos:** em `config/packetfixer.properties` do servidor, troque `timeout=120` por `timeout=20`. O valor precisa ficar abaixo de 30. Ele também reduz o prazo do login para 20 segundos.

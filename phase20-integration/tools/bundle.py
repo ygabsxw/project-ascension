@@ -1,4 +1,5 @@
 """Build the isolated, redistributable-by-owner delta. Does not modify any profile."""
+import argparse
 import hashlib
 import io
 import tarfile
@@ -28,7 +29,9 @@ for side in ['server','client']:
         profiles[side+'-'+profile]=sorted(n for n,m in mods.items()
             if m['project_id'] not in excluded and side in m['sides'])
 build=repo/'ascension-core/build'
-dest=repo/'dist/f21/artifacts'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output-dir',type=Path,default=repo/'dist/f21/artifacts')
+dest=parser.parse_args().output_dir
 dest.mkdir(parents=True,exist_ok=True)
 jar=build/'distributions/ascension-core-0.21.1-dev.jar'
 expected=set(json.loads((phase/'overlay/kubejs/data/ascensioncore/tags/item/protected.json').read_text())['values'])

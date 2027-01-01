@@ -108,6 +108,32 @@ O `beard_thin` nivela o terreno pela base do molde, não pelo piso, e abria um f
 
 [Tabela, prévias, peças que ficaram de fora e comando da nuvem](../docs/construcoes-acesso.md). `field_lab` (Dev Minecraft 2) e as cidades (Dev Minecraft 3) não foram tocados.
 
+## 01/01/2027 — Fechamento da Fase 22 para a main local
+
+- Integração sobre `88e33ff`, com Core 0.21.1-dev e a revisão de receitas da Fase 21. Perfil escolhido no M5 é G1 padrão com 8.704 MiB. A reserva de 20% fica optativa. Perfis gráficos e de JVM, compatibilidade cliente-servidor e otimização dos controladores industriais incorporados.
+- A comparação de três execuções no dedicado encontrou 27.992 IDs idênticos e variação nos valores mesmo com o cálculo original do Replication. O patch de cópias de conjuntos ficou optativo para ensaios e a configuração integrada mantém o cálculo original. Antes de ampliar o ajuste, isolar a causa dessa variação. O kit consolidado está em `dist/fase22-main-testes.zip` na worktree da main.
+- Compilação, testes de compatibilidade, instalação, 1.418 quests, oficina, 81 lotes industriais, transferência entre mods e keepalive simulado passaram. Os próximos alvos de perfil são alocações na geração de chunks, leitura de NBT e fluidos em uma rota reproduzível. Windows, shaders em GPU real e multiplayer autenticado continuam pendentes. [Relatório de integração](../docs/FASE_22.md#integração-e-pendências)
+
+## 01/01/2027 — Ensaio prolongado de reserva do G1 no M5
+
+- Concluído com o Core 0.21.1-dev no M5. Mesma sonda, heap de 2.048/8.704 MiB e 12 minutos em foco por configuração, alternando Farol e voo no mesmo mundo. As duas sessões encerraram normalmente. Os dados válidos estão em `dist/f22/long-g1-10b`, `dist/f22/long-g1-20b` e `dist/f22/qa-long/comparativo-g1-m5.json` na árvore original.
+- A reserva de 20% registrou zero Full GCs, ante um no padrão. A maior pausa foi de 1.857 ms com a reserva de 20% e 4.094 ms no padrão. O total de pausas subiu de 18,93 para 44,40 s e o 1% low agregado no voo caiu de 10,17 para 4,55 FPS. O swap global mediano diferiu entre as sessões e o RSS apresentou mediana menor e pico maior. Manter o G1 padrão e a reserva de 20% como opção de diagnóstico. [Relatório do ensaio prolongado](../docs/FASE_22.md#ensaio-prolongado-do-g1-no-m5)
+
+## 01/01/2027 — Fase 22 com Core 0.21.1-dev
+
+- A branch local `fase22-integration` incorporou a correção `77b9120` de equipamentos e missão arcana. Compilação Java 21, teste dos mixins, 1.418 quests, 236 IDs legados e instalação do overlay passaram. O novo kit é `dist/fase22-testes-0.21.1-dev.zip` na worktree.
+- A/B no M5 usa o mesmo Java, heap, configuração gráfica e cópia de mundo nas duas variantes de Core 0.21.1-dev. Evidências privadas em `dist/f22/focus-up`, `focus-f22`, `focus2-up` e `focus2-f22` da árvore original. O coletor registra RSS, footprint do kernel, page-ins, GC, heap e NMT. A referência inicial perdeu foco. Sua repetição e as duas rodadas F22 passaram nas cenas sem perda de foco.
+- A referência em foco e a F22 padrão tiveram picos de RSS de 5.146 e 5.143 MiB, com footprint de 14.570 e 14.799 MiB. O Full GC durante o voo da F22 derrubou o 1% low para 2,23 FPS ante 6,36 da referência. No ensaio adicional, a reserva do G1 em 20% evitou Full GC e o voo registrou 7,03 FPS de 1% low. O gerador oferece a opção experimental. O limite de heap e o G1 padrão seguem como base.
+
+## 01/01/2027 — Fase 22 com Core 0.21.0-dev
+
+- Branch `fase22-integration` sobre `origin/main` 1511090, worktree em `dist/f22/integration` da árvore original. Lock, terreno e loot preservados. Sem promoção, publicação ou acesso à hospedagem. [Relatório e retomada](../docs/FASE_22.md).
+- Dedicado M5 ARM64 em loopback sobre cópia V3, Java 21.0.13.1, NeoForge 21.1.269. A referência F21 e duas execuções do candidato confirmaram 1.418 quests, 76.295 receitas e encerramento normal. Os 81 lotes, automação, certificação de equipe, retomada de lote e persistência de veículo e item passaram com sonda separada. A primeira resposta de keepalive foi exercitada sem autenticação externa em canal incorporado. O histórico de pressão do Mac veta conclusões sobre a redução de RAM física.
+- `origin/main` avançou para `77b9120` durante a validação. A composição temporária em `dist/f22/compat-77b9120` com Core 0.21.1-dev compilou e passou nos testes de compatibilidade, instalação e quests. Ainda não foi medida em jogo. Manter os deltas separados.
+- Kit da worktree em `dist/fase22-testes.zip` com verificação SHA-256, três MRPACK, dedicado core, overlay, ferramentas e guias. Usar cópias novas e o JAR descrito no relatório. O lock permanece em 0.9.1 e o nome do JAR continua 0.21.0-dev.
+- No M5, o JFR do dedicado estimou 67% menos bytes alocados na thread Replication. O RSS de pico aumentou. O cliente solo manteve 79.026 ingredientes e os erros anteriores de integração JEI de Garnished e UnderGarden. JEI em 41,84 s na referência e 87,54 / 38,78 s na F22 com pressão diferente. Evitar uma conclusão geral de ganho de FPS ou RAM.
+- Evidências privadas na árvore original em `dist/f22/{antes,depois,reaberto}.{log,jfr}`, `mac-ref/`, `mac-b/` e `mac-c/`. O Replication reduziu as alocações estimadas na thread, mas o total de valores variou na reabertura. Próximas verificações são a equivalência dos valores por ID, duas contas autenticadas com viagem lunar e a matriz de GPU/Windows. O overlay continua optativo.
+
 ## Para a 0.9.2
 
 - Feito (só auditores, sem jogo): `irons_spellbooks:pyromancer_tower` cede ao `industrial_bunker` (`TORRE` em `tools/f19/spacing.py`; raio 5 chunks, até 10,5% menos torres nos biomas do bunker).

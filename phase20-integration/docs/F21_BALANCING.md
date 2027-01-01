@@ -1,5 +1,7 @@
 # Do primeiro veio à segunda fábrica
 
+A [revisão de crafts](F21_CRAFT_REVIEW.md) consolida o ajuste posterior da oficina, com dez alternativas e quatro substituições adicionais. Os custos internos da Estrela abaixo continuam válidos.
+
 A meta é uma campanha de cerca de um mês em dupla, com a mesma infraestrutura compartilhável por até quatro pessoas. Ainda falta medir esse ritmo em partida. O critério da primeira semana de ensaio é identificar onde a equipe repete coleta sem aprender uma mecânica ou desbloquear uma aplicação. Medir separadamente busca, construção e espera de máquina.
 
 ## Por que viajar

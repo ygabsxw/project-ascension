@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8.7",
+  "compatibilityLevel": "JAVA_21",
+  "package": "br.ascension.core.compat",
+  "plugin": "br.ascension.core.compat.PackCompatibility",
+  "mixins": ["ReplicationPathMixin", "HeartbeatMixin"],
+  "client": ["FlightTooltipMixin", "CopycatsVisibilityMixin"]
+}

@@ -1,5 +1,7 @@
 # Handoff • Gabriel e Cauê • 01/01/2027
 
+O [candidato de receitas](F21_CRAFT_REVIEW.md) parte do commit `77b9120`. Reutiliza o JAR abaixo e entrega o overlay atualizado em `dist/f21/workshop-artifacts/`. A composição passa a ter 18 substituições, 11 rotas adicionais e 246 proteções. Para instalar, use uma cópia limpa da base do lock. O histórico abaixo descreve a entrega de correções anterior.
+
 **Candidato 0.21.1-dev. Correção sobre 1511090, separada da Fase 22. Ativação na distribuição e release seguem pendentes de homologação.** A área própria está pronta para ensaio privado. A experiência do cliente, viagens e duas contas continuam como critérios de aceite. Não usar o servidor hospedado. Nenhuma ação de Git ou publicação faz parte do instalador.
 
 ## Referências e escopo

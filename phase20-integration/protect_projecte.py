@@ -10,7 +10,11 @@ from zipfile import BadZipFile, ZipFile
 MODEL_DIR = "assets/ascensioncore/models/item/"
 EXTERNAL_ITEMS = {
     "avaritia:infinity_ingot",
+    "buildinggadgets2:gadget_destruction",
     "draconicevolution:chaotic_bow",
+    "draconicevolution:chaotic_chestpiece",
+    "draconicevolution:chaotic_pickaxe",
+    "draconicevolution:draconic_chestpiece",
     "draconicevolution:draconic_staff",
     "megacells:cell_component_256m",
     "mekanism:atomic_disassembler",

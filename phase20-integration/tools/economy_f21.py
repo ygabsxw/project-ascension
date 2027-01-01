@@ -25,24 +25,35 @@ def group(namespace, function, decision, paths):
         targets[namespace+':'+path] = function, decision
 
 group('mekanism','Escavação','V3 · V, Liga de Ascêndio. Mantém a eletrônica e o refino manual.', 'atomic_disassembler digital_miner')
-group('mekanism','Armadura energética','V3 · VIII, duas Ligas Interplanetárias por peça. Polônio permanece.', 'mekasuit_helmet mekasuit_bodyarmor mekasuit_pants mekasuit_boots')
+group('mekanism','Armadura energética','F21 · VIII, duas Ligas Interplanetárias ou uma com molde reutilizável. Polônio permanece.', 'mekasuit_helmet mekasuit_bodyarmor mekasuit_pants mekasuit_boots')
 group('mekanism','Ferramenta universal','V3 · IX, Liga Astral. Mantém desintegrador.', 'meka_tool')
 group('mekanism','Voo','F21 · IX, uma Liga do Vazio substitui uma liga ultimate. Preserva três pellets.', 'module_gravitational_modulating_unit')
 group('mekanism','Mobilidade','Manter antimatéria e hospedeiro tardio.', 'module_teleportation_unit')
 group('mekanism','Antimatéria','Manter para não atrasar Matriz Cósmica.', 'supercharged_coil')
 group('mekanismgenerators','Fusão','Manter geração industrial nativa.', 'reactor/controller')
 group('powah','Cristais energizados','V3 · VIII, acrescenta uma Liga Solar por 16. OR bloco, sementes e abelha após primeira produção.', 'energizing/nitro_crystal')
+group('powah','Cristais energizados','F21 · VIII, lote Spirited com Solarita e 2,5 MFE. Primeira rota de uma esmeralda permanece.', 'energizing/spirited_crystal')
 group('powah','Energia Nitro','Manter. A linha já depende do cristal.', 'crafting/reactor_nitro crafting/battery_nitro crafting/energy_cell_nitro crafting/thermo_generator_nitro')
 group('megacells','Componente máximo','V3 · IX, Ligas Quântica e Criogênica substituem duas Matter Balls. OR desmontagem.', 'cells/cell_component_256m')
 group('megacells','Armazenamento em massa','Manter. Já usa componente máximo ao fabricar.', 'cells/standard/item_storage_cell_256m cells/standard/fluid_storage_cell_256m')
-group('ae2','Rede e armazenamento','Manter rede base. 256k não é 256M.', 'network/blocks/controller network/blocks/quantum_ring network/cells/item_storage_cell_256k')
+group('ae2','Rede e armazenamento','Manter rede base e células 256k.', 'network/blocks/controller network/cells/item_storage_cell_256k')
+group('ae2','Rede sem fio','F21 · VII, lote de quatro Boosters com Amuleto Orbital. Rota nativa mantida.', 'network/wireless_booster')
+group('ae2','Rede interdimensional','F21 · IX, lote de dois anéis com Vóidio, Astrálio e molde dimensional. Rota nativa mantida.', 'network/blocks/quantum_ring')
 group('refinedstorage','Armazenamento','Manter alternativa à rede ME.', '64k_storage_part 64k_storage_disk')
 group('draconicevolution','Ferramenta universal','V3 · IX, Liga Astral substitui um dracônio desperto.', 'tools/draconic_staff')
 group('draconicevolution','Combate a distância','V3 · X, Liga Quântica substitui um dracônio desperto.', 'tools/chaotic_bow')
 group('draconicevolution','Ferramenta universal','F21 · X, um fragmento médio por Liga Astral. OR upgrade já usa Cajado Dracônico.', 'tools/chaotic_staff')
 group('draconicevolution','Fusão e energia','Manter cadeia necessária antes do equipamento.', 'components/wyvern_core components/chaotic_core components/chaotic_energy_core machines/energy_core')
-group('draconicevolution','Combate','Manter progressão entre tiers, sem custo de Chaos antes do Guardião.', 'tools/wyvern_chestpiece tools/draconic_chestpiece tools/chaotic_chestpiece')
+group('draconicevolution','Combate','Manter progressão entre tiers, sem custo de Chaos antes do Guardião.', 'tools/wyvern_chestpiece')
+group('draconicevolution','Combate','F21 · IX, célula térmica substitui uma netherita. Preserva Wyvern e 32 MFE.', 'tools/draconic_chestpiece')
+group('draconicevolution','Combate','F21 · X, Liga Quântica substitui um dracônio desperto. Preserva o tier e 128 MFE.', 'tools/chaotic_chestpiece')
+group('draconicevolution','Escavação','F21 · X, Liga Astral substitui um dracônio desperto. Preserva o tier e 128 MFE.', 'tools/chaotic_pickaxe')
 group('justdirethings','Aceleração','F21 · VIII, uma Liga Criogênica substitui um Ferricore. Limite de 256× preservado.', 'time_wand')
+group('justdirethings','Equipamento modular','F21 · VIII, Solarita e Crionita substituem duas Eclipsealloy na rota alternativa do molde.', 'template_eclipsealloy')
+group('create','Construção de máquinas','F21 · V, lote de quatro brocas com picareta como molde. Rota nativa mantida.', 'crafting/kinetics/mechanical_drill')
+group('pneumaticcraft','Mergulho','F21 · VI, Abíssio e capacete como molde. Ainda exige regulador e tubo avançado.', 'scuba_upgrade')
+group('buildinggadgets2','Construção','Manter colocação e troca acessíveis.', 'gadget_building gadget_exchanging')
+group('buildinggadgets2','Demolição','F21 · V, rotor substitui uma redstone. Preserva a base de ferro e pérolas.', 'gadget_destruction')
 group('apotheosis','Afixos','Manter. Medir combinação com Escudo antes de restringir.', 'reforging_table')
 group('industrialforegoing','Extração','Manter. Laser sem tabela exótica. Ferramentas precisam de energia e tier.', 'laser_drill ore_laser_base dissolution_chamber/infinity_drill dissolution_chamber/infinity_saw')
 group('quarryplus','Extração em massa','Manter. Exige duas pedreiras da base, com marco V.', 'adv_quarry')
@@ -84,14 +95,14 @@ def cost(recipe):
     assert parts,recipe
     return ' + '.join([f'{n}× {value}' for value,n in parts.items()]+extra)
 
-def audit(mods,base):
+def audit(mods,base,registry_path):
     def git(*args):
         return subprocess.check_output(['git',*args],cwd=ROOT)
     def source(path):
         return git('show',base+':pack/'+path)
     lock=json.loads(source('lock.json'))
     jars={f['filename']:f for f in lock['mods']}
-    registry=set(json.loads((ROOT/'dist/p19/registry.json').read_text())['minecraft:item'])
+    registry=set(json.loads(registry_path.read_text())['minecraft:item'])
     found={}
     routes=defaultdict(set)
     mod_loot=defaultdict(set)
@@ -177,5 +188,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mods',type=Path,default=ROOT/'dist/f20/v3-server/mods')
     parser.add_argument('--base',default='7b7886a')
+    parser.add_argument('--registry',type=Path,default=ROOT/'dist/p19/registry.json')
     args=parser.parse_args()
-    audit(args.mods,args.base)
+    audit(args.mods,args.base,args.registry)

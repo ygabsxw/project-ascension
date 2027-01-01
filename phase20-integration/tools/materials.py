@@ -242,19 +242,37 @@ def generate(root, source_label, docs):
             frontier = following
         return ' | '.join(routes)
 
-    # IDs das alterações opt-in do script 22_ascensioncore_technology.js.
+    # IDs das alterações opt-in nos scripts 22 e 23. Inclui moldes reutilizáveis.
     overlay_uses = {
         'ascendium_alloy': ('mekanism:atomic_disassembler', 'mekanism:digital_miner'),
         'interplanetary_alloy': tuple('mekanism:mekasuit_' + part for part in
             ('helmet', 'bodyarmor', 'pants', 'boots')),
         'astral_alloy': ('mekanism:meka_tool', 'draconicevolution:tools/draconic_staff',
-                         'draconicevolution:tools/chaotic_staff'),
+                         'draconicevolution:tools/chaotic_staff', 'draconicevolution:tools/chaotic_pickaxe'),
         'void_alloy': ('mekanism:module_gravitational_modulating_unit',),
         'solar_alloy': ('powah:energizing/nitro_crystal',),
         'cryogenic_alloy': ('megacells:cells/cell_component_256m', 'justdirethings:time_wand'),
-        'quantum_alloy': ('megacells:cells/cell_component_256m', 'draconicevolution:tools/chaotic_bow'),
+        'quantum_alloy': ('megacells:cells/cell_component_256m', 'draconicevolution:tools/chaotic_bow',
+                          'draconicevolution:tools/chaotic_chestpiece'),
         'ascension_alloy': ('ascensioncore:infinity_batch',),
+        'precision_rotor': ('buildinggadgets2:gadget_destruction',),
+        'thermal_cell': ('draconicevolution:tools/draconic_chestpiece',),
     }
+    workshop_uses = {
+        'drill_batch': ('ascendium_ingot', 'ascendium_pickaxe'),
+        'scuba_upgrade': ('abyssium_ingot', 'abyssal_helmet'),
+        'wireless_boosters': ('lunarium_ingot', 'orbital_amulet'),
+        'spirited_batch': ('solarite_ingot',),
+        'eclipse_template': ('solarite_ingot', 'cryonite_crystal'),
+        'mekasuit_helmet': ('interplanetary_alloy', 'abyssal_helmet'),
+        'mekasuit_bodyarmor': ('interplanetary_alloy', 'lunar_chestplate'),
+        'mekasuit_pants': ('interplanetary_alloy', 'solar_leggings'),
+        'mekasuit_boots': ('interplanetary_alloy', 'cryogenic_boots'),
+        'quantum_rings': ('voidium_ingot', 'astralium_ingot', 'dimensional_ring'),
+    }
+    for recipe, items in workshop_uses.items():
+        for name in items:
+            overlay_uses[name] = (*overlay_uses.get(name, ()), identifier('workshop_' + recipe))
     silent_gear = set()
     for material in (root/'data/ascensioncore/silentgear_materials').rglob('*.json'):
         payload = material.read_text(encoding='utf8')

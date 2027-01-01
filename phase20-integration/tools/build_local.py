@@ -64,6 +64,11 @@ with TemporaryDirectory(dir=build) as temp:
         cp.append(classes)
         for prefix in ('chapters-', 'ProjectE-', 'appliedenergistics2-', 'create-1.21.1-'):
             cp.extend(sorted(mods.glob(prefix+'*.jar')))
+        checks = Path(temp)/'compat'
+        compile_to(checks, (core/'tests/compat').glob('*.java'))
+        replication = mods/'Replication-1.21.1-1.2.8.jar'
+        subprocess.run(['java','-ea','-cp',os.pathsep.join(map(str,[checks,*cp])),
+                        'br.ascension.core.compat.CompatibilityCheck',replication],check=True)
         qa = Path(temp)/'qa'
         compile_to(qa,(core/'tests/server').glob('*.java'))
         import shutil

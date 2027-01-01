@@ -6,13 +6,15 @@ import re
 import subprocess
 import sys
 
-from pack import check_artifact, download, local_folder, require, verify_file
+from pack import check_artifact, check_catalog, download, local_folder, require, verify_file
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def install(verify):
     lock = json.loads((ROOT / "server-lock.json").read_text(encoding="utf-8"))
+    if "neovitae_sha256" in lock:
+        check_catalog(ROOT, lock["neovitae_sha256"])
     platform = lock["platform"]
     loader = platform["neoforge"]
     installer = platform["installer"]
