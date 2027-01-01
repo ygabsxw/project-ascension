@@ -124,6 +124,15 @@ def _inv_sqrt(v):
     return 1.0 / np.sqrt(v)
 
 
+def contribuicao(dx, dz, j):
+    """Densidade adicionada pelo beard_thin a uma coluna, relativa ao piso."""
+    d0 = j + 0.5
+    quad = dx * dx + d0 * d0 + dz * dz
+    valor = -d0 * _inv_sqrt(quad / 2) / 2 * np.exp(-quad / 16.0)
+    dentro = (dx < 12) & (dz < 12) & (j >= -12) & (j < 12)
+    return np.where(dentro, valor * 0.8, 0)
+
+
 def terreno(estrutura, pecas, chao, relevo, area, densidade):
     """Máscara sólida [x, y, z] do relevo somado ao beard_thin das peças rígidas."""
     x1, z1, x2, z2 = area
@@ -141,11 +150,7 @@ def terreno(estrutura, pecas, chao, relevo, area, densidade):
             dx = np.maximum(0, np.maximum(ox - xs, xs - (ox + tam[0] - 1)))[:, None, None]
             dz = np.maximum(0, np.maximum(oz - zs, zs - (oz + tam[2] - 1)))[None, None, :]
             j = (ys - chao)[None, :, None]
-            d0 = j + 0.5
-            quad = dx * dx + d0 * d0 + dz * dz
-            valor = -d0 * _inv_sqrt(quad / 2) / 2 * np.exp(-quad / 16.0)
-            dentro = (dx < 12) & (dz < 12) & (j >= -12) & (j < 12)
-            d = d + np.where(dentro, valor * 0.8, 0)
+            d = d + contribuicao(dx, dz, j)
     return d > 0, (x1, y1, z1), hs
 
 

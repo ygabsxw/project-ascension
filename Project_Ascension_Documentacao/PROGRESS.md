@@ -1,5 +1,13 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — Paredes e validação dos acessos
+
+Os três auditores e as 19 simulações de acesso passaram. O máximo externo aumentou em 332 de 814 comparações de 7b7886a com d86262d. A tabela A de c0c4fc6 tem 17 construções com parede de 20 ou mais. A mina agora usa escadas sem adaptação. As outras 16 são candidatas a patamares. [Resultados, limitações e comandos](../docs/acesso-retorno.md). Ainda sem teste real desta revisão.
+
+## 31/12/2026 — Estantes, sótãos e carga dos veículos
+
+tools/acessos_internos.py entra no passo de progressão ao preencher os barris. Há passarelas nas duas fábricas e escada para o escritório da B, degraus na biosfera e na estação, corredor de carga no rover e barris mais perto da cumeeira nas duas pousadas. No plano, todos os alvos das oito plantas alcançados, incluindo 132/132 na fábrica B. Conferidos os sete moldes alterados com as mesmas tags de loot e a repetição do passo de geração. O audit_scenarios passou nos seis NBT do manifesto relacionados. Falta testar no mundo.
+
 ## 31/12/2026 — Usina Terminador em Mercúrio
 
 A chegada sul desce até a base do molde. O acesso de serviço a oeste sobe ao convés por duas escadas de mão. Cada rota isolada alcançou 11/11 no plano, com a outra bloqueada. Antes, bloquear o sul dava 0/11. Os seis recipientes têm rota também em percurso.uma com delta=True. O delta de Mercúrio pode trocar superfície fechada por lava e magma após a estrutura (ver tools/structures_p12/percurso.py, fontes_do_delta). Usei tijolo do Nether nas chegadas. O dano ao barril do observatório e o ponto exato do degrau no mundo real seguem sem confirmação. Repetir em (440, 104).
