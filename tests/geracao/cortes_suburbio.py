@@ -87,11 +87,22 @@ def cortes(montar, vias, percurso, falhas, ar, cidade="residential_suburb"):
         escadas = json.loads(subprocess.check_output(["node", str(mock)], input=dados, text=True))
         cruza = any((c, d)[eixo] < 16 <= (c, d, e, f)[eixo+2] for c, d, e, f in pistas)
         assert cidade != "residential_suburb" or cruza
-        assert bool(escadas) == bool(salto and cruza), (cidade, eixo, salto, len(escadas))
+        ativo = cidade == "residential_suburb"  # as outras seis esperam a nuvem
+        assert bool(escadas) == bool(ativo and salto and cruza), (cidade, eixo, salto, len(escadas))
+        sobe = "east" if eixo == 0 else "north" if salto < 0 else "south"
         for x, y, z, face in escadas:
             assert v.get((x, y, z), ar) == ar
-            assert face == ("west" if eixo == 0 else "south" if salto < 0 else "north")
-            v[x, y, z] = "minecraft:ladder"
+            if face == "cheio":
+                v[x, y, z] = "minecraft:andesite"
+            elif face.startswith("degrau:"):
+                assert abs(salto) <= 3 and face == "degrau:" + sobe, (salto, face)
+                v[x, y, z] = "minecraft:andesite_stairs"
+            else:
+                assert face == ("west" if eixo == 0 else "south" if salto < 0 else "north")
+                v[x, y, z] = "minecraft:ladder"
+        maos = {(x, z) for x, y, z, face in escadas if face in ("west", "south", "north", "east")}
+        assert len(maos) == len({(x >> 4, z >> 4) for x, z in maos}), (salto, maos)  # um ponto por trecho em cada chunk
         depois = percurso(v, inicio)
-        assert not set(ruas) - depois and not list(falhas(v, depois, alvos)), (salto, set(ruas) - depois)
-        print(f"{cidade}: corte {salto:+} na divisa: {len(antes)} conexões perdidas → 0, {len(escadas)} blocos de escada.")
+        assert not ativo or not set(ruas) - depois and not list(falhas(v, depois, alvos)), (salto, set(ruas) - depois)
+        print(f"{cidade}: corte {salto:+} na divisa: {len(antes)} conexões perdidas → {len(set(ruas) - depois)}, "
+              f"{len(escadas)} blocos postos, {len(maos)} escadas de mão.")

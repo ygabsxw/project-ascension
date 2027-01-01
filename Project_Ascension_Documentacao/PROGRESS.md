@@ -1,5 +1,9 @@
 # Estado do desenvolvimento
 
+## 31/12/2026 — ruas do subúrbio sem espera, com degraus
+
+Ajustes antes da nuvem: consulta que nunca espera no carregamento do chunk, saída imediata sem referência, degraus em desnível de 2 ou 3 e uma escada de mão por trecho em cada chunk. Script desligado nas outras seis até a nuvem aprovar o subúrbio. Passa em simulação; cobertura real da consulta e aspecto no jogo não medidos.
+
 ## 31/12/2026 — taludes em seis dos sete bairros e origem do erro de frequência
 
 Os cortes retos em encosta viraram patamares irregulares (`talude.py`) no subúrbio e em cinco cidades; o mangue fica fora. Raio de encaixe 80 sem mudar ruas, lotes ou grades. Em simulação as faces altas caíram muito, mas sobram trechos retos (mais no shopping e na estação). O 100,5% previsto contra 53% medido veio do termo de cessão do modelo; os 99,34% estão descartados. Bateria leve e auditorias passam, menos `frequencia_cidades.py` (terceiros 82,1%, já conhecido). Sem servidor nem jogo. Ver `docs/cidades-validacao.md`.

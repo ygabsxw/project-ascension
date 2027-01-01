@@ -13,10 +13,11 @@ let onLoad
 const api = {
   'ChunkEvent$Load': 'ChunkEvent$Load',
   BlockPos: class { constructor(x,y,z) {this.x=x; this.y=y; this.z=z} },
-  ChunkPos: {getX:()=>0, getZ:()=>0}, ChunkStatus: {STRUCTURE_STARTS: 'inicio'},
-  BuiltInRegistries: {BLOCK: {getKey:b=>b}}, ResourceLocation: {parse:id=>id},
+  ChunkPos: {getX:()=>0, getZ:()=>0}, BuiltInRegistries: {BLOCK: {getKey:b=>b}}, ResourceLocation: {},
   Direction: {WEST:'west', EAST:'east', NORTH:'north', SOUTH:'south'},
-  Blocks: {LADDER: {defaultBlockState:()=>({setValue:(_,dir)=>dir})}}
+  Blocks: {LADDER: {defaultBlockState:()=>({setValue:(_,dir)=>dir})},
+    ANDESITE_STAIRS: {defaultBlockState:()=>({setValue:(_,dir)=>'degrau:'+dir})},
+    ANDESITE: {defaultBlockState:()=>'cheio'}}
 }
 const js = fs.readFileSync(__dirname + '/../../pack/kubejs/server_scripts/08_ascension_ruas.js','utf8')
 vm.runInNewContext(js, {
@@ -44,19 +45,18 @@ function chunk(cx,cz) {
       ocupados.add([x,y,z].join())
       gravados.push([x,y,z,face])
     },
-    getAllReferences:()=>({isEmpty:()=>false}),
+    getAllReferences:()=>({isEmpty:()=>false, keySet:()=>({iterator:()=>{let ativo=true
+      return {hasNext:()=>ativo, next:()=>{ativo=false; return 'ascension:' + input.cidade}}}})}),
     getReferencesForStructure:()=>({iterator:()=>{let ativo=true; return {hasNext:()=>ativo,nextLong:()=>{ativo=false;return 0}}}})
   }
 }
 const fonte = {
-  getChunkForLighting:chunk,
-  getChunk:(x,z,tipo,forcar)=>{
-    assert.equal(tipo,'inicio'); assert.equal(forcar,false)
-    return {getStartForStructure:()=>({isValid:()=>true,getPieces:()=>({size:()=>caixas.length,get:i=>caixas[i]})})}
-  }
+  getChunkForLighting:(x,z)=>Object.assign(chunk(x,z), {getStartForStructure:()=>
+    ({isValid:()=>true,getPieces:()=>({size:()=>caixas.length,get:i=>caixas[i]})})}),
+  getChunk:()=>assert.fail('getChunk pode esperar dentro do carregamento')
 }
 const nivel = {isClientSide:()=>false,getChunkSource:()=>fonte,
-  registryAccess:()=>({registryOrThrow:()=>({get:id=>id === 'ascension:' + input.cidade ? id : null})})}
+  registryAccess:()=>({registryOrThrow:()=>({getKey:id=>id})})}
 onLoad({isNewChunk:()=>false}) // reabertura de mundo não pode editar nada
 for (const chave of new Set(input.pisos.map(([x,y,z])=>[x>>4,z>>4].join()))) {
   const c=chunk(...chave.split(',').map(Number))
