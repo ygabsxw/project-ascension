@@ -13,7 +13,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 JAVA = Path(os.environ.get("ASCENSION_JAVA", Path.home() / "curseforge/minecraft/Install/runtime/java-runtime-delta/windows-x64/java-runtime-delta/bin/java.exe"))
-NEO = "libraries/net/neoforged/neoforge/21.1.269/win_args.txt"
+NEO = "libraries/net/neoforged/neoforge/21.1.269/" + ("win_args.txt" if os.name == "nt" else "unix_args.txt")
 SEEDS = [19001918, 20261230, 777]
 NOSSO = "ascension:"
 OCULTO = 0x4000 | 0x08000000 if os.name == "nt" else 0  # prioridade baixa e sem janela
