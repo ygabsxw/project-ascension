@@ -1,0 +1,54 @@
+// Reproduz intrusões depois de colocar o NBT. Não simula o custo do NeoForge.
+const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict')
+const pasta = __dirname+'/../../pack/kubejs/'
+const dados = JSON.parse(fs.readFileSync(pasta+'config/ascension_comodos.json'))
+const js = fs.readFileSync(pasta+'server_scripts/09_ascension_comodos.js','utf8')
+let load, tick, unload
+const api = {
+  Blocks:{CAVE_AIR:{defaultBlockState:()=> 'ar'}}, BlockTags:{LEAVES:'folha',LOGS:'tronco'},
+  BlockPos:class { constructor(x,y,z){this.x=x;this.y=y;this.z=z} },
+  ChunkPos:{getX:()=>0,getZ:()=>0}
+}
+vm.runInNewContext(js,{
+  console:{error:e=>assert.fail(e)},JsonIO:{read:()=>dados},
+  Java:{loadClass:n=>api[n.split('.').pop()]||{}},
+  NativeEvents:{onEvent:(_,f)=>{load=f}},ServerEvents:{tick:f=>{tick=f},unloaded:f=>{unload=f}}
+})
+let total=0
+for (const [id,m] of Object.entries(dados)) {
+  for(const [rot,a,b] of [['NONE',1,0],['CLOCKWISE_90',0,1],['CLOCKWISE_180',-1,0],['COUNTERCLOCKWISE_90',0,-1]]){
+    const pontos=new Map(), chunks=new Set()
+    for (const s of Object.values(m)) for (let i=0;i<s.length;i+=8) {
+      const [y,v,u,w]=s.slice(i,i+8).match(/../g).map(n=>parseInt(n,16))
+      for(const j of [u,w]){
+        const x=-7+a*j-b*v,z=13+a*v+b*j
+        pontos.set([x,y+52,z].join(),j===u?'folha':'tronco')
+        chunks.add([x>>4,z>>4].join())
+      }
+    }
+    const chaves=[...pontos.keys()]
+    pontos.set(chaves[0],'pedra')
+    const p={getRotation:()=>rot,getPosition:()=>({getX:()=>-7,getY:()=>52,getZ:()=>13}),
+      getBoundingBox:()=>({minX:()=>-200,minZ:()=>-200,maxX:()=>200,maxZ:()=>200}),
+      getElement:()=> 'Single['+'ascension:'+id+']'}
+    const iter=v=>({iterator:()=>{let ok=true;return{hasNext:()=>ok,next:()=>{ok=false;return v},nextLong:()=>{ok=false;return 0}}}})
+    const key=q=>[q.x,q.y,q.z].join()
+    const chunk=(x,z)=>({
+      getPos:()=>({getMinBlockX:()=>x*16,getMinBlockZ:()=>z*16}),
+      getAllReferences:()=>({isEmpty:()=>false,keySet:()=>iter('ascension:'+id.match(/^(residential_suburb|abandoned_hospital|shopping_arcade|metro_station_ruin|p19_city_(rescue_hq|sports_ground|mangrove_clinic))/)[1])}),
+      getReferencesForStructure:()=>iter(0),getMinBuildHeight:()=>-64,getMaxBuildHeight:()=>320,getSectionIndex:y=>y>>4,getSection:()=>({maybeHas:f=>f({is:id=>id==='folha'})}),
+      getBlockState:q=>({is:v=>pontos.get(key(q))===v,hasBlockEntity:()=>false}),
+      setBlockState:(q,v)=>{assert.equal(x,q.x>>4);assert.equal(z,q.z>>4);assert.equal(v,'ar');assert.ok(['folha','tronco'].includes(pontos.get(key(q))));pontos.delete(key(q));total++}
+    })
+    let atraso=2
+    const fonte={getChunkNow:chunk,blockChanged:()=>{},getChunkForLighting:()=>atraso-->0?null:{
+      getStartForStructure:()=>({isValid:()=>true,getPieces:()=>({size:()=>1,get:()=>p})})}}
+    const nivel={isClientSide:()=>false,getChunkSource:()=>fonte,registryAccess:()=>({registryOrThrow:()=>({getKey:x=>x})})}
+    load({isNewChunk:()=>false})
+    for (const k of chunks)load({isNewChunk:()=>true,getLevel:()=>nivel,getChunk:()=>chunk(...k.split(',').map(Number))})
+    for(let i=0;i<205;i++)tick({server:{overworld:()=>nivel}})
+    assert.deepEqual([...pontos.values()],['pedra'],id+' '+rot)
+    unload()
+  }
+}
+console.log(Object.keys(dados).length,'máscaras x 4 rotações. Intrusões removidas:',total)
