@@ -1,5 +1,10 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Ensaio prolongado de reserva do G1 no M5
+
+- Concluído com o Core 0.21.1-dev no M5. Mesma sonda, heap de 2.048/8.704 MiB e 12 minutos em foco por configuração, alternando Farol e voo no mesmo mundo. As duas sessões encerraram normalmente. Os dados válidos estão em `dist/f22/long-g1-10b`, `dist/f22/long-g1-20b` e `dist/f22/qa-long/comparativo-g1-m5.json` na árvore original.
+- A reserva de 20% registrou zero Full GCs, ante um no padrão. A maior pausa foi de 1.857 ms com a reserva de 20% e 4.094 ms no padrão. O total de pausas subiu de 18,93 para 44,40 s e o 1% low agregado no voo caiu de 10,17 para 4,55 FPS. O swap global mediano diferiu entre as sessões e o RSS apresentou mediana menor e pico maior. Manter o G1 padrão e a reserva de 20% como opção de diagnóstico. [Relatório do ensaio prolongado](../docs/FASE_22.md#ensaio-prolongado-do-g1-no-m5)
+
 ## 01/01/2027 — Fase 22 com Core 0.21.1-dev
 
 - A branch local `fase22-integration` incorporou a correção `77b9120` de equipamentos e missão arcana. Compilação Java 21, teste dos mixins, 1.418 quests, 236 IDs legados e instalação do overlay passaram. O novo kit é `dist/fase22-testes-0.21.1-dev.zip` na worktree.

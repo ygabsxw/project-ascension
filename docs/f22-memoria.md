@@ -29,7 +29,7 @@ No Windows, use `py -3` no lugar de `python3`, se necessário. `--json` informa 
 
 Com Core 0.21.1-dev, testamos o mesmo heap de 8.704 MiB com a reserva do G1 em 20%. O G1 usa essa reserva no cálculo adaptativo de quando começar o trabalho de recuperação. [Guia de G1 do Java 21](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html)
 
-A execução focada terminou sem Full GC. O 1% low do voo foi de 2,23 para 7,03 FPS, com mais pausas curtas e mais quadros acima de 50 ms. O pico de footprint ficou em 14.699 MiB ante 14.799 MiB, e o pico de RSS subiu de 5.143 para 5.234 MiB. O perfil padrão mantém a configuração do Java. A opção pode ser usada em uma cópia para repetir o ensaio. [Relatório da Fase 22](FASE_22.md)
+No ensaio curto em foco, a execução terminou sem Full GC. O 1% low do voo foi de 2,23 para 7,03 FPS, com mais pausas curtas e mais quadros acima de 50 ms. O pico de footprint ficou em 14.699 MiB ante 14.799 MiB, e o pico de RSS subiu de 5.143 para 5.234 MiB. O ensaio prolongado de 12 minutos por configuração confirmou a ausência de Full GC com a reserva de 20%, ante uma coleta completa de 4,09 s no padrão. Registrou mais pausas acumuladas e piores 1% lows, sob mais swap do sistema. Mantivemos o G1 padrão e a opção experimental para investigar Full GC por falhas de evacuação. [Relatório do ensaio prolongado](FASE_22.md#ensaio-prolongado-do-g1-no-m5)
 
 ```sh
 python3 tools/f22_memory.py args mac-m5-16 --launcher --collector g1-reserva-20 --recording gc

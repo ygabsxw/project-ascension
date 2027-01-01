@@ -46,6 +46,29 @@ Referência `77b9120` e candidato F22 com o mesmo overlay de conteúdo, as mesma
 
 Evidências privadas em `dist/f22/focus-up`, `focus-f22`, `focus2-up` e `focus2-f22` da árvore original. As gravações JFR, logs de GC, CSVs de quadros e memória e capturas das cenas ficam fora do kit.
 
+## Ensaio prolongado do G1 no M5
+
+O Core 0.21.1-dev da F22 rodou em duas cópias descartáveis do mesmo mundo. Mesmo Java 21 ARM64, sonda, G1, heap de 2.048/8.704 MiB e framebuffer 2120×1360. A reserva de 20% rodou antes da referência de 10%. Cada sessão mediu seis ciclos de 60 s no Farol e 60 s de voo, alternando três rotas e revisitando cada uma. As 24 janelas terminaram com zero ticks e quadros sem foco e todas as rotas foram percorridas. As duas JVMs encerraram com código zero.
+
+| Métrica nos 12 minutos medidos por configuração | G1 padrão | Reserva de 20% |
+|---|---:|---:|
+| RSS mediano / pico | 2.643 / 4.830 MiB | 1.839 / 6.352 MiB |
+| Footprint mediano / pico | 14.904 / 15.020 MiB | 14.650 / 14.781 MiB |
+| Swap global mediano | 6.979 MiB | 9.697 MiB |
+| Pausas de GC / tempo total | 224 / 18,93 s | 581 / 44,40 s |
+| Pausa de GC p95 / máxima | 174 / 4.094 ms | 245 / 1.857 ms |
+| Falhas de evacuação / Full GCs | 5 / 1 | 0 / 0 |
+| Farol, FPS médio / 1% low | 56,39 / 16,52 | 46,89 / 4,49 |
+| Voo, FPS médio / 1% low | 55,06 / 10,17 | 49,33 / 4,55 |
+| Quadros acima de 50 ms | 201 | 690 |
+| Pior quadro | 4.547 ms no voo | 2.194 ms no Farol |
+
+O 1% low usa o inverso do tempo médio do 1% mais lento de todos os quadros da mesma cena. As pausas da tabela são as que sobrepuseram as janelas de captura. No padrão, o maior travamento coincidiu com uma compactação completa após falhas de evacuação, com o heap de 8.704 para 5.591 MiB. Na reserva de 20%, a maior pausa foi de remark. O NMT final mostrou 2.583 e 2.532 MiB comprometidos fora do heap, respectivamente.
+
+**Decisão.** Manter o G1 padrão. A sessão de 20% teve o menor travamento máximo e zero Full GCs, com mais pausas e piores 1% lows no agregado. O swap global mais alto durante a rodada de 20% limita a atribuição da diferença de fluidez ao G1. O RSS mediano menor veio junto de um pico maior, e a diferença de footprint foi pequena. A reserva permanece optativa para diagnóstico de Full GC por falha de evacuação, com o mesmo heap. [Guia de memória](f22-memoria.md#experimento-no-m5-com-a-reserva-do-g1)
+
+As tentativas preliminares ficaram fora do comparativo. Uma travou antes do menu num bloqueio entre KubeJS e TFMG. A outra perdeu foco e os trechos de voo ficaram parados com uma tela sobreposta. Os resultados válidos estão em `dist/f22/qa-long/comparativo-g1-m5.json`. CSVs, JFRs e logs privados em `dist/f22/long-g1-10b` e `dist/f22/long-g1-20b` da árvore original.
+
 ## Histórico do Core 0.21.0-dev no dedicado
 
 Temurin 21.0.13.1 ARM64, G1 2–8 GiB, NMT e JFR profile, loopback, whitelist e autenticação. Uma referência F21 com 337 JARs e duas execuções F22 com a sonda adicional, sobre a mesma cópia evolutiva do mundo V3. A referência tinha o profiler automático do Spark. O cache, os comandos e a carga externa variaram entre sessões. Tempos globais e memória são observações de cada execução.
