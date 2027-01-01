@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Retorno do servidor, ilha Genesis e observatório
+
+O controle real `5d9fbe8` reprovou `c1e8ef2` em oito rolos de garagem, um baú e um barril. Nas duas garagens há agora acesso aos rolos, o desembarque na torre dos herbívoros ganhou dois blocos de ar e o barril do observatório saiu do canto vulnerável ao delta sem perder a tag. A simulação simples reproduziu nove falhas. A décima, na torre, só apareceu com colisão conservadora. A causa exata do baú no mundo segue pendente.
+
+Ao contar também portas sem `half`, os 286 pares chegaram a 8.151/8.151 alvos, com os mesmos máximos e a mesma pegada de `3a5a289`. Os 19 casos e os três auditores passaram. [Comparação real e testes locais](../docs/patamares.md). Repetir na nuvem com atenção ao desembarque, ao magma e às 13 construções comparáveis. Apenas registrados os rebaixos da Lua, de Titã e do aeródromo.
+
 ## 01/01/2027 — Patamares em 16 locais
 
 Em `terreno/patamares`, sobre `c1e8ef2`, o máximo externo diminuiu nos 286 pares contra `7b7886a` e ficou em até 8 blocos no modelo. Acesso a 7.898/7.898 alvos, 19 casos anteriores, três auditores e 658 registros conferidos. A única pilha movida, no centro de dados A, preserva as tags. A área de sorteio não mudou. O entorno alterado cresceu em 260 pares e há mais degraus de três ou mais blocos em 38. [Tabela, gerador, script e limites](../docs/patamares.md). Falta testar no mundo a execução do evento, o visual, os acessos, a frequência e o custo por chunk.

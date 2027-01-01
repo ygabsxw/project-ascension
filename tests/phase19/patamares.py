@@ -56,8 +56,10 @@ def medir(slug, variante):
     x, z, pares, ys = grade
     area = (int(x.min()), int(z.min()), int(x.max()+1), int(z.max()+1))
     base = {pos: n for pos, (n, pr) in blocos.items() if n not in p.AR}
+    # Integracao.java exclui só a metade "upper". Os rolos da garagem têm
+    # part=top e nenhum half, mas também precisam de uma posição de acesso.
     ts = [(n, q) for q, (n, pr) in blocos.items()
-          if (n.endswith("_door") and pr.get("half") == "lower") or n.endswith(("chest", "barrel"))]
+          if (n.endswith("_door") and pr.get("half") != "upper") or n.endswith(("chest", "barrel"))]
     antes = p._json(f"{p.DATA}/worldgen/structure/{slug}.json", "7b7886a")
     livres = np.ones(x.shape, dtype=bool)
     for u, w in colunas:
