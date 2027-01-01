@@ -4,6 +4,16 @@ const editor = require('./editor_bairro_mock.js')
 const pasta = __dirname+'/../../pack/kubejs/'
 const dados = JSON.parse(fs.readFileSync(pasta+'config/ascension_comodos.json'))
 const js = fs.readFileSync(pasta+'server_scripts/09_ascension_comodos.js','utf8')
+// Setor só de dígitos: o JsonIO.read do KubeJS o transforma em número e estraga a máscara.
+const soDigitos = '01020304050607071003000110040202'
+assert.match(soDigitos,/^\d+$/)
+const reaisSoDigitos = Object.values(dados).flatMap(Object.values).filter(s=>/^\d+$/.test(s)).length
+assert.ok(reaisSoDigitos>0)
+dados.residential_suburb_so_digitos = {'0,0':soDigitos}
+// Como o readJson: JsonElement com .get, e String() de texto vem entre aspas. Não há read.
+const elemento = v => v===undefined ? null : typeof v==='string'
+  ? {getAsString:()=>v,toString:()=>JSON.stringify(v)}
+  : {get:k=>elemento(Object.hasOwn(v,k)?v[k]:undefined)}
 let load, tick, unload
 const api = {
   Blocks:{CAVE_AIR:{defaultBlockState:()=> 'ar'}},
@@ -12,15 +22,14 @@ const api = {
 }
 vm.runInNewContext(js,{
   global:editor.globalJS,
-  console:{error:e=>assert.fail(e)},JsonIO:{read:()=>dados},
+  console:{error:e=>assert.fail(e)},JsonIO:{readJson:()=>elemento(dados)},
   Java:{loadClass:n=>api[n.split('.').pop()]||{}},
   NativeEvents:{onEvent:(_,f)=>{load=f}},ServerEvents:{tick:f=>{tick=f},unloaded:f=>{unload=f}}
 })
-// O script lê as tags do estado; o mock só distingue folha e tronco.
-const estadoComTags = id => ({getTags:()=>({iterator:()=>{
-  let ok=true
+// O script lê o texto da lista de tags; o mock só distingue folha e tronco.
+const estadoComTags = id => ({getTags:()=>({toList:()=>{
   const nome={folha:'minecraft:leaves',tronco:'minecraft:logs'}[id]||'minecraft:stone'
-  return {hasNext:()=>ok,next:()=>{ok=false;return {location:()=>nome}}}
+  return '[TagKey[minecraft:block / '+nome+']]'
 }})})
 let total=0
 for (const [id,m] of Object.entries(dados)) {
@@ -59,4 +68,5 @@ for (const [id,m] of Object.entries(dados)) {
     unload()
   }
 }
-console.log(Object.keys(dados).length,'máscaras x 4 rotações. Intrusões removidas:',total)
+console.log(Object.keys(dados).length,'máscaras x 4 rotações (1 sintética só de dígitos;',
+  reaisSoDigitos,'setores reais só de dígitos). Intrusões removidas:',total)

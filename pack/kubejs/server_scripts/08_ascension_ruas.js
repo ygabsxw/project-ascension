@@ -23,8 +23,8 @@ const ruaChunk = Java.loadClass('net.minecraft.world.level.ChunkPos')
 const ruaMapa = {}
 // No Rhino, const em laço guarda o primeiro valor. Declarar fora e atribuir dentro.
 function ruaPonto(x,z) {
-  let k, p, antigo
-  for (let r=0; r<4; r++) {
+  var k, p, antigo
+  for (var r=0; r<4; r++) {
     k = (x>>4)+','+(z>>4)
     p = (x&15)+16*(z&15)
     if (!ruaMapa[k]) ruaMapa[k] = []
@@ -41,8 +41,8 @@ for (let z=-5;z<=5;z++) {
   if (z>=-2) { ruaPonto(-48,z); ruaPonto(48,z) }
 }
 for (let x=-30; x<=30; x+=60) {
-  for (let z=-2;z<=52;z++) ruaPonto(x,z)
-  for (let i=-4;i<=4;i++) { ruaPonto(x+i,34); ruaPonto(x+i,51) }
+  for (var z=-2;z<=52;z++) ruaPonto(x,z)
+  for (var i=-4;i<=4;i++) { ruaPonto(x+i,34); ruaPonto(x+i,51) }
 }
 const ruaFila = []
 let ruaTick = 0
@@ -50,16 +50,16 @@ let ruaTick = 0
 const ruaPisoGuia = String(ruaMateriais.POLISHED_TUFF)
 function ruaGuia(parte, x, z, local) {
   if (!parte || !parte.hasPrimedHeightmap(ruaAltura)) return null
-  const y = parte.getHeight(ruaAltura, x, z)
-  const piso = parte.getBlockState(new ruaPos(x, y, z))
+  var y = parte.getHeight(ruaAltura, x, z)
+  var piso = parte.getBlockState(new ruaPos(x, y, z))
   if (String(piso.getBlock()) !== ruaPisoGuia) return null
   return {x:x, y:y, z:z, parte:parte, local:local}
 }
 
 function ruaLigar(chunk, fonte, a, escrever) {
-  let pendente = false
-  let lado, x, z, local, viz, b
-  for (let i = 0; i < ruaLados.length; i++) {
+  var pendente = false
+  var lado, x, z, local, viz, b
+  for (var i = 0; i < ruaLados.length; i++) {
     lado = ruaLados[i]
     x = a.x+lado[0]
     z = a.z+lado[1]
@@ -77,47 +77,47 @@ function ruaLigar(chunk, fonte, a, escrever) {
 
 // Desnível de 2 ou 3: lance de degraus dentro deste chunk, sem precisar pular.
 function ruaLance(chunk, a, alto, lado, escrever) {
-  const novos = []
-  let x, z, c, topo, p
-  for (let k = 0; k < alto; k++) {
+  var novos = []
+  var x, z, c, topo, p
+  for (var k = 0; k < alto; k++) {
     x = a.x-k*lado[0]
     z = a.z-k*lado[1]
     if ((x>>4) !== (a.x>>4) || (z>>4) !== (a.z>>4)) return false
     c = k ? ruaGuia(chunk, x, z, true) : a
     if (!c || !c.local || c.y !== a.y) return false
     topo = a.y + alto - k
-    for (let y = a.y+1; y <= topo+2; y++) {
+    for (var y = a.y+1; y <= topo+2; y++) {
       p = new ruaPos(c.x, y, c.z)
       if (!chunk.getBlockState(p).isAir()) return false
       if (y <= topo) novos.push([p, y === topo ? ruaDegrau.setValue(ruaFace, lado[3]) : ruaCheio])
     }
   }
-  for (let j = 0; j < novos.length; j++) escrever(novos[j][0], novos[j][1])
+  for (var j = 0; j < novos.length; j++) escrever(novos[j][0], novos[j][1])
   return true
 }
 
 function ruaDeMao(chunk, ponto, escrever) {
-  const a = ponto.a, b = ponto.b, lado = ponto.lado, degraus = []
-  let p, apoio
-  for (let y = a.y+1; y <= b.y; y++) {
+  var a = ponto.a, b = ponto.b, lado = ponto.lado, degraus = []
+  var p, apoio
+  for (var y = a.y+1; y <= b.y; y++) {
     p = new ruaPos(a.x, y, a.z)
     apoio = new ruaPos(b.x, y, b.z)
     if (!chunk.getBlockState(p).isAir() || !b.parte.getBlockState(apoio).isFaceSturdy(b.parte, apoio, lado[2])) return false
     degraus.push(p)
   }
   if (!chunk.getBlockState(new ruaPos(a.x, b.y+1, a.z)).isAir()) return false
-  const escada = ruaEscada.setValue(ruaFace, lado[2])
-  for (let j = 0; j < degraus.length; j++) escrever(degraus[j], escada)
+  var escada = ruaEscada.setValue(ruaFace, lado[2])
+  for (var j = 0; j < degraus.length; j++) escrever(degraus[j], escada)
   return true
 }
 
 function ruaCarregar(event) {
   if (!event.isNewChunk() || event.getLevel().isClientSide()) return
-  const chunk = event.getChunk(), todas = chunk.getAllReferences()
+  var chunk = event.getChunk(), todas = chunk.getAllReferences()
   if (todas.isEmpty() || ruaFila.length >= 512) return
-  const estruturas = event.getLevel().registryAccess().registryOrThrow(ruaRegistro)
-  const it = todas.keySet().iterator()
-  let bairro, pos, refs, ref, x, z, faixa
+  var estruturas = event.getLevel().registryAccess().registryOrThrow(ruaRegistro)
+  var it = todas.keySet().iterator()
+  var bairro, pos, refs, ref, x, z, faixa
   while (it.hasNext()) {
     bairro = it.next()
     if (String(estruturas.getKey(bairro)) !== 'ascension:residential_suburb') continue
@@ -137,9 +137,9 @@ function ruaCarregar(event) {
 function ruaProcessar(server) {
   ruaTick++
   if (!ruaFila.length) return
-  const fonte = server.overworld().getChunkSource(), prazo = Date.now()+2
-  let resto = 256, turnos = Math.min(8, ruaFila.length)
-  let t, chunk, escrever, tentativas, n, pos, a
+  var fonte = server.overworld().getChunkSource(), prazo = Date.now()+2
+  var resto = 256, turnos = Math.min(8, ruaFila.length)
+  var t, chunk, escrever, tentativas, n, pos, a
   while (turnos-- > 0 && resto > 0 && Date.now() < prazo) {
     t = ruaFila.shift()
     if (t.fim < ruaTick) continue

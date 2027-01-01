@@ -7,21 +7,20 @@ const bairroTipos = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap
 const bairroMapas = [bairroTipos.MOTION_BLOCKING, bairroTipos.MOTION_BLOCKING_NO_LEAVES,
   bairroTipos.OCEAN_FLOOR, bairroTipos.WORLD_SURFACE]
 
-// let dentro das arrows: no Rhino, const em função chamada várias vezes não é confiável.
 // Preparar uma vez por fatia da fila. Nunca reter o chunk entre ticks.
 global.ascensionEditorBairro = (chunk, fonte) => {
-  let mapas = []
+  const mapas = []
   for (let i=0; i<bairroMapas.length; i++) {
     if (!chunk.hasPrimedHeightmap(bairroMapas[i])) return null
     mapas.push(chunk.getOrCreateHeightmapUnprimed(bairroMapas[i]))
   }
-  let luz = fonte.getLightEngine(), ceu = chunk.getSkyLightSources()
-  let x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ()
+  const luz = fonte.getLightEngine(), ceu = chunk.getSkyLightSources()
+  const x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ()
   return (pos, estado) => {
-    let x = pos.getX()-x0, y = pos.getY(), z = pos.getZ()-z0
+    const x = pos.getX()-x0, y = pos.getY(), z = pos.getZ()-z0
     if (x<0 || x>15 || z<0 || z>15 || y<chunk.getMinBuildHeight() || y>=chunk.getMaxBuildHeight()) return false
-    let secao = chunk.getSection(chunk.getSectionIndex(y))
-    let vazia = secao.hasOnlyAir()
+    const secao = chunk.getSection(chunk.getSectionIndex(y))
+    const vazia = secao.hasOnlyAir()
     secao.setBlockState(x, y & 15, z, estado)
     chunk.setUnsaved(true)
     for (let j=0; j<mapas.length; j++) mapas[j].update(x, y, z, estado)
