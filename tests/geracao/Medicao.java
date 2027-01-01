@@ -810,21 +810,18 @@ public final class Medicao {
             for (int x = c.minX(); x <= c.maxX(); x++)
                 for (int z = c.minZ(); z <= c.maxZ(); z++) {
                     chunks.add(ChunkPos.asLong(x >> 4, z >> 4));
+                    // Como o script: só o bloco do topo vale como piso. A escada de mão não entra no mapa de alturas.
                     int y = nivel.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-                    for (int k = 0; k < 40; k++) {
-                        BlockState b = nivel.getBlockState(pos.set(x, y - k, z));
-                        String id = BuiltInRegistries.BLOCK.getKey(b.getBlock()).toString();
-                        if (b.is(Blocks.LADDER)) {
-                            if (maos.add(pos.immutable()) && !b.canSurvive(nivel, pos)) soltas.add(xyz(pos));
-                            continue;
+                    for (int k = y + 1; k <= y + 19; k++)
+                        if (nivel.getBlockState(pos.set(x, k, z)).is(Blocks.LADDER)) {
+                            if (maos.add(pos.immutable()) && !nivel.getBlockState(pos).canSurvive(nivel, pos)) soltas.add(xyz(pos));
                         }
-                        if (!pisos.contains(id)) continue;
-                        chao.put(BlockPos.asLong(x, 0, z), y - k);
-                        if (id.equals("minecraft:andesite_stairs")) {
-                            degraus++;
-                            comLance.add(BlockPos.asLong(x, 0, z));
-                        }
-                        break;
+                    String id = BuiltInRegistries.BLOCK.getKey(nivel.getBlockState(pos.set(x, y, z)).getBlock()).toString();
+                    if (!pisos.contains(id)) continue;
+                    chao.put(BlockPos.asLong(x, 0, z), y);
+                    if (id.equals("minecraft:andesite_stairs")) {
+                        degraus++;
+                        comLance.add(BlockPos.asLong(x, 0, z));
                     }
                 }
         }
