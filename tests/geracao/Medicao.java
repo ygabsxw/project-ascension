@@ -755,7 +755,8 @@ public final class Medicao {
                     int i = emX ? u : w, j = emX ? w : u, a = i + d[0], b = j + d[1];
                     int altura = final_[i][j] - final_[a][b];
                     int criado = altura - Math.max(0, natural[i][j] - natural[a][b]);
-                    boolean face = criado >= 9 && (dona[i][j] != null || dona[a][b] != null);
+                    // O lado alto é terreno que ficou: sem a trava, fachada com topo de pedra contava.
+                    boolean face = criado >= 9 && (dona[i][j] != null || dona[a][b] != null) && final_[i][j] <= natural[i][j] + 2;
                     if (face) {
                         BlockState topo = nivel.getBlockState(pos.set(x0 + i, final_[i][j] - 1, z0 + j));
                         face = natural(topo) || topo.is(BlockTags.BASE_STONE_OVERWORLD) || topo.is(Blocks.SNOW_BLOCK);
