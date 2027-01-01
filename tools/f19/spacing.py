@@ -292,27 +292,24 @@ def terreno_bairro(slug, spec, alturas):
     if (spec.get('project_start_to_heightmap') != 'WORLD_SURFACE_WG'
             or spec['start_height'] != {'absolute': 0} or alturas != [0]):
         raise ValueError(f'{slug}: revisar a origem das sondas de encosta')
-    # Coordenadas das duas saídas da ponta oeste, relativas à âncora.
-    norte, sul, meia = {
-        'residential_suburb': (42, 48, 5),
-        'p19_city_mangrove_clinic': (40, 36, 2),
-        'p19_city_sports_ground': (40, 42, 4),
-    }.get(slug, (40, 38, 4))
-
-    def sonda(x, z, limite):
+    def sonda(x, z, limite, mapa='WORLD_SURFACE_WG'):
         altura = dict(type=CHAO + 'height_filter', range_type='heightmap_relative',
-                      heightmap='WORLD_SURFACE_WG',
-                      permitted_range=dict(min_inclusive=-limite, max_inclusive=limite))
+                      heightmap=mapa, permitted_range=dict(min_inclusive=-limite, max_inclusive=limite))
         return dict(type=CHAO + 'offset', offset=[x, 0, z], condition=altura)
 
-    # any_of para na primeira aprovação. Só consultar a outra calçada
-    # quando o desnível atingir um bloco por metro. Um pico isolado passa.
-    a, b, c, d = -norte, -meia, -sul, meia
+    # Uma quebra só numa calçada já leva a casa inteira. Quatro eixos de rua,
+    # miolo e flancos a 24 blocos do eixo. Coordenadas em relação ao pivô,
+    # independentes da rotação, sem procurar estruturas nem carregar chunks.
+    # Em vez de exigir planura, admitir 36 blocos de ponta a ponta.
+    mangue = slug == 'p19_city_mangrove_clinic'
     regras = []
-    for _ in range(4):
-        regras.append(dict(type=CHAO + 'any_of', conditions=[
-            sonda(a, b, norte - 1), sonda(c, d, 35)]))
-        a, b, c, d = -b, a, -d, c
+    if slug == 'metro_station_ruin':
+        # A coluna projetada na água parece plana. Exigir piso sob a entrada.
+        regras.append(sonda(0, 0, 2, 'OCEAN_FLOOR_WG'))
+    for x, z, limite in ((40, 0, 18), (16, 16, 11), (40, 24, 19), (40, -24, 19)):
+        for _ in range(4):
+            regras.append(sonda(x, z, min(7, limite) if mangue else limite))
+            x, z = -z, x
     return regras
 
 

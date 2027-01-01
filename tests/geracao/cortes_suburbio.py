@@ -38,21 +38,15 @@ def encosta(j, sid, ar):
     spec = json.loads((j.DATA / "worldgen/structure" / nome).read_text())
     assert spec["step"] == "top_layer_modification"
     regra = json.loads((j.DATA / "lithostitched/worldgen_modifier" / nome).read_text())
-    sondas = regra["spawn_condition"]["conditions"][-4:]
-    x, z, u, w = -42, -5, -48, 5
-    for _ in range(4):
-        for a, b, aceita in ((44, 39, False), (-44, -39, False), (44, 2, True), (36, 36, True), (29, 15, True)):
-            mapa = {(x, z): a, (u, w): b}
-
-            def passa(s):
-                dx, dy, dz = s["offset"]
-                c = s["condition"]
-                assert c["heightmap"] == "WORLD_SURFACE_WG" and c["range_type"] == "heightmap_relative"
-                faixa = c["permitted_range"]
-                return faixa["min_inclusive"] <= dy - mapa.get((dx, dz), 0) <= faixa["max_inclusive"]
-
-            assert all(r["type"].endswith(":any_of") and any(map(passa, r["conditions"])) for r in sondas) == aceita
-        x, z, u, w = -z, x, -w, u
+    sondas = regra["spawn_condition"]["conditions"][-16:]
+    for s in sondas:
+        assert s["type"] == "lithostitched:offset"
+        dx, dy, dz = s["offset"]
+        c = s["condition"]
+        assert c["heightmap"] == "WORLD_SURFACE_WG" and c["range_type"] == "heightmap_relative"
+        faixa = c["permitted_range"]
+        for delta in (-25, -10, 0, 10, 25):
+            assert (faixa["min_inclusive"] <= dy-delta <= faixa["max_inclusive"]) == (abs(delta)<=10)
     t = j.load_template(sid + "_vagas")
     piso = t["jigsaws"][0]["pos"][1] - 1
     blocos = {(x, y, z): n for x, y, z, n, _ in t["blocks"]}
@@ -63,7 +57,7 @@ def encosta(j, sid, ar):
         mundo = dict(terra)
         mundo.update({p: n for p, n in blocos.items() if p[1] <= piso+limite})
         assert len({(x, z) for x, y, z in terra if mundo[x, y, z] == "minecraft:dirt"}) == esperado
-    print("Sondas: 20 casos. Vagas com terra até +15: 38 → 0 colunas.")
+    print("Sondas: 80 casos. Vagas com terra até +15: 38 → 0 colunas.")
 
 
 def cortes(montar, vias, percurso, falhas, ar, cidade="residential_suburb"):
