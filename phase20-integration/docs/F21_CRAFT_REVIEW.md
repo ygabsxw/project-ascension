@@ -43,4 +43,23 @@ Os sete minérios entram em crafts de outros mods depois de refinados. O bruto c
 - **Bancada e reciclagem.** Os gabaritos voltam como um único item. Receitas de lote não geram nenhum dos próprios insumos. O caminho alternativo da MekaSuit conserva netherita, polônio e a infraestrutura nuclear. As quatro saídas das novas substituições entraram na proteção de EMC e Replication, chegando a 246 IDs. Componentes, formas reversíveis de Nitro e Infinity e equipamentos do Core continuam cobertos.
 - **Síntese e chefes.** Oito domínios mantêm rotas independentes e a opção de alquimia do Domínio Arcano dispensa o chefe opcional. O custo de referência da primeira Estrela, com fábrica pronta, é 3.052.800 FE internas na rota de Nether Star. Viagens, produção de componentes externos e infraestrutura têm custo à parte. [Planilha de síntese](F21_STAR_COST.csv).
 
-O teste de campanha deve comparar a primeira ferramenta forte na V, o retorno da primeira expedição na VII e a decisão entre equipamento e fábrica na VIII. Falta medir esses intervalos em sobrevivência e testar os lotes nos autocrafters de terceiros. O registro de execução descreve a cobertura efetiva do dedicado. O overlay é uma entrega isolada baseada em `77b9120`.
+O teste de campanha deve comparar a primeira ferramenta forte na V, o retorno da primeira expedição na VII e a decisão entre equipamento e fábrica na VIII. O ritmo em sobrevivência e os autocrafters diferentes do AE2 seguem fora da cobertura deste ensaio. O overlay nasceu na revisão de `77b9120`.
+
+### Padrões de automação
+
+No terminal de padrões do AE2, use **Crafting** para as receitas de bancada. Um molde com nome, dano ou componentes próprios deve entrar no padrão com as mesmas propriedades da peça no estoque. Para o Orb, use **Processing**. Registre uma unidade de Solarita e duas esmeraldas como entrada e três Spirited Crystals como saída.
+
+Use um provedor apontado para o Energizing Orb e configure o bloqueio até o retorno do resultado. Extraia os cristais pela saída do Orb e devolva-os ao inventário de retorno desse mesmo provedor. A espera evita enviar o segundo conjunto de insumos enquanto o primeiro ainda ocupa o Orb. Ao alimentar um lote avulso manualmente, coloque a Solarita antes das esmeraldas para evitar que uma esmeralda isolada inicie a receita de um cristal.
+
+### Ensaio em jogo
+
+| Caminho | Resultado observado |
+|---|---|
+| JEI | Dez receitas de oficina e duas referências do Powah apareceram com as quantidades esperadas nas páginas renderizadas |
+| Energizing Orb | Spirited nativo rendeu 1 a 1.000.000 FE. O lote com Solarita rendeu 3 a 2.500.000 FE. Nitro rendeu 16 a 20.000.000 FE |
+| AE2 Crafting | Um pedido de oito brocas rodou duas fabricações usando uma única picareta. O estoque recebeu oito brocas e a mesma picareta, com nome, desgaste 33, 8.192 FE e módulo Reserva |
+| AE2 Processing | Um pedido de seis cristais disparou dois lotes Spirited. O funil retirou a saída e o ejetor devolveu os cristais ao provedor de origem. Os seis chegaram ao estoque, com consumo de duas Solaritas e quatro esmeraldas |
+
+Em macOS ARM64, `phase20-integration/tests/workshop/run.py` compila e roda a sonda gráfica em um cliente marcado `F21_DISPOSABLE`, com uma cópia de mundo indicada por `--world`. Os argumentos `--install` e `--java` apontam para as bibliotecas do launcher com NeoForge 21.1.269 e a JVM 21 instalada. A sonda monta as máquinas e abastece o estoque de teste. O cliente gera `workshop.log` e capturas em `workshop-evidence/`.
+
+Para repetir só a execução das máquinas, compile com `--build-only` e copie `mods/workshop-probe.jar` para uma instância dedicada descartável com o overlay instalado. A presença conjunta dos marcadores `F21_DISPOSABLE` e `F21_WORKSHOP_DEDICATED` executa o ensaio automaticamente. O dedicado encerra após imprimir `WORKSHOP COMPLETE`. A sonda fica fora do ZIP de distribuição.
