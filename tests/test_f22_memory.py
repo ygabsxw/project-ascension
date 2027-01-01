@@ -24,6 +24,10 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(mac["xmx_mib"], 8704)
         self.assertEqual(mac["xms_mib"], 2048)
         self.assertIn("-XX:+UseG1GC", mac["flags"])
+        reserve = mem.jvm_options("mac-m5-16", "g1-reserva-20", launcher=True)
+        self.assertEqual(reserve["xmx_mib"], mac["xmx_mib"])
+        self.assertEqual(set(reserve["flags"]) - set(mac["flags"]), {"-XX:G1ReservePercent=20"})
+        self.assertNotIn("-XX:G1ReservePercent=20", mac["flags"])
         self.assertFalse(any(flag.startswith(("-Xm", "-Xlog", "-XX:MinHeap")) for flag in mac["flags"]))
         server = mem.jvm_options("servidor-2", "g1-10-30", 7, recording="gc")["flags"]
         self.assertIn("-Xmx7168m", server)
@@ -67,6 +71,14 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(result["gc_pause_ms"]["n"], 2)
         self.assertEqual(result["zgc_allocation_stall_ms"]["p99"], 4.25)
         self.assertEqual(result["g1_heap_at_pause_committed_mib"]["n"], 0)
+
+    def test_gc_window_with_uptime_millis(self):
+        log = self.file("gc.log", "[1999ms][info][gc] GC(0) Pause Cleanup 3.100ms\n"
+                                 "[2000ms][info][gc] GC(1) Pause Cleanup 5.100ms\n"
+                                 "[2500ms][info][gc] GC(2) Pause Cleanup 7.100ms\n")
+        result = mem.gc_summary([log], since=2, until=2.5)
+        self.assertEqual(result["gc_pause_ms"]["n"], 1)
+        self.assertEqual(result["gc_pause_ms"]["mean"], 5.1)
 
     def test_old_logs_without_uptime(self):
         log = self.file("gc.log", "[2026-12-30T23:21:30.685-0300][info][gc] GC(3) Pause Cleanup 0.993ms\n")

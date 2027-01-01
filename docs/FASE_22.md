@@ -1,14 +1,14 @@
 # Fase 22 · Desempenho e estabilidade
 
-**Candidato de teste privado.** Base `origin/main` 1511090, lock 0.9.1 preservado, Minecraft 1.21.1, NeoForge 21.1.269, Java 21. O overlay continua separado. Não usar o mundo principal ou o servidor hospedado. [Perfis e shaders](f22-cliente.md) · [Memória e Windows](f22-memoria.md) · [Indústria](f22-core.md).
+**Candidato de teste privado.** Core 0.21.1-dev com a correção da `origin/main` em `77b9120`, lock 0.9.1 preservado, Minecraft 1.21.1, NeoForge 21.1.269, Java 21. O overlay continua separado. Não usar o mundo principal ou o servidor hospedado. [Perfis e shaders](f22-cliente.md) · [Memória e Windows](f22-memoria.md) · [Indústria](f22-core.md).
 
-**Atenção à versão.** Durante a validação, `origin/main` avançou para `77b9120` com correções de equipamentos e missão arcana do Core 0.21.1-dev. O kit medido continua na base 1511090. Não use seu delta para atualizar uma instância 0.21.1-dev.
+O novo kit inclui as correções de equipamentos e da missão arcana de `77b9120`. Use a base e o delta do mesmo kit em instâncias novas. As medições anteriores de 0.21.0-dev foram mantidas como histórico abaixo.
 
 ## Instalação isolada
 
 1. Em pasta nova, confira `SHA256SUMS` conforme o `LEIA-ME.txt` do kit. Importe um dos três MRPACK no Prism ou prepare o cliente pelo repositório com `python3 tools/pack.py --profile core prepare client`. O ZIP de servidor core serve para os três perfis. Extraia-o em outra pasta e siga o SERVIDOR.md incluído. Use apenas cópias novas e fechadas. Nunca sobreponha um ZIP a uma instalação usada. Preserve os saves, teclas, configurações, catálogo Neo Vitae, subníveis e dados FTB antigos.
 2. Para o ensaio conjunto, extraia `fase22-core-overlay.zip` à parte. Execute a partir da pasta extraída. Crie um arquivo vazio `F21_DISPOSABLE` na raiz de cada instância de teste. Use `touch F21_DISPOSABLE` no macOS ou `New-Item F21_DISPOSABLE -ItemType File` no PowerShell, dentro da cópia. Execute `python3 install_test.py "/caminho/da/copia"` para cada lado antes da primeira abertura. No Windows, use `py -3`. O instalador verifica os JARs, as quests e os scripts da base. As verificações normais da base devem ser feitas antes de adicionar o Core. O conteúdo opcional de chefes usa `--world world` no dedicado ou `--world saves/Nome` no solo, com `--bosses-only` para uma cópia já preparada e fechada.
-3. O delta usa o formato e a versão de desenvolvimento da F21. O SHA-256 do JAR nos dois lados deve ser `2e59ccdf5421ad9a2e25039bfa9dbea168778fec3d78dae4af04f389029e717b`. Não misture com o JAR anterior de mesmo nome. No Windows use `Get-FileHash`, no Mac `shasum -a 256`. O delta não contém a sonda nem JARs de terceiros. Para voltar, use o backup completo anterior ao teste. Remover o mod de um mundo que já o usou pode destruir itens e blocos.
+3. O delta usa o formato e a versão de desenvolvimento da F21. O SHA-256 do JAR nos dois lados deve ser `280b505a19f2e14655260ea176e5ab2232362bcb5433b63118c607f83c72f8c0`. Não misture com o JAR anterior de mesmo nome. No Windows use `Get-FileHash`, no Mac `shasum -a 256`. O delta não contém a sonda nem JARs de terceiros. Para voltar, use o backup completo anterior ao teste. Remover o mod de um mundo que já o usou pode destruir itens e blocos.
 4. O instalador do dedicado e o verificador de perfis da base recusam catálogos Neo Vitae divergentes. A descoberta na primeira entrada era exclusiva do solo. O catálogo inicial comum de 12 materiais evita o desvio em instalações novas. Um catálogo personalizado requer reconciliação dos mundos antes da migração. O Spark continua disponível via `spark tps`. A coleta contínua fica desligada pelo histórico de falha no profiler nativo no Mac.
 
 ## O que mudou no Core
@@ -19,7 +19,34 @@
 - O cliente protege o acesso GLFW do Flight Control 0.9.1 fora da thread de renderização e agrupa pedidos de atualização do Copycats+ 3.0.11 durante o mesmo sync. A atualização lê as duas configurações finais. Mantidos os atalhos existentes de Lightman's Currency, Farmer's Delight e Every Compat. Nada foi removido do JEI.
 - Os mixins exigem as versões do lock e alvos compatíveis. Os dois ajustes no bytecode verificam a sequência antes de escrever. Para diagnóstico, reinicie a cópia com `-Dascensioncore.disableCompat=true` para desligar os quatro ajustes, inclusive a proteção GLFW. Use esse controle com cautela no Mac.
 
-## Dedicado no Mac M5 de 16 GB · 01/01/2027
+## A/B do Core 0.21.1-dev no Mac M5
+
+Referência `77b9120` e candidato F22 com o mesmo overlay de conteúdo, as mesmas opções da base core e cópias do mesmo mundo. macOS no M5 de 16 GB, Temurin 21.0.13.1 ARM64, G1 de 2.048 a 8.704 MiB, JFR e NMT. OpenGL 4.1 Metal, 2120×1360, VSync de 60 Hz, renderização de 6 chunks, simulação de 5, shaders e DH desligados. A sonda amostrou foco a cada tick e quadro. O roteiro aqueceu por 15 s após a entrada, mediu 25 s no Farol e voou 30 s em direção ao oeste. A primeira referência perdeu foco nas duas cenas e foi repetida. A tabela usa apenas cenas com zero ticks e quadros sem foco.
+
+| Métrica | Referência 0.21.1-dev, repetição | F22 0.21.1-dev | F22 com reserva G1 de 20% |
+|---|---:|---:|---:|
+| Pico RSS da rodada | 5.146 MiB | 5.143 MiB | 5.234 MiB |
+| Pico de footprint da rodada | 14.570 MiB | 14.799 MiB | 14.699 MiB |
+| NMT comprometido fora do heap, após voo | 2.531 MiB | 2.533 MiB | 2.517 MiB |
+| Replication, alocações cumulativas estimadas | 37.523 MiB | 12.379 MiB | 12.346 MiB |
+| JEI | 42,07 s | 35,94 s | 36,92 s |
+| Farol, FPS médio / 1% low | 54,8 / 11,67 | 54,9 / 10,91 | 53,8 / 10,99 |
+| Voo, FPS médio / 1% low | 52,4 / 6,36 | 45,1 / 2,23 | 50,9 / 7,03 |
+| Voo, quadro p95 / p99 | 27,56 / 60,44 ms | 26,59 / 94,20 ms | 28,55 / 82,19 ms |
+| Voo, pior quadro | 424 ms | 4.243 ms | 339 ms |
+| Full GC, duração e fase | 4.018 ms, JEI | 3.691 ms, voo | 0 |
+
+### Diagnóstico
+
+- **Memória.** As duas referências variaram entre 4.749 e 5.146 MiB de pico de RSS. Os 5.143 MiB da F22 ficaram dentro dessa faixa. O footprint foi de 14.557 e 14.570 MiB nas referências, ante 14.799 MiB na F22. O kernel atribuiu mais memória ao processo do que as páginas residentes naquele instante. Depois do voo, ambas as JVMs mantinham 8.704 MiB de heap comprometidos. O NMT registrou 2.504 e 2.533 MiB comprometidos fora do heap, respectivamente. Antes de entrar no mundo, os dois JARs criaram o atlas de blocos de 16.384×8.192 com nível 4 de mipmap e o de pinturas de 8.192×8.192. Perto da criação do atlas de blocos, a F22 tinha cerca de 1.582 MiB a mais em RSS e 71 MiB a mais em footprint. Os dados não isolam o custo de cada atlas. NMT, footprint, RSS e swap global medem coisas diferentes. A coleta curta sem troca de mundo não caracteriza vazamento.
+- **Quadros mais lentos.** A primeira F22 reportou 10,91 FPS no 1% low no Farol e 2,23 no voo. Durante o voo, 13 dos 14 quadros mais lentos sobrepuseram pausas do GC. O pior quadro levou 4.243 ms e incluiu 3.691 ms de Full GC após falhas de evacuação. Esse quadro representou 67,5% do tempo total dos 14 quadros usados no 1% low. O heap passou de 8.702 para 5.028 MiB. As duas referências também tiveram um Full GC cada, durante o JEI. O momento da coleta afeta o andamento do jogador e a região percorrida nos 30 s.
+- **Reserva do G1 em 20%.** O ensaio preservou o heap e manteve foco do início ao fim das cenas. O máximo de pausa da rodada caiu de 3.691 para 376 ms. No voo, o 1% low subiu de 2,23 para 7,03 FPS, com 27 quadros acima de 50 ms ante 19 na F22 padrão, e 318 pausas de GC na rodada ante 233. A referência fez 6,36 FPS no 1% low do voo. O ajuste é optativo no gerador. Uma rodada não estabelece estabilidade em sessões longas. [Como reproduzir](f22-memoria.md#experimento-no-m5-com-a-reserva-do-g1)
+- **Origem das alocações.** O Replication terminou antes do JEI, em 25,19 s na referência e 20,16 s na F22. A estimativa acumulada de alocação da thread caiu de 37.265 para 12.379 MiB. No voo, os maiores volumes estimados vieram do servidor integrado e seus workers. As pilhas incluem busca de biomas de Biolith/TerraBlender, leitura de NBT, DataFixerUpper, regras de superfície de Alex's Caves e processamento de fluidos. O perfil separa esse trabalho da otimização do Replication.
+- **Integridade.** As quatro rodadas encerraram com código zero e registraram 79.026 ingredientes no JEI, 1.418 quests e 76.623 receitas no mundo. O JEI durou 41,90 s na referência descartada por foco. O resultado do Replication oscilou de 27.993 para 28.012 valores, uma variação já vista em outras execuções. Continuar a verificar o mapa por ID antes de promover o delta.
+
+Evidências privadas em `dist/f22/focus-up`, `focus-f22`, `focus2-up` e `focus2-f22` da árvore original. As gravações JFR, logs de GC, CSVs de quadros e memória e capturas das cenas ficam fora do kit.
+
+## Histórico do Core 0.21.0-dev no dedicado
 
 Temurin 21.0.13.1 ARM64, G1 2–8 GiB, NMT e JFR profile, loopback, whitelist e autenticação. Uma referência F21 com 337 JARs e duas execuções F22 com a sonda adicional, sobre a mesma cópia evolutiva do mundo V3. A referência tinha o profiler automático do Spark. O cache, os comandos e a carga externa variaram entre sessões. Tempos globais e memória são observações de cada execução.
 
@@ -41,7 +68,7 @@ O JFR estima cerca de 67% menos bytes alocados ao longo do cálculo, incluindo o
 - Máquina interrompida no meio do lote retomou e entregou uma vez. Picareta com desgaste 33, Toque Suave e 8.192 FE preservados. A equipe e o isolamento de terceiro passaram antes e depois do reinício. O trenó de massa 10 com motor Create e hélice Aeronautics moveu-se de X 47,069 a 59,068 e reabriu na mesma posição com o mesmo UUID. Rapier inicializou no M5.
 - A referência carregou 4 chunks em `ad_astra:moon` e 16 novos no Overworld a partir de 16000,16000. O comando síncrono atrasou 779 ticks. A pilha mostrou espera em `ServerChunkCache.getChunk` e um worker em `RuleProcessor.processBlock`. Houve progresso e a parada concluiu. A F22 recarregou os quatro chunks lunares e confirmou flush e parada. As três execuções encerraram com código zero. Não houve viagem tripulada.
 
-## Cliente solo no M5
+## Histórico do Core 0.21.0-dev no cliente solo
 
 Java 21 ARM64, G1 de 2.048 a 8.704 MiB, deduplicação de strings, cache de código de 400 MiB, JFR e NMT. Perfil core com 370 mods, Core e sonda separada. As duas versões do JAR usaram as configurações novas do catálogo, Spark e folhas. OpenGL 4.1 da Apple, janela Retina de 2120×1360, VSync a 60 FPS, 6 chunks de renderização e 5 de simulação, sem DH ou shaders. Cada rodada abriu uma cópia do mesmo mundo no Farol. A sonda aqueceu por 15 s após o primeiro tick observado com JEI pronto, mediu 25 s parada em X 517,5, Y 70 e Z 1491,5 e voou por 30 s como espectador a partir de Y 106 rumo a oeste.
 
@@ -77,11 +104,11 @@ O atlas de pinturas foi de 8192×8192. A dimensão por si só não mede a memór
 
 ## Integração e pendências
 
-Em uma cópia temporária de `77b9120`, o patch da F22 para Core e integração aplicou sem conflito, inclusive em `neoforge.mods.toml` e `Probe.java`. Compilação Java 21, sonda, verificações de compatibilidade, empacotamento, teste de instalação e grafo de 1.418 quests com 236 IDs legados passaram nessa cópia. A composição 0.21.1-dev ainda não foi executada em jogo. Em uma futura integração, preserve a versão, as proteções de equipamentos e a missão corrigida da main, regenere o delta e verifique o novo hash em ambos os lados.
+A branch local incorporou `77b9120`. Compilação Java 21, sonda, verificações de compatibilidade, empacotamento, teste de instalação e grafo de 1.418 quests com 236 IDs legados passaram com o Core 0.21.1-dev. O novo hash identifica o delta com F22 e deve coincidir em ambos os lados.
 
 - O lock e os sistemas de terreno, estruturas e loot ficaram intactos. Para Cauê, proposta isolada de repetir em cópias da mesma seed a geração acima com JFR por etapa e identificar a peça e o processador antes de intervir. A pilha não identifica o dono da estrutura. Não acumular grandes lotes de forceload no servidor em uso. Manter a orientação de saída da Lua no SERVIDOR.md. As referências `claude/teste-final` cca1981 e `teste-integracao` 9155e64 cobrem mundos anteriores. O acesso 5d9fbe8 ainda reprova alvos em Genesis/Mercúrio e as cidades 25b9a91 não estão homologadas.
 - O Sable desativa mixins do Lithium para acesso a chunks, ticking e agendamento. BadOptimizations desativa o cache de renderizadores com Twilight Forest. Preservados esses bloqueios, o ModernFix dinâmico e o FerriteCore. ServerCore fica sem alterações automáticas de simulação. Nada de SSRD, mudanças de produção, carregamento forçado adicional ou mods novos.
-- Antes de integrar, reconciliar o delta com a nova main, repetir os testes de catálogo, comparar receitas por ID, testar duas contas autenticadas incluindo reconexão após viagem e medir bases sob exploração simultânea com até quatro contas. Executar a matriz Windows, DH, oceano, cidades e veículos com cada shader. Ainda faltam sessão longa, retenção após trocas de mundo e validação visual de peças móveis, água e entidades com shaders.
+- Antes de promover, comparar receitas e valores de matéria por ID, testar duas contas autenticadas incluindo reconexão após viagem e medir bases sob exploração simultânea com até quatro contas. Executar a matriz Windows, DH, oceano, cidades e veículos com cada shader. Ainda faltam sessão longa, retenção após trocas de mundo e validação visual de peças móveis, água e entidades com shaders.
 
 ## Reproduzir as verificações no repositório
 
@@ -100,4 +127,4 @@ java tests/desempenho/Alocacoes.java Replication antes.jfr depois.jfr
 java tests/desempenho/Perfil.java depois.jfr Replication . 10
 ```
 
-O build do delta mantém o nome interno `dist/f21/artifacts/phase21-0.21.0-dev.zip`, renomeado no kit. Todos os testes acima passaram, incluindo as seis verificações Node com JARs, onze de perfis e memória e a instalação do delta de 47 arquivos em ambas as cópias. Para o teste industrial, use o JAR `local-test-only` gerado à parte **somente em cópia descartável** com marcador `F20_DISPOSABLE`. A sonda altera blocos e inventários de QA. No console após Done, rode `f20test`, `f20test industry`, `f20test automation`, `f20test heartbeat` e, após a resposta, `f20test teams`. Use o datapack de chefes para testar as recompensas. Após a conclusão, faça flush e stop, reabra, rode `f20test resume` e `f20test rejoin`. As contas são simuladas em memória.
+O build do delta mantém o nome interno `dist/f21/artifacts/phase21-0.21.1-dev.zip`, renomeado no kit. Todos os testes acima passaram, incluindo as seis verificações Node com JARs, doze de perfis e memória e a instalação do delta de 47 arquivos em ambas as cópias. Para o teste industrial, use o JAR `local-test-only` gerado à parte **somente em cópia descartável** com marcador `F20_DISPOSABLE`. A sonda altera blocos e inventários de QA. No console após Done, rode `f20test`, `f20test industry`, `f20test automation`, `f20test heartbeat` e, após a resposta, `f20test teams`. Use o datapack de chefes para testar as recompensas. Após a conclusão, faça flush e stop, reabra, rode `f20test resume` e `f20test rejoin`. As contas são simuladas em memória.

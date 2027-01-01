@@ -22,6 +22,7 @@ HEAP_MAX = {
     "servidor-2": 8192,
     "servidor-4": 9216,
 }
+COLLECTORS = ("g1", "g1-10-30", "g1-reserva-20", "zgc-geracional")
 GC_LOG = ("-Xlog:gc*,safepoint:file=f22-gc.log:time,uptime,level,tags"
           ":filecount=3,filesize=16M")
 DIAGNOSTIC = (
@@ -30,7 +31,7 @@ DIAGNOSTIC = (
     "maxsize=256M,dumponexit=true",
 )
 
-UPTIME = re.compile(r"\[(\d+(?:\.\d+)?)s\]")
+UPTIME = re.compile(r"\[(\d+(?:\.\d+)?)(ms|s)\]")
 TAGGED_GC = re.compile(
     r"\[(gc(?:,\w+)*)\s*\]\s+GC\(\d+\)\s+(?P<message>.+)$"
 )
@@ -52,7 +53,7 @@ S_BY_UNIT = {"ms": .001, "millisecond": .001, "s": 1, "second": 1, "minute": 60}
 def jvm_options(profile, collector, heap_gib=None, *, launcher=False, recording="off"):
     if profile not in HEAP_MAX:
         raise ValueError("Perfil de memória desconhecido")
-    if collector not in {"g1", "g1-10-30", "zgc-geracional"}:
+    if collector not in COLLECTORS:
         raise ValueError("Coletor desconhecido")
     if heap_gib is not None and heap_gib not in {6, 7, 8, 9}:
         raise ValueError("Use 6, 7, 8 ou 9 GiB no ensaio")
@@ -67,6 +68,8 @@ def jvm_options(profile, collector, heap_gib=None, *, launcher=False, recording=
         flags += ["-XX:+UseG1GC"]
         if collector == "g1-10-30":
             flags += ["-XX:MinHeapFreeRatio=10", "-XX:MaxHeapFreeRatio=30"]
+        elif collector == "g1-reserva-20":
+            flags += ["-XX:G1ReservePercent=20"]
     # Flags mantidas idênticas no A/B do mesmo alvo. O dedicado parte de 2/8 GiB.
     if not profile.startswith("servidor"):
         flags += ["-XX:+UseStringDeduplication", "-XX:ReservedCodeCacheSize=400M"]
@@ -113,7 +116,7 @@ def gc_summary(paths, since=None, until=None):
                     uptime = UPTIME.search(line)
                     if not uptime:
                         raise ValueError(f"{path} sem a coluna uptime. Analise o arquivo inteiro.")
-                    seconds = float(uptime[1])
+                    seconds = float(uptime[1]) / (1000 if uptime[2] == "ms" else 1)
                     if ((since is not None and seconds < since)
                             or (until is not None and seconds >= until)):
                         continue
@@ -203,11 +206,47 @@ def command(*args):
     return result.stdout.strip()
 
 
+def darwin_process_footprint(pid):
+    import ctypes
+
+    # RUSAGE_INFO_V0 as declared in the macOS SDK (sys/resource.h).
+    class RusageInfoV0(ctypes.Structure):
+        _fields_ = [
+            ("uuid", ctypes.c_uint8 * 16),
+            ("user_time", ctypes.c_uint64),
+            ("system_time", ctypes.c_uint64),
+            ("package_idle_wakeups", ctypes.c_uint64),
+            ("interrupt_wakeups", ctypes.c_uint64),
+            ("pageins", ctypes.c_uint64),
+            ("wired_size", ctypes.c_uint64),
+            ("resident_size", ctypes.c_uint64),
+            ("physical_footprint", ctypes.c_uint64),
+            ("process_start_abstime", ctypes.c_uint64),
+            ("process_exit_abstime", ctypes.c_uint64),
+        ]
+
+    try:
+        libproc = ctypes.CDLL("/usr/lib/libproc.dylib")
+        query = libproc.proc_pid_rusage
+    except (OSError, AttributeError):
+        return {}
+    query.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_void_p]
+    query.restype = ctypes.c_int
+    usage = RusageInfoV0()
+    if query(pid, 0, ctypes.byref(usage)) != 0:
+        return {}
+    return {
+        "physical_footprint_kib": usage.physical_footprint // 1024,
+        "pageins": usage.pageins,
+    }
+
+
 def process_memory(pid, system):
     if system == "Darwin":
         return {
             "rss_kib": int(command("ps", "-o", "rss=", "-p", str(pid))),
             "swap_system_raw": command("sysctl", "-n", "vm.swapusage"),
+            **darwin_process_footprint(pid),
         }
     if system == "Linux":
         status = Path(f"/proc/{pid}/status").read_text()
@@ -267,7 +306,7 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     args_cli = actions.add_parser("args", help="Imprime argumentos para Java 21")
     args_cli.add_argument("profile", choices=HEAP_MAX)
-    args_cli.add_argument("--collector", choices=("g1", "g1-10-30", "zgc-geracional"), default="g1")
+    args_cli.add_argument("--collector", choices=COLLECTORS, default="g1")
     args_cli.add_argument("--heap-gib", type=int, choices=(6, 7, 8, 9))
     args_cli.add_argument("--recording", choices=("off", "gc", "diagnostico"), default="off")
     args_cli.add_argument("--launcher", action="store_true", help="Omite -Xms/-Xmx")

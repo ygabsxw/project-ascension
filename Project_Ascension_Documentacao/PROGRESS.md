@@ -1,6 +1,12 @@
 # Estado do desenvolvimento
 
-## 01/01/2027 — Fase 22 entregue para testes privados
+## 01/01/2027 — Fase 22 com Core 0.21.1-dev
+
+- A branch local `fase22-integration` incorporou a correção `77b9120` de equipamentos e missão arcana. Compilação Java 21, teste dos mixins, 1.418 quests, 236 IDs legados e instalação do overlay passaram. O novo kit é `dist/fase22-testes-0.21.1-dev.zip` na worktree.
+- A/B no M5 usa o mesmo Java, heap, configuração gráfica e cópia de mundo nas duas variantes de Core 0.21.1-dev. Evidências privadas em `dist/f22/focus-up`, `focus-f22`, `focus2-up` e `focus2-f22` da árvore original. O coletor registra RSS, footprint do kernel, page-ins, GC, heap e NMT. A referência inicial perdeu foco. Sua repetição e as duas rodadas F22 passaram nas cenas sem perda de foco.
+- A referência em foco e a F22 padrão tiveram picos de RSS de 5.146 e 5.143 MiB, com footprint de 14.570 e 14.799 MiB. O Full GC durante o voo da F22 derrubou o 1% low para 2,23 FPS ante 6,36 da referência. No ensaio adicional, a reserva do G1 em 20% evitou Full GC e o voo registrou 7,03 FPS de 1% low. O gerador oferece a opção experimental. O limite de heap e o G1 padrão seguem como base.
+
+## 01/01/2027 — Fase 22 com Core 0.21.0-dev
 
 - Branch `fase22-integration` sobre `origin/main` 1511090, worktree em `dist/f22/integration` da árvore original. Lock, terreno e loot preservados. Sem promoção, publicação ou acesso à hospedagem. [Relatório e retomada](../docs/FASE_22.md).
 - Dedicado M5 ARM64 em loopback sobre cópia V3, Java 21.0.13.1, NeoForge 21.1.269. A referência F21 e duas execuções do candidato confirmaram 1.418 quests, 76.295 receitas e encerramento normal. Os 81 lotes, automação, certificação de equipe, retomada de lote e persistência de veículo e item passaram com sonda separada. A primeira resposta de keepalive foi exercitada sem autenticação externa em canal incorporado. O histórico de pressão do Mac veta conclusões sobre a redução de RAM física.

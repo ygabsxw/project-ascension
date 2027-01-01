@@ -25,6 +25,16 @@ python3 tools/f22_memory.py args servidor-2 --recording gc
 
 No Windows, use `py -3` no lugar de `python3`, se necessário. `--json` informa os valores de heap destinados aos controles do launcher. Sem `--recording`, a saída traz só os argumentos de operação. O log rotativo `f22-gc.log` fica no diretório de trabalho da JVM. Separe os arquivos por rodada após encerrar normalmente e confira se a primeira parte continua disponível antes de calcular resultados do arranque.
 
+### Experimento no M5 com a reserva do G1
+
+Com Core 0.21.1-dev, testamos o mesmo heap de 8.704 MiB com a reserva do G1 em 20%. O G1 usa essa reserva no cálculo adaptativo de quando começar o trabalho de recuperação. [Guia de G1 do Java 21](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html)
+
+A execução focada terminou sem Full GC. O 1% low do voo foi de 2,23 para 7,03 FPS, com mais pausas curtas e mais quadros acima de 50 ms. O pico de footprint ficou em 14.699 MiB ante 14.799 MiB, e o pico de RSS subiu de 5.143 para 5.234 MiB. O perfil padrão mantém a configuração do Java. A opção pode ser usada em uma cópia para repetir o ensaio. [Relatório da Fase 22](FASE_22.md)
+
+```sh
+python3 tools/f22_memory.py args mac-m5-16 --launcher --collector g1-reserva-20 --recording gc
+```
+
 ## Roteiro curto para A/B no macOS e no Windows
 
 1. Use duas instâncias descartáveis com a mesma revisão do lock/overlay, Java 21, shader, resolução, perfil DH, estado de cache, seed, cópia de mundo e mesmas opções gráficas. Anote configuração, hora, GPU e pressão global antes do teste. Em ambos, aqueça a mesma cena pelo mesmo tempo.
@@ -44,7 +54,7 @@ python3 tools/f22_memory.py summary --gc f22-gc.log --since 300 --until 600
 python3 tools/f22_memory.py summary --frames captura.csv
 ```
 
-Substitua `PID` pelo PID Java da instância descartável. No Windows, passe o caminho para `jcmd.exe` entre aspas. Forneça somente os segmentos GC de uma rodada. A janela de uptime é inclusiva no início e exclusiva no fim. `snapshot` apresenta RSS em macOS/Linux e working set, bytes privados e paginação total do sistema no Windows. No macOS, o RSS do processo e o swap de todo o sistema têm escopos diferentes. Seu somatório atribuiria a paginação de outras aplicações ao jogo. Heap comprometido pode conter páginas ainda sem residência. Heap usado pós-pausa do G1 é uma aproximação dependente da fase do coletor. Para retenção, olhe a tendência após ciclos completos em estados equivalentes, sem inserir coletas forçadas nas rodadas.
+Substitua `PID` pelo PID Java da instância descartável. No Windows, passe o caminho para `jcmd.exe` entre aspas. Forneça somente os segmentos GC de uma rodada. A janela de uptime é inclusiva no início e exclusiva no fim. Os limites do comando são em segundos e aceitam logs com as colunas JVM `uptime` ou `uptimemillis`. `snapshot` apresenta RSS em macOS/Linux e working set, bytes privados e paginação total do sistema no Windows. No macOS, o coletor também lê o footprint físico e a contagem acumulada de page-ins quando disponíveis. O footprint é a carga de memória atribuída pelo kernel ao processo. Pode incluir memória comprimida e difere da quantidade de páginas atualmente residentes. O RSS do processo e o swap de todo o sistema têm escopos diferentes. Seu somatório atribuiria a paginação de outras aplicações ao jogo. Heap comprometido pode conter páginas ainda sem residência. Heap usado pós-pausa do G1 é uma aproximação dependente da fase do coletor. Para retenção, olhe a tendência após ciclos completos em estados equivalentes, sem inserir coletas forçadas nas rodadas.
 
 Os tempos de safepoint e de GC podem se sobrepor. Compare as colunas separadamente. O `Done` interno do servidor e o tempo de parede desde a criação do processo são medidas diferentes. Para frames, use um CSV `frame_ms` com o intervalo entre quadros do mesmo ponto de coleta. No Windows, um CSV PresentMon com `MsBetweenPresents` e `ProcessID` exige `--frame-pid PID`. Restrinja o CSV à cadeia de apresentação da janela do jogo. Se a captura OpenGL estiver vazia, use uma fonte que meça cada quadro do jogo e registre qual fonte usou. O 1% low é o inverso do tempo médio do 1% de quadros mais lentos. Compare amostras de duração equivalente e preserve a resolução física, inclusive a escala Retina.
 
