@@ -21,12 +21,15 @@ let ruaFalhou = false
 // as quatro rotações e só ler os pontos possíveis, sem consultar a origem.
 const ruaChunk = Java.loadClass('net.minecraft.world.level.ChunkPos')
 const ruaMapa = {}
+// No Rhino, const em laço guarda o primeiro valor. Declarar fora e atribuir dentro.
 function ruaPonto(x,z) {
+  let k, p, antigo
   for (let r=0; r<4; r++) {
-    const k = (x>>4)+','+(z>>4), p = (x&15)+16*(z&15)
+    k = (x>>4)+','+(z>>4)
+    p = (x&15)+16*(z&15)
     if (!ruaMapa[k]) ruaMapa[k] = []
     if (ruaMapa[k].indexOf(p)<0) ruaMapa[k].push(p)
-    const antigo = x
+    antigo = x
     x = -z
     z = antigo
   }
@@ -43,23 +46,28 @@ for (let x=-30; x<=30; x+=60) {
 }
 const ruaFila = []
 let ruaTick = 0
+// BlockState.is(Block) é ambíguo no Rhino (Block x HolderSet).
+const ruaPisoGuia = String(ruaMateriais.POLISHED_TUFF)
 function ruaGuia(parte, x, z, local) {
   if (!parte || !parte.hasPrimedHeightmap(ruaAltura)) return null
   const y = parte.getHeight(ruaAltura, x, z)
   const piso = parte.getBlockState(new ruaPos(x, y, z))
-  if (!piso.is(ruaMateriais.POLISHED_TUFF)) return null
+  if (String(piso.getBlock()) !== ruaPisoGuia) return null
   return {x:x, y:y, z:z, parte:parte, local:local}
 }
 
 function ruaLigar(chunk, fonte, a, escrever) {
   let pendente = false
+  let lado, x, z, local, viz, b
   for (let i = 0; i < ruaLados.length; i++) {
-    const lado = ruaLados[i], x = a.x+lado[0], z = a.z+lado[1]
-    const local = (x>>4) === (a.x>>4) && (z>>4) === (a.z>>4)
+    lado = ruaLados[i]
+    x = a.x+lado[0]
+    z = a.z+lado[1]
+    local = (x>>4) === (a.x>>4) && (z>>4) === (a.z>>4)
     // getNow no futuro já existente. Nunca inicializar heightmap de vizinho.
-    const viz = local ? chunk : fonte.getChunkForLighting(x>>4, z>>4)
+    viz = local ? chunk : fonte.getChunkForLighting(x>>4, z>>4)
     if (!local && (!viz || !viz.hasPrimedHeightmap(ruaAltura))) { pendente = true; continue }
-    const b = ruaGuia(viz, x, z, local)
+    b = ruaGuia(viz, x, z, local)
     if (!b || b.y-a.y < 2 || b.y-a.y > 18) continue
     if (b.y-a.y <= 3 && ruaLance(chunk, a, b.y-a.y, lado, escrever)) return true
     if (ruaDeMao(chunk, {a:a,b:b,lado:lado}, escrever)) return true
@@ -70,14 +78,16 @@ function ruaLigar(chunk, fonte, a, escrever) {
 // Desnível de 2 ou 3: lance de degraus dentro deste chunk, sem precisar pular.
 function ruaLance(chunk, a, alto, lado, escrever) {
   const novos = []
+  let x, z, c, topo, p
   for (let k = 0; k < alto; k++) {
-    let x = a.x-k*lado[0], z = a.z-k*lado[1]
+    x = a.x-k*lado[0]
+    z = a.z-k*lado[1]
     if ((x>>4) !== (a.x>>4) || (z>>4) !== (a.z>>4)) return false
-    let c = k ? ruaGuia(chunk, x, z, true) : a
+    c = k ? ruaGuia(chunk, x, z, true) : a
     if (!c || !c.local || c.y !== a.y) return false
-    let topo = a.y + alto - k
+    topo = a.y + alto - k
     for (let y = a.y+1; y <= topo+2; y++) {
-      let p = new ruaPos(c.x, y, c.z)
+      p = new ruaPos(c.x, y, c.z)
       if (!chunk.getBlockState(p).isAir()) return false
       if (y <= topo) novos.push([p, y === topo ? ruaDegrau.setValue(ruaFace, lado[3]) : ruaCheio])
     }
@@ -88,8 +98,10 @@ function ruaLance(chunk, a, alto, lado, escrever) {
 
 function ruaDeMao(chunk, ponto, escrever) {
   const a = ponto.a, b = ponto.b, lado = ponto.lado, degraus = []
+  let p, apoio
   for (let y = a.y+1; y <= b.y; y++) {
-    let p = new ruaPos(a.x, y, a.z), apoio = new ruaPos(b.x, y, b.z)
+    p = new ruaPos(a.x, y, a.z)
+    apoio = new ruaPos(b.x, y, b.z)
     if (!chunk.getBlockState(p).isAir() || !b.parte.getBlockState(apoio).isFaceSturdy(b.parte, apoio, lado[2])) return false
     degraus.push(p)
   }
@@ -105,14 +117,17 @@ function ruaCarregar(event) {
   if (todas.isEmpty() || ruaFila.length >= 512) return
   const estruturas = event.getLevel().registryAccess().registryOrThrow(ruaRegistro)
   const it = todas.keySet().iterator()
+  let bairro, pos, refs, ref, x, z, faixa
   while (it.hasNext()) {
-    const bairro = it.next()
+    bairro = it.next()
     if (String(estruturas.getKey(bairro)) !== 'ascension:residential_suburb') continue
-    const pos = chunk.getPos()
-    const refs = chunk.getReferencesForStructure(bairro).iterator()
+    pos = chunk.getPos()
+    refs = chunk.getReferencesForStructure(bairro).iterator()
     while (refs.hasNext()) {
-      const ref = refs.nextLong(), x = pos.getMinBlockX(), z = pos.getMinBlockZ()
-      const faixa = ruaMapa[((x>>4)-ruaChunk.getX(ref))+','+((z>>4)-ruaChunk.getZ(ref))]
+      ref = refs.nextLong()
+      x = pos.getMinBlockX()
+      z = pos.getMinBlockZ()
+      faixa = ruaMapa[((x>>4)-ruaChunk.getX(ref))+','+((z>>4)-ruaChunk.getZ(ref))]
       if (faixa) ruaFila.push({x:x, z:z, faixa:faixa, i:0, fim:ruaTick+160, borda:[]})
     }
     return
@@ -124,24 +139,24 @@ function ruaProcessar(server) {
   if (!ruaFila.length) return
   const fonte = server.overworld().getChunkSource(), prazo = Date.now()+2
   let resto = 256, turnos = Math.min(8, ruaFila.length)
+  let t, chunk, escrever, tentativas, n, pos, a
   while (turnos-- > 0 && resto > 0 && Date.now() < prazo) {
-    const t = ruaFila.shift()
+    t = ruaFila.shift()
     if (t.fim < ruaTick) continue
-    const chunk = fonte.getChunkNow(t.x>>4, t.z>>4)
+    chunk = fonte.getChunkNow(t.x>>4, t.z>>4)
     // O evento pode preceder a disponibilidade de FULL no cache local.
     // Repetir só antes de iniciar o lote, nunca pedir a carga ou retomar após descarga.
-    const escrever = chunk && global.ascensionEditorBairro(chunk, fonte)
+    escrever = chunk && global.ascensionEditorBairro(chunk, fonte)
     if (!escrever) {
       if (!t.i && t.fim > ruaTick) ruaFila.push(t)
       continue
     }
-    const tentativas = t.borda.length
-    let n = 0
+    tentativas = t.borda.length
+    n = 0
     while (resto > 0 && (t.i < t.faixa.length || n < tentativas)) {
-      let pos
       if (t.i < t.faixa.length) pos = t.faixa[t.i++]
       else { pos = t.borda.shift(); n++ }
-      const a = ruaGuia(chunk, t.x+(pos&15), t.z+(pos>>4), true)
+      a = ruaGuia(chunk, t.x+(pos&15), t.z+(pos>>4), true)
       if (a && !ruaLigar(chunk, fonte, a, escrever)) t.borda.push(pos)
       resto--
       if (!(resto & 7) && Date.now() >= prazo) break

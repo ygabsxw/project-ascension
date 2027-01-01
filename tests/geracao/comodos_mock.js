@@ -6,7 +6,7 @@ const dados = JSON.parse(fs.readFileSync(pasta+'config/ascension_comodos.json'))
 const js = fs.readFileSync(pasta+'server_scripts/09_ascension_comodos.js','utf8')
 let load, tick, unload
 const api = {
-  Blocks:{CAVE_AIR:{defaultBlockState:()=> 'ar'}}, BlockTags:{LEAVES:'folha',LOGS:'tronco'},
+  Blocks:{CAVE_AIR:{defaultBlockState:()=> 'ar'}},
   BlockPos:editor.BlockPos,
   ChunkPos:{getX:()=>0,getZ:()=>0}
 }
@@ -16,6 +16,12 @@ vm.runInNewContext(js,{
   Java:{loadClass:n=>api[n.split('.').pop()]||{}},
   NativeEvents:{onEvent:(_,f)=>{load=f}},ServerEvents:{tick:f=>{tick=f},unloaded:f=>{unload=f}}
 })
+// O script lê as tags do estado; o mock só distingue folha e tronco.
+const estadoComTags = id => ({getTags:()=>({iterator:()=>{
+  let ok=true
+  const nome={folha:'minecraft:leaves',tronco:'minecraft:logs'}[id]||'minecraft:stone'
+  return {hasNext:()=>ok,next:()=>{ok=false;return {location:()=>nome}}}
+}})})
 let total=0
 for (const [id,m] of Object.entries(dados)) {
   for(const [rot,a,b] of [['NONE',1,0],['CLOCKWISE_90',0,1],['CLOCKWISE_180',-1,0],['COUNTERCLOCKWISE_90',0,-1]]){
@@ -39,8 +45,8 @@ for (const [id,m] of Object.entries(dados)) {
     const chunk=(x,z)=>editor.local({
       getPos:()=>({getMinBlockX:()=>x*16,getMinBlockZ:()=>z*16}),
       getAllReferences:()=>({isEmpty:()=>false,keySet:()=>iter('ascension:'+id.match(/^(residential_suburb|abandoned_hospital|shopping_arcade|metro_station_ruin|p19_city_(rescue_hq|sports_ground|mangrove_clinic))/)[1])}),
-      getReferencesForStructure:()=>iter(0),getMinBuildHeight:()=>-64,getMaxBuildHeight:()=>320,getSectionIndex:y=>y>>4,getSection:()=>({maybeHas:f=>f({is:id=>id==='folha'})}),
-      getBlockState:q=>({is:v=>pontos.get(key(q))===v,hasBlockEntity:()=>key(q)===chaves[1],getFluidState:()=>({isEmpty:()=>key(q)!==chaves[2]})}),
+      getReferencesForStructure:()=>iter(0),getMinBuildHeight:()=>-64,getMaxBuildHeight:()=>320,getSectionIndex:y=>y>>4,getSection:()=>({maybeHas:f=>f(estadoComTags('folha'))}),
+      getBlockState:q=>({...estadoComTags(pontos.get(key(q))),hasBlockEntity:()=>key(q)===chaves[1],getFluidState:()=>({isEmpty:()=>key(q)!==chaves[2]})}),
     },(q,v)=>{assert.equal(x,q.x>>4);assert.equal(z,q.z>>4);assert.equal(v,'ar');assert.ok(['folha','tronco'].includes(pontos.get(key(q))));pontos.delete(key(q));total++})
     let atraso=2, localPendente=3
     const fonte={getChunkNow:(x,z)=>localPendente-->0?null:chunk(x,z),...editor.luz(),getChunkForLighting:()=>atraso-->0?null:{

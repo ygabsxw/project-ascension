@@ -1,5 +1,13 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Ruas e cômodos sem efeito no Rhino (conserto sem teste no jogo)
+
+- Causa (docs/teste-092-resultado.md, `claude/teste-092`): `const` em laço guarda o primeiro valor; `BlockState.is(Block)` é ambíguo.
+- `08` e `09`: variáveis declaradas fora dos laços; piso guia comparado por nome; tags de folha/tronco lidas por `getTags()`. `02` (startup): `let` dentro das arrows. Comportamento igual.
+- Guarda: `python tests/geracao/sem_const_em_laco.py`.
+- Pendente, fora deste conserto: dois `for (const …)` em `04_ascension_phase17_space.js` (linhas 18 e 28, tags de combustível e oxidante). Não verificado no jogo.
+- Verificado só com Node/Python (mocks). Falta rodar no Rhino, no servidor da nuvem.
+
 ## 01/01/2027 — Branch de teste da 0.9.2 (`integracao/teste-0.9.2`)
 
 `dev3/juncao-0.9.2` (`676d421`) recebeu `terreno/patamares` (`bcc7b38`): cidades e acessos da junção mais o filtro de encosta da ilha Genesis e da biosfera. Passaram `spacing.py` (662 registros), `audit_structures` (272 moldes), `audit_scenarios` (262 NBT), `audit_structure_progression --check-all` (2.035/2.035 barris), `teste_exclusao`, `acessos.py` e `acessos_ilha_mercurio.py`. `encostas.py` para na guarda que compara com `c1e8ef2`, porque a junção muda scripts e estruturas; sem a guarda, passa. Sem servidor nem jogo. Nesta branch, `terreno/patamares` já está integrado.
