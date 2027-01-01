@@ -20,4 +20,4 @@ A revisão de retenção local encontrou `Abilities.VISION` com chaves fracas e 
 - A sonda industrial verifica a rejeição de saída renomeada, espaço insuficiente por uma unidade, resíduo incompatível e retomada com espaço exato. O roteiro existente cobre os 81 lotes, AE2 → refinaria → Create, cabeçote adicional e restauração de progresso a partir de NBT.
 - No dedicado do M5, a sonda passou pelos 81 lotes, pela matriz de 861 encaixes, pelo conflito Radial, por vácuo lunar, transferência AE2 e Create, cabo de FE do Mekanism e funil real. Falta medir uma base com muitas máquinas e contas autenticadas.
 
-Os JARs locais mantêm a versão `0.21.1-dev` da base `77b9120`. Confira o hash do candidato em ambos os lados antes do ensaio. O JAR final inclui também as compatibilidades da [Fase 22](FASE_22.md). Use o SHA-256 do pacote final.
+Os JARs locais mantêm a versão `0.21.1-dev` da base `77b9120`. Confira o hash do candidato em ambos os lados antes do ensaio. O JAR final inclui as compatibilidades da [Fase 22](FASE_22.md). A otimização das cópias no Replication fica optativa em cópias de teste. Use o SHA-256 do pacote final.

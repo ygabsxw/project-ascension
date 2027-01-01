@@ -1,5 +1,11 @@
 # Estado do desenvolvimento
 
+## 01/01/2027 — Fechamento da Fase 22 para a main local
+
+- Integração sobre `88e33ff`, com Core 0.21.1-dev e a revisão de receitas da Fase 21. Perfil escolhido no M5 é G1 padrão com 8.704 MiB. A reserva de 20% fica optativa. Perfis gráficos e de JVM, compatibilidade cliente-servidor e otimização dos controladores industriais incorporados.
+- A comparação de três execuções no dedicado encontrou 27.992 IDs idênticos e variação nos valores mesmo com o cálculo original do Replication. O patch de cópias de conjuntos ficou optativo para ensaios e a configuração integrada mantém o cálculo original. Antes de ampliar o ajuste, isolar a causa dessa variação. O kit consolidado está em `dist/fase22-main-testes.zip` na worktree da main.
+- Compilação, testes de compatibilidade, instalação, 1.418 quests, oficina, 81 lotes industriais, transferência entre mods e keepalive simulado passaram. Os próximos alvos de perfil são alocações na geração de chunks, leitura de NBT e fluidos em uma rota reproduzível. Windows, shaders em GPU real e multiplayer autenticado continuam pendentes. [Relatório de integração](../docs/FASE_22.md#integração-e-pendências)
+
 ## 01/01/2027 — Ensaio prolongado de reserva do G1 no M5
 
 - Concluído com o Core 0.21.1-dev no M5. Mesma sonda, heap de 2.048/8.704 MiB e 12 minutos em foco por configuração, alternando Farol e voo no mesmo mundo. As duas sessões encerraram normalmente. Os dados válidos estão em `dist/f22/long-g1-10b`, `dist/f22/long-g1-20b` e `dist/f22/qa-long/comparativo-g1-m5.json` na árvore original.

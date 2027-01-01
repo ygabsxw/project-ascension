@@ -34,7 +34,8 @@ public final class PackCompatibility implements IMixinConfigPlugin {
         return switch (mixin.substring(mixin.lastIndexOf('.')+1)) {
             case "CopycatsVisibilityMixin" -> installed("copycats","3.0.11+mc.1.21.1-neoforge");
             case "FlightTooltipMixin" -> installed("create_flight_control","0.9.1");
-            case "ReplicationPathMixin" -> installed("replication","1.21.1-1.2.8");
+            case "ReplicationPathMixin" -> Boolean.getBoolean("ascensioncore.experimentalReplicationPaths")
+                && installed("replication","1.21.1-1.2.8");
             case "HeartbeatMixin" -> installed("packetfixer","3.3.1");
             default -> false;
         };
