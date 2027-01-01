@@ -322,6 +322,13 @@ public final class Medicao {
                 List<Caso> destino = porTipo.computeIfAbsent(c.relevo, r -> new ArrayList<>());
                 if (destino.size() < cota) destino.add(c);
             }
+            // Pontos de relatórios anteriores ("x,z" do início): medir mesmo fora da cota.
+            for (Sorteio s : lista)
+                if (textos(cfg, "forcar").contains(s.chunk.x * 16 + "," + s.chunk.z * 16)
+                        && porTipo.values().stream().flatMap(List::stream).noneMatch(o -> o.sorteio == s)) {
+                    Caso c = classificar(nivel, s);
+                    porTipo.computeIfAbsent(c.relevo, r -> new ArrayList<>()).add(c);
+                }
             escolhidos.put(chave, porTipo);
             JsonObject o = new JsonObject();
             o.addProperty("chave", chave);

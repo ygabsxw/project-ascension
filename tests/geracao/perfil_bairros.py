@@ -111,10 +111,18 @@ ServerEvents.tick(e => {{
 
 def corrigir(js, nome):
     """Só em cópias de medição. No Rhino, const dentro de laço guarda o primeiro valor, e
-    BlockState.is(Block) é ambíguo com is(HolderSet)."""
-    js = re.sub(r"(?m)^(\s+.*?)\bconst ", r"\1let ", js)
+    BlockState.is (Block ou TagKey) é ambíguo com is(HolderSet)."""
+    js = re.sub(r"(?m)^(\s+.*?)\bconst ", r"\1var ", js)
+    js = re.sub(r"(?m)^(\s+(?:for \()?)let ", r"\1var ", js)
     if nome == RUAS:
         js = trocar(js, "!piso.is(ruaMateriais.POLISHED_TUFF)", "String(piso.getBlock()) !== 'Block{minecraft:polished_tuff}'")
+    else:
+        js = trocar(js, "return estado.is(comodosTags.LEAVES) || estado.is(comodosTags.LOGS)",
+                    "var s = String(estado.getTags().toList())\n  return s.indexOf('minecraft:leaves]') >= 0 || s.indexOf('minecraft:logs]') >= 0")
+        # JsonIO.read devolve como número os textos só de dígitos; ler o JSON sem converter.
+        for a, b in (("JsonIO.read(", "JsonIO.readJson("), ("comodosMascaras[id[1]]", "comodosMascaras.get(id[1])"),
+                     ("m[i0+','+j0]", "m.get(i0+','+j0)"), ("dados:String(s)", "dados:String(s.getAsString())")):
+            js = trocar(js, a, b)
     return js
 
 
